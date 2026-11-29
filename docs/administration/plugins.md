@@ -181,11 +181,11 @@ An environment plugin can also bring skills its agents need, such as instruction
 
 ### Plugins that add connectors
 
-A plugin can add its own connector types to the **Connectors** catalog. Its manifest asks for the `connectors.provide` permission. You set these connectors up the same way as a built-in one: open **Connectors**, add a connection, and choose which agents get it. Enabling the plugin only adds its connector types to the catalog. No agent gets their tools until you connect one and install it for that agent or for the whole company. See [Connectors](../connectors.md).
+A plugin can add its own connector types to the connector catalog, which opens from **Plugins** in the sidebar. Its manifest asks for the `connectors.provide` permission. You set these connectors up the same way as a built-in one: open **Plugins**, add a connection, and choose which agents get it. Enabling the plugin only adds its connector types to the catalog. No agent gets their tools until you connect one and install it for that agent or for the whole company. See [Connectors](../connectors.md).
 
-While the plugin is disabled, or in `error` or `upgrade_pending`, its connector types and connections disappear from **Connectors** and no agent can reach them. Their settings, credentials, and agent access are kept and come back when you re-enable it. Uninstalling the plugin removes its connections and the credentials they own.
+While the plugin is disabled, or in `error` or `upgrade_pending`, its connector types and connections disappear from **Plugins** and no agent can reach them. Their settings, credentials, and agent access are kept and come back when you re-enable it. Uninstalling the plugin removes its connections and the credentials they own.
 
-Older plugins that give agents tools directly now offer those tools as a connector named after the plugin. If such a plugin was already installed when your instance picked up this change, Paperclip gave it one connection for the whole company in each company, so your agents keep the tools they had. If you install one later, connect it on the **Connectors** page and install it for the agents that need its tools.
+Older plugins that give agents tools directly now offer those tools as a connector named after the plugin. If such a plugin was already installed when your instance picked up this change, Paperclip gave it one connection for the whole company in each company, so your agents keep the tools they had. If you install one later, connect it on the **Plugins** page and install it for the agents that need its tools.
 
 ### Plugins that store your project's code
 

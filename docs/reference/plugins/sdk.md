@@ -998,7 +998,7 @@ aiConnectionRouter: {
 },
 ```
 
-The manifest validator rejects `aiConnectionRouter` without the `ai.connections.route` capability. Paperclip adds your router to the **Connectors** catalog with an **Add connection pool** action; you don't need a plugin page or sidebar entry. It is only available while the instance's `enableAiConnectionRouters` experimental flag is on and your plugin is ready.
+The manifest validator rejects `aiConnectionRouter` without the `ai.connections.route` capability. Paperclip adds your router to the connector catalog on the **Plugins** page with an **Add connection pool** action; you don't need a plugin page or sidebar entry. It is only available while the instance's `enableAiConnectionRouters` experimental flag is on and your plugin is ready.
 
 Then implement `onRouteAiConnection` on your plugin definition. The host calls it (the `routeAiConnection` worker method) when a task without a pinned account needs one:
 
@@ -1028,7 +1028,7 @@ Your result is only a proposal. The host rechecks authorization and can't be mad
 
 ### Plugin connectors
 
-A plugin can add its own connector types to the **Connectors** catalog. Operators then set them up, sign in, choose which agents get them, and set action permissions exactly as they would for a built-in connector. This is the recommended way for a new plugin to give agents tools.
+A plugin can add its own connector types to the connector catalog on the **Plugins** page. Operators then set them up, sign in, choose which agents get them, and set action permissions exactly as they would for a built-in connector. This is the recommended way for a new plugin to give agents tools.
 
 Declare each connector in the manifest's `apps` array and add the `connectors.provide` capability:
 
@@ -1099,7 +1099,7 @@ Paperclip waits 30 seconds for a plugin connector tool by default. If your backe
 
 #### Legacy top-level tools
 
-Top-level `tools` with `ctx.tools.register` still work. Paperclip now offers them as one implicit connector named after your plugin, with no sign-in, and the tools keep their names. A plugin that was already installed when this change arrived gets one connection installed for the whole company in each company, so its agents keep exactly the tools they had. A plugin installed after that follows the rules above: an operator connects it on the **Connectors** page and installs it for the agents that should have its tools.
+Top-level `tools` with `ctx.tools.register` still work. Paperclip now offers them as one implicit connector named after your plugin, with no sign-in, and the tools keep their names. A plugin that was already installed when this change arrived gets one connection installed for the whole company in each company, so its agents keep exactly the tools they had. A plugin installed after that follows the rules above: an operator connects it on the **Plugins** page and installs it for the agents that should have its tools.
 
 ### JSON-RPC protocol
 

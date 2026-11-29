@@ -12,16 +12,59 @@ A **connector** is a saved connection to an outside service: a Gmail mailbox, a 
 
 > **Warning:** **Google verification pending.** Paperclip has not yet completed Google app verification. You may see an unverified-app warning during authorization. If Google offers an **Advanced** option to continue to Paperclip, you can choose to proceed after reviewing the requested access. This option is not available for every account; Workspace administrator restrictions and other Google access requirements still apply. Contact [support@paperclip.ing](mailto:support@paperclip.ing) if you cannot connect.
 
-> **Note:** The built-in Google Workspace connector is [off by default](connectors/google-workspace.md#turn-on-the-built-in-connector). While it's off, Google apps are offered through Composio and Arcade instead. With it on, new Google accounts connect through the single [Google Workspace](connectors/google-workspace.md) connector, where you choose Gmail, Drive, and Calendar access in one setup. The nine single-service Google connectors are no longer listed for new setup. Each one still appears on the **Connectors** page when you have a saved connection to it, and those connections keep running with their access and permissions. An agent that needs one of those services can still ask you for it with a connection card on its task.
+> **Note:** The built-in Google Workspace connector is [off by default](connectors/google-workspace.md#turn-on-the-built-in-connector). While it's off, Google apps are offered through Composio and Arcade instead. With it on, new Google accounts connect through the single [Google Workspace](connectors/google-workspace.md) connector, where you choose Gmail, Drive, and Calendar access in one setup. The nine single-service Google connectors are no longer listed for new setup. Each one still appears on the **Plugins** page when you have a saved connection to it, and those connections keep running with their access and permissions. An agent that needs one of those services can still ask you for it with a connection card on its task.
 
 ## Start here
 
 - [Connect your first connector](connectors/first-connector.md) — a worked setup, end to end, finishing with one read-only task an agent actually runs.
 - [How connector access works](connectors/access-model.md) — identities, grants, agent selection, and what "effective policy" means.
 
+## Where connectors live in Paperclip
+
+To find, add, or manage a connector, open **Plugins** in the sidebar. Paperclip's screens call each connector a plugin; these guides keep the name connector.
+
+The top of the page has a **Reviews** shortcut and an **Add** menu. **Reviews** opens the queue of [actions waiting for your OK](connectors/review-requests.md). When requests are waiting, the shortcut shows how many, such as **3 to review**, next to the logos of the plugins they came from. **Add** is for connections that aren't in the catalog: **MCP server URL**, **Paste a config**, and **Assistant connection**.
+
+Below that, use **Search plugins** to find an app by name. The tabs narrow the list. **All** shows everything, **Composio** and **Arcade** show apps offered through those providers, and **Installed** shows apps you have saved accounts for. On **Installed**, the search also matches account names.
+
+On **All**, with nothing in the search box, the page is a marketplace:
+
+- **Most used** and **New and noteworthy** shelves come first.
+- After them comes one shelf per category, with its plugin count. When a category has more plugins than its shelf shows, **See all** opens that category's own page.
+- A **Categories** list at the bottom opens each category's page. The categories are **Productivity**, **Developer tools**, **Communication**, **AI models & agents**, **Data**, **Analytics**, **Content**, **Commerce**, and **Other**. A category with no plugins isn't listed.
+
+The marketplace's categories don't always match the headings in [the catalog](#the-catalog) below, which groups connectors the way these guides do.
+
+Each tile shows the app's name and a short description. A check mark means it's connected, and a warning sign means one of its accounts needs you. Select the tile to open the plugin's own page.
+
+### A plugin's page
+
+A plugin's page lives under `/apps/plugin/`. Its header shows the app, what kind of plugin it is (for example *Connector · Developer tools*), and **Connect** if you haven't connected it yet. Below the header:
+
+- **Accounts** lists every saved account for the app. When you can add another, **Add account** sits at the bottom of the list (**Add connection** for a chat channel).
+- **Connector** shows the server the app talks to and how it signs in.
+- **Skills** lists skills that come with the app, when it has any.
+- **Tool permissions** shows the action settings for one of its tool accounts, with a menu to switch accounts when there are several.
+- **Information** lists the category, sign-in kind, server, and the provider's docs link, when the catalog has them.
+
+Each tool account's row shows its status and who it belongs to, then one button:
+
+- **Settings** opens the account's connection page.
+- **Reconnect** or **Retry access** replaces **Settings** when the account needs attention.
+- **Finish setup** appears instead when setup wasn't finished.
+
+The **⋯** menu on the row has **Permissions** and **Remove connection**. A chat channel's row is different: it shows **Finish setup** only while setup is unfinished, and its **⋯** menu has **Manage** and **Remove connection**.
+
+### A connection's page
+
+A saved connection's page has a back link at the top to the plugin it belongs to, or to **Plugins** when it has no plugin page. The breadcrumbs read **Plugins**, then the plugin when it has a page, then the account. Two tabs sit under the header:
+
+- **Permissions** holds who can use the connection and the [action settings](connectors/action-permissions.md).
+- **Review** holds the connection's own [review requests](connectors/review-requests.md). It shows a count while anything is waiting.
+
 ## What you can connect
 
-The **Connectors** list holds three kinds of connection. They look alike — each one is a credential Paperclip stores for you — but you set them up differently and different people use them.
+The **Plugins** page holds three kinds of connection. They look alike — each one is a credential Paperclip stores for you — but you set them up differently and different people use them.
 
 **App integrations** let agents work with information and actions inside an app you already use: read a Notion page, open a Linear issue, look at a Sentry error, search a Drive folder. Setup ends in a list of individual actions you switch on or off. The agent starts the work.
 
@@ -50,7 +93,9 @@ Which methods you actually see depends on your instance. **Connect with Papercli
 
 ### What setup looks like
 
-Connecting a catalog app is one screen. Paperclip picks the recommended method for you and asks only for what proves who you are: a provider sign-in, a key, or an address. A catalog card that says **Add key** means you will paste a key; every other card says **Connect**.
+Connecting a catalog app is one screen. Paperclip picks the recommended method for you and asks only for what proves who you are: a provider sign-in, a key, or an address. Start from the plugin's page and select **Connect**, or select the **+** on its tile. Hover over the **+** to see what comes next: *Add key* means you will paste a key, and *Connect* covers everything else.
+
+When an app you haven't connected yet offers only one way to connect, and that way is a provider sign-in with no fields to fill in, the tile's **+** can open the provider's sign-in right away and skip the setup screen. This doesn't apply to Google Workspace, or to GitHub, Railway, and Circleback, whose sign-in screen carries warnings you should read first.
 
 A provider sign-in opens in its own tab or window, and your setup page stays open behind it, so you keep your place. Finish signing in there and Paperclip carries on. If your browser blocks the new window, use the sign-in link on the setup page, usually **Open sign-in in a new tab**, and carry on in the tab it opens. See [Authorization never completes](connectors/verify-and-troubleshoot.md#authorization-never-completes) if it doesn't finish.
 
@@ -62,7 +107,7 @@ Find an app and open its setup guide.
 
 ### Google Workspace
 
-Start with **Google Workspace** for a new Google account if [your instance has turned it on](connectors/google-workspace.md#turn-on-the-built-in-connector); otherwise connect the Google app you need through Composio or Arcade. The single-service connectors below it are listed for connections you already have; they no longer appear on the **Connectors** page for new setup.
+Start with **Google Workspace** for a new Google account if [your instance has turned it on](connectors/google-workspace.md#turn-on-the-built-in-connector); otherwise connect the Google app you need through Composio or Arcade. The single-service connectors below it are listed for connections you already have; they no longer appear on the **Plugins** page for new setup.
 
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
@@ -239,11 +284,11 @@ These give people a place to talk to an agent. They require an administrator to 
 
 The catalog above describes the documented connectors for this release. If the service you want is not in it, these are the paths that exist.
 
-**Check your own instance first.** Your installed version may offer a different catalog, and the methods it offers you depend on whether the instance is enrolled with Paperclip Cloud and whether chat channels are switched on. What **Connectors** shows you is authoritative; this page is not.
+**Check your own instance first.** Your installed version may offer a different catalog, and the methods it offers you depend on whether the instance is enrolled with Paperclip Cloud and whether chat channels are switched on. What the **Plugins** page shows you is authoritative; this page is not.
 
 **Connect it as a custom server.** If the service publishes its own remote MCP server, you can connect it directly without waiting for a catalog entry. It gets the same identity, grant, agent-selection, and per-action controls as a catalog connector. See [Connect a custom MCP server](connectors/custom-mcp-servers.md) for the compatibility requirements and the two ways to supply a URL.
 
-**Add it with a plugin.** A plugin can add its own connector types to the catalog. Once the plugin is installed and enabled, its connectors appear on **Connectors** and you set them up like any other, with the same agent access and action permissions. See [Plugins that add connectors](administration/plugins.md#plugins-that-add-connectors), and [Plugin connectors](reference/plugins/sdk.md#plugin-connectors) if you are building one.
+**Add it with a plugin.** Paperclip's [plugin system](administration/plugins.md) is a separate thing from the **Plugins** page in the sidebar. An administrator installs plugins on the instance, and a plugin can add its own connector types to the catalog. Once the plugin is installed and ready, its connectors appear on the **Plugins** page next to the built-in ones. You set them up like any other connector, with the same agent access and action permissions. Each one is filed under the first category it declares; tools from an older plugin that registers them directly go under **Other**. See [Plugins that add connectors](administration/plugins.md#plugins-that-add-connectors), and [Plugin connectors](reference/plugins/sdk.md#plugin-connectors) if you are building one.
 
 **Reach it through an MCP aggregator.** [Arcade, Composio, Executor, and Zapier](connectors/mcp-aggregators.md) each connect to many apps on your behalf. You do not always have to go looking: when an agent needs an app with no native connector, it asks you which of these providers to use, or **None for now**. With Zapier you pick the actions on Zapier's side, which also means the agent cannot exceed them.
 

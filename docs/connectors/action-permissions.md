@@ -20,15 +20,15 @@ Active actions on a normal new connection start as **Allowed**, including writes
 
 ## Change one action
 
-1. Open the connector and select the **Permissions** tab.
-2. Use **Find an action** to filter the list.
+1. Open **Plugins** in the sidebar, open the plugin, and select the account's name or **Settings** on its row. The connection's page has **Permissions** and **Review** tabs at the top. Select **Permissions**.
+2. Use **Find an action** to filter the list, or the **All**, **Read**, and **Write** chips next to it, which show how many actions each holds. The line under the search reads how many actions match, such as *12 matches, sorted A–Z*.
 3. Select the setting on the action's row.
 
 Changes take effect on the next call. There is no reconnect and no restart.
 
 ## Change a whole group at once
 
-The list is split into **Read** and **Write** groups. Next to each group heading is a **Set all** menu. Choose **Set all: Off**, **Set all: Ask first**, or **Set all: Allowed** to change every action in that group in one go. When the actions in a group have different settings, the menu shows **Mixed**.
+The list is split into a **Read** group and a **Write** group, each headed by its name and the number of actions in it. The header of each group has a **Set all** menu. Choose **Set all: Off**, **Set all: Ask first**, or **Set all: Allowed** to change every action the group lists in one go. While a search is active, that means only the actions that match it. When the actions in a group have different settings, the menu shows **Mixed**.
 
 This is the quick way to lock down a fresh connection: set the whole **Write** group to **Ask first** or **Off**, then open up individual actions on their own rows as you need them. Per-action settings always stay available underneath.
 

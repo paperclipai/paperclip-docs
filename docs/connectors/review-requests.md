@@ -12,12 +12,12 @@ When an agent calls an action set to **Ask first**, the call stops and waits for
 
 Two places, same queue:
 
-- **Connectors → Review**, for everything across the company.
-- A connector's own **Review** tab, scoped to that one connection.
+- **Reviews**, for everything across the company. Open **Plugins** in the sidebar and select **Reviews** at the top of the page. The page header reads how many requests are waiting, or *Nothing is waiting on you.*
+- A connection's own **Review** tab, scoped to that one connection. Open **Plugins**, open the plugin, select the account's name or **Settings** on its row, then select **Review** next to **Permissions** at the top of the page.
 
-Pending items are labelled **Waiting for your OK**. The connector list flags the connection as **Needs attention** while something is pending.
+While requests are waiting, the **Reviews** shortcut on the **Plugins** page shows the count instead of its name, such as **2 to review**, next to the logos of the plugins the requests came from. On a connection's **Review** tab, waiting requests are listed under **Waiting for your OK**.
 
-Inside a connector, the **Review** tab in its sidebar carries a badge so you can see at a glance how much is waiting. The number is the count of pending action requests, plus one if any of the connection's actions are quarantined. It refreshes every 30 seconds, and an archived connection shows no badge.
+The connection's **Review** tab shows a count while anything is waiting. The number is the count of pending action requests, plus one if any of the connection's actions are quarantined. It refreshes every 30 seconds, and an archived connection shows no count.
 
 The API equivalent is:
 
@@ -26,6 +26,8 @@ GET /api/companies/{companyId}/tools/action-requests?status=pending
 ```
 
 ## What a request shows you
+
+On the **Reviews** page, a request tied to a question on a task shows the same card as that task. Every other request is a card that names the action, plus the app it runs in and the agent that asked when Paperclip knows them. It has **Decline** and **Allow once**. When **Always allow** is offered, it's in the card's **⋯** menu. When the request came from a task, a link at the bottom of the card opens that task.
 
 Review the action, connection, and request details shown in the card. The available details depend on the request type. If the preview does not establish what will change, inspect the task and ask the agent to clarify before approving.
 

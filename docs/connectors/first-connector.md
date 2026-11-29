@@ -20,9 +20,9 @@ The worked example is **Hugging Face**, chosen because it offers a simple setup:
 
 ## 1. Open the catalog
 
-In the left sidebar, select **Connectors**.
+In the left sidebar, select **Plugins**. Paperclip's screens call connectors plugins.
 
-The catalog starts on **Paperclip**. Use **Search connectors** to find **Hugging Face**, then select **Connect**. **Installed** shows saved accounts; **All** also includes apps offered through external providers. Native and imported accounts are grouped under the app they belong to.
+The page opens on **All**, with shelves of apps grouped by category. Use **Search plugins** to find **Hugging Face**, select its tile to open its page, then select **Connect**. Later on, **Installed** shows only the apps you have saved accounts for. See [Where connectors live in Paperclip](../connectors.md#where-connectors-live-in-paperclip) for a tour of the page.
 
 ## 2. Check who it is for
 
@@ -39,15 +39,15 @@ The line above the button updates to match, for example *"Connects as you, avail
 
 Select **Continue to Hugging Face**. Paperclip registers itself with Hugging Face's authorization server and opens the provider's consent screen in its own tab or window. Approve it there.
 
-Changed your mind before approving? Select **Cancel** at the top of the screen. If Paperclip had already started the connection, it removes it, so nothing half-made is left on the **Connectors** page.
+Changed your mind before approving? Select **Cancel** at the top of the screen. If Paperclip had already started the connection, it removes it, so nothing half-made is left on the **Plugins** page.
 
 You do not create an OAuth app, and you do not paste a token. If the provider ever refuses that automatic registration, Paperclip stops and asks you for a client instead of silently failing — that path is in [Connect a custom MCP server](custom-mcp-servers.md).
 
 ## 4. Turn off everything that is not a read
 
-Open the connector's **Permissions** tab. You will see the action list Hugging Face published, each row classified **read**, **write**, or **destructive**, and each one set to **Allowed**, **Ask first**, or **Off**.
+Open the connection's page: in **Plugins**, open **Hugging Face**, then select **Settings** on your account's row. The page has two tabs, **Permissions** and **Review**. Stay on **Permissions**. You will see the action list Hugging Face published, each row classified **read**, **write**, or **destructive**, and each one set to **Allowed**, **Ask first**, or **Off**.
 
-Active actions start as **Allowed**, including writes. Before the first agent task, set every non-read action to **Off**. The quickest way is the **Set all** menu next to the **Write** heading: choose **Set all: Off** and every write changes at once. Hugging Face's sign-in includes repository and job access, so expect some writes to switch off. Check the list rather than assume, because it comes from the provider and can change when they change it.
+Active actions start as **Allowed**, including writes. Before the first agent task, set every non-read action to **Off**. The quickest way is the **Set all** menu in the header of the **Write** group: choose **Set all: Off** and every write changes at once. Hugging Face's sign-in includes repository and job access, so expect some writes to switch off. Check the list rather than assume, because it comes from the provider and can change when they change it.
 
 Leave the reads **Allowed**. You now have a connector that can only look things up.
 
