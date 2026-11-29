@@ -29,12 +29,13 @@ export function parseSyncCommitSubject(subject) {
 }
 
 /** Returns a list of problems; empty means the document can be published. */
-export function validateAuditDoc(doc) {
+export function validateAuditDoc(doc, { local = false } = {}) {
   const errors = [];
   if (!doc || typeof doc !== "object" || Array.isArray(doc)) return ["the findings file is not a JSON object"];
   if (doc.schema !== AUDIT_SCHEMA) errors.push(`schema must be "${AUDIT_SCHEMA}"`);
   if (typeof doc.audited_commit !== "string" || !/^[0-9a-f]{40}$/.test(doc.audited_commit)) errors.push("audited_commit must be the full 40-character docs commit SHA");
-  if (!Number.isInteger(doc.pr) || doc.pr <= 0) errors.push("pr must be the audited pull request number");
+  // A rehearsal's commit has no pull request: its audit carries pr 0 and can only be saved locally.
+  if (!Number.isInteger(doc.pr) || doc.pr < 0 || (doc.pr === 0 && !local)) errors.push(doc?.pr === 0 ? "pr 0 marks a rehearsal's audit: it can only be saved with --local" : "pr must be the audited pull request number");
   if (typeof doc.parent_pin !== "string" || !SHA.test(doc.parent_pin)) errors.push("parent_pin must be the parent commit SHA the audit read");
   for (const k of ["lines_in_scope", "lines_checked"]) {
     if (!Number.isInteger(doc[k]) || doc[k] < 0) errors.push(`${k} must be a whole number`);
@@ -58,7 +59,10 @@ export function validateAuditDoc(doc) {
     if (typeof f.problem !== "string" || !f.problem.trim()) errors.push(`${at}.problem must say what the code does instead`);
     if (typeof f.code !== "string" || !f.code.trim()) errors.push(`${at}.code must name the parent file and line that settles it`);
     if (f.carried_over !== undefined && typeof f.carried_over !== "boolean") errors.push(`${at}.carried_over must be true or false`);
+    if (f.section !== undefined && (typeof f.section !== "string" || !f.section.trim())) errors.push(`${at}.section must be the heading of the section that is wrong as a whole`);
+    if (f.found_by !== undefined && (!Number.isInteger(f.found_by) || f.found_by < 1)) errors.push(`${at}.found_by must be how many reviewers reported it`);
   });
+  if (doc.reviewers_per_batch !== undefined && (!Number.isInteger(doc.reviewers_per_batch) || doc.reviewers_per_batch < 1)) errors.push("reviewers_per_batch must be a whole number");
   return errors;
 }
 
@@ -66,6 +70,18 @@ export function auditCounts(findings) {
   const counts = { WRONG: 0, OVERSTATED: 0, UNPROVEN: 0 };
   for (const f of findings || []) if (counts[f.verdict] !== undefined) counts[f.verdict]++;
   return counts;
+}
+
+/**
+ * How much one reviewer finds, from an audit where two read every batch:
+ * the measure of what a single-reviewer audit leaves behind. Null otherwise.
+ */
+export function auditRecall(doc) {
+  if (!doc || doc.reviewers_per_batch !== 2 || !doc.findings?.length) return null;
+  const both = doc.findings.filter((f) => f.found_by >= 2).length;
+  const one = doc.findings.length - both;
+  // Each finding seen by both counts for both reviewers, one seen once for one of the two.
+  return { both, one, single_pct: Math.round(((2 * both + one) / (2 * doc.findings.length)) * 100) };
 }
 
 function cell(text, max = 180) {
@@ -95,9 +111,11 @@ function renderOne(doc, findings, part, parts, withTable) {
   } else {
     if (withTable) {
       out.push("| # | Where | Verdict | The page says | Code |", "|---|---|---|---|---|");
-      for (const f of findings) out.push(`| ${cell(f.id)} | \`${cell(f.page)}:${f.line}\` | ${f.verdict}${f.carried_over ? " (older text)" : ""} | ${cell(f.quote)} | \`${cell(f.code, 120)}\` |`);
+      for (const f of findings) out.push(`| ${cell(f.id)} | \`${cell(f.page)}:${f.line}\` | ${f.verdict}${f.carried_over ? " (older text)" : ""}${f.section ? " (whole section)" : ""} | ${cell(f.quote)} | \`${cell(f.code, 120)}\` |`);
       out.push("");
     }
+    const recall = auditRecall(doc);
+    if (recall) out.push(`Two reviewers read every batch: ${recall.both} finding(s) were reported by both and ${recall.one} by only one, so a single reviewer would have found about ${recall.single_pct}% of these.`, "");
     out.push(`The next \`/sync-docs\` run re-checks each finding against the code and corrects or cuts the sentence.${parts > 1 ? ` Part ${part} of ${parts}.` : ""}`, "");
   }
   out.push("<details><summary>Findings for the sync run (JSON)</summary>", "", "```json", fenceSafeJson({ ...doc, findings, part, parts }), "```", "", "</details>", "");
@@ -158,6 +176,71 @@ export function mergeAuditDocs(docs) {
     }
   }
   return [...byCommit.values()].map(({ part, parts, ...doc }) => doc);
+}
+
+const VERDICT_ORDER = { WRONG: 0, OVERSTATED: 1, UNPROVEN: 2 };
+const flat = (t) => String(t ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+
+/**
+ * Joins a second audit of a commit into the one already published, instead of
+ * replacing it. Three sessions once audited the same commit at the same time:
+ * the second overwrote the first and dropped a finding the first had. Each
+ * session verified its own findings, so the union is what the next run needs.
+ * A finding on the same page whose quote overlaps one already there is the
+ * same finding; the published one is kept.
+ */
+export function mergeAuditFindings(published, incoming) {
+  const findings = published.findings.map((f) => ({ ...f }));
+  let added = 0;
+  for (const f of incoming.findings) {
+    const q = flat(f.quote);
+    const twin = findings.find((g) => g.page === f.page && (flat(g.quote).includes(q) || q.includes(flat(g.quote))));
+    if (twin) continue;
+    findings.push({ ...f });
+    added++;
+  }
+  findings.sort(
+    (a, b) => VERDICT_ORDER[a.verdict] - VERDICT_ORDER[b.verdict] || Number(!!a.carried_over) - Number(!!b.carried_over) || a.page.localeCompare(b.page) || a.line - b.line,
+  );
+  findings.forEach((f, i) => (f.id = `A${i + 1}`));
+  const { part, parts, ...rest } = incoming;
+  return {
+    doc: { ...rest, lines_checked: Math.max(published.lines_checked || 0, incoming.lines_checked || 0), findings, merged_audits: (published.merged_audits || 1) + 1 },
+    added,
+    kept: published.findings.length,
+  };
+}
+
+/**
+ * Which sync commit the audit takes: the oldest one inside the age limit that
+ * carries no audit yet, so a day the audit could not run is caught up instead
+ * of skipped for good. `commits` are newest first, each { sha, date, pr };
+ * `audited` is the set of commit SHAs that already have an audit comment.
+ */
+export function pickAuditTarget(commits, audited, { now = Date.now(), maxAgeHours = 168 } = {}) {
+  const age = (c) => (now - Date.parse(c.date)) / 3600000;
+  const inWindow = commits.filter((c) => c.pr && age(c) <= maxAgeHours);
+  const open = inWindow.filter((c) => !audited.has(c.sha));
+  if (!open.length) {
+    const newest = commits[0];
+    const reason = !newest
+      ? 'no "Nightly docs: … (paperclip <pin>)" commit on origin/nightly'
+      : !inWindow.length
+        ? newest.pr
+          ? `the newest sync commit is ${Math.round(age(newest))} hours old (limit ${maxAgeHours})`
+          : "the newest sync commit names no pull request, so there is nowhere to publish findings"
+        : `every sync commit of the last ${Math.round(maxAgeHours / 24)} days carries an audit (newest: ${newest.sha.slice(0, 8)}, #${newest.pr})`;
+    return { commit: null, backlog: [], reason };
+  }
+  return { commit: open[open.length - 1], backlog: open.slice(0, -1).reverse() };
+}
+
+/** Sync commits old enough to have been audited that carry no audit: the audit did not run. */
+export function unauditedCommits(commits, audited, { now = Date.now(), dueHours = 18, maxAgeHours = 168 } = {}) {
+  return commits
+    .filter((c) => c.pr && !audited.has(c.sha))
+    .map((c) => ({ sha: c.sha, short: c.sha.slice(0, 8), pr: c.pr, age_hours: Math.round((now - Date.parse(c.date)) / 360000) / 10, subject: c.subject }))
+    .filter((c) => c.age_hours >= dueHours && c.age_hours <= maxAgeHours);
 }
 
 const sameCommit = (a, b) => !!a && !!b && (a.startsWith(b) || b.startsWith(a));

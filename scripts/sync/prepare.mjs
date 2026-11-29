@@ -274,13 +274,15 @@ function renderScreenshotsPending(shots, ctx) {
  */
 function pendingAuditFindings(args, state, warnings) {
   const applied = Array.isArray(state.audits_applied) ? state.audits_applied : [];
-  const none = { available: false, source: null, audits: [], findings: 0, next_audits_applied: applied };
+  const none = { available: false, source: null, audits: [], findings: 0, unaudited: [], next_audits_applied: applied };
   const cli = ["pending", "--json", ...(args.noFetch ? ["--no-fetch"] : []), ...args.auditFiles.flatMap((f) => ["--audit-file", f])];
   const r = sh(process.execPath, [join(SELF_DIR, "audit.mjs"), ...cli], { cwd: ROOT });
   try {
     const p = JSON.parse(r.out);
     for (const w of p.warnings || []) warnings.push(w);
-    return { available: p.available, source: p.source, audits: p.audits || [], findings: p.findings || 0, next_audits_applied: p.next_audits_applied || applied };
+    // `unaudited`: sync commits old enough to have been audited that carry no
+    // audit. Not a reason to stop a run, but never to be reported as "no findings".
+    return { available: p.available, source: p.source, audits: p.audits || [], findings: p.findings || 0, unaudited: p.unaudited || [], next_audits_applied: p.next_audits_applied || applied };
   } catch {
     warnings.push(`audit findings could not be read (exit ${r.status}): ${(r.err || r.out).split("\n")[0]}`);
     return none;
@@ -721,6 +723,9 @@ function finish(result, args, target) {
       out.push(`increment: ${i.range}, ${i.commits} commits, ${i.files} files (${i.non_test_files} non-test)`);
       for (const w of i.watchers) out.push(`  ${w.name} [${w.tier}]: ${w.file_count} files -> ${w.docs_paths.join(", ")}`);
       out.push(`  no watcher: ${i.unmatched_non_test.count} files`);
+    }
+    if (result.audit?.unaudited?.length) {
+      out.push(`audit: MISSING for ${result.audit.unaudited.map((u) => `#${u.pr} (${u.short}, ${Math.round(u.age_hours)}h old)`).join(", ")}: no audit was published, which is not the same as a clean one. Say so in the PR body and the summary`);
     }
     if (result.audit?.findings) {
       out.push(`audit: ${result.audit.findings} finding(s) to correct, from ${result.audit.audits.map((a) => `the audit of #${a.pr}`).join(", ")}`);

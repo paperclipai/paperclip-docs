@@ -23,7 +23,7 @@ After the release PR is squash-merged, `sync:realign` carries the release's corr
 | `stamp:` | `paperclip_version` frontmatter | Yes |
 | `state:` | `.sync-state.json` | No |
 
-A commit that mixes a removal of post-tag content with a correction cannot be ported safely and has to be untangled by hand later. Reviewers fix in place, so commit after every phase and every review round; when a reviewer reports a LEAK, remove it yourself in a separate `quarantine:` commit.
+A commit that mixes a removal of post-tag content with a correction cannot be ported safely and has to be untangled by hand later. Commit after every phase and after the fixes of every review round; when a reviewer reports a LEAK, remove it in a separate `quarantine:` commit.
 
 ## 1. Cut the branch
 
@@ -68,6 +68,15 @@ If the hook still refuses, do not work around it: prepare the one command for th
 - **Release-note gaps** (`fix:`). Read the release notes (`gh release view <tag> -R paperclipai/paperclip`). They are a checklist, not a source: for every user-visible item, confirm a page covers it, and write the missing ones from the tag's code.
 - **Lines `main` had and the branch lost** (`fix:`). `git diff origin/main...HEAD` showing deletions on pages this cycle did not mean to change is damage from an earlier merge. Restore what is true at the tag.
 
+- **Audit findings nobody applied** (`fix:`). The next-day audit publishes what it found in each nightly sync; the next nightly run corrects it. A release can start before that has happened.
+
+  ```sh
+  npm run --silent sync:audit -- pending
+  npm run --silent sync:audit -- coverage
+  ```
+
+  `pending` lists findings no run has applied. Apply every one on the release branch as `nightly.md` step 2 describes ("Audit findings"), checked against the tag, not the nightly pin; a finding about a sentence the branch does not have is settled. A release does not ship with a finding left standing. `coverage` lists the sync commits since the last release and which of them were never audited. Do not audit them here: section 4 reviews every line the release changes. Name them in the PR body under **Audit coverage**, so the approver knows which windows had no second opinion.
+
 ## 4. Review against the tag
 
 Run the loop in `review.md` over everything the release changes relative to `main`:
@@ -76,7 +85,7 @@ Run the loop in `review.md` over everything the release changes relative to `mai
 git diff origin/main...HEAD --stat -- docs
 ```
 
-This is a large diff (often 100+ pages), so it is many reviewers; the stop rule is the same. Commit each round as `fix: review round N`. A LEAK found in review goes in its own `quarantine:` commit.
+This is a large diff (often 100+ pages), so it is many reviewers a round; the loop is the same and ends the same way, when `review.mjs status --base origin/main` exits 0. Commit the fixes of each round as `fix: review round N`. A LEAK found in review goes in its own `quarantine:` commit.
 
 Be straight in the hand-off about where the loop ended. If round 4 still found defects, say so and say what was cut.
 
@@ -128,7 +137,7 @@ It needs the prerequisites in `scripts/screenshots/README.md` (a recent Node, th
 npm run --silent sync:gates -- --against <tag> --base origin/main
 ```
 
-Same rules as nightly: commit first, fix the page not the check, re-run until it exits 0. Prose changed to fix a gate goes through the closing check in `review.md` and is committed as `fix:`.
+Same rules as nightly: commit first, fix the page not the check, re-run until it exits 0. Prose changed to fix a gate fails the `review` gate until it has had its two reviewers (`review.md` → "After the loop"); commit it as `fix:`.
 
 `scripts/sync/check-tag-accuracy.mjs` still exists and may be run for a second opinion, but it is advisory: it only sees identifiers, and in every release so far its flags were name fragments in prose. The verify-edit gate above covers the same ground on added lines.
 
@@ -146,7 +155,8 @@ PR body, omitting empty sections:
 - **Release** — tag, tag SHA, where the branch was cut and why.
 - **What changed** — new pages, substantive rewrites.
 - `### ⚠ Post-tag content removed` — every quarantined page and section, with the reason it is not in the tag.
-- **Review** — rounds, defects fixed per round, where the loop stopped, claims cut.
+- **Review** — the output of `review.mjs status … --md` as it is, where the loop stopped, claims cut.
+- **Audit coverage** — pending findings applied here (per finding: corrected, cut, settled, not applied), and the sync commits in this release that were never audited.
 - **Merge of `main`** — conflict hunks and how each was resolved.
 - **Drift** — records against the tag.
 - **Screenshots** — recaptured, or stale count and why.
@@ -182,7 +192,7 @@ Approval is a message in the thread or an approving review on the PR. Then, with
    ```
 
    Expected: `200`, a non-zero count, and the tag just shipped. The changelog is the most reliable of the three. The built site is not committed, so a failed Cloudflare Pages deploy is invisible from the repo; it has silently not run before.
-5. **If production is stale after 15 minutes**, confirm `npm run docs:build` passes on `main`, then report `SYNC FAILED: release merged but not live` with the evidence and the manual command (`npx wrangler pages deploy .site --project-name paperclip-docs --branch main`). Do not report the release as shipped.
+5. **If production is stale after 15 minutes**, confirm `npm run docs:build` passes on `main`, then report `SYNC FAILED: release merged but not live` with the evidence and the manual commands (`npx wrangler pages deploy .site --project-name paperclip-docs --branch main`, then `node scripts/ping-indexnow.mjs`: a manual deploy does not tell search engines about the new sitemap, and the ping must never be run for a preview deploy). Do not report the release as shipped.
 6. **Clean up and report.** Delete the release branch locally and on the remote. The summary shows the URLs checked, the status codes, the changelog version read back, the realign report (ported, conflicts resolved, anything left), and the state of `nightly`.
 
 ## Large gaps
