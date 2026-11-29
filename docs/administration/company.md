@@ -143,15 +143,14 @@ If you do not have permission to manage members, Paperclip replaces the page bod
 
 ### Editing a member
 
-Clicking **Edit** opens a dialog with three controls:
+Clicking **Edit** opens the **Edit member** dialog with two controls:
 
-1. **Company role** — the same role list as above, plus "Unset".
+1. **Organization role** — the same role list as above, plus "Unset".
 2. **Membership status** — `Active`, `Pending`, or `Suspended`.
-3. **Grants** — a two-column grid of explicit permission grants. A read-only panel above the grid lists the grants the selected role provides implicitly. Checking a box here stores the grant explicitly on the member, so it persists even if the role later changes.
 
-The keys you will reach for most often are `agents:create`, `skills:create`, `environments:manage`, `users:invite`, `users:manage_permissions`, `tasks:assign`, `tasks:assign_scope`, `tasks:manage_active_checkouts`, `audit:view_agent_actions`, and `joins:approve`. Each box is labelled with a human name and its underlying key for reference. Two of these — `tasks:assign_scope` and `tasks:manage_active_checkouts` — are never part of a role's implicit grants, so the only way a member gets them is by checking the box here. `audit:view_agent_actions` comes with the Operator role only, so check it here to give it to anyone else. Give `tasks:retry` to an agent rather than a member: it lets that agent press **Retry** as you (see [Letting an agent press Retry](./roles-and-permissions.md#letting-an-agent-press-retry)). For the complete list of keys, what each one gates, and which roles include it by default, see [Roles & Permissions](./roles-and-permissions.md).
+The dialog has no permission grants. To give a member an explicit grant, such as `tasks:assign_scope` or `tasks:manage_active_checkouts`, use `member role-and-grants` on the CLI or `PATCH /api/companies/{companyId}/members/{memberId}/role-and-grants`. Give `tasks:retry` to an agent rather than a member: it lets that agent press **Retry** as you (see [Letting an agent press Retry](./roles-and-permissions.md#letting-an-agent-press-retry)). For the complete list of keys, what each one gates, and which roles include it by default, see [Roles & Permissions](./roles-and-permissions.md).
 
-Click **Save access** to persist the changes, or **Cancel** to close the dialog without saving.
+Click **Save member** to persist the changes, or **Cancel** to close the dialog without saving.
 
 ### Adding and removing members
 

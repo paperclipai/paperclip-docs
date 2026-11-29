@@ -38,8 +38,8 @@ A Copilot token represents one person's paid account, so a new connection starts
 
 ## Set up a Copilot agent
 
-1. Create or edit the agent. When you create one, you can pick **GitHub Copilot** directly in the new-agent dialog and skip to step 3. Otherwise choose **Paperclip Runner**.
-2. Set **Harness** to **ACP agents**, then set **ACP agent** to **GitHub Copilot**.
+1. Create or edit the agent. When you create one, pick the **GitHub Copilot** tile in the new-agent dialog and skip to step 3.
+2. In the agent form, set **Harness** to **GitHub Copilot**. Paperclip saves the agent on Paperclip Runner with the Copilot runtime for you, so there's no separate **ACP agent** list to fill in. The model is cleared, so you pick one in step 4.
 3. Choose your Copilot connection.
 4. Pick a **Model**. The list comes from your account, so you only see models you're allowed to use. Select **Refresh models** if you just changed plans.
 5. Save, then select **Test** to check the setup before assigning work.
@@ -111,7 +111,7 @@ Usage is attributed to **GitHub**. Copilot reports AI units and model multiplier
 
 ## Copilot and the Paperclip Runner switch
 
-Like Codex and ACP Claude, Copilot agents run even when the **Paperclip Runner** experimental switch is off. Turning the switch off hides **Paperclip Runner** as a choice in the agent form, but the new-agent dialog still offers **GitHub Copilot**, and your existing Copilot agents keep running. See [Experimental features](../experimental/overview.md).
+Like Codex and ACP Claude, Copilot agents run even when the **Paperclip Runner** experimental switch is off. Turning the switch off hides **Paperclip Runner** as a choice in the agent form, but **GitHub Copilot** stays in both the form's **Harness** list and the new-agent dialog, and your existing Copilot agents keep running. Copilot leaves those lists when the **Paperclip Runner** adapter itself is disabled on your instance, or, on Paperclip Cloud, when your deployment doesn't offer Copilot. See [Experimental features](../experimental/overview.md).
 
 ## Try it
 

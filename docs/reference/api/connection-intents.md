@@ -133,7 +133,7 @@ An agent with no access yet can send a request without `toolNames` on a catalog 
 
 An agent doesn't have to ask for GitHub. When a run fails or succeeds (not when it's cancelled or times out) after `git` or `gh` failed to authenticate against `github.com`, such as cloning a private repository, pushing, or running `gh` while signed out, or after the task's workspace clone failed for that reason, Paperclip opens a `github` connection request for the agent. It's the same card, addressed to the run's responsible person, and the run's liveness reads **Waiting for GitHub connection** with *"Complete the connection request to continue this task"*.
 
-For a command, Paperclip only counts one that failed with a recognisable GitHub sign-in error, such as *"could not read Username"* or *"Authentication failed"* for a `github.com` remote, or `gh` saying you're not logged in. A command that exited `0`, or one against another host, doesn't count, and if a later command in the same run reaches GitHub with access, such as a push or a signed-in `gh` call, no card is opened. It also skips the card when:
+For a command, Paperclip only counts one that failed with a recognisable GitHub sign-in error, such as *"could not read Username"* or *"Authentication failed"* for a `github.com` remote, or `gh` saying you're not logged in. A command that exited `0` doesn't count, and neither does a `git` command whose sign-in error names a host other than `github.com`, and if a later command in the same run reaches GitHub with access, such as a push or a signed-in `gh` call, no card is opened. It also skips the card when:
 
 - the run had no responsible person, or wasn't the task's latest run;
 - the run's GitHub authentication mode was `host`;

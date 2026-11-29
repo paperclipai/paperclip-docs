@@ -7,11 +7,11 @@ seo_description: Configure Paperclip Runner for native agent sessions. Choose a 
 
 Use `paperclip_runner` when you want Paperclip's native run lifecycle, durable session recovery, and built-in task tools. You select the provider separately from the adapter, then configure model access and the execution environment.
 
-Paperclip Runner is experimental. Native Codex, native OpenCode, **ACP agents → Claude**, **ACP agents → Pi**, **ACP agents → GitHub Copilot**, and **ACP agents → Google Antigravity** are the exceptions to the rollout switch. Copilot agents keep running when the switch is off. **Grok Build** is a partial exception: you can create and save a Grok Build agent on the Runner with the switch off, but its runs still need the switch. First-run setup offers only Claude and Codex; you add Copilot agents afterwards. New Codex, Claude, OpenCode, and Pi agents also use the Runner by default on supported machines (see [New Codex and Claude agents use the Runner](#new-codex-and-claude-agents-use-the-runner)). OpenAI Dot has its own switch instead (see [Experimental external providers](#experimental-external-providers)). Every other provider needs the `enableNativeRunner` setting, which is **on by default for self-hosted instances** and **off by default for Cloud-managed instances**. Deployment settings can override those defaults. Turning the setting on doesn't convert your existing agents. Saved agents keep the runner they were created with.
+Paperclip Runner is experimental. Native Codex, native OpenCode, **ACP agents → Claude**, **ACP agents → Pi**, **GitHub Copilot**, and **Google Antigravity** are the exceptions to the rollout switch. Copilot and Antigravity agents keep running when the switch is off. **Grok Build** is a partial exception: you can create and save a Grok Build agent on the Runner with the switch off, but its runs still need the switch. First-run setup offers only Claude and Codex; you add Copilot agents afterwards. New Codex, Claude, OpenCode, and Pi agents also use the Runner by default on supported machines (see [New Codex and Claude agents use the Runner](#new-codex-and-claude-agents-use-the-runner)). OpenAI Dot has its own switch instead (see [Experimental external providers](#experimental-external-providers)). Every other provider needs the `enableNativeRunner` setting, which is **on by default for self-hosted instances** and **off by default for Cloud-managed instances**. Deployment settings can override those defaults. Turning the setting on doesn't convert your existing agents. Saved agents keep the runner they were created with.
 
 ## Before you start
 
-- For providers other than Codex, OpenCode, ACP Claude, ACP Pi, ACP GitHub Copilot, and OpenAI Dot, an instance with **Paperclip Runner** enabled under **Settings → Experimental**.
+- For providers other than Codex, OpenCode, ACP Claude, ACP Pi, GitHub Copilot, Google Antigravity, and OpenAI Dot, an instance with **Paperclip Runner** enabled under **Settings → Experimental**.
 - An active agent and a task in standard, planning, or ask work mode. Runner agents only work on a task: a wakeup with no task, such as `POST /api/agents/{agentId}/wakeup` without an `issueId`, is skipped and answers `202` with `reason: "task_required"` and *"Paperclip Runner requires a task to run. Assign or open a task for this agent instead of starting a standalone heartbeat."*
 - A prepared execution environment and compatible model credential.
 - The pinned runtime required by the selected provider.
@@ -138,12 +138,15 @@ Pi also needs its pinned runtime installed on the execution host before it can r
 | **ACP agents → Claude** (`acpx`, `claude`) | Qualified Claude ACP runtime — Claude Agent SDK `0.3.328`, which runs Claude Code `2.1.328`. Configure a Claude-compatible AI connection. |
 | **Grok Build** (`acpx`, `grok`) | Qualified Grok Build runtime. See [Grok setup](grok-local.md#grok-build-on-paperclip-runner). |
 | **ACP agents → Cursor** (`acpx`, `cursor`) | Pinned Cursor runtime with an explicit model and Agent, Plan, or Ask mode. See [Cursor setup](cursor-local.md#cursor-on-paperclip-runner). |
-| **ACP agents → GitHub Copilot** (`acpx`, `copilot`) | Qualified Copilot runtime, pinned to Copilot CLI `1.0.88` and installed with Paperclip's packages on macOS and Linux x64. Connect a Copilot token through **Connectors → GitHub Copilot** and pick an explicit model. See [GitHub Copilot](../../connectors/github-copilot.md). |
+| **GitHub Copilot** (`acpx`, `copilot`) | Qualified Copilot runtime, pinned to Copilot CLI `1.0.88` and installed with Paperclip's packages on macOS and Linux x64. Connect a Copilot token through **Plugins → GitHub Copilot** and pick an explicit model. See [GitHub Copilot](../../connectors/github-copilot.md). |
+| **Google Antigravity** (`acpx`, `antigravity`) | Qualified Google Antigravity runtime, pinned to `1.5.2`, on macOS ARM64, Linux x64, and Linux ARM64 hosts and in Linux x64 cloud environments. Install it on the host with `paperclipai runtime setup antigravity`, connect a Google account or a Gemini API key, and pick an exact model. See [Google Antigravity on Paperclip Runner](#google-antigravity-on-paperclip-runner). |
 | **ACP agents → Kimi Code** (`acpx`, `kimi`) | Qualified Kimi Code runtime, pinned to `@moonshot-ai/kimi-code` `2.3.3`, on macOS ARM64 and Linux x64. Install it with `paperclipai runtime setup kimi`, bind a company secret as `KIMI_API_KEY`, and type an exact model ID. See [Kimi Code on Paperclip Runner](#kimi-code-on-paperclip-runner). |
 | **ACP agents → Pi** (`acpx`, `pi`) | Qualified Pi 1.0 runtime. Enter an explicit `provider/model` ID; Pi uses the company credentials bound to the agent's environment, such as `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `GEMINI_API_KEY`. See [Pi on Paperclip Runner](#pi-on-paperclip-runner). |
 | **Cursor Cloud (experimental)** (`cursor_cloud`) | Cursor hosts the model and commands in its own cloud environment, so there's no Paperclip computer to choose. Needs an exact model, a `CURSOR_API_KEY`, and a GitHub repository or named Cursor cloud environment. See [Cursor Cloud on Paperclip Runner](#cursor-cloud-on-paperclip-runner-experimental). |
 | **Claude Managed** (`claude_managed`) | A company-qualified managed-agent profile, retention acknowledgement, and session spend ceiling. |
 | **AWS AgentCore** (`aws_agentcore`) | A company-qualified remote-agent profile, retention acknowledgement, and estimated session spend ceiling. |
+
+**GitHub Copilot** and **Google Antigravity** are their own choices in the agent form's **Harness** list. When the **Paperclip Runner** experimental switch is on, **Paperclip Runner** is listed there too. Picking one saves `adapterType: "paperclip_runner"` with `provider: "acpx"`, `acpxAgent` set to `copilot` or `antigravity`, and `lifecycleMode: "per_turn"`, and clears the model so you choose a new one. The Runner's own **Harness** and **ACP agent** lists are hidden while either is selected. Both appear only when the Copilot or Antigravity profile is qualified (both are at this release) and the **Paperclip Runner** adapter isn't disabled on your instance. On Paperclip Cloud, they also have to be among the harnesses your deployment offers. They don't need the **Paperclip Runner** experimental switch. With the switch on, you can also reach the same setup through **Paperclip Runner** → **ACP agents**; once saved, the form shows the agent's **Harness** as **GitHub Copilot** or **Google Antigravity**.
 
 Copilot needs a specific model from your account's model list. If the model is empty, `auto`, or `default`, saving fails with *"Select an available Copilot model before saving."* **Grok Build** is also its own choice in the **Harness** list. It saves the `acpx` provider with `acpxAgent: "grok"`, the same as picking **Grok Build** from the **ACP agent** list, and the **ACP agent** list is hidden while it's selected. Selecting an arbitrary executable does not create a qualified profile. Historical ACP Codex settings normalize to the native Codex provider when saved.
 
@@ -152,8 +155,8 @@ Managed providers need operator-prepared profiles; they are not configured by pa
 ## Configure an agent
 
 1. Create or edit the agent and choose **Paperclip Runner**.
-2. Select **Harness**. For **ACP agents**, select the **ACP agent** too. When you pick a harness such as Claude or Pi directly in the agent form, that choice already sets the Runner profile, so there's no separate **ACP agent** selector to fill in.
-3. Select a model. When you edit a saved agent, choose a compatible **Connection** for Codex, OpenCode, Claude, Grok, Pi, or GitHub Copilot; Cursor, Cursor Cloud, and Kimi Code use their secret-backed credential environment instead.
+2. Select **Harness**. For **ACP agents**, select the **ACP agent** too. When you pick a harness such as Claude, Pi, GitHub Copilot, or Google Antigravity directly in the agent form, that choice already sets the Runner profile, so there's no separate **ACP agent** selector to fill in.
+3. Select a model. When you edit a saved agent, choose a compatible **Connection** for Codex, OpenCode, Claude, Grok, Pi, GitHub Copilot, or Google Antigravity; Cursor, Cursor Cloud, and Kimi Code use their secret-backed credential environment instead.
 4. Choose the execution environment and review permissions. Cursor Cloud skips this step: Cursor hosts the execution environment, and the form doesn't show an environment picker.
 5. Save and use **Test Environment** before assigning work.
 
@@ -213,7 +216,7 @@ For Claude, the Runner loads three task tools up front — `set_task_title`, `pa
 
 A Runner agent reports how its task ended with `paperclip_finish` or `paperclip_block`, and Paperclip sets the task status from that report. While the run holds the task, the agent's own status change through `PATCH /api/issues/{id}` is refused with `409 native_run_status_reported_by_finish`. If your custom instructions or skills tell Runner agents to PATCH their own status, switch them to the finish tools.
 
-When a Runner agent reports the task blocked and names another agent as the unblock owner, Paperclip can hand the task to that agent and wake it. The reporting agent has to be the current assignee, the task can't be a chat conversation or tied to an external chat channel, and the named agent has to be one the run may assign the task to. If the handoff isn't allowed when the agent reports, the report is refused with the reason so the agent can name someone else. If it stops being allowed before the run finishes, the block goes to the board instead. See [What agents are allowed to name](../../guides/day-to-day/blocked-inbox.md#what-agents-are-allowed-to-name).
+When a Runner agent reports the task blocked and names another agent as the unblock owner, Paperclip can hand the task to that agent and wake it. The reporting agent has to be the current assignee, the task can't be a chat conversation or tied to an external chat channel, and the named agent has to be one the run may assign the task to. When the agent reports, Paperclip checks the task and the named agent, and if either rules the handoff out, the report is refused with the reason so the agent can name someone else. Whether the reporting agent is still the assignee is checked when the run finishes. If any condition fails at that point, the block goes to the board instead. See [What agents are allowed to name](../../guides/day-to-day/blocked-inbox.md#what-agents-are-allowed-to-name).
 
 Runner agents can also manage their own task workspace. `get_workspace` shows the current folder, any pending selection, and what the agent can prepare. `list_workspaces` lists the existing folders it may use, and `list_project_repositories` lists its repository choices. `select_workspace` and `prepare_repository` only request a change: Paperclip validates and prepares it, and a different workspace applies at the task's next normal start rather than interrupting the current run. Grok Bot and Muse agents don't get `get_workspace`, `list_workspaces`, `select_workspace`, or `prepare_repository`.
 
@@ -264,7 +267,7 @@ A new Pi agent lands here automatically on a supported machine. You can also pic
 
 ### Kimi Code on Paperclip Runner
 
-Kimi Code runs through the pinned Kimi Code runtime (`acpx`, `kimi`). Unlike the Google Antigravity preview, it's a qualified provider: there's no operator authorization to set up. It works like the other experimental providers, so your instance needs **Paperclip Runner** turned on under **Settings → Experimental**. The supported execution targets are macOS ARM64 and Linux x64.
+Kimi Code runs through the pinned Kimi Code runtime (`acpx`, `kimi`). It's a qualified provider, so there's no operator authorization to set up. Unlike GitHub Copilot and Google Antigravity, it works like the other experimental providers, so your instance needs **Paperclip Runner** turned on under **Settings → Experimental**. The supported execution targets are macOS ARM64 and Linux x64.
 
 **Install the runtime.** On the machine where the agent runs, use [`paperclipai runtime setup kimi`](../cli/runtime.md#set-up-kimi-code). For a remote Linux x64 machine, install the provider pack from the same Paperclip release at `/opt/paperclip-runner/provider-pack` or `$HOME/.local/share/paperclip-runner/provider-pack`.
 
@@ -305,7 +308,7 @@ This is a different thing from two similarly named options. **ACP agents → Cur
 - **Self-hosted, new agent.** The **Cursor Cloud** tile creates a direct `cursor_cloud` agent, and there's no **Runner** setting to change that. To start on the Runner, use the API or CLI as shown below.
 - **Paperclip Cloud, new agent.** The **Cursor Cloud** tile appears only when **Paperclip Runner** is on, and it always creates a Runner agent.
 - **Managed Environment Only.** When both **Managed Environment Only** and **Paperclip Runner** are on, a new **Cursor Cloud** setup uses the Runner by default, with no computer. It runs through Cursor's API, so your managed-environment rule stays in place for every other agent.
-- **An agent already on the Runner.** Setting **Harness** to **Cursor Cloud** in its settings moves the agent to the direct adapter, and the form has no **Runner** setting to bring it back, so the API is the direct way back. A Claude Managed or AWS AgentCore agent, or an ACP agent running Cursor, GitHub Copilot, or Kimi Code, also has a second **Harness** list where you can pick **Cursor Cloud (experimental)** and stay on the Runner.
+- **An agent already on the Runner.** Setting **Harness** to **Cursor Cloud** in its settings moves the agent to the direct adapter, and the form has no **Runner** setting to bring it back, so the API is the direct way back. A Claude Managed or AWS AgentCore agent, or an ACP agent running Cursor or Kimi Code, also has a second **Harness** list where you can pick **Cursor Cloud (experimental)** and stay on the Runner.
 
 From the API or CLI, send `adapterType: "cursor_cloud"` with `runner: "paperclip"`. The agent is saved as `paperclip_runner` with `provider: "cursor_cloud"`.
 
@@ -357,22 +360,34 @@ A passing test proves the key and the connection, not a full run. Your first rea
 
 **Agents already on the direct adapter.** Saved `cursor_cloud` agents keep their runtime, settings, and history, and Paperclip doesn't convert them or offer an upgrade notice. To move one, send `runner: "paperclip"` to `PATCH /api/agents/{agentId}`, with an exact model in its adapter config. Remove `promptTemplate` and `bootstrapPromptTemplate` first, or the save fails with `agent_runner_config_incompatible`. Move any other environment variables into your Cursor Cloud environment too. The Runner only supports the `cloud` environment type, so a `pool` or `machine` target has to stay on the direct adapter.
 
-### Google Antigravity on Paperclip Runner (preview)
+### Google Antigravity on Paperclip Runner
 
-> **Note:** Google Antigravity is an operator-gated preview, not a generally available provider. It runs only on a macOS ARM64 Paperclip host, and only for a company the instance operator has authorized.
+Want an agent that runs on Google Antigravity? Antigravity is a qualified Runner provider. It runs through the pinned Google Antigravity ACP runtime (`acpx`, `antigravity`, version `1.5.2`). There's no operator authorization to set up, and you can save and run an Antigravity agent with the **Paperclip Runner** experimental switch off.
 
-Antigravity runs through the pinned Google Antigravity ACP runtime (`acpx`, `antigravity`). Everyone with Paperclip Runner sees a **Google Antigravity** tile when adding an agent. Until your company is authorized, choosing it shows *"Google Antigravity is not available yet."* You can connect a Google account and look at the settings, but the agent can't finish setup or run tasks. Saving or running it fails with *"Google Antigravity is awaiting native Runner acceptance. Its profile is not enabled for production runs."*
+**Where it runs.** Pick the environment first, because it decides what you need to prepare:
 
-**For operators.** Two steps turn the preview on for one company:
+- **On the Paperclip host.** The host has to be macOS ARM64, Linux x64, or Linux ARM64. Install the runtime there with [`paperclipai runtime setup antigravity`](../cli/runtime.md#set-up-google-antigravity), as the OS user that runs Paperclip.
+- **In a cloud environment.** A sandbox or SSH environment has to be Linux x64, and its image has to carry the current Antigravity runtime. **Test** checks this for you.
 
-1. Install the runtime on the Paperclip host with [`paperclipai runtime setup antigravity`](../cli/runtime.md#set-up-google-antigravity).
-2. Start the Paperclip server with a candidate authorization in `PAPERCLIP_ACPX_CANDIDATE_ADMISSION`. It names one company and one exact model, is tied to the pinned runtime, and expires within 24 hours. Agent and task configuration can't set it.
+**Add the agent.** In the new-agent dialog, choose the **Google Antigravity** tile. To switch an existing agent, open its settings and set **Harness** to **Google Antigravity**. The tile and the **Harness** choice appear when the **Paperclip Runner** adapter is enabled on your instance. On Paperclip Cloud, Antigravity also has to be one of the harnesses your deployment offers.
 
-Once that's in place, the adapter list includes `candidateHarnesses` on the `paperclip_runner` entry when you pass `companyId` and the target is the local Paperclip host. Setup shows *"Google Antigravity candidate is enabled for testing on this instance."* and fills in the authorized model. The general **Paperclip Runner** experimental setting isn't needed. If the authorization expires or names a different model, saving fails with *"This Google Antigravity candidate requires the exact enabled model and a current operator authorization."*
+**Connect a Google account.** In the connect step, sign in with your Google account through the **Antigravity** tile, or connect a Gemini API key instead. Sign-in is offered when your instance supports Google sign-in for it, or when the agent uses the Paperclip host and that host allows local sign-in; otherwise use an API key. To sign in:
 
-**Connect a Google account.** In the **Connect a model** step, choose the **Google** tile, click **Sign in to Google**, finish signing in in the Google browser window, then return to Paperclip and click **Connect**. Sign-in runs on the Paperclip host, so it's only offered when the agent uses the local environment, not a sandbox or other remote one. If you've already saved your own default Google account, setup reuses it. A signed-in account lets Paperclip list that account's models; with a Gemini API key, type the exact model ID instead. Model discovery and Test only run on the Paperclip host, not in a remote environment.
+1. Click **Sign in to Antigravity**.
+2. Finish signing in in the Antigravity browser window, then return to Paperclip.
+3. If setup shows an **Antigravity redirect URL** box and your browser ends on a `127.0.0.1` page that won't load, copy the full URL from the address bar, paste it into **Antigravity redirect URL**, and click **Submit redirect URL**. On some instances this paste step is always required.
+4. When Paperclip shows that Antigravity is signed in, click **Connect**.
 
-In setup, **Run test** checks the selected account and exact model without sending a prompt. A pass reads *"The Google Antigravity candidate verified the selected account and exact model. No model prompt was sent."* If the local runtime check fails, Test reports *"Paperclip could not complete the local Google Antigravity installation check."*, and the operator needs to repair the runtime.
+If you've already saved a Google account, setup offers to reuse it.
+
+**Pick a model.** Antigravity needs an exact model ID. With a signed-in account, Paperclip lists that account's models; with an API key, you pick from a built-in list. You can also type a model ID. An empty model, `auto`, or `default` is refused with *"Choose or enter an exact Google Antigravity model ID."* If the host doesn't have the current runtime, account models can't load, and you see *"This server does not have the current Google Antigravity runtime, so Google account models cannot load. Use a Google API key instead, or update Paperclip on this server."*
+
+**Test it.** **Test** never sends a prompt.
+
+- **On the Paperclip host**, it checks the selected connection and exact model. If the runtime is missing or damaged, you see *"Paperclip could not complete the local Google Antigravity installation check."* Ask your instance operator to repair the runtime.
+- **In a cloud environment**, it checks that the environment has the verified runtime, and Google checks your sign-in or API key and the model on the agent's first run. If the runtime is missing, Test reports *"This cloud environment does not have the current Google Antigravity runtime. Use the current Paperclip runner image for this environment."* On a machine that isn't Linux x64, it reports *"Google Antigravity needs a Linux x64 cloud environment."*
+
+Antigravity agents run one turn at a time. For how that interacts with warm environments, see [Sessions and task modes](#sessions-and-task-modes).
 
 ### Keep working in your own provider home
 

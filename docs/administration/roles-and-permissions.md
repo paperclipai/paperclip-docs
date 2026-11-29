@@ -85,11 +85,11 @@ Two of the keys come in matched pairs — a *direct* key that applies a change i
 
 ### About the explicit-only keys
 
-Seven keys never appear in a role's defaults, so a member only receives them through an explicit grant — from the member editor, or `member role-and-grants` on the CLI. The exception is `tasks:retry`, which you grant to an agent instead:
+Seven keys never appear in a role's defaults, so a member only receives them through an explicit grant, set with `member role-and-grants` on the CLI. The **Edit member** dialog changes only the role and the membership status. The exception is `tasks:retry`, which you grant to an agent instead:
 
 - **`agents:read`** is the read-only way to look at how an agent is set up. See [Reading agent configuration](#reading-agent-configuration).
 - **`agents:suggest-changes`** and **`skills:suggest-changes`** — the review-gated proposal keys described just above. Grant them to an agent you want proposing improvements without direct write access.
-- **`tasks:assign_scope`** is how you let someone delegate *within their lane* without giving them company-wide assignment power. When a member has `tasks:assign_scope` but not `tasks:assign`, Paperclip evaluates the grant against the scope attached to it and allows the assignment only if the target falls inside that scope. Set the scope in the grant payload (via the member editor's grant, or `member role-and-grants` on the CLI).
+- **`tasks:assign_scope`** is how you let someone delegate *within their lane* without giving them company-wide assignment power. When a member has `tasks:assign_scope` but not `tasks:assign`, Paperclip evaluates the grant against the scope attached to it and allows the assignment only if the target falls inside that scope. Set the scope in the grant payload (with `member role-and-grants` on the CLI).
 - **`tasks:manage_active_checkouts`** is an escape hatch. Normally an issue that an agent has checked out is off-limits to others until it's released; this grant lets the holder reassign or clear that active checkout — handy when an agent has stalled mid-task.
 - **`tasks:retry`** lets an agent retry a stopped task for you. See [Letting an agent press Retry](#letting-an-agent-press-retry).
 - **`inbox:manage`** governs *cross-user* inbox access. It matters most for agents: an agent may act on the inbox of the user it is responsible for without holding this key at all, but the moment it needs to touch someone else's inbox, Paperclip looks for an `inbox:manage` grant — and then checks that the grant's scope actually covers the user being acted on. Grant it, scoped, to an agent you want triaging inboxes beyond its own responsible user.

@@ -1,44 +1,34 @@
 # Pending — nightly sync
 
-- **Window:** `10cd186a..85ad16b4`, 87 commits, pinned at `85ad16b4` (2026-11-26T05:22:45+00:00), 48h quarantine. Base release `v2026.1117.0`.
+- **Window:** `85ad16b4..635ed5a3`, 10 commits, pinned at `635ed5a3` (2026-11-27T07:08:10+00:00), 48h quarantine. Base release `v2026.1117.0`.
 - **Merge of `main`:** nothing to merge.
-- **Review:** round 1 (5 reviewers, 203 lines): 3 WRONG, 12 OVERSTATED fixed. Round 2 (5 reviewers, regrouped, 204 lines): 5 WRONG, 6 OVERSTATED fixed. Round 3 (2 reviewers, 9 pages, 89 lines): 1 WRONG, 3 OVERSTATED fixed. Round 4 (1 reviewer, 3 pages, 42 lines): 2 OVERSTATED, 1 COPIED fixed. Closing check (3 statements): all OK. 0 claims cut.
-- **Drift:** 1 (`source: snapshot`, no warnings): permission key `tasks:retry` undocumented. Added to `roles-and-permissions.md`, `company.md` and `api/agents.md`.
+- **Review:** round 1 (3 reviewers, 139 lines): 5 WRONG, 4 OVERSTATED fixed. Round 2 (3 reviewers, regrouped, 141 lines): 3 WRONG, 10 OVERSTATED, 1 COPIED fixed. Round 3 (2 reviewers, 8 pages, 98 lines): 1 WRONG, 3 OVERSTATED fixed. Round 4 (1 reviewer, 4 pages, 35 lines): 2 WRONG, 3 OVERSTATED fixed. Closing check (5 statements): 2 OK, 3 OVERSTATED, corrected from the code or cut. 3 claims cut.
+- **Drift:** 0 (`source: snapshot`, no warnings).
 
-## Applied this run (`10cd186a..85ad16b4`)
-- **Agent Retry grant** (#22988): new `tasks:retry` key and how an agent retries a task as the board user who granted it: `administration/roles-and-permissions.md` (key table, count now 23 / seven explicit-only, "Letting an agent press Retry"), `administration/company.md`, `api/agents.md`, `api/issues.md`.
-- **Filter tasks by when they were updated** (#22965): `day-to-day/issues.md` (Updated filter), `api/issues.md` (`updatedSince`, `updatedBefore`).
-- **Needs you opens on All assignees and keeps its filters** (#22964): `experimental/coordinator-workspace.md`.
-- **Agents message each other in a person's chats** (#22961), **agent names in a task transcript open the chat** (#23004): `experimental/agent-chat.md`, `experimental/task-chat.md`, `api/issues.md`.
-- **Runner blocker hand-off to another agent** (#22962): `day-to-day/blocked-inbox.md`, `adapters/paperclip-runner.md`.
-- **GitHub review bots and the AWS connector leave Experimental** (#22996, #22994): toggle notes and "missing from Connectors" rows removed, the AWS Role ARN comes back from the agent: `connectors.md`, `connectors/aws.md`, `github-setup.md`, `github-review-bot-setup.md`, `understanding-github-review-bots.md`, `slack.md`, `experimental/overview.md`, `experimental/connections-apps.md`, `administration/settings.md`.
-- **GitHub writes outside the App's installations** (#22978) and **an automatic GitHub connection request after a `git`/`gh` sign-in failure** (#22954): `connectors/github.md`, `verify-and-troubleshoot.md`, `how-to/connect-agent-to-github.md`, `api/connection-intents.md`, `api/tool-gateway.md`.
-- **Slack agent tools use Slack's user OAuth flow; OAuth errors shown in setup** (#22976): `connectors/slack.md`, `verify-and-troubleshoot.md`.
-- **Google access ends** (#22937): reconnect state and cleared run answer copies: `connectors/google-workspace.md`, `reauthorize-and-disconnect.md`, `verify-and-troubleshoot.md`.
-- **Connection installs bind non-plugin connections** (#22967): `api/tool-gateway.md`, `plugins/sdk.md`.
-- **Secret name guardrails, collision recovery, API-access note** (#22982): `guides/org/agents.md`, `api/secrets.md`, `how-to/rotate-provider-api-key.md`.
-- **Experimental harness picker removed from the new agent dialog** (#22919), **Grok Build defaults to the Runner**: `guides/org/agents.md`, `org/agent-adapters.md`.
-- **Projectless isolated tasks run without a repo** (#22972): `projects-workflow/workspaces.md`, `projects-workflow/projects.md`.
-- **Reactions on artifact comments** (#22989): `day-to-day/artifacts.md`, `api/issues.md`, `api/cases.md`.
-- **Daytona disk default 20 GiB** (#22981): `adapters/sandbox-providers.md`.
-- **Runner fixes** (#23007 fresh session after a lost plugin checkpoint, #22935 per-turn-only harnesses stay per-turn, #22973 a Runner wakeup with no task is skipped): `how-to/debug-stuck-heartbeat.md`, `adapters/paperclip-runner.md`, `api/agents.md`.
-- **Hermes gateway recovery** (#22969): `adapters/hermes-gateway.md`.
-- **OpenAI Dot event subscription renewal** (#22975): `experimental/external-agents.md`.
-- **Corrections outside the window:** `api/responsibilities.md`: the `403` *Dashboard access requires the authorizing user* is for a Muse agent run directed by someone other than the person who connected it (`server/src/routes/responsibility-owner.ts:12`). `experimental/coordinator-workspace.md`: the Inbox default view. `experimental/task-chat.md`: an agent's name on a task opens your chat with it. `experimental/overview.md`: GitHub isn't governed by Chat connectors. `org/agent-adapters.md`: Grok Build goes on the Runner by default (`server/src/services/agent-runner-selection.ts:76`). `adapters/paperclip-runner.md`: Grok Build is its own **Harness** choice (follow-up of 2026-11-26), Grok Build saves without the Runner switch but its runs need it, ACP Google Antigravity is exempt from the switch at the pin (`server/src/services/native-runtime/runtime-mode.ts:134`), and the per-turn-only exception list. `deploy/environment-variables.md`: rows for `PAPERCLIP_RUNNER_REMOTE_BINARY_PATH` and `PAPERCLIP_RUNNER_REMOTE_PROVIDER_PACK_PATH` (follow-up of 2026-11-18). `how-to/debug-stuck-heartbeat.md`: the disk-full run text and the **Workspace storage unavailable** notice (follow-up of 2026-11-23).
-- **Audit corrections (audit of #215):** 11 findings: 11 corrected, 0 cut, 0 already settled, 0 not applied.
-  - `guides/org/agents.md`: the reply sentence is in the note with the reply box, not the **Pool exhausted** banner.
-  - `api/issues.md`: `accept`/`reject` cover `suggest_tasks` (chosen subset in `selectedClientKeys`), `respond` only `ask_user_questions`.
-  - `api/agents.md`: a usage hold whose account can't be resolved counts limits on any active connected account.
-  - `api/attention.md`: `waitingCount` counts groups once and ignores date and queue filters.
-  - `api/attention.md`: usage-limit cards in the pool can't be claimed.
-  - `api/attention.md`: `attempts` counts up to this card's run.
-  - `api/attention.md`: views follow a group's lead.
-  - `api/attention.md`: `unassigned` claims are limited to `issue_thread_interaction` cards.
-  - `api/issues.md`: check-now on a waiting retry can leave it scheduled (`outcome: "waiting"`).
-  - `api/issues.md`: the `409` covers only the nothing-waiting and task-changed cases.
-  - `guides/org/agents.md`: restore replaces the recorded settings and leaves permissions as they are.
+## Applied this run (`85ad16b4..635ed5a3`)
+- **GitHub Copilot and Google Antigravity as their own Harness choices** (#23042): the agent form lists both directly and hides the Runner's own Harness / ACP agent fields for them: `connectors/github-copilot.md`, `org/agent-adapters.md`, `adapters/paperclip-runner.md`, `adapters/overview.md`, `experimental/overview.md`.
+- **Google Antigravity is a qualified Runner provider** (deferred from earlier windows: #22939 and the Antigravity commits #22591–#23012): the "preview" section of `adapters/paperclip-runner.md` rewritten (no operator authorization, sign-in, model, Test, targets), the Kimi section's comparison, and `cli/runtime.md` (runtime `1.5.2`, macOS ARM64 / Linux x64 / Linux ARM64, `antigravity-cli`).
+- **Connectors became the Plugins marketplace; the connection page moved to the Plugins design** (#23029; deferred from earlier windows: #22869, #23005, setup screens #22793, #22795, #22877, #22715, #22790): sidebar **Plugins**, marketplace shelves and categories, plugin pages, account rows with **Settings** / **Reconnect** / **Finish setup**, the **Reviews** page, and **Permissions** / **Review** tabs on a connection's page: `connectors.md`, `first-connector.md`, `review-requests.md`, `action-permissions.md`, `reauthorize-and-disconnect.md`, and the **Plugins** label on `verify-and-troubleshoot.md`, `github.md`, `slack.md`, `access-model.md`, `administration/plugins.md`, `plugins/sdk.md`.
+- **Corrections outside the window:** `reauthorize-and-disconnect.md`: no **Pause connection**, **Replace the stored credential** or generic revoke control on the connection page; pausing goes through `PATCH /api/tool-connections/{connectionId}`, a new key goes into the **This app needs reconnecting** card, **Revoke identity** is offered in the UI for model-provider accounts (`ui/src/pages/apps/app-detail/AdvancedPanel.tsx:225`, `server/src/routes/tool-access.ts:2483`). A pasted key is saved and then checked, not checked first (`server/src/services/tool-access.ts:4046`). `first-connector.md`: the catalog opens on **All** with **Search plugins** (`ui/src/pages/apps/CatalogSourceFilters.tsx:3`). `connectors.md`: tiles start setup from **+** (`ui/src/pages/apps/PluginMarketplace.tsx:96`). `review-requests.md`: no **Needs attention** flag for pending requests. `adapters/paperclip-runner.md`: Copilot no longer gets the Runner's second Harness list (`ui/src/components/AgentConfigForm.tsx:1286`); Copilot tokens are connected under **Plugins**.
+- **Audit corrections (audit of #216):** 19 findings: 16 corrected, 3 cut, 0 already settled, 0 not applied.
+  - A1, A2 `administration/company.md`: the **Edit member** dialog has **Organization role** and **Membership status** only, saved with **Save member**; grants are set with `member role-and-grants` or the `role-and-grants` route.
+  - A3 `administration/roles-and-permissions.md`: explicit-only keys are granted on the CLI, not in the member editor.
+  - A4 `verify-and-troubleshoot.md`: the reconnect text quoted from the mounted screens, not the unrouted `Connections.tsx`.
+  - A5 `github.md`: the review-bot App is created directly on an HTTPS instance; a loopback address is sent to Paperclip Cloud, other plain-HTTP addresses are refused.
+  - A6 `verify-and-troubleshoot.md`: a single-sign-in connection whose access ended goes back to unfinished setup, not paused.
+  - A7 `experimental/connections-apps.md`: "Three experimental flags" now "Several", pointing to the Google Workspace connector flag.
+  - A8 `adapters/hermes-gateway.md`: a gateway-shutdown run ends as failed with `hermes_gateway_run_failed`.
+  - A9 `adapters/paperclip-runner.md`: whether the reporting agent is the assignee is checked when the run finishes, not when it reports.
+  - A10 `api/connection-intents.md`: only a `git` error naming another host doesn't count.
+  - A11 `api/tool-gateway.md`: an uninstalled plugin connection is denied before policies and grants are read.
+  - A12–A14 `administration/settings.md`, `experimental/connections-apps.md`, `experimental/overview.md`: with Chat connectors off, Slack tools on a bound task and Slack search are refused and board comments are mirrored only when they wake the agent.
+  - A15 `org/agent-adapters.md`: Claude Code on a Mac reached over SSH stays on Legacy.
+  - A16 `adapters/sandbox-providers.md`: only validation fails with the snapshot/default text; at creation a snapshot drops the resource fields, and with neither image nor snapshot creation fails with the default-only text.
+  - A17, A18 `connectors/slack.md` (cut): the Bot-versus-User scope cause for *"The provider rejected the requested permissions."*; the message is now tied only to Slack rejecting the requested scopes.
+  - A19 `connectors/slack.md` (cut): the internal-or-marketplace app requirement.
 
 ## Applied in earlier runs (unreleased)
+- `10cd186a..85ad16b4` (#216): agent Retry grant, Updated filter, Needs you filters, agent-to-agent chats, Runner blocker hand-off, review bots and AWS out of Experimental, GitHub sign-in failure requests, Slack user OAuth, Google access ends, secret name guardrails, artifact comment reactions, Daytona 20 GiB disk, Hermes gateway recovery.
 - `28aa32e7..10cd186a` (#215): `agent clear-error`, blank `taskKey` rejected, one answer per question up to 64, document update returns the body, plugin SDK resume result, grouped usage-limit cards and Waiting/History views, per-account usage holds, routine `X-Hub-Signature-256`, Coordinator project pins, agent version restore keeps icon and appearance.
 - `cb4129a9..28aa32e7` (#212): API key check reasons, sign-in end messages, harness-incompatible AI accounts, typed auth failures, onboarding without browser sign-in, Cloud-only Google sign-in, managed sign-in when Cloud is unreachable, cancelled first sign-in, live AWS setup progress, gateway session identity, readable connector actions, plan review card, Cloud sidebar Slack button, storage `503`.
 - `7671e0cf..cb4129a9` (#211): Runner public URL, CA bundle and remote Codex variables, `DATABASE_APPLICATION_NAME` scope.
@@ -55,34 +45,37 @@
 - `3963d385..37808f2a` (#181, #182): agent interaction permissions, agent grants, roster filters, sign-in computers, Retry says why, failure causes, model rejections, workspace storage waits, Codex/OpenCode legacy runner and plugin environments.
 - `2aac7d29..3963d385` (#180): confirm a held resource's server stopped, stalled children and blockers wake the parent, lost-wake backstop, CEO hiring denial, board-only budgets and denials, environment delete, GitHub default owner, skills `update-diff`.
 
+## Cut in review
+- `connectors/slack.md`: "Slack MCP also needs that app to be an internal or marketplace-published app" — traced to `packages/shared/src/app-definitions/slack.json:66`, no code states or checks it (audit A19).
+- `connectors/reauthorize-and-disconnect.md`: "Each field carries the key's name from the app's setup or from the stored credential, or there is a single box reading **Paste your new key**" — traced to `ui/src/pages/apps/app-detail/AdvancedPanel.tsx:302`, labels differ (**App key**, **MCP server URL**); cut in the closing check.
+- `connectors/verify-and-troubleshoot.md`: *"That key didn't check out"* "means the value was rejected by the provider, not mistyped into the wrong field" — traced to `ui/src/pages/apps/app-detail/AdvancedPanel.tsx:338`, the fallback text can't tell the two apart; cut in the closing check.
+
 ## Deferred
-- **Google Antigravity** (this window: #22930, #22931, #22932, #22933, #22939, #22940, #22983, #22990, #23012, #23009; earlier windows' #22591, #22655, #22673, #22701, #22727, #22728, #22731, #22733, #22803, #22865, #22875, #22886, #22893, #22905, and the Google AI key check reasons #22666): reworked again after the pin (#23042 Antigravity as a first-class harness in agent runtime settings, #23112 sign-in actions on the footer button; overlapping `AdapterLoginChrome.tsx`, `AdapterMark.tsx`, `AgentProviderConnection.tsx`, `AgentConfigForm.tsx`). When it's picked up, rewrite the "Google Antigravity on Paperclip Runner (preview)" section of `adapters/paperclip-runner.md` (around line 360) and the "Unlike the Google Antigravity preview" line: at this pin the profile is qualified (`packages/paperclip-runner/src/drivers/acpx/generated-profiles.ts:7`). Its "Before you start" list also omits the Antigravity exemption and Grok Build's save-time exemption.
-- **Plugins marketplace** (#22869 *turn Connectors into a Plugins marketplace*, #23005 Reviews page) and the **connection setup screens** from earlier windows (#22793, #22795, #22877, #22715, #22790): the connection page moves to the Plugins design after the pin (#23029; overlapping `apps/Browse.tsx`, `apps/AppDetail.tsx`, `apps/Connections.tsx`, `AppsSidebar.tsx`). Document from the new design.
-- **Cloud starter inference, trial-exhausted modal** (#22966): `OnboardingWizard.tsx` and `Layout.tsx` change again after the pin. Revisit next run.
-- **Google access ending and retention** from earlier windows (#22836, #22842, #22669): #22937 is now documented; these three still need their own pass against the current pin.
+- **Cloud starter inference, trial-exhausted modal** (#22966): carried from the last run, not taken up this run. `OnboardingWizard.tsx` and `Layout.tsx` changed again after the earlier pin.
+- **Google access ending and retention** from earlier windows (#22836, #22842, #22669): carried, not taken up this run.
 
 ## Not documented this run
-- **Small UI fixes:** #23003 (Expand pulses an open plan pane), #23008 (In Progress status icon), #19864 (right side panel fit), #22999 (onboarding logo proportions).
-- **Connector internals:** #22906 (GitHub response request recovery), #19408 (Composio add-account link), #22980 (Google Workspace tool title), #20167 (personal OAuth URL drafts), #22908 (provider-removed actions), #22959 (SigV4 URLs kept in tool results).
-- **Runner and native-runtime internals:** #23006, #22984, #22977 (`request_human_input` limits), #22950 (skill version pins), #21288 (recovery notice posted once), #21803, #23002, #22829, #22840, #22912, #22963 (telemetry).
-- **Build, CI, tests and parent docs:** #23010, #19566, #22604, #22605, #23014, #23013, #23000, #22992, #22993, #22986, #22987, #22974, #22960, #22957, #22958, #22955, #22951, #22946, #22945, #22949, #22948, #22947, #22943, #22941, #22917, #22916, #22914, #22911, #22995, #22923.
-
-## Answered this run
-- **Inbox row for a handed-off Runner blocker** (2026-11-24): it can show, in one edge case. The row is an agent's failed run, but its label comes from the task's latest attempt; after reassignment, another agent's succeeded run that handed the blocker to a person gives the row **The agent needs your help** (`ui/src/pages/Inbox.tsx:423`, `server/src/services/task-interruption-presentation.ts:470`). `blocked-inbox.md` makes no claim about it. No page change.
-- **Kimi Code and the Runner switch** (from the 2026-11-23 follow-up): Kimi's profile is qualified, so `resolveKimiCandidateAdmission` returns nothing and Kimi needs `enableNativeRunner` (`server/src/services/native-runtime/acpx-qualification.ts:57`). The pages already say so. No page change.
+- **Recovery sweep windows** (#23051, #23059, #23063): a task blocked by a setup failure before provider work (chat tasks included) stays eligible for automatic continuation for 7 days instead of 24 hours (`server/src/services/recovery/stranded-hold-continuation.ts`). No page describes the sweep's eligibility windows, and the notices the reader sees are unchanged.
+- **Runner and native-runtime internals:** #23050 (OpenCode launch inputs for a replaced session), #23049 (external chat waits kept across finalization retries), #22615 (skill package transfer deadlines).
+- **CI:** #23043, #23044.
 
 ## Open questions
 - **How a run page shows the macOS OpenCode SSH runtime errors** (`runner_remote_artifact_unavailable`, `runner_remote_artifact_platform_mismatch`, `server/src/services/native-runtime/remote-opencode-runtime.ts`). `paperclip-runner.md` quotes the server text; the rendered copy wasn't traced. (2026-11-24)
-- **Area dialogs still say "everyone in the company".** The Rename and Archive area dialogs (`ui/src/components/responsibilities/AreaDialogs.tsx:158`, `:216`) kept their company-wide copy though areas are per person since #22513. `experimental/responsibilities.md` quotes them and explains; revisit when the parent changes the copy. (2026-11-24)
+- **Area dialogs still say "everyone in the company".** The Rename and Archive area dialogs (`ui/src/components/responsibilities/AreaDialogs.tsx:158`, `:216`) kept their company-wide copy though areas are per person since #22513; still so at `635ed5a3`. `experimental/responsibilities.md` quotes them and explains; revisit when the parent changes the copy. (2026-11-24)
+- **Antigravity sessions saved by an earlier release.** `server/src/services/native-runtime/antigravity-release.ts` rejects them with *"Google Antigravity session state was saved by an earlier release"*; how that reaches the user wasn't traced, so `paperclip-runner.md` doesn't mention it. (2026-11-29)
+- **Where a connection's activity shows on the new connection page.** `first-connector.md` step 6 says "The connector's activity shows the calls the agent made"; the view wasn't traced after #23029. (2026-11-29)
 - needs decision: **Assistant connections page location.** The feature graduated, but the page still lives at `experimental/assistant-connections.md`. Moving it needs a page move and a redirect: decide whether to move it out of Experimental. (2026-11-20)
+- needs decision: **Docs section name "Connectors" vs the product's "Plugins".** The sidebar item, page title and breadcrumbs read **Plugins** at the pin (`ui/src/components/Sidebar.tsx:279`); the docs keep "Connectors" as the section name and describe the UI label. Decide whether to rename the docs section. (2026-11-29)
 
 ## Follow-ups
-- `api/agents.md` doesn't list `POST /api/agents/{agentId}/clear-error` (#19382 added `paperclipai agent clear-error`, now on `cli/agent.md`). (2026-11-27)
+- `api/agents.md` doesn't list `POST /api/agents/{agentId}/clear-error` (#19382 added `paperclipai agent clear-error`, now on `cli/agent.md`; route at `server/src/routes/agents.ts:6093`). (2026-11-27)
 - `plugins/sdk.md`: the restart-recovery paragraph next to `resumeIdentityVersion` (recorded build, unchanged process configuration, saved warm checkpoint, session not moving) wasn't re-checked after #22442 changed the relaunch path (`server/src/services/native-runtime/plugin-runner-task.ts:242`). (2026-11-27)
-- `administration/company.md:154`: the core **Edit member** dialog has only **Organization role** and **Membership status**, with a **Save member** button; the page describes a Grants grid and **Save access**, which come from organization settings extensions (`ui/src/pages/CompanyAccess.tsx:503`). (2026-11-28)
 - `connectors/verify-and-troubleshoot.md:106`: on the Connectors redirect path the GitHub OAuth message is *"GitHub access is required. Install Paperclip and grant at least one repository, then try again."*; the table quotes only the connection-request wording (`ui/src/features/connections/oauthFailureMessages.ts:75`). (2026-11-28)
 - `adapters/paperclip-runner.md:157`: "New Codex, Claude, OpenCode, and Pi agents also use the Runner by default" leaves out Grok Build (`server/src/services/agent-runner-selection.ts:288`). (2026-11-28)
 - `api/routines.md` has no description-annotation section; the routine comment reaction routes (`PUT`/`DELETE /api/routines/{id}/description/annotations/{threadId}/comments/{commentId}/reactions/{reaction}`, `server/src/routes/routines.ts`) aren't documented. (2026-11-28)
+- rewrite: **the connector setup guides for the Plugins label.** About 110 pages still tell readers to open **Connectors** in the sidebar, including `connectors/github-copilot.md:10,26` and `experimental/connections-apps.md:18`; the item reads **Plugins** at the pin (`ui/src/components/Sidebar.tsx:279`), and tiles start setup from **+** rather than a labelled card. (2026-11-29)
+- `connectors/verify-and-troubleshoot.md:69`: "Select **Reconnect** and sign in again" doesn't fit a single-sign-in connection whose access ended; it goes back to draft and its row offers **Finish setup** (`server/src/services/tool-access/oauth/connection-refresh.ts:73`). (2026-11-29)
+- `adapters/overview.md:84`: Grok Build is listed among providers exempt from `enableNativeRunner`, but only creation is exempt; a Runner Grok agent's runs are refused with `paperclip_runner_rollout_disabled` while the switch is off (`server/src/services/native-runtime/runtime-mode.ts:134`). (2026-11-29)
 
 ## Tooling
 - gap: `check-drift` doesn't compare embedded `skill-source` blocks with the catalog. Worth adding a class.

@@ -6,7 +6,7 @@ seo_description: Two separate GitHub setups: repository tools for agents, or peo
 
 # GitHub
 
-GitHub supports repository tools, GitHub Copilot model access, and a chat/review bot in Paperclip. Each has its own entry on the **Connectors** page: **GitHub** for repositories, issues, and pull requests, **GitHub Copilot** for running agents on your Copilot plan, and **GitHub Code Review Bot** for the bot. Choose the one for the work you want to do.
+GitHub supports repository tools, GitHub Copilot model access, and a chat/review bot in Paperclip. Each has its own entry on the **Plugins** page: **GitHub** for repositories, issues, and pull requests, **GitHub Copilot** for running agents on your Copilot plan, and **GitHub Code Review Bot** for the bot. Choose the one for the work you want to do.
 
 ## Which do you want?
 
@@ -159,7 +159,7 @@ Your own GitHub connection also helps you read tasks. When you hover or focus a 
 
 ## Limitations
 
-The managed repository-tool path depends on Cloud enrollment. The review-bot path is available on every instance and uses its own App. Both require appropriate GitHub repository access; review bots also have an enabled-repository subset in Paperclip. Paperclip cannot constrain shell Git or `gh` with per-action settings.
+The managed repository-tool path depends on Cloud enrollment. The review-bot path uses its own App. An instance with an HTTPS address and no Cloud connection creates that App directly. One on a local loopback address (`http://localhost`, `http://127.0.0.1`, or `http://[::1]`) with no Cloud connection is asked to *"Use Paperclip Cloud to receive GitHub events for this local instance."*, and one on any other plain-HTTP address is refused with *"Use an enrolled HTTPS or local browser address"*. Both require appropriate GitHub repository access; review bots also have an enabled-repository subset in Paperclip. Paperclip cannot constrain shell Git or `gh` with per-action settings.
 
 ## Related guides
 

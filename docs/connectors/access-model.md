@@ -96,7 +96,7 @@ Independently of the grant, each connection says which agents may use it at all.
 - **Any agent** — *"Available across your company."*
 - **Just agents I pick** — *"Available only to selected agents."* You then choose the agents.
 
-New tool connections default to `all_agents`, whether you start from **Connectors** or from a connection card on a task. On a card you can narrow the list, but the agent that asked has to stay on it; otherwise setup stops with *"Include the requesting agent or choose all agents to continue this task."* Reusing an account you already connected from a card adds the requesting agent's access. AI account and inbox setup stay scoped to the agent that asked. Methods and saved connections can carry more specific access. Changing this list updates what those agents can actually reach in the same save. None of this bypasses approval: creating the connection is itself an authorized, audited operation, and every individual action still has its own permission.
+New tool connections default to `all_agents`, whether you start from **Plugins** or from a connection card on a task. On a card you can narrow the list, but the agent that asked has to stay on it; otherwise setup stops with *"Include the requesting agent or choose all agents to continue this task."* Reusing an account you already connected from a card adds the requesting agent's access. AI account and inbox setup stay scoped to the agent that asked. Methods and saved connections can carry more specific access. Changing this list updates what those agents can actually reach in the same save. None of this bypasses approval: creating the connection is itself an authorized, audited operation, and every individual action still has its own permission.
 
 For a dedicated agent identity the question narrows to *"Which agent owns this GitHub account?"* — the identity and the agent are the same decision.
 
@@ -136,7 +136,7 @@ This is why [Gmail](gmail.md) cannot send. Its draft group requests Google's `gm
 
 An agent calling an **Ask first** action does not get an error and does not get the result. The call becomes an action request, and the agent waits.
 
-You answer it from the **Review** tab on the connector, or the company-wide review queue, where it shows as **Waiting for your OK**. Three answers:
+You answer it from the **Review** tab on the connection's page, where it shows as **Waiting for your OK**, or from the company-wide **Reviews** page, which opens from the shortcut at the top of **Plugins**. Three answers:
 
 - **Allowed once** — the call runs this time, and nothing else changes.
 - **Always allowed** — the call runs, and Paperclip creates a **trust rule** so matching calls stop asking.

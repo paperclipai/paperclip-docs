@@ -62,15 +62,15 @@ Neither **Connected** nor **Healthy** is proof that a particular agent's call wi
 
 ### Sign-in expired or was revoked
 
-*"Your authorization expired or was revoked. Reconnect to continue."*, *"Reconnect required — sign in again to restore access."*, or *"Access to this app ended. Reconnect to continue."*
+*"Your authorization expired or was revoked. Reconnect to continue."*, *"Authorization expired or was revoked. Sign in again to restore access."* under **Reconnect required** on the connection page, *"Sign in again to restore access."* on the account's row under **Plugins**, or *"Access to this app ended. Reconnect to continue."*
 
-The last one appears when Paperclip tried to refresh a sign-in and the provider refused because access had ended, for example because someone removed Paperclip from their Google account. If several people or agents sign in to the connection separately, it shows **Needs attention** with that message once none of their sign-ins still works. A connection with a single sign-in also shows the message, and Paperclip pauses it. Either way, agents can't use its tools until someone reconnects.
+The last one appears when Paperclip tried to refresh a sign-in and the provider refused because access had ended, for example because someone removed Paperclip from their Google account. If several people or agents sign in to the connection separately, it shows **Needs attention** with that message once none of their sign-ins still works. A connection with a single sign-in goes back to unfinished setup instead: its row under **Plugins** reads *"Finish setup before agents can use this account."* and offers **Finish setup**. Either way, agents can't use its tools until someone reconnects.
 
 Select **Reconnect** and sign in again. The connection, its agent access, and its action settings survive; only the credential is replaced. See [Reauthorize, revoke, or disconnect](reauthorize-and-disconnect.md).
 
 ### The key stopped working
 
-*"The key stopped working — reconnect to fix."* For an API-key connection, select **Replace the stored credential** and **Paste your new key**. Paperclip validates it before saving: *"That key didn't check out. Try another."* means the value was rejected by the provider, not mistyped into the wrong field.
+For an API-key connection, the connection page shows **This app needs reconnecting**, with *"The key stopped working. Paste a new one to get it back online."* when the provider gave no reason. Enter the new key and select **Check & reconnect**. Paperclip saves it and then checks it with the provider. If the check fails, a **Still not working** notice shows the provider's message, or *"That key didn't check out. Try another."* when there is none. For the connections that work differently, see [Replace an API key](reauthorize-and-disconnect.md#replace-an-api-key).
 
 ### The credential belongs to someone else
 
@@ -88,7 +88,7 @@ Checking the grant's recorded scopes can help, but read them with care: some pro
 
 ### You cancelled a sign-in partway
 
-If you select **Cancel** at the top of the setup screen before the provider's sign-in finishes, Paperclip removes the new connection instead of leaving a half-made one behind. A connection that is still waiting for its first sign-in doesn't appear on the **Connectors** page either. If the provider's sign-in window finishes after you cancelled, Paperclip doesn't complete it; start the connection again.
+If you select **Cancel** at the top of the setup screen before the provider's sign-in finishes, Paperclip removes the new connection instead of leaving a half-made one behind. A connection that is still waiting for its first sign-in doesn't appear on the **Plugins** page either. If the provider's sign-in window finishes after you cancelled, Paperclip doesn't complete it; start the connection again.
 
 If removing it fails, you see **Couldn’t cancel sign-in** and setup stays open; select **Cancel** again. A connection that already holds a credential from the provider is kept when you cancel. The [activity log](../guides/day-to-day/activity-log.md) records a cancelled sign-in as *cancelled sign-in for* the connection.
 
@@ -96,7 +96,7 @@ If removing it fails, you see **Couldn’t cancel sign-in** and setup stays open
 
 *"Authorization did not complete. Finish setup in the sign-in window or try again."* usually means the sign-in was declined or failed at the provider, or the provider is waiting on an administrator. For providers whose authorization needs tenant approval, the warning on the provider page says so.
 
-When a sign-in fails, the setup screen tells you why when it can. That works whether you signed in from **Connectors** or from a connection request an agent made on a task. When the provider sends back a standard OAuth error code, Paperclip shows its own message for that code rather than the provider's error text.
+When a sign-in fails, the setup screen tells you why when it can. That works whether you signed in from **Plugins** or from a connection request an agent made on a task. When the provider sends back a standard OAuth error code, Paperclip shows its own message for that code rather than the provider's error text.
 
 | Message | What to do |
 | --- | --- |
