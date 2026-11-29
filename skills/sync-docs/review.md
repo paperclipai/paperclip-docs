@@ -16,7 +16,7 @@ So the loop below counts **statements**, not lines, and silence is not a verdict
 
 ## Author brief
 
-Give each author agent its surfaces (with commit SHAs), the pages it owns, a neighbouring page as a model for structure if it is to create a page, and this text with `<parent_src>`, `<parent_git>`, `<pin>`, `<base>`, `<run_dir>` and `<name>` (a short name you give this author, such as `a1`) filled in and nothing else changed:
+Give each author agent its surfaces (with commit SHAs), the pages it owns, the labels this window renamed (`nightly.md` step 2, "Renamed labels"), a neighbouring page as a model for structure if it is to create a page, and this text with `<parent_src>`, `<parent_git>`, `<pin>`, `<base>`, `<run_dir>` and `<name>` (a short name you give this author, such as `a1`) filled in and nothing else changed:
 
 > Update the docs pages you own so they describe the changes in your surfaces. You are writing for end users, operators and developers alike.
 >
@@ -27,6 +27,7 @@ Give each author agent its surfaces (with commit SHAs), the pages it owns, a nei
 > - A condition is a claim too. "When X, Paperclip does Y" says that X is what triggers Y and that nothing else is needed. Read from the trigger to the effect and name every condition on the way, or say less.
 > - Say what the reader needs and no more. On a reference page that is the contract: the route, its fields, who may call it, what comes back, the error codes. Do not narrate how the server decides something inside unless the reader has to act on it; every extra clause about internals is one more thing that has to be exactly right.
 > - Copy identifiers verbatim: route paths, field names and whether they are required, flag names, env vars, permission keys, error codes and error text.
+> - Name a screen, menu item or button by the label the code at the pin renders, also when you only mention it in passing ("open **Plugins**"). If you were given a list of renamed labels, no sentence you write or rewrite uses an old one.
 > - Copy UI text from the component that renders it (the string the user sees), not from a variable name, a manifest label, a test, or the commit message. Connector setup screens rewrite the labels a manifest declares; read the setup flow component. Check that the component is on a screen: a string in a component that no route or parent component renders is not something a reader sees.
 > - A claim that something cannot happen needs the code that prevents it. "I found nothing that allows it" is not that code; leave the claim out.
 > - What another product does (what Slack returns, when GitHub sends an event) is only a claim you can make if Paperclip's code encodes it. A cause you inferred from an error name is not in the code; leave it out.
@@ -46,11 +47,14 @@ Give each author agent its surfaces (with commit SHAs), the pages it owns, a nei
 >
 > It prints every statement your change puts on a page, numbered, including older sentences on lines you rewrote. Go through the list. For each statement give the parent file and line that makes it true (`"code": "server/src/x.ts:120-131"`). A statement tagged `[scope]` or `[count]` makes a claim about every case or a number: re-read the branch and count again. A note that a label was "not found word for word" means the text you quoted is not in the parent's source as written: find the string the screen shows. If you cannot give a line for a statement, take it off the page (or narrow it until you can) and run the command again; the list you reply with must be the last one you ran. A sentence no code can decide (a link to another page, a sentence that only introduces a list) gets `"code": "n/a"` and a `note` saying why.
 >
-> **Reply with** JSON: `{ "pages": ["…"], "claims": [{ "n": 1, "code": "<parent path>:<line>" }, { "n": 2, "code": "n/a", "note": "…" }], "nav_addition": { "section_title": "…", "entry": { "title": "…", "file": "../docs/….md" } } | null, "untraced": ["…"], "other_pages": [{ "page": "…", "change": "…" }], "also_fixed": [{ "page": "…", "was": "…", "now": "…", "code": "<parent path>:<line>" }], "visible_ui_changes": ["…"] }`.
+> **Reply.** Write this JSON to `<run_dir>/claims-<name>.reply.json`, the only file outside your pages you may write, and end with three lines at most: the pages you changed, how many statements you proved, and what you left out. Do not paste the JSON into your last message.
+> `{ "pages": ["…"], "claims": [{ "n": 1, "code": "<parent path>:<line>" }, { "n": 2, "code": "n/a", "note": "…" }], "nav_addition": { "section_title": "…", "entry": { "title": "…", "file": "../docs/….md" } } | null, "untraced": ["…"], "other_pages": [{ "page": "…", "change": "…" }], "also_fixed": [{ "page": "…", "was": "…", "now": "…", "code": "<parent path>:<line>" }], "visible_ui_changes": ["…"] }`.
 
 **What you do with the replies.**
 
-- `claims`: save the reply as `<run_dir>/claims-<name>.reply.json` and run `node scripts/sync/review.mjs claims --statements <run_dir>/claims-<name>.json --reply <run_dir>/claims-<name>.reply.json --parent-src <parent_src>`. `INCOMPLETE` lists statements with no line of code, a line in a file that does not exist at the pin, or text written after the author made its list. Read those statements against the code yourself now: correct or cut what does not hold. It is not a reason to stop: the reviewers read every statement in any case. Put the count in the summary.
+Read each reply from the file the author wrote (`<run_dir>/claims-<name>.reply.json`). Replies are written to files, here and in review, so that a run with thirty agents does not fill its own context with their JSON.
+
+- `claims`: run `node scripts/sync/review.mjs claims --statements <run_dir>/claims-<name>.json --reply <run_dir>/claims-<name>.reply.json --parent-src <parent_src>`. `INCOMPLETE` lists statements with no line of code, a line in a file that does not exist at the pin, or text written after the author made its list. Read those statements against the code yourself now: correct or cut what does not hold. It is not a reason to stop: the reviewers read every statement in any case. Put the count in the summary.
 - `nav_addition`: merge them all into `site/content.json` in one edit.
 - `other_pages`: pages outside an author's list that need the same change. Run **one** more author pass before review, with the same brief, that owns every page named this way (several authors if they are many; still no page with two owners). Whatever that pass lists under `other_pages` in turn is logged in `PENDING.md` → "Follow-ups", not chased further in this run. Without this pass a feature ships documented on half its pages.
 - `untraced`: something the author wanted to say and could not find code for. Do not write it yourself. If it is something a reader would look for on that page, log it in `PENDING.md` → "Open questions" with the surface it came from; otherwise drop it.
@@ -71,11 +75,11 @@ Review happens on the working tree, before the commit that gets pushed. `scripts
    node scripts/sync/review.mjs plan --run-dir <run_dir> --base <base> --round <N> --parent-src <parent_src> --pin <pin>
    ```
 
-2. Start one reviewer per batch with the brief below, the batch's two files and its statement count.
-3. Save each reply as it came, in `<run_dir>/review/r<N>-b<K>.reply.json`, and record it:
+2. Start one reviewer per batch with the brief below, the batch's two files, its statement count, and the file its reply goes to: `<run_dir>/review/r<N>-b<KK>.reply.json`, next to the batch's other files.
+3. Record each reply from that file:
 
    ```sh
-   node scripts/sync/review.mjs record --run-dir <run_dir> --round <N> --batch <K> --reply <run_dir>/review/r<N>-b<K>.reply.json
+   node scripts/sync/review.mjs record --run-dir <run_dir> --round <N> --batch <K> --reply <run_dir>/review/r<N>-b<KK>.reply.json
    ```
 
    It refuses a verdict with no line of code, a line in a file that is not in the parent at the pin, or a citation of the parent's own docs, and it lists the statements the reviewer left unanswered. When it says statements have no usable verdict, run the same `plan` command again: it writes a batch with just those, for another fresh reviewer.
@@ -128,11 +132,11 @@ Each change gives the sentence a new id, so `plan` hands it to two fresh reviewe
 
 **After the loop.** Any sentence you change later (a gate failure, a merge fix) is a new statement with no OKs, and the `review` gate in `sync:gates` fails on it. Plan one more round for it (`--round 5`, then 6); its two reviewers' findings are cut, not fixed.
 
-**Record.** `node scripts/sync/review.mjs status --run-dir <run_dir> --base <base> --md` prints the table for the PR body and the summary: per round, reviewers, verdicts and counts of WRONG, OVERSTATED, UNPROVEN, LEAK and COPIED, then how many statements were confirmed by two reviewers, how many findings changed the page and how many you settled. Paste it as it is, including the comment line under it. Report the numbers as they were; a round that found twenty defects is the loop working.
+**Record.** `node scripts/sync/review.mjs status --run-dir <run_dir> --base <base> --md` prints the table for the PR body and the summary: per round, reviewers, verdicts and counts of WRONG, OVERSTATED, UNPROVEN, LEAK and COPIED, then how many statements were confirmed by two reviewers, how many findings changed the page, how many you settled, and how many OKs were given without code (`n/a`). Paste it as it is, including the comment line under it. Report the numbers as they were; a round that found twenty defects is the loop working.
 
 ## Reviewer brief
 
-Give each reviewer its batch's diff and statement list (the two paths `plan` printed), the number of statements, and this text with `<parent_src>`, `<parent_git>`, `<pin>`, `<diff>`, `<statements>` and `<N>` filled in and nothing else changed:
+Give each reviewer its batch's diff and statement list (the two paths `plan` printed), the number of statements, and this text with `<parent_src>`, `<parent_git>`, `<pin>`, `<diff>`, `<statements>`, `<N>` and `<reply>` (the file its reply goes to) filled in and nothing else changed:
 
 > You are checking a documentation change against the code it describes. You did not write it, and you have not been told what the author intended. Your job is to give a verdict on every statement in your list, from the code.
 >
@@ -157,6 +161,7 @@ Give each reviewer its batch's diff and statement list (the two paths `plan` pri
 > Rules that decide the hard ones:
 > - A statement tagged `[scope]` says something about every case, or that something never happens; one tagged `[count]` states a number. OK needs the branch you checked for an exception, or the list you counted: say which in `note`.
 > - A label, button, menu path or message is OK only if the string is in a component that is rendered: find where the component is imported and mounted. A string in a component that nothing renders, in a test, or in a manifest that the setup screen rewrites is not what the reader sees. The list notes strings that are not in the parent's source word for word.
+> - That holds for a screen named in passing too. "You'll find it on the **Connectors** page" is WRONG when the sidebar and the page title at the pin say something else, however many other pages still use the old name: open the navigation component and read the label.
 > - What another product does (what Slack returns, when GitHub sends something) is UNPROVEN unless Paperclip's code encodes it.
 > - A statement that something cannot happen is OK only when you have found the code that prevents it.
 > - A code sample is OK when it would run as written against the code at the pin: the command, its flags, the route, the fields.
@@ -164,9 +169,9 @@ Give each reviewer its batch's diff and statement list (the two paths `plan` pri
 >
 > Where these changes most often go wrong: scope words; conditions left out; UI labels, button names and menu paths; error codes and error text; permission and role tables; defaults and limits; whether a field is required and what type it is; claims that something cannot happen; and the steps of a how-to done in order.
 >
-> **Do not edit any file.** Do not start other agents. For a statement that is not OK, say what the code does instead (`problem`: facts, one or two sentences) and the smallest change that would make it true (`fix`: `copy` when a name, label, number or condition from the code replaces the one on the page; `drop` when deleting words makes it true; `cut` when the sentence should go; `rewrite` only when none of those works). With `copy` or `drop`, give the sentence as it would then read in `now`. A defect you notice on a line that is not in your list goes under `outside_scope`.
+> **Do not edit any file** except the one your reply goes to. Do not start other agents. For a statement that is not OK, say what the code does instead (`problem`: facts, one or two sentences) and the smallest change that would make it true (`fix`: `copy` when a name, label, number or condition from the code replaces the one on the page; `drop` when deleting words makes it true; `cut` when the sentence should go; `rewrite` only when none of those works). With `copy` or `drop`, give the sentence as it would then read in `now`. A defect you notice on a line that is not in your list goes under `outside_scope`.
 >
-> **Reply with** JSON and nothing after it:
+> **Reply.** Write this JSON to `<reply>`, then end with one line giving the number of statements per verdict and one line for each statement that is not OK (its number, its page, the problem in a few words). Do not paste the JSON into your last message.
 > `{ "verdicts": [{ "n": 1, "v": "OK", "code": "<parent path>:<line or line range>" }, { "n": 2, "v": "OK", "code": "<path>:<line>", "note": "<the branch checked>" }, { "n": 3, "v": "OVERSTATED", "code": "<path>:<line>", "problem": "…", "fix": "copy|drop|cut|rewrite", "now": "… or omitted" }, { "n": 4, "v": "UNPROVEN", "note": "<where you looked>" }], "outside_scope": [{ "page": "…", "line": N, "note": "…", "code": "<parent path>:<line>" }] }`
 > There must be one entry for every number from 1 to `<N>`. `code` is the line that decided your verdict, in a file under `<parent_src>`, given as a path relative to it. A verdict without one is not counted. If you ran out of room, stop at a statement boundary and say which number you reached; the rest goes to another reviewer.
 

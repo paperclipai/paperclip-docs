@@ -2061,7 +2061,7 @@ test("review: a statement ships on two OKs from different reviewers; round 2 on 
   st = reviewStatus(ledger, fixed);
   assert(st.done && st.double_checked === 6 && st.fixed === 1 && planRound(ledger, fixed, 3).length === 0, JSON.stringify([st.done, st.double_checked, st.fixed]));
   const table = renderReviewTable(st);
-  assert(table.includes("| 1 | 2 | 6 | 0 | 1 | 0 | 0 | 0 |") && table.includes("6 of 6 statements"), table);
+  assert(table.includes("| 1 | 2 | 6 | 0 | 1 | 0 | 0 | 0 |") && table.includes("6 of 6 statements") && table.includes("0 OK(s) were given without code"), table);
 });
 
 test("review: one finding can be settled from the code, two cannot; later rounds may only copy or cut", () => {

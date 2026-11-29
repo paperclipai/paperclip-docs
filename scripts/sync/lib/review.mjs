@@ -409,6 +409,8 @@ export function reviewStatus(ledger, statements) {
       .sort((a, b) => a.round - b.round)
       .map((r) => ({ round: r.round, reviewers: r.reviewers.size, verdicts: r.verdicts, counts: r.counts, pages_with_findings: [...r.pages].filter(Boolean).sort() })),
     settled_by_run: settled.length,
+    // OKs given without a line of code: links, lead-ins. A number that grows is reviewers waving sentences through.
+    no_code: ledger.verdicts.filter((v) => v.v === "OK" && String(v.code || "").toLowerCase() === "n/a" && current.has(v.id)).length,
     // Findings on wording that is gone: each one changed the page.
     fixed: ledger.verdicts.filter((v) => v.v !== "OK" && !current.has(v.id)).length,
   };
@@ -422,7 +424,7 @@ export function renderReviewTable(status) {
   out.push(
     `${status.double_checked} of ${status.statements} statements in the change were confirmed against the code by two reviewers` +
       (status.older ? ` (${status.older} of them older text on rewritten lines)` : "") +
-      `. ${status.fixed} finding(s) changed the page; ${status.settled_by_run} the run settled from the code as not a defect.`,
+      `. ${status.fixed} finding(s) changed the page; ${status.settled_by_run} the run settled from the code as not a defect. ${status.no_code} OK(s) were given without code (links and lead-ins).`,
   );
   return out.join("\n");
 }
@@ -437,6 +439,7 @@ export function reviewMetrics(status, extra = {}) {
     rounds: status.rounds.map((r) => ({ round: r.round, reviewers: r.reviewers, verdicts: r.verdicts, ...Object.fromEntries(Object.entries(r.counts).filter(([k]) => k !== "OK")) })),
     fixed: status.fixed,
     settled_by_run: status.settled_by_run,
+    no_code: status.no_code,
     ...extra,
   };
 }

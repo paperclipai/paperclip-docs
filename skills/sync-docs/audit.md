@@ -52,7 +52,7 @@ It looks at the commits on `origin/nightly` whose subject is `Nightly docs: … 
 
 ## 2. Review every batch
 
-Start one fresh general-purpose agent per batch in `target.json` (two per batch when `reviewers_per_batch` is 2: the same brief and files for both, neither told about the other), in the foreground, all of them in one message so they run side by side. Each gets the brief below and nothing else, with five things filled in: `<batch-diff>` and `<lines>` are the batch's `diff` and `lines_in_scope`; `<parent_src>`, `<parent_git>` and `<pin>` are `parent.parent_src`, `parent.parent_git` and `parent.pin` (the full SHA), the same for every batch. Nothing else: not the PR body, not another reviewer's report, not your own impressions. An unanchored reader is the point.
+Start one fresh general-purpose agent per batch in `target.json` (two per batch when `reviewers_per_batch` is 2: the same brief and files for both, neither told about the other), in the foreground, all of them in one message so they run side by side. Each gets the brief below and nothing else, with six things filled in: `<batch-diff>` and `<lines>` are the batch's `diff` and `lines_in_scope`; `<reply>` is the file its reply goes to, the batch's diff path with `.reply.json` in place of `.diff` (`.reply-2.json` for a batch's second reviewer); `<parent_src>`, `<parent_git>` and `<pin>` are `parent.parent_src`, `parent.parent_git` and `parent.pin` (the full SHA), the same for every batch. Nothing else: not the PR body, not another reviewer's report, not your own impressions. An unanchored reader is the point.
 
 If the harness cannot start agents, review the batches yourself, one at a time, and say so in the report. If the agents fail on a usage limit, do not review in their place and do not publish a partial audit: report `AUDIT FAILED:` with the limit's own line. The commit stays unaudited, the next sync run says so in its PR, and the next audit takes it first.
 
@@ -78,18 +78,20 @@ If the harness cannot start agents, review the batches yourself, one at a time, 
 > - A label, button, menu path or message counts only if the string is in a component that is rendered: find where the component is imported and mounted. A string in a component that nothing renders, in a test, or in a manifest that the setup screen rewrites is not what the reader sees.
 > - What another product does (what Slack returns, when GitHub sends something) is UNPROVEN unless Paperclip's code encodes it.
 > - A statement that something cannot happen is supported only by the code that prevents it.
+> - A screen named in passing counts too: "on the **Connectors** page" is WRONG when the navigation and the page title at the pin use another name. Open the navigation component and read the label.
 > - If the code shows that the whole section around a line describes a screen or a flow that does not exist (a dialog whose controls are not there, steps that cannot be followed), report the sentence on the `+` line and add `"section": "<the section's heading>"` to that finding. Do not report the section's other lines.
 >
 > Where these changes most often go wrong: scope words; conditions left out; UI labels, button names and menu paths; error codes and error text; permission and role tables; defaults and limits; whether a field is required and what type it is; claims that something cannot happen; and the steps of a how-to done in order. Do not report style, tone or omissions.
 >
-> **Do not edit any file.** Do not start other agents.
+> **Do not edit any file** except the one your reply goes to. Do not start other agents.
 >
-> **Reply with** JSON and nothing after it:
+> **Reply.** Write this JSON to `<reply>`, then end with one line: lines checked, and the number of findings per verdict. Do not paste the JSON into your last message.
 > `{ "lines_in_scope": N, "lines_checked": N, "findings": [{ "page": "docs/….md", "line": N, "verdict": "WRONG|OVERSTATED|UNPROVEN", "quote": "<the phrase exactly as the + line has it>", "problem": "<what the code does instead, one or two sentences>", "code": "<parent path>:<line or line range>", "carried_over": true|false, "section": "<heading, only when the whole section is wrong>" }], "pages_clean": ["…"] }`
 > Something you saw but will not give a verdict on is not a finding: leave it out. `line` is the line number in the new file. `carried_over` is true when the phrase is also on the `-` line, so this change did not write it. `lines_in_scope` is the number you were given; `lines_checked` must equal it. If you ran out of room, say which pages you did not finish.
 
 ## 3. Check the reviewers
 
+- Read each reviewer's findings from the file it wrote.
 - **Coverage.** A reviewer that checked fewer lines than it was given did not finish: give the rest to another fresh reviewer.
 - **Verify every finding yourself.** Open the code it cites and read the condition. The next sync run changes a page for each finding you publish, so a mistaken finding costs a correct sentence.
   - The code supports the sentence as written: drop the finding.
