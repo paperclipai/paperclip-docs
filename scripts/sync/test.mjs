@@ -2087,9 +2087,9 @@ test("review: a reply has to answer every statement with a line of code that exi
     batch,
     {
       verdicts: [
-        { n: 1, v: "ok", code: "ui/src/a.tsx:10-14" },
+        { n: 1, v: "ok", code: "ui/src/a.tsx:10-14; ui/src/a.tsx:30 (the caller), and the manifest" },
         { n: 2, v: "OK", code: "ui/src/gone.tsx:3" },
-        { n: 3, v: "OVERSTATED", code: "ui/src/a.tsx:20", problem: "only for admins", fix: "drop-words", now: "Admins see it." },
+        { n: 3, v: "OVERSTATED", code: "ui/src/a.tsx:20-24,31", problem: "only for admins", fix: "drop-words", now: "Admins see it." },
         { n: 4, v: "OK", code: "doc/README.md:4" },
         { n: 9, v: "OK", code: "ui/src/a.tsx:1" },
       ],
@@ -2097,6 +2097,7 @@ test("review: a reply has to answer every statement with a line of code that exi
     { pathExists: exists },
   );
   assert(r.rows.length === 2 && r.rows[0].v === "OK" && r.rows[1].now === "Admins see it.", JSON.stringify(r.rows));
+  assert(r.rows[0].code === "ui/src/a.tsx:10-14; ui/src/a.tsx:30", `several locations are kept, remarks dropped: ${r.rows[0].code}`);
   assert(r.missing.sort().join() === "2,4,5", `unanswered or unusable: ${r.missing}`);
   const errs = r.errors.join("\n");
   assert(errs.includes("not a file in the parent code") && errs.includes("not evidence") && errs.includes("no such statement"), errs);

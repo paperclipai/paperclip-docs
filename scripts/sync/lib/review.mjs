@@ -273,7 +273,8 @@ export function planRound(ledger, statements, round, limits = {}) {
   return batches.map((b, i) => ({ n: i + 1, ...b }));
 }
 
-const CODE_REF = /^[\w@.()\[\]{}+,$ -]+(?:\/[\w@.()\[\]{}+,$ -]+)*:\d+(?:-\d+)?$/;
+// path:120, path:120-131, or several lines of one file: path:120-131,140
+const CODE_REF = /^[\w@.()\[\]{}+,$ -]+(?:\/[\w@.()\[\]{}+,$ -]+)*:\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*$/;
 
 /**
  * Checks one reviewer's reply against the batch it was given. Returns
@@ -306,7 +307,7 @@ export function checkReply(batch, reply, { pathExists = null } = {}) {
     const r = byN.get(n);
     if (!r) return missing.push(n);
     const v = String(r.v || r.verdict || "").toUpperCase();
-    const code = squash(r.code || "");
+    let code = squash(r.code || "");
     const note = squash(r.note || "");
     const problem = squash(r.problem || "");
     const bad = (why) => {
@@ -320,10 +321,21 @@ export function checkReply(batch, reply, { pathExists = null } = {}) {
       if (v !== "OK") return bad(`${v} needs the code that shows it`);
       if (!note) return bad('"n/a" needs a note saying why no code decides this statement');
     } else {
-      if (!CODE_REF.test(code)) return bad(`code must be <parent path>:<line> or <line>-<line>, got "${code.slice(0, 80)}"`);
-      const path = code.slice(0, code.lastIndexOf(":"));
-      if (/\.mdx?$/i.test(path) || /^docs?\//.test(path)) return bad(`${path} is the parent's own documentation, which is not evidence`);
-      if (pathExists && !pathExists(path)) return bad(`${path} is not a file in the parent code at the pin`);
+      // Several locations may be given, separated by ";" or ",", with a remark
+      // in brackets. At least one has to be a real path and line, and every
+      // path that is named has to exist.
+      const refs = code
+        .replace(/\([^)]*\)/g, " ")
+        .split(/\s*[;,]\s+|\s*;\s*/)
+        .map((r) => squash(r))
+        .filter((r) => CODE_REF.test(r));
+      if (!refs.length) return bad(`code must be <parent path>:<line> or <line>-<line>, got "${code.slice(0, 80)}"`);
+      for (const ref of refs) {
+        const path = ref.slice(0, ref.indexOf(":"));
+        if (/\.mdx?$/i.test(path) || /^docs?\//.test(path)) return bad(`${path} is the parent's own documentation, which is not evidence`);
+        if (pathExists && !pathExists(path)) return bad(`${path} is not a file in the parent code at the pin`);
+      }
+      code = refs.join("; ");
     }
     if (v !== "OK" && v !== "UNPROVEN" && !problem) return bad(`${v} needs "problem": what the code does instead`);
     const row = { id: s.id, v, code: code || null };
