@@ -4,6 +4,8 @@ A nightly run reviews its own work before it merges. The audit is the second opi
 
 The first audit, done by hand, found 16 overstated lines in a sync that had passed four review rounds. They sat in a thread until a person asked for them to be fixed. That is why the findings are published where the next run reads them.
 
+The audit is also the measure of the sync: findings in text a commit wrote, per hundred lines, is the number that says whether the review loop in `review.md` works. It only measures if it runs. Once it stopped for three days on a usage limit and nobody noticed; when the limit lifted, three sessions woke together, audited the same commit and wrote over each other's comment. Steps 1 and 5 are built around those two failures.
+
 ## Rules
 
 - **Read-only.** Do not edit, commit, stash or leave any file in the docs repository, in whatever checkout you were started in. A modified tree blocks the sync run that follows. Scratch files go in the audit's run directory under `/tmp`.
@@ -33,21 +35,26 @@ Run every command from inside the docs repository: the scripts work on the repos
 node <tool>/scripts/sync/audit.mjs target            # add --commit <sha> to audit one specific commit
 ```
 
-It picks the newest commit on `origin/nightly` whose subject is `Nightly docs: … (paperclip <pin>)`, checks its age and whether its PR already carries an audit, extracts the parent code at the pin, and writes the commit's `docs/` diff as reviewer batches. Read the summary, then `target.json` in the run directory it names.
+It looks at the commits on `origin/nightly` whose subject is `Nightly docs: … (paperclip <pin>)` from the last seven days and picks the **oldest one that carries no audit yet**, so a day the audit could not run is caught up, not skipped. It claims that commit for this session, extracts the parent code at the pin, and writes the commit's `docs/` diff as reviewer batches. Read the summary, then `target.json` in the run directory it names.
 
 | `target` says | Do |
 |---|---|
 | `nothing to audit` | Report that line and its reason, and stop. Publish nothing. |
+| `nothing to audit`, because another session started auditing the commit | Stop: that session will publish. Do not add `--force` unless this session is the one that started it and is starting over. |
 | `BLOCKED` or an error | Report `AUDIT FAILED:` with the line. Do not work around it. |
 | `ready` | Continue. |
 
-`--commit` skips the age check and audits any commit whose subject names a pin; `--force` audits a commit again. Findings published for a commit named this way reach the next sync run like any others, as long as the commit is among the recent ones on `origin/nightly` that name a pin and a PR.
+- **`backlog`** in `target.json` lists newer sync commits that also have no audit. After step 6 for this commit, run `target` again and audit the next one, until it says `nothing to audit`; at most three commits in one session. Report each.
+- **`reviewers_per_batch`** is 1, or 2 once a week (step 2).
+- **If this session was interrupted** (a usage limit, a restart) and you are picking up more than three hours after `generated_at` in `target.json`, do not continue from where you were: run `target` again from the start. Another session may have audited the commit meanwhile, and a sync run may have applied it.
+
+`--commit` skips the age check and audits any commit whose subject names a pin; `--force` audits a commit again, or takes over a claim. Findings published for a commit named this way reach the next sync run like any others, as long as the commit is among the recent ones on `origin/nightly` that name a pin and a PR.
 
 ## 2. Review every batch
 
-Start one fresh general-purpose agent per batch in `target.json`, in the foreground, all of them in one message so they run side by side. Each gets the brief below and nothing else, with five things filled in: `<batch-diff>` and `<lines>` are the batch's `diff` and `lines_in_scope`; `<parent_src>`, `<parent_git>` and `<pin>` are `parent.parent_src`, `parent.parent_git` and `parent.pin` (the full SHA), the same for every batch. Nothing else: not the PR body, not another reviewer's report, not your own impressions. An unanchored reader is the point.
+Start one fresh general-purpose agent per batch in `target.json` (two per batch when `reviewers_per_batch` is 2: the same brief and files for both, neither told about the other), in the foreground, all of them in one message so they run side by side. Each gets the brief below and nothing else, with five things filled in: `<batch-diff>` and `<lines>` are the batch's `diff` and `lines_in_scope`; `<parent_src>`, `<parent_git>` and `<pin>` are `parent.parent_src`, `parent.parent_git` and `parent.pin` (the full SHA), the same for every batch. Nothing else: not the PR body, not another reviewer's report, not your own impressions. An unanchored reader is the point.
 
-If the harness cannot start agents, review the batches yourself, one at a time, and say so in the report.
+If the harness cannot start agents, review the batches yourself, one at a time, and say so in the report. If the agents fail on a usage limit, do not review in their place and do not publish a partial audit: report `AUDIT FAILED:` with the limit's own line. The commit stays unaudited, the next sync run says so in its PR, and the next audit takes it first.
 
 > You are checking a documentation change against the code it describes. You did not write it, and you have not been told what the author intended. Your job is to find every statement on an added or rewritten line that the code at the pin does not support.
 >
@@ -67,12 +74,18 @@ If the harness cannot start agents, review the batches yourself, one at a time, 
 > - **OVERSTATED** — true in a narrower case than the line claims. Look hardest at "always", "every", "any", "only", "never", "automatically", "by default", and at conditions attached to the wrong trigger.
 > - **UNPROVEN** — you searched and found no code either way. Say where you looked.
 >
-> Where these changes most often go wrong: scope words; UI labels, button names and menu paths; error codes and error text; permission and role tables; defaults and limits; whether a field is required and what type it is; claims that something cannot happen; and the steps of a how-to done in order. Do not report style, tone or omissions.
+> Rules that decide the hard ones:
+> - A label, button, menu path or message counts only if the string is in a component that is rendered: find where the component is imported and mounted. A string in a component that nothing renders, in a test, or in a manifest that the setup screen rewrites is not what the reader sees.
+> - What another product does (what Slack returns, when GitHub sends something) is UNPROVEN unless Paperclip's code encodes it.
+> - A statement that something cannot happen is supported only by the code that prevents it.
+> - If the code shows that the whole section around a line describes a screen or a flow that does not exist (a dialog whose controls are not there, steps that cannot be followed), report the sentence on the `+` line and add `"section": "<the section's heading>"` to that finding. Do not report the section's other lines.
+>
+> Where these changes most often go wrong: scope words; conditions left out; UI labels, button names and menu paths; error codes and error text; permission and role tables; defaults and limits; whether a field is required and what type it is; claims that something cannot happen; and the steps of a how-to done in order. Do not report style, tone or omissions.
 >
 > **Do not edit any file.** Do not start other agents.
 >
 > **Reply with** JSON and nothing after it:
-> `{ "lines_in_scope": N, "lines_checked": N, "findings": [{ "page": "docs/….md", "line": N, "verdict": "WRONG|OVERSTATED|UNPROVEN", "quote": "<the phrase exactly as the + line has it>", "problem": "<what the code does instead, one or two sentences>", "code": "<parent path>:<line or line range>", "carried_over": true|false }], "pages_clean": ["…"] }`
+> `{ "lines_in_scope": N, "lines_checked": N, "findings": [{ "page": "docs/….md", "line": N, "verdict": "WRONG|OVERSTATED|UNPROVEN", "quote": "<the phrase exactly as the + line has it>", "problem": "<what the code does instead, one or two sentences>", "code": "<parent path>:<line or line range>", "carried_over": true|false, "section": "<heading, only when the whole section is wrong>" }], "pages_clean": ["…"] }`
 > Something you saw but will not give a verdict on is not a finding: leave it out. `line` is the line number in the new file. `carried_over` is true when the phrase is also on the `-` line, so this change did not write it. `lines_in_scope` is the number you were given; `lines_checked` must equal it. If you ran out of room, say which pages you did not finish.
 
 ## 3. Check the reviewers
@@ -82,7 +95,7 @@ If the harness cannot start agents, review the batches yourself, one at a time, 
   - The code supports the sentence as written: drop the finding.
   - You are between two verdicts: publish the weaker one. OK is the weakest: between OVERSTATED and OK, drop the finding. Never raise a verdict.
   - UNPROVEN stays only if you cannot find the code either.
-  - Two reviewers flagged the same phrase: one finding.
+  - Two reviewers flagged the same phrase: one finding. In a double audit (`reviewers_per_batch` 2) give every finding `"found_by"`: 2 when both reviewers of its batch reported it, 1 when one did. The published comment then says how much a single reviewer would have found.
 - **Check the quote.** It must be words that are on the page at the audited commit (`git show <audited commit>:<page>`), short enough to find. `publish` refuses a quote that is not there and corrects a line number that is off.
 - Do not go looking for findings of your own. Add one only when you saw the contradicting code while verifying another finding; it may be on any line of the diff.
 - Anything a reviewer wrote outside its JSON is not a finding. Ignore it.
@@ -115,7 +128,8 @@ Start from `findings_template` in `target.json` and save it as the `findings_fil
 }
 ```
 
-- `lines_checked` is the sum over the batches.
+- `lines_checked` is the sum over the batches (in a double audit: per batch, the smaller of its two reviewers' counts).
+- `reviewers_per_batch` comes from the template; leave it as it is. `found_by` (double audits) and `section` (a section that is wrong as a whole) are the only optional fields.
 - `quote` is copied from the page, short enough to find again: a phrase or one sentence, never a paragraph.
 - `problem` states what the code does. Facts only: no proposed wording and no instructions. The run that fixes it decides the wording from the code.
 - `code` is a parent path with a line or a line range (`path/file.ts:37` or `path/file.ts:37-44`).
@@ -128,9 +142,16 @@ Start from `findings_template` in `target.json` and save it as the `findings_fil
 node <tool>/scripts/sync/audit.mjs publish --findings <findings_file>      # a rehearsal adds --local
 ```
 
-It validates the file and posts the comment on the audited PR (or replaces the audit comment already there for that commit). A clean audit is published too: the comment is what stops the commit from being audited twice. If it reports the file is not valid, fix the file and run it again. If it cannot reach GitHub, report `AUDIT FAILED:` with its line; the findings stay in the local copy it names.
+It validates the file and posts the comment on the audited PR. A clean audit is published too: the comment is what stops the commit from being audited twice. If it reports the file is not valid, fix the file and run it again. If it cannot reach GitHub, report `AUDIT FAILED:` with its line; the findings stay in the local copy it names.
+
+Two things it decides for you:
+
+- **Another audit of the same commit is already on the PR** (a second session got there first): your findings are joined to it. Findings on the same sentence are kept once, as published; yours are added. It says how many it kept and added. `--replace` writes over the published audit instead; use it only to withdraw a finding you published yourself and have since found mistaken.
+- **A sync run has already applied the audit of this commit** (`NOT PUBLISHED`): nothing is posted, because no run would read it. Report the findings that were not in the applied audit in your summary, one line each, so a person can decide what to do with them. This is not `AUDIT FAILED`.
 
 With `--local` nothing is posted. The file it names is what a rehearsal of the sync run reads: `/sync-docs --rehearse --audit-file <that file>`.
+
+To audit the commit a rehearsal made (it was never pushed, so it has no pull request): `audit.mjs target --commit <sha> --local`, then `publish --local`. Nothing is read from or written to GitHub.
 
 ## 6. Report
 
@@ -138,10 +159,13 @@ End with a short summary:
 
 - the commit and PR audited, and the parent pin;
 - lines audited (checked / in scope) and the counts of WRONG, OVERSTATED and UNPROVEN, with how many are in carried-over text;
+- the rate that measures the sync: findings in text the commit wrote, per 100 lines in scope;
+- in a double audit: how many findings both reviewers reported and how many only one did;
 - the findings, one line each: `page:line`, the quote, the code location;
 - findings you dropped in step 3, and why, in one line each;
 - one line comparing with the review rounds in the PR's body, if it states them (`gh pr view <n> --json body -q .body`);
-- the link to the comment (with `--local`: the path of the local file instead).
+- the link to the comment (with `--local`: the path of the local file instead);
+- the backlog, if `target` listed one: which commits are still unaudited after this session.
 
 If the harness has a notification tool, send one line as well (under 200 characters): `Docs audit <short-commit> (#n): N/N lines, W WRONG, O OVERSTATED, U UNPROVEN`. A notification that could not be delivered is not a failure; say so in one line.
 

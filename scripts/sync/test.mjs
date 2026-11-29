@@ -27,16 +27,33 @@ import {
   AUDIT_MARKER,
   AUDIT_SCHEMA,
   batchAuditFiles,
+  auditRecall,
   locateQuote,
   mergeAuditDocs,
+  mergeAuditFindings,
   nextAuditsApplied,
   parseAuditComment,
   parseSyncCommitSubject,
   pendingAudits,
+  pickAuditTarget,
   renderAuditComments,
   splitDiffByFile,
+  unauditedCommits,
   validateAuditDoc,
 } from "./lib/audit.mjs";
+import {
+  ORCHESTRATOR,
+  checkReply,
+  extractStatements,
+  newLedger,
+  planRound,
+  recordVerdicts,
+  renderReviewTable,
+  reviewStatus,
+  splitSentences,
+  standing,
+  uiStringsOf,
+} from "./lib/review.mjs";
 
 const SELF_DIR = dirname(fileURLToPath(import.meta.url));
 const SCRIPTS = {
@@ -1832,6 +1849,7 @@ test("audit: validation names what is wrong with a findings file", () => {
     assert(all.includes(needle), `expected an error about ${needle}; got:\n${all}`);
   }
   assert(validateAuditDoc(null).length === 1 && validateAuditDoc([]).length === 1, "non-objects are rejected");
+  assert(validateAuditDoc(auditDoc({ pr: 0 })).join().includes("--local") && validateAuditDoc(auditDoc({ pr: 0 }), { local: true }).length === 0, "a rehearsal's audit has no PR and stays local");
 });
 
 test("audit: a comment round-trips, whatever the findings quote", () => {
@@ -1910,6 +1928,234 @@ test("audit: a quote is found on its page, across wrapped lines, nearest the lin
   assert(locateQuote(page, "It  waits\tone hour", 1) === 4, "whitespace is compared loosely");
   assert(locateQuote(page, "It waits two hours", 4) === null, "a quote that is not on the page is refused");
   assert(locateQuote(null, "anything", 1) === null && locateQuote(page, "  ", 1) === null, "no page, or no quote");
+});
+
+test("audit: the oldest unaudited sync commit inside the age limit is the target, the rest is backlog", () => {
+  const now = Date.parse("2026-11-29T08:00:00Z");
+  const c = (sha, hoursAgo, pr) => ({ sha: sha.repeat(40), date: new Date(now - hoursAgo * 3600000).toISOString(), pr, subject: `Nightly docs: x (paperclip abc1234) (#${pr})` });
+  const commits = [c("f", 20, 216), c("e", 44, 215), c("d", 68, 212), c("c", 92, 211), c("b", 116, 210), c("a", 300, 205)];
+  const audited = new Set(["e".repeat(40)]);
+  const pick = pickAuditTarget(commits, audited, { now });
+  assert(pick.commit.pr === 210, `oldest unaudited inside a week, got #${pick.commit?.pr}`);
+  assert(pick.backlog.map((b) => b.pr).join(",") === "211,212,216", `backlog oldest first: ${pick.backlog.map((b) => b.pr)}`);
+  const next = pickAuditTarget(commits, new Set([...audited, "b".repeat(40), "c".repeat(40), "d".repeat(40)]), { now });
+  assert(next.commit.pr === 216 && next.backlog.length === 0, "the newest one comes last");
+  const none = pickAuditTarget(commits, new Set(commits.map((x) => x.sha)), { now });
+  assert(none.commit === null && /carries an audit/.test(none.reason), none.reason);
+  assert(/300 hours old/.test(pickAuditTarget([commits[5]], new Set(), { now }).reason), "too old is said so");
+  assert(/no "Nightly docs/.test(pickAuditTarget([], new Set(), { now }).reason), "no sync commit at all");
+  assert(pickAuditTarget([{ ...commits[0], pr: null }], new Set(), { now }).commit === null, "a commit with no PR has nowhere to publish");
+
+  const missing = unauditedCommits(commits, audited, { now });
+  assert(missing.map((m) => m.pr).join(",") === "216,212,211,210", `due and unaudited: ${missing.map((m) => m.pr)}`);
+  assert(unauditedCommits([c("f", 3, 217)], new Set(), { now }).length === 0, "a commit from three hours ago is not due yet");
+});
+
+test("audit: a second audit of a commit is joined to the published one, not written over it", () => {
+  const published = auditDoc();
+  const second = auditDoc({
+    audited_at: "2026-11-22T21:00:00.000Z",
+    lines_checked: 150,
+    findings: [
+      { id: "A1", page: "docs/connectors/aws.md", line: 174, verdict: "WRONG", quote: "the banner shows one of the messages below.", problem: "same sentence, another reviewer", code: "ui/src/x.tsx:1" },
+      { id: "A2", page: "docs/connectors/aws.md", line: 12, verdict: "WRONG", quote: "Click Save access", problem: "The button is Save member.", code: "ui/src/pages/CompanyAccess.tsx:500", carried_over: false },
+      { id: "A3", page: "docs/guides/org/agents.md", line: 900, verdict: "UNPROVEN", quote: "Slack returns invalid_scope", problem: "No code maps it.", code: "ui/src/y.ts:4" },
+    ],
+  });
+  const m = mergeAuditFindings(published, second);
+  assert(m.kept === 2 && m.added === 2, `kept ${m.kept}, added ${m.added}`);
+  assert(m.doc.findings.length === 4, "the overlapping quote is one finding");
+  assert(m.doc.findings[0].verdict === "WRONG" && m.doc.findings[0].quote === "Click Save access", "most serious first");
+  assert(m.doc.findings.map((f) => f.id).join(",") === "A1,A2,A3,A4", "renumbered");
+  assert(m.doc.findings.find((f) => f.page === "docs/connectors/aws.md" && f.line === 174).verdict === "OVERSTATED", "the published verdict is kept, never raised");
+  assert(m.doc.lines_checked === 192 && m.doc.audited_at === second.audited_at && m.doc.merged_audits === 2, JSON.stringify([m.doc.lines_checked, m.doc.audited_at, m.doc.merged_audits]));
+  assert(validateAuditDoc(m.doc).length === 0, validateAuditDoc(m.doc).join("; "));
+});
+
+test("audit: a double audit reports how much one reviewer would have found; a stale section is marked", () => {
+  const doc = auditDoc({ reviewers_per_batch: 2 });
+  doc.findings[0].found_by = 2;
+  doc.findings[1].found_by = 1;
+  doc.findings[1].section = "Editing a member";
+  assert(validateAuditDoc(doc).length === 0, validateAuditDoc(doc).join("; "));
+  const r = auditRecall(doc);
+  assert(r.both === 1 && r.one === 1 && r.single_pct === 75, JSON.stringify(r));
+  const body = renderAuditComments(doc)[0];
+  assert(body.includes("a single reviewer would have found about 75%"), "the comment says what one reviewer finds");
+  assert(body.includes("(older text) (whole section)"), "a finding about a whole section is marked");
+  assert(auditRecall(auditDoc()) === null, "an ordinary audit measures nothing");
+  assert(validateAuditDoc(auditDoc({ reviewers_per_batch: 0 })).some((e) => e.includes("reviewers_per_batch")), "bad count");
+  const bad = auditDoc();
+  bad.findings[0].section = "";
+  bad.findings[1].found_by = 0;
+  const errs = validateAuditDoc(bad).join("\n");
+  assert(errs.includes("section") && errs.includes("found_by"), errs);
+});
+
+// ----------------------------------------------------------------------------
+// review: the loop counted in statements
+// ----------------------------------------------------------------------------
+
+test("review: prose is split into sentences without breaking code, links or abbreviations", () => {
+  const s = splitSentences("Open **Settings**. Set `a.b. C` (see [the guide](./a. B.md)), e.g. Slack. It works! Does it? Yes.");
+  assert(s.length === 5, `5 sentences, got ${s.length}: ${JSON.stringify(s)}`);
+  assert(s[1].includes("`a.b. C`") && s[1].includes("](./a. B.md)") && s[1].endsWith("e.g. Slack."), s[1]);
+  assert(splitSentences("One sentence only").length === 1 && splitSentences("  ").length === 0, "edges");
+  assert(uiStringsOf('Click **Save member**, then read "Reconnect required". See `**not this**` and **[a link](x.md)**.').join("|") === "Save member|Reconnect required", uiStringsOf('Click **Save member**, then read "Reconnect required". See `**not this**` and **[a link](x.md)**.').join("|"));
+});
+
+test("review: statements are the sentences, rows and code on added lines; a rewritten line is in scope as a whole", () => {
+  const oldText = ["---", "seo_title: Old", "---", "# Title", "", "Agents run every hour. Each box has a key.", "", "| Key | Meaning |", "|---|---|", "| `a` | Old row |", ""].join("\n");
+  const newText = [
+    "---", "seo_title: Old", "seo_description: Learn to do the new thing in two steps.", "---", "# Title", "",
+    "Agents run every hour. Each box has a key. Click **Save member** to keep it.", "",
+    "| Key | Meaning |", "|---|---|", "| `a` | Old row |", "| `b` | New row, only for admins |", "",
+    "```sh", "paperclipai agent retry <id>", "```", "",
+    "![shot](x.png)", "", "- A list item. With two sentences.", "",
+  ].join("\n");
+  const added = new Set([3, 7, 12, 14, 15, 16, 18, 20]);
+  const st = extractStatements({ page: "docs/a.md", newText, oldText, addedLines: added });
+  const kinds = st.map((x) => x.kind).join(",");
+  assert(kinds === "meta,sentence,sentence,sentence,row,code,sentence,sentence", kinds);
+  assert(st[1].older && st[2].older && !st[3].older, "sentences the old page had are marked older, and still listed");
+  assert(st[1].flags.includes("scope") && st[4].flags.includes("scope") && st[0].flags.includes("count"), JSON.stringify(st.map((x) => x.flags)));
+  assert(st[3].ui.join() === "Save member", "labels are collected for the word-for-word check");
+  assert(st[5].text === "paperclipai agent retry <id>" && st[5].line === 15, "a code sample is one statement");
+  assert(new Set(st.map((x) => x.id)).size === st.length, "ids are unique");
+  const again = extractStatements({ page: "docs/a.md", newText: newText.replace("Click **Save member**", "Click **Save access**"), oldText, addedLines: added });
+  assert(again[1].id === st[1].id && again[3].id !== st[3].id, "an id follows the wording: changing a word makes a new statement, its neighbours keep theirs");
+  assert(extractStatements({ page: "docs/b.md", newText, oldText: null, addedLines: null }).length === 9, "a new page is in scope whole (the untouched table row too)");
+  assert(extractStatements({ page: "docs/a.md", newText, oldText, addedLines: new Set() }).length === 0, "nothing added, nothing to check");
+});
+
+function reviewFixture() {
+  const mk = (page, n) => Array.from({ length: n }, (_, i) => ({ id: `${page}-${i}`, page: `docs/${page}.md`, line: i + 1, kind: "sentence", text: `Statement ${i} on ${page}.`, older: false, flags: [], ui: [] }));
+  const statements = [...mk("a", 3), ...mk("b", 2), ...mk("c", 1)];
+  const ledger = newLedger({ base: "x" });
+  for (const s of statements) ledger.statements[s.id] = { page: s.page, line: s.line, text: s.text, older: false };
+  return { statements, ledger };
+}
+
+test("review: a statement ships on two OKs from different reviewers; round 2 on reads what is still owed", () => {
+  const { statements, ledger } = reviewFixture();
+  const r1 = planRound(ledger, statements, 1);
+  assert(r1.length === 1 && r1[0].items.length === 6, "round 1: everything once");
+  recordVerdicts(ledger, statements.slice(0, 5).map((s) => ({ id: s.id, v: "OK", code: "ui/src/a.ts:1" })), { round: 1, reviewer: "r1b1" });
+  assert(planRound(ledger, statements, 1)[0].items.map((s) => s.id).join() === "c-0", "planning round 1 again hands out only what was left unanswered");
+  recordVerdicts(ledger, [{ id: "c-0", v: "OVERSTATED", code: "ui/src/c.ts:9", problem: "narrower" }], { round: 1, reviewer: "r1b2" });
+  let st = reviewStatus(ledger, statements);
+  assert(!st.done && st.flagged.length === 1 && st.waiting.length === 5 && st.fix_rule === "smallest-fix", JSON.stringify([st.flagged.length, st.waiting.length, st.fix_rule]));
+  assert(recordVerdicts(ledger, [{ id: "a-0", v: "OK", code: "ui/src/a.ts:1" }], { round: 1, reviewer: "r1b1" }) === 0, "one reviewer answers once per statement");
+
+  // The run fixes c-0: new wording, new id, no verdicts yet.
+  const fixed = [...statements.slice(0, 5), { ...statements[5], id: "c-0-fixed", text: "Statement 0 on c, narrowed." }];
+  ledger.statements["c-0-fixed"] = { page: "docs/c.md", line: 1, text: "Statement 0 on c, narrowed." };
+  const r2 = planRound(ledger, fixed, 2, { maxStatements: 100 });
+  const copies = r2.flatMap((b) => b.items).filter((s) => s.id === "c-0-fixed").length;
+  assert(copies === 2 && r2.length === 2, `the rewritten sentence goes to two reviewers in round 2: ${copies} copies in ${r2.length} batches`);
+  assert(r2.flatMap((b) => b.items).filter((s) => s.id === "a-0").length === 1, "a sentence with one OK needs one more reader");
+  recordVerdicts(ledger, r2[0].items.map((s) => ({ id: s.id, v: "OK", code: "ui/src/a.ts:2" })), { round: 2, reviewer: "r2b1" });
+  st = reviewStatus(ledger, fixed);
+  assert(!st.done && st.waiting.length === 1 && st.waiting[0].id === "c-0-fixed", "one OK is not enough for the fix");
+  recordVerdicts(ledger, r2[1].items.map((s) => ({ id: s.id, v: "OK", code: "ui/src/c.ts:9" })), { round: 2, reviewer: "r2b2" });
+  st = reviewStatus(ledger, fixed);
+  assert(st.done && st.double_checked === 6 && st.fixed === 1 && planRound(ledger, fixed, 3).length === 0, JSON.stringify([st.done, st.double_checked, st.fixed]));
+  const table = renderReviewTable(st);
+  assert(table.includes("| 1 | 2 | 6 | 0 | 1 | 0 | 0 | 0 |") && table.includes("6 of 6 statements"), table);
+});
+
+test("review: one finding can be settled from the code, two cannot; later rounds may only copy or cut", () => {
+  const { statements, ledger } = reviewFixture();
+  recordVerdicts(ledger, statements.map((s) => ({ id: s.id, v: "OK", code: "x/a.ts:1" })), { round: 1, reviewer: "r1b1" });
+  recordVerdicts(ledger, [{ id: "a-0", v: "WRONG", code: "x/a.ts:3", problem: "p" }], { round: 2, reviewer: "r2b1" });
+  assert(standing(ledger, "a-0").open.length === 1 && !standing(ledger, "a-0").done, "a finding stands until the page changes or the run settles it");
+  assert(planRound(ledger, statements, 3).flatMap((b) => b.items).every((s) => s.id !== "a-0"), "a flagged statement waits for the run, not for another reader");
+  recordVerdicts(ledger, [{ id: "a-0", v: "OK", code: "x/a.ts:3", note: "the branch at :3 is the one the sentence names" }], { round: 2, reviewer: ORCHESTRATOR });
+  assert(standing(ledger, "a-0").done, "settled: the reviewer's OK and the run's reading are the two");
+  recordVerdicts(ledger, [{ id: "a-0", v: "OVERSTATED", code: "x/a.ts:5", problem: "q" }], { round: 3, reviewer: "r3b1" });
+  assert(!standing(ledger, "a-0").done && standing(ledger, "a-0").open.length === 2, "reported by two reviewers: the page has to change");
+  assert(reviewStatus(ledger, statements).fix_rule === "copy-or-cut", "round 3 fixes may not rewrite");
+  recordVerdicts(ledger, [{ id: "b-0", v: "UNPROVEN", code: null, note: "looked in server/src" }], { round: 4, reviewer: "r4b1" });
+  assert(reviewStatus(ledger, statements).fix_rule === "cut", "after round 4 what is open is cut");
+});
+
+test("review: a reply has to answer every statement with a line of code that exists", () => {
+  const { statements } = reviewFixture();
+  const batch = { items: statements.slice(0, 5) };
+  const exists = (p) => p === "ui/src/a.tsx";
+  const r = checkReply(
+    batch,
+    {
+      verdicts: [
+        { n: 1, v: "ok", code: "ui/src/a.tsx:10-14" },
+        { n: 2, v: "OK", code: "ui/src/gone.tsx:3" },
+        { n: 3, v: "OVERSTATED", code: "ui/src/a.tsx:20", problem: "only for admins", fix: "drop-words", now: "Admins see it." },
+        { n: 4, v: "OK", code: "doc/README.md:4" },
+        { n: 9, v: "OK", code: "ui/src/a.tsx:1" },
+      ],
+    },
+    { pathExists: exists },
+  );
+  assert(r.rows.length === 2 && r.rows[0].v === "OK" && r.rows[1].now === "Admins see it.", JSON.stringify(r.rows));
+  assert(r.missing.sort().join() === "2,4,5", `unanswered or unusable: ${r.missing}`);
+  const errs = r.errors.join("\n");
+  assert(errs.includes("not a file in the parent code") && errs.includes("not evidence") && errs.includes("no such statement"), errs);
+  const na = checkReply({ items: statements.slice(0, 3) }, { verdicts: [{ n: 1, v: "OK", code: "n/a" }, { n: 2, v: "OK", code: "n/a", note: "a link to another page" }, { n: 3, v: "UNPROVEN", note: "searched ui/src and server/src" }] });
+  assert(na.rows.length === 2 && na.missing.join() === "1", 'n/a needs a reason; UNPROVEN needs where you looked');
+  assert(checkReply(batch, { verdicts: [{ n: 1, v: "WRONG", code: "ui/src/a.tsx:1" }] }).errors[0].includes('needs "problem"'), "a finding says what the code does instead");
+  assert(checkReply(batch, "not json").missing.length === 5, "no verdicts at all");
+});
+
+test("review.mjs: plan, record, settle and status drive a change to two OKs per statement", () => {
+  const dir = mkdtempSync(join(tmpdir(), "sync-review-"));
+  const g = (...a) => spawnSync("git", a, { cwd: dir, encoding: "utf8" });
+  g("init", "-q", "-b", "nightly");
+  g("config", "user.email", "t@example.com");
+  g("config", "user.name", "t");
+  writeFile(dir, "docs/a.md", "---\nseo_title: A\n---\n# A\n\nAgents run every hour.\n");
+  g("add", "-A");
+  g("commit", "-q", "-m", "base");
+  const base = g("rev-parse", "HEAD").stdout.trim();
+  writeFile(dir, "docs/a.md", "---\nseo_title: A\n---\n# A\n\nAgents run every hour. Click **Save member** to keep the change.\n");
+  writeFile(dir, "docs/new.md", "---\nseo_title: New\n---\n# New\n\nA new page with one claim.\n");
+  const parent = mkdtempSync(join(tmpdir(), "sync-review-parent-"));
+  writeFile(parent, "ui/src/Access.tsx", 'export const label = "Save member";\n');
+  const runDir = join(dir, ".run");
+  const cli = (...a) => spawnSync(process.execPath, [join(SELF_DIR, "review.mjs"), ...a], { cwd: dir, encoding: "utf8" });
+
+  assert(cli("status", "--run-dir", runDir, "--base", base).status === 3, "a change with no review is not done");
+  const plan = JSON.parse(cli("plan", "--run-dir", runDir, "--base", base, "--round", "1", "--parent-src", parent, "--json").stdout);
+  assert(plan.statements === 3 && plan.batches.length === 1 && plan.batches[0].statements === 3, JSON.stringify(plan));
+  const list = readFileSync(plan.batches[0].statements_file, "utf8");
+  assert(list.includes("[older text]") && list.includes("docs/new.md:6") && !list.includes("not found word for word"), list);
+  assert(readFileSync(plan.batches[0].diff, "utf8").includes("=== new page docs/new.md"), "an untracked page is handed over whole");
+
+  const reply = join(dir, ".run", "r1.json");
+  const ok = (ns) => JSON.stringify({ verdicts: ns.map((n) => ({ n, v: "OK", code: "ui/src/Access.tsx:1" })) });
+  writeFileSync(reply, `Here is my reply:\n${JSON.stringify({ verdicts: [{ n: 1, v: "OK", code: "ui/src/Access.tsx:1" }, { n: 2, v: "OVERSTATED", code: "ui/src/Access.tsx:1", problem: "only owners see it" }, { n: 3, v: "OK", code: "ui/src/Nope.tsx:1" }] })}`);
+  const rec = JSON.parse(cli("record", "--run-dir", runDir, "--round", "1", "--batch", "1", "--reply", reply, "--json").stdout);
+  assert(rec.recorded === 2 && rec.findings.length === 1 && rec.missing.join() === "3", JSON.stringify(rec));
+  const fill = JSON.parse(cli("plan", "--run-dir", runDir, "--base", base, "--round", "1", "--json").stdout);
+  assert(fill.batches.length === 1 && fill.batches[0].n === 2 && fill.batches[0].statements === 1, `the unanswered one goes to a second reviewer: ${JSON.stringify(fill.batches)}`);
+  writeFileSync(reply, ok([1]));
+  cli("record", "--run-dir", runDir, "--round", "1", "--batch", "2", "--reply", reply);
+
+  const flagged = JSON.parse(cli("status", "--run-dir", runDir, "--base", base, "--json").stdout).flagged[0];
+  assert(cli("settle", "--run-dir", runDir, "--id", flagged.id, "--code", "ui/src/Nope.tsx:1", "--why", "x").status === 1, "settling needs code that exists");
+  assert(cli("settle", "--run-dir", runDir, "--id", flagged.id, "--code", "ui/src/Access.tsx:1", "--why", "the label is rendered for every role").status === 0, "settled from the code");
+  const r2 = JSON.parse(cli("plan", "--run-dir", runDir, "--base", base, "--round", "2", "--json").stdout);
+  assert(r2.in_round === 3, `round 2 reads every statement once more, the settled one too (the run's reading is one OK, not two): ${r2.in_round}`);
+  writeFileSync(reply, ok([1, 2, 3]));
+  cli("record", "--run-dir", runDir, "--round", "2", "--batch", "1", "--reply", reply);
+  const done = cli("status", "--run-dir", runDir, "--base", base);
+  assert(done.status === 0 && done.stdout.includes("3 of 3"), done.stdout);
+
+  // A word changed after the loop: the statement is new and unreviewed again.
+  writeFile(dir, "docs/a.md", "---\nseo_title: A\n---\n# A\n\nAgents run every hour. Click **Save member** to keep every change.\n");
+  const after = cli("status", "--run-dir", runDir, "--base", base);
+  assert(after.status === 3 && after.stdout.includes("2 of 3"), `prose changed after the loop is caught: ${after.stdout}`);
+  rmSync(dir, { recursive: true, force: true });
+  rmSync(parent, { recursive: true, force: true });
 });
 
 // ----------------------------------------------------------------------------
