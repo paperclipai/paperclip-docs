@@ -35,7 +35,7 @@ The group is fixed for the life of the connection.
 
 1. Open **Connectors** and select **Google Docs**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
-3. Check the capability group. Setup starts on the group that can make changes; to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Paperclip uses **Connect with Paperclip** when your instance offers it. To use your own client instead, select **Use your own Google OAuth app** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md).
+3. Check the capability group. Setup starts on the group that can make changes; to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Paperclip uses its managed Google sign-in when your instance offers it. To use your own client instead, select **Use your own Google OAuth app** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md).
 4. Complete Google's consent screen with the registered Workspace account.
 
 ## Choose access
@@ -77,7 +77,7 @@ If you want to confirm editing, do it on a scratch document you created for the 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
 | Google refuses before the consent screen | Developer Preview registration is incomplete | Finish registration and retry |
-| **Connect with Paperclip** is not offered | The instance is self-hosted rather than on Paperclip Cloud, or Cloud is not advertising the Docs profile | Use your own Google OAuth app |
+| Paperclip-managed sign-in is not offered | The instance is self-hosted rather than on Paperclip Cloud, or Cloud is not advertising the Docs profile | Use your own Google OAuth app |
 | A document cannot be found | It is not shared with the authorizing account | Share it in Google Drive; no reconnect needed |
 | `update_doc` is missing | The connection was made with **Read only** | Make a connection with **Read & edit** |
 | An edit did not produce the formatting you expected | The update goes through the Docs API, which does not cover every editor feature | Finish the formatting in Google Docs |

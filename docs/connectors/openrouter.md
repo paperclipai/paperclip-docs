@@ -30,7 +30,7 @@ Paperclip checks the key with OpenRouter before it saves anything. If the check 
 | --- | --- |
 | *"The provider rejected this API key."* | Copy the key again, or create a new one from [OpenRouter keys](https://openrouter.ai/keys) |
 | *"The provider account for this API key has no credit or billing set up. Add credit with the provider, then try again."* | Add credit or billing details to the OpenRouter account, then connect again |
-| *"The provider is limiting requests for this account right now. Wait a minute, then try again."* | Wait a minute, then select **Connect** again |
+| *"The provider is limiting requests for this account right now. Wait a minute, then try again."* | Wait a minute, paste the key again, then select **Connect** |
 | *"The provider is having problems right now. Try again in a few minutes."* | The provider is having an outage. Try again later |
 | *"The provider did not answer in time. Try again."* | Try again |
 | *"Paperclip could not reach the provider. Check this server's network connection, then try again."* | Check that the server running Paperclip can reach the internet |

@@ -18,7 +18,7 @@ Agents can read the calendars on your Google account, look up events, and check 
 
 - A Google Workspace account that can already see the calendars you want agents to use.
 - Developer Preview registration for that account, completed and confirmed by Google. Register every additional account before it connects; an unregistered account fails at authorization, not at connect time.
-- On your own Paperclip server, **Connect with Paperclip** is not offered, because Paperclip-managed Google sign-in works only on Paperclip Cloud. You will need your own Google OAuth client with the **Calendar API** and **Calendar MCP API** enabled. [Set up your own Google OAuth app](google-setup.md) is the complete procedure — do it before you start here.
+- On your own Paperclip server, Paperclip-managed Google sign-in is not offered, because it works only on Paperclip Cloud. You will need your own Google OAuth client with the **Calendar API** and **Calendar MCP API** enabled. [Set up your own Google OAuth app](google-setup.md) is the complete procedure — do it before you start here.
 
 ## Pick a capability group
 
@@ -35,7 +35,7 @@ The group is fixed for the life of the connection. To change it, make a new conn
 
 1. Open **Connectors** and select **Google Calendar**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
-3. Check the capability group. Setup starts on the group that can make changes; to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Paperclip uses **Connect with Paperclip** when your instance offers it. To use your own client instead, select **Use your own Google OAuth app** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md).
+3. Check the capability group. Setup starts on the group that can make changes; to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Paperclip uses its managed Google sign-in when your instance offers it. To use your own client instead, select **Use your own Google OAuth app** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md).
 4. Complete Google's consent screen with the registered Workspace account.
 
 ## Choose access
@@ -73,7 +73,7 @@ Do not verify with a test event on a shared calendar — attendees get notified.
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
 | Google refuses before the consent screen | Developer Preview registration is incomplete for the signing-in account | Finish registration and retry |
-| **Connect with Paperclip** is not offered | The instance is self-hosted rather than on Paperclip Cloud, or Cloud is not advertising the Calendar profile | Use your own Google OAuth app |
+| Paperclip-managed sign-in is not offered | The instance is self-hosted rather than on Paperclip Cloud, or Cloud is not advertising the Calendar profile | Use your own Google OAuth app |
 | A calendar is missing | It is not on the authorizing account's calendar list | Subscribe to or share the calendar in Google Calendar; no reconnect needed |
 | Event writes are absent | The connection was made with **Read only** | Make a connection with **Read & manage** |
 | Times look wrong by a fixed offset | The event's timezone differs from the one you are reading in | Compare against the calendar's timezone |

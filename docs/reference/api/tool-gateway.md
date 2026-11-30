@@ -379,7 +379,7 @@ POST /api/tool-gateway/action-requests/{id}/decline
 
 The list route takes a `status` query parameter and defaults to `pending`. Approve and decline both need `companyId`, either in the body or as a query parameter, and both require an active non-viewer membership.
 
-Only a person can decide: a caller with no user ID is refused `403` with `human_review_required`. When the request is tied to a task's review card, these routes apply the same rules as answering the card on the task:
+Only a person can decide: a board caller with no user ID is refused `403` with `human_review_required`. When the request is tied to a task's review card, these routes apply the same rules as answering the card on the task:
 
 | Status | Code | When |
 | --- | --- | --- |

@@ -19,7 +19,7 @@ Paperclip lets you bind a provider key into an agent's `adapterConfig.env` in on
 | Storage shape | What it looks like | Where you rotate it |
 |---|---|---|
 | **Text value** | The key is pasted directly into a row of the agent's **Environment variables** card. | On the agent itself — paste the new value into the row and save. |
-| **Organization secret** | The agent's env-var row points at a secret in Paperclip's secret store, usually on the `latest` version. | In **Company Settings → Secrets** — rotate the secret once, and every agent bound to its `latest` version picks up the new value. |
+| **Organization secret** | The agent's env-var row points at a secret in Paperclip's secret store, usually on the `latest` version. | In **Settings → Secrets** — rotate the secret once, and every agent bound to its `latest` version picks up the new value. |
 
 > **Tip:** If you have more than one agent on the same provider, store the key as an organization secret. Rotation becomes a single edit instead of one trip per agent.
 
@@ -63,7 +63,7 @@ Use this when the key's row on the agent's **Secrets & variables** page shows a 
 }
 ```
 
-1. Open **Company Settings → Secrets**.
+1. Open **Settings → Secrets**.
 2. Find the secret the agent is referencing — it's usually named after the provider (`anthropic-key`, `openai-key`, etc.). Type part of the name into **Search all secrets** if the list is long. A key Paperclip saved for you when you connected a model account sits under **Managed by Paperclip** at the bottom of the list, in the **Model sign-ins** group, where it's shown as **Model provider key**.
 3. Click the secret to open its detail panel. The **Agents that can use it** section shows which agents receive it.
 4. Click **Replace value**, paste the new key into **New value**, and click **Save new value**. Paperclip stores it as a new version and bumps `latestVersion`; the old value is kept as an earlier version.
@@ -146,7 +146,7 @@ If the agent uses two providers (for example a model and an embedding provider),
 
 ## Troubleshooting
 
-**"I added a new secret but the agent still 401s"** — Creating a secret in **Company Settings → Secrets** does *not* auto-rewire existing agents. The agent is still using whatever was wired into its `ANTHROPIC_API_KEY` (or equivalent) env-var row when you last saved it. Open the agent → **Secrets & variables** → **Environment variables**. If the row already points at a secret, click the secret name in the value field and pick the new one. If it holds a text value, clear the value first, then open the row's **Value source** switch and choose **Organization secret** and pick the new secret from **Select secret…** (with a value still in the field, that choice opens **Store value as secret** instead). Click **Save changes**. Then run the test from **Harness / Runtime**. If the row was set to **Text value** with the old key, that text value is what the agent keeps using, whatever new secret you create elsewhere — switching the row to **Organization secret** is the fix.
+**"I added a new secret but the agent still 401s"** — Creating a secret in **Settings → Secrets** does *not* auto-rewire existing agents. The agent is still using whatever was wired into its `ANTHROPIC_API_KEY` (or equivalent) env-var row when you last saved it. Open the agent → **Secrets & variables** → **Environment variables**. If the row already points at a secret, click the secret name in the value field and pick the new one. If it holds a text value, clear the value first, then open the row's **Value source** switch and choose **Organization secret** and pick the new secret from **Select secret…** (with a value still in the field, that choice opens **Store value as secret** instead). Click **Save changes**. Then run the test from **Harness / Runtime**. If the row was set to **Text value** with the old key, that text value is what the agent keeps using, whatever new secret you create elsewhere — switching the row to **Organization secret** is the fix.
 
 **A 401 from the provider after a rotation** — The provider (not Paperclip) is rejecting the credential, which means the request reached them with *some* key. Two common causes: (1) the key value itself is wrong — whitespace pasted around it, copied from the wrong account/workspace, or the new console account hasn't been funded yet; (2) the agent picked up an old text value rather than the rotated secret. Re-copy the key from the provider console, paste it as a text value temporarily to isolate which side is wrong, then move it back to an organization secret once the test passes.
 
