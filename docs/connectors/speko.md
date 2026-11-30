@@ -9,7 +9,7 @@ Sometimes it's quicker to say what you need than to type it. Speko lets you talk
 
 One connection links one Speko voice persona to one Paperclip agent.
 
-> **Warning:** Speko is experimental. Browser voice is the main path. Outgoing and incoming phone calls are also experimental and haven't been fully tested against live phone lines yet.
+> **Warning:** Speko is experimental.
 
 ## Before you connect
 
@@ -24,7 +24,7 @@ One connection links one Speko voice persona to one Paperclip agent.
 3. In Paperclip, open **Connectors**, find **Speko**, and select **Connect**.
 4. Choose the Paperclip agent this voice will speak for. It stays fixed for the connection.
 5. Paste the **Speko agent ID** and **Speko API key**, then click **Connect Speko**. Paperclip saves both, plus a generated callback signing secret, in the company vault.
-6. On **Test your Speko voice connection**, start a conversation. Ask the agent to do some work, add a spoken follow-up, and listen for its result. Then click **Verify test conversation**.
+6. On **Test your Speko voice connection**, start a conversation. Ask the agent to do some work, add a spoken follow-up, and listen for its result. Then click **Verify test conversation**, or click **Skip test & finish** to finish setup without verifying a test conversation.
 
 Before testing, check the recording and retention settings in your Speko workspace. Speko may keep recordings according to those settings; Paperclip keeps the task history.
 
@@ -41,6 +41,8 @@ The connection's **Settings** tab has the phone options.
 ### Let the agent call you
 
 Under **Call my phone**, enter **Your callback number** in international format (starting with `+` and the country code). Tick **Allow this agent to call me about my tasks**, then click **Save phone setting**.
+
+When the agent calls you, it can pass a short message, such as an update or a question, that you hear as soon as you pick up.
 
 ### Incoming calls
 
@@ -65,6 +67,8 @@ The **Access** tab explains who can use voice:
 - Incoming calls without approval can only start a new low-trust task.
 
 The **Activity** tab lists your calls under **Recent activity**: browser conversations, incoming calls, and outgoing calls, with their status, duration, Speko charge, and transcript once Speko finishes its call report. Agent costs are tracked separately, and recordings stay in Speko.
+
+For phone calls, Paperclip also saves the transcript as a document on the call's task: **Outbound phone call transcript** for a call the agent made, and **Phone conversation transcript** for an incoming call.
 
 ## Company Phone Agent
 

@@ -58,7 +58,7 @@ When you start the connection, Paperclip opens a **Connect Google Workspace** pi
 | **Drive** | Drive files, plus Docs, Sheets, and Slides | **Read only** or **Read & write** |
 | **Calendar** | Your calendars and events | **Read only** or **Read & write** |
 
-All three start switched on with **Read & write**. Switch a service off to leave it out entirely, or set it to **Read only**. You need at least one service on to continue. If you select **Cancel** in the picker, you go back to the previous step and Paperclip remembers your choices for the next try. To back out of setup completely, select **Cancel** at the top of the screen: the new connection, which never finished its first sign-in, is removed rather than left behind on the **Connectors** page.
+All three start switched on with **Read & write**. Switch a service off to leave it out entirely, or set it to **Read only**. You need at least one service on to continue. If you select **Cancel** in the picker, you go back to the previous step and Paperclip remembers your choices for the next try. To back out of setup completely, select **Cancel** at the top of the screen.
 
 Your picks decide what Paperclip asks Google for:
 

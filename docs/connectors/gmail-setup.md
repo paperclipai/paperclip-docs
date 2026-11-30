@@ -26,7 +26,7 @@ If you plan to use **Connect with Paperclip** rather than your own OAuth client,
 
 ## 2. If you are bringing your own OAuth client
 
-Skip this section if you are on Paperclip Cloud, **Connect with Paperclip** is offered, and you don't need the **Read & archive** group. On your own Paperclip server you always need it: Paperclip-managed Google sign-in works only on Paperclip Cloud.
+Skip this section if you are on Paperclip Cloud, Paperclip-managed sign-in is offered, and you don't need the **Read & archive** group. On your own Paperclip server you always need it: Paperclip-managed Google sign-in works only on Paperclip Cloud.
 
 In the [Google Cloud console](https://console.cloud.google.com/auth/clients):
 
@@ -56,14 +56,14 @@ To change groups later, create a second connection with the group you want and r
 
 Setup is one screen. Paperclip fills in a default for who the connection belongs to and which agents may use it, and you change anything that does not fit before you sign in.
 
-1. Select **Connectors** in the sidebar.
+1. Select **Plugins** in the sidebar.
 2. Find **Gmail** and select **Add account**. The row is there only when you already have a saved Gmail connection. Without one, start from the connection card an agent posts on its task.
 3. Read the access line above the main button. It says who the connection signs in as and which agents can use it. For a mailbox, the default is rarely what you want, so select **Change**:
    - Under **Which humans can use this credential?**, **Just me** is the usual answer for a mailbox — agents use the credential only on runs where you are the responsible person. **Any human in the organization** makes one mailbox available on runs started by anyone in its **human audience**, which you set on the connection's identity card as either **Any human in the company** or **Humans I pick** with a named list. Narrow that audience for a mailbox: leaving it open means any colleague's run can read the inbox. It requires the connection-manager permission and suits a genuinely shared inbox, not a person's mail.
    - Under **Which agents can use this connection**, choose **Just agents I pick** and name them. A mailbox is not something to hand to every agent by default.
    - Under **What should Paperclip be able to do?**, pick the capability group from step 3.
 4. Choose the setup path:
-   - **Connect with Paperclip** — Paperclip's managed Google client. Offered only on Paperclip Cloud, and only when Cloud advertises the Gmail profile. Setup uses it by default when it is offered.
+   - Paperclip's managed Google client. Offered only on Paperclip Cloud, and only when Cloud advertises the Gmail profile. Setup uses it by default when it is offered.
    - **Use your own Google OAuth app** — select it to supply the client ID and secret from step 2. **Use Paperclip instead** switches back.
 5. Complete Google's consent screen with the registered Workspace account.
 
@@ -88,7 +88,7 @@ Do not verify by creating a draft.
 | Symptom | Cause |
 | --- | --- |
 | Google refuses before the consent screen | The signing-in Workspace account or the Cloud project is not registered for Developer Preview. |
-| **Connect with Paperclip** is not offered | The instance is self-hosted rather than on Paperclip Cloud, or Cloud is not advertising the Gmail profile. On **Read & archive** it is never offered: that group needs your own OAuth app. |
+| Paperclip-managed sign-in is not offered | The instance is self-hosted rather than on Paperclip Cloud, or Cloud is not advertising the Gmail profile. On **Read & archive** it is never offered: that group needs your own OAuth app. |
 | Consent completes but the connection shows **Setup incomplete** | The final step was not finished. Select **Finish setup**. |
 | Redirect URI mismatch | The callback URI registered on your Google OAuth client does not match the one Paperclip displays. |
 

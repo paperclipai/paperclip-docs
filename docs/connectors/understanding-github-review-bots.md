@@ -314,14 +314,15 @@ waits, and it starts the next turn, ahead of any automatic continuation of a
 review that stopped on a blocker. That way the next review is bound to the
 newest commit rather than to the one the stopped review started on.
 
-An automatic review is only allowed to review the commit it was started for. If
-the PR has moved on to a newer commit by the time the agent uses its review
-tools, the review is superseded and the tools refuse it. The refusal names both
-commits, says whether a newer automatic review for the new commit is already
-queued on the task, and tells the agent to stop: *"Stop this review: do not call
-review tools again and do not post the review as an ordinary comment."* When no
-newer review is queued, it adds that an authorized person can request a manual
-review. The refusal is final for that run, so retrying it won't help.
+An automatic review is only allowed to review the commit it was started for,
+while the PR is open. If the PR has moved on to a newer commit, or has been
+merged or closed, by the time the agent uses its review tools, the review is
+superseded and the tools refuse it. The refusal tells the agent not to call
+review tools again, not to post the review as an ordinary comment, and not to
+block the task or ask anyone to request a review. When the PR is still open and
+a newer automatic review for the new commit is already queued on the task, it
+tells the agent to leave the task open for that review; otherwise, to finish
+the task as done. The refusal is final for that run, so retrying it won't help.
 
 A complete assessment has to cover every changed file in the PR that isn't
 excluded, not only the files that changed since the last review. If the agent
@@ -344,7 +345,12 @@ get one editable comment per request.
 If the work stops before the agent posts a result, Paperclip updates the comment
 so it doesn't keep claiming the bot is still working. When the task is blocked,
 the comment reads *"Work is paused. Your request is saved. See the Paperclip
-task for details."* and the request stays open until work resumes. If GitHub is slow or briefly
+task for details."* and the request stays open until work resumes. Otherwise,
+if the agent has published a later response on the same PR or issue since your
+request, the comment links to it as the *latest response*. Without such a
+response, if the run stopped and Paperclip continues it automatically, the
+comment keeps waiting for that continuation, for up to 30 minutes after the run
+last changed. If GitHub is slow or briefly
 unavailable while the result is being published, Paperclip retries it from the
 saved assessment instead of asking the agent to review again, and it does not
 post a duplicate comment or check.
