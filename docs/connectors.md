@@ -41,13 +41,13 @@ Each tile shows the app's name and a short description. A check mark means it's 
 
 A plugin's page lives under `/apps/plugin/`. Its header shows the app, what kind of plugin it is (for example *Connector · Developer tools*), and **Connect** if you haven't connected it yet. Below the header:
 
-- **Accounts** lists every saved account for the app. When you can add another, **Add account** sits at the bottom of the list (**Add connection** for a chat channel).
+- **Accounts** lists every saved account for the app. When you can add another, a button at the bottom of the list does it.
 - **Connector** shows the server the app talks to and how it signs in.
 - **Skills** lists skills that come with the app, when it has any.
 - **Tool permissions** shows the action settings for one of its tool accounts, with a menu to switch accounts when there are several.
 - **Information** lists the category, sign-in kind, server, and the provider's docs link, when the catalog has them.
 
-Each tool account's row shows its status and who it belongs to, then one button:
+Each tool account's row, other than one managed by Composio, Arcade, or Executor, shows its status and who it belongs to, then one button:
 
 - **Settings** opens the account's connection page.
 - **Reconnect** or **Retry access** replaces **Settings** when the account needs attention.

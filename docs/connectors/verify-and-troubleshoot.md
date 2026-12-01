@@ -70,7 +70,7 @@ Select **Reconnect** and sign in again. The connection, its agent access, and it
 
 ### The key stopped working
 
-For an API-key connection, the connection page shows **This app needs reconnecting**, with *"The key stopped working. Paste a new one to get it back online."* when the provider gave no reason. Enter the new key and select **Check & reconnect**. Paperclip saves it and then checks it with the provider. If the check fails, a **Still not working** notice shows the provider's message, or *"That key didn't check out. Try another."* when there is none. For the connections that work differently, see [Replace an API key](reauthorize-and-disconnect.md#replace-an-api-key).
+For an API-key connection, the connection page shows **This app needs reconnecting**, with *"The key stopped working. Paste a new one to get it back online."* when the provider gave no reason. Enter the new key and select **Check & reconnect**. Paperclip saves it and then checks it with the provider. If the check fails, a **That key didn't work** notice shows the error. For the connections that work differently, see [Replace an API key](reauthorize-and-disconnect.md#replace-an-api-key).
 
 ### The credential belongs to someone else
 

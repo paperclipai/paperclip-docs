@@ -159,7 +159,7 @@ Your own GitHub connection also helps you read tasks. When you hover or focus a 
 
 ## Limitations
 
-The managed repository-tool path depends on Cloud enrollment. The review-bot path uses its own App. An instance with an HTTPS address and no Cloud connection creates that App directly. One on a local loopback address (`http://localhost`, `http://127.0.0.1`, or `http://[::1]`) with no Cloud connection is asked to *"Use Paperclip Cloud to receive GitHub events for this local instance."*, and one on any other plain-HTTP address is refused with *"Use an enrolled HTTPS or local browser address"*. Both require appropriate GitHub repository access; review bots also have an enabled-repository subset in Paperclip. Paperclip cannot constrain shell Git or `gh` with per-action settings.
+The managed repository-tool path depends on Cloud enrollment. The review-bot path uses its own App. An instance with an HTTPS address and no Cloud connection creates that App directly. One on a local loopback address (`http://localhost`, `http://127.0.0.1`, or `http://[::1]`) with no Cloud connection is shown *"Paperclip Cloud receives GitHub events and securely delivers them to this instance."* with a **Connect Paperclip Cloud** button, and one on any other plain-HTTP address is refused with *"Use an enrolled HTTPS or local browser address"*. Both require appropriate GitHub repository access; review bots also have an enabled-repository subset in Paperclip. Paperclip cannot constrain shell Git or `gh` with per-action settings.
 
 ## Related guides
 
