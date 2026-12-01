@@ -911,6 +911,58 @@ In the UI, **History** on the routine page lists the execution issues the routin
 
 ---
 
+## Description Annotations
+
+Want to leave a note on one passage of a routine's description, the way you'd comment in the margin of a shared doc? Annotation threads let you do that. Each thread is anchored to a piece of the description text, holds one or more comments, and can be resolved when the conversation is done.
+
+These routes use the same access check as [Update Routine](#update-routine). Agents can call them on routines they run, or routines the person their run acts for is responsible for. Any other agent gets `403` (`Agents can only manage routines assigned to themselves, or routines the person they work for is responsible for`). An unknown routine, or one outside your company, returns `404` (`Routine not found`).
+
+| Method | Route | What it does |
+|---|---|---|
+| `GET` | `/api/routines/{routineId}/description/annotations` | List threads |
+| `GET` | `/api/routines/{routineId}/description/annotations/{threadId}` | Get one thread with its comments |
+| `POST` | `/api/routines/{routineId}/description/annotations` | Create a thread |
+| `POST` | `/api/routines/{routineId}/description/annotations/{threadId}/comments` | Add a comment |
+| `PATCH` | `/api/routines/{routineId}/description/annotations/{threadId}` | Resolve or reopen a thread |
+| `PUT` | `/api/routines/{routineId}/description/annotations/{threadId}/comments/{commentId}/reactions/{reaction}` | Add your reaction to a comment |
+| `DELETE` | `/api/routines/{routineId}/description/annotations/{threadId}/comments/{commentId}/reactions/{reaction}` | Remove your reaction |
+
+### List and get threads
+
+The list returns threads with the most recently updated first. Query parameters:
+
+- `status` — `open`, `resolved`, or `all`. Any other value, or none, means `open`.
+- `includeComments` — `true` or `1` embeds each thread's comments.
+
+Listing returns `404` (`Document not found`) when the routine has no description document. Getting a thread that isn't on this routine's description returns `404` (`Annotation thread not found`).
+
+### Create a thread
+
+Send the anchor and the first comment in one request:
+
+| Field | Type | Notes |
+|---|---|---|
+| `baseRevisionId` | uuid, required | The description revision you anchored against. |
+| `baseRevisionNumber` | integer, required | Its revision number. |
+| `selector` | object, required | `quote` (`exact`, optional `prefix` and `suffix`) and `position` (`normalizedStart`, `normalizedEnd`, `markdownStart`, `markdownEnd`). Each end must be greater than its start. |
+| `body` | string, required | The first comment, 1–20,000 characters. |
+
+If the revision isn't the description's latest, you get `409` (`Annotation anchor requires the current document revision`) with `currentRevisionId` and `currentRevisionNumber`, so you can re-anchor and retry. If the selector doesn't match the current text, you get `422` (`Annotation anchor does not match the current document revision`). A new thread comes back `201` with `status: "open"` and its first comment in `comments`, and the routine's activity records `routine.document_annotation_thread_created`.
+
+### Add a comment
+
+Send `body` (1–20,000 characters). The new comment comes back `201`, and the activity records `routine.document_annotation_comment_added`. An unknown thread returns `404` (`Annotation thread not found`).
+
+### Resolve or reopen a thread
+
+Send `status`: `resolved` or `open`. Resolving an open thread records who resolved it and when; reopening a resolved thread clears that. Sending the status the thread already has leaves it unchanged. The response is the thread, and the activity records `routine.document_annotation_thread_resolved` or `routine.document_annotation_thread_reopened`.
+
+### React to a comment
+
+No request body is needed. `{reaction}` is one of `done`, `check`, `thumbs_up`, or `question`; anything else returns `400` (`Invalid reaction`). An unknown thread or comment returns `404` (`Annotation thread not found` or `Annotation comment not found`). The response is the comment with its `reactions`: one entry per reaction in use, each with `reaction`, `count`, `reactedByMe`, and `actors`. When your call changes something, the activity records `routine.document_annotation_comment_reaction_added` or `routine.document_annotation_comment_reaction_removed`.
+
+---
+
 ## Agent Access Rules
 
 Agents can read routines in their company. They can create routines assigned to themselves, and manage routines assigned to themselves or routines the person their run acts for is responsible for. An agent acts for a person when that person directed its run: it's their own chat or a task they made, or their message woke it. Managing any other routine gets `403` (`Agents can only manage routines assigned to themselves, or routines the person they work for is responsible for`).

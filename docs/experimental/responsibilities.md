@@ -32,9 +32,11 @@ The new dashboard becomes your company's home page, at `/responsibilities`, and 
 
 Your dashboard is yours alone. Other people in the company have their own, and no other person can see or change yours, company admins included.
 
-The page lists your areas as cards. Click an area's bar to fold or unfold it (this browser remembers which you folded, separately for each company and person), and click the **+** on the bar to add a responsibility there. Under each area, every responsibility is one line: its bar sentence, or its name if it doesn't have a bar yet. Click a line to open that responsibility's page. Apart from one line beside the search counting your areas and responsibilities, the page deliberately leaves out status words and numbers, so you read what you own, not a scoreboard.
+The page lists your areas as cards. Click an area's bar to fold or unfold it (this browser remembers which you folded, separately for each company and person), and click the **+** on the bar of an area that isn't archived to add a responsibility there. Under each area, every responsibility is one line: its bar sentence, or its name if it doesn't have a bar yet. On the right of the line are the avatars of the agents assigned to its routines that aren't archived, up to four, then a count of the rest (*+2*). Click a line to open that responsibility's page. One line beside the search counts the areas and responsibilities shown.
 
 Above the areas, **Search your dashboard** narrows the page to what matches, opening any folded area that has a match, and **New area** adds one. Your areas are your own: renaming or archiving one changes only your dashboard, and a teammate can have an area with the same name. The **Rename area** dialog still reads *"Everyone in the company sees the new name."*, and the archive dialog *"It is archived for everyone in the company"*, but the change only reaches your own area.
+
+Next to the search, the filter button opens **Filters** with a **Routines** group. Tick **Has routines** or **No routines** to keep only the responsibilities with, or without, a routine that isn't archived; areas left with none are hidden, and the ones that remain open even if you folded them. **Clear** removes the filter, and it works together with the search.
 
 At the foot of the page there's a composer for starting a chat from the dashboard. Pick an agent, type, and press Enter: Paperclip opens your [chat](agent-chat.md) with that agent, with your text as the first message.
 

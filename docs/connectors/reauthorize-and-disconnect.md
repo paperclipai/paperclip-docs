@@ -8,7 +8,7 @@ seo_description: Reconnect an expired credential, replace an API key, pause a co
 
 Four different things, often confused. They differ in what survives.
 
-Reconnecting, replacing a key, and deleting all start from the connector's account. Open **Plugins** in the sidebar and open the plugin. Each saved account has a row with a button and a **⋯** menu. **Settings** on the row opens the account's connection page, and the **⋯** menu holds **Permissions** and **Remove connection**.
+Reconnecting, replacing a key, and deleting all start from the connector's account. Open **Plugins** in the sidebar and open the plugin. **Settings** on a tool or AI account's row opens the account's connection page, and the **⋯** menu holds **Permissions** and **Remove connection**.
 
 | Action | Credential | Action settings | Agent access | Connection record |
 | --- | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ Reconnecting, replacing a key, and deleting all start from the connector's accou
 
 For an OAuth connection whose token expired or was revoked at the provider.
 
-1. Find the account's row on the plugin's page. It shows the reason, often *Sign in again to restore access.*, and a **Reconnect** button where **Settings** usually is. Some connections show **Retry access** instead, when Paperclip can restore access without a new sign-in.
+1. Find the account's row on the plugin's page. It shows the reason and a **Reconnect** button where **Settings** usually is. Some connections show **Retry access** instead, when Paperclip can restore access without a new sign-in.
 2. Select **Reconnect** on the row. It opens the connection's page, which shows **Reconnect required** below the tabs with its own **Reconnect** button. Select that one.
 3. Complete the provider sign-in in the tab or window that opens.
 
@@ -41,12 +41,12 @@ For a key-based connection where the key was rotated at the provider.
 When the stored key stops working, the connection needs attention and its page offers a way to paste a new one. The exceptions: a key managed in Vercel Connect shows **Manage in Vercel** instead, and an AI connection or a Zapier, Arcade, Composio, or Executor connection shows a **Reconnect** button that takes you back through setup.
 
 1. Open the connection's page: **Settings** or **Reconnect** on the account's row.
-2. Below the tabs, a card reads **This app needs reconnecting**, usually with *The key stopped working. Paste a new one to get it back online.*
+2. Below the tabs, a card reads **This app needs reconnecting**, with the reason Paperclip recorded, or *The key stopped working. Paste a new one to get it back online.* when there is none.
 3. Enter the new key and select **Check & reconnect**. Paperclip saves the key, then checks it with the provider.
 
-If the check fails, a **Still not working** notice shows the provider's message, or *"That key didn't check out. Try another."* when there is none. *"You don't have permission to reconnect this identity."* in place of the form means your access doesn't let you reconnect this credential: for a shared connection, you need permission to configure it. If the connection is someone else's personal one, the card reads *"The person this connection belongs to must reconnect it."* instead.
+If the check fails, a **That key didn't work** notice shows the error. *"You don't have permission to reconnect this identity."* in place of the form means your access doesn't let you reconnect this credential: for a shared connection, you need permission to configure it. If the connection is someone else's personal one, the card reads *"The person this connection belongs to must reconnect it."* instead.
 
-This form appears only when the connection needs attention. While the old key still works, the connection page has no separate replace-key control.
+This form appears only when the connection needs attention.
 
 ## Pause a connector
 

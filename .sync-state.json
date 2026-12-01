@@ -2,9 +2,9 @@
   "branch_mode": "nightly",
   "base_release_tag": "v2026.1117.0",
   "base_release_sha": "c0f132898d2a2677312d8c72096187b27a3d9a38",
-  "last_seen_parent_sha": "9c1fd24642b7a3315070a123dd5f5a2696995d24",
-  "last_applied_manifest_hash": "23e03eb0e7d530fcd7d07c24f6720f076258c39628583b560d251edc71967e40",
-  "last_run_at": "2026-11-30T11:00:10.960Z",
+  "last_seen_parent_sha": "629281b1e8a4bae014d682a99aa6cd790508414d",
+  "last_applied_manifest_hash": "0607c23fbcdd6d598a3ed923a61a645bdacf5e3d221b7fae76c4514b6828506f",
+  "last_run_at": "2026-12-01T11:00:10.138Z",
   "last_run_outcome": "applied",
   "audits_applied": [
     "1f30573db561f177b947351eba061bd09d4eb4e9",
@@ -13,6 +13,8 @@
     "67a3eb16535684824274be320ab25a4d453c75a1",
     "025e4b7c3e08ea0a720df2c1b0a96c2291ec0630",
     "e04c2a3304e3770ef2b4b2fba8ee173e8ea06231",
-    "9ff968891ca81b6765c01077e2b1038776af0d7b"
+    "9ff968891ca81b6765c01077e2b1038776af0d7b",
+    "ba2e3f2ae5185e0174e365bf64e410a829e15376",
+    "84e5ee21b03ec700b805d0aa9ba8ea92f6824cfc"
   ]
 }

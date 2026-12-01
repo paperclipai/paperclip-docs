@@ -27,7 +27,7 @@ GET /api/companies/{companyId}/tools/action-requests?status=pending
 
 ## What a request shows you
 
-On the **Reviews** page, a request tied to a question on a task shows the same card as that task. Every other request is a card that names the action, plus the app it runs in and the agent that asked when Paperclip knows them. It has **Decline** and **Allow once**. When **Always allow** is offered, it's in the card's **⋯** menu. When the request came from a task, a link at the bottom of the card opens that task.
+On the **Reviews** page, a request tied to a question on a task shows that question as a card with **Deny** and **Allow once**. Every other request is a card that names the action, plus the app it runs in and the agent that asked when Paperclip knows them. It has **Decline** and **Allow once**. When **Always allow** is offered, it's in the card's **⋯** menu. When the request came from a task, a link at the bottom of the card opens that task.
 
 Review the action, connection, and request details shown in the card. The available details depend on the request type. If the preview does not establish what will change, inspect the task and ask the agent to clarify before approving.
 
