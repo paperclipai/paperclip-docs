@@ -1021,6 +1021,16 @@
     #article pre code { background: none; border: none; padding: 0; color: inherit; font-size: inherit;
       /* Block code keeps its own horizontal scroll (pre is overflow-x:auto); don't force-wrap it. */
       overflow-wrap: normal; word-break: normal; }
+    /* Syntax highlighting tokens inside dark code blocks */
+    #article pre code .tok-cmt { color: #7e8a97; font-style: italic; }
+    #article pre code .tok-str { color: #a5d6a7; }
+    #article pre code .tok-kw { color: #c792ea; }
+    #article pre code .tok-fn { color: #82aaff; }
+    #article pre code .tok-num { color: #f78c6c; }
+    #article pre code .tok-prop { color: #89ddff; }
+    #article pre code .tok-var { color: #ffcb6b; }
+    #article pre code .tok-flag { color: #80cbc4; }
+    #article pre code .tok-type { color: #ffcb6b; }
     /* A full SKILL.md is prose-like source rather than a short command snippet.
        Preserve its line breaks and indentation, but wrap long lines so the
        source stays readable without horizontal scrolling on narrow screens. */

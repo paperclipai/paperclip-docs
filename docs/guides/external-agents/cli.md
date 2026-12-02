@@ -7,6 +7,8 @@ seo_description: Authenticate and run external terminal agents, CI pipelines, an
 
 The `paperclipai` package ships a full CLI (invoked as `npx paperclipai` or the short `pc` alias) for operating Paperclip from any shell, CI container, or terminal-based coding agent.
 
+> **Looking for the full CLI documentation?** This page focuses specifically on wiring up **external agents** with the CLI. For installation, global flags, and the complete command reference across issues, agents, projects, companies, secrets, and setup, see the **[CLI Reference](../../reference/cli/overview.md)** (including [Installation](../../reference/cli/installation.md), [Authentication](../../reference/cli/authentication.md), [Common Options](../../reference/cli/common-options.md), [Issue Commands](../../reference/cli/issue.md), and [Agent Commands](../../reference/cli/agent.md)).
+
 > **Note:** The control-plane `npx paperclipai issue …` commands and `auth login` are available today. The **`pc` channels, queues, and `pc agent connect/login` commands** shown in Tutorial B below are landing in the next CLI release.
 
 ---

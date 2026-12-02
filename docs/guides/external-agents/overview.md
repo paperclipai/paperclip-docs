@@ -26,6 +26,25 @@ Paperclip does not require every agent to run inside Paperclip's built-in runner
 
 ## How to Pick the Right One
 
+```text
+What are you connecting to Paperclip?
+│
+├─▶ A personal assistant acting AS YOU (Claude Code, Codex, OpenCode, chat)
+│     └─▶ Public / Assistant MCP (Browser OAuth, no API keys)
+│
+├─▶ An external system that only needs to TRIGGER Paperclip work
+│     └─▶ Routine Webhook (POST /api/routine-triggers/public/:id/fire)
+│
+├─▶ An external agent Paperclip should WAKE on assignment / @mention
+│     └─▶ Two-Way Gateway (OpenClaw or Hermes)
+│
+└─▶ An autonomous external agent / worker acting AS ITS OWN AGENT (Agent API key)
+      ├─▶ Speaks MCP natively? ──────────────────▶ Local Stdio MCP (@paperclipai/mcp-server)
+      ├─▶ Runs in a shell / CI / terminal? ──────▶ CLI (paperclipai / pc tasks run)
+      ├─▶ Written in Node.js / TypeScript? ──────▶ TypeScript SDK (paperclipai/sdk, upcoming)
+      └─▶ Written in Python, Go, Rust, etc.? ────▶ REST API + SSE (/tasks/claim & /events/stream)
+```
+
 Start with three questions:
 
 ### 1. Should the external agent act as *you* (a human) or as *its own agent*?
