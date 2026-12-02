@@ -1381,6 +1381,85 @@ export function renderStaticMarkdown(markdown, { sourceFile = null, routeMap = n
       return defaultLink(resolved.route, title, text);
     };
   }
+function highlightCode(code, lang) {
+  const norm = String(lang || "").trim().toLowerCase();
+  if (!norm) return null;
+  const isShell = norm === "sh" || norm === "bash" || norm === "shell" || norm === "zsh";
+  const isPy = norm === "python" || norm === "py";
+  const isJs = norm === "ts" || norm === "typescript" || norm === "js" || norm === "javascript";
+  const isJson = norm === "json" || norm === "jsonc";
+  const isYaml = norm === "yaml" || norm === "yml";
+  if (!isShell && !isPy && !isJs && !isJson && !isYaml) return null;
+
+  let re;
+  let classify;
+  if (isJson) {
+    re = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/g;
+    classify = (m, str, colon, kw) => {
+      if (str !== undefined) {
+        if (colon) return `<span class="tok-prop">${escapeHtml(str)}</span>${escapeHtml(colon)}`;
+        return `<span class="tok-str">${escapeHtml(str)}</span>`;
+      }
+      if (kw !== undefined) return `<span class="tok-kw">${escapeHtml(kw)}</span>`;
+      return `<span class="tok-num">${escapeHtml(m)}</span>`;
+    };
+  } else if (isShell) {
+    re = /((?:^|\s)#[^\n]*)|("(?:\\.|[^"\\])*"|'(?:[^'\\]|\\.)*')|(\$\{?[A-Za-z_][A-Za-z0-9_]*\}?|\$\?)|((?:^|\s)--?[A-Za-z][A-Za-z0-9-]*)|\b(if|then|elif|else|fi|for|while|do|done|in|case|esac|export|local|return|break|continue|true|false)\b|\b(curl|npx|npm|pnpm|node|git|pc|codex|claude|opencode|sleep|echo|cat)\b/gm;
+    classify = (m, cmt, str, v, flag, kw, fn) => {
+      if (cmt !== undefined) return `<span class="tok-cmt">${escapeHtml(cmt)}</span>`;
+      if (str !== undefined) return `<span class="tok-str">${escapeHtml(str)}</span>`;
+      if (v !== undefined) return `<span class="tok-var">${escapeHtml(v)}</span>`;
+      if (flag !== undefined) return `<span class="tok-flag">${escapeHtml(flag)}</span>`;
+      if (kw !== undefined) return `<span class="tok-kw">${escapeHtml(kw)}</span>`;
+      if (fn !== undefined) return `<span class="tok-fn">${escapeHtml(fn)}</span>`;
+      return escapeHtml(m);
+    };
+  } else if (isPy) {
+    re = /(#[^\n]*)|([fFrRbBuU]?(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'))|\b(import|from|as|def|async|await|class|return|if|elif|else|for|while|in|try|except|finally|with|continue|break|pass|raise|yield|lambda|and|or|not|is|True|False|None)\b|\b([A-Za-z_][A-Za-z0-9_]*)(?=\s*\()|\b(\d+(?:\.\d+)?)\b/g;
+    classify = (m, cmt, str, kw, fn, num) => {
+      if (cmt !== undefined) return `<span class="tok-cmt">${escapeHtml(cmt)}</span>`;
+      if (str !== undefined) return `<span class="tok-str">${escapeHtml(str)}</span>`;
+      if (kw !== undefined) return `<span class="tok-kw">${escapeHtml(kw)}</span>`;
+      if (fn !== undefined) return `<span class="tok-fn">${escapeHtml(fn)}</span>`;
+      if (num !== undefined) return `<span class="tok-num">${escapeHtml(num)}</span>`;
+      return escapeHtml(m);
+    };
+  } else if (isJs) {
+    re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(import|export|from|default|const|let|var|function|async|await|return|if|else|for|of|in|while|do|switch|case|break|continue|try|catch|finally|new|throw|typeof|instanceof|type|interface|class|extends|implements|true|false|null|undefined|void)\b|\b([A-Z][A-Za-z0-9_]*)\b|\b([a-z_$][A-Za-z0-9_$]*)(?=\s*\()|\b(\d+(?:_\d+)*(?:\.\d+)?)\b/g;
+    classify = (m, cmt, str, kw, typ, fn, num) => {
+      if (cmt !== undefined) return `<span class="tok-cmt">${escapeHtml(cmt)}</span>`;
+      if (str !== undefined) return `<span class="tok-str">${escapeHtml(str)}</span>`;
+      if (kw !== undefined) return `<span class="tok-kw">${escapeHtml(kw)}</span>`;
+      if (typ !== undefined) return `<span class="tok-type">${escapeHtml(typ)}</span>`;
+      if (fn !== undefined) return `<span class="tok-fn">${escapeHtml(fn)}</span>`;
+      if (num !== undefined) return `<span class="tok-num">${escapeHtml(num)}</span>`;
+      return escapeHtml(m);
+    };
+  } else {
+    // yaml
+    re = /(#[^\n]*)|^(\s*[A-Za-z0-9_.-]+)(\s*:)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(true|false|null)\b|\b(\d+(?:\.\d+)?)\b/gm;
+    classify = (m, cmt, key, colon, str, kw, num) => {
+      if (cmt !== undefined) return `<span class="tok-cmt">${escapeHtml(cmt)}</span>`;
+      if (key !== undefined) return `<span class="tok-prop">${escapeHtml(key)}</span>${escapeHtml(colon)}`;
+      if (str !== undefined) return `<span class="tok-str">${escapeHtml(str)}</span>`;
+      if (kw !== undefined) return `<span class="tok-kw">${escapeHtml(kw)}</span>`;
+      if (num !== undefined) return `<span class="tok-num">${escapeHtml(num)}</span>`;
+      return escapeHtml(m);
+    };
+  }
+
+  let out = "";
+  let last = 0;
+  for (const match of code.matchAll(re)) {
+    const idx = match.index ?? 0;
+    if (idx > last) out += escapeHtml(code.slice(last, idx));
+    out += classify(...match);
+    last = idx + match[0].length;
+  }
+  if (last < code.length) out += escapeHtml(code.slice(last));
+  return out;
+}
+
   const defaultCode = renderer.code.bind(renderer);
   renderer.code = (code, infostring, escaped) => {
     if (isSkillSourceInfo(infostring)) {
@@ -1388,6 +1467,11 @@ export function renderStaticMarkdown(markdown, { sourceFile = null, routeMap = n
     }
     if (isPromptInfo(infostring)) {
       return `<pre class="prompt-block"><code class="language-prompt" data-copy-prompt>${escapeHtml(code)}</code></pre>\n`;
+    }
+    const lang = String(infostring || "").trim().split(/\s+/)[0] || "";
+    const highlighted = highlightCode(code, lang);
+    if (highlighted !== null) {
+      return `<pre><code class="language-${escapeAttr(lang)}">${highlighted}\n</code></pre>\n`;
     }
     return defaultCode(code, infostring, escaped);
   };
