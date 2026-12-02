@@ -26,7 +26,7 @@ Agents can read the slides and content of a Google Slides presentation, and on a
 | **Read only** | Read presentation slides and content | `presentations.readonly` |
 | **Read & edit** | The above, plus update a presentation | `presentations` |
 
-Neither group asks for Google Drive access. The Slides scope alone is enough to read and edit presentations the account can open, by presentation ID. Connections made with an earlier version asked for more. If a **Connect with Paperclip** connection from before this change stops working, select **Reconnect** to sign in with the smaller set. A connection using your own OAuth app keeps its earlier grant until you reconnect it.
+Neither group asks for Google Drive access. The Slides scope alone is enough to read and edit presentations the account can open, by presentation ID. If a connection that uses Paperclip's own Google app stops working, select **Reconnect** to sign in again with the scopes above. A connection using your own OAuth app keeps the grant it has until you reconnect it.
 
 The group is fixed for the life of the connection.
 

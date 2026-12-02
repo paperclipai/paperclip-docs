@@ -29,7 +29,7 @@ The group is fixed for the life of the connection. To change it, make a new conn
 | **Read only** | Read the calendar list, read and search events, check free/busy | `calendar.calendarlist.readonly`, `calendar.events.freebusy`, `calendar.events.readonly` |
 | **Read & manage** | The above, plus create, update, delete, and respond to events | `calendar.calendarlist.readonly`, `calendar.events` |
 
-**Read & manage** no longer asks for the separate free/busy scope; `calendar.events` already covers suggesting a time. Connections made with an earlier version asked for more. If a **Connect with Paperclip** connection from before this change stops working, select **Reconnect** to sign in with the smaller set. A connection using your own OAuth app keeps its earlier grant until you reconnect it.
+**Read & manage** doesn't ask for the separate free/busy scope; `calendar.events` already covers suggesting a time. If a connection that uses Paperclip's own Google app stops working, select **Reconnect** to sign in again with the scopes above. A connection using your own OAuth app keeps the grant it has until you reconnect it.
 
 ## Connect Google Calendar
 

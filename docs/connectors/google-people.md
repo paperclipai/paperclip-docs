@@ -26,7 +26,7 @@ This connector is read-only. There is no capability group that writes, so an age
 
 1. Open **Connectors** and select **Google People**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
-3. Supply the client ID and secret of your own Google OAuth app, from [Set up your own Google OAuth app](google-setup.md).
+3. If setup opens on *Google People sign-in is unavailable*, select **Use your own Google People OAuth app**. Then supply the client ID and secret of your own Google OAuth app, from [Set up your own Google OAuth app](google-setup.md).
 4. Complete Google's consent screen.
 
 There is one capability group, **Read contacts**, requesting `directory.readonly`, `userinfo.profile`, and `contacts.readonly`.
