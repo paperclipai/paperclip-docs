@@ -146,6 +146,38 @@
     },
     {
       "tier": "Learn",
+      "title": "External Agents",
+      "icon": "plug",
+      "desc": "Connect external agents, coding assistants, CI workers, and custom services to Paperclip via MCP, CLI, REST API, TypeScript SDK, or gateways.",
+      "pages": [
+        {
+          "title": "Working with External Agents",
+          "file": "../docs/guides/external-agents/overview.md"
+        },
+        {
+          "title": "MCP Connections",
+          "file": "../docs/guides/external-agents/mcp-connection.md"
+        },
+        {
+          "title": "CLI (paperclipai & pc)",
+          "file": "../docs/guides/external-agents/cli.md"
+        },
+        {
+          "title": "REST API & Real-Time SSE",
+          "file": "../docs/guides/external-agents/rest-api.md"
+        },
+        {
+          "title": "TypeScript / JS SDK",
+          "file": "../docs/guides/external-agents/sdk.md"
+        },
+        {
+          "title": "Two-Way Gateways & Routine Webhooks",
+          "file": "../docs/guides/external-agents/gateways-and-webhooks.md"
+        }
+      ]
+    },
+    {
+      "tier": "Learn",
       "title": "Connectors",
       "icon": "unplug",
       "desc": "Connect outside services to your agents: app integrations, model providers, and chat channels, plus the access model, per-action permissions, and a setup guide for each one.",
