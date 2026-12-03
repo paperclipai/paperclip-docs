@@ -86,7 +86,7 @@ To remove one, open the **⋯** menu on the account's row and select **Remove co
 
 Removing a connection does not, by itself, delete what Paperclip saved from that connection's tool calls. To remove that too, tick **Also delete data read through this connection** in the remove dialog before you select **Remove connection**. Paperclip removes the connection and starts deleting its saved data in the background. The option isn't offered for connection pools or chat connections. See [Delete data read through a connection](#delete-data-read-through-a-connection) for what is and isn't deleted.
 
-Deleting in Paperclip does not revoke the grant at the provider, with one exception: removing a Google connection that uses **Connect with Paperclip** also asks Paperclip Cloud to end Paperclip's access at Google. See [Remove a connection](google-workspace.md#remove-a-connection) for how that works and what the confirmation means. For everything else, if the service keeps a record of the authorization — an OAuth app authorization, a bot installation, an API key — remove it there too. Start from the provider console links on the connector's own page.
+Deleting in Paperclip does not revoke the grant at the provider, with one exception: removing a Google connection that uses Paperclip-managed sign-in also asks Paperclip Cloud to end Paperclip's access at Google. See [Remove a connection](google-workspace.md#remove-a-connection) for how that works and what the confirmation means. For everything else, if the service keeps a record of the authorization — an OAuth app authorization, a bot installation, an API key — remove it there too. Start from the provider console links on the connector's own page.
 
 ## Delete data read through a connection
 

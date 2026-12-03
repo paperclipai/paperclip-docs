@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1202.0
 seo_title: Assistant MCP Protocol and Tools
 seo_description: Integrate an assistant as a consenting Paperclip user. Discover work and configuration tools, transfer task files, subscribe to events, and revoke access.
 ---
@@ -22,6 +23,8 @@ PAPERCLIP_PUBLIC_URL=https://YOUR-PAPERCLIP-HOST
 The origin cannot contain a path, embedded credentials, query parameters, or a fragment. HTTP is allowed only for localhost or loopback development. Private self-hosted deployments need a client that can reach the endpoint directly. Configure trusted proxies correctly at your deployment edge.
 
 `enablePublicMcp` is now only a compatibility key. Older stored settings, `PATCH` bodies, and Cloud-managed configs that still send it are accepted, but the value is always `true` and an off value is ignored.
+
+If you kept the endpoint off on purpose, there is no instance setting that does that any more. Block `/mcp/paperclip`, `/mcp/oauth/*`, and `/.well-known/oauth-*` at your reverse proxy instead.
 
 ## Protocol and authorization
 

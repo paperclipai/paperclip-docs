@@ -133,11 +133,11 @@ For the exact list of what each role grants by default, and what every permissio
 
 The members section shows one row per human member with:
 
-- **User account** — display name and email (or principal id if neither is set).
+- **Name** — the member's avatar and display name, falling back to their email or principal id.
+- **Email** — the member's email, or principal id if there is none.
 - **Role** — the human membership role, or "Unset".
 - **Status** — `active`, `pending`, or `suspended`, rendered as a coloured badge.
-- **Grants** — a comma-separated summary of any explicit permission grants attached to the member. Shows "No explicit grants" when the member only relies on implicit role grants.
-- **Action** — an **Edit** button that opens the member editor.
+- **Action** — an **Edit** button that opens the member editor, and a **Remove** button. **Remove** is greyed out when the member can't be removed, and hovering it shows the reason when Paperclip has one.
 
 If you do not have permission to manage members, Paperclip replaces the page body with a message explaining why. An instance admin who is viewing the page without an active company membership sees a banner noting that the current account has admin-level access but is not a member of this company.
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Plugins: Extending Paperclip
 seo_description: Add dashboard widgets, file browsers, and custom tooling. Covers the Plugin Manager, installing, self-installing plugins, enabling, and handling upgrades.
 ---
@@ -49,6 +49,7 @@ The summary is usually enough to know what to do:
 - **"Cannot find module ..."** or **"Failed to load manifest"** — the package is malformed or its build output is missing. Reinstall it, or rebuild it if you're developing locally.
 - **"Worker exited with code 1"** — the worker crashed on startup. The full error has the stack trace. Most common causes: missing configuration (go fill in the settings form), a secret that hasn't been provided, or an external service the plugin depends on being unreachable.
 - **"Health check failed: ..."** — the worker started but a health check didn't pass. The message names which check failed; fix the underlying issue, then click the power button to re-enable the plugin.
+- **"Activation timed out after 4 retries: ..."** — the worker didn't answer in time while the plugin was starting. Paperclip already tried again after 5, 15, 45, and 120 seconds, and the plugin stays `ready` during those retries. When a run needs a sandbox provider from this plugin, Paperclip tries to start it again, at most once a minute. Any other startup failure reads **"Activation failed: ..."** and goes straight to `error`.
 
 An errored plugin stays installed — you don't need to uninstall and reinstall to try again. Once you've addressed the cause, clicking **Enable** puts it through the `error → ready` transition and Paperclip tries to start the worker again.
 

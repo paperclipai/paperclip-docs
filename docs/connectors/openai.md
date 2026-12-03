@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: OpenAI Connector
 seo_description: Give agents OpenAI model access with a Codex subscription sign-in or an API key. Runtime requirements, assignment, a test run, and fixes.
 ---
@@ -14,7 +14,7 @@ Two ways to authenticate: a subscription sign-in through the Codex CLI, or an Op
 
 - Either a plan that covers Codex CLI sign-in, or an OpenAI API key from the [OpenAI dashboard](https://platform.openai.com/api-keys).
 - An agent that runs on Codex: the **Codex** adapter, or **Paperclip Runner** with the **Codex** provider. A standard OpenAI connection is not compatible with a Claude or OpenCode harness. For a compatible Responses endpoint, see [Custom model providers](custom-model-providers.md).
-- For subscription sign-in only: a sign-in environment — either the Paperclip server host, or a sandbox environment that supports interactive sign-in. See [With a subscription](#with-a-subscription).
+- For subscription sign-in only: a sign-in environment — the Paperclip server host, a sandbox environment that supports interactive sign-in, or an agent computer from a plugin environment. See [With a subscription](#with-a-subscription).
 
 ## Choose a sign-in method
 
@@ -52,14 +52,15 @@ Paperclip checks the key with OpenAI before it saves anything. If the check fail
 
 ### With a subscription
 
-Sign-in runs in a **sign-in environment**, and there are two kinds. Which ones your instance offers is a configuration matter, not a per-connection choice:
+Sign-in runs in a **sign-in environment**, and there are three kinds. Which ones your instance offers is a configuration matter, not a per-connection choice:
 
 | Sign-in environment | What it needs | How you sign in |
 | --- | --- | --- |
 | **The Paperclip server host** | The `codex` CLI and Python 3 on that host (the Docker image includes both), and an active local environment | Paperclip runs the sign-in on the host for you and shows a **Sign in to OpenAI** link and a one-time code in your browser. You don't need a terminal |
 | **A sandbox environment** | A sandbox whose provider supports interactive sign-in, configured by an administrator | Sign-in happens in the environment Paperclip provides; no terminal on the server host is required |
+| **An agent computer** | An environment from a [plugin](../administration/plugins.md) that gives each agent its own computer and supports Codex sign-in, plus a **Paperclip Runner** agent on it whose computer is ready or still being verified | You don't choose a computer. Paperclip picks one for you, prefers a ready one, and skips any computer already hosting another sign-in. If none qualifies, you'll see *"No agent computer is available for sign-in."* See [Connect, configure, and finish](../guides/org/agents.md#connect-configure-and-finish) |
 
-When both are available Paperclip shows a **Sign-in environment** selector. The environment used to sign in may differ from where the agent later runs; picking one here does not change agent routing.
+When more than one is available Paperclip shows a **Sign-in environment** selector. The environment used to sign in may differ from where the agent later runs; picking one here does not change agent routing.
 
 **On the Paperclip server host:**
 

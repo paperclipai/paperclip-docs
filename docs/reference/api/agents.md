@@ -1054,6 +1054,14 @@ Important edge cases:
 - An agent referenced by cost or finance events, directly or through one of its runs, can't be deleted. The call returns `409 Conflict` with code `agent_cost_history_retained` and `Cost history requires this agent record. Keep the agent terminated instead of permanently deleting it`. Nothing is deleted, and the agent stays terminated.
 - A lifecycle request that doesn't fit the agent's current step (for example resuming an agent that is still terminating) returns `409 Conflict` with a message like `Cannot resume an agent in state terminating`.
 
+### Clear an Agent's Error
+
+`POST /api/agents/{agentId}/clear-error`
+
+Returns an agent in `error` status to `idle` so it takes work again. This is what **Clear error** on the agent's page does. It needs board access, there's no request body, and the response is the updated agent. The change is logged as `agent.error_cleared`.
+
+The call returns `409 Conflict` when the agent isn't in `error` (`Only agents in error status can have their error cleared`), is terminated, or is still pending approval. It also returns `409` when the agent's reporting chain is broken; repair the chain first.
+
 ### Lifecycle Steps and Retry
 
 Every hire, pause, resume, and termination runs through a short sequence of steps, shown in `lifecycleState`:

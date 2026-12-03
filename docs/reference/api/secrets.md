@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.824.0
+paperclip_version: v2026.1202.0
 seo_title: Secrets API
 seo_description: Keep sensitive values out of agent configs while agents still use them at runtime. Board-only, company-scoped endpoints for defining and resolving secrets.
 ---
@@ -658,7 +658,7 @@ requests.post(
 There is more than one way for a secret to reach an agent, and the difference matters when you care about how long a value sits in memory.
 
 - **Environment injection (`env`)** is the classic path described above. Paperclip resolves the secret at launch and injects the plaintext into the agent process environment. The value is present for the whole run.
-- **Run-bound access (`api`)** exposes the secret through an API the running agent calls on demand, instead of pre-loading it into the environment. Nothing is injected up front; the agent fetches the value only when it needs it.
+- **Run-bound access (`api`)** exposes the secret through an API the running agent calls on demand, instead of pre-loading it into the environment. Nothing is injected up front and no environment variable is set; the agent fetches the value only when it needs it. The **Secret access** editor lists these grants under **API access (no env var)**.
 - **`both`** means the same secret is available through environment injection *and* the run-bound access API.
 
 An `api` grant doesn't set an environment variable, so the agent's processes and shell scripts don't see it as `$NAME`. If they need it, bind the same secret under `env` as well.

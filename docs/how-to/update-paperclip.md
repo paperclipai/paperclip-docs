@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Update Paperclip to the Latest Version
 seo_description: Move an existing install to a new release without losing data — what to check first, how to run the update, and how to confirm it actually took.
 ---
@@ -94,6 +94,27 @@ A few things to check before and after:
 - **Some migrations block writes for a while.** Migration `0416` rebuilds a `heartbeat_runs` index and `0445` builds a `native_run_finalizations` index, each inside a transaction that blocks writes to that table until it finishes. `0434` briefly blocks writes to `issues`. On instances with long run, activity, or comment histories, expect the upgrade to take longer, and schedule it for a quiet time.
 - **systemd services.** Run `paperclipai service install` (or `paperclipai service restart`) once so the unit picks up `KillMode=mixed`. See [`paperclipai service`](../reference/cli/service.md).
 - **Settings you may want to change back.** The built-in [Google Workspace connector](../connectors/google-workspace.md#turn-on-the-built-in-connector) is now off until an admin turns it on, so saved Google Workspace connections stop working until then. If you had switched a CEO's hiring off, [switch it off again](../guides/org/agents.md#permissions-trust). Existing agents get a read-only `agents:read` grant you can remove; see [Reading agent configuration](../administration/roles-and-permissions.md#reading-agent-configuration).
+
+---
+
+## Upgrading to v2026.1202.0 or later: check sign-in accounts first
+
+> **Warning:** Migration `0465` adds a unique index on the `account` table's `provider_id` and `account_id`. If two sign-in account rows share both values, the migration fails. Check before you update.
+
+A few things to check before and after:
+
+- **Find duplicate sign-in accounts.** Run this against your Paperclip database. It should return no rows; if it does, remove or merge the duplicates before you upgrade.
+
+  ```sql
+  SELECT provider_id, account_id, count(*)
+  FROM account
+  GROUP BY provider_id, account_id
+  HAVING count(*) > 1;
+  ```
+
+- **`projects` is locked briefly.** Migrations `0466` and `0467` drop and re-add `projects.environment_id` in one transaction that locks `projects`. Each project keeps its environment.
+- **Some migrations take longer on big histories.** `0495` checks every existing `cost_events` and `budget_reservations` row against new constraints, and several new indexes are built on run tables. On instances with long run or cost histories, schedule the upgrade for a quiet time.
+- **Remove `ACPX_AUTH_*` variables.** Runs that use the embedded ACPX engine now fail with `Remove … from the Paperclip server environment` while the server's environment has any variable whose name starts with `ACPX_AUTH_`, because ACPX would use those credentials for every agent. Take them out of the server's environment before you upgrade.
 
 ---
 

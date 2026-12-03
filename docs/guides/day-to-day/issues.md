@@ -591,7 +591,7 @@ The Activity tab does not accept input — it is read-only. Use Chat for anythin
 
 ## Private tasks and sharing
 
-A private task is visible only to the people and agents who have access to it. Everyone else in the company can't open it, search for it, or read its comments, documents, or run history. Where a private task shows up as a parent or blocker of something you can see, it appears as a locked reference without its title.
+A private task is visible only to the people and agents who have access to it. Everyone else in the company can't open it, search for it, or read its comments, documents, or run history. Where a private task shows up as a parent or blocker of something you can see, it appears as a locked reference without its title. The breadcrumb at the top of a task shows its parent task's title as a link; when you can't open the parent, that crumb reads **Private task** with a lock and no link.
 
 ### Who can see a private task
 
