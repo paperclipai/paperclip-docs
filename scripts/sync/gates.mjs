@@ -32,6 +32,9 @@
 //   duplicates     no new duplicated heading or block in a changed page
 //   verify-edit    identifiers on ADDED lines exist in parent code at --against
 //                  (high-confidence kinds block; others are reported)
+//   review         every statement on an added or rewritten line has two OKs
+//                  in the run's review ledger (review.mjs). Prose changed
+//                  after the review loop fails here until it is reviewed.
 //   drift          documented surfaces missing from parent (reported, never
 //                  blocking: a human or the next run decides)
 //   strays         untracked files in the repo root (reported)
@@ -215,6 +218,25 @@ if (wanted("verify-edit")) {
   }
 }
 
+if (wanted("review")) {
+  const r = run(process.execPath, [join(SELF_DIR, "review.mjs"), "status", "--json", "--run-dir", join(CACHE_ROOT, `run-${against.slice(0, 8)}`), "--base", baseSha]);
+  let detail = "";
+  let status = 1;
+  try {
+    const s = JSON.parse(r.stdout);
+    status = s.done ? 0 : 1;
+    const open = [...(s.flagged || []), ...(s.unread || []), ...(s.waiting || [])];
+    detail = s.reason
+      ? `${s.statements} statement(s) on ${s.pages} page(s) and ${s.reason}: run the review loop (skills/sync-docs/review.md)`
+      : `${s.double_checked ?? 0} of ${s.statements} statement(s) confirmed by two reviewers` +
+        (s.done ? "" : `; ${(s.flagged || []).length} with a finding, ${(s.unread || []).length} unread, ${(s.waiting || []).length} read once`) +
+        open.slice(0, 15).map((x) => `\n  ${x.id} ${x.page}:${x.line} — ${String(x.text).split("\n")[0].slice(0, 110)}`).join("");
+  } catch {
+    detail = `review.mjs exited ${r.status} without JSON: ${r.stderr.split("\n")[0]}`;
+  }
+  record("review", { status, seconds: r.seconds, detail, log: `${r.stdout}\n${r.stderr}` });
+}
+
 if (wanted("drift")) {
   const r = run(process.execPath, [join(SELF_DIR, "check-drift.mjs"), "--json", "--against", against], checkerEnv);
   let detail = "";
@@ -251,7 +273,7 @@ if (args.json) {
   for (const g of gates) {
     console.log(`  ${g.result.padEnd(6)} ${g.name.padEnd(34)} ${String(g.seconds).padStart(6)}s  exit ${g.exit}`);
     if (g.result !== "pass" && g.detail) console.log(g.detail.split("\n").map((l) => `           ${l}`).join("\n"));
-    else if (g.name === "verify-edit" && g.detail) console.log(`           ${g.detail.split("\n").slice(0, 2).join("\n           ")}`);
+    else if ((g.name === "verify-edit" || g.name === "review") && g.detail) console.log(`           ${g.detail.split("\n").slice(0, 2).join("\n           ")}`);
   }
   console.log(`logs: ${runDir}`);
 }

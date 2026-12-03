@@ -15,7 +15,10 @@ A run has nobody to ask. For each failure below there is one thing to do. When n
 | `main` → `nightly` merge has add/add conflicts on dozens of pages | See "Release was squashed and nightly was not realigned". |
 | The build or a `docs:test` gate fails | Fix the page. Never weaken or skip the gate. |
 | `verify-edit` blocks on an added line | The identifier is not in the parent at the pin. Usually the page is wrong: fix it. If you have opened the code and the identifier is really there, see "Checker findings" below. |
-| A reviewer did not report, or checked fewer lines than given | Send the unchecked pages to another reviewer. Do not count them as reviewed. |
+| A reviewer did not report, or left statements unanswered | `review.mjs record` lists them. Run `review.mjs plan` for the same round again: it writes a batch with just those for another reviewer. |
+| The `review` gate fails | A sentence in the commit lacks two OKs: it was changed after its reviewers read it, or the loop was not finished. `review.mjs status` lists them. Plan one more round (`review.md` → "After the loop"). Never skip the gate. |
+| `review.mjs record` refuses most of a reply ("not a file in the parent code") | The reviewer cited paths from another checkout, or absolute paths. Its verdicts are not proof: give the batch to another reviewer. |
+| `prepare` prints `audit: MISSING` | The audit of an earlier sync did not run. Carry on, and say so in the PR body, the summary and the notification (`nightly.md` step 2). |
 | A subagent has been silent for 20 minutes | Check on it. If it is dead, redo its work; a run once sat 80 minutes on a dead agent. |
 | CI is red on the PR | Read the failing job, fix, push, wait again. Three attempts, then leave the PR open and `SYNC FAILED`. |
 | CI shows no checks at all | That is not green. Wait; if nothing reports after 10 minutes, `SYNC FAILED` (the Pages app or Actions is down). |
