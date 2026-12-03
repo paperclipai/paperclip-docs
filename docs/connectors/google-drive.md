@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Google Drive Connector
 seo_description: Let agents search and read Drive files, and optionally create or copy them. Deleting and sharing are not exposed. Groups, scope, and a read test.
 ---
@@ -35,7 +35,7 @@ The group is fixed for the life of the connection; to change it, make a new conn
 
 1. Open **Connectors** and select **Google Drive**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
-3. Check the capability group. Setup starts on the group that can make changes; to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Paperclip uses **Connect with Paperclip** when your instance offers it. To use your own client instead, select **Use your own Google OAuth app** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md).
+3. Check the capability group. Setup starts on the group that can make changes; to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Paperclip uses its managed Google sign-in when your instance offers it. To use your own client instead, select **Use your own Google OAuth app** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md).
 4. Complete Google's consent screen with the registered Workspace account.
 
 ## Choose access
@@ -72,7 +72,7 @@ Expect metadata for a file you can find yourself in Drive. This confirms the cre
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
 | Google refuses before the consent screen | Developer Preview registration is incomplete | Finish registration and retry |
-| **Connect with Paperclip** is not offered | The instance is not enrolled with Paperclip Cloud, or Cloud is not advertising the Drive profile | Use your own Google OAuth app |
+| Setup opens on **Connect with Paperclip** or *Google Drive sign-in is unavailable* | The instance is not enrolled with Paperclip Cloud, or Cloud is not advertising the Drive profile | Select **Use your own Google Drive OAuth app**, or ask an administrator about enrollment |
 | Search finds nothing you expected | The file is not shared with the authorizing account, or is on a shared drive it does not belong to | Share the file or add the account to the shared drive |
 | A file is listed but its content will not read | The file type has no extractable text, or it is a link to an external item | Check the file type; metadata and content are separate capabilities |
 | Create or copy is missing | The connection was made with **Read only** | Make a connection with **Read & create** |

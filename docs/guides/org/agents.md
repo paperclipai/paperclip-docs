@@ -628,7 +628,7 @@ Open the actions menu (`⋯`) in the header and choose **Agent history**. A dial
 - **Date configured** — when the change was saved.
 - **Restore** — puts the agent back to that version.
 
-When you click **Restore**, Paperclip asks **Restore this version?** and shows the date, who made it, and what it changed. Click **Restore version** to go ahead, or **Cancel**. Anything changed since then is replaced, but the current version stays in Agent history, so you can always undo an undo. If the restore fails, the reason shows inside the confirmation.
+When you click **Restore**, Paperclip asks **Restore this version?** and shows the date, who made it, and what it changed. Click **Restore version** to go ahead, or **Cancel**. The settings that version recorded replace the current ones, except the agent's icon and appearance, which stay as they are, as do permission changes made since then. The current version stays in Agent history, so you can always undo an undo. If the restore fails, the reason shows inside the confirmation.
 
 > **Tip:** Use restore when a change breaks an agent and you don't have time to debug. Pause the agent, restore the last known-good version, resume, and investigate the bad change later.
 
@@ -846,7 +846,7 @@ The status badge on every row and on the agent header reflects one of these valu
 
 Claude and Codex accounts come with usage allowances. When an agent's provider says its allowance has run out, Paperclip holds the agent's new work until the limit resets, so you don't get a string of runs that all fail the same way.
 
-- **The work waits.** Before any workspace or provider work starts, the queued run is cancelled with the code `provider_limit_wait` and a retry of the same wake is scheduled for the reset time. The run's record says when the limit is expected to reset. If the provider didn't report a reset time, Paperclip waits one hour. Wherever the wait message appears, such as on the task, the run, or its log, the reset reads as a countdown with the exact time in your own time zone, for example *in 44 minutes (Nov 18, 2026, 12:17 PM PST)*. The countdown keeps ticking while the tab is in view.
+- **The work waits.** Before any workspace or provider work starts, the queued run is cancelled with the code `provider_limit_wait` and a retry of the same wake is scheduled for the reset time. The run's record says when the limit is expected to reset. If the provider didn't report a reset time, Paperclip waits until one hour after the limit was recorded. Wherever the wait message appears, such as on the task, the run, or its log, the reset reads as a countdown with the exact time in your own time zone, for example *in 44 minutes (Nov 18, 2026, 12:17 PM PST)*. The countdown keeps ticking while the tab is in view.
 - **It tries again at the reset.** A wake that's still limited at its retry waits again.
 - **Some runs still start.** Manual runs, runs that are recovering, chat turns, and agents on a connection pool aren't held, so you can test a fix straight away.
 

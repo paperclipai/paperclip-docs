@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Answer a Connector Review
 seo_description: An agent hit an Ask-first action and is waiting. Allow the call once, allow future calls for the same action, or decline, and see what each choice does.
 ---
@@ -15,7 +15,7 @@ Two places, same queue:
 - **Connectors → Review**, for everything across the company.
 - A connector's own **Review** tab, scoped to that one connection.
 
-Pending items are labelled **Waiting for your OK**. The connector list flags the connection as **Needs attention** while something is pending.
+Pending items are labelled **Waiting for your OK**.
 
 Inside a connector, the **Review** tab in its sidebar carries a badge so you can see at a glance how much is waiting. The number is the count of pending action requests, plus one if any of the connection's actions are quarantined. It refreshes every 30 seconds, and an archived connection shows no badge.
 

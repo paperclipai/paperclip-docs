@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1202.0
 seo_title: AWS Connector
 seo_description: Let agents work in an AWS account through AWS's hosted server, with short-lived credentials made per connection and read-only access by default.
 ---
@@ -171,7 +172,7 @@ While you set up the role method, the AWS step can show one of these banners:
 | **Use an access key instead** | AWS can't reach this instance. The banner says why: *"This Paperclip instance has no public address, so AWS cannot reach it."*, *"This Paperclip instance is not served over HTTPS, which AWS requires."*, *"This Paperclip instance's address includes a port, which AWS does not allow."*, or *"This Paperclip instance runs on this computer only, so AWS cannot reach it."* | Select **Back** and choose **Access key** |
 | **Save the connection again** | *"This Paperclip instance’s address changed after this connection was saved, so AWS would be set up for the old address."* | Select **Back**, then **Connect**, so the draft is saved with the current address |
 | **Couldn’t load the AWS setup** | Paperclip couldn't fetch this connection's setup. The banner says why | Fix what it says, then open the setup again |
-| **AWS didn’t accept the connection yet** | **Test connection** failed. The banner shows one of the messages below | Fix what the message says, then select **Test connection** again |
+| **AWS didn’t accept the connection yet** | **Test connection** failed. The banner shows the reason. When the server reports an AWS connection problem, that's a plain-language message such as the ones below; any other failure shows Paperclip's usual error text | Fix what the message says, then select **Test connection** again |
 
 Paperclip never shows AWS's own error text, because it can contain account IDs and ARNs. Instead, the connection reports one of these:
 

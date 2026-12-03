@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1023.0
+paperclip_version: v2026.1202.0
 seo_title: Connections v3 Foundation
 seo_description: The rebuilt connection storage and authorization layer under Paperclip Connectors: stable identities, subject-aware grants, and the mcp_remote rename.
 ---
@@ -19,7 +19,7 @@ seo_description: The rebuilt connection storage and authorization layer under Pa
 | A Wave 1 catalog, described as plumbing rather than a store. | A full catalog with setup flows, per-action permissions, and a review queue. See [Connectors](../connectors.md). |
 | "Setup flows are partial." | Setup flows are the product surface. Each provider page documents the exact paths Paperclip supports for it. |
 
-Four experimental flags in this area are still real and still off by default. The first is **Chat connectors**, described as *"Connect agents to Slack, Discord, Microsoft Teams, and Telegram conversations."* That flag governs the [chat channels](../connectors.md#chat-channels-experimental). Turning it off hides chat setup and connected-task controls; existing chat connections keep running. It does not govern app integrations, so the Slack and GitHub agent tools are unaffected even when their chat halves are hidden.
+Several experimental flags in this area are still real and still off by default. This page covers four of them; the **Google Workspace connector (Paperclip)** flag is described in [Google Workspace](../connectors/google-workspace.md#turn-on-the-built-in-connector). The first is **Chat connectors**, described as *"Connect agents to Slack, Discord, Microsoft Teams, and Telegram conversations."* That flag governs the [chat channels](../connectors.md#chat-channels-experimental). Turning it off hides chat setup and connected-task controls. Existing chat connections are not removed, but Slack tools on a task bound to a Slack thread and Slack search are refused with *"Chat connectors are disabled"*, and a person's board comment is copied to the bound Slack thread only when it wakes the agent.
 
 The second is **GitHub review bots**: *"Connect agents to GitHub with their own App identity to review pull requests and respond to issues."* It controls the GitHub Code Review Bot on its own, independent of **Chat connectors**. Turning it off hides setup and management; existing bots keep running, and GitHub tool connections stay available. AgentMail used to sit behind **Chat connectors**; it is now a default connection, available on every instance.
 

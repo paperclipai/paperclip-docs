@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Attention API
 seo_description: Read the board's ranked decision queue by audience, then claim, transfer, withdraw, or archive cards, and look back through decision history.
 ---
@@ -37,7 +37,7 @@ curl -s \
 | Param | Description |
 |---|---|
 | `includeDismissed` | `true` to include rows the current user has dismissed or snoozed. |
-| `view` | `mine` (cards for you), `unassigned` (ownerless cards anyone can claim), `company` (company-wide alerts), `archived` (open cards you archived or snoozed for yourself), or `all` (default). See [Audience and views](#audience-and-views). |
+| `view` | `mine` (cards for you), `unassigned` (ownerless cards in the pool; only `issue_thread_interaction` cards can be claimed), `company` (company-wide alerts), `archived` (open cards you archived or snoozed for yourself), or `all` (default). See [Audience and views](#audience-and-views). |
 | `activitySince` / `activityUntil` | ISO timestamps bounding each item's `activityAt`. |
 | `queue` | Only items belonging to the [decision queue](./decisions.md) with this key. |
 | `sort` | `activity` (default) or `decide`. |

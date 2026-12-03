@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1202.0
 seo_title: Paperclip Runner Setup and Providers
 seo_description: Configure Paperclip Runner for native agent sessions. Choose a supported provider, set permissions and model access, and understand runtime limits.
 ---
@@ -7,7 +8,7 @@ seo_description: Configure Paperclip Runner for native agent sessions. Choose a 
 
 Use `paperclip_runner` when you want Paperclip's native run lifecycle, durable session recovery, and built-in task tools. You select the provider separately from the adapter, then configure model access and the execution environment.
 
-Paperclip Runner is experimental. Native Codex, native OpenCode, **ACP agents → Claude**, **ACP agents → Pi**, and **ACP agents → GitHub Copilot** are the exceptions to the rollout switch. Copilot agents keep running when the switch is off. First-run setup offers only Claude and Codex; you add Copilot agents afterwards. New Codex, Claude, OpenCode, and Pi agents also use the Runner by default on supported machines (see [New Codex and Claude agents use the Runner](#new-codex-and-claude-agents-use-the-runner)). OpenAI Dot has its own switch instead (see [Experimental external providers](#experimental-external-providers)). Every other provider needs the `enableNativeRunner` setting, which is **on by default for self-hosted instances** and **off by default for Cloud-managed instances**. Deployment settings can override those defaults. Turning the setting on doesn't convert your existing agents. Saved agents keep the runner they were created with.
+Paperclip Runner is experimental. Native Codex, native OpenCode, **ACP agents → Claude**, **ACP agents → Pi**, and **ACP agents → GitHub Copilot** are the exceptions to the rollout switch. Copilot agents keep running when the switch is off. **Grok Build** is a partial exception: you can create and save a Grok Build agent on the Runner with the switch off, but its runs still need the switch. First-run setup offers only Claude and Codex; you add Copilot agents afterwards. New Codex, Claude, OpenCode, Pi, and Grok Build agents also use the Runner by default on supported machines (see [New Codex and Claude agents use the Runner](#new-codex-and-claude-agents-use-the-runner)). OpenAI Dot has its own switch instead (see [Experimental external providers](#experimental-external-providers)). Every other provider needs the `enableNativeRunner` setting, which is **on by default for self-hosted instances** and **off by default for Cloud-managed instances**. Deployment settings can override those defaults. Turning the setting on doesn't convert your existing agents. Saved agents keep the runner they were created with.
 
 ## Before you start
 
@@ -145,7 +146,7 @@ Managed providers need operator-prepared profiles; they are not configured by pa
 ## Configure an agent
 
 1. Create or edit the agent and choose **Paperclip Runner**.
-2. Select **Harness**. For **ACP agents**, select the **ACP agent** too. When you pick a harness such as Claude or Pi directly in the agent form, that choice already sets the Runner profile, so there's no separate **ACP agent** selector to fill in.
+2. When you pick a harness such as Claude or Pi directly in the agent form, that choice already sets the Runner profile, so there's no separate **ACP agent** selector to fill in.
 3. Select a model. When you edit a saved agent, choose a compatible **Connection** for Codex, OpenCode, Claude, Grok, Pi, or GitHub Copilot; Cursor, Cursor Cloud, and Kimi Code use their secret-backed credential environment instead.
 4. Choose the execution environment and review permissions. Cursor Cloud skips this step: Cursor hosts the execution environment, and the form doesn't show an environment picker.
 5. Save and use **Test Environment** before assigning work.
@@ -214,7 +215,7 @@ Some model hosts drop tool arguments or send them in the wrong shape, and a mode
 
 ACP agents, such as Claude, also learn what was wrong with a refused call. Instead of a bare *Paperclip semantic operation failed*, the agent sees the error code and up to five failing fields with the rule each one broke, for example `Paperclip semantic operation failed: invalid input: payload.prompt: too_big, string max 1000`. It never sees the error's free text or the values it sent. Server errors (status `500` or higher), and refusals with no recognizable code or field, keep the short generic message.
 
-If the agent keeps sending the refused call anyway, Paperclip ends the turn for it. That happens on the 6th refusal of one exact call, or the 20th refusal across the run. The task then carries on by itself in a fresh session, with a hint to use a dedicated Paperclip tool such as `set_task_title`, `report_progress` or `write_document` instead of `call_api`. You don't get a **Retry** banner, because nothing needs you, and the agent stops holding a slot your other work is waiting for.
+If the agent keeps sending the refused call anyway, Paperclip ends the turn for it. That happens on the 6th refusal of one exact call, or the 20th refusal across the run. The task then carries on by itself in a fresh session, with a hint to use a dedicated Paperclip tool such as `set_task_title`, `report_progress` or `write_document` instead of `call_api`. You don't get a **Retry** banner, because nothing needs you, and the agent stops holding a slot your other work is waiting for. If Paperclip can't queue that fresh session, for example because a stop was already requested for the run, the agent still gets the refusal, but the turn isn't ended for it and no fresh session follows.
 
 Standard, planning, and ask tasks are supported. Cursor additionally has `acpxSessionMode`: `agent` (default), `plan`, or `ask`. Selecting Plan or Ask changes native Cursor session behavior, while Paperclip permissions and environment boundaries remain in force.
 

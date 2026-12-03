@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Verify and Fix a Connector
 seo_description: Confirm a new connector works using a read-only test call, read the status words in the connector list, and fix the common failure modes.
 ---
@@ -62,13 +62,13 @@ Neither **Connected** nor **Healthy** is proof that a particular agent's call wi
 
 ### Sign-in expired or was revoked
 
-*"Your authorization expired or was revoked. Reconnect to continue."* or *"Reconnect required — sign in again to restore access."*
+*"Your authorization expired or was revoked. Reconnect to continue."*, *"Authorization expired or was revoked. Sign in again to restore access."* under **Reconnect required** on the connection page, or *"Sign in again to restore access."* on the account's row under **Connectors**.
 
 Select **Reconnect** and sign in again. The connection, its agent access, and its action settings survive; only the credential is replaced. See [Reauthorize, revoke, or disconnect](reauthorize-and-disconnect.md).
 
 ### The key stopped working
 
-*"The key stopped working — reconnect to fix."* For an API-key connection, select **Replace the stored credential** and **Paste your new key**. Paperclip validates it before saving: *"That key didn't check out. Try another."* means the value was rejected by the provider, not mistyped into the wrong field.
+For an API-key connection, the connection page shows **This app needs reconnecting**, with *"The key stopped working. Paste a new one to get it back online."* when Paperclip recorded no other reason. Enter the new key and select **Check & reconnect**. Paperclip checks it with the provider. If the check fails, a **That key didn't work** notice shows the error. For the connections that work differently, see [Replace an API key](reauthorize-and-disconnect.md#replace-an-api-key).
 
 ### The credential belongs to someone else
 
@@ -128,7 +128,7 @@ For a custom endpoint, check the API format against the harness, the model ID, a
 
 ### The managed sign-in option is missing
 
-**Connect with Paperclip** appears only when your instance is enrolled with Paperclip Cloud and Cloud advertises that connector profile. If it is absent, the connector list offers **Enable Paperclip-managed sign-in** or **Continue enrollment**, and the customer-owned OAuth path stays available in the meantime.
+Paperclip-managed sign-in works only when your instance is enrolled with Paperclip Cloud and Cloud advertises that connector profile. If your instance is not enrolled, setup for that connector opens a **Connect with Paperclip** step with a **Connect with Paperclip** button, which reads **Continue** while enrollment is under way. If your instance is enrolled but Cloud isn't offering that connector's sign-in, setup reads **{App} sign-in is unavailable** instead, with a **Try again** button. On either screen, the **Use your own {App} OAuth app** link stays available where the connector offers one.
 
 ### Nothing in the list looks like the provider you want
 

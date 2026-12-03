@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Google Slides Connector
 seo_description: Let agents read Google Slides presentations and optionally update them. Capability groups, what editing covers, a read test, and troubleshooting.
 ---
@@ -26,7 +26,7 @@ Agents can read the slides and content of a Google Slides presentation, and on a
 | **Read only** | Read presentation slides and content | `presentations.readonly` |
 | **Read & edit** | The above, plus update a presentation | `presentations` |
 
-Neither group asks for Google Drive access. The Slides scope alone is enough to read and edit presentations the account can open, by presentation ID. Connections made with an earlier version asked for more. If a **Connect with Paperclip** connection from before this change stops working, select **Reconnect** to sign in with the smaller set. A connection using your own OAuth app keeps its earlier grant until you reconnect it.
+Neither group asks for Google Drive access. The Slides scope alone is enough to read and edit presentations the account can open, by presentation ID. Connections made with an earlier version asked for more. If a connection that uses Paperclip-managed sign-in from before this change stops working, select **Reconnect** to sign in with the smaller set. A connection using your own OAuth app keeps its earlier grant until you reconnect it.
 
 The group is fixed for the life of the connection.
 
@@ -34,7 +34,7 @@ The group is fixed for the life of the connection.
 
 1. Open **Connectors** and select **Google Slides**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
-3. Check the capability group. Setup starts on the group that can make changes; to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Paperclip uses **Connect with Paperclip** when your instance offers it. To use your own client instead, select **Use your own Google OAuth app** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md).
+3. Check the capability group. Setup starts on the group that can make changes; to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Paperclip uses its managed Google sign-in when your instance offers it. To use your own client instead, select **Use your own Google OAuth app** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md).
 4. Complete Google's consent screen with the registered Workspace account.
 
 ## Choose access
@@ -77,7 +77,7 @@ If you want to confirm editing, do it on a copy rather than the deck someone is 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
 | Google refuses before the consent screen | Developer Preview registration is incomplete | Finish registration and retry |
-| **Connect with Paperclip** is not offered | The instance is not enrolled with Paperclip Cloud, or Cloud is not advertising the Slides profile | Use your own Google OAuth app |
+| Setup opens on **Connect with Paperclip** or *Google Slides sign-in is unavailable* | The instance is not enrolled with Paperclip Cloud, or Cloud is not advertising the Slides profile | Select **Use your own Google Slides OAuth app**, or ask an administrator about enrollment |
 | A presentation cannot be found | It is not shared with the authorizing account | Share it in Google Drive; no reconnect needed |
 | `update_presentation` is missing | The connection was made with **Read only** | Make a connection with **Read & edit** |
 | An edit landed but looks wrong | The Slides API does not cover every layout and design feature | Adjust it in Google Slides |

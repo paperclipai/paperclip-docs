@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Connect Your First Connector
 seo_description: Connect one read-only service to Paperclip and give an agent a task that uses it, without granting write access to anything.
 ---
@@ -64,10 +64,7 @@ When the run finishes, the agent's answer should contain model ids you can check
 
 ## 6. Confirm it was the connector doing the work
 
-Two places to look:
-
-- The connector's **Permissions** tab shows the action list and which entries are enabled.
-- The connector's activity shows the calls the agent made against this connection.
+The connector's **Permissions** tab shows the action list and which entries are enabled.
 
 If the run produced nothing, or the connector row shows **Needs attention**, go to [Verify a connector and fix a broken one](verify-and-troubleshoot.md).
 

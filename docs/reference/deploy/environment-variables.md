@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Environment Variables Reference
 seo_description: Every variable Paperclip reads for server configuration, plus the ones it injects into agent processes at runtime — the list to wire deployments from.
 ---
@@ -25,7 +25,7 @@ Use it when you are wiring a deployment, debugging a startup issue, or checking 
 | `DATABASE_IDLE_TIMEOUT_SECONDS` | `60` | Seconds an idle pooled connection stays open before it's closed. `0` keeps idle connections open indefinitely. |
 | `DATABASE_CONNECT_TIMEOUT_SECONDS` | `30` | Seconds to wait for a new database connection before giving up. |
 | `DATABASE_MAX_LIFETIME_SECONDS` | random, 30–60 minutes | Seconds a pooled connection is reused before it's replaced. |
-| `DATABASE_APPLICATION_NAME` | `paperclip:<boot id>` for the server's main pool, `paperclip` otherwise | Name Paperclip's connections report in PostgreSQL's `pg_stat_activity`. Setting it replaces both defaults. See [Database → Connection pool settings](database.md#connection-pool-settings). |
+| `DATABASE_APPLICATION_NAME` | `paperclip:<boot id>` for the server's main pool | Name Paperclip's connections report in PostgreSQL's `pg_stat_activity`. Setting it replaces that default, except in a few maintenance tools that pass their own pool settings and keep `paperclip`. Paperclip's named private pools, such as the controller-lease and file-storage pools, and its dedicated lock connections keep their own names. See [Database → Connection pool settings](database.md#connection-pool-settings). |
 | `DATABASE_DEDICATED_CONNECTION_MAX` | `24` | How many dedicated lock connections one server process uses at once before new requests for one wait their turn. See [Database → Connection pool settings](database.md#connection-pool-settings). |
 | `DATABASE_DEDICATED_CONNECTION_WAIT_MS` | `30000` | Milliseconds a request waits for a dedicated lock connection before it gets one anyway, over the limit. |
 | `PAPERCLIP_HOME` | `~/.paperclip` | Base directory for all Paperclip data |
@@ -637,8 +637,8 @@ The [Tailscale connector](../../connectors/tailscale.md) runs its own private Ta
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `PAPERCLIP_TAILSCALE_CLI` | `tailscale` | The `tailscale` command Paperclip uses to sign in, list machines, and carry SSH connections to tailnet machines. Use an absolute path. |
-| `PAPERCLIP_TAILSCALED` | `tailscaled` | The `tailscaled` command Paperclip starts for each connection's device. Use an absolute path. |
+| `PAPERCLIP_TAILSCALE_CLI` | `tailscale` | The `tailscale` command Paperclip uses to sign in, list machines, and carry SSH connections to tailnet machines. A bare name is looked up on the server's `PATH`; give a full path if the program isn't there. |
+| `PAPERCLIP_TAILSCALED` | `tailscaled` | The `tailscaled` command Paperclip starts for each connection's device. A bare name is looked up on the server's `PATH`; give a full path if the program isn't there. |
 
 Both can go in your `.env` file like any other server setting. Restart the server after you change them. If Paperclip can't start the programs, connecting a tailnet fails with *"Tailscale sign-in could not start. Check that Tailscale is installed, then try again."*
 

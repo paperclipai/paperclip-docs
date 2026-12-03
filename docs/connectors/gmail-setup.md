@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Set Up the Gmail Connector
 seo_description: Get Google Developer Preview access, connect Gmail with the read, draft, or archive capability group, and restrict which agents can search your mail.
 ---
@@ -22,11 +22,11 @@ Google's Workspace MCP servers are in Developer Preview. Google registers both t
 2. Wait for the Google Group notification, then Google's final project-registration email. Google's guidance is usually a couple of days.
 3. Add every additional tester email and every additional Cloud project through Google's member request forms **before** connecting them. An unregistered account fails at authorization, not at connect time.
 
-If you plan to use **Connect with Paperclip** rather than your own OAuth client, the Workspace email still has to be registered — the Cloud project on that path is Paperclip's.
+If you plan to use Paperclip-managed sign-in rather than your own OAuth client, the Workspace email still has to be registered — the Cloud project on that path is Paperclip's.
 
 ## 2. If you are bringing your own OAuth client
 
-Skip this section if your instance is enrolled with Paperclip Cloud, **Connect with Paperclip** is offered, and you don't need the **Read & archive** group.
+Skip this section if your instance is enrolled with Paperclip Cloud, Paperclip-managed sign-in is offered for Gmail, and you don't need the **Read & archive** group.
 
 In the [Google Cloud console](https://console.cloud.google.com/auth/clients):
 
@@ -46,7 +46,7 @@ This is the decision that matters, and it is fixed for the life of the connectio
 | **Read & create drafts** | `gmail.readonly`, `gmail.compose` | An agent should leave a draft for a person to review and send. |
 | **Read & archive** | `gmail.readonly`, `gmail.modify` | An agent should clear processed threads out of the inbox. Archiving removes only the Inbox label; nothing is deleted. |
 
-No group makes sending reachable. Setup starts on **Read & create drafts**. If agents only need to read, switch to **Read only** while you connect (step 4) — it is the safer choice unless you have a concrete reason for drafts. **Read & archive** is opt-in; you only get it by choosing it, and it needs your own OAuth app, because **Connect with Paperclip** doesn't cover `gmail.modify`. Add `gmail.modify` alongside `gmail.readonly` under **Data Access** — see [Set up your own Google OAuth app](google-setup.md).
+No group makes sending reachable. Setup starts on **Read & create drafts**. If agents only need to read, switch to **Read only** while you connect (step 4) — it is the safer choice unless you have a concrete reason for drafts. **Read & archive** is opt-in; you only get it by choosing it, and it needs your own OAuth app, because Paperclip's own Google app doesn't cover `gmail.modify`. Add `gmail.modify` alongside `gmail.readonly` under **Data Access** — see [Set up your own Google OAuth app](google-setup.md).
 
 Even though `gmail.modify` allows more at Google's end, an archive connection can only remove the Inbox label. Trashing, marking spam, and other label changes stay unavailable — see [Gmail](gmail.md#how-archiving-stays-narrow).
 
@@ -63,7 +63,7 @@ Setup is one screen. Paperclip fills in a default for who the connection belongs
    - Under **Which agents can use this connection**, choose **Just agents I pick** and name them. A mailbox is not something to hand to every agent by default.
    - Under **What should Paperclip be able to do?**, pick the capability group from step 3.
 4. Choose the setup path:
-   - **Connect with Paperclip** — Paperclip's managed Google client. Offered only when the instance is enrolled with Paperclip Cloud and Cloud advertises the Gmail profile. Setup uses it by default when it is offered.
+   - Paperclip's managed Google client. Offered only when the instance is enrolled with Paperclip Cloud and Cloud advertises the Gmail profile. Setup uses it by default when it is offered.
    - **Use your own Google OAuth app** — select it to supply the client ID and secret from step 2. **Use Paperclip instead** switches back.
 5. Complete Google's consent screen with the registered Workspace account.
 
@@ -88,7 +88,7 @@ Do not verify by creating a draft.
 | Symptom | Cause |
 | --- | --- |
 | Google refuses before the consent screen | The signing-in Workspace account or the Cloud project is not registered for Developer Preview. |
-| **Connect with Paperclip** is not offered | The instance is not enrolled with Paperclip Cloud, or Cloud is not advertising the Gmail profile. On **Read & archive** it is never offered: that group needs your own OAuth app. |
+| Setup opens on **Connect with Paperclip** or *Gmail sign-in is unavailable* | The instance is not enrolled with Paperclip Cloud, or Cloud is not advertising the Gmail profile. Select **Use your own Gmail OAuth app**. On **Read & archive** Paperclip-managed sign-in is never offered: that group needs your own OAuth app. |
 | Consent completes but the connection shows **Setup incomplete** | The final step was not finished. Select **Finish setup**. |
 | Redirect URI mismatch | The callback URI registered on your Google OAuth client does not match the one Paperclip displays. |
 

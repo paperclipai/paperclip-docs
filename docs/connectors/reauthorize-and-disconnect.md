@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Reauthorize or Disconnect
 seo_description: Reconnect an expired credential, replace an API key, pause a connector, revoke one identity, or delete the connection entirely, and know what survives.
 ---
@@ -20,8 +20,8 @@ Four different things, often confused. They differ in what survives.
 
 For an OAuth connection whose token expired or was revoked at the provider.
 
-1. Open the connector. It shows **Reconnect required — sign in again to restore access.**
-2. Select **Reconnect**.
+1. Find the account's row on the **Connectors** page. It shows the reason and a **Reconnect** button. Some connections show **Retry access** instead, when Paperclip can restore access without a new sign-in.
+2. Select **Reconnect** on the row. It opens the connection's page, which shows **Reconnect required** with its own **Reconnect** button. Select that one.
 3. Complete the provider sign-in in the tab or window that opens.
 
 The connection keeps its identity, its agent access, and every action setting. Only the stored token changes.
@@ -36,34 +36,45 @@ Setting up a new personal connection is different from reconnecting one. If a pe
 
 For a key-based connection where the key was rotated at the provider.
 
-1. Open the connector's advanced settings.
-2. Select **Replace the stored credential** and **Paste your new key**.
-3. Paperclip validates the key against the provider before saving.
+When the stored key stops working, the connection needs attention and its page offers a way to paste a new one. The exceptions: a key managed in Vercel Connect shows **Manage in Vercel** instead, and an AI connection or a Zapier, Arcade, Composio, or Executor connection shows a **Reconnect** button that takes you back through setup.
 
-*"That key didn't check out. Try another."* means the provider rejected the value. *"You don't have permission to replace this identity's credential."* means the credential belongs to an identity you do not administer.
+1. Open the connection's page: select the account's name, or **Reconnect** on its row.
+2. Below the page header, a card reads **This app needs reconnecting**, with the reason Paperclip recorded, or *The key stopped working. Paste a new one to get it back online.* when there is none.
+3. Enter the new key and select **Check & reconnect**. Paperclip checks the key with the provider.
+
+If the check fails, a **That key didn't work** notice shows the error. *"You don't have permission to reconnect this identity."* in place of the form means your access doesn't let you reconnect this credential: for a shared connection, you need permission to configure it. If the connection is someone else's personal one, the card reads *"The person this connection belongs to must reconnect it."* instead.
+
+This form appears only when the connection needs attention.
 
 ## Pause a connector
 
-**Pause connection** stops agents using it without deleting anything. The list then reads **Paused — agents can't use it right now.** Unpause to restore it. Nothing is re-authorized and nothing is lost.
+Pausing stops agents using a connection without deleting anything. The connection page has no pause switch in this version, so you pause through the API by setting `enabled` to `false`:
+
+```http
+PATCH /api/tool-connections/{connectionId}
+{ "enabled": false }
+```
+
+The account's row then reads *Agents can’t use this account right now.*, and the connection's page shows **Paused**. Set `enabled` back to `true` to restore it. Nothing is re-authorized and nothing is lost.
 
 Use this when you want a connector off *now* and you are not yet sure whether the answer is "fix it" or "remove it".
 
 ## Revoke one identity
 
-An organization identity can be revoked on its own, leaving the connection and other grants in place. Paperclip asks to confirm — *"Revoke the organization identity?"* — and warns that *"Installed agents lose this shared identity immediately."*
+An identity can be revoked on its own, leaving the connection and other grants in place.
 
-The routes:
+For a model-provider account, open the connection's page and select **Revoke identity**, if your role lets you. Paperclip asks you to confirm, for example *"Revoke the organization identity?"*, and warns: *"New runs using this account will be blocked. Existing runs may retain credentials already issued to them. No other account will be selected automatically."*
+
+For other connections, the connection page has no revoke button in this version. Use the routes:
 
 ```http
 DELETE /api/tool-connections/{connectionId}/grants/{grantId}
 DELETE /api/tool-connections/{connectionId}/grants/{grantId}/delegations/{delegationId}
 ```
 
-Revocation is immediate. Runs in flight lose the identity at their next call.
-
 ## Delete the connection
 
-**Remove connection** or **Delete connection** removes the connection and everything attached to it: the credential, the discovered action list, the action settings, and the agent access list. It is not reversible.
+**Remove connection** removes the connection and everything attached to it: the credential, the discovered action list, the action settings, and the agent access list. It is not reversible.
 
 ```http
 DELETE /api/tool-connections/{connectionId}

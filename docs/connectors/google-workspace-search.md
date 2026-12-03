@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Google Workspace Search Connector
 seo_description: One read-only search across Gmail, Drive, Calendar, and Chat. When to use it instead of the single-app connectors, what it requests, and a test.
 ---
@@ -36,7 +36,7 @@ This connector only searches. It returns results with links; it does not read a 
 
 1. Open **Connectors** and select **Google Workspace Search**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity or narrow the agents, select **Change**.
-3. Supply the client ID and secret of your own Google OAuth app, from [Set up your own Google OAuth app](google-setup.md).
+3. If setup opens on **Connect with Paperclip** or *Google Workspace Search sign-in is unavailable*, select **Use your own Google Workspace Search OAuth app**. Then supply the client ID and secret of your own Google OAuth app, from [Set up your own Google OAuth app](google-setup.md).
 4. Complete Google's consent screen with the registered Workspace account.
 
 One capability group, **Search Workspace**, requesting `gmail.readonly`, `drive.readonly`, `calendar.readonly`, and `chat.messages.readonly`. There is a single operation, `search_corpus`.
@@ -66,7 +66,7 @@ Expect a handful of results, each identifying its source app with a link. Compar
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
 | Google refuses before the consent screen | Developer Preview registration is incomplete | Finish registration and retry |
-| **Connect with Paperclip** is not offered | Paperclip's Google app no longer covers this connector's permissions | Use your own Google OAuth app |
+| Setup opens on **Connect with Paperclip** or *Google Workspace Search sign-in is unavailable* | Paperclip's Google app no longer covers this connector's permissions | Select **Use your own Google Workspace Search OAuth app** |
 | Reconnecting a saved **Connect with Paperclip** connection is refused with *"Google Workspace Search can no longer be connected through Paperclip with these permissions. Connect Google Workspace, or set up Google Workspace Search with your own Google OAuth app."* | The same limit applies to saved connections when they sign in again | Set Google Workspace Search up with your own Google OAuth app, then remove the old connection |
 | Results only ever come from one app | The query matches in one corpus, or the account has little content in the others | Try a phrase you know appears elsewhere |
 | A result is found but the agent cannot read the whole item | Expected — this connector searches, it does not read | Add the relevant app connector |
