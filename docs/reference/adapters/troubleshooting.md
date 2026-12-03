@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1202.0
 seo_title: Adapter Errors and What They Mean
 seo_description: Exact Paperclip adapter and task messages, the stage each one comes from, and what to check before you retry the run.
 ---

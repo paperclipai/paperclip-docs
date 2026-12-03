@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1202.0
 seo_title: Tailscale Connector for SSH Environments
 seo_description: Connect your tailnet to Paperclip with device sign-in, then pick its machines when you create SSH environments so agents can run tasks on them.
 ---

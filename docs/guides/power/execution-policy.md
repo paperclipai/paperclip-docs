@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1202.0
 seo_title: Execution Policy: Enforced Review Gates
 seo_description: The runtime intercepts an executor closing an issue and routes it to review and approval. Covers the three layers, the changes-requested loop, and escalation.
 ---

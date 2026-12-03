@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1202.0
 seo_title: Deployment Modes
 seo_description: Two runtime modes and one exposure choice. The mode sets how the board operator authenticates; the exposure sets who can reach the instance.
 ---
