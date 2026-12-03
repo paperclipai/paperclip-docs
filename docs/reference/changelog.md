@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Documentation Changelog
 seo_description: What changed in these docs — pages added, rewritten, or expanded — with every documentation update. For product releases, see the Paperclip changelog.
 ---
@@ -13,6 +13,41 @@ The docs track Paperclip's [calendar-versioned](https://github.com/paperclipai/p
 ---
 
 <details class="accordion" open>
+<summary>Docs for v2026.1202.0 <span class="accordion-meta">December 2, 2026</span></summary>
+<div class="accordion-body">
+
+This release is about starting with a conversation and knowing who owns what. A new company now opens in a chat with your first agent, the Decisions inbox works out whose each card is, and an experimental dashboard is built around the responsibilities you own. Routines get a redesigned page, and connected apps can show cards, publish skills and ask you questions in the task chat. Before you upgrade, check your database for duplicate sign-in accounts, as the new section of Update Paperclip explains.
+
+**New pages**
+
+- [Areas & Responsibilities](../experimental/responsibilities.md): an experimental dashboard built around the areas you care about and the responsibilities you own, drafted with an agent and undoable at any time.
+- [Responsibilities API](api/responsibilities.md): the routes behind that dashboard, covering areas, responsibilities, bars, dashboard conversations and routine offers.
+- [AWS](../connectors/aws.md): let agents work in an AWS account through AWS's hosted server, with short-lived credentials made per connection and **Read only** by default. Experimental, and off until an admin turns it on.
+- [Circleback](../connectors/circleback.md): let agents search meetings, transcripts and action items, and show meetings as cards in the task chat.
+- [Tailscale](../connectors/tailscale.md): join Paperclip to your tailnet so its machines show up as choices when you create an SSH environment.
+
+**Updated pages**
+
+- [Update Paperclip](../how-to/update-paperclip.md): the new **Upgrading to v2026.1202.0 or later** section. Find duplicate sign-in accounts before migration `0465` fails on them, expect a brief lock on `projects` and slower migrations on long histories, remove `ACPX_AUTH_*` variables from the server, and review Runner agents' instructions and skills, because Claude's own scheduling tools are now off there.
+- [Create Your First Company](../guides/getting-started/your-first-company.md), [Agent Chat](../experimental/agent-chat.md) and the [hosted beta](../hosted-beta.md) welcome: **Get started** opens a chat with your new agent, which helps you shape a first task and suggests it for you to accept. Onboarding itself creates no task or project, and your first accepted task is number 1.
+- [Decisions](../guides/day-to-day/decisions.md), [Coordinator workspace](../experimental/coordinator-workspace.md), [Attention API](api/attention.md) and [Approvals API](api/approvals.md): see the cards meant for you under **For you**, pick a **Default decision owner**, **Budget owner** or a project's **Decision owner** for cards nobody owns, claim, transfer or withdraw a card, and clear out **Stale** ones.
+- [Heartbeats & Routines](../guides/projects-workflow/routines.md), [Create a routine that runs daily](../how-to/create-a-daily-routine.md), [Routines API](api/routines.md) and [Routine commands](cli/routine.md): the routine page is now one two-column page with **Repeats**, **History**, version history and an audit log. The list adds filters and columns, a webhook asks what's sending it, and you can test a live webhook again without starting work. Agents can only create authenticated webhooks.
+- [Connectors](../connectors.md), [Connect a custom MCP server](../connectors/custom-mcp-servers.md), [Skills](../guides/org/skills.md), [Skills Reference](skills.md) and [Tool Gateway](api/tool-gateway.md): choose how a server signs in, use **Machine sign-in** for organization connections, and see interactive cards, live progress and app questions in the task chat. Skills an app publishes reach agents only after you approve them, and **Durable app actions (MCP Tasks)** is a new experiment for long-running actions.
+- [Secret folders](../administration/secret-folders.md), [Secret scopes](../administration/secret-scopes.md), [Connect an AWS Secrets Manager vault](../how-to/connect-aws-secrets-vault.md), [Update or rotate a provider API key](../how-to/rotate-provider-api-key.md) and [Secrets](deploy/secrets.md): the redesigned Secrets screen. Folders are always on, with **Provided by** and **Used by** columns and a **Managed by Paperclip** section, vaults live on the **Vaults** tab, and values bound to secrets are masked in run output.
+- [Roles & Permissions](../administration/roles-and-permissions.md), [Agent Commands](cli/agent.md) and [Agents API](api/agents.md): interaction permissions that stop one agent assigning, mentioning, commenting on or configuring others, granting or revoking a single permission, and budgets that only a board user can set.
+- [Issues](../guides/day-to-day/issues.md), [Chat-Style Tasks](../experimental/task-chat.md), [Blocked Inbox](../guides/day-to-day/blocked-inbox.md) and [Issues API](api/issues.md): tasks waiting in an agent's line say so instead of looking busy, **Stop** takes one out of line, and you can edit or remove your own queued messages. Hover a pull request link to see its status, and read what happens when a Runner agent reports a blocker it can't hand on.
+- [Debug a stuck heartbeat](../how-to/debug-stuck-heartbeat.md) and [Adapter errors and what they mean](adapters/troubleshooting.md): six new sections for storage outages, **Waiting for agent files**, tasks stopped before the agent started, waiting to start, paused automatic work and a full sandbox disk, plus failures with a named cause.
+- [Environments](../experimental/environments.md), [Projects](../guides/projects-workflow/projects.md), [Plugins](../administration/plugins.md) and [Goals and Projects API](api/goals-and-projects.md): run tasks over SSH on a machine on your tailnet with the AI account you select, and pick where a project's files live when you create it. That storage choice can't be changed afterwards. Plugins can add their own connectors to the catalog.
+- [Paperclip Runner](adapters/paperclip-runner.md), [Sandbox Providers](adapters/sandbox-providers.md), [Claude Code](adapters/claude-code.md), [Codex](adapters/codex.md) and [Agent Adapters](../guides/org/agent-adapters.md): the new `claude-fable-5-2`, `gpt-6.2-sol` and `gpt-6.2-astra` models and the harness versions they need, what happens when a new Daytona sandbox is slow to start or its disk fills up, and Claude's scheduling tools switched off on the Runner.
+- [Google Workspace](../connectors/google-workspace.md), [Set up your own Google OAuth app](../connectors/google-setup.md), the single-app Google guides and [Reauthorize, revoke, or disconnect](../connectors/reauthorize-and-disconnect.md): read the data-use summary before Google's consent screen, and removing a Paperclip-managed connection now also ends Paperclip's access at Google. Google Chat, Google People and Google Workspace Search need your own OAuth app for new setup, and you can delete the data Paperclip saved from a connection's tool calls.
+- [Understanding GitHub PR review bots](../connectors/understanding-github-review-bots.md) and [Set up a GitHub review bot](../connectors/github-review-bot-setup.md): when the bot's Paperclip task finishes, with a completion rule you can paste, and what happens when you push while a review is running.
+- [Settings](../administration/settings.md), [Assistant connections (MCP)](../experimental/assistant-connections.md), [Deployment Modes](deploy/deployment-modes.md), [Environment Variables](deploy/environment-variables.md) and [Instance Admin API](api/instance-admin.md): assistant connections are no longer experimental and have no toggle, agents don't share your `local_trusted` access, and there are new Tailscale, Cloud analytics and server metrics settings. On Paperclip Cloud, a **Product analytics** switch controls this browser's analytics.
+- Smaller updates: [Sentry](../connectors/sentry.md) (connect with a user auth token), [OpenAI](../connectors/openai.md) (which ChatGPT workspace a connection uses), [Agents](../guides/org/agents.md) and [Org structure](../guides/org/org-structure.md) (roster filters, and chart cards sized by role), [Delegation](../guides/org/delegation.md), [Costs and Budgets](../guides/day-to-day/costs.md), [Storage](deploy/storage.md), [Database](deploy/database.md), [Plugin SDK](plugins/sdk.md), [Companies API](api/companies.md) (link previews) and smaller fixes across the connector guides, the API and CLI reference and the bundled skill pages.
+
+</div>
+</details>
+
+<details class="accordion">
 <summary>Docs for v2026.1117.0 <span class="accordion-meta">November 17, 2026</span></summary>
 <div class="accordion-body">
 
