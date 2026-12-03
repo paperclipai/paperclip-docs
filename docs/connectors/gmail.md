@@ -93,7 +93,8 @@ Do not verify with a draft. A draft is a write and it puts something in a real m
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
 | Google refuses before the consent screen | The signing-in Workspace account, or the Cloud project on a self-managed client, is not registered for Developer Preview | Complete registration, including every additional tester email, then retry |
-| Setup opens on **Connect with Paperclip** or *Gmail sign-in is unavailable* | The instance is not enrolled with Paperclip Cloud, or Cloud is not advertising the Gmail profile | Select **Use your own Gmail OAuth app**, or ask an administrator about enrollment |
+| Setup opens on **Connect with Paperclip** | The instance is not connected to Paperclip Cloud yet | Select **Connect with Paperclip** to connect it (you only do this once), or select **Use your own Gmail OAuth app** |
+| Setup opens on *Gmail sign-in is unavailable* | The instance is connected to Paperclip Cloud, but Cloud isn't offering Gmail sign-in right now | Select **Try again** after a while, select **Use your own Gmail OAuth app**, or ask your instance administrator |
 | `create_draft` is absent | The connection was made with **Read only** or **Read & archive** | Create a connection with the draft group |
 | Archiving is refused with *"requires an explicit Read & archive connection"* | The connection is a read or draft connection | Create a separate **Read & archive** connection |
 | Archiving is refused with *"accepts only threadId and labelIds"* | The agent tried to remove a label other than Inbox, or passed extra arguments | Expected — only Inbox removal is allowed. Other label changes are not available |

@@ -88,7 +88,8 @@ Do not verify by creating a draft.
 | Symptom | Cause |
 | --- | --- |
 | Google refuses before the consent screen | The signing-in Workspace account or the Cloud project is not registered for Developer Preview. |
-| Setup opens on **Connect with Paperclip** or *Gmail sign-in is unavailable* | The instance is not enrolled with Paperclip Cloud, or Cloud is not advertising the Gmail profile. Select **Use your own Gmail OAuth app**. On **Read & archive** Paperclip-managed sign-in is never offered: that group needs your own OAuth app. |
+| Setup opens on **Connect with Paperclip** | The instance is not connected to Paperclip Cloud yet. Select **Connect with Paperclip** to connect it (you only do this once), or select **Use your own Gmail OAuth app**. On **Read & archive** Paperclip-managed sign-in is never offered: that group needs your own OAuth app. |
+| Setup opens on *Gmail sign-in is unavailable* | The instance is connected to Paperclip Cloud, but Cloud isn't offering Gmail sign-in right now. Select **Try again** after a while, or select **Use your own Gmail OAuth app**. |
 | Consent completes but the connection shows **Setup incomplete** | The final step was not finished. Select **Finish setup**. |
 | Redirect URI mismatch | The callback URI registered on your Google OAuth client does not match the one Paperclip displays. |
 
