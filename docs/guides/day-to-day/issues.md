@@ -72,7 +72,7 @@ Open **Tasks** to see the work across your company. The API calls these records 
 
    Tasks with an agent actively running on them show a live-run indicator. Live updates keep that indicator current so you can see which tasks are being worked on without refreshing.
 
-   A task whose run hasn't started yet doesn't pretend to be working. When every run on it is still waiting in line, the row shows a muted **Waiting** with an hourglass instead. Hover it to see why, for example *Waiting for Codie · 20 slots max · 41 of 295 in line*: the agent is already running as many tasks as its limit allows, and this one is 41st in line. Counts of live subtasks on a parent row include only runs that have started.
+   A task whose run hasn't started yet doesn't pretend to be working. When every run on it is still waiting in line, the row shows a muted **Waiting** with an hourglass instead. Hover it to see why, for example *Waiting for Ada · 3 slots max · 2 of 7 in line*: the agent is already running as many tasks as its limit allows, and this one is 2nd in line. Counts of live subtasks on a parent row include only runs that have started.
 
 Implementation reference: [Tasks page and live updates](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/ui/src/pages/Issues.tsx).
 
@@ -706,7 +706,7 @@ An empty composer shows **Stop** while the task is running and you can manage ta
 
 ### Tasks waiting in an agent's line
 
-Each agent runs only so many tasks at once. Other work waits in that agent's line, and a task in line says so instead of looking busy. Its header shows **Waiting** rather than a live badge, and the conversation reads, for example, *Waiting for Codie · 20 slots max · 41 of 295 in line · Configure*. Paperclip works out places in line for at most 8 busy agents each time it reads your tasks, so when tasks are waiting on more busy agents than that, some of them don't show their place. There's no spinner or ticking timer, because nothing is running yet. **Configure** opens the agent's **Advanced** settings, where you can raise how many runs it takes at once.
+Each agent runs only so many tasks at once. Other work waits in that agent's line, and a task in line says so instead of looking busy. Its header shows **Waiting** rather than a live badge, and the conversation reads, for example, *Waiting for Ada · 3 slots max · 2 of 7 in line · Configure*. Paperclip works out places in line for at most 8 busy agents each time it reads your tasks, so when tasks are waiting on more busy agents than that, some of them don't show their place. There's no spinner or ticking timer, because nothing is running yet. **Configure** opens the agent's **Advanced** settings, where you can raise how many runs it takes at once.
 
 Other waits are named too. A task created by a [routine](../projects-workflow/routines.md) that runs one task at a time reads *Waiting for PAP-5656 to finish* while an earlier task of the same routine is still open with its run. When that earlier task is private, it reads *Waiting for another task in this routine to finish*. If a turn has been queued for more than 30 seconds and Paperclip can't name a reason, it reads **Waiting to start** instead of **Working**. Each wait is named once, in the turn's header.
 
