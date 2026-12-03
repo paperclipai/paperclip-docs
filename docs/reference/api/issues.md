@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Issues API
 seo_description: The core work objects: hierarchy, blockers, approvals, agent checkout, comments, and keyed extensions. Endpoints for creating, reading, and moving issues.
 ---
@@ -132,7 +132,6 @@ Return all issues visible to a company, ordered by priority unless a search quer
 | `includeAgentCreatedTasks` | `true` or `false`. Send `false` to keep only tasks a person created through the normal task or onboarding flow; tasks created by an agent, with no creating user, or from another origin (including every chat-channel task) are left out. Omit it to keep the previous behaviour |
 | `includeParticipatedTasks` | `true` or `false`. Board users only. With `includeAgentCreatedTasks=false`, also keeps agent-created tasks the signed-in user has taken part in |
 | `includeReadState` | `true` or `false`. Board users only. Adds your own read state to each task, `isUnreadForMe`, `myLastTouchAt`, and `lastExternalCommentAt`, without filtering the list |
-| `inboxArchive` | `include` or `archived`. Board users only. `include` adds `isArchivedForMe` to each task without filtering the list; `archived` returns only the tasks you've currently archived. Can't be combined with `attention` |
 | `q` | Full-text search across title, identifier, description, and comments |
 | `limit` | Page size, a positive integer. Defaults to 500. A value above 1000 is treated as 1000 |
 | `offset` | How many tasks to skip, a non-negative integer. Defaults to `0` |
@@ -152,7 +151,6 @@ Notes:
 - `displayStatus` is matched against the computed display status, so `in_progress` matches only tasks currently displayed that way, leaving out agent tasks showing as `monitoring`, `blocked`, `in_review`, or `todo`, while `status=in_progress` still includes them. The `/issues/count` endpoint accepts `displayStatus` too.
 - `includeAgentCreatedTasks` and `includeParticipatedTasks` return `400` for any value other than `true` or `false`. `includeParticipatedTasks=true` from a non-board caller returns `403`. The agent-created filter is applied before `limit` and pagination. The board's **show agent-created tasks** checkbox drives it.
 - `includeReadState` returns `400` with `includeReadState must be true or false` for any other value, and `includeReadState=true` from a non-board caller returns `403` with `includeReadState requires board authentication`.
-- `inboxArchive` with any other value, or together with `attention`, returns `400` with `inboxArchive must be include or archived and cannot be used with attention`. From a caller that isn't a signed-in board user it returns `403` with `inboxArchive requires board authentication`. Whether a task still counts as archived for you follows the same activity rules as Mine, so new activity can bring an archived task back. The board's **Archived** view uses `inboxArchive=archived`.
 
 ### Page Through a Long List
 
@@ -1725,7 +1723,7 @@ Send the usual [Retry](#retry-a-task) body with `"retryAction": "move_forward"`.
 |---|---|
 | `state` | `working`, `retry_scheduled`, `failed`, `waiting_for_user`, or `resolved` |
 | `responsibility` | `system` when Paperclip owns the repair, `user` when a person needs to act |
-| `userAction` | For `waiting_for_user`: `approval`, `question`, `reconnect`, `assign_agent`, `choose_model`, `resume`, `budget`, `project_access`, `confirm_owner_stop`, `confirm_run_stopped` (see [Confirm a run stopped](#confirm-a-run-stopped)), or `unblock` when a blocked task's own blocker needs a person. Otherwise `null`. |
+| `userAction` | For `waiting_for_user`: `approval`, `reconnect`, `assign_agent`, `choose_model`, `resume`, `budget`, `project_access`, `confirm_owner_stop`, `confirm_run_stopped` (see [Confirm a run stopped](#confirm-a-run-stopped)), or `unblock` when a blocked task's own blocker needs a person. Otherwise `null`. |
 | `rejectedModel` | With `userAction: "choose_model"`, the configured model ID the provider rejected. Left out for every other stop. |
 | `nextRetryAt` | When the next automatic attempt is due, for `retry_scheduled`. This includes a Paperclip Runner run that's resuming by itself after a restart. |
 | `retryAction` | `move_forward` when the task is continuing by itself but its next run has waited at least 15 minutes. `canRetry` is then `true` and the UI offers **Move it forward now** instead of **Retry**. Left out otherwise. |
