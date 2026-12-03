@@ -17,6 +17,7 @@ A run is expected to finish with nobody watching. Read this file, then the one f
 | [`release.md`](release.md) | `sync:prepare` says `mode: release` |
 | [`review.md`](review.md) | Before authoring or reviewing anything, in either mode |
 | [`troubleshooting.md`](troubleshooting.md) | Something failed, or a check disagrees with you |
+| [`audit.md`](audit.md) | You were asked for the next-day audit (`--audit`). It replaces everything below from "Every run starts the same way" on |
 
 ## The two modes
 
@@ -45,6 +46,8 @@ The maintainer granted this on 2026-11-21. It is the whole of the standing permi
 
 A nightly run must not end its turn on a question. When it cannot finish, it says so (see "The last message").
 
+The next-day audit (`audit.md`) has one permission of its own: it posts, or replaces, its one comment on the pull request it audited. It never commits, pushes or edits a page.
+
 ## Invocation
 
 ```
@@ -55,9 +58,13 @@ A nightly run must not end its turn on a question. When it cannot finish, it say
 /sync-docs --ask           # do the work, commit locally, then ask before pushing
 /sync-docs --rehearse      # full run on the current branch, committed locally, nothing pushed
 /sync-docs --pin <sha>     # nightly: use this parent commit instead of the quarantine pin
+/sync-docs --audit         # the next-day audit of the last sync commit: read-only, see audit.md
+/sync-docs --audit-file <f>  # nightly rehearsal: take audit findings from this file, not from the PR
 ```
 
-`--rehearse` is for testing the skill itself: stay on whatever branch is checked out, skip the `main` merge, do every other step including review, gates and the commits, and stop before the first push. Pass `--base <the branch you started on>` to `sync:gates`, since the change is measured against that branch, not `origin/nightly`. Say in the summary what would have been pushed.
+`--pin` and `--audit-file` are passed on to `sync:prepare` as they are.
+
+`--rehearse` is for testing the skill itself: stay on whatever branch is checked out (create no branch), skip the `main` merge, do every other step including review, gates and the commits, and stop before the first push. Set `PAPERCLIP_SYNC_CACHE_DIR` to a directory of its own for every command of a rehearsal, so it cannot write into the run directory of a scheduled run with the same pin. Record the commit you start from (`git rev-parse HEAD`) before the first edit, and pass it as `--base <that commit>` to `sync:gates` and as the base of the reviewers' diffs: the change is measured against it, not `origin/nightly`. Not the branch name: you commit onto that branch, so afterwards it compares the run with itself and the gates check nothing. Say in the summary what would have been pushed; the one-line digest ends `not pushed (rehearsal)`.
 
 ## Every run starts the same way
 
@@ -72,6 +79,7 @@ It fetches, picks the mode, finds the pin (or the tag), extracts the parent code
 | `BLOCKED` | Do not work around it. Report `SYNC FAILED:` with the blocking line. |
 | `nothing to do` | Change nothing. Report that in one line and stop. |
 | `ready`, `mode: nightly` | Follow `nightly.md`. |
+| `ready (audit corrections only)` | Follow `nightly.md`. No parent commits are new, but the audit left findings to correct; each step says what such a run skips. |
 | `ready`, `mode: release` | Follow `release.md`. |
 
 Two paths from `prepare.json` are used for every read of parent code for the rest of the run:
@@ -84,7 +92,7 @@ Two paths from `prepare.json` are used for every read of parent code for the res
 ## Rules that hold in both modes
 
 1. **The pin is the truth.** Every claim on an added line must hold in the parent code at the pin (nightly) or the tag (release). True on `master` today is not enough.
-2. **Review is part of the run**, not something a human asks for afterwards. Follow the loop in `review.md` before every push, however small the diff.
+2. **Review is part of the run**, not something a human asks for afterwards. Follow the loop in `review.md` before every push, however small the diff. A sentence ships when two reviewers have confirmed it against the code in the wording it has; `sync:gates` checks that and fails otherwise.
 3. **What cannot be proven gets cut**, not softened and not held. Remove the sentence, log it in `PENDING.md` under "Cut in review" with the file you traced it to.
 4. **One branch, one PR per run.** Mechanical edits and judgment edits travel together.
 5. **Subagents never write `site/content.json`.** Authors return a `nav_addition`; the orchestrator merges them in one edit. Two parallel authors once clobbered each other's nav entries.
@@ -95,11 +103,12 @@ Two paths from `prepare.json` are used for every read of parent code for the res
    - Read exit codes directly. `cmd | tail` reports `tail`'s status.
    - `for x in $VAR` does not word-split; use `while IFS= read -r x`.
    - Quote every redirect target and every glob argument (`grep --include='*.ts'`): an unquoted glob that matches nothing is an error in zsh. Scratch files go in the run directory, never the repo.
-9. **Use the scripts.** `sync:prepare`, `sync:gates` and `sync:realign` exist because doing these steps by hand went wrong. If one of them is wrong, report it; do not patch it mid-run and do not substitute a hand-rolled check. They need the network (`git fetch`, `gh`): if the harness sandboxes shell commands, run them with the sandbox off.
+9. **Use the scripts.** `sync:prepare`, `sync:review`, `sync:gates` and `sync:realign` exist because doing these steps by hand went wrong. If one of them is wrong, report it; do not patch it mid-run and do not substitute a hand-rolled check. They need the network (`git fetch`, `gh`): if the harness sandboxes shell commands, run them with the sandbox off.
 
 ## Files a run reads and writes
 
-- `.sync-state.json` — written from `next_state` in `prepare.json`, once, in the commit that carries the docs. A run that changes nothing, or fails before that commit, leaves it alone.
+- `.sync-state.json` — written from `next_state` in `prepare.json`, once, in the commit that carries the docs. A run that changes nothing, or fails before that commit, leaves it alone. Its `audits_applied` list is how a run knows which audits an earlier run has already handled.
+- `<run_dir>/review/` — the review ledger and the reviewer batches (`review.md`). Not in the repository; the `review` gate reads it.
 - `PENDING.md` (nightly) — what this window applied, what it skipped, what was cut, open questions. Format in `nightly.md`.
 - `SCREENSHOTS_PENDING.md` (nightly) — copied from the generated file in the run directory.
 - `docs/reference/changelog.md` (release only) — one entry per release.
@@ -115,11 +124,11 @@ npm run --silent sync:gates -- --against <pin-or-tag>            # nightly
 npm run --silent sync:gates -- --against <tag> --base origin/main   # release
 ```
 
-One command runs the build, every `docs:test:*` gate, links, nav, screenshots, duplicated blocks, the identifier check on added lines, and drift, and exits non-zero if a blocking gate failed. Fix the page, never the check. See `troubleshooting.md` for the one sanctioned way to waive a proven checker false positive.
+One command runs the build, every `docs:test:*` gate, links, nav, screenshots, duplicated blocks, the identifier check on added lines, the review ledger (every statement in the commit has its two OKs), and drift, and exits non-zero if a blocking gate failed. Fix the page, never the check. See `troubleshooting.md` for the one sanctioned way to waive a proven checker false positive.
 
 ## The last message
 
-End every run with a short summary: mode, pin or tag, pages changed, defects fixed per review round, claims cut, gates, open questions, the PR link and (nightly) the merge commit. If the harness has a notification tool, send a one-line digest as well (under 200 characters: `Docs sync: <mode> <short-pin>, N pages, PR #n merged`, or the `SYNC FAILED:` line); the summary itself stays in the thread. No tool, or a notification that could not be delivered, is not a failure: say so in one line of the summary.
+End every run with a short summary: mode, pin or tag, pages changed, the review table (findings per round, statements confirmed by two reviewers, findings settled), claims cut, gates, any earlier sync commit with no audit, open questions, the PR link and (nightly) the merge commit. If the harness has a notification tool, send a one-line digest as well (under 200 characters: `Docs sync: <mode> <short-pin>, N pages, PR #n merged`, or the `SYNC FAILED:` line); the summary itself stays in the thread. No tool, or a notification that could not be delivered, is not a failure: say so in one line of the summary.
 
 `<short-pin>` in branch names and titles is always the first **8** characters of the pin (`window.pin_short`).
 
