@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Costs and Budgets: Spend and Limits
 seo_description: Track API spend, subscription fees, and decision-model costs, and set budget limits Paperclip enforces automatically, from Audit's Costs and Budgets tabs.
 ---
@@ -432,7 +432,7 @@ These still count:
 - Usage from a complete report that has no price.
 - Unknown billing with no tokens, for example Cursor Cloud.
 
-Those raise the normal reason, *Company cannot start work because recorded usage has no reliable price.*
+Those raise the normal reason, *Company cannot start work because recorded usage has no reliable price.* (or *Agent* or *Project* for those budgets).
 
 **What you see on tasks.** A `todo` task that has never started reads *Waiting for the budget to allow new work. The task starts automatically when it does.* when the budget refused its agent's wake and no pause or approval explains why. There's no **Retry** to press. A Retry the budget refused reads *Retry is waiting for the budget to allow new work. Check Costs for unrecorded or unpriced usage.* When the refusal comes from unpriced usage, the task says so instead: *Waiting because recorded usage has no price. Check Costs, or allow unpriced usage in the budget policy.* for a task that hasn't started, and *Retry is waiting because recorded usage has no price. Check Costs, or allow unpriced usage in the budget policy. Your message is saved.* for a Retry. A real hard stop is different: tasks wait for a board decision, and the inbox row reads **Budget limit reached**.
 

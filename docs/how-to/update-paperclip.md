@@ -115,6 +115,7 @@ A few things to check before and after:
 - **`projects` is locked briefly.** Migrations `0466` and `0467` drop and re-add `projects.environment_id` in one transaction that locks `projects`. Each project keeps its environment.
 - **Some migrations take longer on big histories.** `0495` checks every existing `cost_events` and `budget_reservations` row against new constraints, and several new indexes are built on run tables. On instances with long run or cost histories, schedule the upgrade for a quiet time.
 - **Remove `ACPX_AUTH_*` variables.** Runs that use the embedded ACPX engine now fail with `Remove … from the Paperclip server environment` while the server's environment has any variable whose name starts with `ACPX_AUTH_`, because ACPX would use those credentials for every agent. Take them out of the server's environment before you upgrade.
+- **Review custom instructions and skills for Runner agents.** Native agents no longer receive `PAPERCLIP_NATIVE_MCP_NAME`, `PAPERCLIP_NATIVE_MCP_URL`, or `PAPERCLIP_NATIVE_MCP_TOKEN`, so anything that reads them stops working. Claude's own scheduling tools are now off on the Runner: every Claude launch gets `CLAUDE_CODE_DISABLE_CRON=1`, and in the default isolated provider home `CronCreate`, `CronDelete`, `CronList`, and `ScheduleWakeup` are denied. Move self-scheduled follow-ups to [routines](../guides/projects-workflow/routines.md). See [Paperclip Runner](../reference/adapters/paperclip-runner.md).
 
 ---
 

@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1202.0
 seo_title: Cases and Agent Handoffs
 seo_description: Keep a long-running piece of work on one task while agents pass it along phase by phase, and follow every handoff from the read-only Cases pages.
 ---
@@ -30,6 +31,8 @@ You start a case workflow by asking an agent to create one — for example, by t
 - **Optional starting documents** — a brief, a spec, anything the first agent needs.
 
 Paperclip saves the workflow text as the task's **Workflow** document, so every agent that picks up the task reads the same instructions. You can revise it later like any other task document.
+
+The Paperclip skill's `references/cases.md` explains the API your agents use.
 
 > **The workflow is guidance, not a rulebook.** Paperclip stores the workflow and the phase names, but it doesn't execute the diagram or enforce the transitions. Your existing controls still decide what happens: reviews, approvals, budgets, private-task boundaries, and normal task completion all apply exactly as they do on any other task. A phase called `review` is just a label — it isn't a review verdict.
 
