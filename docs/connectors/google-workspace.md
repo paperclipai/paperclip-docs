@@ -128,14 +128,14 @@ To change access on a connection that's working, select **Add account** on the *
 
 ## Remove a connection
 
-When you remove a connection that uses the Paperclip-managed sign-in, or revoke an identity on it whose sign-in nothing else in Paperclip still uses, Paperclip also asks Paperclip Cloud to end Paperclip's access at Google. Cloud ends it only when no other Paperclip connection could still rely on that Google grant. The removal in Paperclip always goes ahead, even when Google can't be reached, and the confirmation tells you how it went:
+When you remove a connection that uses the Paperclip-managed sign-in, or revoke an identity on it whose sign-in nothing else in Paperclip still uses, Paperclip also asks Paperclip Cloud to end Paperclip's access at Google. The removal in Paperclip always goes ahead, even when Google can't be reached, and the confirmation tells you how it went:
 
 | You see | What it means |
 | --- | --- |
 | *"Paperclip's access to this Google account was also ended at Google."* | Done. Google no longer lists Paperclip for that account |
 | *"Other Paperclip connections still use this Google account, so Google keeps Paperclip's access until you remove those too."* | Expected. Remove the other connections too if you want access to end |
 | *"Paperclip's access was ended at Google. If more than one Google account was connected here, check your Google account's third-party connections to be sure."* | Access ended for at least one Google sign-in on the connection, but another is still used by other Paperclip connections, so Google keeps that one. Select **Open Google account connections** to check which accounts still list Paperclip |
-| *"Paperclip removed the connection but couldn't end its access at Google. You can remove Paperclip from your Google account's third-party connections."* | Google wasn't reached or refused. Select **Open Google account connections** and remove Paperclip there yourself |
+| *"Paperclip removed the connection but couldn't end its access at Google. You can remove Paperclip from your Google account's third-party connections."* | Paperclip couldn't get the access ended at Google. Select **Open Google account connections** and remove Paperclip there yourself |
 
 A connection made with your own Google OAuth app is only removed in Paperclip. To end its access, remove the app from the Google account's third-party connections. Either way, results agents already saved in tasks and run history stay until you delete them; see [Reauthorize, revoke, or disconnect](reauthorize-and-disconnect.md).
 

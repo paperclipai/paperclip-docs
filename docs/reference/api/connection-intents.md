@@ -100,7 +100,7 @@ Each result's `state` is one of `ready` (a connection is connected and usable by
 
 #### Setup card, setup link, or setup by the agent
 
-Whether the agent may set an app up itself is decided from the person's latest message on the task, never from the agent's query. The instruction that comes back with a search then tells the agent how to handle each kind of request:
+When a search returns a single app, whether the agent may set it up itself is decided from the responsible person's latest message on the task, never from the agent's query. The instruction that comes back with a search then tells the agent how to handle each kind of request:
 
 - **The person asked to set the app up**, with a message that opens with a word like *connect*, *set up*, *configure*, *install*, or *link* and names that app, such as "Connect Notion". For a single matching tool service, the agent may configure it itself when `management.allowed` is `true`, reusing any saved draft.
 - **The person asked how to connect an app**, or about its setup options. The agent answers in plain words, naming each method and anything needed first, and links the catalog setup page as `/{prefix}/apps/connect?source={service}`. It doesn't call `connection_request` for this, because the card ends the agent's turn before its answer is shown. A saved connection (a `service` of `connection:{id}`) has no catalog setup page, so it gets the card instead.

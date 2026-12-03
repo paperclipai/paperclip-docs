@@ -51,7 +51,7 @@ Before you sign in, the setup screen explains that Paperclip connects through th
 
 Back in Paperclip, the identity card shows **Accessible GitHub repositories**. To change the list later use **Add More Repos on GitHub** or **Configure access on GitHub**, then **Refresh access** so Paperclip re-reads the installation.
 
-If you sign in but the app isn't installed on any account you can use, setup says so and, when GitHub sends back the links, offers **Install Paperclip on GitHub** and **Manage repositories on GitHub** above the **Try again** button. Install the app, choose at least one repository, and try again.
+If you sign in but the app isn't installed on any account you can use, setup says so and, when it has the links, offers **Install Paperclip on GitHub**, **Manage repositories on GitHub**, or both above the **Try again** button. Install the app, choose at least one repository, and try again.
 
 This branch is the only one that produces a durable identity for shell Git and `gh`.
 

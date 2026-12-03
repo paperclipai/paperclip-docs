@@ -133,7 +133,7 @@ Beyond `reuseLease`, two fields control how the `paperclip_runner` process lives
 
 `warm` trades a little idle cost for lower per-turn latency, since the runner and sandbox don't have to spin back up between turns. `runnerIdleTimeoutMs` is the backstop that suspends a warm runner nobody is using.
 
-When a warm run ends, its sandbox keeps running so the next turn on the task starts warm. Paperclip doesn't leave that to the provider's own idle auto-stop, which some background activity can keep resetting. About two minutes after the run's warm window (its runner idle timeout) ends, if no live run or run starting on the task is using the sandbox, Paperclip stops it and keeps it. The next run on the task resumes the same sandbox instead of creating a new one. Auto-stop settings such as Daytona's `autoStopInterval` stay in place as a backstop. Sandboxes held by plugin Runner tasks are left to their plugin.
+When a warm run ends, its sandbox keeps running so the next turn on the task starts warm. Paperclip doesn't leave that to the provider's own idle auto-stop. About two minutes after the run's warm window (its runner idle timeout) ends, if no live run or run starting on the task is using the sandbox, Paperclip stops it and keeps it. The next run on the task resumes the same sandbox instead of creating a new one. Auto-stop settings such as Daytona's `autoStopInterval` stay in place as a backstop. Sandboxes held by plugin Runner tasks are left to their plugin.
 
 ### Liveness timeout
 
@@ -151,7 +151,7 @@ A sandbox that ran out of time like this hasn't started any agent work, so Paper
 
 The same automatic retries apply when the driver can't reach Daytona at all while getting a sandbox, for example after a dropped connection or a connection timeout. The run ends with `environment_provider_unavailable` instead of a setup failure, and the error message is still Daytona's own.
 
-They also apply when Daytona creates the sandbox but can't start it and puts it in its `error` state. The driver deletes that sandbox, and Paperclip tries again with a new one, since no agent work had started. A sandbox in `build_failed` is different: its snapshot build failed, and a new sandbox would fail the same way, so that stays a setup failure and isn't retried by itself.
+They also apply when Daytona creates the sandbox but can't start it and puts it in its `error` state. The driver deletes that sandbox, and Paperclip tries again with a new one, since no agent work had started. A sandbox that Daytona's create call leaves in `build_failed` is different: its snapshot build failed, and a new sandbox would fail the same way, so that stays a setup failure and isn't retried by itself.
 
 ### When the live log stream drops
 

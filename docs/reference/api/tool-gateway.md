@@ -51,7 +51,7 @@ When a step needs a person — signing in, consent, credentials, or revealing a 
 | `setupPath` | The Paperclip page where that person finishes the saved setup. |
 | `reason` | What the person needs to do. |
 
-Approving or declining action requests, OAuth callbacks, creating or disabling stdio command templates, MCP JSON import, and the smoke routes stay board-only. Revealing a gateway token's value is for people only: an agent can create and revoke gateway client tokens, but it never receives a token value (see [Mint a gateway token](#mint-a-gateway-token)). [How connector access works](../../connectors/access-model.md#when-an-agent-sets-up-a-connection-for-you) explains the model in plain terms.
+Approving or declining action requests, OAuth callbacks, creating or disabling stdio command templates, MCP JSON import, and the smoke routes stay board-only. Revealing a gateway token's value is for people only: an agent can create and revoke gateway client tokens, but it never receives the value of a client token it creates (see [Mint a gateway token](#mint-a-gateway-token)). [How connector access works](../../connectors/access-model.md#when-an-agent-sets-up-a-connection-for-you) explains the model in plain terms.
 
 ---
 
@@ -177,7 +177,7 @@ Two rules are worth knowing before you script this. Asking for anything other th
 
 #### Who receives the token value
 
-A token's value is shown once, to whoever receives it — so Paperclip makes sure that's always a person.
+A token's value is shown once, to whoever receives it — so when an agent creates a client token, Paperclip makes sure a person is the one who receives the value.
 
 When you mint a token yourself, the `201` response carries the token's details plus `token`, the value itself. This is the only time you get it, so copy it straight into your client.
 
@@ -489,7 +489,7 @@ GET  /api/companies/{companyId}/tools/apps/attention
 
 `preflight` probes a gallery app's hosted remote MCP endpoint before you commit to it. In the response, `endpointReachable` is `true` when the endpoint replied with a status below `500`, and `oauth` holds `metadataFound`, `registrationAdvertised`, and `clientIdMetadataDocumentSupported`, or is `null` for a method that doesn't use OAuth. Pass an optional `methodKey` query to check one specific auth method. A method without a fixed hosted endpoint gets `422` (`This app method does not use a hosted remote MCP endpoint`). `connect` creates the application and the connection in one step and responds `201 Created`. If the app authenticates with OAuth, the response's `catalog` is empty, and its `auth` block comes back with a `startUrl` you send the person to, or with `startUrl: null` and `manualClientRequired: true` when the authorization server needs an OAuth client you register yourself.
 
-Send `saveDraft: true` to `connect` to save the connection as a `draft` without contacting the provider yet. It's accepted for remote MCP connectors and for methods whose credentials Paperclip makes per connection, such as the AWS role method; any other method gets a validation error, *"Draft saving requires a remote MCP connector or a method with minted credentials"*. The response has an empty `catalog`. Call `connect` again with `resumeConnectionId` set to the draft's ID to finish it. For an AWS role draft, Paperclip drops any `roleArn` you send with the draft; send it in `configValues` on the resume call instead, so a role ARN is only kept once AWS has accepted it. `finish` then decides `access` and, from it, builds the profile, its entries, its bindings, and the ask-first policies — the response tells you how many of each it made.
+Send `saveDraft: true` to `connect` to save the connection as a `draft` without contacting the provider yet. It's accepted for remote MCP connectors and for methods whose credentials Paperclip makes per connection, such as the AWS role method; any other method gets a validation error, *"Draft saving requires a remote MCP connector or a method with minted credentials"*. The response has an empty `catalog`. Call `connect` again with `resumeConnectionId` set to the draft's ID to finish it. For an AWS role draft, Paperclip drops any `roleArn` you send with the draft; send it in `configValues` on the resume call instead. `finish` then decides `access` and, from it, builds the profile, its entries, its bindings, and the ask-first policies — the response tells you how many of each it made.
 
 The `attention` route is the one to poll on a dashboard: it lists apps that need a human — a broken health check, an expired credential, newly appeared tools nobody has reviewed.
 
@@ -678,9 +678,9 @@ The create route makes a draft connection, finds and pins the sign-in service, a
 
 The `GET` returns the settings and, for a key, the public key. The private key and any secret stay in the vault and never appear in responses or activity.
 
-`test` takes optional `clientId`, `clientSecret`, and `scopes`. It asks the sign-in service for a token, lists the server's tools with it, and turns the connection on when both work. A failed test changes nothing, so you can fix the provider side and test again.
+`test` takes optional `clientId`, `clientSecret`, and `scopes`. It asks the sign-in service for a token, lists the server's tools with it, and turns the connection on when both work. If the test fails, Paperclip saves nothing, so you can correct things on the provider's side and run `test` again.
 
-`rotate` replaces a credential without downtime. Send `{ "method": "client_secret", "clientSecret": "..." }` and Paperclip tests the new secret before it replaces the stored one; a wrong secret changes nothing. Send `{ "method": "paperclip_key" }` to stage a new key: the response shows its public key while the current key keeps working. Register it with the provider, then call `rotate/complete`, which tests the new key and only then switches to it and deletes the old one. Calling `rotate/complete` with nothing staged fails with *"There's no new key waiting. Start a key rotation first."*
+`rotate` swaps the key or secret while the connection keeps signing in with the current one. Send `{ "method": "client_secret", "clientSecret": "..." }` and Paperclip tests the new secret before it replaces the stored one; a wrong secret changes nothing. Send `{ "method": "paperclip_key" }` to stage a new key: the response shows its public key while the current key keeps working. Register it with the provider, then call `rotate/complete`, which tests the new key and only then switches to it and deletes the old one. Calling `rotate/complete` with nothing staged fails with *"There's no new key waiting. Start a key rotation first."*
 
 These routes log `tool_connection.machine_sign_in_created`, `tool_connection.machine_sign_in_verified`, `tool_connection.machine_sign_in_rotation_started`, and `tool_connection.machine_sign_in_rotated`.
 
@@ -804,7 +804,7 @@ POST /api/issues/{issueId}/mcp-app-views/{viewId}/tool-calls
 All three are board-only and follow the task's read access. A task you can't read, or a view that isn't on that task, returns `404`. The single-view route reads the view with your own access to the connection, so it also returns `404`, with `mcp_app_view_not_accessible`, when you can't use that connection.
 
 - The list returns the task's newest 200 views, oldest first. Each has `id`, `runId`, `connectionId`, `applicationName`, `toolName` (the name the agent called), `upstreamToolName` (the app's own name), `resourceUri`, `toolInput`, and `createdAt`.
-- The single-view route adds the recorded `toolResult` and the `resource` Paperclip reads from the app: the view's `html`, its declared `csp` origins, its `permissions`, and `prefersBorder`. When the app doesn't return a valid view it fails with `502` and `mcp_app_resource_invalid`, and a view over 4 MB fails with `502` and `mcp_app_resource_too_large`.
+- The single-view route adds the recorded `toolResult` and the `resource` Paperclip reads from the app: the view's `html`, its declared `csp` origins, its `permissions`, and `prefersBorder`. When the app doesn't return a valid view it fails with `502` and `mcp_app_resource_invalid`, and a view over 4 MB fails with `502`.
 - `tool-calls` is how a button on a card calls the app. The body takes `name` (the app's tool name, 1–256 characters) and optional `arguments`. It runs as a [live test call](#testing-before-you-trust) for the agent whose call recorded the view, so it needs the same rights: `tools:use` or `tools:manage_connections`, access to the connection, and permission to test as that agent. Task and project rules see the view's task. A tool the app doesn't offer to its views returns `404` with `mcp_app_tool_not_found`. When the view's agent no longer exists, the call is refused with `This view's agent no longer exists`. An action set to ask first returns a result with `isError: true` and the text *"This action needs approval first. It was sent for review."*
 
 Three more routes back the rest of what the task chat shows:

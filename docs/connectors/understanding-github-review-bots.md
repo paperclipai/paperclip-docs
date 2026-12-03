@@ -310,7 +310,7 @@ without starting over. That only happens when the running review belongs to the
 same task, agent, and conversation, on behalf of the same person and with the
 same trust level. A message with attachments, or one that needs a fresh session,
 waits for its own turn. If the running review can't take the update, the update
-waits, and it starts the next turn, ahead of any automatic continuation of a
+waits, and it starts the next turn instead of an automatic continuation of a
 review that stopped on a blocker. That way the next review is bound to the
 newest commit rather than to the one the stopped review started on.
 

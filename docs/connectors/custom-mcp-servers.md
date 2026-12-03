@@ -12,7 +12,7 @@ The catalog covers the providers Paperclip has reviewed. For anything else — a
 
 *"Enter the URL for a custom or self-hosted MCP server."*
 
-Select **Connect your own MCP server**, paste the full `http` or `https` address, and select **Check link**. By default Paperclip works out what the server needs on its own. The sign-in line under the address reads *"Paperclip asks the server how to sign in."*
+Select **Connect your own MCP server**, paste the full `http` or `https` address, select **Continue**, and then select **Check link**. By default Paperclip works out what the server needs on its own. The sign-in line under the address reads *"Paperclip asks the server how to sign in."*
 
 What happens next depends on the server:
 
@@ -51,13 +51,13 @@ The option is offered only for a connection shared with the organization. A pers
 
 To set it up:
 
-1. On **Connect your own MCP server**, paste the address, select **Change** beside the sign-in line, and choose **Machine sign-in**.
+1. On **Connect your own MCP server**, paste the address and select **Continue**, then select **Change** beside the sign-in line, and choose **Machine sign-in**.
 2. Leave **Sign-in service** blank and Paperclip asks the server where it signs in. If the provider's docs give you an address or a token URL, enter that instead.
 3. Choose how Paperclip proves who it is:
    - **Paperclip key (recommended)**. Select **Create key**. Paperclip creates a key, keeps the private half in the company vault, and shows you **Public key (PEM)** and **Public key (JSON)**. Register that public key with the provider for the Paperclip client. It isn't secret, so you can paste it into the provider's console or send it to whoever manages it.
    - **Client secret**. For providers that only issue a secret. Paperclip stores it in the vault and never shows it again.
 4. Enter the **Client ID** the provider shows for the Paperclip client, and any **Scopes** its docs list, separated with spaces.
-5. Select **Test connection**. Paperclip asks the sign-in service for a token, then lists the server's tools with it. When that works, the connection turns on and you carry on to the usual review of its actions.
+5. Select **Test connection**. Paperclip asks the sign-in service for a token, then lists the server's tools with it. When that works, the connection turns on.
 
 If the test fails, the draft and its key stay put, so you can fix things on the provider's side and test again. The message under **Machine sign-in didn't work** says what to change, for example:
 
@@ -117,7 +117,7 @@ The current **Agent instructions** editor appears only when a connector declares
 
 ## Cards and skills from MCP servers
 
-An MCP server can offer more than tools. Paperclip supports two MCP extensions, so a server you connect, custom or from the catalog, can also show interactive cards in the task chat and publish skills for your agents.
+An MCP server can offer more than tools. Paperclip supports MCP extensions, so a server you connect, custom or from the catalog, can also show interactive cards in the task chat and publish skills for your agents.
 
 ### Interactive cards in task chat
 
@@ -144,7 +144,7 @@ The outside MCP clients you connect through a [named MCP gateway](../reference/a
 
 ### Skills published by a server
 
-A server can also publish skills (the MCP Skills extension). Paperclip lists them every time it refreshes the connection's actions, and none reaches an agent until someone approves it on the **Skills** page. Once approved, a skill goes to the agents that can use that connection. See [Skills from connected apps](../guides/org/skills.md#skills-from-connected-apps).
+A server can also publish skills (the MCP Skills extension). Paperclip lists them when it refreshes the connection's actions, and none reaches an agent until someone approves it on the **Skills** page. Once approved, a skill goes to the agents that can use that connection. See [Skills from connected apps](../guides/org/skills.md#skills-from-connected-apps).
 
 Paperclip asks only remote (HTTP) servers for skills, and only when the server speaks MCP version `2026-07-28`, the stateless version of the protocol, and declares the MCP Skills extension. Local (stdio) servers, and the Railway and Google Workspace connections, are never asked.
 
@@ -154,7 +154,7 @@ Paperclip tries MCP `2026-07-28` first, then falls back to `2025-11-25`, `2025-0
 
 ## While an app works on a call
 
-Some tool calls aren't instant. An app can report how far it has got, stop to ask a question, or keep working long after the call would normally time out. Paperclip handles all three in the task chat, for custom servers and catalog connectors alike.
+Some tool calls aren't instant. An app can report how far it has got, stop to ask a question, or keep working long after the call would normally time out. Paperclip handles all three in the task chat.
 
 ### Live progress
 
@@ -168,11 +168,11 @@ An app can stop in the middle of a call and ask for something, such as which pro
 
 - Text and number fields start with the app's default where it gave one. For a choice, the app's default is marked **Recommended** but isn't selected for you. Review them, then select the send button, which names the app, such as **Send to Acme CI**. Select **Skip** to decline.
 - Only a person can answer. The agent can't answer its own tool's question.
-- Answering or skipping wakes the agent. It repeats the call, and Paperclip sends your answer to the app once. The agent gets the app's result, never your answers from Paperclip directly.
-- Paperclip never asks for a password, key, token, card number, or one-time code this way. If an app's form asks for one, no card is shown, and the agent is told the app has to use a secure link instead.
+- Answering or skipping wakes the agent. It repeats the call, and Paperclip sends your answer to the app once.
+- Paperclip refuses a form whose fields or message ask for a password, key, token, card number, or one-time code. If an app's form asks for one, no card is shown, and the agent is told the app has to use a secure link instead.
 - A question nobody answers within 24 hours expires, and the next call starts over.
 
-A card appears only for a call that belongs to a task, because that's where someone can answer it. A form Paperclip can't show (nested fields, more than 10 fields, or more than 100 choices, for example) gets no card, and the agent is told to finish that step in the app. A task holds up to 10 waiting questions at once. When an app needs you to open a link instead, you get the provider's link as before.
+A card appears only for a call that belongs to a task, because that's where someone can answer it. A form Paperclip can't show (nested fields, more than 10 fields, or more than 100 choices, for example) gets no card, and the agent is told to finish that step in the app. A task holds up to 10 calls with waiting questions at once. When an app needs you to open a link instead, you get the provider's link as before.
 
 ### Long-running actions (experimental)
 

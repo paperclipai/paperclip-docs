@@ -37,7 +37,7 @@ The agent payload is a normal JSON object. These are the fields you will see mos
 | `adapterType` | Runtime type such as `process`, `http`, `paperclip_runner`, `claude_local`, `codex_local`, `gemini_local`, `opencode_local`, `pi_local`, `hermes_local`, `cursor`, or `openclaw_gateway`. External adapters can also be registered. |
 | `adapterConfig` | Adapter-specific config. Secret references are allowed inside `env`. |
 | `runtimeConfig` | Runtime settings. `heartbeat.enabled` defaults to `false` when you create an agent. |
-| `budgetMonthlyCents` | Monthly budget in cents. Budgets are board-only: see [Who can set a budget](#who-can-set-a-budget). When a board user creates an agent with a value above `0`, the server creates a matching budget policy automatically. |
+| `budgetMonthlyCents` | Monthly budget in cents. Budgets are board-only: see [Who can set a budget](#who-can-set-a-budget). When a board user creates an agent with a value above `0`, the server creates a matching budget policy automatically, except for a `setupId` draft. |
 | `status` | Lifecycle state. The shared enum includes `active`, `paused`, `idle`, `running`, `error`, `pending_approval`, and `terminated`. While setup, pause, or resume is in progress the agent reports `paused`; while termination or cleanup is in progress it reports `terminated`. Read `lifecycleState` for the precise step. |
 | `lifecycleState` | Read-only. Where the agent is in its hire-to-termination lifecycle: `pending_approval`, `preparing`, `verifying`, `ready`, `pausing`, `paused`, `resuming`, `terminating`, `cleaning_up`, `terminated`, or `rejected`. Only `ready` admits work; work assigned earlier stays queued. See [Lifecycle Steps and Retry](#lifecycle-steps-and-retry). |
 | `lifecycleError` | Read-only. A fixed, credential-free message naming the step that failed and what to fix, or `null`. |
@@ -643,7 +643,7 @@ In the agent's settings, these messages appear in the **Agent saved** toast.
 
 ### Environment variables a plugin environment sets itself
 
-Some plugin environments set certain environment variables on their own tasks. The plugin's environment driver lists them as `protectedEnvironmentKeys`. If you put the same variable in an agent's `adapterConfig.env`, the two values compete, so Paperclip checks every create, hire, update, and configuration rollback against the active plugin environments:
+Some plugin environments set certain environment variables on their own tasks. The plugin's environment driver lists them as `protectedEnvironmentKeys`. If you put the same variable in an agent's `adapterConfig.env`, the two values compete, so Paperclip checks creates, hires, updates, and configuration rollbacks against the active plugin environments:
 
 - **The agent runs in that environment.** When the agent's environment protects one of the variables, the save is refused with `422` and code `protected_environment_variable`. The agent's environment is its `defaultEnvironmentId`, or the instance's default environment when it has none. The error reads `<KEY> is set by <environment name> on its tasks. Remove it from the environment variables, or choose another environment.` (when several variables match, they're listed together, with "are" and "them"), and `details` lists the `keys` and the `environmentId`. Remove the variable from `env`, or pick a different environment for the agent.
 - **Another active environment sets it.** The save goes through, and the response carries a `configurationWarnings` entry with code `protected_environment_variable` for each such variable. Its `message` names the environments and warns that agents running there may see the platform's value instead of yours.
@@ -1347,9 +1347,9 @@ Either way, the agent's current session ID and last error are cleared. The respo
 
 `GET /api/companies/{companyId}/assigned-work-invariant`
 
-Every open task assigned to an agent should be going somewhere: either a run is working on it, something is lined up to start one, or it's waiting on someone else's move, such as a person's answer or an approval. A task with none of those is stranded. Paperclip looks for stranded tasks in the background and starts them again on its own. This report lets you see how that's going, for example right after you upgrade or redeploy, when the count should drop back to zero.
+An open task assigned to an agent is healthy when a run is queued or running for it, when something will start a run without anyone acting, or when it's waiting on someone else, such as an answer to a question or an approval. A task with none of those is stranded. Paperclip looks for stranded tasks in the background and starts them again on its own. This report lets you see how that's going, for example right after you upgrade or redeploy, when the count should drop back to zero.
 
-The route is read-only and board-only; agents can't call it. It looks at open tasks (`todo`, `in_progress`, or `blocked`) assigned to an agent, newest-updated first, and only counts tasks you're allowed to read, so private tasks you can't see stay out of every number and sample.
+The route is read-only and board-only; agents can't call it. It looks at open tasks (`todo`, `in_progress`, or `blocked`) assigned to an agent, newest-updated first, and leaves any task you don't have permission to read out of both the counts and the sample.
 
 The response contains:
 
@@ -1361,7 +1361,7 @@ The response contains:
 | `ok` | Healthy tasks, counted by why they're fine: `live_run`, `pending:<intent>` (for example `pending:queued_wake` or `pending:scheduled_retry`), or `waiting:<reason>` (for example `waiting:question` or `waiting:approval`). |
 | `violations` | Stranded tasks, counted by reason (see below). |
 | `violationCount` | The total number of stranded tasks. Aim for `0`. |
-| `heldByRecoveryOwner` | Stranded tasks that are blocked under an active recovery hold. The hold's owner picks them up. |
+| `heldByRecoveryOwner` | Stranded tasks that are `blocked` and still have a recovery hold in force. The background check leaves those to the hold's owner instead of restarting them. |
 | `staleBlocked` | Stranded blocked tasks that have been blocked for more than 7 days. They're reported here and not counted in `violationCount`, and Paperclip doesn't restart them on its own. |
 | `settling` | Tasks that changed moments ago: their last run just ended, they were just created and haven't run yet, or a task blocking them just finished. They're checked again shortly. |
 | `sample` | Up to 20 stranded tasks, each with its `identifier`, `status`, and `reason`. |
@@ -1370,14 +1370,14 @@ The response contains:
 
 The reasons in `violations` and `sample` are:
 
-- `no_pending_path`: nothing is running, nothing is lined up, and it isn't anyone else's move.
-- `retry_offered`: the task offers a Retry that only the system can act on.
-- `recovery_block`: the task is blocked by an automatic recovery outcome, not by a person.
-- `unknown_block`: the task is blocked and nothing records why.
-- `blocked_with_live_run`: the task is blocked while a run is still active on it.
-- `run_owner_gone`: a run still says it's running, but the server that owned it is gone.
-- `native_run_stalled`: a native run still says it's running, but nobody has renewed it for 5 minutes. It holds its agent's run slot until native recovery ends it.
-- `saved_work_recovery_overdue`: the task's saved files have to be recovered before it can run, and that recovery hasn't started in time. Paperclip starts the recovery rather than waking the agent.
+- `no_pending_path`: no run is active, nothing is scheduled to start one, and no reason to wait applies.
+- `retry_offered`: the task shows a failure that's the system's to fix, with a Retry available.
+- `recovery_block`: the task is `blocked`, and the block came from Paperclip's automatic recovery rather than a person.
+- `unknown_block`: the task is `blocked`, but there's no record of the reason.
+- `blocked_with_live_run`: the task is blocked with no reason to wait, while a run is still active on it.
+- `run_owner_gone`: a run is still marked `running`, but its server has been confirmed gone.
+- `native_run_stalled`: a native run is still marked `running`, but its claim hasn't been renewed for 5 minutes. Until native recovery ends that run, the agent's run slot stays taken.
+- `saved_work_recovery_overdue`: the task can't run until its saved files are recovered, and the recovery queue missed its deadline to start that. The fix is to start the recovery; Paperclip doesn't send the agent a wake for it.
 - `queued_run_stalled`: the task's run is its agent's oldest waiting run, it has waited past the aging limit, and the agent keeps starting other runs ahead of it. Work a person asked for going first doesn't count against a run nobody asked for.
 
 A task whose saved files are due for recovery, while that recovery still has time to start, counts as healthy, under `pending:saved_work_recovery`.
@@ -1731,11 +1731,11 @@ Implementation reference: [file store](https://github.com/paperclipai/paperclip/
 `GET /api/agents/{agentId}/instructions-bundle/revision/{revisionId}?path=AGENTS.md`
 `GET /api/agents/{agentId}/instructions-bundle/diff?from={id}&to={id}&path=AGENTS.md`
 
-Every save of an instruction file shows up in its history, whether it came from the board, the API, or an agent's tool. `history` returns `{ revisions, nextCursor }`, newest first, up to 50 at a time; pass `nextCursor` back as `cursor` for the next page. Leave out `path` to use the agent's entry file.
+Every save of a managed bundle's files, or of an external bundle's entry file, shows up in its history, whether it came from the board, the API, or an agent's tool. `history` returns `{ revisions, nextCursor }`, newest first, up to 50 at a time; pass `nextCursor` back as `cursor` for the next page. Leave out `path` to use the agent's entry file.
 
 Each entry credits whoever actually wrote it: `actorAgentId` or `actorUserId`, plus `responsibleUserId`, the run (`sourceRunId`), `source`, and `createdAt`. Simply reading a file never makes you its writer.
 
-A history entry's `id` is either a revision from before agent files arrived or a save record. `revision` and `diff` accept either, plus the ID of the current content, which `GET .../instructions-bundle/file` reports as the file's revision. A malformed ID returns `422`, and one that isn't in this file's history returns `404`. Paperclip keeps only the current content of a file, so reading a save whose content has since changed returns `404` with code `INSTRUCTION_REVISION_CONTENT_NOT_RETAINED`. The save itself stays in the history list.
+A history entry's `id` is either a revision from before agent files arrived or a save record. `revision` and `diff` accept either, plus the ID of the current content, which `GET .../instructions-bundle/file` reports as the file's revision. A malformed ID returns `422`, and one that isn't in this file's history returns `404`. A save record doesn't keep its own content, so reading a save whose content has since changed returns `404` with code `INSTRUCTION_REVISION_CONTENT_NOT_RETAINED`. The save itself stays in the history list.
 
 ### Older revision and conflict routes
 
@@ -1769,7 +1769,7 @@ This is board-only and only works for `claude_local` agents.
 
 ## Claude subscription login (setup-token)
 
-Instead of pasting an `ANTHROPIC_API_KEY`, a company owner can log Claude in with a Claude subscription using a **setup-token** flow. The flow is company-and-environment scoped (you don't need an agent, so you can run it during a hire before any agent exists), and the server derives the owner from the authenticated actor. When the environment is a plugin environment that hosts sign-in on an existing agent computer, also send `agentId` to choose that computer; the rules and errors match [adapter device login](./adapters.md#adapter-device-login). The chosen agent doesn't become the token's owner.
+Instead of pasting an `ANTHROPIC_API_KEY`, a company owner can log Claude in with a Claude subscription using a **setup-token** flow. The flow is company-and-environment scoped (on a sandbox environment you don't need an agent, so you can run it during a hire before any agent exists), and the server derives the owner from the authenticated actor. When the environment is a plugin environment that hosts sign-in on an existing agent computer, also send `agentId` to choose that computer; the rules and errors match [adapter device login](./adapters.md#adapter-device-login). The chosen agent doesn't become the token's owner.
 
 | Route | Purpose |
 |---|---|

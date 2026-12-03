@@ -44,7 +44,7 @@ Folders and secrets are sorted by name, with numbers ordered the way people expe
 
 ## Search always searches everywhere
 
-Search is deliberately not folder-aware. Whatever you type in **Search all secrets** is matched against every secret in the company — name, key, description, and external reference — and the results come back as one flat list with full paths shown, so you can see at a glance which branch each match came from. The line above the results says how many there are, for example *4 matches across all folders*.
+Search is deliberately not folder-aware. Whatever you type in **Search all secrets** is matched against every secret that passes your filters, in every folder — name, key, description, and external reference — and the results come back as one flat list with full paths shown, so you can see at a glance which branch each match came from. The line above the results says how many there are, for example *4 matches across all folders*.
 
 Clear the search and you're back in the folder you were in.
 
@@ -71,9 +71,9 @@ Paths are rendered the same way everywhere they appear, including in search resu
 
 ## Giving an agent access to a secret
 
-Open any secret and the first section of its detail panel is **Agents that can use it**, listing the agents that receive it as an environment variable when a run starts. For a user-scoped secret, what each agent receives is the value belonging to the [responsible user](./secret-scopes.md) for that run.
+Open any secret and the first section of its detail panel is **Agents that can use it**, listing the agents that receive it when a run starts. For a user-scoped secret, what each agent receives is the value belonging to the [responsible user](./secret-scopes.md) for that run.
 
-Click **Add agent** to give one access. It takes two fields. The **Agent** control opens a searchable list with a **Filter agents** box at the top — type a few letters of an agent's name or title to narrow it down, which beats scrolling once a company has grown a real roster. The **Environment variable** field is the name the agent will see the value under; Paperclip suggests one from the secret and uppercases what you type. Click **Give access** to grant it. Each granted agent gets a row showing the environment variable it receives and an × to take the access away again.
+Click **Add agent** to give one access. It takes two fields. The **Agent** control opens a searchable list with a **Filter agents** box at the top — type a few letters of an agent's name or title to narrow it down, which beats scrolling once a company has grown a real roster. The **Environment variable** field is the name the agent will see the value under; Paperclip suggests one from the secret and uppercases what you type. Click **Give access** to grant it. Each granted agent gets a row showing the environment variable it receives (or `API · <alias>` for API access) and an × to take the access away again.
 
 You can also pick agents while you create a secret: the **New secret** dialog has an optional **Agents that can use it** field with its own **Add agent** button.
 

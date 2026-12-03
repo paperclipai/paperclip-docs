@@ -68,7 +68,7 @@ Direct connections expose work, configuration, file-transfer, and API discovery 
 
 ## Direct connections and hosted distribution
 
-The direct instance endpoint exposes 38 tools. A hosted directory broker has a separate, smaller work-oriented catalog; do not expect direct-instance configuration, file-transfer, or Events features through that broker.
+The direct instance endpoint exposes 38 tools.
 
 You can configure a direct client without a store listing. Hosted broker deployment, browser-client compatibility, and public store or directory availability have separate release requirements. This guide does not establish that a listing is available for your assistant account.
 

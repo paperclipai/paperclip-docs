@@ -20,9 +20,9 @@ Each row explains why it needs you now and links to the work behind it. You may 
 
 Paperclip ranks the visible queue by recent activity and urgency. That makes it a good starting point for your operating day, but it is not a permanent event archive: a row leaves when its underlying work no longer needs attention.
 
-Rows that Paperclip can complete in place — approvals, issue-thread interactions, join requests, and proposed decisions — give you the relevant decision controls. A few problem rows have their own quick fixes too: a failed run offers **Retry run**, and a budget hard stop lets you **Keep paused** or raise the limit and resume. Other rows take you to the original issue, alert, or record so you can inspect the context before you act.
+Rows that Paperclip can complete in place — approvals, issue-thread interactions, join requests, and proposed decisions — give you the relevant decision controls. A few problem rows have their own quick fixes too: a failed run offers **Retry**, and a budget hard stop lets you **Keep paused** or raise the limit and resume. Other rows take you to the original issue, alert, or record so you can inspect the context before you act.
 
-When a confirmation has been replaced by a newer one, Paperclip hides the older one so you don't answer something that no longer matters. A request whose task has since been closed moves to the [Stale](#stale-cards) group instead of your current cards.
+When an ordinary confirmation on a task has been replaced by a newer one to the same person, Paperclip hides the older one so you don't answer something that no longer matters. A request whose task has since been closed moves to the [Stale](#stale-cards) group instead of your current cards.
 
 ---
 
@@ -36,9 +36,9 @@ Not every card is for you. Paperclip works out who each card belongs to, and a r
 | **Unassigned** | Cards that need a person but have no owner yet. Any board member can answer one, and you can claim a request to make it yours. |
 | **Company** | Company-wide alerts for operators: failed runs, agent errors, budget stops, and join requests. |
 | **Archived** | Cards you archived or snoozed for yourself. |
-| **Everyone** | Every person's cards. You only see this tab if you can act in the company. Viewers don't get it. |
+| **Everyone** | Every person's cards, except requests sent directly to someone else. You only see this tab if you can act in the company. Viewers don't get it. |
 
-Each card tells you why it's there. On your own cards a **Why me?** line gives the reason, such as *Sent to you*, *Assigned to you*, *You started this chat*, *You are the reviewer*, or *You created the original task*. A card meant for someone else shows **For @name**. An ownerless card starts with *No owner yet.* and then says who can answer it, such as *Any board member can answer it.*
+Each card tells you why it's there. On your own cards a **Why me?** line gives the reason, such as *Sent to you*, *Assigned to you*, *You started this chat*, *You are the reviewer*, or *You created the original task*. A card meant for someone else shows **For @name**. An ownerless card in **Unassigned** starts with *No owner yet.* and then says who can answer it, such as *Any board member can answer it.*
 
 While ownerless cards are waiting, **For you** shows a banner such as *3 cards need an owner*, with **Open Unassigned** to jump straight there. Those cards never count toward your badge.
 
@@ -48,12 +48,12 @@ Placement only decides where a card shows. It doesn't change who is allowed to a
 
 ## Decide who gets cards nobody owns
 
-When a card names nobody, it waits in **Unassigned** until someone claims it. You can give those cards an owner up front instead, so they land on a real person's **For you** list.
+When a card names nobody, it waits in **Unassigned**. You can give those cards an owner up front instead, so they land on a real person's **For you** list.
 
-In **Company Settings**, the **Decisions** section has two owners. Each one saves as soon as you pick it:
+In **Settings**, on the **General** page, the **Decisions** section has two owners. Each one saves as soon as you pick it:
 
 - **Default decision owner** — ownerless cards go to this person. Choose **Unassigned (no default owner)** to keep them in the claimable pool.
-- **Budget owner** — a budget hard stop also goes to this person, with **Raise limit** and **Keep paused**. The **Company** tab still shows it to every operator. Choose **No budget owner (Company view only)** to leave hard stops there alone.
+- **Budget owner** — a budget hard stop also goes to this person, with **Raise limit & resume** and **Keep paused**. The **Company** tab still shows it to every operator. Choose **No budget owner (Company view only)** to leave hard stops there alone.
 
 A project can have its own **Decision owner**, set in the project's properties. Cards on that project's work that name no person go to the project's decision owner first, before the company's default. Leave it on **Company default** to use the company setting.
 
@@ -72,13 +72,13 @@ Every card also has a **Close…** menu (the **⋯** button) with the actions th
 - **Archive for me** and **Snooze for me** — hide the card just for you. See [Set something aside](#set-something-aside-without-losing-it).
 - **Open source** — opens the task or record behind the card.
 
-If the card is meant for someone else, Paperclip checks first: *This is for @name. Continue?*, or *Withdraw anyway?* for a withdrawal. If someone else answers first, the first answer wins and you see *Already answered by @name*.
+Before you answer, transfer, or withdraw a card meant for someone else, Paperclip checks first: *This is for @name. Continue?*, or *Withdraw anyway?* for a withdrawal. If someone else answered it first, your withdrawal or transfer doesn't go through and you see *Already answered by @name*.
 
 ### Stale cards
 
 A card that has gone quiet moves into a collapsed **Stale** group below your current cards, with a chip saying why: **Task closed**, **Waiting 30+ days**, **Expires soon**, or **No owner for 7+ days**. An ownerless card that hits seven days also moves to **Company**. A stale card is still open, and you can still answer it.
 
-**Withdraw all stale** clears the group in one go. It asks first and lists every card. Required approvals and governed requests stay open (you withdraw those one at a time), and so do cards that have no request to withdraw.
+**Withdraw all stale** withdraws the group's requests in one go. It asks first and lists every card. Required approvals and governed requests stay open (you withdraw those one at a time), and so do cards that have no request to withdraw.
 
 ---
 
@@ -99,7 +99,7 @@ A few things make this safe to do quickly:
 
 Once you answer, Paperclip runs the option's changes one at a time and shows you the outcome, including anything it had to skip because a target had moved. If an agent asked to be woken when the decision resolves, that happens automatically.
 
-Two collapsible sections at the bottom of the page, **Decided** and **Expired**, keep the recent history so you can look back at what was chosen and what it did. For the full record, click **Decision history** at the top of the page. It lists every closed card, approvals included, whether it was answered, withdrawn, expired, or closed with its task. It opens on **Handled by me or for me**. Switch to **Everyone** for every person's history, or filter by outcome, agent, or project. The **Handled for me** filter shows only the cards meant for you that someone else dealt with.
+Two collapsible sections at the bottom of the page, **Decided** and **Expired**, keep the recent history so you can look back at what was chosen and what it did. For the full record, click **Decision history** at the top of the page. It lists closed requests, agent decisions, and approvals, whether they were answered, withdrawn, expired, or closed with their task. It opens on **Handled by me or for me**. Switch to **Everyone** for every person's history, or filter by outcome, agent, or project. The **Handled for me** filter shows only the cards meant for you that someone else dealt with.
 
 ![The Decided section expanded at the bottom of the queue, showing a resolved decision and the option that was chosen](../../user-guides/screenshots/light/decisions/history-curtains.png)
 
@@ -152,7 +152,7 @@ You can give any item a decide-by target of **today**, **this week**, **whenever
 
 ![The triage strip on an expanded row: a When to decide row offering Today, This week, Whenever, and Pick date, alongside Queues and Snooze controls](../../user-guides/screenshots/light/decisions/triage-chips.png)
 
-Triage changes how the queue reads in two ways. The feed can rank by deadline instead of recent activity — soonest first, then the *whenever* pile, then everything nobody has triaged yet. The sidebar badge, by contrast, counts your **For you** cards. A card stays in that count until someone answers it, whatever its deadline.
+Triage changes how the queue reads. The feed can rank by deadline instead of recent activity — soonest first, then the *whenever* pile, then everything nobody has triaged yet. The sidebar badge, by contrast, counts your **For you** cards. A card's deadline doesn't change that count.
 
 Set triage in the UI with the **When to decide** row on an expanded item. You can also set it through the [Decisions API](../../reference/api/decisions.md).
 
@@ -162,7 +162,7 @@ Set triage in the UI with the **When to decide** row on an expanded item. You ca
 
 ## Set something aside without losing it
 
-If a card is real but not for this moment, open its **Close…** menu and archive it or snooze it. **Archive for me** hides it until its content changes. **Snooze for me** hides it until the time you choose. Log entries, automatic retries, and unrelated comments don't bring a card back, but a real change to what you're deciding does.
+If a card is real but not for this moment, open its **Close…** menu and archive it or snooze it. **Archive for me** hides it until its content changes. **Snooze for me** hides it until the time you choose. Routine activity on the task doesn't bring a card back, but a change to what you're deciding does.
 
 The snooze choices are **1 hour**, **4 hours**, **Tomorrow morning**, and **Next week**, or pick your own time under **Custom** and click **Snooze until…**. Right after you archive or snooze a card, Paperclip shows an **Undo** action for eight seconds.
 

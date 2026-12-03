@@ -111,7 +111,7 @@ Some runs fail with a generic code, `adapter_failed` or `setup_failed`, because 
 
 ### adapter failed with a code
 
-The **Run ledger** on the task shows the stop reason as `adapter failed`, followed by a code in brackets, for example `adapter failed (40001)`. The code comes from the failure itself, never from its message text:
+The **Run ledger** on the task shows the stop reason as `adapter failed`, followed by a code in brackets, for example `adapter failed (40001)`. The code is built from facts about the failure, such as error codes, class names, the provider's HTTP status, and how the process ended, not from the error's wording:
 
 - `provider_http_429` and similar: the model provider answered with that HTTP status. A `provider_` code without a number names the kind of provider failure instead, such as `provider_authentication`.
 - A database or network code, such as `40001` or `ECONNRESET`: the error, or one of the errors it wrapped, carried that code.
@@ -128,9 +128,9 @@ Runs from before your Paperclip version recorded a cause still read just `adapte
 The Codex turn failed (<code>). Inspect the run events for the last recorded step.
 ```
 
-A [Paperclip Runner](paperclip-runner.md) run failed, and no provider-specific check explained why. Instead of a generic message, Paperclip names the cause the Runner recorded for the failed turn. The message says `OpenCode` instead of `Codex` for an OpenCode agent, and the run's error code is `native_run_failed` either way.
+A [Paperclip Runner](paperclip-runner.md) run failed, and no provider-specific check explained why. Instead of a generic message, Paperclip names the cause the Runner recorded for the failed turn. The message says `OpenCode` instead of `Codex` for an OpenCode agent.
 
-The code in brackets is the Runner's own failure code for the turn, or for Codex, the kind of error Codex reported. Open the run's events and look at the last step before the failure to see what the agent was doing. When nothing specific was recorded, the run instead reads `The native run ended in a failed state without a classified provider error. Inspect the run events for the last recorded step.`
+The code in brackets is the Runner's own failure code for the turn, or for Codex, the kind of error Codex reported. Open the run's events and look at the last step before the failure to see what the agent was doing. When nothing specific was recorded, the run reads `Native session failed` or `The native run ended in a failed state without a classified provider error. Inspect the run events for the last recorded step.`
 
 ### Database query failed
 
@@ -148,7 +148,7 @@ Couldn’t set up the task workspace. The project's workspace provision command 
 
 Before the agent starts, Paperclip runs the setup commands configured for the task's workspace. One of them exited with an error, so the run failed with `setup_failed`. The notice names which command it was (the project's workspace provision command, the workspace seed command, or the runtime provision command), the command as configured, its exit code, and the end of its output. While an automatic retry is lined up, the notice shows just the command's failure, followed by the *Trying again in …* countdown.
 
-Fix the command where the notice says, then click **Retry**. Exit code `127` usually means the script or program doesn't exist at that path.
+Fix the command where the notice says, then click **Retry**.
 
 ## Task-level messages
 

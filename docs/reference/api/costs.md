@@ -268,7 +268,7 @@ Rows from `by-agent`, `by-agent-model`, `by-provider`, `by-biller`, and `by-proj
 
 - `eventCount` — ledger events in the group, not distinct runs
 - `estimatedEventCount` — events whose cost is an estimate rather than a reported amount, so you can tell when a total is partly or fully an estimate
-- `unpricedEventCount` — events that used tokens but have no known price. Usage billed as included in a subscription isn't counted here.
+- `unpricedEventCount` — events that have no known price. Usage billed as included in a subscription isn't counted here.
 
 `costCents` only adds up priced usage. Unpriced usage is missing from it, not counted as zero — so when `unpricedEventCount` equals `eventCount` and `costCents` is `0`, treat the cost as unknown rather than `$0.00`. To see which runs are behind it, call [`/costs/data-quality`](#cost-gaps).
 

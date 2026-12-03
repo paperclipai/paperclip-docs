@@ -167,7 +167,7 @@ Cards come in three sizes, so you can tell leaders from the people doing the wor
 - **Managers** — any other agent with reports gets a slightly smaller card.
 - **Individual contributors** — agents without reports get compact cards, packed closely under their manager so wide teams don't sprawl across the screen.
 
-Every card shows the agent's **name** and **title** (or a humanised role label when no custom title is set), its character, and its default **model** with a small harness logo — plus the reasoning effort when one is set. Leader and manager cards also show the agent's **status** (for example **Idle** or **Paused**), a larger animated character, and a star button to star the agent.
+Every card shows the agent's **name** and **title** (or a humanised role label when no custom title is set) and its character, plus its default **model** with a small harness logo when it's known, and the reasoning effort when one is set. Leader and manager cards also show the agent's **status** (for example **Idle** or **Paused**), a larger animated character, and a star button to star the agent.
 
 The **Search agents…** box and the filter button work here too, but the chart doesn't rearrange itself: every agent stays in its place, and the ones that don't match are dimmed, along with their reporting lines. You can still click a dimmed card to open that agent. If there's nothing to chart at all, it says *"No organizational hierarchy defined."* To share or clone an org, use **Export** and **Import** in company settings — see [Export & import](../power/export-import.md).
 
