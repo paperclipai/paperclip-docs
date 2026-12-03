@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1012.0
+paperclip_version: v2026.1202.0
 seo_title: Audit Activity Log
 seo_description: The Activity tab under Audit is a permanent, timestamped record of every status change, comment, hire, and approval — for accountability and debugging.
 ---
