@@ -237,7 +237,7 @@ To hand a routine to someone else, or adopt it yourself, open **Edit**, search u
 
 When an agent creates a routine, the responsible user is the person the agent is acting for. If there's no such person, Paperclip uses the parent task's responsible user or creator, then the company's default. The agent is still recorded as the routine's creator.
 
-You can also ask an agent to change the routines you're responsible for, in your chat or a task you made: *"move the weekly report to Monday at 9"*, *"pause the pricing check"*. It can change the title, instructions, agent, project, status, priority, and schedule. Each change is a new revision, which you can put back from [Version history](#version-history-and-audit-log) if you have permission to assign tasks. Changing which agent runs it needs you to have permission to assign tasks, and so, on a routine the agent doesn't run, do turning it on and changing its schedule.
+You can also ask an agent to change the routines you're responsible for, in your chat or a task you made: *"move the weekly report to Monday at 9"*, *"pause the pricing check"*. It can change the title, instructions, agent, project, status, priority, and schedule. Each change is a new revision, which you can put back from [Version history](#version-history-and-audit-log) if you have permission to assign tasks. Changing which agent runs it needs you to have permission to assign tasks. So, on a routine the agent doesn't run, do turning it on, changing its schedule, adding, editing or deleting a trigger, starting a run, and putting back a revision.
 
 ### Editing a routine
 
@@ -323,7 +323,7 @@ For a custom app or a script, the setup is:
 - Add a webhook pointing at the **Webhook URL**, using the **POST** method.
 - Send a **JSON object** as the body — not an array or a bare string — with **`Content-Type: application/json`**.
 - Authenticate in whichever way your app supports:
-  - **Signing secret** — if the app has a "signing secret" field, paste the **Secret key** there. Paperclip accepts an HMAC-SHA256 signature over the exact request body in either the **`X-Hub-Signature`** or **`X-Hub-Signature-256`** header, formatted `sha256=<hex digest>`. This is how most SaaS tools sign their webhooks.
+  - **Signing secret** — if the app has a "signing secret" field, paste the **Secret key** there. Paperclip accepts an HMAC-SHA256 signature over the exact request body in either the **`X-Hub-Signature`** or **`X-Hub-Signature-256`** header, formatted `sha256=<hex digest>`. This is how most SaaS tools sign their webhooks. If a request carries both headers, Paperclip checks only `X-Hub-Signature`, so a tool that puts an older SHA-1 signature there (`sha1=…`) is rejected.
   - **Custom header** — if the app lets you set your own headers instead, add one named **`Authorization`** whose value is **`Bearer`** followed by a space and the secret key.
 - Subscribe only to the events that should actually start the routine.
 - Send a unique **`Idempotency-Key`** header for each event and reuse it on retries. That way a retried setup test can never start the routine once the webhook is live. If your app can't send that header, Paperclip treats a signed retry with an identical body as the same event.

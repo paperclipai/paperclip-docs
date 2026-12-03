@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1202.0
 seo_title: Google Workspace Connector
 seo_description: Connect Gmail, Drive, and Calendar with one Google account, choose read-only or read and write per service, and see what agents can do with each.
 ---
@@ -46,7 +47,7 @@ Some things are only on the older connectors. Google Workspace does not offer Go
 - The [Google Workspace connector (Paperclip) toggle](#turn-on-the-built-in-connector) switched on for your instance.
 - A Google Workspace account that can already open the mail, files, and calendars you want agents to use.
 - Developer Preview registration for that account, confirmed by Google.
-- If your instance is not enrolled with Paperclip Cloud, your own Google OAuth client. [Set up your own Google OAuth app](google-setup.md) is the complete procedure; enable the APIs listed there for each service you plan to select.
+- For the Paperclip-managed sign-in, an instance connected to Paperclip. If it isn't yet, setup opens on **Connect with Paperclip**, where you connect it once. Otherwise, your own Google OAuth client: [Set up your own Google OAuth app](google-setup.md) is the complete procedure; enable the APIs listed there for each service you plan to select.
 
 ## Choose services and access
 
@@ -156,7 +157,8 @@ Expect your next event, which you can confirm in Google Calendar. This checks th
 | **Google Workspace** is not on the **Connectors** page | The [toggle](#turn-on-the-built-in-connector) is off | Turn it on, or use the Google apps offered through Composio or Arcade |
 | A saved connection stopped working, and **Reconnect** says *"Google Workspace is not available on this instance."* | The [toggle](#turn-on-the-built-in-connector) is off | Turn it on. The connection was not deleted |
 | Google refuses before the consent screen | Developer Preview registration is incomplete for the account or Cloud project | Finish registration and retry |
-| The Paperclip-managed sign-in is not offered | The instance is not enrolled with Paperclip Cloud, or Cloud is not offering the Google Workspace profile | Use your own Google OAuth app, or ask an administrator about enrollment |
+| Setup opens on **Connect with Paperclip** | The instance isn't connected to Paperclip yet | Select **Connect with Paperclip** to connect it (you only do this once), or select **Use your own Google Workspace OAuth app** |
+| Setup opens on *Google Workspace sign-in is unavailable* | The instance is connected, but Cloud is not offering the Google Workspace profile right now | Select **Try again**, or select **Use your own Google Workspace OAuth app** |
 | A new Paperclip-managed Google Workspace sign-in is rejected | New Google Workspace requests rely on an updated Paperclip-hosted OAuth broker, and an older broker may reject them | Try again later, or use your own Google OAuth app. Existing single-service Google connections keep working |
 | **Continue** is greyed out in the picker | Every service is switched off | Switch on at least one service |
 | A whole service's actions are missing | The service was switched off in the picker, or you declined its permissions at Google | Select **Add account** on the **Google Workspace** row, switch the service on, approve it at Google, then remove the old connection |

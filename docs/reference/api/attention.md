@@ -117,7 +117,7 @@ Paperclip works out once, per card, who it's meant for. That's `audience`, and i
 `audience.kind` is one of:
 
 - `user` — the card belongs in `userId`'s `mine` view.
-- `pool` — nobody owns it yet. It belongs in `unassigned`, where anyone can [claim](#claim-a-card) it.
+- `pool` — nobody owns it yet. It belongs in `unassigned`. If it's an `issue_thread_interaction` card, you can [claim](#claim-a-card) it there.
 - `company` — a company-wide alert (failed runs, agent errors, budget alerts, join requests) for the `company` view.
 
 For a card that isn't a company alert, Paperclip takes the first of these that names a person: an explicit addressee, the person who requested it, the chat's person, the current reviewer or the human assignee, then whoever created the original task (following the parent chain). Failing those, it uses the project's decision owner, then the company's default decision owner (see [Decision owners](#decision-owners)). If nobody is left, the card goes to the pool.

@@ -49,7 +49,7 @@ Reviewed operations: `get_spreadsheet` and `get_values` in both groups; `update_
 
 1. Open **Connectors** and select **Google Sheets**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
-3. Check the capability group. Setup starts on the group that can make changes; to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Paperclip uses its managed Google sign-in when your instance offers it. To use your own client instead, select **Use your own Google OAuth app** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md).
+3. Check the capability group. Setup starts on the group that can make changes; to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Paperclip uses its managed Google sign-in when your instance offers it. To use your own client instead, select **Use your own Google OAuth app** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md). If setup opens on **Connect with Paperclip** or *Google Sheets sign-in is unavailable*, that link reads **Use your own Google Sheets OAuth app** instead.
 4. Complete Google's consent screen with the registered Workspace account.
 
 > **Note:** The connector's guidance is that spreadsheet updates should be approved. Leave the write operations on **Ask first**.

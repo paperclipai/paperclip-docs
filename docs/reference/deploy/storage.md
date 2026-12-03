@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Storage Configuration
 seo_description: Where uploads, run logs, skill packages, agent files, and remote task workspaces are stored, and what S3 needs so a replacement server picks them up.
 ---
@@ -162,6 +162,7 @@ What's protected, and what isn't:
 
 - **Saved copies are.** Older copies are kept for seven days after they're replaced, unless a run or restore still needs them.
 - **Edits since the last save aren't.** They only exist in the live sandbox. If it's lost, those changes go with it. There's no periodic backup in between.
+- **Links that leave the workspace aren't.** A saved copy keeps a symbolic link only when it points somewhere inside the workspace. A link with an absolute target, or one that leads out of the workspace, is left out while the rest of the workspace still saves, so that link is missing after a restore.
 - **Disaster recovery needs all three pieces.** A database backup holds the record of each saved copy, not the files or the key. To restore, you need the database, the bucket, and the original master key.
 
 **Closing a remote workspace** needs a clean saved copy and no agent writing to it. Closing frees the sandbox and keeps the saved copy, so reopening the task restores from it. Custom cleanup or teardown commands, and manual workspace commands, jobs, and services, are refused for remote workspaces. Run that work through an agent task instead.

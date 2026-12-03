@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1202.0
 seo_title: Develop a Plugin Locally
 seo_description: Build a plugin from a folder on your laptop, install it into a running instance straight from disk, and iterate with the worker reloading on every save.
 ---
@@ -62,7 +62,7 @@ The flags that matter on a first scaffold:
 | Flag | What it does |
 |---|---|
 | `--output <dir>` | Parent directory to create the plugin folder in. Default is the current directory. |
-| `--template <default\|connector\|workspace\|environment>` | Starter shape. `default` is a good first plugin; `connector` adds outbound-integration scaffolding; `workspace` adds project-scoped surfaces; `environment` scaffolds an environment-driver plugin. |
+| `--template <default\|connector\|workspace\|environment>` | Starter shape. `default` is a good first plugin; `connector` adds a sample connector type, `records`, with one `lookup_record` tool your worker serves (it grants no tools until an operator connects it, see [Plugin connectors](../reference/plugins/sdk.md#plugin-connectors)); `workspace` adds project-scoped surfaces; `environment` scaffolds an environment-driver plugin. |
 | `--category <connector\|workspace\|automation\|ui\|environment>` | Manifest category — the chip that shows up on the Plugin Manager page. |
 | `--display-name <name>` | Manifest display name. |
 | `--description <description>` | Manifest description. |

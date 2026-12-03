@@ -10,6 +10,8 @@ Sandbox provider plugins let Paperclip provision external compute as the executi
 
 A sandbox provider plugin registers an `environmentDriver` of kind `sandbox_provider`. Once installed, the provider is available when you configure a sandbox environment under **Settings → Instance settings → Environments**.
 
+When recovery moves a task to a new sandbox while the old one still holds unsaved files from an interrupted run, Paperclip doesn't destroy the old sandbox yet. It keeps it until those files are recovered or discarded, or for up to 7 days, and the task's activity notes when they're removed.
+
 > **Note:** This overview covers selected configuration fields, not a complete schema reference. The fields below come from each provider's `README.md` in the parent repo at `v2026.512.0`; check your installed provider's documentation for its complete configuration.
 
 ---

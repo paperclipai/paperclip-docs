@@ -201,6 +201,8 @@ The role method relies on a per-company workload identity issuer. Outside clouds
 | `GET` | `/oidc/companies/{companyId}/.well-known/openid-configuration` | The OIDC discovery document |
 | `GET` | `/oidc/companies/{companyId}/jwks.json` | The public key set (`ES256`, P-256) |
 
+Both paths sit at the root of your Paperclip address, not under `/api`. If a reverse proxy or firewall only passes `/api` and the web app through, also pass `/oidc/companies/` through publicly, with no sign-in in front of it, or AWS can't fetch them.
+
 Both answer `404` until the company has a signing key, which Paperclip creates the first time it signs a token for one of the company's connections, or when an AWS role connection is saved as a draft, which the setup screen does when you select **Connect**. A token is only signed for a connection that's switched on, or a draft still being set up. The discovery document is also `404` while the instance has no public HTTPS address, or its address has a port or is a loopback host. Responses can be cached for five minutes.
 
 The guided setup reads `GET /api/tool-connections/{connectionId}/aws-setup`, which returns the issuer, audience, subject, role name, trust policy, and CloudFormation template for one AWS role connection, and never a secret. To save the draft it starts from, the connect call sends `saveDraft: true`. [Tool gateway API](../reference/api/tool-gateway.md#aws-role-setup) has the details.

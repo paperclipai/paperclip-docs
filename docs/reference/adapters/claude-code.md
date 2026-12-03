@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Claude Code Adapter
 seo_description: Run Anthropic's Claude Code CLI on the Paperclip host, with session persistence, skills injection, and configuration managed from your agent.
 ---
@@ -106,6 +106,8 @@ When the engine resolves to ACP (`auto` or `acp`), these extra fields apply:
 | `warmHandleIdleMs` | `0` | How long to keep the ACP process warm between runs, in milliseconds. `0` closes it after each run while still retaining persistent session state. |
 | `stalledToolTimeoutSec` | `1800` | Ends the turn as failed with `acpx_tool_stalled` when a pending tool call gets no ACP update for this many seconds. `0` turns the watchdog off. |
 
+> **Heads-up:** Remove any variable whose name starts with `ACPX_AUTH_` from the Paperclip server's own environment. ACP would use it to sign in every agent with the host's credentials, so while one is set, each ACP run fails before it starts with `Remove <names> from the Paperclip server environment; ACPX would use it to authenticate agents.` This applies to every agent on the ACP engine, including Codex and Gemini.
+
 ### Tool calls that stop responding
 
 On ACP, a tool call that goes quiet can't hold a run open forever:
@@ -153,6 +155,8 @@ Discovered models are cached for about a minute (keyed to the API key and base U
 > - Claude Sonnet 5.5 (`claude-sonnet-5-5`, or `us.anthropic.claude-sonnet-5-5` on Bedrock) needs Claude Code `2.1.284` or newer.
 > - Claude Fable 5.2 (`claude-fable-5-2`, or `global.anthropic.claude-fable-5-2` on Bedrock) needs Claude Code `2.1.321` or newer.
 > - Claude Fable 5.1 (`claude-fable-5-1`, or `us.anthropic.claude-fable-5-1` on Bedrock) needs Claude Code `2.1.251` or newer.
+>
+> On Bedrock, the region prefix doesn't change the minimum: an ID that starts with `eu.`, `apac.`, `jp.`, or `au.` instead of `us.` or `global.` needs the same version.
 >
 > If the installed CLI is older, the environment test and the run both fail fast with `claude_cli_version_incompatible` instead of launching against an unsupported binary — upgrade Claude Code on the target host to use the model.
 >

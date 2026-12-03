@@ -1012,12 +1012,14 @@ Concurrency rules:
 - A stale `baseRevisionId` returns `409 Conflict` with the current revision id.
 - If the key already exists and `baseRevisionId` is omitted, the server rejects the update.
 
+The response is the document: `201` when it was created, `200` when you added a revision. It has `id`, `key`, `title`, `format`, `body`, `latestRevisionId`, `latestRevisionNumber`, who created and last updated it, the lock fields (`lockedAt`, `lockedByAgentId`, `lockedByUserId`), `createdAt`, and `updatedAt`. Send its `latestRevisionId` as `baseRevisionId` on your next update.
+
 #### Writing to a locked document
 
 If the target document is locked, the behavior depends on who is writing:
 
 - **User callers** receive `409 Conflict` with `{ "error": "Document is locked", "key": "...", "lockedAt": "..." }`.
-- **Agent callers** are routed to a derived document instead. The server creates a new document at a related key (for example `plan-2` if `plan` is taken), applies the write there, and returns the response with a `redirectedFromLockedDocument` field describing the source key and the new key. This keeps the approved snapshot intact while letting the agent continue its work.
+- **Agent callers** are routed to a derived document instead. The server creates a new document at a related key (for example `plan-2` if `plan` is taken), applies the write there, and returns that new document, so check `key` in the response. The activity log entry records the locked document it came from as `redirectedFromLockedDocument`. This keeps the approved snapshot intact while letting the agent continue its work.
 
 Delete also refuses to operate on a locked document and returns `409 Conflict`.
 
@@ -1076,6 +1078,8 @@ POST /api/issues/{issueId}/documents/{key}/revisions/{revisionId}/restore
 Restore a prior revision by creating a new latest revision from it.
 
 This does not overwrite history. It creates a new revision that becomes the latest body.
+
+The response is the document with the restored `title` and `body` and its new `latestRevisionId` and `latestRevisionNumber`.
 
 ### Delete Document
 
@@ -1727,7 +1731,7 @@ Send the usual [Retry](#retry-a-task) body with `"retryAction": "move_forward"`.
 | `rejectedModel` | With `userAction: "choose_model"`, the configured model ID the provider rejected. Left out for every other stop. |
 | `nextRetryAt` | When the next automatic attempt is due, for `retry_scheduled`. This includes a Paperclip Runner run that's resuming by itself after a restart. |
 | `retryAction` | `move_forward` when the task is continuing by itself but its next run has waited at least 15 minutes. `canRetry` is then `true` and the UI offers **Move it forward now** instead of **Retry**. Left out otherwise. |
-| `canRetry` | Whether a retry can help right now. `false` while an automatic resume is pending, while a retry is already being prepared, and during waits for a shared resource (those report `working`). |
+| `canRetry` | Whether a retry can help right now. `false` while an automatic resume is pending, while a retry is already being prepared, and during waits for a shared resource (those report `working`). A scheduled retry or a Paperclip Runner resume that has just come due also reports `working` without **Retry** for up to two minutes while Paperclip starts it. |
 | `retryWait` | Present as `{ "reason": "...", "message": "..." }` when a saved retry or a task that hasn't started is waiting. `message` is safe to show as is. A retry that can't start with its requester's access has the reason `retry_authority_denied`; a task waiting on a budget hold reports `state: "working"` with the reason `budget.blocked`, or `accounting.unpriced_usage` when the budget refused it because recorded usage has no reliable price. A saved retry waiting on unfinished blockers reports `state: "working"` with the reason `dependency_blocked`. A retry waiting on a run whose process was never recorded reports `state: "waiting_for_user"`, `userAction: "confirm_run_stopped"`, and the reason `process_identity_missing` when a board operator can confirm the stop. |
 | `recoveryStep` | The saved-work recovery step in progress: `checking_previous_run`, `saving_previous_files`, or `finishing_recovery`. Only present while recovery is scheduled or running. |
 | `observedRunId` | The latest run; send it back as `observedRunId` when you retry |
@@ -1979,6 +1983,18 @@ Paperclip still checks the run itself. If it can't accept the confirmation, it r
 `GET /api/issues/{issueId}` includes `stalledDependencies`, an array that's empty when nothing is stalled. It lists up to 50 of the task's children and blockers whose latest recovery action needs the board, as long as they aren't `done` or `cancelled` and you can read them. Hidden children (`hiddenAt` set) are left out. Each entry has `stalledIssueId`, `stalledIssueIdentifier`, `stalledIssueTitle`, `stalledIssueStatus`, `relation` (`child` or `blocker`), and `recoveryAction` (`id`, `kind`, `cause`, `status`, `ownerType`, `nextAction`).
 
 The agents assigned to the waiting tasks get one `issue_blocker_stalled` wake per stall, carrying the same details. An agent that can't read the stalled task gets its id and status but no identifier, `kind`, or `cause`, with the title `A task you cannot read`.
+
+### Wake diagnostics
+
+```
+GET /api/issues/{issueId}/diagnostics/wakes
+```
+
+Shows why the task's agent was or wasn't woken. You need to be able to read the task; otherwise you get `404` with `Issue not found`.
+
+The response has a plain-language `diagnosis` (also sent as `likelyReason`) and `events`, newest first. It covers up to 50 wake requests and 50 activity records from the last 14 days; `truncated`, `truncatedSections`, and `caps` tell you when it was cut short. Each wake request has `kind: "wake_request"`, `source`, `reason`, `status`, `coalescedCount`, `requestedAt`, `claimedAt`, `finishedAt`, and `failureClass`. `agentId` and `runId` are `null` unless you can read the whole company.
+
+`reason` is shown as is for the wake reasons Paperclip knows, such as `issue_assigned`, `issue_commented`, `issue_blocker_stalled`, or `execution_reconciliation_required` (the wake was held because the task's earlier run still needs recovery). Any other reason reads `other`.
 
 ### Recovery action shape
 
