@@ -68,7 +68,7 @@ Select **Reconnect** and sign in again. The connection, its agent access, and it
 
 ### The key stopped working
 
-For an API-key connection, the connection page shows **This app needs reconnecting**, with *"The key stopped working. Paste a new one to get it back online."* when Paperclip recorded no other reason. Enter the new key and select **Check & reconnect**. Paperclip checks it with the provider. If the check fails, a **That key didn't work** notice shows the error. For the connections that work differently, see [Replace an API key](reauthorize-and-disconnect.md#replace-an-api-key).
+For an API-key connection, the connection page shows **This app needs reconnecting**, with *"The key stopped working. Paste a new one to get it back online."* when Paperclip recorded no other reason. Enter the new key and select **Check & reconnect**. Paperclip checks it with the provider. If the check fails, a **Still not working** notice shows the reason. For the connections that work differently, see [Replace an API key](reauthorize-and-disconnect.md#replace-an-api-key).
 
 ### The credential belongs to someone else
 
@@ -99,7 +99,7 @@ When you sign in from a connection request an agent made on a task, Paperclip te
 | *"The provider didn’t grant the access Paperclip asked for. Try again and approve every requested permission."* | Approve every permission on the provider's screen. |
 | *"You signed in, but the Paperclip for GitHub app isn’t installed on any account you can use. Install it and choose at least one repository, then try again. An organization owner may need to approve the install."* | Select **Install Paperclip on GitHub** or **Manage repositories on GitHub**, then try again. See [Set up GitHub](github-setup.md#3a-managed-path--authorize-and-choose-repositories-in-github). |
 
-Any other cause still shows *"Authorization did not complete. Try again when you’re ready."*
+Any other failed sign-in still shows *"Authorization did not complete. Try again when you’re ready."*
 
 Provider sign-in opens in its own tab or window. If you close it early, Paperclip usually tells you the sign-in window closed, and you can try again. If your browser blocks it, Paperclip offers a sign-in link instead, usually **Open sign-in in a new tab**, sometimes with a message such as *"Paperclip couldn’t open the sign-in window. Open sign-in in a new tab to continue."* Click the link, or allow pop-ups for your Paperclip address and try again.
 

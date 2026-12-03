@@ -24,7 +24,7 @@ Click it and Paperclip takes you back to the last agent chat you had open in thi
 
 A contact list sits beside the conversation, so you can switch chats without leaving the page:
 
-- Agents you've pinned come first, in your pin order. Your other conversations follow, most recent on top, then the other agents you can chat with in alphabetical order. Each row shows the agent's avatar, name, and title, and a terminated agent says **Terminated**.
+- Agents you've pinned come first, in your pin order. Your other conversations follow, most recent on top, then the other agents you can chat with in alphabetical order. Each row shows the agent's avatar, name, and title (or role, if it has no title), and a terminated agent says **Terminated**.
 - **Search chats** filters the list by name, title, or role.
 - A number beside a name is how many messages from that agent you haven't read. You'll see a small dot instead when Paperclip knows there's something unread but doesn't have a count.
 - Hover a row and click the pin to add that agent to **Pinned** in the main sidebar, and click it again to remove it. See [The sidebar](coordinator-workspace.md#the-sidebar). You can pin from the **Agents** list too.
@@ -69,7 +69,7 @@ Paperclip saves your browser's time zone for you, and the chat agent is told it.
 
 When a reply is finished, the conversation simply waits for your next message. An idle chat doesn't count as unfinished work.
 
-Sometimes a turn finishes while something else is holding the task: an approval, an execution stage, a blocker, or a card the turn didn't create (one from an earlier turn, or one addressed to someone else). The agent's reply still appears in the conversation, so you can read its answer while the task waits. On a [Paperclip Runner](../reference/adapters/paperclip-runner.md) turn, if Paperclip restarts before the reply is posted, it posts the same reply once it's back up. The exception is a turn that ends by asking you a question or asking you to confirm something: that card is the turn's reply.
+Sometimes a turn finishes while something else is holding the task: an approval, an execution stage, a blocker, or a card from an earlier turn or meant for someone else. The agent's reply still appears in the conversation, so you can read its answer while the task waits. On a [Paperclip Runner](../reference/adapters/paperclip-runner.md) turn, if Paperclip restarts before the reply is posted, it posts the same reply once it's back up. The exception is a turn that ends by asking you a question or asking you to confirm something: that card is the turn's reply.
 
 ### Who gets the task
 

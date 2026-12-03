@@ -22,7 +22,7 @@ Two paths exist, and it is worth knowing which you are on before spending time i
 
 | Path | What it needs from you | When it is offered |
 | --- | --- | --- |
-| Paperclip-managed sign-in | Nothing in the Cloud console. Paperclip owns the OAuth client | Only when the instance is enrolled with Paperclip Cloud *and* Cloud advertises that connector's profile. If it is missing, ask an administrator to check enrollment and profile availability |
+| Paperclip-managed sign-in | Nothing in the Cloud console. Paperclip owns the OAuth client | Only when the instance is enrolled with Paperclip Cloud, Cloud advertises that connector's profile, *and* the connector's permissions are within the 14 Paperclip's Google app covers. If it is missing, ask an administrator to check enrollment and profile availability |
 | **Use your own Google OAuth app** | Everything on this page | Where the connector is available, which for new Google Workspace setup means [the toggle is on](google-workspace.md#turn-on-the-built-in-connector); provider approval and instance restrictions still apply |
 
 Either way, **Google's Developer Preview registration in step 1 applies.** On the managed path Google still has to have registered the Workspace account that signs in; only the Cloud project differs.

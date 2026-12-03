@@ -6,7 +6,7 @@ seo_description: Two separate GitHub setups: repository tools for agents, or peo
 
 # GitHub
 
-GitHub supports repository tools, GitHub Copilot model access, and an experimental chat/review bot in Paperclip. Each has its own entry on the **Connectors** page: **GitHub** for repositories, issues, and pull requests, **GitHub Copilot** for running agents on your Copilot plan, and **GitHub Code Review Bot** for the bot. Choose the one for the work you want to do.
+GitHub supports repository tools, GitHub Copilot model access, and an experimental chat/review bot in Paperclip. Each has its own entry on the **Connectors** page: **GitHub** for repositories, issues, and pull requests, **GitHub Copilot** for running agents on your Copilot plan, and, once the **GitHub review bots** experimental setting is on, **GitHub Code Review Bot** for the bot. Choose the one for the work you want to do.
 
 ## Which do you want?
 
@@ -135,7 +135,7 @@ Provider channel or repository access determines where a message can reach the i
 
 ## Pull request previews in tasks
 
-Your own GitHub connection also helps you read tasks. When you hover or focus a GitHub pull request link in a task, Paperclip shows its title and status, such as **Open**, **Merged**, or **Merge conflicts**. If you've connected your own GitHub account, the lookup uses that connection. It never borrows the agent's identity, and the result is kept for you alone. If you haven't connected GitHub yourself, Paperclip uses a company secret named `GITHUB_TOKEN`, `GH_TOKEN`, or `PAPERCLIP_GITHUB_TOKEN`, then the server's own `GITHUB_TOKEN` or `GH_TOKEN`, which only reads public repositories. With no token at all, previews still work for public repositories. If your connection is set up but can't supply access, the card keeps the last status Paperclip saved for that link, or with nothing saved, the link simply stays a normal link. See [Chat-Style Tasks](../experimental/task-chat.md#bubbles) for what the card shows.
+Your own GitHub connection also helps you read tasks. When you hover or focus a GitHub pull request link in a task, Paperclip shows its title and status, such as **Open**, **Merged**, or **Merge conflicts**. If you've connected your own GitHub account, the lookup uses that connection. It never borrows the agent's identity, and the result is kept for you alone. If you haven't connected GitHub yourself, Paperclip uses a company secret named `GITHUB_TOKEN`, `GH_TOKEN`, or `PAPERCLIP_GITHUB_TOKEN`, then the server's own `GITHUB_TOKEN` or `GH_TOKEN`, which only reads public repositories. With no token at all, previews still work for public repositories. If your connection is set up but can't supply access, the card keeps the last status Paperclip saved for that link, or with nothing saved, the card shows only the pull request's reference and address, with no title or status. See [Chat-Style Tasks](../experimental/task-chat.md#bubbles) for what the card shows.
 
 ## Not the same as the workspace git setup
 

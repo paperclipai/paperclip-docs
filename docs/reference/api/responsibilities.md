@@ -6,13 +6,13 @@ seo_description: Routes behind the experimental Areas & Responsibilities dashboa
 
 # Responsibilities
 
-A **responsibility** is one thing a person owns, written as a sentence of what must be true ("Every customer question gets an answer within a day"). It can carry a **bar** (how success is measured), it sits in an **area** (Fundraising, Hiring), and the projects, tasks, routines, and company skills that keep it on track are **linked** under it. These routes power the experimental [Areas & Responsibilities](../../experimental/responsibilities.md) dashboard.
+A **responsibility** is something a person owns, stated as a single outcome that should hold ("Every customer question gets an answer within a day"). It can carry a **bar** (how success is measured), it can sit in an **area** (Fundraising, Hiring), and the projects, tasks, routines, and company skills that keep it on track are **linked** under it. These routes power the experimental [Areas & Responsibilities](../../experimental/responsibilities.md) dashboard.
 
 Much of the feature works through conversations. A person opens a task with an agent (to draft their dashboard, set a bar, or turn a task into an automation), the agent posts a proposal into that task, and the person accepts or declines it. An agent can also change a person's areas and responsibilities directly when it acts for that person (see [Agents acting for a person](#agents-acting-for-a-person)); most such changes are saved as a dashboard version the person can undo.
 
 If you're new to the API, read the [API Overview](./overview.md) first for the base URL, authentication, and error conventions.
 
-> **Experimental — off by default.** Every route on this page checks the instance setting `enableResponsibilities`. While it's off, they respond `404 Not Found` with `{ "error": "Responsibilities are not enabled", "code": "responsibilities_disabled", "remediation": "..." }` (the routine-offer routes say `Routine suggestions are not enabled`, with no `code`). The code tells "turned off" apart from "nothing there". It's an instance-wide switch that gates the API as well as the UI. Treat the shapes below as subject to change between releases.
+> **Experimental — off by default.** Every route on this page checks the instance setting `enableResponsibilities`. While it's off, they respond `404 Not Found` with `{ "error": "Responsibilities are not enabled", "code": "responsibilities_disabled", "remediation": "..." }` (the routine-offer routes say `Routine suggestions are not enabled`, with no `code`). That `code` is how you tell a disabled feature from one that simply has no data. It's an instance-wide switch that gates the API as well as the UI. Treat the shapes below as subject to change between releases.
 
 ---
 
@@ -30,23 +30,23 @@ If you're new to the API, read the [API Overview](./overview.md) first for the b
 
 | Method | Path | What it does |
 |---|---|---|
-| `GET` | `/api/companies/{companyId}/responsibilities` | A person's overview: their areas, responsibilities with rollups, and anything proposed for them. Add `?includeLetGo=true` to include ones they let go. |
+| `GET` | `/api/companies/{companyId}/responsibilities` | A person's overview: the company's active areas (plus any other area their responsibilities use), their responsibilities with rollups, and anything proposed for them. Add `?includeLetGo=true` to include ones they let go. |
 | `POST` | `/api/companies/{companyId}/responsibilities` | Create one. Returns `201`. |
 | `GET` | `/api/responsibilities/{id}` | One responsibility with the projects, tasks, routines, and artifacts under it. |
 | `PATCH` | `/api/responsibilities/{id}` | Update it: title, bar, area, status, health override, and so on. |
 | `DELETE` | `/api/responsibilities/{id}` | Delete it permanently. A board user who manages the owner, or an agent acting for one with `?confirmationId=` (see [Deleting needs a confirmation card](#deleting-needs-a-confirmation-card)). The linked items stay. |
 | `POST` | `/api/responsibilities/{id}/links` | File a project, task, routine, or company skill under it. Send exactly one of `projectId`, `issueId`, `routineId`, or `skillId` (a skill you can see). `201` when a new link is made, `200` when it already existed. |
 | `DELETE` | `/api/responsibilities/{id}/links/{linkId}` | Remove a link. |
-| `POST` | `/api/responsibilities/{id}/file` | File up to 50 items in one step: `{ "items": [{ "kind": "project" \| "task" \| "routine" \| "skill", "id": "..." }], "moveFrom"?: "<responsibility-id>" \| "all" }`. With `moveFrom` the items also leave that responsibility, or with `all` every other proposed or active one of the same owner. Returns `{ filed: [{ link, created }], unfiled: [...] }`. |
-| `POST` | `/api/responsibilities/{id}/unfile` | Unfile items by kind and id, with no link IDs needed: `{ "items": [...] }`. Items not filed here are skipped. Returns `{ unfiled: [...] }`. |
+| `POST` | `/api/responsibilities/{id}/file` | File up to 50 items in one step: `{ "items": [{ "kind": "project" \| "task" \| "routine" \| "skill", "id": "..." }], "moveFrom"?: "<responsibility-id>" \| "all" }`. Pass a responsibility id as `moveFrom` to take the items off it at the same time, or `all` to take them off every other `proposed` or `active` responsibility that owner has. Returns `{ filed: [{ link, created }], unfiled: [...] }`. |
+| `POST` | `/api/responsibilities/{id}/unfile` | Takes items the same way as `/file` (kind and id), so you don't need link IDs: `{ "items": [...] }`. An item that isn't under this responsibility is ignored. Returns `{ unfiled: [...] }`. |
 | `POST` | `/api/responsibilities/{id}/delegate` | Create a task for an agent under this responsibility. Board only. |
 | `GET` | `/api/companies/{companyId}/responsibility-links/lookup` | Which responsibilities a project, task, routine, or skill is filed under. Pass exactly one of `issueId`, `projectId`, `routineId`, or `skillId`. Returns `{ "responsibilities": [...] }`. |
 
 ### Creating
 
-A person can send just a `title`; the responsibility is saved with no bar and reads as not measured until one is set. Once you send any metric field, the whole bar is required: `standard` (the bar as a sentence), `metricName` (what's measured), and the inputs its template needs. Other fields: `description`, `areaId` or `areaTitle` (not both; `areaTitle` reuses the area with that title or creates it), `runByAgentId` (the agent that runs the work), `evidence`, `sortOrder`, and, for board callers, `status` and `source`.
+For a person, `title` alone is enough: without a bar, the responsibility shows as not measured until you add one. Sending even one metric field means you must send a complete bar: `standard` (the bar as a sentence), `metricName` (what's measured), and every input its template calls for. Other fields: `description`, `areaId` or `areaTitle` (not both; `areaTitle` reuses the area with that title or creates it), `runByAgentId` (the agent that runs the work), `evidence`, `sortOrder`, and, for board callers, `status` and `source`.
 
-`ownerUserId` defaults to you; for an agent, it defaults to the person its run works for, and a run that works for no person must name one or gets `422`. Only a company admin can create one for someone else, who must be a company member. An agent acting for a person creates what that person could: a title is enough, and it's `active` by default. Any other agent only proposes: it must send the full bar, and what it creates is `proposed` with source `onboarding`. An agent's retry reuses a live responsibility with the same title instead of making a copy, and returns it with `200`.
+`ownerUserId` defaults to you; for an agent, it defaults to the person its run works for, and a run that works for no person must name one or gets `422`. A board user can create one for someone else only as a company owner or admin (or an instance admin), and that person must be a company member. An agent acting for a person creates what that person could: a title is enough, and it's `active` by default. Any other agent only proposes: it must send the full bar, and what it creates is `proposed` with source `onboarding`. If an agent sends a title that matches one of the owner's live responsibilities, it gets that existing one back with `200` and no duplicate is created.
 
 | Field | Values |
 |---|---|
@@ -58,7 +58,7 @@ A person can send just a `title`; the responsibility is saved with no bar and re
 
 ### Updating
 
-`PATCH` takes the same fields (except `ownerUserId` and `source`, and with `areaId` or `areaTitle`) plus `healthOverride` (`behind`, `at_risk`, `on_track`, or `null` to clear it) and `healthNote`. Changing `metricKind` clears inputs the new template doesn't use. An agent acting for a person may change every field, as that person could. Other agents may edit only responsibilities that are still proposed; on an active one they may send `metricCurrent` on its own when they run the responsibility or are assigned a task or routine under it.
+`PATCH` takes the same fields (except `ownerUserId` and `source`, and with `areaId` or `areaTitle`) plus `healthOverride` (`behind`, `at_risk`, `on_track`, or `null` to clear it) and `healthNote`. When you switch `metricKind`, any stored input the new kind's template has no field for is set to `null`. An agent acting for a person may change every field, as that person could. Other agents may edit only responsibilities that are still proposed; on an active one they may send `metricCurrent` on its own when they run the responsibility or are assigned a task or routine under it.
 
 Health is worked out from the bar's reading, not from the work under it. For volume and percentage bars, Paperclip compares the reading with the target (inverted for `at_most`): `on_track` when it meets the target, `at_risk` from 75% of the way there, and `behind` below that. A responsibility with no metric, target, or reading yet is `not_measured`.
 
@@ -75,7 +75,7 @@ POST /api/responsibilities/{id}/delegate
 
 ## Areas
 
-Areas have no owner: any board user with access to the company manages them, and so can an agent acting for a member of the company. Any other agent can only propose one.
+Areas have no owner: any board user with write access to the company manages them, and so can an agent acting for a member of the company. Any other agent can only propose one.
 
 | Method | Path | What it does |
 |---|---|---|
@@ -88,11 +88,11 @@ Areas have no owner: any board user with access to the company manages them, and
 
 ## Agents acting for a person
 
-An agent's run can work for a person. When that person **directed** the run, the agent acts for them: the run is their own chat or a task they made, or their message woke it. A run that works for a person for another reason, such as a task someone else named them responsible for, a routine, the company default, or a subtask an agent made, doesn't borrow that person's rights.
+An agent's run can work for a person. When that person **directed** the run, the agent acts for them: the run is their own chat or a task they made, or their message woke it. Other links don't count: if the run is tied to the person only because another member made them a task's responsible person, because they're a routine's person or the company default, or because an agent made the subtask, the agent gets none of their rights.
 
-An agent acting for a person may do what that person could: manage their own responsibilities, or anyone's when they're a company owner or admin, and manage areas. Where a route needs this (`/unfile`, moving with `moveFrom`, deleting, and changing or deleting an area), an agent that doesn't act for such a person gets `403`, with a message ending `An agent acts for a person only in that person's own chat or task, or when their message woke the run.`
+Such an agent gets the same rights as the person: it can change that person's responsibilities, change other people's too if the person is a company owner or admin, and change areas. Where a route needs this (`/unfile`, moving with `moveFrom`, deleting, and changing or deleting an area), an agent that doesn't act for such a person gets `403`, with a message ending `An agent acts for a person only in that person's own chat or task, or when their message woke the run.`
 
-Each change it makes through the responsibility and area routes above, other than deleting a responsibility, is saved, in the same transaction, as a version of the dashboards it changes, under the agent's name. The response names the version in the `X-Paperclip-Dashboard-Version` header, and `X-Paperclip-Dashboard-Owner` says whose history holds it. The headers are only set when a version was saved. A version holds the owner's active responsibilities and their areas, plus any area that a change recorded in one of the dashboard's stored versions created and that isn't archived, even an empty one, and any area the change being saved touches. Only the newest 30 versions are stored. So a change to a proposed or let-go responsibility that stays off the dashboard and touches no area saves no version. Neither does a change Undo couldn't reverse on an area other people's responsibilities also use, such as renaming it. Restoring a version puts back a bar's `standard` sentence, but not its metric settings or readings. The activity entry records `onBehalfOfUserId`.
+Apart from deleting a responsibility, whatever it changes through the responsibility and area routes above is recorded, in the same transaction, as a new version of each affected dashboard, credited to the agent. The response names the version in the `X-Paperclip-Dashboard-Version` header, and `X-Paperclip-Dashboard-Owner` says whose history holds it. The headers are only set when a version was saved. A version holds the owner's active responsibilities and their areas, plus any area that a change recorded in one of the dashboard's stored versions created and that isn't archived, even an empty one, and any area the change being saved touches. Only the newest 30 versions are stored. So a change to a proposed or let-go responsibility that stays off the dashboard and touches no area saves no version. Neither does a change Undo couldn't reverse on an area other people's responsibilities also use, such as renaming it. Restoring a version puts back a bar's `standard` sentence, but not its metric settings or readings. The activity entry records `onBehalfOfUserId`.
 
 ### Deleting needs a confirmation card
 
@@ -102,7 +102,7 @@ A delete can't be undone, so an agent first posts a `request_confirmation` card 
 
 ## Dashboard conversations and versions
 
-A person's dashboard is drafted and changed by talking to an agent. Every applied change is saved as a version you can restore. Paperclip keeps the latest 30 versions per person and prunes older ones.
+A person builds and edits their dashboard in a conversation with an agent. Each change set they apply becomes a saved version they can roll back to. Only the 30 most recent versions per person are kept; saving a new one deletes any beyond that.
 
 | Method | Path | What it does |
 |---|---|---|
@@ -161,9 +161,9 @@ An agent can write a responsibility's status: one of `behind`, `at_risk`, `on_tr
 |---|---|---|
 | `GET` | `/api/companies/{companyId}/responsibilities/status-reports` | The current status of each of a person's active responsibilities. |
 | `GET` | `/api/responsibilities/{id}/status-report` | One responsibility's current status, its reporter, and recent reports. |
-| `POST` | `/api/responsibilities/{id}/status-report` | Write a status, as the reporting agent, an agent working under it, or a person who may edit it. Returns `201`. |
-| `POST` | `/api/responsibilities/{id}/status-report/request` | The owner (or a company admin) asks the reporter for an update, which opens a small task for it. Board only. |
-| `GET` | `/api/companies/{companyId}/responsibilities/summary` | Read-only summary paragraphs for a person's responsibilities. |
+| `POST` | `/api/responsibilities/{id}/status-report` | Write a status. Allowed for the responsibility's reporter, any agent with work under it, and anyone who may edit the responsibility. Returns `201`. |
+| `POST` | `/api/responsibilities/{id}/status-report/request` | Request an update from the reporter, which creates a task for it. Board only: the owner or a company admin. |
+| `GET` | `/api/companies/{companyId}/responsibilities/summary` | A written summary of where a person's responsibilities stand. |
 | `GET` | `/api/responsibilities/{id}/summary` | The summary for one responsibility. |
 
 ```
@@ -185,7 +185,7 @@ POST /api/responsibilities/{responsibilityId}/status-report
 | `POST` | `/api/issues/{issueId}/automation-proposals/{interactionId}/decline` | Decline it. Board only. |
 | `POST` | `/api/routines/{routineId}/standing-check-results` | The agent that runs a standing check reports what it found on this wake-up. Returns `201`. |
 
-A proposal's `trigger.kind` is `schedule` (with a `cadence`), `webhook` (with a `caller`), or `standing_check` (with `lookFor` and `whenFound`). A standing check is a routine trigger of kind `heartbeat`: the agent carries out the routine's instructions each time its heartbeat timer wakes it. While this setting is off, creating a `heartbeat` trigger on a routine fails with `422` (`Standing checks are not enabled`, code `standing_checks_not_enabled`).
+A proposal's `trigger.kind` is `schedule` (with a `cadence`), `webhook` (with a `caller`), or `standing_check` (with `lookFor` and `whenFound`). A standing check is a routine trigger of kind `heartbeat`: whenever the agent's heartbeat timer wakes it, it gets the routine's instructions and carries them out. While this setting is off, creating a `heartbeat` trigger on a routine fails with `422` (`Standing checks are not enabled`, code `standing_checks_not_enabled`).
 
 When accepting a webhook automation returns a secret, it's shown once and the response is sent with `Cache-Control: no-store`.
 
@@ -193,14 +193,14 @@ When accepting a webhook automation returns a secret, it's shown once and the re
 
 ## Routine offers
 
-When an agent finishes work that recurs, it can offer once to repeat it as a routine. The person accepts or declines in the task's conversation.
+When an agent finishes work that recurs, it can offer once to repeat it as a routine. The offer shows up on that task, where the person accepts or declines it.
 
 | Method | Path | What it does |
 |---|---|---|
 | `POST` | `/api/issues/{issueId}/routine-suggestions` | Offer a routine for the task you finished. Only the agent assigned to the task can call it (`403`: `Only the agent assigned to the task can offer a routine for it`). Returns `201`. |
 | `POST` | `/api/issues/{issueId}/routine-suggestions/{interactionId}/accept` | Accept the offer, which creates the routine. Board only, needs `tasks:assign`. Optional `timezone` (an IANA zone) sets the schedule's zone. |
 | `POST` | `/api/issues/{issueId}/routine-suggestions/{interactionId}/decline` | Decline it. Board only. |
-| `POST` | `/api/issues/{issueId}/repeat-as-routine` | A person turns a task into a routine without an offer. Board only, needs `tasks:assign`. Body: `title`, `cadence`, `assigneeAgentId`, optional `timezone`. Returns `201`. |
+| `POST` | `/api/issues/{issueId}/repeat-as-routine` | Make a routine from a task directly, with no offer needed. Board only, needs `tasks:assign`. Body: `title`, `cadence`, `assigneeAgentId`, optional `timezone`. Returns `201`. |
 
 ```
 POST /api/issues/{issueId}/routine-suggestions
@@ -208,7 +208,7 @@ POST /api/issues/{issueId}/routine-suggestions
 ```
 
 - `cadence.frequency` is `daily`, `weekdays`, `weekly` (needs `dayOfWeek`, `monday` to `sunday`), or `monthly` (needs `dayOfMonth`, 1–28). `time` is 24-hour `HH:MM`.
-- `title` and `instructions` must be written out in full: `{{placeholders}}` are refused, because scheduled routines can't ask for inputs. `message` is optional, up to 500 characters.
+- `title` and `instructions` must be written out in full: `{{placeholders}}` are refused. `message` is optional, up to 500 characters.
 - A task gets one offer. `409` means it already has one or was cancelled.
 
 ---

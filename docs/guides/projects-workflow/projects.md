@@ -43,7 +43,7 @@ To find a project quickly, type in the **Search projects…** box. It matches wo
 
 The **Create project** button opens the **Create project** dialog. Give the project a name and, if you want, pick source repositories or connect GitHub. Paperclip assigns a random color and starts the project in `planned` status.
 
-Every project also gets a home for its working files. Paperclip picks it from your own default environment: an agent creating a project uses its default environment, and a person uses their primary agent's default. Without one, it falls back to the instance default, then to running locally. Instance-wide rules still win: forced Kubernetes execution picks the Kubernetes environment, and managed-sandbox-only mode swaps running locally for the managed sandbox. The project keeps the storage that environment uses. It doesn't keep the environment itself, so each task still runs wherever its agent runs.
+Every project also gets a home for its working files. Paperclip picks it from your own default environment: an agent creating a project uses its default environment, and a person uses their primary agent's default. Without one, it falls back to the instance default, then to running locally. Instance-wide rules still win: forced Kubernetes execution picks the Kubernetes environment, and managed-sandbox-only mode swaps running locally for the managed sandbox. The project keeps the storage that environment uses. It doesn't keep the environment itself, so the project doesn't decide where a task runs.
 
 Sometimes you have two or more places a project's files could live, for example when one environment keeps code in a storage plugin and another uses Paperclip's own storage. Then the dialog shows an **Available in** dropdown. Each choice lists every environment that can share the project's files, and the note under it reads *"These environments can share this project's working files. The storage choice stays with the project."* It starts on the choice that holds your default environment. When there's only one option, there's no dropdown: Paperclip uses that option for you. If you have several options and your default environment can't hold project files, the dialog says *"The default environment cannot use project workspace storage. Select an available environment or repair the default environment configuration."* Choose one of the options to carry on, or fix the default first.
 
@@ -209,7 +209,7 @@ Each project can define environment variables that are injected into agent runs 
 
 When this project is on a storage plugin, or a storage plugin is available to your company, the Configuration tab shows an **Available in** row. It lists the environments that can use this project's storage, so you can see which agents' environments can work on it. The note under it names the storage, for example *"Core / local workspace storage was chosen when this project was created and does not change."* There's nothing to pick here: storage is the one placement choice a project owns, and it's settled when you create the project. If no environment can use it right now, the row reads **No available environments**. If the project's storage plugin has been removed or turned off, it shows **Storage plugin unavailable**.
 
-Where a task runs isn't a project setting. Each run follows its agent's environment, then the instance default (see [Environments](../../experimental/environments.md)).
+Where a task runs isn't a project setting (see [Environments](../../experimental/environments.md)).
 
 ### Execution workspace configuration
 

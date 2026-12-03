@@ -25,15 +25,15 @@ It's off by default on both Cloud and self-hosted instances. On a Cloud-managed 
 
 The new dashboard becomes your company's home page, at `/responsibilities`, and it takes over the name **Dashboard**:
 
-- In the sidebar, **Dashboard** sits just below **Search** at the top of the main group, with **Chat** (when [Agent Chat](agent-chat.md) is on), **Tasks**, and **Inbox** under it. The classic dashboard drops out of the navigation, including the Coordinator workspace's **More** menu.
+- In the sidebar, **Dashboard** sits near the top of the main group, with **Tasks** under it (and, depending on your layout, **Chat** and **Inbox**). The classic dashboard drops out of the navigation, including the Coordinator workspace's **More** menu.
 - On mobile in the Coordinator workspace, the bottom bar gains a **Home** tab that opens it.
-- Opening the company, switching companies, or landing on a page whose feature is off brings you here instead of to the classic dashboard.
+- Opening the company or landing on a page whose feature is off brings you here instead of to the classic dashboard.
 
 ## Your dashboard
 
-The page lists your areas as cards. Click an area's bar to fold or unfold it, and click the **+** on the bar to add a responsibility there. Under each area, every responsibility is one line: its bar sentence, or its name if it doesn't have a bar yet. Click a line to open that responsibility's page. Apart from one line beside the search counting your areas and responsibilities, the page deliberately leaves out status words and numbers, so you read what you own, not a scoreboard.
+The page lists your areas as cards. Click an area's bar to fold or unfold it, and click the **+** on the bar to add a responsibility there. Under each area, every responsibility is one line: its bar sentence, or its name if it doesn't have a bar yet. Click a line to open that responsibility's page.
 
-Above the areas, **Search your dashboard** narrows the page to what matches, opening any folded area that has a match, and **New area** adds one. Areas are shared across the company, so renaming one renames it for everyone. The rename dialog says so: *"Everyone in the company sees the new name."*
+Above the areas, a **Search** field narrows the page to what matches, opening any folded area that has a match, and **New area** adds one. Areas are shared across the company, so renaming one renames it for everyone. The rename dialog says so: *"Everyone in the company sees the new name."*
 
 At the foot of the page there's a composer for starting a chat from the dashboard. Pick an agent, type, and press Enter: Paperclip opens your [chat](agent-chat.md) with that agent, with your text as the first message.
 
@@ -97,7 +97,7 @@ Open a responsibility to see its sentence as the heading, with its area above it
 
 Under the heading is **The bar**: how you'll know it's going well. If none is set yet, the page asks *"How will you know this is going well?"* and offers **Set it with** *agent name*, with **Set it by hand** in the bar's **⋯** menu (or as the main button when no agent is free). Setting it with an agent opens a short conversation where the agent asks a few questions and proposes a bar. Nothing is applied until you accept it. Once a bar is set, use **Record a reading** in that same menu to log where it stands.
 
-Below the bar, the work is laid out in sections: **Routines**, **Skills**, **Projects**, **Tasks**, **Recent runs**, and **Artifacts**. The **+** on **Routines**, **Projects**, and **Tasks** adds a new one or files an existing one under this responsibility. A new task opens **New task for an agent**, where you say **What to do**, choose the agent, and pick **How the agent works**:
+Below the bar, the work is laid out in sections: **Routines**, **Skills**, **Projects**, **Tasks**, **Recent runs**, and **Artifacts**. The **+** on **Routines**, **Projects**, and **Tasks** adds a new one or files an existing one under this responsibility. A new task opens **New task for an agent**, where you say **What to do**, choose the agent, and pick **How** it works:
 
 | Option | What it means |
 | --- | --- |
@@ -116,7 +116,7 @@ With this setting on, an agent that finishes work that's likely to come round ag
 ## Caveats
 
 - This is experimental. The page layout, labels, and how agents draft dashboards may change between releases.
-- Responsibilities belong to one person. You manage your own; company owners and admins, and instance admins, can manage anyone's. Areas have no owner, so any board user with write access to the company can rename or archive one. An agent acting for you can do the same.
+- Responsibilities belong to one person. You manage your own; company owners and admins, and instance admins, can manage anyone's. Nobody owns an area, so anyone on the board who can edit the company can rename or archive it. An agent acting for you can do the same.
 - Turning the setting off hides the feature but keeps your data, so turning it back on brings your dashboard back as you left it.
 
 ## Where to go next

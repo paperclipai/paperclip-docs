@@ -50,7 +50,7 @@ Which methods you actually see depends on your instance. Paperclip-managed sign-
 
 ### What setup looks like
 
-Connecting a catalog app is one screen. Paperclip picks the recommended method for you and asks only for what proves who you are: a provider sign-in, a key, or an address. On a connector you haven't set up yet, the catalog card's button usually reads **Connect**, or **Add key** when you will paste a key. Once you have an account there, it reads **Add account**, or **Add connection** for a chat channel. **Unavailable** means your instance can't offer that connector.
+Connecting a catalog app is one screen. Paperclip picks the recommended method for you and asks for what proves who you are: a provider sign-in, a key, or an address. On a connector you haven't set up yet, the catalog card's button usually reads **Connect**, or **Add key** when you will paste a key. Once you have an account there, it reads **Add account**, or **Add connection** for a chat channel. **Unavailable** means your instance can't offer that connector.
 
 A provider sign-in opens in its own tab or window, and your setup page stays open behind it, so you keep your place. Finish signing in there and Paperclip carries on. If your browser blocks the new window, use the sign-in link on the setup page, usually **Open sign-in in a new tab**, and carry on in the tab it opens. See [Authorization never completes](connectors/verify-and-troubleshoot.md#authorization-never-completes) if it doesn't finish.
 

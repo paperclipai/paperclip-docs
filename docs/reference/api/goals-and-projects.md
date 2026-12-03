@@ -170,7 +170,7 @@ Projects have a few important implementation details:
 - `visibility` is `open` (the default) or `private`. A private project is visible only to its access members — see [Project Access Members](#project-access-members). Only the project's privacy owner or a company owner or admin can change it; the person who makes a project private is added as a member.
 - `status` defaults to `backlog`.
 - `leadAgentId` is optional.
-- `decisionOwnerUserId` is optional: the person who gets this project's inbox cards that nobody else owns, ahead of the company's default decision owner. It must be an active member of the company, only board users can set it, and `null` clears it. See [Decision owners](attention.md#decision-owners).
+- `decisionOwnerUserId` is optional: the person who gets this project's inbox cards that nobody else owns, ahead of the company's default decision owner. Only a board user can change it, the person you pick has to be an active company member, and sending `null` removes it. See [Decision owners](attention.md#decision-owners).
 - `targetDate` is optional.
 - `goalIds` is preferred for new code.
 - `workspace` can be supplied during create to seed the first workspace in the same request.
@@ -226,7 +226,7 @@ Use this before creating a project to see where its working files can live. It r
 
 - `groups` — one entry per storage owner. Each has a `storageProviderPluginId` (`null` for Paperclip's own storage) and its `environments`, each with just an `id` and `name`. Environments in the same group can share a project's working files.
 - `defaultEnvironmentId` — the caller's default environment, when it can hold project storage. If it can't and there's only one group, this is the first environment in that group, so a single storage option is used automatically.
-- `error` — a message when the default environment can't be used, otherwise `null`.
+- `error` — a message when the default environment can't be used and no fallback was picked (`defaultEnvironmentId` is `null`), otherwise `null`.
 
 It leaves out environments a project can't use, and it never returns provider configuration.
 

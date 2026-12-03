@@ -12,7 +12,7 @@ One of the most powerful things about Paperclip is that you don't have to manage
 
 ## How automatic delegation works
 
-When you set a company goal, the CEO doesn't just acknowledge it and wait. On its next heartbeat, it reads the goal, forms a strategy, and submits it to your approval queue. When the plan you approve assigns work to others, delegation looks like this:
+When the plan you approve assigns work to others, delegation looks like this:
 
 ```
 You set a company goal
@@ -115,7 +115,7 @@ CEO
     └── Content Writer
 ```
 
-The CEO assigns high-level tasks to the CTO and CMO. When the work calls for it, they break those down and assign subtasks to their own reports. You only interact with the CEO — the rest runs automatically.
+The CEO assigns high-level tasks to the CTO and CMO. When the work calls for it, they break those down and assign subtasks to their own reports. You can interact with just the CEO — the rest runs automatically.
 
 ### Hire-on-demand
 

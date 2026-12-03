@@ -8,7 +8,7 @@ seo_description: Read the board's ranked decision queue by audience, then claim,
 
 Read the board's current decision queue. This is the feed behind the **Inbox** page in the [Coordinator workspace](../../experimental/coordinator-workspace.md) (and the **Decisions** page in the Classic workspace): a single, ranked view of work that needs a person to act, from approvals and questions to blocked work, failed runs, budget alerts, and agent errors.
 
-Use this API when you are building an operator view or need to give a board user a concise, current list of what needs their attention. Reading the feed changes nothing. Answering a card still belongs to the underlying approval, interaction, issue, or alert, but a few [card actions](#claim-close-or-transfer-a-card) let a person claim a card, hand it to someone else, withdraw it, or hide it for themselves.
+Use this API when you are building an operator view or need to give a board user a concise, current list of what needs their attention. Reading the feed doesn't answer, close, or hide any card. Answering a card still belongs to the underlying approval, interaction, issue, or alert, but a few [card actions](#claim-close-or-transfer-a-card) let a person claim a card, hand it to someone else, withdraw it, or hide it for themselves.
 
 If you have not read it yet, start with the [API Overview](./overview.md) for the base URL, authentication, and company-scoping rules.
 
@@ -53,7 +53,7 @@ The response is an `AttentionFeed` with these top-level fields:
 | `companyId` | The company that owns the feed. |
 | `generatedAt` | When Paperclip generated this view. |
 | `totalCount` | The number of items in the whole filtered feed, before paging. |
-| `deskBadgeCount` | Your current **For you** cards, the same number as `viewCounts.mine`. This is the number behind the sidebar badge. A card stays in it until someone answers it. |
+| `deskBadgeCount` | Your current **For you** cards, the same number as `viewCounts.mine`. This is the number behind the sidebar badge. |
 | `viewCounts` | Cards in each view for you: `{ mine, unassigned, company, archived, all }`. Counted before the view, date, and queue filters and paging, so every surface shows the same numbers. Cards you archived or snoozed count only under `archived`, and a group of related cards counts once. |
 | `nextCursor` | Pass this back as `cursor` for the next page, or `null` when you have reached the end. |
 | `countsBySourceKind` | Counts grouped by each attention source. |
@@ -81,7 +81,7 @@ Items also carry their sidecar state and a little provenance:
 | `stale` | `{ reason }` when the card has gone quiet, otherwise `null`. See [Stale cards](#stale-cards). |
 | `required` | `true` for an approval or governed request that keeps its gate closed until someone answers it. |
 | `closeModes` | The [close](#close-a-card) modes this card supports: some of `withdraw`, `archive`, and `snooze`. |
-| `changeFingerprint` | An opaque value for the card's important content. Send it when you archive or snooze, and the card returns only when this changes. |
+| `changeFingerprint` | An opaque value for the card's important content. Send it when you archive or snooze, and the card returns when this changes. |
 | `obligationKey` / `obligationLeadId` | Set when several cards are one obligation, such as a pending approval and the in-review state of its task, or a blocked task and the failed run that caused it. The UI shows the lead card and folds the others into it. `null` when the card stands alone. |
 
 ### Sources and severity
@@ -120,7 +120,7 @@ Paperclip works out once, per card, who it's meant for. That's `audience`, and i
 - `pool` — nobody owns it yet. It belongs in `unassigned`. If it's an `issue_thread_interaction` card, you can [claim](#claim-a-card) it there.
 - `company` — a company-wide alert (failed runs, agent errors, budget alerts, join requests) for the `company` view.
 
-For a card that isn't a company alert, Paperclip takes the first of these that names a person: an explicit addressee, the person who requested it, the chat's person, the current reviewer or the human assignee, then whoever created the original task (following the parent chain). Failing those, it uses the project's decision owner, then the company's default decision owner (see [Decision owners](#decision-owners)). If nobody is left, the card goes to the pool.
+For a card that isn't a company alert, Paperclip takes the first of these that names a person: an explicit addressee, the person who requested it, a recovery or blocker's named owner, the chat's person, the current reviewer or the human assignee, then whoever created the original task (following the parent chain). Failing those, it uses the project's decision owner, then the company's default decision owner (see [Decision owners](#decision-owners)). If nobody is left, the card goes to the pool.
 
 `audience.reason` says which rule placed it: `addressee`, `conversation`, `reviewer`, `assignee`, `instigator`, `requester`, `project_owner`, `escalation_owner`, `budget_owner`, or `none`. A budget hard stop with a budget owner has `kind: "user"`, `reason: "budget_owner"`, and `alsoInCompany: true`, so it shows in both that person's `mine` view and `company`. When a card reached someone through a transfer, `transferredByUserId` names who sent it.
 
@@ -139,7 +139,7 @@ Paperclip never withdraws a stale card on its own, and never treats one as appro
 
 ### Decision owners
 
-Three settings give ownerless cards a person instead of leaving them in the pool. They're user IDs, each must belong to an active member of the company, and `null` clears them:
+Three settings give cards a person. They're user IDs, each must belong to an active member of the company, and `null` clears them:
 
 | Setting | Where | Effect |
 |---|---|---|
@@ -147,7 +147,7 @@ Three settings give ownerless cards a person instead of leaving them in the pool
 | `budgetOwnerUserId` | `PATCH /api/companies/{companyId}` | A budget hard stop also goes to this person. It stays in `company` too. |
 | `decisionOwnerUserId` | `PATCH /api/projects/{id}` (or when you create a project) | Ownerless cards on this project's work go to this person, before the company's default. |
 
-Agents can't set them. Choosing someone who isn't an active member returns `422`, with `Default decision owner must be an active member of this company`, `Budget owner must be an active member of this company`, or `Project decision owner must be an active member of this company`. An agent changing a project's owner gets `403` with `Only board users can set a project's decision owner`. In the app these live in **Company Settings → Decisions** and the project's **Decision owner** property. See [Decide who gets cards nobody owns](../../guides/day-to-day/decisions.md#decide-who-gets-cards-nobody-owns).
+Agents can't set them. Choosing someone who isn't an active member returns `422`, with `Default decision owner must be an active member of this company`, `Budget owner must be an active member of this company`, or `Project decision owner must be an active member of this company`. An agent changing a project's owner gets `403` with `Only board users can set a project's decision owner`. In the app these live in the **Decisions** section of **Settings → General** and the project's **Decision owner** property. See [Decide who gets cards nobody owns](../../guides/day-to-day/decisions.md#decide-who-gets-cards-nobody-owns).
 
 ---
 
@@ -223,8 +223,8 @@ The response is a page of `{ items, nextCursor }`. `nextCursor` is `null` when y
 | `resultOutcome` | The more specific close, when the status alone hides it: `withdrawn`, `skipped`, or `issue_closed`. `null` for an ordinary answer. |
 | `label` | A short, readable result, such as `Approved`, `Changes requested`, `Answers recorded`, `Superseded`, `Answered in task`, `Withdrawn by user`, `Closed with task`, a tally like `2 approved · 1 rejected` for item reviews, or the label of the chosen option for a decision. |
 | `action` | What the person did, as `{ outcome, detail }`, using the same verbs as [receipts](#receipts). `detail` holds the chosen option of a decision or the verdict counts of an item review. `null` when no person acted, such as an expiry. |
-| `reason` | The reason given for a withdrawal or skip, if any. |
-| `handledForUserId` | The person the card was meant for, when someone else answered, withdrew, or transferred it. |
+| `reason` | The reason given for a withdrawal, skip, or rejection, if any. |
+| `handledForUserId` | The person the card was meant for, when someone else answered or withdrew it. |
 | `resolvedAt` | When it was resolved. |
 | `resolvedByUserId` / `resolvedByAgentId` | Who resolved it, when that's recorded. |
 | `href` | An in-app link to the decision in its issue, or to the approval's own page for an approval. |
@@ -325,7 +325,7 @@ When someone else answered or closed the source first, any of them returns `409`
 
 ### Claim a card
 
-Claim takes an ownerless card for yourself. You become its addressee, so it moves to your `mine` view and out of everyone else's `unassigned` pool. It changes where the card shows, not who may answer it. There's no request body.
+Claim takes an ownerless card for yourself. You become its addressee, so it moves to your `mine` view and out of everyone else's `unassigned` pool. There's no request body.
 
 Only `issue_thread_interaction` cards can be claimed. Other kinds return `422` with `"This card has no addressee to claim. Open it to act on it."` You also need write access to the task (`403` with `"Issue write access is required to route a request."`).
 
@@ -337,9 +337,9 @@ One route covers the three ways to close a card:
 
 | `mode` | Effect |
 |---|---|
-| `withdraw` | Closes the request for everyone because it's out of date. It's never an approval. It runs the source's own withdraw or cancel, which tells the agent. Works on `issue_thread_interaction`, `decision`, and `approval` cards. |
+| `withdraw` | Closes the request for everyone because it's out of date. It's never an approval. It runs the source's own withdraw or cancel, which tells the agent. Works on `issue_thread_interaction`, `decision`, and `approval` cards other than hire requests. |
 | `archive` | Hides the card for you only, until its content changes. The source stays open and teammates still see it. |
-| `snooze` | Hides the card for you only, until `until`. It doesn't change any shared deadline. |
+| `snooze` | Hides the card for you only, until `until` or until its content changes. It doesn't change any shared deadline. |
 
 | Field | Notes |
 |---|---|
@@ -403,7 +403,7 @@ Archiving, snoozing, and claiming never create a receipt.
 
 ## Dismiss or snooze an item
 
-Reading the feed doesn't change the queue. Dismissal state belongs to the current board user. The [close route](#close-a-card) is the simplest way to archive or snooze a card, and it uses these inbox-dismissal routes underneath. You can also call them directly.
+Reading the feed doesn't change the queue. Dismissal state belongs to the current board user. The [close route](#close-a-card) is the simplest way to archive or snooze a card. You can also call them directly.
 
 ```
 GET    /api/companies/{companyId}/inbox-dismissals

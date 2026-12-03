@@ -129,7 +129,7 @@ Once you have folders, a folder rail lets you jump between **All routines**, eac
 Four toolbar buttons shape the list:
 
 - **Sort** — order routines by **Updated**, **Created**, **Last run**, or **Title**. Click the active option again to flip between ascending and descending. A fresh view starts on **Title**, A to Z.
-- **Filter** — narrow the list by **Project**, **Agent**, **Enabled**, **Responsible user**, and **Source**. Tick as many options as you like. **Project**, **Agent**, and **Responsible user** also offer **No project**, **No default agent**, and **No responsible user**. Under **Enabled**, pick **Enabled**, **Paused**, or **Archived**. Archived routines stay hidden unless you tick **Archived**. Under **Source**, **Custom** means routines someone created, whether that was you, a teammate, or an agent, and **Built-in** means routines that came bundled with an agent. The panel's header shows how many filters are on, and **Clear** turns them all off.
+- **Filter** — narrow the list by **Project**, **Agent**, **Enabled**, **Responsible user**, and **Source**. Tick as many options as you like. **Project**, **Agent**, and **Responsible user** also offer **No project**, **No default agent**, and **No responsible user**. Under **Enabled**, pick **Enabled**, **Paused**, or **Archived**. Archived routines stay hidden unless you tick **Archived**. Under **Source**, **Custom** means routines created directly, by you, a teammate, or an agent, and **Built-in** means routines that came bundled with an agent. The panel's header shows how many filters are on, and **Clear** turns them all off.
 - **Group** — group by **Folder** (the default), **Project**, **Agent**, or **None**. Project grouping puts routines without one under "No project"; Agent grouping puts drafts under "Unassigned".
 - **Columns** — choose which columns each row shows (see above).
 
@@ -143,7 +143,7 @@ Clicking **New routine** opens the same form you use to edit a routine, titled *
 
 - **Title** — what the routine does, for example "Send the weekly digest".
 - **Instructions** — a Markdown editor. Anything you write here becomes the body of every task the routine produces. Type `/` for skills and routines, `@` to mention, and `{{name}}` to ask for a value (see [Variable templates](#variable-templates)).
-- **Variables** — appears once your title or instructions contain a `{{name}}` placeholder.
+- **Variables** — appears once your title or instructions contain a `{{name}}` placeholder other than the built-in `{{date}}` and `{{timestamp}}`.
 - **Repeats** — **Add schedule** to give the routine a schedule and a **Time zone**.
 - **Default agent**, **Project**, and **Default responsible user** pickers, plus **Responsibility** when the **Areas & Responsibilities dashboard** experimental setting is on.
 - **Secrets** — **Add secret** to give the routine's tasks environment values.
@@ -170,7 +170,7 @@ If **Streamlined UI** is turned off in Experimental settings, the Routines page 
 
 ![Routine detail](../../user-guides/screenshots/light/routines/detail.png)
 
-Opening a routine takes you to its page at `/routines/<routine-id>`. Everything about the routine is on this one page, in two columns: what it is and when it runs on the left, its instructions and the tasks it made on the right. On a narrow screen the columns stack. Older links to the routine's sections, and old `?tab=` links, still work: they open this page.
+Opening a routine takes you to its page at `/routines/<routine-id>`. The page is in two columns: what it is and when it runs on the left, its instructions and the tasks it made on the right. On a narrow screen the columns stack. Older links to the routine's sections, and old `?tab=` links, still work: they open this page.
 
 ### Header actions
 
@@ -178,7 +178,7 @@ Three controls sit at the top of the page. With **Streamlined UI** on and a desk
 
 - **Edit routine** — the pencil button. It opens the Edit dialog (see [Editing a routine](#editing-a-routine)).
 - **More routine actions** — the `⋯` menu with **Version history**, **Audit log**, and **Archive routine**. On an archived routine it offers **Restore routine** instead, which brings the routine back paused.
-- **Run now** — opens the same run dialog as the list row. This is the manual override for any routine. Once the run starts you'll see *Routine run started*, and the new task appears under **History**.
+- **Run now** — opens the same run dialog as the list row. This is the manual override. Once the run starts you'll see *Routine run started*, and the task appears under **History**.
 
 An archived routine has no Edit or Run now button.
 
@@ -187,7 +187,7 @@ An archived routine has no Edit or Run now button.
 The left column answers "what is this, and when does it run?":
 
 - **Title** — the routine's name. When a plugin manages the routine, a line under the title reads *Managed by* and the plugin's name. The plugin owns the routine's title, instructions, schedule, and assignee, and you change them in that plugin's settings. Agents are told not to rewrite or copy a plugin-managed routine, and to reply with a link to the plugin's settings page and the routine instead. When your hosting operator manages plugins for you, there's no settings page to link, so agents say that the hosting operator controls the plugin's settings and link the routine instead.
-- **Status** — a switch that turns the routine on (`Active`) or off (`Paused`). The label beside it reads `Active`, `Paused`, `Draft`, or `Archived`, followed by a short note: when it runs next (for example "Next run tomorrow at 9:00 AM"), "Runs when a webhook arrives", "Only runs when you start it", "Run now still works" for a paused routine, or "No longer runs" for an archived one. A paused routine also tells you what it's skipping, such as *Scheduled runs are skipped until this routine is on.* A draft has no default agent, so its switch is off and greyed out, and the page offers **Choose a default agent** to turn it on.
+- **Status** — a switch that turns the routine on (`Active`) or off (`Paused`). The label beside it reads `Active`, `Paused`, `Draft`, or `Archived`, and, except on a draft, a short note follows: when it runs next (for example "Next run tomorrow at 9:00 AM"), "Runs when a webhook arrives", "Checked each time the agent wakes up", "Only runs when you start it", "Run now still works" for a paused routine, or "No longer runs" for an archived one. A paused routine also tells you what it's skipping, such as *Scheduled runs are skipped until this routine is on.* A draft has no default agent, so its switch is off and greyed out, and the page offers **Choose a default agent** to turn it on.
 - **Repeats** — one row per trigger. See [Repeats: schedules, webhooks, and other triggers](#repeats-schedules-webhooks-and-other-triggers). A routine with no triggers reads *Doesn't repeat. Runs only when you start it.*
 - **Default agent** — the agent that does the work, linking to its page. A routine without one shows **Choose an agent**.
 - **Default responsible user** — see [The responsible user](#the-responsible-user).
@@ -202,15 +202,15 @@ With the **Areas & Responsibilities dashboard** experimental setting on, a **Res
 
 The right column starts with the routine's **Instructions**. Long instructions show their first paragraph with a **Show all** button (**Show less** folds them again). The copy button next to the heading copies the whole Markdown text. If the routine has no instructions, the page says *No instructions yet. The agent only gets the title.* with an **Add instructions** button.
 
-You can comment on the instructions the same way you comment on an issue document. Select some text and click **Comment** (or, while the comments panel is open, press `⌘⇧M` / `Ctrl+Shift+M`) to start a thread anchored to exactly that text. Once there are open threads, a **comments** button with the count appears next to the heading; click it to open the comments panel beside the full instructions. A link to one of the comments opens the page with the panel already open.
+You can comment on the instructions the same way you comment on an issue document. With the full instructions showing, select some text and click **Comment** (or, while the comments panel is open, press `⌘⇧M` / `Ctrl+Shift+M`) to start a thread anchored to exactly that text. Once there are open threads, a **comments** button with the count appears next to the heading; click it to open the comments panel beside the full instructions. A link to one of the comments opens the page with the panel already open.
 
-New comments need a saved revision to anchor to, so the **Comment** button is disabled while that isn't possible, with a short reason in its tooltip.
+New comments need a saved revision of the instructions to anchor to; until there is one, no **Comment** button appears.
 
 ### History
 
 Below the instructions, **History** lists the tasks this routine created, newest first, 20 at a time. Click **Load more** to see older ones. Click a task to open it; the breadcrumb brings you back to the routine when you're done. If the routine hasn't created a task yet, History says when the first one starts, or *No tasks yet. Each run creates a task here.*
 
-Runs that didn't create a task have no row here. When runs were folded into a task that was still open (the default concurrency policy), a note under the list counts them, for example *2 runs were folded into a task that was still in progress.* Other skipped ticks, such as ones stopped by the activity gate, aren't shown on the page; the API's [List Runs](../../reference/api/routines.md#list-runs) endpoint gives the full record, including `failureReason`.
+Runs that didn't create a task have no row here. When some of the routine's 25 most recent runs were folded into a task that was still open (the default concurrency policy), a note under the list counts them, for example *2 runs were folded into a task that was still in progress.* Other skipped ticks, such as ones stopped by the activity gate, aren't shown on the page; the API's [List Runs](../../reference/api/routines.md#list-runs) endpoint gives the full record, including `failureReason`.
 
 Going the other way works too. Every task a routine creates shows a **Routine** row in its **Properties** panel, just below **Parent**. It names the routine that made it and links straight back to the routine page, so you don't have to hunt for it by hand. If that routine has since been deleted, the row simply doesn't appear.
 
@@ -218,7 +218,7 @@ If History can't load, it shows an error with a retry button in its place. If th
 
 ### Repeats: schedules, webhooks, and other triggers
 
-Each trigger is a row under **Repeats**, so you see at a glance when the routine runs. Rows are greyed out while the routine or the trigger is paused.
+Each schedule and webhook is a row under **Repeats**, and so is a standing check or API trigger, so you see at a glance when the routine runs. Rows are greyed out while the routine or the trigger is paused.
 
 - **Schedule** — the cron in **plain English**, such as "Weekdays at 9:00 AM" (an expression that matches no preset is shown as the raw cron), with its time zone on the right (or **Paused**). Click the row to change it in place: the popover has the [schedule editor](#cron-picker), a note saying which time zone the times are in, and **Remove schedule**, **Pause** (or **Resume**), and **Save schedule** buttons.
 - **Webhook** or **GitHub webhook** — with its label if it has one, and a status on the right: **Setup unfinished**, **Testing · events don't run**, **Waiting for the first event**, **Receiving events**, **Key rejected**, or **Paused**. While the routine is off, a live webhook reads **Ignoring events**. Click the row to open the [webhook dialog](#webhook-triggers).
@@ -289,7 +289,7 @@ The editor itself doesn't print a summary line. Once saved, the schedule's row u
 
 Every schedule trigger is saved with an explicit **timezone**. A schedule you add in the UI starts in your browser's time zone (`Intl.DateTimeFormat().resolvedOptions().timeZone`). The scheduler evaluates cron expressions in that timezone, not in UTC. This matters for daylight saving: a routine set to "every weekday at 9am" in Europe/Amsterdam genuinely fires at 9am local time on both sides of a DST switch, rather than shifting by an hour.
 
-To change the time zone later (for example, you moved), open **Edit**, pick another zone in the **Time zone** menu under **Repeats**, and click **Save changes**. The menu offers the schedule's current zone, your browser's zone, `America/Los_Angeles`, `America/Chicago`, `America/New_York`, `Europe/London`, and `UTC`; for any other zone, use the [API](../../reference/api/routines.md). The Edit dialog changes the routine's first schedule. The schedule's row under **Repeats** always shows the time zone it's saved with.
+To change the time zone later (for example, you moved), open **Edit**, pick another zone in the **Time zone** menu under **Repeats**, and click **Save changes**. The menu offers the schedule's current zone, your browser's zone, `America/Los_Angeles`, `America/Chicago`, `America/New_York`, `Europe/London`, and `UTC`; for any other zone, use the [API](../../reference/api/routines.md). The Edit dialog changes the routine's first schedule. While a schedule is on, its row under **Repeats** shows the time zone it's saved with.
 
 ---
 
@@ -301,7 +301,7 @@ To add one, open the routine, click **Edit routine**, and click **Add webhook** 
 
 ### Choosing what's sending the webhook
 
-The dialog first asks **what's sending the webhook**: **Another app or script**, or **GitHub**. Your answer decides the setup steps you see and how the webhook checks each delivery (see [Signing modes and the replay window](#signing-modes-and-the-replay-window)). Click **Create webhook** to make it.
+The dialog first has you pick what's sending the webhook: **Another app or script**, or **GitHub**. Your answer decides the setup steps you see and how the webhook checks each delivery (see [Signing modes and the replay window](#signing-modes-and-the-replay-window)). Click **Create webhook** to make it.
 
 ### Copying the URL and secret
 
@@ -323,14 +323,14 @@ For a custom app or a script, the setup is:
 - Add a webhook pointing at the **Webhook URL**, using the **POST** method.
 - Send a **JSON object** as the body — not an array or a bare string — with **`Content-Type: application/json`**.
 - Authenticate in whichever way your app supports:
-  - **Signing secret** — if the app has a "signing secret" field, paste the **Secret key** there. Paperclip accepts an HMAC-SHA256 signature over the exact request body in either the **`X-Hub-Signature`** or **`X-Hub-Signature-256`** header, formatted `sha256=<hex digest>`. This is how most SaaS tools sign their webhooks. If a request carries both headers, Paperclip checks only `X-Hub-Signature`, so a tool that puts an older SHA-1 signature there (`sha1=…`) is rejected.
+  - **Signing secret** — if the app has a "signing secret" field, paste the **Secret key** there. Paperclip accepts an HMAC-SHA256 signature over the exact request body in either the **`X-Hub-Signature`** or **`X-Hub-Signature-256`** header, formatted `sha256=<hex digest>`. If a request carries both headers, Paperclip checks only `X-Hub-Signature`, so a tool that puts an older SHA-1 signature there (`sha1=…`) is rejected.
   - **Custom header** — if the app lets you set your own headers instead, add one named **`Authorization`** whose value is **`Bearer`** followed by a space and the secret key.
 - Subscribe only to the events that should actually start the routine.
 - Send a unique **`Idempotency-Key`** header for each event and reuse it on retries. That way a retried setup test can never start the routine once the webhook is live. If your app can't send that header, Paperclip treats a signed retry with an identical body as the same event.
 
 Whatever JSON the app sends is attached to the task the routine creates, inside a clearly marked data block that tells the agent to read it as data, not as instructions. Very large payloads are trimmed in the task description (the full payload is still kept on the routine run).
 
-> Webhooks created before this shared setup used Bearer-only authentication. They keep working unchanged, and for those the webhook dialog still shows the ready-to-paste **Authorization header value**.
+> On a webhook that uses Bearer-only authentication, the key the dialog shows you is a ready-to-paste **Authorization header value**.
 
 ### Example: Fireflies meeting summaries
 
@@ -339,7 +339,7 @@ A common use of the generic path is kicking off a routine whenever a meeting sum
 1. Give the routine's agent access to your Fireflies connection (see [Fireflies](../../connectors/fireflies.md)) — the webhook only tells the agent *which* meeting is ready; the agent reads the meeting through that connection.
 2. Add a webhook trigger and choose **Another app or script**.
 3. In Fireflies' Webhooks V2 settings, paste the **Webhook URL**, and paste Paperclip's **Secret key** into Fireflies' **Signing Secret** field. That's the routine's own key, not your Fireflies API key.
-4. Subscribe only to the `meeting.summarized` event (**Meeting Summarized** in Fireflies), save, then send a test event and finish setup as usual (see [Finishing setup to enable the webhook](#finishing-setup-to-enable-the-webhook)).
+4. Subscribe only to the `meeting.summarized` event, save, then send a test event and finish setup as usual (see [Finishing setup to enable the webhook](#finishing-setup-to-enable-the-webhook)).
 
 Fireflies needs to reach the URL over the public internet, so the reachability notes below apply.
 
@@ -424,7 +424,7 @@ Each test start is recorded in the routine's [audit log](#version-history-and-au
 
 Under the hood, each webhook trigger carries a **signing mode** that decides how Paperclip authenticates an inbound call, plus — for the timestamped mode — a **replay window**:
 
-- **Signing mode** — `app_webhook`, `bearer`, `hmac_sha256`, `github_hmac`, or `none`. `app_webhook` is what **Another app or script** creates: it accepts either a Bearer token or an HMAC-SHA256 body signature. `github_hmac` is what **GitHub** creates, and `bearer` is the older Bearer-only mode. The webhook dialog only creates those first two; to pick another mode, use the [API](../../reference/api/routines.md#update-trigger). The dialog's setup steps follow whichever mode the webhook has.
+- **Signing mode** — `app_webhook`, `bearer`, `hmac_sha256`, `github_hmac`, `fireflies_hmac`, or `none`. `app_webhook` is what **Another app or script** creates: it accepts either a Bearer token or an HMAC-SHA256 body signature. `github_hmac` is what **GitHub** creates, and `bearer` is the older Bearer-only mode. The webhook dialog only creates those first two; to pick another mode, use the [API](../../reference/api/routines.md#update-trigger). The dialog's setup steps follow whichever mode the webhook has.
 
   Only you and other board users can pick `none`. When an agent sets up a webhook for you, it has to use an authenticated mode such as `bearer` (the default) or `hmac_sha256`. If the app sending events can't authenticate its requests, Paperclip tells the agent to ask a person to choose the unauthenticated option.
 - **Replay window (seconds)** — how far back a signed request's timestamp may be, used only by the timestamped `hmac_sha256` mode. It defaults to 300 seconds and doesn't apply to the other modes, which don't carry a timestamp.
@@ -445,7 +445,7 @@ Routines can accept **variables**: named inputs that you reference inside the ti
 
 ### Defining variables
 
-Variables are detected automatically. Any `{{name}}` placeholder in the title or instructions becomes a tracked variable, and a **Variables** table appears below the instructions in the New routine and Edit dialogs, one row per variable under **Name**, **Type**, **Default**, and **Required**. For each detected variable you can set:
+Variables are detected automatically. Any `{{name}}` placeholder in the title or instructions, other than the built-in `{{date}}` and `{{timestamp}}`, becomes a tracked variable, and a **Variables** table appears below the instructions in the New routine and Edit dialogs, one row per variable under **Name**, **Type**, **Default**, and **Required**. For each detected variable you can set:
 
 - **Type** — `text`, `textarea`, `number`, `boolean`, `select`, or `date`.
 - **Default** — the baseline used when nothing else is provided.
@@ -456,11 +456,11 @@ A variable can also carry a **label**, a friendly name shown on the run-now dial
 
 The `date` type renders a date picker in the run-now dialog. Use it when a routine's prompt needs to reference a specific date — for example `{{reportDate}}` — so you can pick the date each time without editing the routine body.
 
-Editing a placeholder in the title or body keeps the table in sync — renaming `{{name}}` to `{{customer}}` renames the variable, and removing the last reference removes it.
+Editing a placeholder in the title or body keeps the table in sync — renaming `{{name}}` to `{{customer}}` replaces the variable with a new one at default settings, and removing the last reference removes it.
 
 ### Using variables at run time
 
-When a trigger fires, the current default values are substituted in and the task is created. The run-now dialog — reachable from a row's **Run now** button or `⋯` menu on the list, **Run now** at the top of the routine page, or an API call — gives you a chance to override any variable for a single run without touching the routine definition. It also lets you override the assignee and project just for that run.
+When a trigger fires, the current default values are substituted in and the task is created. The run-now dialog — reachable from a row's **Run now** button or `⋯` menu on the list, or **Run now** at the top of the routine page — gives you a chance to override any variable for a single run without touching the routine definition. It also lets you override the assignee and project just for that run.
 
 Variables flow through to the execution issue by way of simple Mustache-style interpolation on both the title and description. The original placeholder syntax is preserved in the routine, so if you clear your overrides the routine keeps working with its defaults.
 

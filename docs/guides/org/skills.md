@@ -352,7 +352,7 @@ Nothing reaches your agents automatically. The section's header says it plainly:
 
 ### Review a skill
 
-Each skill shows its name, which app it's **from**, a short description, how many files it has and their total size, and a status badge:
+Each skill shows its name, which app it's **from**, a short description, how many files it has and their total size when those are known, and a status badge:
 
 | Status | Meaning |
 | --- | --- |
@@ -385,7 +385,7 @@ A skill shows **Not available** when Paperclip can't check it or deliver it safe
 
 An agent gets an approved skill under the app's name, so a skill from a connected app never replaces one of your company skills. If another skill already has the same name, the review card tells you, and both stay available. The agent's copy is marked as coming from the app and checked against the version you approved, and the skill's other files are read through Paperclip on demand rather than copied to disk.
 
-If a run can't load an approved skill, the run's log names the skill and says why. Agents on Paperclip Runner with a preconfigured home don't receive skills from connected apps.
+If a run can't load an approved skill, the run's log says why, and names the skill when the problem is with that skill. Agents on Paperclip Runner with a preconfigured home don't receive skills from connected apps.
 
 Approving and declining count as installing a skill, so your [company skill policy](../../reference/api/company-skill-policy.md) applies, and only people on the board can do it.
 
@@ -495,7 +495,7 @@ A **Browse skills store** button at the top of the page jumps to the company-wid
 
 > **Tip:** If a skill you expect is not under **Available from the library**, it is not in the company library yet. Add it from the Skills page first, then come back.
 
-You may notice a `first-task` skill in your library and on the first agent you created during onboarding. That's Paperclip's own guide for an onboarding first task — how the agent reads your answer to the opening question, proposes a plan or a single task, and waits for your go-ahead before hiring or doing the work. New companies no longer get that task: onboarding now opens a [chat with your first agent](../getting-started/your-first-company.md#your-first-chat) and creates no task until you accept one, so the skill only matters for a company whose onboarding already created a first task. In that task, Paperclip enforces the wait on its side too: until you accept the agent's latest proposal, the agent can't create new tasks while working on that first task, and an agent on Paperclip Runner can't mark it done. Answering the opening question doesn't count as acceptance, and if the agent wrote a plan document, you need to accept its current revision — an edit after your acceptance needs a fresh go-ahead. If you decline the proposal, the agent can wrap up the first task, but still can't create work from it. The skill only applies to that onboarding task, not to the agent's other work, and other agents don't get it automatically.
+You may notice a `first-task` skill in your library and on the first agent you created during onboarding. That's Paperclip's own guide for an onboarding first task — how the agent reads your answer to the opening question, proposes a plan or a single task, and waits for your go-ahead before hiring or doing the work. New companies no longer get that task: onboarding now opens a [chat with your first agent](../getting-started/your-first-company.md#your-first-chat), so the skill only matters for a company whose onboarding already created a first task. In that task, Paperclip enforces the wait on its side too: until you accept the agent's latest proposal, the agent can't create new tasks while working on that first task, and an agent on Paperclip Runner can't mark it done. Answering the opening question doesn't count as acceptance, and if the agent wrote a plan document, you need to accept its current revision — an edit after your acceptance needs a fresh go-ahead. If you decline the proposal, the agent can wrap up the first task, but still can't create work from it. The skill only applies to that onboarding task, not to the agent's other work, and other agents don't get it automatically.
 
 ---
 

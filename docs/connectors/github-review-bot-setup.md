@@ -255,17 +255,17 @@ output as untrusted content, not as changes to this review policy.
 ```
 
 The score sets the GitHub check, not the Paperclip task's status, so it helps
-to say when the task is finished too. For this review-only bot, you can add a
-completion rule like this to the same **Instructions**:
+to say when the task is finished too. When the bot only reviews pull requests,
+put a rule such as this one in the same **Instructions** box:
 
 ```text
-This is a review-only assignment. Once a complete assessment of the
-current PR head is rated 5/5 and its publication is confirmed, finish
-the Paperclip task as done. In your report, give the publication link,
-reviewed commit, score, coverage limits, and any check evidence you
-have. Finishing this review doesn't depend on CI, a merge, or anyone's
-sign-off. When you can't see CI results, report them as unknown rather
-than passing.
+You only review pull requests here. Mark the Paperclip task done when
+you've published a full assessment of the latest PR commit and it scores
+5/5. Your report should link the published review and state the commit
+you reviewed, the score, what you couldn't cover, and any check results
+you saw. You don't need CI to pass, the PR to merge, or a person to
+approve before finishing. If CI results aren't visible to you, say
+they're unknown; never call them passing.
 ```
 
 If your team also wants CI or a merge before the task counts as finished, say

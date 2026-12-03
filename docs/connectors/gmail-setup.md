@@ -46,7 +46,7 @@ This is the decision that matters, and it is fixed for the life of the connectio
 | **Read & create drafts** | `gmail.readonly`, `gmail.compose` | An agent should leave a draft for a person to review and send. |
 | **Read & archive** | `gmail.readonly`, `gmail.modify` | An agent should clear processed threads out of the inbox. Archiving removes only the Inbox label; nothing is deleted. |
 
-No group makes sending reachable. Setup starts on **Read & create drafts**. If agents only need to read, switch to **Read only** while you connect (step 4) — it is the safer choice unless you have a concrete reason for drafts. **Read & archive** is opt-in; you only get it by choosing it, and it needs your own OAuth app, because Paperclip's own Google app doesn't cover `gmail.modify`. Add `gmail.modify` alongside `gmail.readonly` under **Data Access** — see [Set up your own Google OAuth app](google-setup.md).
+No group makes sending reachable. Setup starts on **Read & create drafts** when Paperclip-managed sign-in is offered. If agents only need to read, switch to **Read only** while you connect (step 4) — it is the safer choice unless you have a concrete reason for drafts. **Read & archive** is opt-in; you only get it by choosing it, and it needs your own OAuth app, because Paperclip's own Google app doesn't cover `gmail.modify`. Add `gmail.modify` alongside `gmail.readonly` — see [Set up your own Google OAuth app](google-setup.md).
 
 Even though `gmail.modify` allows more at Google's end, an archive connection can only remove the Inbox label. Trashing, marking spam, and other label changes stay unavailable — see [Gmail](gmail.md#how-archiving-stays-narrow).
 
@@ -63,7 +63,7 @@ Setup is one screen. Paperclip fills in a default for who the connection belongs
    - Under **Which agents can use this connection**, choose **Just agents I pick** and name them. A mailbox is not something to hand to every agent by default.
    - Under **What should Paperclip be able to do?**, pick the capability group from step 3.
 4. Choose the setup path:
-   - Paperclip's managed Google client. Offered only when the instance is enrolled with Paperclip Cloud and Cloud advertises the Gmail profile. Setup uses it by default when it is offered.
+   - Paperclip's managed Google client. Offered only for **Read only** and **Read & create drafts**, and only when the instance is enrolled with Paperclip Cloud and Cloud advertises the Gmail profile. Setup uses it by default when it is offered.
    - **Use your own Google OAuth app** — select it to supply the client ID and secret from step 2. **Use Paperclip instead** switches back.
 5. Complete Google's consent screen with the registered Workspace account.
 

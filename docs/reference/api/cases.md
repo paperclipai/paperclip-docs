@@ -158,7 +158,7 @@ Request body:
 | `projectId` | no | Must belong to the company, or `null`. |
 | `parentCaseId` | no | Must belong to the company, or `null`. |
 
-Unknown fields are rejected. This route doesn't start a workflow or set a primary task — use [Start a handoff](#start-a-handoff) for that. When the upsert updates an existing case that has a primary task, a `status` change follows the same closing rule as [Update a Case](#update-a-case): agents close it with a done handoff, not here. A `projectId` that doesn't belong to the company, or a `parentCaseId` that doesn't (or that points at the case itself), comes back as `422 Unprocessable Entity` — for example `{ "error": "Project does not belong to company" }` or `{ "error": "A case cannot be its own parent" }`.
+Unknown fields are rejected. This route doesn't start a workflow or set a primary task — use [Start a handoff](#start-a-handoff) for that. When the upsert updates an existing case that has a primary task, a `status` change follows the same closing rule as [Update a Case](#update-a-case): agents close it with a done handoff, not here. A `projectId` that doesn't belong to the company comes back as `422 Unprocessable Entity` — for example `{ "error": "Project does not belong to company" }`.
 
 ### Example
 

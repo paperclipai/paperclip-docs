@@ -53,10 +53,10 @@ You can narrow the list with these optional query parameters:
 | `status` | Routines with this status, such as `active`. |
 | `assigneeAgentId` | Routines this agent runs. |
 | `responsibleUserId` | Routines this person is responsible for. |
-| `responsibilityId` | Routines filed under this responsibility, directly or through their project. |
-| `unfiled=true` | Routines filed under no proposed or active responsibility, directly or through their project. |
+| `responsibilityId` | Routines linked to this responsibility, or whose project is linked to it. |
+| `unfiled=true` | Routines with no link to a proposed or active responsibility, either on the routine itself or on its project. |
 
-`responsibilityId` and `unfiled` read filed work, which is part of the experimental [Areas & Responsibilities](../../experimental/responsibilities.md) dashboard. While that setting is off, they return `404` with code `responsibilities_disabled`.
+`responsibilityId` and `unfiled` depend on the experimental [Areas & Responsibilities](../../experimental/responsibilities.md) setting. While that setting is off, they return `404` with code `responsibilities_disabled`.
 
 Each list item includes:
 
@@ -300,11 +300,11 @@ Send `schedule` to change when the routine runs in the same update and revision 
 { "schedule": { "cronExpression": "0 9 * * 1", "timezone": "Europe/Berlin" }, "baseRevisionId": "<latest-revision-id>" }
 ```
 
-The routine ends up with one enabled schedule trigger at that time; any other schedule triggers are turned off, and webhook and other triggers are left alone. `"schedule": null` turns every schedule off. Without a `timezone`, the routine keeps its current schedule's zone, or else uses the responsible person's saved time zone. If it has neither, the request fails with `422` (`Name a time zone for this schedule: the routine has no schedule yet and its person has no time zone saved`).
+Paperclip updates one of the routine's schedule triggers (or adds one if it has none) to this time and turns it on, and turns off its other schedule triggers; triggers of other kinds don't change. Send `"schedule": null` to disable all of the routine's schedule triggers. If you leave out `timezone`, Paperclip takes it from the routine's existing schedule trigger; if there is none, from the time zone saved in the responsible person's preferences. If it has neither, the request fails with `422` (`Name a time zone for this schedule: the routine has no schedule yet and its person has no time zone saved`).
 
 ### Variables a plugin environment sets itself
 
-Some plugin environments set certain environment variables on their own tasks; their driver lists them as `protectedEnvironmentKeys`. If a routine's `env` contains one of those, create and update still save it. The response then adds a `configurationWarnings` array with one entry per such variable: `code` is `protected_environment_variable`, `field` is the variable's path (such as `env.KEY`), and `message` names the environments that set it. Runs in those environments may see the platform's value instead of yours. In the app, you see the same message when you save the routine.
+Some plugin environments set certain environment variables on their own tasks; their driver lists them as `protectedEnvironmentKeys`. If a routine's `env` contains one of those, create and update still save it. The response then adds a `configurationWarnings` array with one entry per such variable: `code` is `protected_environment_variable`, `field` is the variable's path (such as `env.KEY`), and `message` names the environments that set it. Runs in those environments may see the platform's value instead of yours. In the app, you see the same message when you save changes to an existing routine.
 
 ### Change the responsible user
 
@@ -451,7 +451,7 @@ API triggers do not create a public URL. They exist so the routine can be fired 
 }
 ```
 
-A `heartbeat` trigger is a standing check. It never starts a run of its own: the routine's agent carries out the routine's instructions each time its heartbeat timer wakes it. It's part of the experimental [Areas & Responsibilities dashboard](../../experimental/responsibilities.md), so while the `enableResponsibilities` setting is off, creating one fails with `422` (`Standing checks are not enabled`, code `standing_checks_not_enabled`). See [Automation and standing checks](responsibilities.md#automation-and-standing-checks) for how an agent reports what it found.
+A `heartbeat` trigger is a standing check. Paperclip doesn't start a run for it; instead, whenever the routine's agent wakes on its heartbeat timer without a task, that wake's prompt includes the routine's instructions to carry out. It's part of the experimental [Areas & Responsibilities dashboard](../../experimental/responsibilities.md), so while the `enableResponsibilities` setting is off, creating one fails with `422` (`Standing checks are not enabled`, code `standing_checks_not_enabled`). See [Automation and standing checks](responsibilities.md#automation-and-standing-checks) for how an agent reports what it found.
 
 ---
 
@@ -564,7 +564,7 @@ Only some triggers can go back into test mode:
 | The webhook is disabled | `409` — *Turn the webhook on before testing it* |
 | The routine is archived | `409` — *This routine is archived* |
 
-Send `{ "setupPending": false }` to go live again. Paperclip puts the last real delivery back as `lastWebhookDelivery` (from the test delivery's `previous`), so a stale test result doesn't linger. Events received while testing aren't replayed. Starting a test is logged as `routine.trigger_test_started`; finishing it is logged as `routine.trigger_setup_finished`.
+Send `{ "setupPending": false }` to go live again. If the last delivery was a test, Paperclip sets `lastWebhookDelivery` to that test delivery's `previous` value (the last real delivery, or `null`). Events received while testing aren't replayed. Starting a test is logged as `routine.trigger_test_started`; finishing it is logged as `routine.trigger_setup_finished`.
 
 ---
 
@@ -907,7 +907,7 @@ A run skipped by the concurrency policy carries no `failureReason` — it record
 
 The list view also shows the current active issue for a routine when one exists.
 
-In the UI, **History** on the routine page lists the execution issues the routine created, newest first, 20 at a time — the same tasks you get from `GET /api/companies/{companyId}/issues?originKind=routine_execution&originId={routineId}`. Runs that never created an issue, such as skipped ticks, appear only in this endpoint. The page just counts runs that were folded into a task that was still in progress.
+In the UI, **History** on the routine page lists the execution issues the routine created, newest first, 20 at a time — the same tasks you get from `GET /api/companies/{companyId}/issues?originKind=routine_execution&originId={routineId}`. Runs that never created an issue, such as skipped ticks, appear in this endpoint. The page just counts runs that were folded into a task that was still in progress.
 
 ---
 

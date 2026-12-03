@@ -6,7 +6,7 @@ seo_description: Let agents search Circleback meetings, transcripts, and action 
 
 # Circleback
 
-Circleback records your meetings and turns them into notes, transcripts, and action items. Connect it and your agents can search that history: find the meeting where a decision was made, pull the action items assigned to someone, or check what is on the calendar next week. They can also tidy things up, such as updating action items, tags, folders, and meeting notes.
+Circleback keeps your meeting notes, transcripts, and action items. Connect it and your agents can search that history: find the meeting where a decision was made, pull the action items assigned to someone, or check what is on the calendar next week. They can also tidy things up, such as updating action items, tags, folders, and meeting notes.
 
 Circleback can also draw its results as cards in the task chat. When an agent shows you meetings, you see them laid out the way Circleback presents them, right under the agent's reply. See [Meetings as cards in task chat](#meetings-as-cards-in-task-chat).
 
@@ -20,7 +20,7 @@ There is no API key option. Browser sign-in is the only way to connect.
 ## Connect Circleback
 
 1. Open **Connectors** and select **Circleback**.
-2. Read the sign-in screen. It repeats what the connection can see and the warning about share and delete actions, because you won't see a separate access step for this connector.
+2. Read the sign-in screen. It shows what the connection can see and the warning about share and delete actions.
 3. Check the access line above the main button. It says who the connection belongs to and which agents can use it. To pick a different identity or narrow the agents, select **Change**.
 4. Select **Continue to Circleback** and approve access in Circleback.
 
@@ -32,16 +32,16 @@ This connection can read and write. Write actions start switched on, and Papercl
 
 Two kinds of action deserve a closer look before agents run on their own:
 
-- **Sharing.** Circleback's share actions, such as `ShareMeeting` and `ShareFolder`, can share meetings and folders with other people or with anyone who has the link. Paperclip treats them as writes.
+- **Sharing.** Circleback's share actions can share meetings and folders with other people or with anyone who has the link. Paperclip treats them as writes.
 - **Deleting.** `DeleteActionItem`, `DeleteTag`, and `DeleteFolder` are destructive, and a delete can't be undone.
 
-Set share and delete actions to **Ask first** on the **Permissions** tab. Searching and reading meetings, transcripts, action items, calendar events, and emails can stay **Allowed**. Circleback adds tools to its server over time. Paperclip treats a tool it hasn't reviewed as a write, so check the action list again when Circleback adds tools. See [Set action permissions](action-permissions.md).
+Set share and delete actions to **Ask first** on the **Permissions** tab. Searching and reading meetings, transcripts, action items, calendar events, and emails can stay **Allowed**. Paperclip treats a tool it hasn't reviewed as a write, so check the action list again when Circleback adds tools. See [Set action permissions](action-permissions.md).
 
 Meeting transcripts and connected email often hold confidential material. Only give this connection to agents whose work needs it.
 
 ## Meetings as cards in task chat
 
-Some Circleback tools return a card instead of plain text: `DisplayMeetings`, `DisplayActionItems`, and `DisplayCalendarEvents`. When an agent calls one of them during a task, the card appears with the agent's reply in the task chat, under a small heading such as **Widget from Circleback** and the tool's name, for example **Display meetings**.
+Some Circleback tools come with a card as well as their result. When an agent calls one of them during a task, the card appears with the agent's reply in the task chat, under a small heading such as **Widget from Circleback** and the tool's name, for example **Display meetings**.
 
 What to expect:
 
@@ -71,14 +71,14 @@ Compare the result with Circleback. If the agent shows the meetings as cards, th
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| Sign-in fails or returns an error | Paperclip's callback address isn't HTTPS or a local loopback address | Open Paperclip over HTTPS (or local loopback), then sign in again. |
+| Sign-in fails with *"This provider requires an HTTPS or loopback origin"* | Paperclip's callback address isn't HTTPS or a local loopback address | Make Paperclip's configured public URL an HTTPS address, or open Paperclip over HTTPS (or local loopback) when none is set, then sign in again. |
 | A meeting is missing | The signed-in Circleback user can't see it | Connect with an account that can see that meeting. |
 | The agent answered in text, but no card appeared | The agent used a search or read tool, not a display tool | Ask the agent to show the results, or check the task's activity for the tool it called. |
 | A card's button says the action needs approval | The action is set to **Ask first** | Answer the review request. See [Answer a connector review request](review-requests.md). |
 | An agent shared something you didn't expect | A share action was **Allowed** | Set share actions to **Ask first** or **Off**, and remove the share in Circleback. |
 | **Needs attention** | The grant was revoked or expired | Select **Reconnect**. |
 
-Limitations: one Circleback user per connection, and browser sign-in is the only method. The available actions are whatever Circleback's hosted server publishes.
+Limitations: browser sign-in is the only method. The available actions are whatever Circleback's hosted server publishes.
 
 ## Related guides
 

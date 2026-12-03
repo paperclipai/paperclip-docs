@@ -6,7 +6,7 @@ seo_description: Let Paperclip discover the vaults you already use by region, na
 
 # Connect an AWS Secrets Manager vault
 
-Wire AWS Secrets Manager into Paperclip's Secrets page so it can discover the vaults you already use — region, namespace, name prefix — instead of asking you to copy ARNs by hand. By the end of this guide you have a saved vault that agents can rotate against, with the inputs prefilled from your live AWS account.
+Wire AWS Secrets Manager into Paperclip's Secrets page so it can discover the vaults you already use — region, namespace, name prefix — instead of asking you to copy ARNs by hand. By the end of this guide you have a saved vault, with the inputs prefilled from your live AWS account.
 
 If you only need the conceptual model — strict mode, the local encrypted provider, environment overrides — read [Secrets](../reference/deploy/secrets.md) first. This page is the operator setup walkthrough.
 
@@ -41,7 +41,7 @@ The **Connect AWS Secrets Manager** dialog opens. It reminds you that Paperclip 
 3. Optionally click **Naming and tags** to fill **Namespace** and **Secret name prefix**, if you already know the slash-separated path you organize secrets under. The same section holds **KMS key id**, **Owner tag**, and **Environment tag**. You can leave all of them empty and let the check suggest values.
 4. Click **Check AWS**.
 
-Paperclip calls `POST /companies/{companyId}/secret-provider-configs/discovery/preview` with the draft fields and shows the result inline. While the request is in flight the button shows a spinner and a *Checking AWS* line appears under it. The metadata scan can take a few seconds on large accounts.
+Paperclip calls `POST /companies/{companyId}/secret-provider-configs/discovery/preview` with the draft fields and shows the result inline. While the request is in flight the button shows a spinner and a *Checking AWS* line appears under it.
 
 > **Tip:** If the button is greyed out with *"Enter an AWS region first."* underneath, you forgot to fill the region field.
 
@@ -49,11 +49,11 @@ Paperclip calls `POST /companies/{companyId}/secret-provider-configs/discovery/p
 
 ## 3. Pick a suggestion and prefill the form
 
-When the check returns, the panel shows one of three results:
+When the check returns, the panel can show:
 
 - **Suggestions found.** A line such as *2 candidates from 40 sampled secrets* sits above one row per inferred vault. Each row shows the namespace and name prefix Paperclip detected, a sample count, and the name of the first sampled secret (the *value* is not shown). Click **Use values** on the row that matches the vault you want to register. The region, namespace, secret name prefix, KMS key id, owner tag, and environment tag fill in from that row, the **Naming and tags** section opens so you can review them, and the name is set from the row if you left yours blank.
 - **Nothing to suggest.** You see *"Paperclip reached AWS. There was nothing to suggest, so fill in naming settings yourself if you need them."* That still confirms Paperclip can reach the region. Fill the naming fields yourself if you need them; they're all optional.
-- **Warnings.** Yellow rows surface things like throttling or partial scans. The vault is still safe to save — Paperclip just couldn't sample as much as it wanted. Checking again after a moment usually clears throttling warnings.
+- **Warnings.** Yellow rows surface things like skipped samples, name groups left out of the preview, or missing namespace and tag signals. They don't stop you from saving the vault.
 
 You can check again after editing the fields — for example narrowing by a different namespace — and pick a different row. The form refills on every **Use values** click.
 
@@ -66,7 +66,7 @@ The `provider-vaults-tab.png` screenshot shipped with this release shows the pan
 1. Tick **Use for new AWS Secrets Manager secrets by default**, just under the region, if new AWS-backed secrets should go to this vault when nobody picks one. Existing secrets stay where they are.
 2. Click **Connect vault**.
 
-Paperclip checks the vault as soon as it's saved, so the list shows a result instead of *Not checked yet*. For AWS this check confirms the vault's settings are complete and reads the server's AWS setup. It doesn't call AWS, so it won't catch wrong credentials; the **Check access** step and your first secret do that. A row with a warning icon shows what the check noticed. To run it again, choose **Check connection** from the vault's **…** menu.
+Paperclip checks the vault as soon as it's saved, so the list shows a result instead of *Not checked yet*. For AWS this check confirms the vault's settings are complete and reads the server's AWS setup. It doesn't call AWS, so it won't catch wrong credentials; the **Check access** step and your first secret do that. A warning icon on the row means the check passed with a warning. To run it again, choose **Check connection** from the vault's **…** menu.
 
 To keep a vault's settings without letting Paperclip use it, choose **Disable** from its **…** menu. **Enable** in the same menu turns it back on. GCP Secret Manager and HashiCorp Vault are listed under **Add vault** as **Coming soon** and can't be picked yet.
 
@@ -77,8 +77,8 @@ To keep a vault's settings without letting Paperclip use it, choose **Disable** 
 Now that the vault exists, any secret on this company can use it.
 
 1. Switch back to the **Secrets** tab.
-2. Click an existing AWS-backed secret to open its detail panel, then click **Replace value** (or **Change reference** if the secret is an external reference that can't take a value write — see below). The dialog has a **Stored in** dropdown — pick the vault you just created and Paperclip writes the new version to AWS through it. The dropdown opens on the vault the secret uses now (or the default AWS vault, if it has none) and lists only AWS vaults. Its first option, **Paperclip's default**, uses the server's own AWS settings instead of a saved vault. A vault that is disabled or failed its last check is listed with the reason but can't be selected.
-3. For new secrets, click **New secret**. For a secret the organization provides, the same **Stored in** picker appears in the dialog once there's more than one place a secret can go, and for an AWS vault the dialog shows the path the secret will be created at.
+2. Click an existing AWS-backed secret to open its detail panel, then click **Replace value** (or **Change reference** if the secret is an external reference that can't take a value write — see below). The dialog has a **Stored in** dropdown — pick the vault you just created and Paperclip writes the new version to AWS through it. The dropdown opens on the vault the secret uses now (or, if it has none, a usable AWS vault, preferring the default) and lists only AWS vaults. Its first option, **Paperclip's default**, uses the server's own AWS settings instead of a saved vault. A vault that is disabled or failed its last check is listed with the reason but can't be selected.
+3. For new secrets, click **New secret**. For a secret the organization provides, the same **Stored in** picker appears in the dialog once there's more than one place a secret can go.
 
 Existing secrets that were created before this vault stay on whichever vault they already pointed at. Move them to another AWS vault with **Replace value** the next time you turn the key.
 
@@ -122,7 +122,7 @@ Removing the vault clears the link on every secret stored in it, and those secre
 
 **"AWS discovery needs ListSecrets permission"** — The credentials the server is running under can't list secrets in that region. Confirm the role has `secretsmanager:ListSecrets`, then click **Check AWS** again. If you already know the exact ARN of the secret you want, you can skip the check and link that ARN directly. A different failure shows *"AWS discovery failed"* with the AWS reason. Either way, the panel includes **Safe request/error details** with a **Copy** button for a bug report.
 
-**The check finds nothing to suggest but you know secrets exist** — Either the region is wrong, or every secret in the account already has a name pattern Paperclip couldn't cluster. Fall back to manual entry — open **Naming and tags**, fill namespace and secret name prefix yourself, then save. The check is a convenience, not a requirement.
+**The check finds nothing to suggest but you know secrets exist** — The region may be wrong, or a namespace, prefix, or tag you typed under **Naming and tags** matched no secrets. Fall back to manual entry — open **Naming and tags**, fill namespace and secret name prefix yourself, then save. The check is a convenience, not a requirement.
 
 **"Check AWS" never enables** — The button is gated on a non-empty region. The same rule applies to **Connect vault** — you can't save an AWS vault without a region, and the form tells you *"Enter the AWS region, such as us-east-1."*
 
