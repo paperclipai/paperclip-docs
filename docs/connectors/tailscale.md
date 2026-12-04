@@ -58,7 +58,7 @@ To move an environment off Tailscale, set **Network** back to **Direct connectio
 
 ## How it behaves at run time
 
-Paperclip saves the tailnet connection and Tailscale's stable ID for the machine. At the start of each task, Paperclip asks that tailnet connection for the machine's address rather than using the one saved in the form. Tasks reach the machine only through Paperclip's own tailnet device, never through a Tailscale install on the server.
+Paperclip saves the tailnet connection and Tailscale's stable ID for the machine. At the start of each task, Paperclip asks that tailnet connection for the machine's address rather than using the one saved in the form. Tasks reach the machine only through Paperclip's own tailnet device, never through a Tailscale connection the server itself has.
 
 If the machine can't be reached, the task stops with a clear message instead of trying somewhere else:
 

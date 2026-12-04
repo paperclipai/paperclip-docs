@@ -71,7 +71,7 @@ Paperclip saves your browser's time zone for you, and the chat agent is told it.
 
 When a reply is finished, the conversation simply waits for your next message. An idle chat doesn't count as unfinished work.
 
-Sometimes a turn finishes while something else is holding the task: an approval, an execution stage, a blocker, or a card the turn didn't create. The agent's reply still appears in the conversation, so you can read its answer while the task waits. On a [Paperclip Runner](../reference/adapters/paperclip-runner.md) turn, if Paperclip restarts before the reply is posted, it posts the same reply once it's back up, unless a newer turn has started in the conversation by then. The exception is a turn that ends by asking you a question or asking you to confirm something: that card is the turn's reply.
+Sometimes a turn ends with the task still waiting: on an approval, an execution stage, a blocker, or a card from outside that turn. The agent's reply still appears in the conversation, so you can read its answer while the task waits. On a [Paperclip Runner](../reference/adapters/paperclip-runner.md) turn, if Paperclip restarts before the reply is posted, it posts the same reply once it's back up, unless a newer turn has started in the conversation by then. The exception is a turn that ends by asking you a question or asking you to confirm something: that card is the turn's reply.
 
 ### Who gets the task
 

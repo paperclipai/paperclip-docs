@@ -70,7 +70,7 @@ Select **Reconnect** and sign in again. For a connection that went back to unfin
 
 ### The key stopped working
 
-For an API-key connection, the connection page shows **This app needs reconnecting**, with *"The key stopped working. Paste a new one to get it back online."* when the provider gave no reason. Enter the new key and select **Check & reconnect**. Paperclip saves it and then checks it with the provider. If the check fails, a **Still not working** notice shows the reason. For the connections that work differently, see [Replace an API key](reauthorize-and-disconnect.md#replace-an-api-key).
+For an API-key connection, the connection page shows **This app needs reconnecting**, with *"The key stopped working. Paste a new one to get it back online."* when the provider gave no reason. Enter the new key and select **Check & reconnect**. Paperclip saves it and then checks it with the provider. If the check fails, a **Still not working** notice shows the reason when the check gave one. For the connections that work differently, see [Replace an API key](reauthorize-and-disconnect.md#replace-an-api-key).
 
 ### The credential belongs to someone else
 
@@ -107,7 +107,7 @@ When a sign-in fails, the setup screen tells you why when it can. That works whe
 | *"Slack MCP access is disabled for this app. Ask the Slack app owner to enable Model Context Protocol under Features → Agents & AI Apps, then try again."* | Do what it says. See [Slack as an agent tool](slack.md#slack-as-an-agent-tool). |
 | *"You signed in, but the Paperclip for GitHub app isn’t installed on any account you can use. Install it and choose at least one repository, then try again. An organization owner may need to approve the install."* or *"GitHub access is required. Install Paperclip and grant at least one repository, then try again."* | Select **Install Paperclip on GitHub** or **Manage repositories on GitHub**, then try again. See [Set up GitHub](github-setup.md#3a-managed-path--authorize-and-choose-repositories-in-github). |
 
-If you declined at the provider, the screen says *"Authorization was cancelled or declined. Your saved connection was not changed."*, or *"Authorization was cancelled. You can try again."* on a connection request. Any other failed sign-in still shows a general message, such as *"Authorization did not complete. Try again when you’re ready."*
+If you declined at the provider, the screen says *"Authorization was cancelled or declined. Your saved connection was not changed."*, or *"Authorization was cancelled. You can try again."* on a connection request. Other failed sign-ins show a message for the provider's reason when Paperclip recognizes it, or else a general one, such as *"Authorization did not complete. Try again when you’re ready."*
 
 Provider sign-in opens in its own tab or window. If you close it early, Paperclip usually tells you the sign-in window closed, and you can try again. If your browser blocks it, Paperclip offers a sign-in link instead, usually **Open sign-in in a new tab**, sometimes with a message such as *"Paperclip couldn’t open the sign-in window. Open sign-in in a new tab to continue."* Click the link, or allow pop-ups for your Paperclip address and try again.
 

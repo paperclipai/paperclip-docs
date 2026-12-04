@@ -48,7 +48,7 @@ Want to hand off work right away? A **New task** button sits at the top, above *
 
 Looking for something? Click the search icon beside the organization menu, at the very top of the sidebar. It opens the same quick search as ⌘K (Ctrl+K), covering tasks, agents, and projects.
 
-Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas & Responsibilities dashboard** experiment is on), **Projects**, **Routines**, **Artifacts**, **Agents**, **Skills**, **Connectors**, **Audit**, and **Settings**, plus **Cases** when that experiment is on. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. To take one back off, hover it and click its unpin icon.
+Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas & Responsibilities dashboard** experiment is on), **Projects**, **Routines**, **Artifacts**, **Agents**, **Skills**, **Plugins**, **Audit**, and **Settings**, plus **Cases** when that experiment is on. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. To take one back off, hover it and click its unpin icon.
 
 You can pin agents too, from the chat [contact list](agent-chat.md#opening-a-chat) or the **Agents** list. A pinned agent opens straight into your chat with it. Pages and agents share one list, in the order you pinned them, and you can drag a row by its grip to reorder it (or use the keyboard on the grip). Pins are saved in this browser, for your account, and a pinned agent only shows while its company is selected.
 
@@ -156,9 +156,9 @@ Use the toolbar above the queue to narrow it down:
 
 Inbox remembers your assignee, agent, project, and grouping choices in this browser, for each company, and opens with them next time. A link that names a view still opens that view. Filters you set in **Waiting** reset when you leave it.
 
-An ownerless request has a **Claim** button, and a card's **Close…** menu (**⋯**) offers whichever of transferring, withdrawing, archiving, or snoozing that card supports. See [Claim, hand off, or withdraw a card](../guides/day-to-day/decisions.md#claim-hand-off-or-withdraw-a-card). On a desktop, when a card points at a document, you can open it beside the queue in a side panel tab.
+An ownerless request that an agent posted in a task's thread has a **Claim** button, and a card's **Close…** menu (**⋯**) offers whichever of transferring, withdrawing, archiving, or snoozing that card supports. See [Claim, hand off, or withdraw a card](../guides/day-to-day/decisions.md#claim-hand-off-or-withdraw-a-card). On a desktop, when a card points at a document, you can open it beside the queue in a side panel tab.
 
-Once you answer a card, a short receipt replaces it for a moment before it drops off the queue. When someone else handles a card that was meant for you, a note about it shows under **Updates** in **History**. When your **Assigned to you** queue is empty, with no stale cards, you'll see *"You're caught up."*
+Once you answer a card, a short receipt replaces it for a moment before it drops off the queue. When someone else handles a card that was meant for you, a note about it shows under **Updates** in **History** while your assignee filter is **Assigned to you**. When your **Assigned to you** queue is empty, with no stale cards, you'll see *"You're caught up."*
 
 ### Usage-limit cards
 

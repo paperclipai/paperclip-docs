@@ -10,7 +10,7 @@ Reference for the inventory behind the catalog. If you are looking for a connect
 
 Two separate things get confused here, so they are listed separately. A **withheld** provider has a complete definition that Paperclip still recognizes, but it is deliberately kept out of the customer-facing list. A **provider-gated** one is not offered because the provider itself will not let an independently registered client connect.
 
-> **Note:** Checked against Paperclip **v2026.1202.0**. Catalog visibility can change between releases; recognition is not a promise of availability. Existing connections still need to be verified independently.
+> **Note:** Catalog visibility can change between releases; recognition is not a promise of availability. Existing connections still need to be verified independently.
 
 ## Withheld from the Connectors list
 

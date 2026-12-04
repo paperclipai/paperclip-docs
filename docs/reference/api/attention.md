@@ -361,7 +361,7 @@ POST /api/companies/{companyId}/attention/{sourceKind}/{sourceId}/close
 POST /api/companies/{companyId}/attention/{sourceKind}/{sourceId}/transfer
 ```
 
-When someone else answered or closed an interaction, decision, or approval first, any of them returns `409` with `"Already answered"` and details `{ code: "attention_already_closed", sourceKind, sourceId, status, resolvedByUserId, resolvedByAgentId, resolvedAt }`. The first answer wins.
+When someone else answered or closed an interaction first, any of them returns `409` with `"Already answered"` and details `{ code: "attention_already_closed", sourceKind, sourceId, status, resolvedByUserId, resolvedByAgentId, resolvedAt }`; so does close for a decision or approval. The first answer wins.
 
 ### Claim a card
 
@@ -378,8 +378,8 @@ One route covers the three ways to close a card:
 | `mode` | Effect |
 |---|---|
 | `withdraw` | Ends the request for all viewers as no longer relevant, and doesn't count as approving it. Paperclip uses the source's own withdraw or cancel. Works on `issue_thread_interaction`, `decision`, and `approval` cards other than hire requests. |
-| `archive` | Takes the card out of your own views until its content changes. The source isn't closed, and your teammates keep seeing the card. |
-| `snooze` | Takes the card out of your own views until the `until` time, or sooner if its content changes. Shared deadlines stay as they are. |
+| `archive` | Takes the card out of your own views until its content changes or it's newly addressed to you. The source isn't closed, and your teammates keep seeing the card. |
+| `snooze` | Takes the card out of your own views until the `until` time, or sooner if its content changes or it's newly addressed to you. Shared deadlines stay as they are. |
 
 | Field | Notes |
 |---|---|

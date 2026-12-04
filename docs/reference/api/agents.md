@@ -37,7 +37,7 @@ The agent payload is a normal JSON object. These are the fields you will see mos
 | `adapterType` | Runtime type such as `process`, `http`, `paperclip_runner`, `claude_local`, `codex_local`, `gemini_local`, `opencode_local`, `pi_local`, `hermes_local`, `cursor`, or `openclaw_gateway`. External adapters can also be registered. |
 | `adapterConfig` | Adapter-specific config. Secret references are allowed inside `env`. |
 | `runtimeConfig` | Runtime settings. `heartbeat.enabled` defaults to `false` when you create an agent. |
-| `budgetMonthlyCents` | Monthly budget in cents. Budgets are board-only: see [Who can set a budget](#who-can-set-a-budget). When a board user creates an agent with a value above `0`, the server creates a matching budget policy automatically, except for a `setupId` draft. |
+| `budgetMonthlyCents` | Monthly budget in cents. Budgets are board-only: see [Who can set a budget](#who-can-set-a-budget). When a board user creates an agent with a value above `0`, the server creates a matching budget policy automatically, except for a `setupId` draft or a hire still pending approval. |
 | `status` | Lifecycle state. The shared enum includes `active`, `paused`, `idle`, `running`, `error`, `pending_approval`, and `terminated`. While setup, pause, or resume is in progress the agent reports `paused`; while termination or cleanup is in progress it reports `terminated`. Read `lifecycleState` for the precise step. |
 | `lifecycleState` | Read-only. Where the agent is in its hire-to-termination lifecycle: `pending_approval`, `preparing`, `verifying`, `ready`, `pausing`, `paused`, `resuming`, `terminating`, `cleaning_up`, `terminated`, or `rejected`. Only `ready` admits work; work assigned earlier stays queued. See [Lifecycle Steps and Retry](#lifecycle-steps-and-retry). |
 | `lifecycleError` | Read-only. A fixed, credential-free message naming the step that failed and what to fix, or `null`. |
@@ -1060,7 +1060,7 @@ Important edge cases:
 
 Returns an agent in `error` status to `idle` so it takes work again. This is what **Clear error** on the agent's page does. It needs board access, there's no request body, and the response is the updated agent. The change is logged as `agent.error_cleared`.
 
-The call returns `409 Conflict` when the agent isn't in `error` (`Only agents in error status can have their error cleared`), is terminated, or is still pending approval. It also returns `409` when the agent's reporting chain is broken; repair the chain first.
+The call returns `409 Conflict` when the agent isn't in `error` or its `lifecycleState` isn't `ready` (`Only agents in error status can have their error cleared`), is terminated, or is still pending approval. It also returns `409` when the agent's reporting chain is broken; repair the chain first.
 
 ### Lifecycle Steps and Retry
 
@@ -1326,9 +1326,9 @@ Either way, the agent's current session ID and last error are cleared. The respo
 
 `GET /api/companies/{companyId}/assigned-work-invariant`
 
-An open task assigned to an agent is healthy when a live run is queued or running for it (unless the task is blocked with nothing to wait on), when something will start a run without anyone acting, or when it's waiting on someone else, such as an answer to a question or an approval. A task with none of those is stranded. Paperclip looks for stranded tasks in the background and starts them again on its own. This report lets you see how that's going, for example right after you upgrade or redeploy, when the count should drop back to zero.
+An open task assigned to an agent is healthy when a live run is queued or running for it (unless the task is blocked with nothing to wait on), when Paperclip already has a run lined up for it, or when it's waiting on someone else, such as an answer to a question or an approval. A task with none of those is stranded. Paperclip looks for stranded tasks in the background and starts them again on its own. This report lets you see how that's going, for example right after you upgrade or redeploy, when the count should drop back to zero.
 
-The route is read-only and board-only; agents can't call it. It looks at open tasks (`todo`, `in_progress`, or `blocked`) assigned to an agent, newest-updated first, and leaves any task you don't have permission to read out of both the counts and the sample.
+The route is read-only and board-only; agents can't call it. It looks at open tasks (`todo`, `in_progress`, or `blocked`) assigned to an agent, newest-updated first, and only counts tasks you're allowed to read; the sample is drawn from those same tasks.
 
 The response contains:
 

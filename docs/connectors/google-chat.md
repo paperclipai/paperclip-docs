@@ -87,7 +87,7 @@ If you must confirm sending, post to a space created for the purpose that contai
 | Google refuses before the consent screen | Developer Preview registration is incomplete | Finish registration and retry |
 | Authorization fails on a self-managed client | No Google Chat app is configured in the Cloud project | Configure the Chat app, then retry |
 | **Connect with Paperclip** is not offered | Paperclip's Google app no longer covers Chat's permissions | Use your own Google OAuth app |
-| Reconnecting a saved connection made through Paperclip-managed sign-in is refused with *"Google Chat can no longer be connected through Paperclip with these permissions. Connect Google Workspace, or set up Google Chat with your own Google OAuth app."* | The same limit applies to saved connections when they sign in again | Set Google Chat up with your own Google OAuth app, then remove the old connection |
+| On Paperclip Cloud, reconnecting a saved connection made through Paperclip-managed sign-in is refused with *"Google Chat can no longer be connected through Paperclip with these permissions. Connect Google Workspace, or set up Google Chat with your own Google OAuth app."* | The same limit applies to saved connections when they sign in again | Set Google Chat up with your own Google OAuth app, then remove the old connection |
 | A space is missing from results | The authorizing account is not a member of it | Join the space in Google Chat; no reconnect needed |
 | `send_message` is absent | The connection was made with **Read only** | Make a connection with **Read & send** |
 | People expect to message an agent and get no reply | Google Chat is not a Paperclip conversation channel | Use a supported channel instead |

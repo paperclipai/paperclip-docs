@@ -64,7 +64,7 @@ Use this when the key's row on the agent's **Secrets & variables** page shows a 
 ```
 
 1. Open **Settings → Secrets**.
-2. Find the secret the agent is referencing — if Paperclip suggested the name, it's the env var name in lowercase (`anthropic_api_key`, `openai_api_key`, etc.). Type part of the name into **Search all secrets** if the list is long. A key Paperclip saved for you when you connected a company-shared model account sits under **Managed by Paperclip** at the bottom of the list, in the **Model sign-ins** group, where it's shown as **Model provider key**.
+2. Find the secret the agent is referencing — if you created it with **Store as secret**, Paperclip suggested the env var name in lowercase (`anthropic_api_key`, `openai_api_key`, etc.). Type part of the name into **Search all secrets** if the list is long. A key Paperclip saved for you when you connected a company-shared model account sits under **Managed by Paperclip** at the bottom of the list, in the **Model sign-ins** group, where it's shown as **Model provider key**.
 3. Click the secret to open its detail panel. The **Agents that can use it** section shows which agents receive it.
 4. Click **Replace value**, paste the new key into **New value**, and click **Save new value**. Paperclip stores it as a new version and bumps `latestVersion`; the old value is kept as an earlier version.
 5. Open the agent, choose **Harness / Runtime**, and click **Run test** in the **Test your agent** card to confirm the new value works.

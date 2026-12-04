@@ -128,7 +128,7 @@ To change access on a connection that's working, select **Add account** on the *
 
 ## Remove a connection
 
-When you remove a connection that uses the Paperclip-managed sign-in, or revoke an identity on it whose sign-in nothing else in Paperclip still uses, Paperclip also asks Paperclip Cloud to end Paperclip's access at Google. The removal in Paperclip always goes ahead, even when Google can't be reached, and the confirmation tells you how it went:
+When you remove a connection that uses the Paperclip-managed sign-in, or revoke an identity on it, Paperclip also asks Paperclip Cloud to end Paperclip's access at Google for each sign-in that nothing else in Paperclip still uses. The removal in Paperclip always goes ahead, even when Google can't be reached, and the confirmation tells you how it went:
 
 | You see | What it means |
 | --- | --- |

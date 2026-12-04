@@ -12,7 +12,7 @@ The catalog covers the providers Paperclip has reviewed. For anything else — a
 
 *"Enter the URL for a custom or self-hosted MCP server."*
 
-Select **Connect your own MCP server**, paste the full `http` or `https` address, select **Continue**, and then select **Check link**. By default Paperclip works out what the server needs on its own. The sign-in line under the address reads *"Paperclip asks the server how to sign in."*
+Select **Add** > **MCP server URL**, paste the full `http` or `https` address, select **Continue**, and then select **Check link**. By default Paperclip works out what the server needs on its own. The sign-in line under the address reads *"Paperclip asks the server how to sign in."*
 
 What happens next depends on the server:
 

@@ -8,7 +8,7 @@ seo_description: Every service Paperclip can connect, grouped by what it is for,
 
 A **connector** is a saved connection to an outside service: a Gmail mailbox, a GitHub organization, a Notion workspace, a PostHog project. You set one up once, decide who and what it is for, and Paperclip carries that decision into every run.
 
-> **Note:** These guides cover the connector model in Paperclip **v2026.1202.0**. Available methods depend on your installed version, instance configuration, and provider approval. A catalog listing does not by itself establish that provider sign-in is available.
+> **Note:** Available methods depend on your installed version, instance configuration, and provider approval. A catalog listing does not by itself establish that provider sign-in is available.
 
 > **Warning:** **Google verification pending.** Paperclip has not yet completed Google app verification. You may see an unverified-app warning during authorization. If Google offers an **Advanced** option to continue to Paperclip, you can choose to proceed after reviewing the requested access. This option is not available for every account; Workspace administrator restrictions and other Google access requirements still apply. Contact [support@paperclip.ing](mailto:support@paperclip.ing) if you cannot connect.
 
@@ -93,7 +93,7 @@ Which methods you actually see depends on your instance. **Connect with Papercli
 
 ### What setup looks like
 
-Connecting a catalog app is one screen. Paperclip picks the recommended method for you and asks for what proves who you are: a provider sign-in, a key, or an address. Start from the plugin's page and select **Connect**, or select the **+** on its tile. Hover over the **+** to see what comes next: on a connector you haven't set up yet, it usually reads *Connect*, or *Add key* when you will paste a key. Once you have an account there, it reads *Add account*, or *Add connection* for a chat channel.
+Connecting a catalog app is one screen. Paperclip picks the recommended method for you and asks for what proves who you are: a provider sign-in, a key, or an address. Start from the plugin's page and select **Connect**, or select the **+** on its tile. Hover over the **+** to see what comes next: on a connector you haven't set up yet, it usually reads *Connect*, or *Add key* when you will paste a key. Once you have an account there, it usually reads *Add account*, or *Add connection* for a chat channel.
 
 When an app you haven't connected yet offers only one way to connect, and that way is a provider sign-in with no fields to fill in, the tile's **+** can open the provider's sign-in right away and skip the setup screen. This doesn't apply to Google Workspace, or to GitHub, Railway, and Circleback, whose sign-in screen carries warnings you should read first.
 

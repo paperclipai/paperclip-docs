@@ -46,7 +46,7 @@ If you're new to the API, read the [API Overview](./overview.md) first for the b
 
 ### Creating
 
-For a person, `title` alone is enough: without a bar, the responsibility shows as not measured until you add one. Sending even one metric field means you must send a complete bar: `standard` (the bar as a sentence), `metricName` (what's measured), and every input its template calls for. Other fields: `description`, `areaId` or `areaTitle` (not both; `areaTitle` reuses the area with that title or creates it), `runByAgentId` (the agent that runs the work), `evidence`, `sortOrder`, and, for board callers, `status` and `source`.
+For a person, `title` alone is enough: without a bar, the responsibility shows as not measured until you add one. Sending even one metric field means you must send a complete bar: `standard` (the bar as a sentence), `metricName` (what's measured), and every input its template calls for. Other fields: `description`, `areaId` or `areaTitle` (not both; `areaTitle` reuses the area with that title or creates it), `runByAgentId` (the agent that runs the work), `evidence`, `sortOrder`, and, for board callers and agents acting for a person, `status` and `source`.
 
 The new responsibility is always the caller's own: a board user's, or, for an agent, the person who directed its run. You can't create one for someone else; an `ownerUserId` naming another person returns `404` (`Dashboard item not found`). An `areaId` must be one of the owner's areas (`404`: `Area not found`), and `areaTitle` reuses or creates an area among the owner's. An agent acting for a person creates what that person could: a title is enough, and it's `active` by default. If an agent sends a title that matches one of the owner's live responsibilities, it gets that existing one back with `200` and no duplicate is created.
 
@@ -60,7 +60,7 @@ The new responsibility is always the caller's own: a board user's, or, for an ag
 
 ### Updating
 
-`PATCH` takes the same fields (except `ownerUserId` and `source`, and with `areaId` or `areaTitle`) plus `healthOverride` (`behind`, `at_risk`, `on_track`, or `null` to clear it) and `healthNote`. When you switch `metricKind`, any stored input the new kind's template has no field for is set to `null`. An agent acting for the owner may change every field, as the owner could. Any other agent may only send `metricCurrent` on its own, on an active responsibility it runs or has a task or routine under, and only when its run doesn't work for someone else.
+`PATCH` takes the same fields (except `ownerUserId` and `source`, and with `areaId` or `areaTitle`) plus `healthOverride` (`behind`, `at_risk`, `on_track`, or `null` to clear it) and `healthNote`. When you switch `metricKind`, any stored input the new kind's template has no field for is cleared (a percentage's unit becomes `%`), and so is the reading unless you send `metricCurrent` too. An agent acting for the owner may change every field, as the owner could. Any other agent may only send `metricCurrent` on its own, on an active responsibility it runs or has a task or routine under, and only when its run doesn't work for someone else.
 
 Health is worked out from the bar's reading, not from the work under it. For volume and percentage bars, Paperclip compares the reading with the target (inverted for `at_most`): `on_track` when it meets the target, `at_risk` from 75% of the way there, and `behind` below that. A responsibility with no metric, target, or reading yet is `not_measured`.
 
@@ -94,7 +94,7 @@ When an instance upgrades to per-person areas, Paperclip gives each existing are
 
 ## Agents acting for a person
 
-An agent's run can work for a person. When that person **directed** the run, the agent acts for them: the run is their own chat or a task they made, or their message woke it. Nothing else counts: if the run is tied to the person any other way, the agent gets none of their rights.
+An agent's run can work for a person. When that person **directed** the run, the agent acts for them: the run is their own chat or a task they made, or their message woke it. Nothing else counts: if the run is tied to the person any other way, the agent can't manage their dashboard.
 
 An agent acting for a person may manage that person's dashboard: their responsibilities and their areas. It can't manage anyone else's, even when that person is a company owner or admin. An agent whose run no person directed can't read or change any dashboard (`403`: `A personal dashboard requires a user or a run directed by that user`); it can still report readings and status, as described in [Who can call what](#who-can-call-what).
 
@@ -108,7 +108,7 @@ Before it deletes a responsibility or an area, an agent posts a `request_confirm
 
 ## Dashboard conversations and versions
 
-A person builds and edits their dashboard in a conversation with an agent. Each change set they apply becomes a saved version they can roll back to. Only the 30 most recent versions per person are kept; saving a new one deletes any beyond that.
+A person builds and edits their dashboard in a conversation with an agent. Each change set they apply that changes the dashboard becomes a saved version they can roll back to. Only the 30 most recent versions per person are kept; saving a new one deletes any beyond that.
 
 | Method | Path | What it does |
 |---|---|---|

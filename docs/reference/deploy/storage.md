@@ -162,7 +162,7 @@ What's protected, and what isn't:
 
 - **Saved copies are.** Older copies are kept for seven days after they're replaced, unless a run or restore still needs them.
 - **Edits since the last save aren't.** They only exist in the live sandbox. If it's lost, those changes go with it. There's no periodic backup in between.
-- **Links that leave the workspace aren't.** A saved copy keeps a symbolic link only when it points somewhere inside the workspace. A link with an absolute target, or one that leads out of the workspace, is left out while the rest of the workspace still saves, so that link is missing after a restore.
+- **Links that leave the workspace aren't.** A saved copy keeps a symbolic link only when it points somewhere inside the workspace. If a link's target is an absolute path, or a relative path whose `..` climbs above the workspace, Paperclip skips that link and saves everything else, so a restore won't bring it back.
 - **Disaster recovery needs all three pieces.** A database backup holds the record of each saved copy, not the files or the key. To restore, you need the database, the bucket, and the original master key.
 
 **Closing a remote workspace** needs a clean saved copy and no agent writing to it. Closing frees the sandbox and keeps the saved copy, so reopening the task restores from it. Custom cleanup or teardown commands, and manual workspace commands, jobs, and services, are refused for remote workspaces. Run that work through an agent task instead.
