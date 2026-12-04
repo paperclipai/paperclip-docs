@@ -312,7 +312,7 @@ Rules:
 - Only approvals in `pending` or `revision_requested` can be withdrawn. One that's already resolved returns `409` with `Already answered`.
 - A `hire_agent` approval can't be withdrawn. You get `422` with `Reject this hire request instead of withdrawing it.` (code `approval_cancel_unsupported`). Reject it instead.
 
-The **Close…** menu on a card in **Inbox** uses the same withdrawal. See [Claim, close, or transfer a card](attention.md#claim-close-or-transfer-a-card).
+See [Claim, close, or transfer a card](attention.md#claim-close-or-transfer-a-card).
 
 ---
 

@@ -80,7 +80,7 @@ When you chat with an agent about what you're responsible for, or ask it to map 
 | `get_responsibility` | One responsibility in full: what's filed under it, its skills, and its latest status report. |
 | `find_responsibilities_for` | Where a project, task (such as `PAP-12`), routine, or skill is filed. |
 
-The agent reads the responsibilities of the person who directed its run: your own chat, a task you made, or a run your message woke. In other runs, such as a routine's task or a task someone else made for you, it can't read anyone's dashboard. When you have no responsibilities, active or proposed, `list_responsibilities` tells it to ask you what you're responsible for before proposing any.
+The agent reads the responsibilities of the person who directed its run: your own chat, a task you made, or a run your message woke. In other runs, such as a routine's task or a task someone else made for you, it can't read anyone's dashboard. When you have no responsibilities, active or proposed, `list_responsibilities` tells it to ask you what you're responsible for before proposing any (unless it also asked for the ones you've let go and you have some).
 
 While this setting is off, the tools are hidden and the agent is told the feature is off. It tells you that rather than saying you have no responsibilities.
 
