@@ -1953,7 +1953,7 @@ A local Paperclip Runner run can be cut off by a server restart after Paperclip 
 
 Once you've checked that no agent is still working on the task, use this route to say so. Any Retry that was waiting on this run is sent to the agent again straight away, unless something else still holds it.
 
-The caller rules match [Confirm the previous server stopped](#confirm-the-previous-server-stopped): a board user with the `runtime:confirm_owner_stop` action who can read the task.
+The caller rules match [Confirm the previous server stopped](#confirm-the-previous-server-stopped).
 
 Request body, with no other fields accepted:
 
