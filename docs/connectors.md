@@ -93,7 +93,7 @@ Which methods you actually see depends on your instance. **Connect with Papercli
 
 ### What setup looks like
 
-Connecting a catalog app is one screen. Paperclip picks the recommended method for you and asks only for what proves who you are: a provider sign-in, a key, or an address. Start from the plugin's page and select **Connect**, or select the **+** on its tile. Hover over the **+** to see what comes next: *Add key* means you will paste a key, and *Connect* covers everything else.
+Connecting a catalog app is one screen. Paperclip picks the recommended method for you and asks for what proves who you are: a provider sign-in, a key, or an address. Start from the plugin's page and select **Connect**, or select the **+** on its tile. Hover over the **+** to see what comes next: on a connector you haven't set up yet, it usually reads *Connect*, or *Add key* when you will paste a key. Once you have an account there, it reads *Add account*, or *Add connection* for a chat channel.
 
 When an app you haven't connected yet offers only one way to connect, and that way is a provider sign-in with no fields to fill in, the tile's **+** can open the provider's sign-in right away and skip the setup screen. This doesn't apply to Google Workspace, or to GitHub, Railway, and Circleback, whose sign-in screen carries warnings you should read first.
 

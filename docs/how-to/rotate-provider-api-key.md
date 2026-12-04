@@ -37,7 +37,7 @@ Use this when the key was pasted directly into the agent's environment variables
 
 Your agent's next run picks up the new value. No restart needed.
 
-> **Tip:** When a value looks like a credential, the row offers **Store as secret**. Click it, name the secret, and click **Store & bind** to move the key into the secret store and bind the row to it in one step, so your next rotation can use Path B.
+> **Tip:** When a value looks like a credential, the row offers **Store as secret**. Click it, name the secret, click **Store & bind** to move the key into the secret store and point the row at it, and then click **Save changes**, so your next rotation can use Path B.
 >
 > If a secret with that name already exists, the popover tells you so and offers choices instead of a dead end. **Use existing secret** binds the row to that secret as it is. **Save as new version** saves your new key as the secret's next version and binds the row to it, which rotates the secret in the same step. It only appears when the existing secret is active and stored in Paperclip, not referenced from an external store. Or type a different name and click **Store & bind**.
 
@@ -64,7 +64,7 @@ Use this when the key's row on the agent's **Secrets & variables** page shows a 
 ```
 
 1. Open **Settings → Secrets**.
-2. Find the secret the agent is referencing — it's usually named after the provider (`anthropic-key`, `openai-key`, etc.). Type part of the name into **Search all secrets** if the list is long. A key Paperclip saved for you when you connected a model account sits under **Managed by Paperclip** at the bottom of the list, in the **Model sign-ins** group, where it's shown as **Model provider key**.
+2. Find the secret the agent is referencing — if Paperclip suggested the name, it's the env var name in lowercase (`anthropic_api_key`, `openai_api_key`, etc.). Type part of the name into **Search all secrets** if the list is long. A key Paperclip saved for you when you connected a company-shared model account sits under **Managed by Paperclip** at the bottom of the list, in the **Model sign-ins** group, where it's shown as **Model provider key**.
 3. Click the secret to open its detail panel. The **Agents that can use it** section shows which agents receive it.
 4. Click **Replace value**, paste the new key into **New value**, and click **Save new value**. Paperclip stores it as a new version and bumps `latestVersion`; the old value is kept as an earlier version.
 5. Open the agent, choose **Harness / Runtime**, and click **Run test** in the **Test your agent** card to confirm the new value works.
@@ -148,7 +148,7 @@ If the agent uses two providers (for example a model and an embedding provider),
 
 **"I added a new secret but the agent still 401s"** — Creating a secret in **Settings → Secrets** does *not* auto-rewire existing agents. The agent is still using whatever was wired into its `ANTHROPIC_API_KEY` (or equivalent) env-var row when you last saved it. Open the agent → **Secrets & variables** → **Environment variables**. If the row already points at a secret, click the secret name in the value field and pick the new one. If it holds a text value, clear the value first, then open the row's **Value source** switch and choose **Organization secret** and pick the new secret from **Select secret…** (with a value still in the field, that choice opens **Store value as secret** instead). Click **Save changes**. Then run the test from **Harness / Runtime**. If the row was set to **Text value** with the old key, that text value is what the agent keeps using, whatever new secret you create elsewhere — switching the row to **Organization secret** is the fix.
 
-**A 401 from the provider after a rotation** — The provider (not Paperclip) is rejecting the credential, which means the request reached them with *some* key. Two common causes: (1) the key value itself is wrong — whitespace pasted around it, copied from the wrong account/workspace, or the new console account hasn't been funded yet; (2) the agent picked up an old text value rather than the rotated secret. Re-copy the key from the provider console, paste it as a text value temporarily to isolate which side is wrong, then move it back to an organization secret once the test passes.
+**A 401 from the provider after a rotation** — Re-copy the key from the provider console and, unless strict secret mode is on, paste it as a text value temporarily to isolate which side is wrong, then move it back to an organization secret once the test passes.
 
 **"API key invalid"** — Compare the env-var *name* against the provider's expected name (`ANTHROPIC_API_KEY`, not `ANTHROPIC_KEY`). Check the key prefix matches what the provider issues (`sk-ant-`, `sk-`, etc.). Whitespace pasted in front of or after the key is a common culprit.
 

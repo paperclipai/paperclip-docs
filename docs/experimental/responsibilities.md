@@ -1,6 +1,6 @@
 ---
 seo_title: Areas & Responsibilities Dashboard
-seo_description: Swap the classic dashboard for one built on the areas you care about and the responsibilities you own, drafted with an agent and undoable at any time.
+seo_description: Swap the classic dashboard for one built on the areas you care about and the responsibilities you own, drafted with an agent and undoable.
 ---
 
 # Areas & Responsibilities
@@ -24,9 +24,9 @@ It's off by default on both Cloud and self-hosted instances. On a Cloud-managed 
 
 The new dashboard becomes your company's home page, at `/responsibilities`, and it takes over the name **Dashboard**:
 
-- In the sidebar, **Dashboard** sits just below **Search** at the top of the main group, with **Chat** (when [Agent Chat](agent-chat.md) is on), **Tasks**, and **Inbox** under it. The classic dashboard drops out of the navigation, including the Coordinator workspace's **More** menu.
+- In the sidebar, **Dashboard** sits near the top of the main group, with **Tasks** under it (and, depending on your layout, **Chat** and **Inbox**). The classic dashboard drops out of the navigation, including the Coordinator workspace's **More** menu.
 - On mobile in the Coordinator workspace, the bottom bar gains a **Home** tab that opens it.
-- Opening the company, switching companies, or landing on a page whose feature is off brings you here instead of to the classic dashboard.
+- Opening the company or landing on a page whose feature is off brings you here instead of to the classic dashboard.
 
 ## Your dashboard
 
@@ -34,7 +34,7 @@ Your dashboard is yours alone. Other people in the company have their own, and n
 
 The page lists your areas as cards. Click an area's bar to fold or unfold it (this browser remembers which you folded, separately for each company and person), and click the **+** on the bar of an area that isn't archived to add a responsibility there. Under each area, every responsibility is one line: its bar sentence, or its name if it doesn't have a bar yet. On the right of the line are the avatars of the agents assigned to its routines that aren't archived, up to four, then a count of the rest (*+2*). Click a line to open that responsibility's page. One line beside the search counts the areas and responsibilities shown.
 
-Above the areas, **Search your dashboard** narrows the page to what matches, opening any folded area that has a match, and **New area** adds one. Your areas are your own: renaming or archiving one changes only your dashboard, and a teammate can have an area with the same name. The **Rename area** dialog still reads *"Everyone in the company sees the new name."*, and the archive dialog *"It is archived for everyone in the company"*, but the change only reaches your own area.
+Above the areas, a **Search** field narrows the page to what matches, opening any folded area that has a match, and **New area** adds one. Your areas are your own: renaming or archiving one changes only your dashboard, and a teammate can have an area with the same name. The **Rename area** dialog still reads *"Everyone in the company sees the new name."*, and the archive dialog *"It is archived for everyone in the company"*, but the change only reaches your own area.
 
 Next to the search, the filter button opens **Filters** with a **Routines** group. Tick **Has routines** or **No routines** to keep only the responsibilities with, or without, a routine that isn't archived; areas left with none are hidden, and the ones that remain open even if you folded them. **Clear** removes the filter, and it works together with the search.
 
@@ -80,7 +80,7 @@ When you chat with an agent about what you're responsible for, or ask it to map 
 | `get_responsibility` | One responsibility in full: what's filed under it, its skills, and its latest status report. |
 | `find_responsibilities_for` | Where a project, task (such as `PAP-12`), routine, or skill is filed. |
 
-The agent reads the responsibilities of the person who directed its run: your own chat, a task you made, or a run your message woke. In other runs, such as a routine's task or a task someone else made for you, it can't read anyone's dashboard. It only asks you what you're responsible for when your list is empty.
+The agent reads the responsibilities of the person who directed its run: your own chat, a task you made, or a run your message woke. In other runs, such as a routine's task or a task someone else made for you, it can't read anyone's dashboard. It's told to ask you what you're responsible for only when your list is empty.
 
 While this setting is off, the tools are hidden and the agent is told the feature is off. It tells you that rather than saying you have no responsibilities.
 
@@ -100,7 +100,7 @@ Open a responsibility to see its sentence as the heading, with its area above it
 
 Under the heading is **The bar**: how you'll know it's going well. If none is set yet, the page asks *"How will you know this is going well?"* and offers **Set it with** *agent name*, with **Set it by hand** in the bar's **⋯** menu (or as the main button when no agent is free). Setting it with an agent opens a short conversation where the agent asks a few questions and proposes a bar. Nothing is applied until you accept it. Once a bar is set, use **Record a reading** in that same menu to log where it stands.
 
-Below the bar, the work is laid out in sections: **Routines**, **Skills**, **Projects**, **Tasks**, **Recent runs**, and **Artifacts**. The **+** on **Routines**, **Projects**, and **Tasks** adds a new one or files an existing one under this responsibility. A new task opens **New task for an agent**, where you say **What to do**, choose the agent, and pick **How the agent works**:
+Below the bar, the work is laid out in sections: **Routines**, **Skills**, **Projects**, **Tasks**, **Recent runs**, and **Artifacts**. The **+** on **Routines**, **Projects**, and **Tasks** adds a new one or files an existing one under this responsibility. A new task opens **New task for an agent**, where you say **What to do**, choose the agent, and pick **How** it works:
 
 | Option | What it means |
 | --- | --- |

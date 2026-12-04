@@ -82,7 +82,7 @@ Each code carries a **tone** (`boundary`, `lock`, `cap`, or `attribution`) that 
 | `issue_write_responsible_user_ceiling` | `403` | `boundary` | The responsible ("on behalf of") user is not authorized for the action. A run can never exceed the permissions of the user it acts for. |
 | `issue_write_responsible_user_unavailable` | `403` | `boundary` | The run's responsible user was removed or deactivated, so its permissions can no longer be evaluated. |
 | `issue_write_assignee_run_lock` | `409` | `lock` | The assignee has the issue checked out and a run is live. Field edits belong to the run that holds the lock until it finishes; comment instead, or wait for the lock to clear. |
-| `issue_status_change_live_run` | `409` | `boundary` | An agent asked to change the status of a task whose lock is held by a different queued or running run. A status change would release that lock without stopping the run, leaving it running with no task bound to it, so the request is refused before anything changes. The refusal is final. It links the task and names the person's controls there: the run's **Stop** or **Interrupt**, or the task's actions menu (⋯) → **Pause subtree** on the parent task. The lock-holding run, board users, moving the task to `in_progress` or `cancelled`, and reassigning it aren't affected. If a run takes the lock between the check and the write, the change fails with `409` and code `issue_execution_lock_changed` (*"The task's execution changed while this status change was checked. Read the task again and retry."*). |
+| `issue_status_change_live_run` | `409` | `boundary` | An agent asked to change the status of a task whose lock is held by a different queued or running run. A status change would release that lock without stopping the run, leaving it running with no task bound to it, so the request is refused before anything changes. The refusal is final. It links the task and names the person's controls there: the run's **Stop** or **Interrupt**, or the task's actions menu (⋯) → **Pause subtree** on the parent task. The lock-holding run, board users, moving the task to `in_progress` or `cancelled`, reassigning it, and marking a task `done` while its Runner goal is still active (Paperclip pauses the goal and stops the run first) aren't affected. If a run takes the lock between the check and the write, the change fails with `409` and code `issue_execution_lock_changed` (*"The task's execution changed while this status change was checked. Read the task again and retry."*). |
 | `cross_issue_influence_cap_exceeded` | `429` | `cap` | This heartbeat run has spent its per-run cross-issue write budget. A rate backstop, not a permission decision. |
 | `cross_issue_influence_run_context_required` | `403` | `boundary` | The write arrived without a valid heartbeat run to attribute it to, so it could not be counted or audited. |
 | `issue_write_attribution_spoof_rejected` | `422` | `attribution` | `onBehalfOfUserId` is derived from the authenticated actor, never from the request body — the caller cannot choose the responsible user. |
@@ -236,7 +236,7 @@ The response includes the issue itself and these related fields:
 - `workProducts`
 - `createdFrom`
 
-Issue records, here and in list responses, can also carry a read-only `displayStatus`. It's the status the UI shows, and it equals `status` except on an `in_progress` task that's assigned to an agent and has no user assignee. That task reports `displayStatus: "in_progress"` only while a run for the task is `queued` or `running`. Without one it reports, in this order: `blocked` for an active or escalated recovery action; `in_review` for a pending execution stage with a current participant, or an active pending interaction; `monitoring` for an ordinary scheduled monitor; and otherwise `todo`. Monitors waiting on provider usage limits never report `monitoring`. The stored `status` stays `in_progress`, you can't write `displayStatus`, and it never grants execution authority. Company search (`GET /api/companies/{companyId}/search`) accepts the same `displayStatus` filter and returns `displayStatus` on each task result. Its artifact results (agent documents, work products, and attachments) only come from tasks you can read, so a private task's outputs don't show up for someone it isn't shared with.
+Issue records, here and in list responses, can also carry a read-only `displayStatus`. It's the status the UI shows, and it equals `status` except on an `in_progress` task that's assigned to an agent and has no user assignee. That task reports `displayStatus: "in_progress"` only while a run for the task is `queued` or `running`. Without one it reports, in this order: `blocked` for an active or escalated recovery action, or, on a task that isn't a chat, for an execution hold that blocks automatic replay; `in_review` for a pending execution stage with a current participant, or an active pending interaction; `monitoring` for an ordinary scheduled monitor; and otherwise `todo`. Monitors waiting on provider usage limits never report `monitoring`. The stored `status` stays `in_progress`, you can't write `displayStatus`, and it never grants execution authority. Company search (`GET /api/companies/{companyId}/search`) accepts the same `displayStatus` filter and returns `displayStatus` on each task result. Its artifact results (agent documents, work products, and attachments) only come from tasks you can read, so a private task's outputs don't show up for someone it isn't shared with.
 
 If you can't open the task, you get `404` with `{ "error": "Issue not found" }`. The answer is the same whether the task was deleted, is private and wasn't shared with you, or belongs to another company, so it never reveals which. Agents get two extra fields: `code: "issue_not_visible"` and a `remediation` telling the agent the lookup is final, so it should tell the person it can't open the task (they can share it from its sharing controls or paste what's needed) instead of searching other routes for it.
 
@@ -814,7 +814,7 @@ Request body:
 Behavior to know:
 
 - `interrupt` only works for board users.
-- `reopen` moves a `done` issue back to `todo`, and for board users a `cancelled` one too, except on a comment the assigned agent posts on its own closed task without `resume`. On a `blocked` issue it moves the task to `todo` too, as long as none of its blockers is still unresolved and its workspace doesn't need repair. On other statuses it has no effect for board users. An agent that sends `reopen` without `resume` gets `409` instead, and the comment isn't saved, when the issue is `cancelled` (restore it through the restore flow), `blocked` with unresolved blockers, or in any status other than `done`, `blocked`, `todo`, or `in_progress`.
+- `reopen` moves a `done` issue back to `todo`, and for board users a `cancelled` one too, except on a comment the assigned agent posts on its own closed task without `resume`. On a `blocked` issue it moves the task to `todo` too, as long as none of its blockers is still unresolved and its workspace doesn't need repair. On other statuses it has no effect for board users. An agent that sends `reopen` without `resume` gets `409` instead, and the comment isn't saved, when the issue is `cancelled` (restore it through the restore flow; a comment allowed only because it reports to the direct parent of the agent's current task is saved, with `reopen` ignored), `blocked` with unresolved blockers, or in any status other than `done`, `blocked`, `todo`, or `in_progress`.
 - On a `blocked` task held by a recovery hold, an agent comment that would move the task to `todo`, for example with `reopen` or `resume`, returns `409` with the same refusal as [Update Issue](#update-issue), and the comment isn't saved. Post the comment without `reopen` or `resume` instead.
 - `@mentions` in the comment body are context only. They don't wake the mentioned agent.
 - Comments are accepted on open and closed issues.
@@ -995,7 +995,7 @@ The response keeps the order of `issueIds`:
 }
 ```
 
-Each document has the same fields as [Get Document By Key](#get-document-by-key), without `body` when `includeBody=false`. An issue that has no document with that key comes back with `"document": null`. An issue you can't read, or that doesn't exist, is left out of `items` entirely, so the response doesn't reveal it.
+Each document has the same fields as [Get Document By Key](#get-document-by-key), without `annotations`, and without `body` when `includeBody=false`. An issue that has no document with that key comes back with `"document": null`. An issue you can't read, or that doesn't exist, is left out of `items` entirely, so the response doesn't reveal it.
 
 To keep a large sync cheap, fetch with `includeBody=false` first, compare `latestRevisionId` with what you already have, and then fetch bodies only for the issues that changed. Don't rely on an issue's own `updatedAt` to tell you whether its document changed.
 
@@ -1035,7 +1035,7 @@ The response is the saved document, in the same shape as `GET /api/issues/{issue
 If the target document is locked, the behavior depends on who is writing:
 
 - **User callers** receive `409 Conflict` with `{ "error": "Document is locked", "key": "...", "lockedAt": "..." }`.
-- **Agent callers** are routed to a derived document instead. The server creates a new document at a related key (for example `plan-2` if `plan` is taken), applies the write there, and returns the response with a `redirectedFromLockedDocument` field describing the source key and the new key. This keeps the approved snapshot intact while letting the agent continue its work.
+- **Agent callers** are routed to a derived document instead. The server creates a new document at a related key (for example `plan-2` if `plan` is taken), applies the write there, and returns that new document, so check `key` in the response. The activity log entry records the locked document it came from as `redirectedFromLockedDocument`. This keeps the approved snapshot intact while letting the agent continue its work.
 
 Delete also refuses to operate on a locked document and returns `409 Conflict`.
 
@@ -1750,15 +1750,14 @@ The response is `202 Accepted` when the retry is recorded and `200 OK` when it i
 | `requestId` | The retry request, or `null` when `stale`. |
 | `observedRunId` | The task's latest run as the server sees it. |
 | `presentation` | The task's refreshed `interruption` (see below). |
-| `refused` | Present as `{ "reason": "...", "message": "..." }` when Paperclip saved the request but turned it down for a reason another click can't change. `accepted` is then `false` and the status is `200`. `message` is safe to show as is. |
 | `alreadyMovedOn` | `true` when a `move_forward` request found nothing left to move: the task's latest run is no longer queued or running, and no continuation is waiting to be delivered. Nothing new is started. |
 | `scheduledRetry` | Present only when the task was counting down to a scheduled retry. Holds the `outcome` and `message` from [Retry a Scheduled Retry Now](#retry-a-scheduled-retry-now). |
 
-Paperclip tries to start a plain Retry before it answers, for up to 5 seconds, so an answer that arrives within that time and says `accepted: true` means the request wasn't turned down. If starting it takes longer, for example because it waits on the agent, the answer stays `accepted` and the Retry carries on in the background. A refusal comes back as `refused`, for example with the reason `previous_execution_unverified`, and the task page and the Inbox show its `message` instead of looking as though Retry worked. A `move_forward` request that finds nothing left to move shows *The task already moved on, so nothing new was started. It now shows its current state.*
+Before it answers, Paperclip waits up to 5 seconds for a plain Retry to start, so `accepted: true` in an answer that came back within that window means the Retry wasn't refused. If starting takes longer than that, you get `accepted` back. A refusal comes back as `refused`, for example with the reason `previous_execution_unverified`, and the task page and the Inbox show its `message` instead of looking as though Retry worked. A `move_forward` request that finds nothing left to move shows *The task already moved on, so nothing new was started. It now shows its current state.*
 
 Clicking **Retry** while a scheduled retry counts down starts that retry right away instead of waiting for the countdown. Paperclip promotes the same scheduled run, so no second run is created, and logs `issue.scheduled_retry_retry_now` with `source: "task_retry"`. If the promotion doesn't start work (`waiting`, `gate_suppressed`, or `no_scheduled_retry`), the task page and the Inbox show its `message` as the reason. A `stale` response shows *This attempt was already replaced, so Retry did not start new work. The task now shows its current state.* and the Inbox stays where it is instead of opening the task.
 
-Each time the reason a saved retry waits changes, the task gets an `issue.execution_waiting` activity entry from the system, with the `requestId` and `reason` in its details. Its live event refreshes an open task page, so the wait shows up without a reload.
+Each time the reason a saved retry waits changes, the task gets an `issue.execution_waiting` activity entry from the system, with the `requestId` and `reason` in its details. If you have the task page open, it updates to show the new wait when that entry is logged; no reload needed.
 
 A retry is a new, durable request. If automatic repair had used up its attempts, a retry gives it a fresh set. A request that's waiting on shared work, such as cleanup or a running turn, absorbs later clicks. A request that was declined for its requester's access (`retry_authority_denied`) is replaced by the next click with a new key, so that retry runs with the new requester's access. On a task bound to an [Agent Chat conversation](#agent-chat-conversations), only the conversation owner can retry (`403`, *"Only the conversation owner can retry a chat run"*). Reusing an `idempotencyKey` for a different task or user returns `409` with *"This retry request belongs to a different task or user."*
 
@@ -1778,7 +1777,7 @@ Every attempt that gets past these checks, and the person's own access and chat 
 
 ### Move a waiting continuation forward
 
-When Paperclip continues a task by itself, the task shows as working and offers no **Retry**, because a second run would race the first. On a busy agent that next run can wait a long time behind other work. Once it has waited 15 minutes, `interruption.retryAction` becomes `move_forward` and the task page offers **Move it forward now**.
+While Paperclip is continuing a task on its own, the task shows as working with no **Retry** button, so you can't start a second run that competes with it. On a busy agent that next run can wait a long time behind other work. Once it has waited 15 minutes, `interruption.retryAction` becomes `move_forward` and the task page offers **Move it forward now**.
 
 Send the usual [Retry](#retry-a-task) body with `"retryAction": "move_forward"`. Paperclip never starts a second run for it. If the continuation is already in the agent's queue, your request joins that run and moves it ahead of automatic work. If it's recorded but not yet in the queue, Paperclip delivers it as the one run. The task keeps showing as working the whole time.
 
@@ -1794,8 +1793,8 @@ Send the usual [Retry](#retry-a-task) body with `"retryAction": "move_forward"`.
 | `rejectedModel` | With `userAction: "choose_model"`, the configured model ID the provider rejected. Left out for every other stop. |
 | `nextRetryAt` | When the next automatic attempt is due, for `retry_scheduled`. This includes a Paperclip Runner run that's resuming by itself after a restart. |
 | `retryAction` | `move_forward` when the task is continuing by itself but its next run has waited at least 15 minutes. `canRetry` is then `true` and the UI offers **Move it forward now** instead of **Retry**. Left out otherwise. |
-| `canRetry` | Whether a retry can help right now. `false` while an automatic resume is pending, while a retry is already being prepared, and during waits for a shared resource (those report `working`). |
-| `retryWait` | Present as `{ "reason": "...", "message": "..." }` when a saved retry or a task that hasn't started is waiting. `message` is safe to show as is. A retry that can't start with its requester's access has the reason `retry_authority_denied`; a task waiting on a budget hold reports `state: "working"` with the reason `budget.blocked`, or `accounting.unpriced_usage` when the budget refused it because recorded usage has no reliable price. A saved retry waiting on unfinished blockers reports `state: "working"` with the reason `dependency_blocked`. A retry waiting on a run whose process was never recorded reports `state: "waiting_for_user"`, `userAction: "confirm_run_stopped"`, and the reason `process_identity_missing` when a board operator can confirm the stop. |
+| `canRetry` | Whether a retry can help right now. `false` while an automatic resume is pending, while a retry is already being prepared, and during waits for a shared resource (those report `working`). A scheduled retry or a Paperclip Runner resume that has just come due also reports `working` without **Retry** for up to two minutes while Paperclip starts it. |
+| `retryWait` | Present as `{ "reason": "...", "message": "..." }` when a saved retry or a task that hasn't started is waiting. `message` is safe to show as is. A retry that can't start with its requester's access has the reason `retry_authority_denied`; a task that hasn't started and waits on a budget hold reports `state: "working"` with the reason `budget.blocked`, or `accounting.unpriced_usage` when the budget refused it because recorded usage has no reliable price, unless a person has to act first (a pause, a budget stop, or an approval), which reports `state: "waiting_for_user"` with a `userAction` instead. A saved retry waiting on unfinished blockers reports `state: "working"` with the reason `dependency_blocked`. A retry waiting on a run whose process was never recorded reports `state: "waiting_for_user"`, `userAction: "confirm_run_stopped"`, and the reason `process_identity_missing` when a board operator can confirm the stop. |
 | `recoveryStep` | The saved-work recovery step in progress: `checking_previous_run`, `saving_previous_files`, or `finishing_recovery`. Only present while recovery is scheduled or running. |
 | `observedRunId` | The latest run; send it back as `observedRunId` when you retry |
 | `sourceRunIds`, `intentId` | The runs and the pending retry request behind the summary |
@@ -2015,7 +2014,7 @@ POST /api/issues/{issueId}/recovery-actions/confirm-run-stopped
 
 A local Paperclip Runner run can be cut off by a server restart after Paperclip asked to start the agent's runner but before it recorded the runner's process. The agent's provider may still be running, so Paperclip won't assume the run stopped, and a Retry on the task waits with the reason `process_identity_missing`. When a board operator can confirm it, the task's `interruption` switches to `userAction: "confirm_run_stopped"`.
 
-Once you've checked that no agent is still working on the task, use this route to say so. Any Retry that was waiting on this run starts straight away.
+Once you've checked that no agent is still working on the task, use this route to say so. Any Retry that was waiting on this run is sent to the agent again straight away, unless something else still holds it.
 
 The caller rules match [Confirm the previous server stopped](#confirm-the-previous-server-stopped).
 
@@ -2046,6 +2045,18 @@ Paperclip still checks the run itself. If it can't accept the confirmation, it r
 `GET /api/issues/{issueId}` includes `stalledDependencies`, an array that's empty when nothing is stalled. It lists up to 50 of the task's children and blockers whose latest recovery action needs the board, as long as they aren't `done` or `cancelled` and you can read them. Hidden children (`hiddenAt` set) are left out. Each entry has `stalledIssueId`, `stalledIssueIdentifier`, `stalledIssueTitle`, `stalledIssueStatus`, `relation` (`child` or `blocker`), and `recoveryAction` (`id`, `kind`, `cause`, `status`, `ownerType`, `nextAction`).
 
 The agents assigned to the waiting tasks get one `issue_blocker_stalled` wake per stall, carrying the same details. An agent that can't read the stalled task gets its id and status but no identifier, `kind`, or `cause`, with the title `A task you cannot read`.
+
+### Wake diagnostics
+
+```
+GET /api/issues/{issueId}/diagnostics/wakes
+```
+
+Shows why the task's agent was or wasn't woken. You need to be able to read the task; otherwise you get `404` with `Issue not found`.
+
+The response has a plain-language `diagnosis` (also sent as `likelyReason`) and `events`, newest first. It covers up to 50 wake requests and 50 activity records from the last 14 days; `truncated`, `truncatedSections`, and `caps` tell you when it was cut short. Each wake request has `kind: "wake_request"`, `source`, `reason`, `status`, `coalescedCount`, `requestedAt`, `claimedAt`, `finishedAt`, and `failureClass`. `agentId` and `runId` are `null` unless you can read the whole company.
+
+`reason` is shown as is for the wake reasons Paperclip knows, such as `issue_assigned`, `issue_commented`, `issue_blocker_stalled`, or `execution_reconciliation_required` (the wake was held because the task's earlier run still needs recovery). Any other reason reads `other`.
 
 ### Recovery action shape
 

@@ -24,7 +24,7 @@ Click it and Paperclip takes you back to the last agent chat you had open in thi
 
 A contact list sits beside the conversation, so you can switch chats without leaving the page:
 
-- Agents you've pinned come first, in your pin order. Your other conversations follow, most recent on top, then the other agents you can chat with in alphabetical order. Each row shows the agent's avatar, name, and title, and a terminated agent says **Terminated**.
+- Agents you've pinned come first, in your pin order. Your other conversations follow, most recent on top, then the other agents you can chat with in alphabetical order. Each row shows the agent's avatar, name, and title (or role, if it has no title); a terminated agent shows **Terminated** there instead.
 - **Search chats** filters the list by name, title, or role.
 - A number beside a name is how many messages from that agent you haven't read. You'll see a small dot instead when Paperclip knows there's something unread but doesn't have a count.
 - Hover a row and click the pin to add that agent to **Pinned** in the main sidebar, and click it again to remove it. See [The sidebar](coordinator-workspace.md#the-sidebar). You can pin from the **Agents** list too.
@@ -71,7 +71,7 @@ Paperclip saves your browser's time zone for you, and the chat agent is told it.
 
 When a reply is finished, the conversation simply waits for your next message. An idle chat doesn't count as unfinished work.
 
-Sometimes a turn finishes while something else is holding the task: an approval, an execution stage, a blocker, or a card the turn didn't create (one from an earlier turn, or one addressed to someone else). The agent's reply still appears in the conversation, so you can read its answer while the task waits. On a [Paperclip Runner](../reference/adapters/paperclip-runner.md) turn, if Paperclip restarts before the reply is posted, it posts the same reply once it's back up, unless a newer turn has started in the conversation by then. The exception is a turn that ends by asking you a question or asking you to confirm something: that card is the turn's reply.
+Sometimes a turn finishes while something else is holding the task: an approval, an execution stage, a blocker, or a card the turn didn't create. The agent's reply still appears in the conversation, so you can read its answer while the task waits. On a [Paperclip Runner](../reference/adapters/paperclip-runner.md) turn, if Paperclip restarts before the reply is posted, it posts the same reply once it's back up, unless a newer turn has started in the conversation by then. The exception is a turn that ends by asking you a question or asking you to confirm something: that card is the turn's reply.
 
 ### Who gets the task
 
@@ -79,7 +79,7 @@ A task the agent creates from your chat is assigned to that same agent, unless y
 
 ## Getting results back
 
-You don't have to keep checking on the tasks a chat created. When one of them is marked done, the agent you were chatting with wakes up and posts an update in the conversation: what finished, and where to find the result. If several finish before it gets round to replying, it covers them together. If it's in the middle of a reply when a task finishes, the update follows in its next turn. You hear about each finished task once: when a reply for another reason, such as your answer to a question, already looked at the done task and told you, the agent doesn't report it a second time.
+You don't have to keep checking on the tasks a chat created. When one of them is marked done, the agent you were chatting with wakes up and posts an update in the conversation: what finished, and where to find the result. If several finish before it gets round to replying, it covers them together. If it's in the middle of a reply when a task finishes, the update follows in its next turn. When a reply for another reason, such as your answer to a question, already read the done task and named it (for example PC-42), the agent doesn't report it a second time.
 
 Only finished tasks are reported this way — progress, blocked, failed, and cancelled tasks aren't announced in the chat. Reopening a task before its update has been posted cancels that update; finishing it again sends a new one.
 

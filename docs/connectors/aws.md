@@ -41,7 +41,7 @@ For **Access key**, you also need:
 
 - A dedicated IAM user for this connection, with:
   - the AWS managed policy `AWSMCPSignInOAuthAccessPolicy`, which lets Paperclip exchange the user's credentials for an AWS MCP token;
-  - permission to call `sts:GetFederationToken`, which Paperclip uses for read-only sessions;
+  - permission to call `sts:GetFederationToken`, which Paperclip uses for read-only sessions when no **Role ARN (optional)** is set;
   - the permissions you want agents to have, and nothing more. Paperclip can narrow them but can never raise them.
 - An access key for that user. Create it in the [IAM users console](https://console.aws.amazon.com/iam/home#/users).
 
@@ -68,7 +68,7 @@ AWS can only trust a connection that already exists, so this method has two part
 
 If AWS refuses, the screen shows *"AWS didn’t accept the connection yet"* with the reason in place and opens **Or do it by hand**, so you can check the **Role ARN** field, fix the role, and select **Test connection** again. Select **Back** to change the region or access level, then **Connect** again; Paperclip updates the same draft rather than making a new one. If you leave and come back to an unfinished AWS draft, setup opens on this step again.
 
-The role is named after the connection, `paperclip-<connection ID>`, so each connection has its own role, and CloudFormation fills in your account ID for you.
+Each connection gets its own role, `paperclip-<connection ID>`, and the template picks up your account ID from the stack it runs in.
 
 ### Follow your agent's progress
 
@@ -109,7 +109,7 @@ Open **Or do it by hand** on the same step. It offers two routes, and ends with 
 2. Create the role with that name and trust policy, replacing `ACCOUNT_ID` with your AWS account ID.
 3. Attach `AWSMCPSignInOAuthAccessPolicy` and the permissions agents should have, then paste the role ARN into the **Role ARN** field below and select **Test connection**.
 
-The **AWS CLI commands** box does all three in one go: it reads your account ID, reuses an identity provider that already exists, creates or updates the role, and prints the role ARN. On a **Read only** connection it attaches `ReadOnlyAccess`; on full access, replace `REPLACE_WITH_POLICY_ARN` with the policy you want first.
+The **AWS CLI commands** box covers all three steps in one paste: it looks up your account ID, keeps an identity provider the account already has, creates the role or updates it if it exists, and ends by printing the role ARN. On a **Read only** connection it attaches `ReadOnlyAccess`; on full access, replace `REPLACE_WITH_POLICY_ARN` with the policy you want first.
 
 ### Reconnect a role connection
 
@@ -126,7 +126,7 @@ Reconnecting an AWS role connection opens the same step. If the connection alrea
 7. Optionally, fill in **Role ARN (optional)**, under **Change**, if Paperclip should switch into a role before each session. The IAM user then needs permission to assume that role.
 8. Select **Connect**. Paperclip makes its first AWS token and lists the tools.
 
-Paperclip keeps the access key in its secret vault. When a call needs AWS, it uses the key to get an AWS MCP token and reuses that token for under an hour before making a new one. On **Read only**, or with a **Role ARN (optional)** set, it first asks AWS for a short-lived session for this connection; on **Everything the key allows** with no role, it uses the key as it is. Changing the connection's settings, its stored key, or its access grant makes a fresh token on the next call. In CloudTrail, those sessions appear under names starting with `paperclip-` followed by the connection's name.
+Paperclip keeps the access key in its secret vault. When a call needs AWS, it uses the key to get an AWS MCP token and reuses that token for under an hour before making a new one. On **Read only**, or with a **Role ARN (optional)** set, it first asks AWS for a short-lived session for this connection; on **Everything the key allows** with no role, it uses the key as it is. Changing the connection's settings, its stored key, or its access grant makes a fresh token on the next call. In CloudTrail, those sessions appear under names starting with `paperclip-` followed by a lowercased form of the connection's name.
 
 ## Choose access
 
@@ -139,12 +139,12 @@ Paperclip keeps the access key in its secret vault. When a call needs AWS, it us
 
 **Read only** is enforced by AWS, not by hiding tools. Agents still see `aws___run_script`, and AWS refuses any call in it that would change something.
 
-The tools come from a list Paperclip reviewed:
+Paperclip classifies the tools with a list it reviewed:
 
 | Tool | Treated as |
 | --- | --- |
 | `aws___search_documentation`, `aws___read_documentation`, `aws___retrieve_skill`, `aws___list_regions`, `aws___get_regional_availability`, `aws___get_tasks` | Read |
-| `aws___run_script` | Write. It's the one tool that calls AWS APIs in your account, inside AWS's own sandbox |
+| `aws___run_script` | Write |
 | `aws___get_presigned_url` | Write |
 
 If AWS adds a tool that isn't on the list, Paperclip treats it as a write.
@@ -165,7 +165,7 @@ Expect the buckets you see in the S3 console. A listing checks the key, the regi
 
 The role method stores no AWS key. Instead, each company in Paperclip has its own identity provider, which AWS can verify:
 
-1. Paperclip signs a five-minute token that names the connection: its subject is `connection:<connectionId>` and its audience is `sts.amazonaws.com`. Only the Paperclip server signs these tokens; agents never see them.
+1. Paperclip signs a token for the connection that's valid for five minutes, with subject `connection:<connectionId>` and audience `sts.amazonaws.com`. Signing happens on the Paperclip server alone, and the token is never handed to an agent.
 2. AWS checks the token against the company's published public keys and, through `AssumeRoleWithWebIdentity`, hands back credentials for your role.
 3. Paperclip exchanges those credentials for the AWS MCP token, the same way as the access key method.
 
@@ -188,7 +188,7 @@ While you set up the role method, the AWS step can show one of these banners:
 | **Couldn’t load the AWS setup** | Paperclip couldn't fetch this connection's setup. The banner says why | Fix what it says, then open the setup again |
 | **AWS didn’t accept the connection yet** | **Test connection** failed. The banner shows the reason. When the server reports an AWS connection problem, that's a plain-language message such as the ones below; any other failure shows Paperclip's usual error text | Fix what the message says, then select **Test connection** again |
 
-Paperclip never shows AWS's own error text, because it can contain account IDs and ARNs. Instead, the connection reports one of these:
+When Paperclip can't get AWS credentials for a connection, it replaces AWS's error text with a message of its own, such as one of these:
 
 | Message | Likely cause | Fix |
 | --- | --- | --- |
@@ -200,7 +200,6 @@ Paperclip never shows AWS's own error text, because it can contain account IDs a
 | *"This Paperclip instance's address changed since AWS was connected. Register the new identity provider address in AWS, then reconnect AWS."* | The instance's public address changed after a role connection was set up | Do what the message says |
 | *"This AWS connection's settings are incomplete. Reconnect AWS."* | A required setting is missing, or the saved address doesn't match the region | Reconnect AWS |
 | *"AWS did not respond. Try again shortly."* | AWS timed out or throttled the request. The connection shows as degraded rather than broken | Wait and retry |
-| AWS refuses a change on a working connection | The connection is on **Read only**, or the user or role lacks the permission | Expected on **Read only**. Otherwise, adjust the IAM permissions in AWS |
 
 A deleted, deactivated, or mistyped access key doesn't get a message of its own. It shows up as whichever of the read-only session, role, or MCP sign-in messages matches the first AWS call it fails, so if one of those appears and the permissions look right, check that the key is still active.
 
@@ -208,12 +207,14 @@ Limitations: one connection reaches one AWS account through one IAM user or role
 
 ## For developers
 
-The role method relies on a per-company workload identity issuer. Outside clouds fetch its public endpoints anonymously, so they need no authentication and return only public keys:
+The role method relies on a per-company workload identity issuer. Its two public endpoints need no sign-in:
 
 | Method | Path | Returns |
 | --- | --- | --- |
 | `GET` | `/oidc/companies/{companyId}/.well-known/openid-configuration` | The OIDC discovery document |
 | `GET` | `/oidc/companies/{companyId}/jwks.json` | The public key set (`ES256`, P-256) |
+
+Both paths sit at the root of your Paperclip address, not under `/api`. If a reverse proxy or firewall only passes `/api` and the web app through, also pass `/oidc/companies/` through publicly, with no sign-in in front of it, or AWS can't fetch them.
 
 Both answer `404` until the company has a signing key, which Paperclip creates the first time it signs a token for one of the company's connections, or when an AWS role connection is saved as a draft, which the setup screen does when you select **Connect**. A token is only signed for a connection that's switched on, or a draft still being set up. The discovery document is also `404` while the instance has no public HTTPS address, or its address has a port or is a loopback host. A successful response can be cached for five minutes, a `404` for one minute.
 
@@ -223,14 +224,14 @@ Two board-only routes show and rotate the keys. Agent credentials are rejected.
 
 | Method | Path | Does |
 | --- | --- | --- |
-| `GET` | `/api/companies/{companyId}/workload-identity` | The issuer (or `unavailableReason` when there is none) and the published keys with their states |
+| `GET` | `/api/companies/{companyId}/workload-identity` | The issuer (or `unavailableReason` when there is none) and each published key's ID, status, and timestamps |
 | `POST` | `/api/companies/{companyId}/workload-identity/rotation` | Runs a rotation step and returns the new state |
 
 The rotation body is `{ "step": "begin" | "complete" | "emergency" }`:
 
-- `begin` publishes a `next` key alongside the active one. Repeating it while a rotation is pending changes nothing. It answers `409` with `workload_identity_no_key` if the company has no key yet.
-- `complete` makes the `next` key the signing key once it has been published for 24 hours, and keeps the old key published for another 24 hours so tokens it signed still verify. Too early, it answers `409` with `workload_identity_rotation_not_ready` and a `readyAt` time; with no rotation started, `409` with `workload_identity_no_rotation`.
-- `emergency` stops publishing every current key and signs with a fresh one straight away. Use it when a key may be exposed.
+- `begin` adds a `next` key to the published set while the active key keeps signing. If a `next` key already exists, `begin` returns it and creates nothing. It answers `409` with `workload_identity_no_key` if the company has no key yet.
+- `complete` makes the `next` key the signing key once it is 24 hours old, and keeps the replaced key in the published set for another 24 hours. Too early, it answers `409` with `workload_identity_rotation_not_ready` and a `readyAt` time; with no rotation started, `409` with `workload_identity_no_rotation`.
+- `emergency` retires every published key at once and creates a new signing key. Use it when a key may be exposed.
 
 Each step that changes something writes a `workload_identity.rotation_begin`, `workload_identity.rotation_complete`, or `workload_identity.rotation_emergency` activity entry. Responses never include private key material.
 

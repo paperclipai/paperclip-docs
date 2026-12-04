@@ -27,7 +27,7 @@ Agents can read the text and structure of Google Docs documents, and on an editi
 | **Read only** | Read document text and structure | `documents.readonly` |
 | **Read & edit** | The above, plus update a document | `documents` |
 
-Neither group asks for Google Drive access. The Docs scope alone is enough to read and edit documents the account can open, by document ID. If a connection that uses Paperclip's own Google app stops working, select **Reconnect** to sign in again with the scopes above. A connection using your own OAuth app keeps the grant it has until you reconnect it.
+Neither group asks for Google Drive access. If a connection that uses Paperclip's own Google app stops working, select **Reconnect** to sign in again with the scopes above. A connection using your own OAuth app keeps the grant it has until you reconnect it.
 
 The group is fixed for the life of the connection.
 

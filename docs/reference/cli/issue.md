@@ -194,7 +194,7 @@ paperclipai issue interaction:respond <issue-id> <interaction-id> --answers-json
 | `interaction:accept <issueId> <interactionId>` | Accept an interaction. `--selected-client-keys <csv>` narrows which client keys are accepted. |
 | `interaction:reject <issueId> <interactionId>` | Reject an interaction. Optional `--reason <text>`. |
 | `interaction:cancel <issueId> <interactionId>` | Cancel an `ask_user_questions` interaction. Optional `--reason <text>`. |
-| `interaction:respond <issueId> <interactionId>` | Answer a question interaction. `--answers-json <json>` is the answers array (required): one entry per question, each with `questionId`, `optionIds`, and optional `otherText`, up to 64 entries. `--summary-markdown <markdown>` is an optional summary. |
+| `interaction:respond <issueId> <interactionId>` | Answer a question interaction. `--answers-json <json>` is the answers array (required): at most one entry per question, each with `questionId`, `optionIds`, and optional `otherText`, up to 64 entries. `--summary-markdown <markdown>` is an optional summary. |
 
 ---
 

@@ -30,7 +30,7 @@ To get here, click your avatar at the bottom of the sidebar to open the account 
 >
 > On Paperclip Cloud you may also see a Slack button next to your avatar in the sidebar footer. Hover it for **Slack the Paperclip team**, and click it to open **Your private Slack channel**. If Cloud has a link to the channel, click **Open Slack channel** to go there. Otherwise the dialog shows a message from Cloud instead, and **Got it** closes it.
 
-The profile page has three fields:
+The profile page includes:
 
 - **Avatar** — click the round image (or the **Upload photo** button) to pick a new image from disk. It's uploaded into Paperclip's file storage under the currently selected company's asset space. If no company is selected you can't upload — the page will tell you to select one first. Once an image is set, a **Remove** button appears next to the upload control.
 - **Display name** — the name shown in the sidebar account footer and as the author on any comments you post. It falls back to "Board" if left blank. The field is capped at 120 characters.

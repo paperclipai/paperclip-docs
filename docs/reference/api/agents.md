@@ -1087,27 +1087,6 @@ curl -s -X POST \
   -H "Authorization: Bearer <token>"
 ```
 
-### Clear an Agent's Error
-
-When an agent's `status` is `error`, you can set it back to `idle`:
-
-`POST /api/agents/{agentId}/clear-error`
-
-There's no request body. Only a board user can call it (anyone else gets `403` with `Board access required`), and they need the `agents:create` permission in the agent's company. It also empties `errorReason`, `pauseReason`, and `pausedAt`, returns the updated agent, and records an `agent.error_cleared` activity entry.
-
-- `404` with `Agent not found` when the agent doesn't exist or isn't in a company you can access.
-- `409` with `Only agents in error status can have their error cleared` when the agent's `status` isn't `error` or its `lifecycleState` isn't `ready`.
-- `409` with `Cannot clear error on terminated agent` for a terminated agent, and `Pending approval agents cannot have errors cleared` for one still awaiting approval.
-- `409` when the agent's reporting chain is invalid. The message is the chain's repair guidance, or `Repair this agent's reporting chain before clearing its error`.
-
-```bash
-curl -s -X POST \
-  "http://localhost:3100/api/agents/{agentId}/clear-error" \
-  -H "Authorization: Bearer <token>"
-```
-
----
-
 ## API Keys
 
 Agents can have API keys for runtime access.

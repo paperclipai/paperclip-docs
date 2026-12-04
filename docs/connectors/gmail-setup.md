@@ -61,7 +61,7 @@ Setup is one screen. Paperclip fills in a default for who the connection belongs
    - Under **Which agents can use this connection**, choose **Just agents I pick** and name them. A mailbox is not something to hand to every agent by default.
    - Under **What should Paperclip be able to do?**, pick the capability group from step 3.
 4. Choose the setup path:
-   - Paperclip's managed Google client. Offered only on Paperclip Cloud, and only when Cloud advertises the Gmail profile. Setup uses it by default when it is offered.
+   - Paperclip's managed Google client. Offered only for **Read only** and **Read & create drafts**, only on Paperclip Cloud, and only when Cloud advertises the Gmail profile. Setup uses it by default when it is offered.
    - **Use your own Google OAuth app** — select it to supply the client ID and secret from step 2. **Use Paperclip instead** switches back.
 5. Complete Google's consent screen with the registered Workspace account.
 
