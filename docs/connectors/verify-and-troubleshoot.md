@@ -62,7 +62,7 @@ Neither **Connected** nor **Healthy** is proof that a particular agent's call wi
 
 ### Sign-in expired or was revoked
 
-*"Your authorization expired or was revoked. Reconnect to continue."*, *"Authorization expired or was revoked. Sign in again to restore access."* under **Reconnect required** on the connection page, or *"Sign in again to restore access."* on the account's row under **Connectors**.
+*"Your authorization expired or was revoked. Reconnect to continue."*, *"Authorization expired or was revoked. Sign in again to restore access."* under **Reconnect required** on the connection page, or *"Sign in again to restore access."* on the account's row under **Connectors**, when Paperclip recorded no other reason.
 
 Select **Reconnect** and sign in again. The connection, its agent access, and its action settings survive; only the credential is replaced. See [Reauthorize, revoke, or disconnect](reauthorize-and-disconnect.md).
 
@@ -99,7 +99,7 @@ When you sign in from a connection request an agent made on a task, Paperclip te
 | *"The provider didn’t grant the access Paperclip asked for. Try again and approve every requested permission."* | Approve every permission on the provider's screen. |
 | *"You signed in, but the Paperclip for GitHub app isn’t installed on any account you can use. Install it and choose at least one repository, then try again. An organization owner may need to approve the install."* | Select **Install Paperclip on GitHub** or **Manage repositories on GitHub**, then try again. See [Set up GitHub](github-setup.md#3a-managed-path--authorize-and-choose-repositories-in-github). |
 
-Any other failed sign-in still shows *"Authorization did not complete. Try again when you’re ready."*
+Any other failed sign-in that you didn't decline still shows *"Authorization did not complete. Try again when you’re ready."*
 
 Provider sign-in opens in its own tab or window. If you close it early, Paperclip usually tells you the sign-in window closed, and you can try again. If your browser blocks it, Paperclip offers a sign-in link instead, usually **Open sign-in in a new tab**, sometimes with a message such as *"Paperclip couldn’t open the sign-in window. Open sign-in in a new tab to continue."* Click the link, or allow pop-ups for your Paperclip address and try again.
 

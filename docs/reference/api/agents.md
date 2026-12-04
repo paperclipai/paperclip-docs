@@ -1300,7 +1300,7 @@ While the provider's limit is active, a queued automatic run for the agent is ca
 
 `GET /api/companies/{companyId}/assigned-work-invariant`
 
-An open task assigned to an agent is healthy when a run is queued or running for it, when something will start a run without anyone acting, or when it's waiting on someone else, such as an answer to a question or an approval. A task with none of those is stranded. Paperclip looks for stranded tasks in the background and starts them again on its own. This report lets you see how that's going, for example right after you upgrade or redeploy, when the count should drop back to zero.
+An open task assigned to an agent is healthy when a live run is queued or running for it (unless the task is blocked with nothing to wait on), when something will start a run without anyone acting, or when it's waiting on someone else, such as an answer to a question or an approval. A task with none of those is stranded. Paperclip looks for stranded tasks in the background and starts them again on its own. This report lets you see how that's going, for example right after you upgrade or redeploy, when the count should drop back to zero.
 
 The route is read-only and board-only; agents can't call it. It looks at open tasks (`todo`, `in_progress`, or `blocked`) assigned to an agent, newest-updated first, and leaves any task you don't have permission to read out of both the counts and the sample.
 
@@ -1314,7 +1314,7 @@ The response contains:
 | `ok` | Healthy tasks, counted by why they're fine: `live_run`, `pending:<intent>` (for example `pending:queued_wake` or `pending:scheduled_retry`), or `waiting:<reason>` (for example `waiting:question` or `waiting:approval`). |
 | `violations` | Stranded tasks, counted by reason (see below). |
 | `violationCount` | The total number of stranded tasks. Aim for `0`. |
-| `heldByRecoveryOwner` | Stranded tasks that are `blocked` and still have a recovery hold in force. The background check leaves those to the hold's owner instead of restarting them. |
+| `heldByRecoveryOwner` | Stranded tasks that are `blocked` under a recovery hold the background check doesn't continue itself. It mostly leaves those to the hold's owner. |
 | `staleBlocked` | Stranded blocked tasks that have been blocked for more than 7 days. They're reported here and not counted in `violationCount`, and Paperclip doesn't restart them on its own. |
 | `settling` | Tasks that changed moments ago: their last run just ended, they were just created and haven't run yet, or a task blocking them just finished. They're checked again shortly. |
 | `sample` | Up to 20 stranded tasks, each with its `identifier`, `status`, and `reason`. |
@@ -1684,9 +1684,9 @@ Implementation reference: [file store](https://github.com/paperclipai/paperclip/
 `GET /api/agents/{agentId}/instructions-bundle/revision/{revisionId}?path=AGENTS.md`
 `GET /api/agents/{agentId}/instructions-bundle/diff?from={id}&to={id}&path=AGENTS.md`
 
-Every save of a managed bundle's files, or of an external bundle's entry file, shows up in its history, whether it came from the board, the API, or an agent's tool. `history` returns `{ revisions, nextCursor }`, newest first, up to 50 at a time; pass `nextCursor` back as `cursor` for the next page. Leave out `path` to use the agent's entry file.
+Every save of a managed bundle's files shows up in its history, whether it came from the board, the API, or an agent's tool. `history` returns `{ revisions, nextCursor }`, newest first, up to 50 at a time; pass `nextCursor` back as `cursor` for the next page. Leave out `path` to use the agent's entry file.
 
-Each entry credits whoever actually wrote it: `actorAgentId` or `actorUserId`, plus `responsibleUserId`, the run (`sourceRunId`), `source`, and `createdAt`. Simply reading a file never makes you its writer.
+Each entry credits whoever actually wrote it: `actorAgentId` or `actorUserId` (a plugin's save sets neither), plus `responsibleUserId`, the run (`sourceRunId`), `source`, and `createdAt`. Simply reading a file never makes you its writer.
 
 A history entry's `id` is either a revision from before agent files arrived or a save record. `revision` and `diff` accept either, plus the ID of the current content, which `GET .../instructions-bundle/file` reports as the file's revision. A malformed ID returns `422`, and one that isn't in this file's history returns `404`. A save record doesn't keep its own content, so reading a save whose content has since changed returns `404` with code `INSTRUCTION_REVISION_CONTENT_NOT_RETAINED`. The save itself stays in the history list.
 

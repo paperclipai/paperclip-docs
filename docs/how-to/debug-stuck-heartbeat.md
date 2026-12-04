@@ -114,7 +114,7 @@ Pull requests work the same way. When a Runner agent registers a pull request as
 
 **When the model is unavailable.** A run that fails because the provider rejected the model shows **Model unavailable** in the task's chat, with a **Retry** button. Before it starts again, Paperclip checks which model the agent would use now. If that's still the rejected model, nothing starts and you get a **Model still unavailable** notice telling you to choose a supported model in the agent's settings, or to change or clear the task's model override if that's where the model comes from. When it's the agent's setting, the notice links straight to the agent's model settings. Change the model, then click **Retry** again.
 
-**When the usage limit runs out mid-task.** If the provider ends a Runner agent's turn because the account's usage allowance ran out or it hit a rate limit, the run shows **Usage limit reached** with *The model provider has reached its current usage limit. Try again after the limit resets.* You don't always have to come back and click **Retry** yourself. Paperclip reads when the limit resets from the provider's message, including dated resets such as "resets Nov 12, 6pm (UTC)" that weekly limits use, and the task's recovery action tells you what happens next. A reported reset time is shown in your own time zone with a live countdown, such as *in 44 minutes (Nov 18, 2026, 12:17 PM PST)*; the rate-limit retry time is shown in UTC:
+**When the usage limit runs out mid-task.** If the provider ends a Runner agent's turn because the account's usage allowance ran out or it hit a rate limit, the run shows **Usage limit reached** with *The model provider has reached its current usage limit. Try again after the limit resets.* You don't always have to come back and click **Retry** yourself. Paperclip reads when the limit resets from the provider's message, including resets that name a date as well as a time, and the task's recovery action tells you what happens next. A reported reset time is shown in your own time zone with a live countdown, such as *in 44 minutes (Nov 18, 2026, 12:17 PM PST)*; the rate-limit retry time is shown in UTC:
 
 | Recovery action says | What it means |
 |---|---|
@@ -122,7 +122,7 @@ Pull requests work the same way. When a Runner agent registers a pull request as
 | *The provider usage limit resets at …. Retry the task after that time, or sooner if usage capacity is restored.* | The reset is more than eight days away (a monthly limit, say), or no user is accountable for the run, so Paperclip leaves the Retry to you. |
 | *The provider did not report when its rate limit resets. Paperclip will retry this task at …; Retry starts it sooner if usage capacity is already restored.* | The provider hit a rate limit without saying when it lifts. Paperclip waits one hour from the failure and then retries for you. Click **Retry** to start sooner. |
 | *The provider did not report when its rate limit resets. Retry the task after …, or sooner if usage capacity is restored.* | The same one-hour wait, but no user is accountable for the run, so the Retry is yours. |
-| *Restore model provider usage capacity, then retry the task. The provider did not report when its usage limit resets.* | The usage allowance is used up and the provider didn't say when it comes back. An exhausted allowance doesn't refill on its own, so there's nothing to wait for. Restore capacity, then click **Retry**. |
+| *Restore model provider usage capacity, then retry the task. The provider did not report when its usage limit resets.* | The usage allowance is used up and the provider didn't say when it comes back, so Paperclip has no time to wait for. Restore capacity, then click **Retry**. |
 
 Paperclip retries at most three times in a row without a successful run in between, so a provider that keeps reporting resets that don't restore capacity doesn't loop. If it doesn't retry after it said it would, the action changes to *Paperclip did not retry this task after the provider usage limit reset because* followed by the reason, for example *the task changed* or *three automatic Retries in a row did not restore usage*, and ends *Retry the task when usage capacity is available.* **Retry** stays on the task either way.
 
@@ -223,7 +223,7 @@ Click **Retry**. It continues in a fresh provider session, so check that the age
 | *The previous session is still shutting down. Your work is saved, and Paperclip finishes the cleanup automatically.* | Wait. This only shows while something is actually finishing that cleanup. When nothing is, the task offers **Retry** instead. |
 | *Retry is waiting for the previous execution to stop. Your message is saved.* | Wait. |
 | *Retry is waiting for the previous execution to finish recovery. Your message is saved.* | Wait. |
-| *Retry is waiting for Paperclip to verify that the previous execution stopped. Your message is saved.* | Wait. If Paperclip can't verify it by itself, the task asks a board operator to confirm instead. See [section 17](#17-task-asks-you-to-confirm-the-previous-server-stopped). |
+| *Retry is waiting for Paperclip to verify that the previous execution stopped. Your message is saved.* | Wait. If a local run's process was never recorded, the task asks a board operator to confirm instead. See [section 17](#17-task-asks-you-to-confirm-the-previous-server-stopped). |
 | *Retry is waiting for the current run to finish. Your message is saved.* | Wait, or stop the current run. |
 | *Retry is waiting for a pending approval or question to be resolved. Your message is saved.* | Answer the approval or question on the task. |
 | *Retry is waiting for the budget to allow new work. Check Costs for unrecorded or unpriced usage.* | See [When spend is uncertain](../guides/day-to-day/costs.md#when-spend-is-uncertain). |
@@ -300,10 +300,10 @@ Only a company owner or admin, an instance admin, or a board user on a local tru
 
 - The sandbox provider refused to create a sandbox with a temporary error, such as HTTP 429, 502, or 503, or a timeout. While Paperclip retries, the notice adds *Paperclip will retry automatically.*
 - A new sandbox didn't finish starting in time. On [Daytona](../reference/adapters/sandbox-providers.md#when-a-new-sandbox-is-slow-to-start), one attempt to get a fresh sandbox stops after at most 180 seconds instead of waiting out the whole operation timeout. The run ends with the code `environment_provider_unavailable`, and the notice reads *The sandbox for "…" did not finish starting in time. No agent work had started. Paperclip keeps retrying automatically until the provider is back; if it stays unavailable for 30 minutes, use Retry once it is available.*
-- The provider created a sandbox but couldn't start it. When Daytona puts a new sandbox in its `error` state, it removes that sandbox and Paperclip treats this as a temporary provider failure too, naming it *the provider could not start the sandbox*, and retries the same way. A sandbox whose snapshot build failed isn't retried like this, because the same build would fail again.
+- The provider created a sandbox but couldn't start it. When Daytona puts a new sandbox in its `error` state, Paperclip removes that sandbox and treats this as a temporary provider failure too, naming it *the provider could not start the sandbox*, and retries the same way. A sandbox whose snapshot build failed isn't retried like this, because the same build would fail again.
 - During a release, the app can update before the remote Runner does. Paperclip checks again every 60 seconds, up to 10 times, and this doesn't use up the task's normal retries. An agent going through verification keeps checking and isn't parked for it.
 
-For a sandbox provider problem, Paperclip first tries again after about 30 seconds, then after about 60 seconds. If the provider is still down, it doesn't hand the task to you yet. It waits for the provider instead: the task keeps showing as working with no **Retry**, the line reads *Waiting for "…" to come back. Paperclip continues this task automatically when it does.*, the banner reads **Waiting for the sandbox provider** with no countdown, and the **Sandbox** row in the task's properties reads **Waiting for the provider**. Only one waiting task per environment checks the provider, after 1, 2, and then every 5 minutes, so a long outage doesn't flood it with requests. The other waiting tasks start by themselves, a few at a time, once the provider hands out a sandbox again. This wait doesn't use up the task's normal retries.
+For a sandbox provider problem, Paperclip first tries again after about 30 seconds, then after about 60 seconds. If the provider is still down, it doesn't hand the task to you yet. It waits for the provider instead: the task keeps showing as working with no **Retry**, the line reads *Waiting for "…" to come back. Paperclip continues this task automatically when it does.*, the banner reads **Waiting for the sandbox provider** with no countdown, and the **Sandbox** row in the task's properties reads **Waiting for the provider**. Only one waiting task per environment checks the provider, after 1, 2, and then every 5 minutes, so a long outage doesn't flood it with requests. The other waiting tasks start by themselves once the provider hands out a sandbox again. This wait doesn't use up the task's normal retries.
 
 **Fix.** While the notice says *Paperclip will retry automatically.*, or the task is waiting for the provider, wait. No agent work started, so nothing is lost. If the provider stays unavailable for 30 minutes, the task gets the recovery notice **Environment provider was temporarily unavailable**: *Paperclip kept retrying automatically for 30 minutes, but the provider was still unavailable. No agent work started. Retry the task once the provider is available.* A recovery notice means automatic retries have run out: check the provider's status, or that the Runner received this release's update, then click **Retry**.
 
@@ -374,14 +374,14 @@ Two other cases also protect a person's message. If a server restart loses the w
 
 **Cause.** The storage service was down, overloaded, timing out, or dropping connections, or it turned down the server's credentials because they had expired or been rotated. Paperclip already rides out short outages on its own: storage calls that a run can't do without keep trying for up to five minutes, small uploads are resent, and a download that breaks partway picks up where it stopped. Only an outage that outlasts that ends the attempt.
 
-**Fix.** Usually nothing. The task shows as working, without a **Retry** button, and Paperclip tries again about once a minute, up to 10 times. After a credential rejection, the server fetches fresh credentials from its usual credential source before the next try, so a key rotated in a credentials file or an instance role is picked up without a restart. Keys set as environment variables still need a restart. A plain *access denied*, or a server that can't load any credentials at all, isn't treated as a temporary outage and fails the run.
+**Fix.** Usually nothing. The task shows as working, without a **Retry** button, and Paperclip tries again about once a minute, up to 10 times. After a credential rejection, the server asks its usual credential source for fresh credentials before the next try. A plain *access denied*, or a server that can't load any credentials at all, isn't treated as a temporary outage and fails the run.
 
 Paperclip only promises an automatic retry when one is actually scheduled. If no storage retry gets scheduled, for example because the run is held for recovery under another failure code, or the retry was refused or replaced by a case handoff, nothing retries it, and the message says so instead:
 
 - *File storage was unavailable, so this attempt stopped before it could save its work. Paperclip is not retrying it automatically. Retry or send a message to continue.*
 - *File storage rejected Paperclip's storage credentials (they may have expired or been rotated), so this attempt stopped before it could save its work. Paperclip is not retrying it automatically. Retry or send a message to continue.*
 
-Once storage is back, click **Retry** or send a message. Runs saved by an earlier release with the retry promise under a different code read with these messages too.
+Once storage is back, click **Retry** or send a message. A run from an earlier release that promised a retry under a different failure code also shows these messages now.
 
 If storage still isn't back after every automatic try, the run's message changes to *File storage stayed unavailable or kept rejecting Paperclip's storage credentials through every automatic retry, so Paperclip stopped retrying this task. Check the storage service and its credentials, then Retry.* Fix the storage service or the credentials, then click **Retry**.
 
@@ -431,7 +431,7 @@ Other notices put the advice in the message itself. **Workspace validation faile
 
 **Symptom.** A task's header shows **Waiting** instead of a live badge, and its conversation reads one of these:
 
-- *Waiting for Codie · 20 slots max · 41 of 295 in line · Configure*
+- *Waiting for Ada · 3 slots max · 2 of 7 in line · Configure*
 - *Waiting for PAP-5656 to finish*
 - **Waiting to start**
 
@@ -449,7 +449,7 @@ Other notices put the advice in the message itself. **Workspace validation faile
 
 **Symptom.** During an outage, for example while a sandbox provider refuses new sandboxes, tasks stop getting new automatic attempts. Queued recovery runs stay queued, while a **Retry** you click isn't held back.
 
-**Cause.** When most of a company's recent automatic runs fail before the agent starts, Paperclip pauses its own automatic work for that company so the outage doesn't multiply itself. Separately, Paperclip's own recovery continues a task at most six times an hour.
+**Cause.** When most of a company's recent automatic runs fail before the agent starts, Paperclip pauses its own automatic work for that company so the outage doesn't multiply itself. Separately, most of Paperclip's own recovery continues a task at most six times an hour.
 
 **Fix.** Fix the underlying problem if it's yours, or wait for the provider. Paperclip tries one run now and then and resumes by itself once runs start normally again, so you don't need to retry every task. To see what's happening, read `automaticWork` in [Check for Stranded Assigned Work](../reference/api/agents.md#when-automatic-work-is-paused).
 

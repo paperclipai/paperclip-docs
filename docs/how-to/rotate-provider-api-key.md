@@ -37,7 +37,7 @@ Use this when the key was pasted directly into the agent's environment variables
 
 Your agent's next run picks up the new value. No restart needed.
 
-> **Tip:** When a value looks like a credential, the row offers **Store as secret**. Click it, name the secret, and click **Store & bind** to move the key into the secret store and bind the row to it, so your next rotation can use Path B.
+> **Tip:** When a value looks like a credential, the row offers **Store as secret**. Click it, name the secret, click **Store & bind** to move the key into the secret store and point the row at it, and then click **Save changes**, so your next rotation can use Path B.
 
 ![The Environment variables card on an agent's Harness / Runtime page, with a GITHUB_TOKEN row bound to a secret and an Add variable link](../user-guides/screenshots/light/agents/test-environment-fail.png)
 
@@ -146,7 +146,7 @@ If the agent uses two providers (for example a model and an embedding provider),
 
 **"I added a new secret but the agent still 401s"** — Creating a secret in **Settings → Secrets** does *not* auto-rewire existing agents. The agent is still using whatever was wired into its `ANTHROPIC_API_KEY` (or equivalent) env-var row when you last saved it. Open the agent → **Secrets & variables** → **Environment variables**. If the row already points at a secret, click the secret name in the value field and pick the new one. If it holds a text value, clear the value first, then open the row's **Value source** switch and choose **Organization secret** and pick the new secret from **Select secret…** (with a value still in the field, that choice opens **Store value as secret** instead). Click **Save changes**. Then run the test from **Harness / Runtime**. If the row was set to **Text value** with the old key, that text value is what the agent keeps using, whatever new secret you create elsewhere — switching the row to **Organization secret** is the fix.
 
-**A 401 from the provider after a rotation** — Re-copy the key from the provider console, paste it as a text value temporarily to isolate which side is wrong, then move it back to an organization secret once the test passes.
+**A 401 from the provider after a rotation** — Re-copy the key from the provider console and, unless strict secret mode is on, paste it as a text value temporarily to isolate which side is wrong, then move it back to an organization secret once the test passes.
 
 **"API key invalid"** — Compare the env-var *name* against the provider's expected name (`ANTHROPIC_API_KEY`, not `ANTHROPIC_KEY`). Check the key prefix matches what the provider issues (`sk-ant-`, `sk-`, etc.). Whitespace pasted in front of or after the key is a common culprit.
 

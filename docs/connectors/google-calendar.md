@@ -18,7 +18,7 @@ Agents can read the calendars on your Google account, look up events, and check 
 
 - A Google Workspace account that can already see the calendars you want agents to use.
 - Developer Preview registration for that account, completed and confirmed by Google. Register every additional account before it connects; an unregistered account fails at authorization, not at connect time.
-- If your instance is not enrolled with Paperclip Cloud, you will need your own Google OAuth client with the **Calendar API** and **Calendar MCP API** enabled. [Set up your own Google OAuth app](google-setup.md) is the complete procedure — do it before you start here.
+- If your instance is not enrolled with Paperclip Cloud and an instance admin doesn't enroll it, you will need your own Google OAuth client with the **Calendar API** and **Calendar MCP API** enabled. [Set up your own Google OAuth app](google-setup.md) is the complete procedure — do it before you start here.
 
 ## Pick a capability group
 

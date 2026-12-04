@@ -133,7 +133,7 @@ When you remove a connection that uses the Paperclip-managed sign-in, or revoke 
 
 | You see | What it means |
 | --- | --- |
-| *"Paperclip's access to this Google account was also ended at Google."* | Done. Google no longer lists Paperclip for that account |
+| *"Paperclip's access to this Google account was also ended at Google."* | Done |
 | *"Other Paperclip connections still use this Google account, so Google keeps Paperclip's access until you remove those too."* | Expected. Remove the other connections too if you want access to end |
 | *"Paperclip's access was ended at Google. If more than one Google account was connected here, check your Google account's third-party connections to be sure."* | Access ended for at least one Google sign-in on the connection, but another is still used by other Paperclip connections, so Google keeps that one. Select **Open Google account connections** to check which accounts still list Paperclip |
 | *"Paperclip removed the connection but couldn't end its access at Google. You can remove Paperclip from your Google account's third-party connections."* | Paperclip couldn't get the access ended at Google. Select **Open Google account connections** and remove Paperclip there yourself |

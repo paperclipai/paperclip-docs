@@ -22,8 +22,6 @@ Google's Workspace MCP servers are in Developer Preview. Google registers both t
 2. Wait for the Google Group notification, then Google's final project-registration email. Google's guidance is usually a couple of days.
 3. Add every additional tester email and every additional Cloud project through Google's member request forms **before** connecting them. An unregistered account fails at authorization, not at connect time.
 
-If you plan to use Paperclip-managed sign-in rather than your own OAuth client, the Workspace email still has to be registered — the Cloud project on that path is Paperclip's.
-
 ## 2. If you are bringing your own OAuth client
 
 Skip this section if your instance is enrolled with Paperclip Cloud, Paperclip-managed sign-in is offered for Gmail, and you don't need the **Read & archive** group.

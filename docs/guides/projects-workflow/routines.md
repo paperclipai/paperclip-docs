@@ -118,11 +118,11 @@ At the end of each row are two buttons:
 - **Run now** — a play button that fires the routine straight away (see below). It turns into a spinner while the run starts.
 - **More menu** — the `⋯` button exposes **Edit**, **Run now**, **Move to...**, **Pause**/**Enable**, and **Archive**/**Restore**.
 
-Clicking the row opens the routine page. The buttons, switch, and menu don't navigate — they keep you on the list.
+Clicking the row opens the routine page. The buttons and switch don't navigate — they keep you on the list.
 
 ### Folders, sorting, filtering, and grouping
 
-Routines can live in folders. By default the list is grouped by folder, and routines you haven't filed yet sit in an **Unfiled** group. Until you've made a folder, a banner suggests grouping your routines, with a **Create your first folder** button (you can dismiss it), and the **Group** menu offers **New folder**.
+Routines can live in folders. By default the list is grouped by folder, and routines you haven't filed yet sit in an **Unfiled** group (routines that came bundled with an agent get their own **Built-in routines** group). Until you've made a folder, a banner suggests grouping your routines, with a **Create your first folder** button (you can dismiss it), and the **Group** menu offers **New folder**.
 
 Once you have folders, a folder rail lets you jump between **All routines**, each folder, and **Unfiled**, each with its routine count. Use a folder's menu to **Rename** it, **Edit color**, or **Delete** it — deleting a folder moves its routines to Unfiled rather than deleting them. To file a routine, open its `⋯` menu and choose **Move to...**. The toast that confirms the move has an **Undo** button. If the folders can't be loaded, the page says so with a **Retry** button, and your routines stay readable in the meantime.
 
@@ -148,7 +148,7 @@ Clicking **New routine** opens the same form you use to edit a routine, titled *
 - **Default agent**, **Project**, and **Default responsible user** pickers, plus **Responsibility** when the **Areas & Responsibilities dashboard** experimental setting is on.
 - **Secrets** — **Add secret** to give the routine's tasks environment values.
 
-Only the title is required. Draft routines without a default agent are valid — they save and stay off until you assign one. A new routine goes into the folder the list is showing and gets the default priority and delivery settings. When you click **Create routine**, Paperclip opens the new routine's page, where you can add a webhook.
+Only the title is required. Draft routines without a default agent are valid — they save and stay off. A new routine goes into the folder the list is showing and gets the default priority and delivery settings. When you click **Create routine**, Paperclip opens the new routine's page, where you can add a webhook.
 
 If the routine is created but a later step doesn't save, such as the schedule, you'll see *Routine created* with a note saying what's missing and to open Edit to try again.
 
@@ -178,7 +178,7 @@ Three controls sit at the top of the page. With **Streamlined UI** on and a desk
 
 - **Edit routine** — the pencil button. It opens the Edit dialog (see [Editing a routine](#editing-a-routine)).
 - **More routine actions** — the `⋯` menu with **Version history**, **Audit log**, and **Archive routine**. On an archived routine it offers **Restore routine** instead, which brings the routine back paused.
-- **Run now** — opens the same run dialog as the list row. This is the manual override. Once the run starts you'll see *Routine run started*, and the task appears under **History**.
+- **Run now** — opens the same run dialog as the list row. This is the manual override. Once the run starts you'll see *Routine run started*.
 
 An archived routine has no Edit or Run now button.
 
@@ -188,7 +188,7 @@ The left column answers "what is this, and when does it run?":
 
 - **Title** — the routine's name. When a plugin manages the routine, a line under the title reads *Managed by* and the plugin's name. The plugin owns the routine's title, instructions, schedule, and assignee, and you change them in that plugin's settings. Agents are told not to rewrite or copy a plugin-managed routine, and to reply with a link to the plugin's settings page and the routine instead. When your hosting operator manages plugins for you, there's no settings page to link, so agents say that the hosting operator controls the plugin's settings and link the routine instead.
 - **Status** — a switch that turns the routine on (`Active`) or off (`Paused`). The label beside it reads `Active`, `Paused`, `Draft`, or `Archived`, and, except on a draft, a short note follows: when it runs next (for example "Next run tomorrow at 9:00 AM"), "Runs when a webhook arrives", "Checked each time the agent wakes up", "Only runs when you start it", "Run now still works" for a paused routine, or "No longer runs" for an archived one. A paused routine also tells you what it's skipping, such as *Scheduled runs are skipped until this routine is on.* A draft has no default agent, so its switch is off and greyed out, and the page offers **Choose a default agent** to turn it on.
-- **Repeats** — one row per trigger. See [Repeats: schedules, webhooks, and other triggers](#repeats-schedules-webhooks-and-other-triggers). A routine with no triggers reads *Doesn't repeat. Runs only when you start it.*
+- **Repeats** — a row for each schedule and webhook, and one each for a standing check and an API trigger. See [Repeats: schedules, webhooks, and other triggers](#repeats-schedules-webhooks-and-other-triggers). A routine with no triggers reads *Doesn't repeat. Runs only when you start it.*
 - **Default agent** — the agent that does the work, linking to its page. A routine without one shows **Choose an agent**.
 - **Default responsible user** — see [The responsible user](#the-responsible-user).
 - **Project** — the routine's project, linking to its page, or "No project".
@@ -222,7 +222,7 @@ Each schedule and webhook is a row under **Repeats**, and so is a standing check
 
 - **Schedule** — the cron in **plain English**, such as "Weekdays at 9:00 AM" (an expression that matches no preset is shown as the raw cron), with its time zone on the right (or **Paused**). Click the row to change it in place: the popover has the [schedule editor](#cron-picker), a note saying which time zone the times are in, and **Remove schedule**, **Pause** (or **Resume**), and **Save schedule** buttons.
 - **Webhook** or **GitHub webhook** — with its label if it has one, and a status on the right: **Setup unfinished**, **Testing · events don't run**, **Waiting for the first event**, **Receiving events**, **Key rejected**, or **Paused**. While the routine is off, a live webhook reads **Ignoring events**. Click the row to open the [webhook dialog](#webhook-triggers).
-- **Standing check** — "Each time the agent wakes up". The agent carries out the instructions each time it wakes and reports what it found, without creating a task by itself. Standing checks come from the experimental [Areas & Responsibilities dashboard](../../experimental/responsibilities.md), and new ones can only be added while it's turned on.
+- **Standing check** — "Each time the agent wakes up". The agent carries out the instructions each time its heartbeat timer wakes it and reports what it found, without creating a task by itself. Standing checks come from the experimental [Areas & Responsibilities dashboard](../../experimental/responsibilities.md), and new ones can only be added while it's turned on.
 - **API** — "Started by an API call".
 
 Click a standing check or API row for a small popover with **Remove** and **Pause** (or **Resume**).
@@ -233,7 +233,7 @@ Removing a trigger from the page leaves a line such as *Weekdays at 9:00 AM remo
 
 Every task a routine creates runs under a person's authority. To see whose, look at **Default responsible user** on the routine page. Automatic tasks run for this person. Manual runs use the person who starts them: if you click **Run now** on a teammate's routine and pick your own agent, the task and the agent's run both use your account, and the routine keeps its saved responsible user.
 
-To hand a routine to someone else, or adopt it yourself, open **Edit**, search under **Find a person…** in **Default responsible user**, pick an active company member, and save. The change applies to future automatic tasks. Tasks the routine already created keep the person they had. You need permission to assign tasks (`tasks:assign`). For everyone else, including agents and Viewers, the picker is disabled. Once a routine has a responsible user you can change it, but you can't clear it.
+To hand a routine to someone else, or adopt it yourself, open **Edit routine** (the pencil button), search under **Find a person…** in **Default responsible user**, pick an active company member, and save. The change applies to future automatic tasks. Tasks the routine already created keep the person they had. You need permission to assign tasks (`tasks:assign`). For everyone else, including agents and Viewers, the picker is disabled. Once a routine has a responsible user you can change it, but you can't clear it.
 
 When an agent creates a routine, the responsible user is the person the agent is acting for. If there's no such person, Paperclip uses the parent task's responsible user or creator, then the company's default. The agent is still recorded as the routine's creator.
 
@@ -289,7 +289,7 @@ The editor itself doesn't print a summary line. Once saved, the schedule's row u
 
 Every schedule trigger is saved with an explicit **timezone**. A schedule you add in the UI starts in your browser's time zone (`Intl.DateTimeFormat().resolvedOptions().timeZone`). The scheduler evaluates cron expressions in that timezone, not in UTC. This matters for daylight saving: a routine set to "every weekday at 9am" in Europe/Amsterdam genuinely fires at 9am local time on both sides of a DST switch, rather than shifting by an hour.
 
-To change the time zone later (for example, you moved), open **Edit**, pick another zone in the **Time zone** menu under **Repeats**, and click **Save changes**. The menu offers the schedule's current zone, your browser's zone, `America/Los_Angeles`, `America/Chicago`, `America/New_York`, `Europe/London`, and `UTC`; for any other zone, use the [API](../../reference/api/routines.md). The Edit dialog changes the routine's first schedule. While a schedule is on, its row under **Repeats** shows the time zone it's saved with.
+To change the time zone later (for example, you moved), open **Edit routine** (the pencil button), pick another zone in the **Time zone** menu under **Repeats**, and click **Save changes**. The menu offers the schedule's current zone, your browser's zone, `America/Los_Angeles`, `America/Chicago`, `America/New_York`, `Europe/London`, and `UTC`; for any other zone, use the [API](../../reference/api/routines.md). The Edit dialog changes the routine's first schedule. While a schedule is on, its row under **Repeats** shows the time zone it's saved with.
 
 ---
 
@@ -416,7 +416,7 @@ Changed something in the sending app and want to check it without starting real 
 
 While it's testing, every delivery that passes authentication, including real events from the sender, is recorded as a test and **doesn't start the routine**. The dialog's footer reads *Testing. No tasks are created.* Send an event, wait for **Test event received**, and click **Finish testing** to go live again. Closing the dialog finishes testing too. Events that arrived while testing aren't replayed, and the webhook's status goes back to its last real delivery.
 
-If a webhook that was already live is left in test mode, for example because someone started a test and never finished it, its row under **Repeats** reads **Testing · events don't run**. Open it and click **Finish testing**.
+If a webhook that has already received a real event is left in test mode, for example because someone started a test and never finished it, its row under **Repeats** reads **Testing · events don't run**. Open it and click **Finish testing**.
 
 Each test start is recorded in the routine's [audit log](#version-history-and-audit-log) as *Started testing a webhook*.
 

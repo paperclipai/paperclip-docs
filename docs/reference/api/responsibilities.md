@@ -12,7 +12,7 @@ Much of the feature works through conversations. A person opens a task with an a
 
 If you're new to the API, read the [API Overview](./overview.md) first for the base URL, authentication, and error conventions.
 
-> **Experimental — off by default.** Every route on this page checks the instance setting `enableResponsibilities`. While it's off, they respond `404 Not Found` with `{ "error": "Responsibilities are not enabled", "code": "responsibilities_disabled", "remediation": "..." }` (the routine-offer routes say `Routine suggestions are not enabled`, with no `code`). That `code` is how you tell a disabled feature from one that simply has no data. It's an instance-wide switch that gates the API as well as the UI. Treat the shapes below as subject to change between releases.
+> **Experimental — off by default.** Every route on this page checks the instance setting `enableResponsibilities`. While it's off, they respond `404 Not Found` with `{ "error": "Responsibilities are not enabled", "code": "responsibilities_disabled", "remediation": "..." }` (the routine-offer routes say `Routine suggestions are not enabled`, with no `code`). A `404` that carries this `code` means the feature is switched off, not that the record is missing. It's an instance-wide switch that gates the API as well as the UI. Treat the shapes below as subject to change between releases.
 
 ---
 
@@ -75,7 +75,7 @@ POST /api/responsibilities/{id}/delegate
 
 ## Areas
 
-Areas have no owner: any board user with write access to the company manages them, and so can an agent acting for a member of the company. Any other agent can only propose one.
+No one owns an area. Any board user who can write to the company can create, change, or delete one, and so can an agent acting for a member of the company. Any other agent's new area is saved as `proposed`.
 
 | Method | Path | What it does |
 |---|---|---|
@@ -88,11 +88,11 @@ Areas have no owner: any board user with write access to the company manages the
 
 ## Agents acting for a person
 
-An agent's run can work for a person. When that person **directed** the run, the agent acts for them: the run is their own chat or a task they made, or their message woke it. Other links don't count: if the run is tied to the person only because another member made them a task's responsible person, because they're a routine's person or the company default, or because an agent made the subtask, the agent gets none of their rights.
+An agent's run can work for a person. When that person **directed** the run, the agent acts for them: the run is their own chat or a task they made, or their message woke it. Nothing else counts: if the run is tied to the person any other way, the agent gets none of their rights.
 
-Such an agent gets the same rights as the person: it can change that person's responsibilities, change other people's too if the person is a company owner or admin, and change areas. Where a route needs this (`/unfile`, moving with `moveFrom`, deleting, and changing or deleting an area), an agent that doesn't act for such a person gets `403`, with a message ending `An agent acts for a person only in that person's own chat or task, or when their message woke the run.`
+Such an agent can change that person's responsibilities, change other people's too if the person is a company owner or admin, and change areas. Where a route needs this (`/unfile`, moving with `moveFrom`, deleting, and changing or deleting an area), an agent that doesn't act for such a person gets `403`, with a message ending `An agent acts for a person only in that person's own chat or task, or when their message woke the run.`
 
-Apart from deleting a responsibility, whatever it changes through the responsibility and area routes above is recorded, in the same transaction, as a new version of each affected dashboard, credited to the agent. The response names the version in the `X-Paperclip-Dashboard-Version` header, and `X-Paperclip-Dashboard-Owner` says whose history holds it. The headers are only set when a version was saved. A version holds the owner's active responsibilities and their areas, plus any area that a change recorded in one of the dashboard's stored versions created and that isn't archived, even an empty one, and any area the change being saved touches. Only the newest 30 versions are stored. So a change to a proposed or let-go responsibility that stays off the dashboard and touches no area saves no version. Neither does a change Undo couldn't reverse on an area other people's responsibilities also use, such as renaming it. Restoring a version puts back a bar's `standard` sentence, but not its metric settings or readings. The activity entry records `onBehalfOfUserId`.
+Apart from deleting a responsibility, most of what it changes through the responsibility and area routes above is recorded, in the same transaction, as a new version of each affected dashboard, credited to the agent. The response names the version in the `X-Paperclip-Dashboard-Version` header, and `X-Paperclip-Dashboard-Owner` says whose history holds it. The headers are only set when a version was saved. A version holds the owner's active responsibilities and their areas, plus any area that a change recorded in one of the dashboard's stored versions created and that isn't archived, even an empty one, and any area the change being saved touches. Only the newest 30 versions are stored. So a change to a proposed or let-go responsibility that stays off the dashboard and touches no area saves no version. Neither does a change Undo couldn't reverse on an area other people's responsibilities also use, such as renaming it. Restoring a version puts back a bar's `standard` sentence, but not its metric settings or readings. The activity entry records `onBehalfOfUserId`.
 
 ### Deleting needs a confirmation card
 
@@ -106,7 +106,7 @@ A person builds and edits their dashboard in a conversation with an agent. Each 
 
 | Method | Path | What it does |
 |---|---|---|
-| `GET` | `/api/companies/{companyId}/responsibility-dashboard` | The dashboard's state for a person: the default agent, any open conversation, a waiting proposal, and the latest change. |
+| `GET` | `/api/companies/{companyId}/responsibility-dashboard` | The dashboard's state for a person: the default agent, the latest conversation, a waiting proposal, and the latest change. |
 | `GET` | `/api/companies/{companyId}/responsibility-dashboard/versions` | Saved versions, newest first. |
 | `POST` | `/api/companies/{companyId}/responsibility-dashboard/conversation` | Start (or reopen) a conversation. Board only. Body: `{ "mode": "create" \| "edit", "ownerUserId"?, "agentId"? }`. `201` when a new one is created. |
 | `POST` | `/api/issues/{issueId}/dashboard-changes` | The agent in the conversation proposes changes. A new proposal replaces the waiting one. |
@@ -144,7 +144,7 @@ A bar conversation is a task a person opens from a responsibility so an agent ca
 
 Only the agent in the bar conversation can propose (`403`: `Only the agent in this bar conversation can propose a bar`). A metric's `display` is `number`, `percent`, `line`, or `bar`.
 
-An agent records readings only on an active responsibility, and only when it runs the responsibility or is assigned a task or routine under it.
+Through the readings route, an agent records readings only on an active responsibility, and only when it runs the responsibility or is assigned a task or routine under it.
 
 ```
 POST /api/issues/{issueId}/bar-proposals
@@ -161,14 +161,14 @@ An agent can write a responsibility's status: one of `behind`, `at_risk`, `on_tr
 |---|---|---|
 | `GET` | `/api/companies/{companyId}/responsibilities/status-reports` | The current status of each of a person's active responsibilities. |
 | `GET` | `/api/responsibilities/{id}/status-report` | One responsibility's current status, its reporter, and recent reports. |
-| `POST` | `/api/responsibilities/{id}/status-report` | Write a status. Allowed for the responsibility's reporter, any agent with work under it, and anyone who may edit the responsibility. Returns `201`. |
-| `POST` | `/api/responsibilities/{id}/status-report/request` | Request an update from the reporter, which creates a task for it. Board only: the owner or a company admin. |
+| `POST` | `/api/responsibilities/{id}/status-report` | Write a status. Allowed for the responsibility's reporter, any agent with work under it, and any board user who may edit the responsibility. Returns `201`. |
+| `POST` | `/api/responsibilities/{id}/status-report/request` | Request an update from the reporter, which creates a task for it unless an earlier request is still open. Board only: the owner or a company admin, with `tasks:assign`. |
 | `GET` | `/api/companies/{companyId}/responsibilities/summary` | A written summary of where a person's responsibilities stand. |
 | `GET` | `/api/responsibilities/{id}/summary` | The summary for one responsibility. |
 
 ```
 POST /api/responsibilities/{responsibilityId}/status-report
-{ "status": "at_risk", "message": "Drifted from 2.1 s to 2.4 s as the catalogue grew.", "detail": "The image pipeline rebuild is the fix and it is two weeks late." }
+{ "status": "at_risk", "message": "Signups fell 12% this week after the pricing page changed.", "detail": "We are testing the old page again from Monday." }
 ```
 
 ---
@@ -185,7 +185,7 @@ POST /api/responsibilities/{responsibilityId}/status-report
 | `POST` | `/api/issues/{issueId}/automation-proposals/{interactionId}/decline` | Decline it. Board only. |
 | `POST` | `/api/routines/{routineId}/standing-check-results` | The agent that runs a standing check reports what it found on this wake-up. Returns `201`. |
 
-A proposal's `trigger.kind` is `schedule` (with a `cadence`), `webhook` (with a `caller`), or `standing_check` (with `lookFor` and `whenFound`). A standing check is a routine trigger of kind `heartbeat`: whenever the agent's heartbeat timer wakes it, it gets the routine's instructions and carries them out. While this setting is off, creating a `heartbeat` trigger on a routine fails with `422` (`Standing checks are not enabled`, code `standing_checks_not_enabled`).
+A proposal's `trigger.kind` is `schedule` (with a `cadence`), `webhook` (with a `caller`), or `standing_check` (with `lookFor` and `whenFound`). A standing check is a routine trigger of kind `heartbeat`: when the agent's heartbeat timer wakes it with no task, the routine's instructions are added to that wake-up. While this setting is off, creating a `heartbeat` trigger on a routine fails with `422` (`Standing checks are not enabled`, code `standing_checks_not_enabled`).
 
 When accepting a webhook automation returns a secret, it's shown once and the response is sent with `Cache-Control: no-store`.
 

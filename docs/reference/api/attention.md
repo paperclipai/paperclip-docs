@@ -53,8 +53,8 @@ The response is an `AttentionFeed` with these top-level fields:
 | `companyId` | The company that owns the feed. |
 | `generatedAt` | When Paperclip generated this view. |
 | `totalCount` | The number of items in the whole filtered feed, before paging. |
-| `deskBadgeCount` | Your current **For you** cards, the same number as `viewCounts.mine`. This is the number behind the sidebar badge. |
-| `viewCounts` | Cards in each view for you: `{ mine, unassigned, company, archived, all }`. Counted before the view, date, and queue filters and paging, so every surface shows the same numbers. Cards you archived or snoozed count only under `archived`, and a group of related cards counts once. |
+| `deskBadgeCount` | How many cards your **For you** view holds right now; it always equals `viewCounts.mine`. The sidebar badge shows this number. |
+| `viewCounts` | How many cards each view holds for you: `{ mine, unassigned, company, archived, all }`. Paperclip counts them ahead of paging and of the view, date, and queue filters, which keeps the numbers identical wherever you see them. A card you archived or snoozed is counted in `archived` alone, and related cards grouped as one obligation add one to the count. |
 | `nextCursor` | Pass this back as `cursor` for the next page, or `null` when you have reached the end. |
 | `countsBySourceKind` | Counts grouped by each attention source. |
 | `items` | The ranked `AttentionItem` records for this page. |
@@ -79,10 +79,10 @@ Items also carry their sidecar state and a little provenance:
 | `audience` | Where the card shows: `{ kind, userId, reason }`. See [Audience and views](#audience-and-views). |
 | `requester` | Who asked: `{ kind: "agent" \| "user", id, name }`, or `null` for a system alert. |
 | `stale` | `{ reason }` when the card has gone quiet, otherwise `null`. See [Stale cards](#stale-cards). |
-| `required` | `true` for an approval or governed request that keeps its gate closed until someone answers it. |
+| `required` | `true` when the card holds work back until someone responds: every approval, and the task requests that can't be deferred. |
 | `closeModes` | The [close](#close-a-card) modes this card supports: some of `withdraw`, `archive`, and `snooze`. |
-| `changeFingerprint` | An opaque value for the card's important content. Send it when you archive or snooze, and the card returns when this changes. |
-| `obligationKey` / `obligationLeadId` | Set when several cards are one obligation, such as a pending approval and the in-review state of its task, or a blocked task and the failed run that caused it. The UI shows the lead card and folds the others into it. `null` when the card stands alone. |
+| `changeFingerprint` | An opaque value built from the card's important content and whether the card is addressed to you. Pass it along when you archive or snooze; the card shows again once that content differs, or once the card is addressed to you anew. |
+| `obligationKey` / `obligationLeadId` | Shared by cards that stand for a single obligation, for example a waiting approval together with its task sitting in review, or a blocked task together with the failed run behind it. `obligationLeadId` names the main card, and the UI nests the rest under it. Both are `null` for a card on its own. |
 
 ### Sources and severity
 
@@ -126,16 +126,16 @@ For a card that isn't a company alert, Paperclip takes the first of these that n
 
 ### Stale cards
 
-A stale card is still open and answerable. `stale.reason` is one of:
+Going stale doesn't close a card: you can still answer it. `stale.reason` is one of:
 
 | Reason | When |
 |---|---|
-| `issue_closed` | Its task is done or cancelled, but the card is still pending. |
+| `issue_closed` | The card is still waiting even though its task is done or cancelled. |
 | `aged` | Nothing important has changed for 30 days. |
 | `decision_expiring` | A decision has used 80% or more of its time limit. |
 | `unowned` | It has had no owner for 7 days. It then moves to the `company` view. |
 
-Paperclip never withdraws a stale card on its own, and never treats one as approved.
+Paperclip doesn't withdraw a stale card by itself, and doesn't count one as approved.
 
 ### Decision owners
 
@@ -197,8 +197,8 @@ curl -s \
 | Param | Description |
 |---|---|
 | `search` | Case-insensitive match against the record's title, the issue identifier, or the issue title. Up to 200 characters. |
-| `outcome` | Only records with this outcome. The history panel offers `accepted`, `answered`, `rejected`, `decided`, `withdrawn`, `expired`, `issue_closed` (closed with its task), and `cancelled`. `withdrawn` covers withdrawn requests and the decisions and approvals a person withdrew; `expired` is a time-out or a superseded request, never one that closed with its task. Item reviews match `accepted` or `rejected` according to the verdicts they recorded, so a mixed review can match both. `answered` leaves out item reviews. |
-| `scope` | `all` (default) for every person's history, or `mine` for what you answered, withdrew, or transferred, what someone else handled for you, and the cards that were meant for you. |
+| `outcome` | Only records with this outcome. The history panel offers `accepted`, `answered`, `rejected`, `decided`, `withdrawn`, `expired`, `issue_closed` (closed with its task), and `cancelled`. `withdrawn` matches requests that were withdrawn, plus decisions and approvals a person withdrew. `expired` matches records that ran out of time or were replaced by a newer request, and leaves out requests that closed along with their task. Item reviews match `accepted` or `rejected` according to the verdicts they recorded, so a mixed review can match both. `answered` leaves out item reviews. |
+| `scope` | `all` (default) for every person's history, or `mine` for records you acted on (answered, withdrew, or transferred), records another person handled on your behalf, and cards whose audience was you. |
 | `handledForMe` | `true` for only the cards meant for you that someone else handled. |
 | `agentId` | Only records raised by this agent (UUID). |
 | `projectId` | Only records on issues in this project (UUID). |
@@ -220,10 +220,10 @@ The response is a page of `{ items, nextCursor }`. `nextCursor` is `null` when y
 | `projectId`, `projectName` | The issue's project, or `null`. |
 | `title` | The record's title, falling back to the issue title. |
 | `outcome` | The raw status, for example `accepted`, `answered`, or `decided`. |
-| `resultOutcome` | The more specific close, when the status alone hides it: `withdrawn`, `skipped`, or `issue_closed`. `null` for an ordinary answer. |
+| `resultOutcome` | `withdrawn`, `skipped`, or `issue_closed` when the record closed that way and `outcome` doesn't show it; otherwise `null`. |
 | `label` | A short, readable result, such as `Approved`, `Changes requested`, `Answers recorded`, `Superseded`, `Answered in task`, `Withdrawn by user`, `Closed with task`, a tally like `2 approved · 1 rejected` for item reviews, or the label of the chosen option for a decision. |
-| `action` | What the person did, as `{ outcome, detail }`, using the same verbs as [receipts](#receipts). `detail` holds the chosen option of a decision or the verdict counts of an item review. `null` when no person acted, such as an expiry. |
-| `reason` | The reason given for a withdrawal, skip, or rejection, if any. |
+| `action` | `{ outcome, detail }` for what the person did, with the verbs [receipts](#receipts) use. On a decision, `detail` is the option picked; on an item review, it's the tally of verdicts. If nobody acted, for example on an expiry, `action` is `null`. |
+| `reason` | The reason given for a withdrawal or skip, or for a rejected confirmation, if any. |
 | `handledForUserId` | The person the card was meant for, when someone else answered or withdrew it. |
 | `resolvedAt` | When it was resolved. |
 | `resolvedByUserId` / `resolvedByAgentId` | Who resolved it, when that's recorded. |
@@ -321,7 +321,7 @@ POST /api/companies/{companyId}/attention/{sourceKind}/{sourceId}/close
 POST /api/companies/{companyId}/attention/{sourceKind}/{sourceId}/transfer
 ```
 
-When someone else answered or closed the source first, any of them returns `409` with `"Already answered"` and details `{ code: "attention_already_closed", sourceKind, sourceId, status, resolvedByUserId, resolvedByAgentId, resolvedAt }`. The first answer wins.
+When someone else answered or closed an interaction, decision, or approval first, any of them returns `409` with `"Already answered"` and details `{ code: "attention_already_closed", sourceKind, sourceId, status, resolvedByUserId, resolvedByAgentId, resolvedAt }`. The first answer wins.
 
 ### Claim a card
 
@@ -337,16 +337,16 @@ One route covers the three ways to close a card:
 
 | `mode` | Effect |
 |---|---|
-| `withdraw` | Closes the request for everyone because it's out of date. It's never an approval. It runs the source's own withdraw or cancel, which tells the agent. Works on `issue_thread_interaction`, `decision`, and `approval` cards other than hire requests. |
-| `archive` | Hides the card for you only, until its content changes. The source stays open and teammates still see it. |
-| `snooze` | Hides the card for you only, until `until` or until its content changes. It doesn't change any shared deadline. |
+| `withdraw` | Ends the request for all viewers as no longer relevant, and doesn't count as approving it. Paperclip uses the source's own withdraw or cancel, so the agent hears about it. Works on `issue_thread_interaction`, `decision`, and `approval` cards other than hire requests. |
+| `archive` | Takes the card out of your own views until its content changes. The source isn't closed, and your teammates keep seeing the card. |
+| `snooze` | Takes the card out of your own views until the `until` time, or sooner if its content changes. Shared deadlines stay as they are. |
 
 | Field | Notes |
 |---|---|
 | `mode` | Required. `withdraw`, `archive`, or `snooze`. |
-| `reason` | Optional, up to 4000 characters. Why the request is out of date; it shows in history and is sent to the agent. |
+| `reason` | Optional, up to 4000 characters. With `withdraw`, it explains why the request no longer applies; history shows it and the agent receives it. |
 | `until` | Required for `snooze`, and must be a future ISO timestamp with an offset. Other modes must not send it (`"Only snooze takes an until time"`). |
-| `fingerprint` | Optional, for `archive` and `snooze`: the card's `changeFingerprint` as you saw it. The card returns when its content no longer matches. Leave it out to use the current version. `withdraw` doesn't take one. |
+| `fingerprint` | Optional, for `archive` and `snooze`: the `changeFingerprint` you saw on the card. If the card's content moves on from that version, it comes back. Without it, Paperclip takes the card's current value. `withdraw` rejects it. |
 
 ```bash
 curl -s -X POST \
@@ -383,19 +383,19 @@ The rules:
 
 ### Receipts
 
-When someone else acts on a card that was meant for you, `GET /attention?view=mine` returns a receipt for it in `receipts`, newest first. Receipts aren't cards and never count toward a badge. Each one stays for seven days, or until you dismiss it.
+When someone else acts on a card that was meant for you, `GET /attention?view=mine` returns a receipt for it in `receipts`, newest first. Receipts sit outside the card list and don't add to any badge count. You see each one for seven days unless you dismiss it sooner.
 
 | Field | What you get |
 |---|---|
-| `id` | The activity entry the receipt comes from. |
+| `id` | The ID of the activity log entry behind the receipt. |
 | `dismissalKey` | Pass it to the [inbox-dismissal routes](#dismiss-or-snooze-an-item) to hide the receipt. |
 | `outcome` | One of `answered`, `approved`, `rejected`, `changes_requested`, `revision_requested`, `decided`, `withdrawn`, `skipped`, `transferred`, `kept_paused`, or `limit_raised`. |
 | `sourceKind`, `sourceId`, `title` | The card the action was on. |
 | `actorUserId` | Who acted. |
-| `transferredToUserId` | For `transferred`, who got the card. |
+| `transferredToUserId` | On a `transferred` receipt, the person the card went to. |
 | `reason` | The reason they gave, or `null`. |
 | `issue`, `href` | The task, and where the source lives now. |
-| `createdAt`, `expiresAt` | When it happened, and when the receipt leaves on its own. |
+| `createdAt`, `expiresAt` | The time of the action, and the time the receipt disappears without being dismissed. |
 
 Archiving, snoozing, and claiming never create a receipt.
 

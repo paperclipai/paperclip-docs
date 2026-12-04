@@ -20,9 +20,9 @@ Each row explains why it needs you now and links to the work behind it. You may 
 
 Paperclip ranks the visible queue by recent activity and urgency. That makes it a good starting point for your operating day, but it is not a permanent event archive: a row leaves when its underlying work no longer needs attention.
 
-Rows that Paperclip can complete in place — approvals, issue-thread interactions, join requests, and proposed decisions — give you the relevant decision controls. A few problem rows have their own quick fixes too: a failed run offers **Retry**, and a budget hard stop lets you **Keep paused** or raise the limit and resume. Other rows take you to the original issue, alert, or record so you can inspect the context before you act.
+Rows that Paperclip can complete in place — approvals, issue-thread interactions, join requests, proposed decisions, and stalled reviews — give you the relevant decision controls. A few problem rows have their own quick fixes too: a failed run on a task offers **Retry**, and a budget hard stop lets you **Keep paused** or raise the limit and resume. Other rows take you to the original issue, alert, or record so you can inspect the context before you act.
 
-When an ordinary confirmation on a task has been replaced by a newer one to the same person, Paperclip hides the older one so you don't answer something that no longer matters. A request whose task has since been closed moves to the [Stale](#stale-cards) group instead of your current cards.
+When an ordinary confirmation on a task has been replaced by a newer one to the same person, Paperclip hides the older one so you don't answer something that no longer matters. A card still open after its task is closed moves to the [Stale](#stale-cards) group instead of your current cards.
 
 ---
 
@@ -34,7 +34,7 @@ Not every card is for you. Paperclip works out who each card belongs to, and a r
 |---|---|
 | **For you** | Cards meant for you. This is where the page opens, and its count is the number on the sidebar badge. |
 | **Unassigned** | Cards that need a person but have no owner yet. Any board member can answer one, and you can claim a request to make it yours. |
-| **Company** | Company-wide alerts for operators: failed runs, agent errors, budget stops, and join requests. |
+| **Company** | Company-wide alerts for operators: failed runs, agent errors, budget warnings and stops, join requests, and recoveries owned by the board, plus cards that sat too long with no owner. |
 | **Archived** | Cards you archived or snoozed for yourself. |
 | **Everyone** | Every person's cards, except requests sent directly to someone else. You only see this tab if you can act in the company. Viewers don't get it. |
 
@@ -48,7 +48,7 @@ Placement only decides where a card shows. It doesn't change who is allowed to a
 
 ## Decide who gets cards nobody owns
 
-When a card names nobody, it waits in **Unassigned**. You can give those cards an owner up front instead, so they land on a real person's **For you** list.
+When Paperclip can't find a person for a card that needs one, it waits in **Unassigned**. You can name a person to receive those cards instead, so they show up on that person's **For you** tab.
 
 In **Settings**, on the **General** page, the **Decisions** section has two owners. Each one saves as soon as you pick it:
 
@@ -67,7 +67,7 @@ An ownerless request shows a **Claim** button next to its *No owner yet* line. *
 
 Every card also has a **Close…** menu (the **⋯** button) with the actions that make sense for it.
 
-- **Transfer to…** — hands a request to someone else. It moves to their **For you** list, and the history records the transfer. Only the person it's addressed to, or a company owner or admin, can move someone else's request. The new person must be able to open the task, and a question asked in a chat stays with the person in that chat.
+- **Transfer to…** — hands a request to someone else. It moves to their **For you** list, and the history records the transfer. Only the person it's addressed to, a company owner or admin, or an instance admin can move someone else's request. The new person must be able to open the task, and a question asked in a chat stays with the person in that chat.
 - **Withdraw request…** — closes a request for everyone because it's out of date. It never counts as an approval. You can add a reason, which shows in the history and is sent to the agent that asked. Hire requests can't be withdrawn: reject them instead. Cards that aren't requests, such as failed runs, budget stops, and reviews, have their own actions instead.
 - **Archive for me** and **Snooze for me** — hide the card just for you. See [Set something aside](#set-something-aside-without-losing-it).
 - **Open source** — opens the task or record behind the card.

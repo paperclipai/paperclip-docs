@@ -451,7 +451,7 @@ API triggers do not create a public URL. They exist so the routine can be fired 
 }
 ```
 
-A `heartbeat` trigger is a standing check. Paperclip doesn't start a run for it; instead, whenever the routine's agent wakes on its heartbeat timer without a task, that wake's prompt includes the routine's instructions to carry out. It's part of the experimental [Areas & Responsibilities dashboard](../../experimental/responsibilities.md), so while the `enableResponsibilities` setting is off, creating one fails with `422` (`Standing checks are not enabled`, code `standing_checks_not_enabled`). See [Automation and standing checks](responsibilities.md#automation-and-standing-checks) for how an agent reports what it found.
+A `heartbeat` trigger is a standing check. Paperclip doesn't start a run for it; instead, while the routine is active and the trigger is on, whenever the routine's agent wakes on its heartbeat timer without a task, that wake's prompt includes the routine's instructions to carry out. It's part of the experimental [Areas & Responsibilities dashboard](../../experimental/responsibilities.md), so while the `enableResponsibilities` setting is off, creating one fails with `422` (`Standing checks are not enabled`, code `standing_checks_not_enabled`). See [Automation and standing checks](responsibilities.md#automation-and-standing-checks) for how an agent reports what it found.
 
 ---
 
@@ -553,7 +553,7 @@ To finish setup, `PATCH /api/routine-triggers/{triggerId}` with `setupPending: f
 
 ### Testing a live webhook again
 
-You can put a live webhook back into test mode with `PATCH /api/routine-triggers/{triggerId}` and `{ "setupPending": true }`. While it's testing, every authenticated delivery, real events from the sender included, is recorded as a test and never starts the routine.
+You can put a live webhook back into test mode with `PATCH /api/routine-triggers/{triggerId}` and `{ "setupPending": true }`. While it's testing, no delivery starts the routine, and each authenticated delivery the trigger doesn't ignore, real events from the sender included, is recorded as a test.
 
 Only some triggers can go back into test mode:
 
@@ -907,7 +907,7 @@ A run skipped by the concurrency policy carries no `failureReason` — it record
 
 The list view also shows the current active issue for a routine when one exists.
 
-In the UI, **History** on the routine page lists the execution issues the routine created, newest first, 20 at a time — the same tasks you get from `GET /api/companies/{companyId}/issues?originKind=routine_execution&originId={routineId}`. Runs that never created an issue, such as skipped ticks, appear in this endpoint. The page just counts runs that were folded into a task that was still in progress.
+In the UI, **History** on the routine page lists the execution issues the routine created, newest first, 20 at a time — the same tasks you get from `GET /api/companies/{companyId}/issues?originKind=routine_execution&originId={routineId}`. Runs that never created an issue, such as skipped ticks, appear in this endpoint. The page just counts, among the routine's 25 most recent runs, those that were folded into a task that was still in progress.
 
 ---
 

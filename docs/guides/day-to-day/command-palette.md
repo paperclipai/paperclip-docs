@@ -88,7 +88,7 @@ It keeps the best few project matches and, when projects are showing, trims the 
 
 ## Recent tasks in the sidebar
 
-The palette isn't the only quick way back to a task. In the sidebar of the [Classic workspace](../../experimental/coordinator-workspace.md#use-the-classic-workspace-instead), the tasks you've been working on are listed under a **Recent Tasks** heading near the bottom, so they stay one click away, no searching or scrolling the full Tasks list required. (The standard [Coordinator workspace](../../experimental/coordinator-workspace.md) has its own **Recents** list instead.)
+The palette isn't the only quick way back to a task. In the sidebar of the [Classic workspace](../../experimental/coordinator-workspace.md#use-the-classic-workspace-instead) (with **Streamlined UI** on, the default), the tasks you've been working on are listed under a **Recent Tasks** heading near the bottom, so they stay one click away, no searching or scrolling the full Tasks list required. (The standard [Coordinator workspace](../../experimental/coordinator-workspace.md) has its own **Recents** list instead.)
 
 A few things worth knowing:
 

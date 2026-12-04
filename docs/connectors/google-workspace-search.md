@@ -35,8 +35,8 @@ This connector only searches. It returns results with links; it does not read a 
 ## Connect Google Workspace Search
 
 1. Open **Connectors** and select **Google Workspace Search**.
-2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity or narrow the agents, select **Change**.
-3. If setup opens on **Connect with Paperclip** or *Google Workspace Search sign-in is unavailable*, select **Use your own Google Workspace Search OAuth app**. Then supply the client ID and secret of your own Google OAuth app, from [Set up your own Google OAuth app](google-setup.md).
+2. If setup opens on **Connect with Paperclip** or *Google Workspace Search sign-in is unavailable*, select **Use your own Google Workspace Search OAuth app**. Then supply the client ID and secret of your own Google OAuth app, from [Set up your own Google OAuth app](google-setup.md).
+3. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity or narrow the agents, select **Change**.
 4. Complete Google's consent screen with the registered Workspace account.
 
 One capability group, **Search Workspace**, requesting `gmail.readonly`, `drive.readonly`, `calendar.readonly`, and `chat.messages.readonly`. There is a single operation, `search_corpus`.

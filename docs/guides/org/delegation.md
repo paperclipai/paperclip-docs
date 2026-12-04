@@ -115,7 +115,7 @@ CEO
     └── Content Writer
 ```
 
-The CEO assigns high-level tasks to the CTO and CMO. When the work calls for it, they break those down and assign subtasks to their own reports. You can interact with just the CEO — the rest runs automatically.
+The CEO assigns high-level tasks to the CTO and CMO. When the work calls for it, they break those down and assign subtasks to their own reports.
 
 ### Hire-on-demand
 

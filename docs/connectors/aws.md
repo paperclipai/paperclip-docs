@@ -174,7 +174,7 @@ While you set up the role method, the AWS step can show one of these banners:
 | **Couldn’t load the AWS setup** | Paperclip couldn't fetch this connection's setup. The banner says why | Fix what it says, then open the setup again |
 | **AWS didn’t accept the connection yet** | **Test connection** failed. The banner shows the reason. When the server reports an AWS connection problem, that's a plain-language message such as the ones below; any other failure shows Paperclip's usual error text | Fix what the message says, then select **Test connection** again |
 
-Paperclip replaces AWS's error text, which can include account IDs and ARNs, with a message of its own, such as one of these:
+Paperclip replaces AWS's error text with a message of its own, such as one of these:
 
 | Message | Likely cause | Fix |
 | --- | --- | --- |
@@ -194,7 +194,7 @@ Limitations: one connection reaches one AWS account through one IAM user or role
 
 ## For developers
 
-The role method relies on a per-company workload identity issuer. Its two public endpoints need no sign-in and return only public keys:
+The role method relies on a per-company workload identity issuer. Its two public endpoints need no sign-in:
 
 | Method | Path | Returns |
 | --- | --- | --- |
@@ -203,7 +203,7 @@ The role method relies on a per-company workload identity issuer. Its two public
 
 Both paths sit at the root of your Paperclip address, not under `/api`. If a reverse proxy or firewall only passes `/api` and the web app through, also pass `/oidc/companies/` through publicly, with no sign-in in front of it, or AWS can't fetch them.
 
-Both answer `404` until the company has a signing key, which Paperclip creates the first time it signs a token for one of the company's connections, or when an AWS role connection is saved as a draft, which the setup screen does when you select **Connect**. A token is only signed for a connection that's switched on, or a draft still being set up. The discovery document is also `404` while the instance has no public HTTPS address, or its address has a port or is a loopback host. Responses can be cached for five minutes.
+Both answer `404` until the company has a signing key, which Paperclip creates the first time it signs a token for one of the company's connections, or when an AWS role connection is saved as a draft, which the setup screen does when you select **Connect**. A token is only signed for a connection that's switched on, or a draft still being set up. The discovery document is also `404` while the instance has no public HTTPS address, or its address has a port or is a loopback host. Successful responses can be cached for five minutes, and a `404` for one minute.
 
 The guided setup reads `GET /api/tool-connections/{connectionId}/aws-setup`, which returns the issuer, audience, subject, role name, trust policy, and CloudFormation template for one AWS role connection, and never a secret. To save the draft it starts from, the connect call sends `saveDraft: true`. [Tool gateway API](../reference/api/tool-gateway.md#aws-role-setup) has the details.
 

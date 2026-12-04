@@ -71,7 +71,7 @@ Compare the result with Circleback. If the agent shows the meetings as cards, th
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| Sign-in fails with *"This provider requires an HTTPS or loopback origin"* | Paperclip's callback address isn't HTTPS or a local loopback address | Make Paperclip's configured public URL an HTTPS address, or open Paperclip over HTTPS (or local loopback) when none is set, then sign in again. |
+| Sign-in fails with *"This provider requires an HTTPS or loopback origin"* | Paperclip's callback address isn't HTTPS or a local loopback address | Make Paperclip's configured public URL an HTTPS address, then sign in again. |
 | A meeting is missing | The signed-in Circleback user can't see it | Connect with an account that can see that meeting. |
 | The agent answered in text, but no card appeared | The agent used a search or read tool, not a display tool | Ask the agent to show the results, or check the task's activity for the tool it called. |
 | A card's button says the action needs approval | The action is set to **Ask first** | Answer the review request. See [Answer a connector review request](review-requests.md). |

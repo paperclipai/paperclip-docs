@@ -37,7 +37,7 @@ A browser sign-in grant eventually expires, and then the person who signed in ha
 
 ## Choose access
 
-Reach is the authorizing Sentry account's (or, with a user auth token, the token creator's): the organization selected during sign-in, and the projects that account can see within it. Sentry's own team membership and role decide the rest.
+Reach is the authorizing Sentry account's: with browser sign-in, the organization selected during sign-in and the projects that account can see within it; with a user auth token, what the token's creator can reach. Sentry's own team membership and role decide the rest.
 
 > **Note:** The connector's definition mentions organization, project, and environment scope, but those are descriptive — Paperclip does not enforce a project or environment filter on top of what Sentry grants. If an agent should only see one project, authorize with an account whose team membership is limited to it.
 

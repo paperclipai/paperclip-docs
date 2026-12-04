@@ -798,7 +798,7 @@ Request body:
 Behavior to know:
 
 - `interrupt` only works for board users.
-- `reopen` moves a `done` issue back to `todo`, and for board users a `cancelled` one too, except on a comment the assigned agent posts on its own closed task without `resume`. On a `blocked` issue it moves the task to `todo` too, as long as none of its blockers is still unresolved and its workspace doesn't need repair. On other statuses it has no effect for board users. An agent that sends `reopen` without `resume` gets `409` instead, and the comment isn't saved, when the issue is `cancelled` (restore it through the restore flow), `blocked` with unresolved blockers, or in any status other than `done`, `blocked`, `todo`, or `in_progress`.
+- `reopen` moves a `done` issue back to `todo`, and for board users a `cancelled` one too, except on a comment the assigned agent posts on its own closed task without `resume`. On a `blocked` issue it moves the task to `todo` too, as long as none of its blockers is still unresolved and its workspace doesn't need repair. On other statuses it has no effect for board users. An agent that sends `reopen` without `resume` gets `409` instead, and the comment isn't saved, when the issue is `cancelled` (restore it through the restore flow; a comment allowed only because it reports to the direct parent of the agent's current task is saved, with `reopen` ignored), `blocked` with unresolved blockers, or in any status other than `done`, `blocked`, `todo`, or `in_progress`.
 - On a `blocked` task held by a recovery hold, an agent comment that would move the task to `todo`, for example with `reopen` or `resume`, returns `409` with the same refusal as [Update Issue](#update-issue), and the comment isn't saved. Post the comment without `reopen` or `resume` instead.
 - `@mentions` in the comment body are context only. They don't wake the mentioned agent.
 - Comments are accepted on open and closed issues.
@@ -1701,21 +1701,21 @@ The response is `202 Accepted` when the retry is recorded and `200 OK` when it i
 | `requestId` | The retry request, or `null` when `stale`. |
 | `observedRunId` | The task's latest run as the server sees it. |
 | `presentation` | The task's refreshed `interruption` (see below). |
-| `refused` | Present as `{ "reason": "...", "message": "..." }` when Paperclip saved the request but turned it down for a reason another click can't change. `accepted` is then `false` and the status is `200`. `message` is safe to show as is. |
+| `refused` | Present as `{ "reason": "...", "message": "..." }` when the request was saved but couldn't start, and clicking again won't change that. `accepted` is then `false` and the status is `200`. `message` is safe to show as is. |
 | `alreadyMovedOn` | `true` when a `move_forward` request found nothing left to move: the task's latest run is no longer queued or running, and no continuation is waiting to be delivered. Nothing new is started. |
 | `scheduledRetry` | Present only when the task was counting down to a scheduled retry. Holds the `outcome` and `message` from [Retry a Scheduled Retry Now](#retry-a-scheduled-retry-now). |
 
-Paperclip tries to start a plain Retry before it answers, for up to 5 seconds, so an answer that arrives within that time and says `accepted: true` means the request wasn't turned down. If starting it takes longer, for example because it waits on the agent, the answer stays `accepted` and the Retry carries on in the background. A refusal comes back as `refused`, for example with the reason `previous_execution_unverified`, and the task page and the Inbox show its `message` instead of looking as though Retry worked. A `move_forward` request that finds nothing left to move shows *The task already moved on, so nothing new was started. It now shows its current state.*
+Before it answers, Paperclip waits up to 5 seconds for a plain Retry to start, so `accepted: true` in an answer that came back within that window means the Retry wasn't refused. If starting takes longer than that, say while it waits for the agent, you get `accepted` back and the Retry keeps going after the answer. A refusal comes back as `refused`, for example with the reason `previous_execution_unverified`, and the task page and the Inbox show its `message` instead of looking as though Retry worked. A `move_forward` request that finds nothing left to move shows *The task already moved on, so nothing new was started. It now shows its current state.*
 
 Clicking **Retry** while a scheduled retry counts down starts that retry right away instead of waiting for the countdown. Paperclip promotes the same scheduled run, so no second run is created, and logs `issue.scheduled_retry_retry_now` with `source: "task_retry"`. If the promotion doesn't start work (`waiting`, `gate_suppressed`, or `no_scheduled_retry`), the task page and the Inbox show its `message` as the reason. A `stale` response shows *This attempt was already replaced, so Retry did not start new work. The task now shows its current state.* and the Inbox stays where it is instead of opening the task.
 
-Each time the reason a saved retry waits changes, the task gets an `issue.execution_waiting` activity entry from the system, with the `requestId` and `reason` in its details. A task page you have open picks up the new wait as soon as that entry is logged, without a reload.
+Each time the reason a saved retry waits changes, the task gets an `issue.execution_waiting` activity entry from the system, with the `requestId` and `reason` in its details. If you have the task page open, it updates to show the new wait when that entry is logged; no reload needed.
 
 A retry is a new, durable request. If automatic repair had used up its attempts, a retry gives it a fresh set. A request that's waiting on shared work, such as cleanup or a running turn, absorbs later clicks. A request that was declined for its requester's access (`retry_authority_denied`) is replaced by the next click with a new key, so that retry runs with the new requester's access. On a task bound to an [Agent Chat conversation](#agent-chat-conversations), only the conversation owner can retry (`403`, *"Only the conversation owner can retry a chat run"*). Reusing an `idempotencyKey` for a different task or user returns `409` with *"This retry request belongs to a different task or user."*
 
 ### Move a waiting continuation forward
 
-When Paperclip continues a task by itself, the task shows as working and offers no **Retry**, because a second run would race the first. On a busy agent that next run can wait a long time behind other work. Once it has waited 15 minutes, `interruption.retryAction` becomes `move_forward` and the task page offers **Move it forward now**.
+While Paperclip is continuing a task on its own, the task shows as working with no **Retry** button, so you can't start a second run that competes with it. On a busy agent that next run can wait a long time behind other work. Once it has waited 15 minutes, `interruption.retryAction` becomes `move_forward` and the task page offers **Move it forward now**.
 
 Send the usual [Retry](#retry-a-task) body with `"retryAction": "move_forward"`. Paperclip never starts a second run for it. If the continuation is already in the agent's queue, your request joins that run and moves it ahead of automatic work. If it's recorded but not yet in the queue, Paperclip delivers it as the one run. The task keeps showing as working the whole time.
 
@@ -1952,7 +1952,7 @@ POST /api/issues/{issueId}/recovery-actions/confirm-run-stopped
 
 A local Paperclip Runner run can be cut off by a server restart after Paperclip asked to start the agent's runner but before it recorded the runner's process. The agent's provider may still be running, so Paperclip won't assume the run stopped, and a Retry on the task waits with the reason `process_identity_missing`. When a board operator can confirm it, the task's `interruption` switches to `userAction: "confirm_run_stopped"`.
 
-Once you've checked that no agent is still working on the task, use this route to say so. Any Retry that was waiting on this run is queued for the agent straight away.
+Once you've checked that no agent is still working on the task, use this route to say so. Any Retry that was waiting on this run is sent to the agent again straight away, unless something else still holds it.
 
 The caller rules match [Confirm the previous server stopped](#confirm-the-previous-server-stopped): a board user with the `runtime:confirm_owner_stop` action who can read the task.
 

@@ -45,11 +45,11 @@ Your three main destinations sit together in one group, between the **New task**
 - **Tasks** opens the company task list. Hover the row for a **New task** shortcut.
 - **Inbox** collects everything waiting on your decision. Its badge counts your open cards in the **Assigned to you** view, the ones meant for you, not everyone's.
 
-Want to hand off work right away? A **New task** button sits at the top, just above **Chat**, and opens the usual new-task form.
+Want to hand off work right away? A **New task** button sits at the top, above **Chat**, and opens the usual new-task form.
 
 Looking for something? Click the search icon beside the organization menu, at the very top of the sidebar. It opens the same quick search as ⌘K (Ctrl+K), covering tasks, agents, and projects.
 
-Other pages live under **More**: **Search**, **Dashboard**, **Projects**, **Routines**, **Artifacts**, **Agents**, **Skills**, **Connectors**, **Audit**, and **Settings**, plus **Cases** when that experiment is on. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. To take one back off, hover it and click its unpin icon.
+Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas & Responsibilities dashboard** experiment is on), **Projects**, **Routines**, **Artifacts**, **Agents**, **Skills**, **Connectors**, **Audit**, and **Settings**, plus **Cases** when that experiment is on. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. To take one back off, hover it and click its unpin icon.
 
 You can pin agents too, from the chat [contact list](agent-chat.md#opening-a-chat) or the **Agents** list. A pinned agent opens straight into your chat with it. Pages and agents share one list, in the order you pinned them, and you can drag a row by its grip to reorder it (or use the keyboard on the grip). Pins are saved in this browser, for your account, and a pinned agent only shows while its company is selected.
 
@@ -140,17 +140,17 @@ Use the toolbar above the queue to narrow it down:
 
 - **Search** your cards.
 - Filter by agent (**All agents**) or project (**All projects**).
-- Choose whose cards you see. **Assigned to you** is the default. **No owner yet** shows cards nobody has claimed, and **Company alerts** shows company-wide problems. If you can act in the company, you also get **All assignees** and each person by name.
+- Choose whose cards you see. **Assigned to you** is the default. **No owner yet** shows cards nobody has claimed; after a week without an owner they move to **Company alerts**, which also shows company-wide problems. If you can act in the company, you also get **All assignees** and each person by name.
 - Group the cards **By type** (the default, which splits them into **Decisions** and **Problems**), **By task**, **By agent**, or **By project**, or pick **No grouping**.
 - The **View** menu opens **Archived**, the cards you hid for yourself, and **Decision history**.
 
 An ownerless request has a **Claim** button, and a card's **Close…** menu (**⋯**) offers whichever of transferring, withdrawing, archiving, or snoozing that card supports. See [Claim, hand off, or withdraw a card](../guides/day-to-day/decisions.md#claim-hand-off-or-withdraw-a-card). On a desktop, when a card points at a document, you can open it beside the queue in a side panel tab.
 
-When you answer a card, it briefly turns into a receipt in place, then leaves the queue. When someone else handles a card that was meant for you, a note about it shows under **Updates**. When your **Assigned to you** queue is empty you'll see *"You're caught up."*
+Once you answer a card, a short receipt replaces it for a moment before it drops off the queue. When someone else handles a card that was meant for you, a note about it shows under **Updates**. When your **Assigned to you** queue is empty, with no updates or stale cards, you'll see *"You're caught up."*
 
 ### Decision history
 
-Choose **Decision history** from the **View** menu to see closed requests, agent decisions, and approvals. It replaces the queue in the main pane, and **Needs You** takes you back. It opens on **Handled by me or for me**; switch to **Everyone** for every person's history. You can search it, filter by outcome (**Approved**, **Answered**, **Changes requested**, **Decided**, **Withdrawn**, **Expired**, **Closed with task**, **Cancelled**, or **Handled for me**), agent, or project, group it, and sort it. Each entry links back to its task or approval. Scroll down and click **Load more decisions** to go further back.
+Choose **Decision history** from the **View** menu to see closed requests, agent decisions, and approvals. It replaces the queue in the main pane, and **Needs You** takes you back. By default it shows **Handled by me or for me**; pick **Everyone** to include other people's decisions too. You can search it, filter by outcome (**Approved**, **Answered**, **Changes requested**, **Decided**, **Withdrawn**, **Expired**, **Closed with task**, **Cancelled**, or **Handled for me**), agent, or project, group it, and sort it. Each entry links back to its task or approval. Scroll down and click **Load more decisions** to go further back.
 
 History only includes records you're allowed to read. The [Attention API](../reference/api/attention.md#read-decision-history) serves the same list.
 

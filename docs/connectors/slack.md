@@ -257,7 +257,7 @@ A read confirms the credential without putting a message in front of colleagues.
 | **Verify Slack connection** keeps waiting | Slack hasn't re-checked the Request URL since you saved credentials | In **Event Subscriptions**, click **Retry** beside the Request URL |
 | Your account never appears after the connect command | The command went to a different workspace or app | Send your app's exact slash command plus `connect` in the workspace where you installed it |
 | A mention in a channel does nothing | The bot isn't in the channel, the channel is off in **Allowed Channels**, or the bot was typed as plain text | Invite the bot, enable the channel, and pick the bot from @mention suggestions |
-| A new message in a channel doesn't reach the agent | A new channel message starts a conversation only when it @mentions the bot | @mention the bot to start the conversation |
+| A new message in a channel doesn't reach the agent | **Require at-mention in channels** is on, so a new channel message starts a conversation only when it @mentions the bot | @mention the bot to start the conversation, or turn **Require at-mention in channels** off in **Settings** |
 | The agent reads a channel but won't reply there | The channel is off in **Allowed Channels** | Enable it in **Settings** |
 | **Settings** shows **Add permissions to unlock more tools** | The app predates the newer Slack tools | Add the listed Bot Token Scopes in Slack and reinstall the app |
 | A question card only offers **Open in Paperclip** | The request needs Paperclip's full review screen, such as a rejection reason, an approval with side effects, or a very long request | Click **Open in Paperclip** and answer there. The Slack card updates and the result still arrives in the thread |

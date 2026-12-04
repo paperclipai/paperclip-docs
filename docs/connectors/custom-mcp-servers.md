@@ -22,7 +22,7 @@ What happens next depends on the server:
 
 ### Choose how the server signs in
 
-You only need this when the server's docs say exactly how to sign in. Select **Change** beside the sign-in line to see the options. Each one shows its fields right below it when you pick it:
+You need this when the server's docs say exactly how to sign in. Select **Change** beside the sign-in line to see the options. Each one shows its fields right below it when you pick it:
 
 - **Let Paperclip check** is the default. Paperclip asks the server and walks you through it.
 - **Key or token**: *"Paperclip sends your key as an Authorization header."*
@@ -59,7 +59,7 @@ To set it up:
 4. Enter the **Client ID** the provider shows for the Paperclip client, and any **Scopes** its docs list, separated with spaces.
 5. Select **Test connection**. Paperclip asks the sign-in service for a token, then lists the server's tools with it. When that works, the connection turns on.
 
-If the test fails, the draft and its key stay put, so you can fix things on the provider's side and test again. The message under **Machine sign-in didn't work** says what to change, for example:
+When the test fails, Paperclip keeps the draft connection and the key it created, so you can correct the provider's settings and select **Test connection** again. The message under **Machine sign-in didn't work** says what to change, for example:
 
 | Message | What to do |
 | --- | --- |
@@ -69,11 +69,11 @@ If the test fails, the draft and its key stay put, so you can fix things on the 
 | *"Paperclip couldn't find this server's sign-in service. Enter the sign-in service address or token URL from the provider's docs."* | Fill in **Sign-in service**. |
 | *"Remove the key from the server address. Machine sign-in sends credentials only to the sign-in service."* | Paste the address without the token in it. |
 
-Paperclip remembers the sign-in service you set it up with and sends the key or secret only there. If the server later points at a different service, Paperclip refuses with *"This server now sends sign-in to a different service"* and asks you to set up machine sign-in again before it trusts the new one.
+Paperclip remembers the sign-in service you set it up with and sends the key or secret only there. If the server later points at a different service, testing or rotating the connection fails with *"This server now sends sign-in to a different service"* and asks you to set up machine sign-in again before Paperclip trusts the new one.
 
 There is no refresh token with this kind of sign-in. Paperclip asks for a fresh access token when the old one is about to run out, and agents sharing the connection share that one request.
 
-Replacing a secret or key without downtime is done through the API today, with no button for it in the app yet. Paperclip checks a new secret before it replaces the old one, and a new key works alongside the current one until you finish the switch. See [Machine sign-in](../reference/api/tool-gateway.md#machine-sign-in) in the Tool Gateway reference.
+Replacing a secret or key without downtime is done through the API today, with no button for it in the app yet. Paperclip tests a new secret before it replaces the old one, and keeps signing with the current key until you finish switching to a new one. See [Machine sign-in](../reference/api/tool-gateway.md#machine-sign-in) in the Tool Gateway reference.
 
 ## Paste a config
 
@@ -136,7 +136,7 @@ A card can also work with you and with the agent:
 - **Messages it wants to send.** A card can propose a message for the task. You see the app's name followed by *"wants to send:"* and the text, for example *"Circleback wants to send:"*, and nothing is posted until you select **Send**. It then goes out as your own comment, exactly as if you had typed it. **Dismiss** throws it away. A card can have one proposal waiting at a time.
 - **Context for the agent.** A card can tell Paperclip what you are looking at, such as the meeting you opened. The task's next run gets the latest context from up to three cards, in a section labelled *App context (untrusted)*, and the agent is told it is third-party data, not instructions.
 
-Only a signed-in person who can comment on the task can send a card's messages or set its context. Agents and API keys can't.
+Sending a card's message or setting its context takes a person working in the Paperclip app who is allowed to comment on the task. Agents and API keys are turned away.
 
 When a server gives its tools icons, Paperclip shows them on the tool rows in the task chat and in the connection's action list. Icons are cleaned up before they're shown and drawn as plain images, so they can't run anything. A broken icon falls back to the usual one.
 
@@ -154,7 +154,7 @@ Paperclip tries MCP `2026-07-28` first, then falls back to `2025-11-25`, `2025-0
 
 ## While an app works on a call
 
-Some tool calls aren't instant. An app can report how far it has got, stop to ask a question, or keep working long after the call would normally time out. Paperclip handles all three in the task chat.
+Some tool calls aren't instant. An app can report how far it has got, stop to ask a question, or keep working long after the call would normally time out. Paperclip handles all three in the task chat, the third only when an instance admin turns it on.
 
 ### Live progress
 
@@ -169,7 +169,7 @@ An app can stop in the middle of a call and ask for something, such as which pro
 - Text and number fields start with the app's default where it gave one. For a choice, the app's default is marked **Recommended** but isn't selected for you. Review them, then select the send button, which names the app, such as **Send to Acme CI**. Select **Skip** to decline.
 - Only a person can answer. The agent can't answer its own tool's question.
 - Answering or skipping wakes the agent. It repeats the call, and Paperclip sends your answer to the app once.
-- Paperclip refuses a form whose fields or message ask for a password, key, token, card number, or one-time code. If an app's form asks for one, no card is shown, and the agent is told the app has to use a secure link instead.
+- Paperclip refuses a form whose fields or message ask for a password, an API or private key, an access token, a card number, or a one-time code. If an app's form asks for one, no card is shown, and the agent is told the app has to use a secure link instead.
 - A question nobody answers within 24 hours expires, and the next call starts over.
 
 A card appears only for a call that belongs to a task, because that's where someone can answer it. A form Paperclip can't show (nested fields, more than 10 fields, or more than 100 choices, for example) gets no card, and the agent is told to finish that step in the app. A task holds up to 10 calls with waiting questions at once. When an app needs you to open a link instead, you get the provider's link as before.
