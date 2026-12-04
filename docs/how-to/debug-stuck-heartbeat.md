@@ -454,7 +454,7 @@ Other notices put the advice in the message itself. **Workspace validation faile
 
 **Symptom.** During an outage, for example while a sandbox provider refuses new sandboxes, tasks stop getting new automatic attempts. Queued recovery runs stay queued, while a **Retry** you click isn't held back.
 
-**Cause.** When most of a company's recent automatic runs fail before the agent starts, Paperclip pauses its own automatic work for that company so the outage doesn't multiply itself.
+**Cause.** When most of a company's recent automatic runs fail before the agent starts, Paperclip pauses its own automatic work for that company so the outage doesn't multiply itself. Separately, Paperclip continues one run after server restarts at most six times an hour.
 
 **Fix.** Fix the underlying problem if it's yours, or wait for the provider. Paperclip tries one run now and then and resumes by itself once runs start normally again, so you don't need to retry every task. To see what's happening, read `automaticWork` in [Check for Stranded Assigned Work](../reference/api/agents.md#when-automatic-work-is-paused).
 
