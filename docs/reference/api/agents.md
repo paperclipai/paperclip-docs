@@ -1058,7 +1058,7 @@ Important edge cases:
 
 `POST /api/agents/{agentId}/clear-error`
 
-Returns an agent in `error` status to `idle` so it takes work again. This is what **Clear error** on the agent's page does. It needs board access, there's no request body, and the response is the updated agent. The change is logged as `agent.error_cleared`.
+Returns an agent in `error` status to `idle` so it takes work again. This is what **Clear error** on the agent's page does. It needs a board user with the `agents:create` permission in the agent's company, there's no request body, and the response is the updated agent. The change is logged as `agent.error_cleared`.
 
 The call returns `409 Conflict` when the agent isn't in `error` or its `lifecycleState` isn't `ready` (`Only agents in error status can have their error cleared`), is terminated, or is still pending approval. It also returns `409` when the agent's reporting chain is broken; repair the chain first.
 
@@ -1326,7 +1326,7 @@ Either way, the agent's current session ID and last error are cleared. The respo
 
 `GET /api/companies/{companyId}/assigned-work-invariant`
 
-An open task assigned to an agent is healthy when a live run is queued or running for it (unless the task is blocked with nothing to wait on), when Paperclip already has a run lined up for it, or when it's waiting on someone else, such as an answer to a question or an approval. A task with none of those is stranded. Paperclip looks for stranded tasks in the background and starts them again on its own. This report lets you see how that's going, for example right after you upgrade or redeploy, when the count should drop back to zero.
+An open task assigned to an agent is healthy when a live run is queued or running for it (unless the task is blocked with nothing to wait on), when Paperclip already has a run lined up for it, or when it's waiting on someone else, such as an answer to a question or an approval. A task with none of those is stranded, unless it changed moments ago (see `settling` below). Paperclip looks for stranded tasks in the background and starts them again on its own. This report lets you see how that's going, for example right after you upgrade or redeploy, when the count should drop back to zero.
 
 The route is read-only and board-only; agents can't call it. It looks at open tasks (`todo`, `in_progress`, or `blocked`) assigned to an agent, newest-updated first, and only counts tasks you're allowed to read; the sample is drawn from those same tasks.
 

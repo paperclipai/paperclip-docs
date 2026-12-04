@@ -443,7 +443,7 @@ Archiving, snoozing, and claiming never create a receipt.
 
 ## Dismiss or snooze an item
 
-Reading the feed doesn't change the queue. Dismissal state belongs to the current board user. The [close route](#close-a-card) is the simplest way to archive or snooze a card. You can also call them directly.
+Reading the feed doesn't dismiss or snooze any card. Dismissal state belongs to the current board user. The [close route](#close-a-card) is the simplest way to archive or snooze a card. You can also call the inbox-dismissal routes directly.
 
 ```
 GET    /api/companies/{companyId}/inbox-dismissals

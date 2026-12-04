@@ -659,7 +659,7 @@ Because agents can now write more widely, Paperclip makes each write easy to acc
 
 - **Attribution on comments.** When an agent comments on an issue it isn't the assignee of, its comment carries an attribution chip naming the **responsible user** the agent acted for. So a comment posted by an agent on behalf of a colleague reads as exactly that, rather than looking like the agent acted on its own.
 - **Field-level receipts.** When an agent changes a field, the change is recorded with the value **before**, the value **after**, and why the write was permitted. You'll find these receipts in the [Activity tab](#the-activity-tab), alongside the other status and property transitions.
-- **Actionable denials.** When a write is refused, the message doesn't stop at an opaque "not allowed". It says which rule blocked the write, tells you **who can act**, and suggests what to do next — for example, asking the board to widen the agent's visibility. So a blocked agent (or the person reading over its shoulder) knows the next move, not just that the door was closed.
+- **Actionable denials.** When a write is refused, the message doesn't stop at an opaque "not allowed". It says which rule blocked the write, and some refusals also say who can change it — for example, that a human permission manager can change the setting that turned agent interaction off. So a blocked agent (or the person reading over its shoulder) knows the next move, not just that the door was closed.
 
 ### Keeping one run from cascading across issues
 

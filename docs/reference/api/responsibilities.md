@@ -174,7 +174,7 @@ An agent can write a responsibility's status: one of `behind`, `at_risk`, `on_tr
 | `GET` | `/api/companies/{companyId}/responsibilities/status-reports` | The current status of each of your active responsibilities. |
 | `GET` | `/api/responsibilities/{id}/status-report` | One responsibility's current status, its reporter, and recent reports. |
 | `POST` | `/api/responsibilities/{id}/status-report` | Write a status, as the reporting agent, an agent working under it, or the owner. Returns `201`. |
-| `POST` | `/api/responsibilities/{id}/status-report/request` | The owner asks the reporter for an update, which opens a small private task for it unless an earlier request is still open. Board only, with `tasks:assign`. |
+| `POST` | `/api/responsibilities/{id}/status-report/request` | The owner asks the reporter for an update, which opens a small private task for it unless an earlier request is still open and no status has been written since. Board only, with `tasks:assign`. |
 | `GET` | `/api/companies/{companyId}/responsibilities/summary` | A written summary of where your responsibilities stand. |
 | `GET` | `/api/responsibilities/{id}/summary` | The summary for one responsibility. |
 

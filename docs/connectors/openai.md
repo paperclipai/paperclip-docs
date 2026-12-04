@@ -58,9 +58,9 @@ Sign-in runs in a **sign-in environment**, and there are three kinds. Which ones
 | --- | --- | --- |
 | **The Paperclip server host** | The `codex` CLI and Python 3 on that host (the Docker image includes both), and an active local environment | Paperclip runs the sign-in on the host for you and shows a **Sign in to OpenAI** link and a one-time code in your browser. You don't need a terminal |
 | **A sandbox environment** | A sandbox whose provider supports interactive sign-in, configured by an administrator | Sign-in happens in the environment Paperclip provides; no terminal on the server host is required |
-| **An agent computer** | An environment from a [plugin](../administration/plugins.md) that gives each agent its own computer and supports Codex sign-in, plus a **Paperclip Runner** agent on it whose computer is ready or still being verified | You don't choose a computer. Paperclip picks one for you, prefers a ready one, and skips any computer already hosting another sign-in. If none qualifies, you'll see *"No agent computer is available for sign-in."* See [Connect, configure, and finish](../guides/org/agents.md#connect-configure-and-finish) |
+| **An agent computer** | An environment from a [plugin](../administration/plugins.md) that gives each agent its own computer and supports Codex sign-in, plus a **Paperclip Runner** agent on it that isn't terminated or awaiting approval and whose computer is ready (with the agent not paused) or still being verified | You don't choose a computer. Paperclip picks one for you, prefers a ready one, and skips any computer already hosting another sign-in. If none qualifies, you'll see *"No agent computer is available for sign-in."* See [Connect, configure, and finish](../guides/org/agents.md#connect-configure-and-finish) |
 
-When more than one is available Paperclip shows a **Sign-in environment** selector. The environment used to sign in may differ from where the agent later runs; picking one here does not change agent routing.
+When more than one is available Paperclip shows a **Sign-in environment** selector. You might sign in on one environment and have the agent run on another; the environment you choose here is used only for signing in.
 
 **On the Paperclip server host:**
 

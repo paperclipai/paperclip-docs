@@ -148,7 +148,7 @@ Clicking **New routine** opens the same form you use to edit a routine, titled *
 - **Default agent**, **Project**, and **Default responsible user** pickers, plus **Responsibility** (one of your own) when the **Areas & Responsibilities dashboard** experimental setting is on.
 - **Secrets** — **Add secret** to give the routine's tasks environment values.
 
-Only the title is required. Draft routines without a default agent are valid — they save and stay off. A new routine is filed in whichever folder the list has open, and starts with the usual priority and run rules. When you click **Create routine**, Paperclip opens the new routine's page, where you can add a webhook.
+Only the title is required. Draft routines without a default agent are valid — they save and stay off. Paperclip puts a new routine in the folder you're looking at, and leaves its priority and run rules at their defaults. When you click **Create routine**, Paperclip opens the new routine's page, where you can add a webhook.
 
 If the routine is created but a later step doesn't save, such as the schedule, you'll see *Routine created* with a note saying what's missing and to open Edit to try again.
 
@@ -222,7 +222,7 @@ Each schedule and webhook is a row under **Repeats**, and so is a standing check
 
 - **Schedule** — the cron in **plain English**, such as "Weekdays at 9:00 AM" (an expression that matches no preset is shown as the raw cron), with its time zone on the right (or **Paused**). Click the row to change it in place: the popover has the [schedule editor](#cron-picker), a note saying which time zone the times are in, and **Remove schedule**, **Pause** (or **Resume**), and **Save schedule** buttons.
 - **Webhook** or **GitHub webhook** — with its label if it has one, and a status on the right: **Setup unfinished**, **Testing · events don't run**, **Waiting for the first event**, **Receiving events**, **Key rejected**, or **Paused**. While the routine is off, a live webhook reads **Ignoring events**. Click the row to open the [webhook dialog](#webhook-triggers).
-- **Standing check** — "Each time the agent wakes up". While the Areas & Responsibilities dashboard and the routine are on, the agent carries out the instructions when its timer wakes it with no task, and reports what it found, without creating a task by itself. Standing checks come from the experimental [Areas & Responsibilities dashboard](../../experimental/responsibilities.md), and new ones can only be added while it's turned on.
+- **Standing check** — "Each time the agent wakes up". While the Areas & Responsibilities dashboard, the routine and the check itself are on, the agent carries out the instructions when its timer wakes it with no task, and reports what it found, without creating a task by itself. Standing checks come from the experimental [Areas & Responsibilities dashboard](../../experimental/responsibilities.md), and new ones can only be added while it's turned on.
 - **API** — "Started by an API call".
 
 Click a standing check or API row for a small popover with **Remove** and **Pause** (or **Resume**).

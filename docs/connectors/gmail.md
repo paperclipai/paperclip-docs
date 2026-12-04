@@ -93,7 +93,7 @@ Do not verify with a draft. A draft is a write and it puts something in a real m
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
 | Google refuses before the consent screen | The signing-in Workspace account, or the Cloud project on a self-managed client, is not registered for Developer Preview | Complete registration, including every additional tester email, then retry |
-| Setup opens on **Connect with Paperclip** | The instance is not connected to Paperclip Cloud yet | Have an instance administrator select **Connect with Paperclip** to connect it (you only do this once), or select **Use your own Gmail OAuth app** |
+| Setup opens on **Connect with Paperclip** | This Paperclip Cloud instance isn't connected to Paperclip yet | Have an instance administrator select **Connect with Paperclip** to connect it (you only do this once), or select **Use your own Gmail OAuth app** |
 | Setup opens on *Gmail sign-in is unavailable* | Paperclip Cloud isn't offering Gmail sign-in right now, can't be reached, or isn't fully set up on this instance | Select **Try again** after a while, select **Use your own Gmail OAuth app**, or ask your instance administrator |
 | `create_draft` is absent | The connection was made with **Read only** or **Read & archive** | Create a connection with the draft group |
 | Archiving is refused with *"requires an explicit Read & archive connection"* | The connection is a read or draft connection | Create a separate **Read & archive** connection |

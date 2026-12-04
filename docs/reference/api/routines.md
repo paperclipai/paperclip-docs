@@ -304,7 +304,7 @@ Paperclip updates one of the routine's schedule triggers (or adds one if it has 
 
 ### Variables a plugin environment sets itself
 
-Some plugin environments set certain environment variables on their own tasks; their driver lists them as `protectedEnvironmentKeys`. If a routine's `env` contains one of those, create and update still save it. The response then adds a `configurationWarnings` array with one entry per such variable: `code` is `protected_environment_variable`, `field` is the variable's path (such as `env.KEY`), and `message` names the environments that set it. Runs in those environments may see the platform's value instead of yours. In the app, you see the same message when you save changes to an existing routine.
+Some plugin environments set certain environment variables on their own tasks; their driver lists them as `protectedEnvironmentKeys`. If a routine's `env` contains one of those, create and update still save it. The response then adds a `configurationWarnings` array with one entry per such variable: `code` is `protected_environment_variable`, `field` is the variable's path (such as `env.KEY`), and `message` names the environments that set it. Runs in those environments may see the platform's value instead of yours. In the app, you see the same message when you save changes to an existing routine's details.
 
 ### Change the responsible user
 

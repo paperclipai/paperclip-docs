@@ -214,9 +214,9 @@ A Runner agent with the **Warm session** or **Automatic** Runner lifecycle can a
 
 For Claude, the Runner loads three task tools up front — `set_task_title`, `paperclip_finish`, and `paperclip_block` — so Claude doesn't have to search for them before it can name or finish a simple task. Its other Paperclip tools load on demand, with the same access checks.
 
-Claude's own scheduling tools are off on the Runner. Every Claude launch gets `CLAUDE_CODE_DISABLE_CRON=1`, and in the default isolated provider home, `CronCreate`, `CronDelete`, `CronList`, and `ScheduleWakeup` are on Claude's deny list. If your custom instructions tell Claude to schedule its own follow-ups with those tools, move that to Paperclip [routines](../../guides/projects-workflow/routines.md) instead.
+Every Claude launch gets `CLAUDE_CODE_DISABLE_CRON=1`, and in the default isolated provider home, `CronCreate`, `CronDelete`, `CronList`, and `ScheduleWakeup` are on Claude's deny list. If your custom instructions tell Claude to schedule its own follow-ups with those tools, move that to Paperclip [routines](../../guides/projects-workflow/routines.md) instead.
 
-When a Claude turn ends while a shell command Claude started in the background is still running, and Claude hasn't yet reported with `paperclip_finish` or `paperclip_block`, the run doesn't finish yet. It waits for Claude to start its next turn when the command is done, and carries on in that turn. The wait lasts at most 10 minutes, less if the run's own time limit comes sooner, and a comment you post on the task ends it early.
+When a Claude turn ends while a shell command Claude started in the background is still running, no other kind of background task is, and Claude hasn't yet reported with `paperclip_finish` or `paperclip_block`, the run doesn't finish yet. It waits for Claude to start its next turn when the command is done, and carries on in that turn. The wait lasts at most 10 minutes, less if the run's own time limit comes sooner, and a comment you post on the task ends it early.
 
 A Runner agent reports how its task ended with `paperclip_finish` or `paperclip_block`, and Paperclip sets the task status from that report. While the run holds the task, the agent's own status change through `PATCH /api/issues/{id}` is refused with `409 native_run_status_reported_by_finish`. If your custom instructions or skills tell Runner agents to PATCH their own status, switch them to the finish tools.
 
@@ -252,7 +252,7 @@ The agent form's **Runner lifecycle** field decides whether the Runner keeps the
 
 On a local target, **Automatic** keeps an agent warm only when all of these are true:
 
-- The harness is Codex or OpenCode. ACP Claude agents follow Automatic but run turn by turn locally, since a warm session wouldn't save Claude a process start there.
+- The harness is Codex or OpenCode. ACP Claude agents follow Automatic but run turn by turn locally.
 - For OpenCode, no managed AI **Connection** is selected. Managed connections keep an OpenCode agent turn by turn even with **Warm session**. Codex can stay warm with one.
 
 In a sandbox environment, **Automatic** keeps the sandbox warm when you haven't picked a lifecycle on the agent and the environment's `runnerLifecycleMode` is left on `inherit` (see [Sandbox providers](sandbox-providers.md)). Then a follow-up on the same task keeps its sandbox, its Runner, and its workspace, so Paperclip doesn't upload the whole workspace again for every turn. That happens only when all of these are true:
@@ -261,7 +261,7 @@ In a sandbox environment, **Automatic** keeps the sandbox warm when you haven't 
 - The sandbox provider keeps reusable sandboxes. Daytona, CreateOS, and boxd do. On a provider that doesn't, the run stays turn by turn, exactly as before.
 - If a managed AI **Connection** is selected, the harness is Codex. With a managed connection, OpenCode and Claude stay turn by turn on a sandbox.
 
-You don't need to turn on the environment's `reuseLease` for this. The sandbox then stays warm for the environment's `runnerIdleTimeoutMs`, or the agent's **Warm idle timeout (ms)**, or 5 minutes when neither is set. The sandbox provider gets that same number, so Daytona's idle auto-stop never fires before Paperclip's window (plus a 5-minute margin) has ended. If the sandbox Paperclip gets back turns out not to be reusable after all, the run quietly falls back to turn by turn instead of failing.
+You don't need to turn on the environment's `reuseLease` for this. The sandbox then stays warm for the environment's `runnerIdleTimeoutMs`, or the agent's **Warm idle timeout (ms)**, or 5 minutes when neither is set. The sandbox provider gets that same number, and a new Daytona sandbox's idle auto-stop is set to at least Paperclip's window plus a 5-minute margin. If the sandbox Paperclip gets back turns out not to be reusable after all, the run quietly falls back to turn by turn instead of failing.
 
 Other Runner harnesses, including Grok, Pi, and ACP Cursor, don't follow Automatic: a new one is saved as `per_turn`, and a saved value stays as it is. The exception is a new agent whose environment is a plugin driver with warm tasks: creation saves it as `warm` whatever you picked, except for OpenAI DOT, Grok Bot, and Muse agents. A value you pick yourself beats the Automatic default, though an environment's own lifecycle setting or a managed connection that can't stay warm can still override it. A run that's already been admitted, including its recovery, keeps its lifecycle, and the next run uses the current settings.
 

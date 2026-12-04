@@ -386,7 +386,7 @@ Paperclip only promises an automatic retry when one is actually scheduled. If no
 - *File storage was unavailable, so this attempt stopped before it could save its work. Paperclip is not retrying it automatically. Retry or send a message to continue.*
 - *File storage rejected Paperclip's storage credentials (they may have expired or been rotated), so this attempt stopped before it could save its work. Paperclip is not retrying it automatically. Retry or send a message to continue.*
 
-Once storage is back, click **Retry** or send a message. A run from an earlier release that promised a retry under a different failure code also shows these messages now.
+Once storage is back, click **Retry** or send a message. Older runs whose message said Paperclip would retry automatically, but that were recorded under another failure code, now show these messages too.
 
 If storage still isn't back after every automatic try, the run's message changes to *File storage stayed unavailable or kept rejecting Paperclip's storage credentials through every automatic retry, so Paperclip stopped retrying this task. Check the storage service and its credentials, then Retry.* Fix the storage service or the credentials, then click **Retry**.
 
@@ -454,7 +454,7 @@ Other notices put the advice in the message itself. **Workspace validation faile
 
 **Symptom.** During an outage, for example while a sandbox provider refuses new sandboxes, tasks stop getting new automatic attempts. Queued recovery runs stay queued, while a **Retry** you click isn't held back.
 
-**Cause.** When most of a company's recent automatic runs fail before the agent starts, Paperclip pauses its own automatic work for that company so the outage doesn't multiply itself. Separately, Paperclip continues a task by itself, or retries it after a server restart or a temporary failure, at most six times an hour.
+**Cause.** When most of a company's recent automatic runs fail before the agent starts, Paperclip pauses its own automatic work for that company so the outage doesn't multiply itself. Separately, Paperclip continues a task by itself at most six times an hour, and continues one run after server restarts at most six times an hour.
 
 **Fix.** Fix the underlying problem if it's yours, or wait for the provider. Paperclip tries one run now and then and resumes by itself once runs start normally again, so you don't need to retry every task. To see what's happening, read `automaticWork` in [Check for Stranded Assigned Work](../reference/api/agents.md#when-automatic-work-is-paused).
 

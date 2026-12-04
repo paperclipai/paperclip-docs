@@ -69,7 +69,7 @@ When the test fails, Paperclip keeps the draft connection and the key it created
 | *"Paperclip couldn't find this server's sign-in service. Enter the sign-in service address or token URL from the provider's docs."* | Fill in **Sign-in service**. |
 | *"Remove the key from the server address. Machine sign-in sends credentials only to the sign-in service."* | Paste the address without the token in it. |
 
-Paperclip remembers the sign-in service you set it up with and sends the key or secret only there. If you left **Sign-in service** blank and the server later points at a different service, testing the connection, rotating its secret, or completing a key rotation fails with *"This server now sends sign-in to a different service"* and asks you to set up machine sign-in again before Paperclip trusts the new one.
+Paperclip remembers the sign-in service you set it up with and sends the key or secret only there. Unless you entered a token URL as **Sign-in service**, if the server later points at a different service, testing the connection, rotating its secret, or completing a key rotation fails with *"This server now sends sign-in to a different service"* and asks you to set up machine sign-in again before Paperclip trusts the new one.
 
 There is no refresh token with this kind of sign-in. Paperclip asks for a fresh access token when the old one is about to run out, and agents sharing the connection share that one request.
 
@@ -172,7 +172,7 @@ An app can stop in the middle of a call and ask for something, such as which pro
 - Paperclip refuses a form whose fields or message ask for a password, an API or private key, an access token, a card number, or a one-time code. If an app's form asks for one, no card is shown, and the agent is told the app has to use a secure link instead.
 - A question nobody answers within 24 hours expires, and the next call starts over.
 
-A card appears only for a call that belongs to a task, because that's where someone can answer it. A form Paperclip can't show (nested fields, more than 10 fields, or more than 100 choices, for example) gets no card, and the agent is told to finish that step in the app. A task holds up to 10 calls with waiting questions at once. When an app needs you to open a link instead, you get the provider's link as before.
+A card appears only for a call that belongs to a task, because that's where someone can answer it. A form Paperclip can't show (nested fields, more than 10 fields, or more than 100 choices, for example) gets no card, and the agent is told to finish that step in the app. A task holds up to 10 waiting question rounds at once. When an app needs you to open a link instead, you get the provider's link as before.
 
 ### Long-running actions (experimental)
 
