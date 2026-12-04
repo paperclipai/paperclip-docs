@@ -150,7 +150,7 @@ Open the agent's **Runs** (under **Audit** in its side menu) and click the faile
 
 **A "You completed 5 tasks!" dialog appeared**
 
-On a self-hosted instance, Paperclip asks once whether you'd like to star it on GitHub after a company reaches five done tasks. **Star on GitHub** opens the repository in a new tab; **Not now** closes it. It shows at most once per browser and never during onboarding, on top of another dialog, or on a task or chat page. A company that already had five done tasks the first time your browser checked never shows it.
+On a self-hosted instance, Paperclip asks once whether you'd like to star it on GitHub after a company reaches five done tasks. **Star on GitHub** opens the repository in a new tab; **Not now** closes it. Once a browser has shown it, that browser never shows it again, and it stays hidden while onboarding is unfinished, while another dialog is open, or on a task or chat page. A company that already had five done tasks the first time your browser checked never shows it.
 
 ---
 

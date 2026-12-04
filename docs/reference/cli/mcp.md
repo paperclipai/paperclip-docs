@@ -8,7 +8,7 @@ seo_description: Authorize an assistant through browser device consent, then exp
 
 Use `mcp` to connect an assistant as your human Paperclip account. Device login works without a local browser callback listener; the proxy gives a stdio-only MCP client access to the authorized remote tools.
 
-These commands need an authenticated instance. [Assistant connections (MCP)](../../experimental/assistant-connections.md) have no setting to enable first; they're available whenever the server has a public URL.
+These commands need an authenticated instance. [Assistant connections (MCP)](../../experimental/assistant-connections.md) have no setting to enable first; they're available whenever the server has an HTTPS public URL (HTTP is allowed only on a loopback address, for development).
 
 ```sh
 paperclipai mcp login --device --url https://YOUR-PAPERCLIP-HOST/mcp/paperclip

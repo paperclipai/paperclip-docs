@@ -177,7 +177,7 @@ Two rules are worth knowing before you script this. Asking for anything other th
 
 #### Who receives the token value
 
-A token's value is shown once, to whoever receives it — so when an agent creates a client token, Paperclip makes sure a person is the one who receives the value.
+Whoever gets a token's value gets it just once, and for a client token an agent creates, that's a person, not the agent.
 
 When you mint a token yourself, the `201` response carries the token's details plus `token`, the value itself. This is the only time you get it, so copy it straight into your client.
 
@@ -203,7 +203,7 @@ This is how you collect a token an agent created for you. It's for people only, 
 
 In the app you don't need to call this yourself. Open the gateway's **Tokens** tab: tokens an agent created for you are listed under **Waiting for you to reveal**, each with a **Reveal token** button. The value then appears under **New token — copy now**, with a **Copy** button. Until it's revealed, the token's status in the list reads **Not revealed**.
 
-Each token can be revealed exactly once. A refused reveal comes back as `{ "error": ..., "reasonCode": ... }`:
+Each agent-created token can be revealed exactly once. A refused reveal comes back as `{ "error": ..., "reasonCode": ... }`:
 
 | Status | `reasonCode` | When |
 |---|---|---|
@@ -339,7 +339,7 @@ A connected app can stop a call partway and hand control back. These come back a
 
 | Status | `reasonCode` | What happened | What to do |
 |---|---|---|---|
-| `409` | `elicitation_required` | The app asked a question, and a card is waiting for a person in the task chat. | Wait. Paperclip wakes the agent once the card is answered or skipped; then call the same tool again with the same arguments. Calling again before then returns the same error without contacting the app. |
+| `409` | `elicitation_required` | The app asked a question, and a card is waiting for a person in the task chat. | Wait. Paperclip wakes the agent once the card is answered or skipped; then call the same tool again with the same arguments. Calling again before then returns the same error. |
 | `409` | `elicitation_sensitive_refused` | The app's form asked for a password, key, or other secret, so Paperclip showed nothing. | The app has to ask for it through a secure link. |
 | `409` | `elicitation_unsupported` | The app asked a question Paperclip can't show in the task chat. | Finish that step in the app, then try again. |
 | `409` | `elicitation_limit_reached` | The task already has 10 app questions waiting. | Wait for those to be answered. |
@@ -348,7 +348,7 @@ A connected app can stop a call partway and hand control back. These come back a
 | `409` | `provider_task_cancelled` | The action was cancelled, for example because the run was stopped. | Run it again if it's still needed. |
 | `410` | `provider_task_expired` | The app no longer has the action's result. | Run the action again. |
 
-A call that stopped for a question runs again when repeated, rather than replaying the earlier result. The person's answers never come back to the caller, only the app's own result. Error bodies leave out the call's internal audit record (request IDs, timings, server-side stack traces), which stays in the audit feed.
+A call that stopped for a question runs again when repeated, rather than replaying the earlier result. The person's answers never come back to the caller, only the app's own result. Paperclip removes the `execution` entry (request IDs, timings, server-side stack traces) from error bodies; the audit feed still has it.
 
 If the provider rejects a saved OAuth token mid-call, Paperclip refreshes the token but does not replay your call. You get `409 Conflict` with the code `oauth_refreshed_retry_required` and *"The provider rejected the saved OAuth token, which has now been refreshed. Retry the action explicitly; the original call was not replayed."* Send the call again when you are sure repeating it is safe.
 
@@ -361,7 +361,7 @@ POST /api/agents/me/connections/{connectionId}/start-authorization
 POST /api/agents/me/connections/{connectionId}/token
 ```
 
-`start-authorization` prepares a sign-in for the run's responsible user. It's a connection-setup change, so it needs the same delegated authority as the other setup routes (see [Agents calling these routes](#agents-calling-these-routes)). Its body needs a `subjectUserId`, which must be the run's responsible user, and takes optional `scopes` and `returnTo`. The agent never receives a provider sign-in link of its own: `url` is a relative path to the saved setup page in Paperclip, such as `/{prefix}/apps/connect?resume={connectionId}` for a saved draft (`reconnect=` for an existing connection), so it opens on whichever address the person uses, where the person starts the provider sign-in in their own browser session, and the response's `requiredUserAction` (kind `authenticate`) names that person. For Google Workspace, any services the agent requests are saved and preselected for the person.
+`start-authorization` prepares a sign-in for the run's responsible user. It's a connection-setup change, so it needs the same delegated authority as the other setup routes (see [Agents calling these routes](#agents-calling-these-routes)). Its body needs a `subjectUserId`, which must be the run's responsible user, and takes optional `scopes` and `returnTo`. The agent never receives a provider sign-in link of its own: `url` is a relative path to the saved setup page in Paperclip, such as `/{prefix}/apps/connect?resume={connectionId}` for a saved draft (`reconnect=` for an existing connection), where the person starts the provider sign-in in their own browser session, and the response's `requiredUserAction` (kind `authenticate`) names that person. For Google Workspace, any services the agent requests are saved and preselected for the person.
 
 `token` mints a short-lived token the agent can present to the upstream service. It needs a run id, so a token without one is refused `401` with `{ "error": "Agent run id required", "code": "run_id_required" }`, and if you also send an `X-Paperclip-Run-Id` header it must match the token's run or you get `403` with `run_id_mismatch`. A successful mint returns `200` with `status` `minted` and the `token`, `tokenType`, `expiresAt`, `ttlSeconds`, `scope`, and `grantId`. If the connection is backed by static credentials rather than a broker, minting is refused with `409 Conflict` and `status` `use_env_lease` — the signal to reach the credential through an audited environment lease instead.
 
@@ -597,8 +597,8 @@ When the instance can serve the role method, the `200` response has `available: 
 | `roleName` | The role to create, `paperclip-<connectionId>` |
 | `savedRoleArn` | The saved role ARN on a finished connection when it's this connection's own `roleName` role, otherwise `null`. Drafts never have one |
 | `accessLevel` | `read_only` or `full` |
-| `trustPolicy` | The trust policy for setting it up by hand. `ACCOUNT_ID` stands for your AWS account ID |
-| `cloudFormationTemplate` | A JSON CloudFormation template that creates the identity provider (optional, through its `CreateIdentityProvider` parameter) and the role, with a `RoleArn` output. For `read_only`, its `AccessPolicyArn` parameter defaults to `ReadOnlyAccess`; for `full` it has no default |
+| `trustPolicy` | The role's trust policy, for when you create the role yourself. Put your AWS account ID where it says `ACCOUNT_ID` |
+| `cloudFormationTemplate` | A CloudFormation template, in JSON, that sets up the role, and the identity provider too when its `CreateIdentityProvider` parameter is `true`, with a `RoleArn` output. For `read_only`, its `AccessPolicyArn` parameter defaults to `ReadOnlyAccess`; for `full` it has no default |
 | `cloudFormationConsoleUrl` | The AWS console page for creating a stack |
 | `issuerPublished` | `true` once the company's signing key is published, so AWS can validate the issuer |
 
@@ -669,7 +669,7 @@ The create route makes a draft connection, finds and pins the sign-in service, a
 |---|---|---|
 | `link` | yes | The MCP server's full address. |
 | `method` | yes | `paperclip_key` or `client_secret`. |
-| `authorizationServer` | no | The sign-in service's address, or its token URL. Leave it out and Paperclip finds it from the server. |
+| `authorizationServer` | no | Where the sign-in service lives, or its token URL. If you skip it, Paperclip discovers it from the server. |
 | `clientId` | no | The client ID the provider gave you. With `paperclip_key` you can add it later, once the key is registered. |
 | `clientSecret` | no | For `client_secret`. Stored in the company vault and never returned. |
 | `scopes` | no | The scopes to request, as one string separated with spaces. |
@@ -678,9 +678,9 @@ The create route makes a draft connection, finds and pins the sign-in service, a
 
 The `GET` returns the settings and, for a key, the public key. The private key and any secret stay in the vault and never appear in responses or activity.
 
-`test` takes optional `clientId`, `clientSecret`, and `scopes`. It asks the sign-in service for a token, lists the server's tools with it, and turns the connection on when both work. If the test fails, Paperclip saves nothing, so you can correct things on the provider's side and run `test` again.
+`test` takes optional `clientId`, `clientSecret`, and `scopes`. It asks the sign-in service for a token, lists the server's tools with it, and turns the connection on when both work. Nothing is stored until both steps succeed, so after a failure you can fix the provider's settings and call `test` again.
 
-`rotate` swaps the key or secret while the connection keeps signing in with the current one. Send `{ "method": "client_secret", "clientSecret": "..." }` and Paperclip tests the new secret before it replaces the stored one; a wrong secret changes nothing. Send `{ "method": "paperclip_key" }` to stage a new key: the response shows its public key while the current key keeps working. Register it with the provider, then call `rotate/complete`, which tests the new key and only then switches to it and deletes the old one. Calling `rotate/complete` with nothing staged fails with *"There's no new key waiting. Start a key rotation first."*
+`rotate` swaps the key or secret while the connection keeps signing in with the current one. Send `{ "method": "client_secret", "clientSecret": "..." }` and Paperclip first requests a token with the new secret, and stores it only if that works; a wrong secret changes nothing. Send `{ "method": "paperclip_key" }` and Paperclip generates a new key pair and holds it aside, returning its public key; signing in still uses the current key. Register it with the provider, then call `rotate/complete`, which tests the new key and only then switches to it and deletes the old one. Calling `rotate/complete` with nothing staged fails with *"There's no new key waiting. Start a key rotation first."*
 
 These routes log `tool_connection.machine_sign_in_created`, `tool_connection.machine_sign_in_verified`, `tool_connection.machine_sign_in_rotation_started`, and `tool_connection.machine_sign_in_rotated`.
 
@@ -801,11 +801,11 @@ GET  /api/issues/{issueId}/mcp-app-views/{viewId}
 POST /api/issues/{issueId}/mcp-app-views/{viewId}/tool-calls
 ```
 
-All three are board-only and follow the task's read access. A task you can't read, or a view that isn't on that task, returns `404`. The single-view route reads the view with your own access to the connection, so it also returns `404`, with `mcp_app_view_not_accessible`, when you can't use that connection.
+All three are board-only and follow the task's read access. A task you can't read, or a view that isn't on that task, returns `404`. To load a single view, Paperclip checks that you can use the view's connection; if you can't, it returns `404` with `mcp_app_view_not_accessible`.
 
 - The list returns the task's newest 200 views, oldest first. Each has `id`, `runId`, `connectionId`, `applicationName`, `toolName` (the name the agent called), `upstreamToolName` (the app's own name), `resourceUri`, `toolInput`, and `createdAt`.
 - The single-view route adds the recorded `toolResult` and the `resource` Paperclip reads from the app: the view's `html`, its declared `csp` origins, its `permissions`, and `prefersBorder`. When the app doesn't return a valid view it fails with `502` and `mcp_app_resource_invalid`, and a view over 4 MB fails with `502`.
-- `tool-calls` is how a button on a card calls the app. The body takes `name` (the app's tool name, 1–256 characters) and optional `arguments`. It runs as a [live test call](#testing-before-you-trust) for the agent whose call recorded the view, so it needs the same rights: `tools:use` or `tools:manage_connections`, access to the connection, and permission to test as that agent. Task and project rules see the view's task. A tool the app doesn't offer to its views returns `404` with `mcp_app_tool_not_found`. When the view's agent no longer exists, the call is refused with `This view's agent no longer exists`. An action set to ask first returns a result with `isError: true` and the text *"This action needs approval first. It was sent for review."*
+- `tool-calls` is how a button on a card calls the app. The body takes `name` (the app's tool name, 1–256 characters) and optional `arguments`. Paperclip handles it as a [live test call](#testing-before-you-trust) on behalf of the agent that recorded the view, and checks the same things: `tools:use` or `tools:manage_connections`, access to the connection, and permission to test as that agent. Rules set on a task or project apply using the view's task. A tool the app doesn't offer to its views returns `404` with `mcp_app_tool_not_found`. When the view's agent no longer exists, the call is refused with `This view's agent no longer exists`. An action set to ask first returns a result with `isError: true` and the text *"This action needs approval first. It was sent for review."*
 
 Three more routes back the rest of what the task chat shows:
 
@@ -816,9 +816,9 @@ GET  /api/issues/{issueId}/tool-call-progress
 ```
 
 - `model-context` stores what a card reports about what the person is looking at. The body takes optional `content` (up to 64 blocks; only text is kept) and `structuredContent`. An empty body clears it, and the stored context is capped at 16 KB (a larger one returns `413`). It returns `{ "updated": <boolean> }`, `false` when nothing changed. A change logs `issue.mcp_app_context_updated`. The task's next run gets the three most recently updated contexts in a section headed `App context (untrusted)`.
-- `messages` records that a comment came from a card. The card proposes a message, the person sends it as their own comment, and the chat then posts `{ "clientRequestId": <uuid> }` with that comment's request ID. It only matches the caller's own comment on the same task from the last 10 minutes; anything else returns `404` with `Comment not found`. Success returns `201` with the `commentId` and logs `issue.mcp_app_message_sent`.
+- `messages` marks a comment as sent from a card. The card proposes a message, the person sends it as their own comment, and the chat then posts `{ "clientRequestId": <uuid> }` with that comment's request ID. It only matches the caller's own comment on the same task from the last 10 minutes; anything else returns `404` with `Comment not found`. Success returns `201` with the `commentId` and logs `issue.mcp_app_message_sent`.
 - Both of those are for a signed-in person viewing the task who may comment on it. Board API keys and MCP clients get `403` with `Only a signed-in person viewing the task can do this` (agents are turned away earlier, because these routes are board-only), and someone who can't comment gets `403` with `You can't comment on this task`.
-- `tool-call-progress` returns the latest progress the task's running app tool calls reported, plus recently finished ones marked done, so a reloaded chat can redraw its progress bars. It's board-only and follows the task's read access.
+- `tool-call-progress` gives a reloaded chat what it needs to redraw progress bars: each running app tool call's latest reported progress on the task, plus calls that finished recently, marked done. It's board-only and follows the task's read access.
 
 Provider tool icons come from:
 

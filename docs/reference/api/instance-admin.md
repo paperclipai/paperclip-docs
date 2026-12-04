@@ -74,14 +74,14 @@ Only [Paperclip Runner](../adapters/paperclip-runner.md) runs on a remote comput
 
 #### The handoff verdict
 
-The top-level `ready` is strict: any run that can't carry on through the swap holds it at `false`, even one that hasn't done anything yet. For a graceful server replacement you usually want a narrower question answered: would the swap actually lose work? The report's `handoff` object answers that. It leaves the fields above exactly as they were.
+The top-level `ready` is strict: any run that can't carry on through the swap holds it at `false`, even one that hasn't done anything yet. When you're replacing the server you usually only need to know whether anything would actually be lost. The report's `handoff` object answers that. The fields above don't depend on it.
 
 - `handoff.ready` — `true` when replacing the server now wouldn't lose any work.
 - `handoff.recoverableRuns` — the same count as `recoverableRuns`.
-- `handoff.restartableRuns` — [Paperclip Runner](../adapters/paperclip-runner.md) runs that haven't reached a runner or a provider yet, with no process, provider session, checkpoint, or execution start recorded. The new server's restart recovery starts the same work again, so nothing is lost.
+- `handoff.restartableRuns` — [Paperclip Runner](../adapters/paperclip-runner.md) runs still being prepared: no process has started, and no provider session, checkpoint, runner task, or execution start is recorded. After the swap, the new server's restart recovery runs them from the beginning, and since none of them had begun any work, nothing is lost.
 - `handoff.blockingRuns` — the runs that would lose work: `blockingRuns` minus the restartable ones.
 - `handoff.pendingWakes` — the same as `pendingWakes`.
-- `handoff.unsavedWakes` — pending wakeups whose queued run hasn't been saved yet. A saved wakeup is picked up by the next server when it starts, but an unsaved one exists only in this server's memory and can be lost.
+- `handoff.unsavedWakes` — pending wakeups whose queued run hasn't been saved yet. Once a wakeup's queued run is in the database, the new server runs it after it starts; one still held only in memory can disappear with this server.
 - `handoff.version` — `1`.
 
 `handoff.ready` is `false` only when `handoff.blockingRuns` or `handoff.unsavedWakes` is above zero, a drain is on, or the report was truncated. Restartable runs and saved wakeups don't block it.
@@ -141,9 +141,9 @@ Instance-admin only.
 GET /api/instance/server-metrics
 ```
 
-Check how hard one server process is working. The response covers only the process that answers the request. Over about the last minute (`windowMs`) it reports CPU (`processCpu`, `mainThreadCpu`), event-loop use and delay (`eventLoopUtilization`, `eventLoopDelayP99Ms`), database `statementsPerSecond`, how late run events arrive (`runEventLatenessP99Ms`), and how long agent API requests wait before their handler runs (`agentApiPreHandlerP99Ms`). It also reports `leaseRenewalsMissed`, counted since the process started, and `dedicatedConnections`, the current use of the server's [dedicated database connections](../deploy/database.md#connection-pool-settings). It also names the process (`processId`, `buildRevision`, `uptimeSec`) and when it was sampled (`sampledAt`). Responses are never cached.
+Check how hard one server process is working. Each server process keeps its own numbers, so you see only the one your request reached. The figures cover a rolling window of roughly a minute, whose exact length is `windowMs`: `statementsPerSecond` for database load, `processCpu` and `mainThreadCpu` for CPU, `eventLoopUtilization` and `eventLoopDelayP99Ms` for the event loop, `agentApiPreHandlerP99Ms` for how long agent API requests wait before their handler runs, and `runEventLatenessP99Ms` for how late run events arrive. It also reports `leaseRenewalsMissed`, counted since the process started, and `dedicatedConnections`, the current use of the server's [dedicated database connections](../deploy/database.md#connection-pool-settings). It also names the process (`processId`, `buildRevision`, `uptimeSec`) and when it was sampled (`sampledAt`). Responses are never cached.
 
-The endpoint is off by default and returns `404` until you set [`PAPERCLIP_SERVER_METRICS=true`](../deploy/environment-variables.md#load-metrics-and-work-signal-logging) and restart. Instance-admin only: agent keys and company members get `403`.
+The endpoint is off by default and returns `404` until you set [`PAPERCLIP_SERVER_METRICS=true`](../deploy/environment-variables.md#load-metrics-and-work-signal-logging) and restart. Agents and board users who aren't instance admins get `403`.
 
 ---
 

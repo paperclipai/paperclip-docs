@@ -62,7 +62,7 @@ The flags that matter on a first scaffold:
 | Flag | What it does |
 |---|---|
 | `--output <dir>` | Parent directory to create the plugin folder in. Default is the current directory. |
-| `--template <default\|connector\|workspace\|environment>` | Starter shape. `default` is a good first plugin; `connector` adds a sample connector type, `records`, with one `lookup_record` tool your worker serves (no agent can use that tool until an operator sets up a connection for it, see [Plugin connectors](../reference/plugins/sdk.md#plugin-connectors)); `workspace` adds project-scoped surfaces; `environment` scaffolds an environment-driver plugin. |
+| `--template <default\|connector\|workspace\|environment>` | Starter shape. `default` is a good first plugin; `connector` adds a sample connector type, `records`, with one `lookup_record` tool your worker serves (no agent can use that tool until an operator sets up a connection for it, see [Plugin connectors](../reference/plugins/sdk.md#plugin-connectors)); `workspace` sets the manifest category to `workspace`; `environment` scaffolds an environment-driver plugin. |
 | `--category <connector\|workspace\|automation\|ui\|environment>` | Manifest category — the chip that shows up on the Plugin Manager page. |
 | `--display-name <name>` | Manifest display name. |
 | `--description <description>` | Manifest description. |

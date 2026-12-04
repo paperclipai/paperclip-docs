@@ -371,7 +371,7 @@ Approving lets agents that use the app follow the skill's instructions, includin
 
 ### When a skill changes or can't be used
 
-An approval covers the exact version you read. If the app changes the skill, it goes back to **Needs review** with a note that the app changed it: *"Agents won't use it until you approve the new version."* If you approve while the app is changing it, Paperclip refuses with *"This skill changed since you opened it. Review it again."*
+An approval covers the exact version you read. If the app changes the skill and Paperclip can still check it, it goes back to **Needs review** with a note that the app changed it: *"Agents won't use it until you approve the new version."* If you approve while the app is changing it, Paperclip refuses with *"This skill changed since you opened it. Review it again."*
 
 A skill shows **Not available** when Paperclip can't check it or deliver it safely. The note tells you which case you're in:
 
@@ -385,7 +385,7 @@ A skill shows **Not available** when Paperclip can't check it or deliver it safe
 
 An agent gets an approved skill under the app's name, so a skill from a connected app never replaces one of your company skills. If another skill already has the same name, the review card tells you, and both stay available. The agent's copy is marked as coming from the app and checked against the version you approved, and the skill's other files are read through Paperclip on demand rather than copied to disk.
 
-If a run can't load an approved skill, the run's log says why, and names the skill when the problem is with that skill. Agents on Paperclip Runner with a preconfigured home don't receive skills from connected apps.
+If a run leaves out an approved skill, the run's log usually says why, and names the skill when the problem is with that skill. Agents on Paperclip Runner with a preconfigured home don't receive skills from connected apps.
 
 Approving and declining count as installing a skill, so your [company skill policy](../../reference/api/company-skill-policy.md) applies, and only people on the board can do it.
 

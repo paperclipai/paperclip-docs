@@ -706,7 +706,7 @@ There are two kinds of proposal, and the `kind` field picks between them:
 - `secret` — "please create this company secret." The agent supplies a name, a value, and a justification. On approval the board creates a real company secret from the proposed value.
 - `binding` — "please wire a secret into an agent's config." The agent points at an existing secret (`secretId`) or at another pending secret proposal (`secretProposalId`), and names the `configPath` to bind it to. On approval the board writes a `secret_ref` into the target agent's adapter config.
 
-A `binding` proposal is how an agent gets access to a company secret that already exists. To give itself, or an agent that reports to it, a secret, the agent sends `kind: "binding"` with the secret's `secretId`, the `configPath` to fill, for example `env.DEPLOY_API_KEY`, and, for a report, that agent's `targetAgentId`. Once a board member approves, Paperclip writes the binding into the target agent's config.
+A `binding` proposal is how an agent gets access to a company secret that already exists. To give itself, or an agent that reports to it, a secret, the agent sends `kind: "binding"` with the secret's `secretId`, the `configPath` to fill, for example `env.DEPLOY_API_KEY`, a `justification`, and, for a report, that agent's `targetAgentId`. Once a board member approves, Paperclip writes the binding into the target agent's config.
 
 A binding can depend on a secret proposal that hasn't been approved yet, so an agent can raise both in one go: propose the secret, then propose a binding that references the secret proposal by ID. The board can approve them together (see [Approve a proposal](#approve-a-proposal)).
 

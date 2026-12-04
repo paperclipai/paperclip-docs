@@ -33,22 +33,22 @@ If your tailnet requires device approval, the page says *"Waiting for a Tailscal
 
 Sign-in is open for ten minutes. After that the page shows *"Sign-in expired. Cancel and connect again."* Select **Cancel sign-in** at any time to stop a pending sign-in.
 
-The device Paperclip adds has a name that starts with `paperclip-`. It doesn't accept subnet routes or DNS settings from the tailnet, and it refuses incoming connections.
+The device Paperclip adds has a name that starts with `paperclip-`. Paperclip starts it with the tailnet's DNS settings and subnet routes switched off and its shields up, so other devices can't open connections to it.
 
 You can connect more than one tailnet to the same company. Each one appears as its own row on the connector page.
 
 ## Create an SSH environment on a tailnet machine
 
-1. On the connector page, select **Create SSH environment** next to a connected tailnet. You can also start from **Settings → Environments** with the SSH driver and set **Network** to **Tailscale**. The **Network** field only appears once a tailnet is connected; until then the form offers a **Connect Tailscale Network** link.
+1. On the connector page, select **Create SSH environment** next to a connected tailnet. You can also start from **Settings → Environments** with the SSH driver and set **Network** to **Tailscale**. Until you connect a tailnet, the form has no **Network** field, just a **Connect Tailscale Network** link.
 2. If you've connected more than one tailnet, choose one under **Tailnet connection**. With only one, Paperclip picks it for you.
 3. Choose the computer under **Machine**. Offline machines are listed but can't be selected. Paperclip fills in **Host** with the machine's Tailscale address.
-4. Select **Prepare machine pairing**. Paperclip creates a fresh SSH key pair, keeps the private key in the company vault, and shows a pairing command that contains only the public key.
+4. Select **Prepare machine pairing**. Each time, Paperclip generates a new SSH key pair, stores the private key in the company vault, and gives you a command to run that includes just the public key.
 5. Run that command on the selected computer, as the user who should run tasks. It adds the key to that user's `authorized_keys` without removing existing keys, then prints the username, a workspace path, and known-hosts lines for the machine's host keys. If it can't find a readable host key in `/etc/ssh`, it stops with *"No readable SSH host public key found in /etc/ssh. Configure SSH host keys before pairing."* and changes nothing.
 6. Copy the printed username, workspace path, and known hosts into the form, then save. The machine has to be online when you save: Paperclip looks it up on the tailnet and refuses the save with *"Your machine is offline. Wake it and retry the task."* if it isn't.
 
 You can also skip pairing and choose an SSH private key you already saved as a secret.
 
-The pairing output is tied to the SSH port in the form. If you change the port, select **Prepare machine pairing** again so the known-hosts lines match.
+The pairing command shows only while the form's SSH port matches the one you prepared it with. Changed the port? Select **Prepare machine pairing** again to get known-hosts lines for the new one.
 
 **Test** in the form is turned off for Tailscale environments. Save it first, then test its connection from the environments list, where it shows as `ssh via Tailscale`.
 
@@ -58,7 +58,7 @@ To move an environment off Tailscale, set **Network** back to **Direct connectio
 
 ## How it behaves at run time
 
-Paperclip saves the tailnet connection and Tailscale's stable ID for the machine. When a task starts, it looks up the machine's current address through that connection instead of trusting the saved one. It never falls back to any Tailscale connection the server itself might have.
+Paperclip saves the tailnet connection and Tailscale's stable ID for the machine. At the start of each task, Paperclip asks that tailnet connection for the machine's address rather than using the one saved in the form. Tasks reach the machine only through Paperclip's own tailnet device, never through a Tailscale install on the server.
 
 If the machine can't be reached, the task stops with a clear message instead of trying somewhere else:
 
@@ -68,7 +68,7 @@ If the machine can't be reached, the task stops with a clear message instead of 
 | *This machine is no longer available on the connected tailnet.* | The machine left the tailnet. Pick another machine in the environment. |
 | *Reconnect Tailscale and save this environment again.* | The tailnet was disconnected, or it was reconnected after you saved the environment. Reconnect it on the connector page if needed, then open the environment and save it again while the machine is online. |
 
-The tailnet stays connected across server restarts. Paperclip keeps the device's state in the company vault, so you don't approve it again for every task. These secrets are reserved for the connector: they don't appear in the company's secret list and can't be bound to agents or environments.
+The tailnet stays connected across server restarts. Its device state is saved in the company vault and reused, so you approve the device once, not per task. These secrets are reserved for the connector: they don't appear in the company's secret list and can't be bound to agents or environments.
 
 ## Disconnect
 
@@ -87,7 +87,7 @@ To connect a disconnected or expired tailnet again, select **Reconnect** followe
 | *Reconnect Tailscale to view your machines.* | Paperclip's device is no longer signed in to the tailnet | Disconnect the tailnet on the connector page, then reconnect it |
 | The connector stays on **Waiting for sign-in** | The tailnet needs device approval | Approve the `paperclip-` device in Tailscale |
 | A machine can't be selected | It's offline | Wake it, then reopen the form |
-| SSH works but the agent can't sign in to its provider | SSH access doesn't prove provider authentication | Select an AI account for the agent, then test the agent |
+| SSH works but the agent can't sign in to its provider | A working SSH connection doesn't sign the agent in to its provider | Select an AI account for the agent, then test the agent |
 
 Limitations: disconnecting doesn't revoke the device in Tailscale. The connector reaches machines only over SSH; it doesn't create or manage the machines themselves.
 

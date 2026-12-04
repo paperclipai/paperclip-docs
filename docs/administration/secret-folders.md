@@ -44,7 +44,7 @@ Folders and secrets are sorted by name, with numbers ordered the way people expe
 
 ## Search always searches everywhere
 
-Search is deliberately not folder-aware. Whatever you type in **Search all secrets** is matched against every secret that passes your filters, in every folder — name, key, description, and external reference — and the results come back as one flat list with full paths shown, so you can see at a glance which branch each match came from. The line above the results says how many there are, for example *4 matches across all folders*.
+Search is deliberately not folder-aware. Whatever you type in **Search all secrets** is matched against every secret that passes your filters, in every folder — name, key, description, and external reference (or, for a per-user secret, its usage guidance) — and your team's matches come back as one flat list with full paths shown, so you can see at a glance which branch each match came from. The line above the results says how many there are, for example *4 matches across all folders*.
 
 Clear the search and you're back in the folder you were in.
 

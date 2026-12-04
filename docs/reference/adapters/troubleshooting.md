@@ -111,7 +111,7 @@ Some runs fail with a generic code, `adapter_failed` or `setup_failed`, because 
 
 ### adapter failed with a code
 
-The **Run ledger** on the task shows the stop reason as `adapter failed`, followed by a code in brackets, for example `adapter failed (40001)`. The code is built from facts about the failure, such as error codes, class names, the provider's HTTP status, and how the process ended, not from the error's wording:
+The **Run ledger** on the task shows the stop reason as `adapter failed`, followed by a code in brackets, for example `adapter failed (40001)`. The code is never taken from the error's message; the kinds you'll see mean:
 
 - `provider_http_429` and similar: the model provider answered with that HTTP status. A `provider_` code without a number names the kind of provider failure instead, such as `provider_authentication`.
 - A database or network code, such as `40001` or `ECONNRESET`: the error, or one of the errors it wrapped, carried that code.
