@@ -197,8 +197,7 @@ curl -s \
 | Param | Description |
 |---|---|
 | `search` | Case-insensitive match against the record's title, the issue identifier, or the issue title. Up to 200 characters. |
-| `outcome` | Only records with this outcome. The history panel offers `accepted`, `answered`, `rejected`, `decided`, `withdrawn`, `expired`, `issue_closed` (closed with its task), and `cancelled`. `withdrawn` matches requests that were withdrawn, plus decisions and approvals a person withdrew. `expired` leaves out requests that closed along with their task. Item reviews match `accepted` or `rejected` according to the verdicts they recorded, so a mixed review can match both. `answered` leaves out item reviews. |
-| `scope` | `all` (default) for every person's history, or `mine` for records you acted on (answered, withdrew, or transferred), records another person handled on your behalf, and cards whose audience was you. |
+| `outcome` | Only records with this outcome. The history panel offers `accepted`, `answered`, `rejected`, `decided`, `withdrawn`, `expired`, `issue_closed` (closed with its task), and `cancelled`. `expired` leaves out requests that closed along with their task. Item reviews match `accepted` or `rejected` according to the verdicts they recorded, so a mixed review can match both. `answered` leaves out item reviews. |
 | `handledForMe` | `true` for only the cards meant for you that someone else handled. |
 | `agentId` | Only records raised by this agent (UUID). |
 | `projectId` | Only records on issues in this project (UUID). |
@@ -223,7 +222,6 @@ The response is a page of `{ items, nextCursor }`. `nextCursor` is `null` when y
 | `resultOutcome` | `withdrawn`, `skipped`, or `issue_closed` when the record closed that way and `outcome` doesn't show it; otherwise `null`. |
 | `label` | A short, readable result, such as `Approved`, `Changes requested`, `Answers recorded`, `Superseded`, `Answered in task`, `Withdrawn by user`, `Closed with task`, a tally like `2 approved · 1 rejected` for item reviews, or the label of the chosen option for a decision. |
 | `action` | `{ outcome, detail }` for what the person did, with the verbs [receipts](#receipts) use. On a decision, `detail` is the option picked; on an item review, it's the tally of verdicts. If nobody acted, for example on an expiry, `action` is `null`. |
-| `reason` | The reason, if any. |
 | `handledForUserId` | The person the card was meant for, when someone else answered or withdrew it. |
 | `resolvedAt` | When it was resolved. |
 | `resolvedByUserId` / `resolvedByAgentId` | Who resolved it, when that's recorded. |

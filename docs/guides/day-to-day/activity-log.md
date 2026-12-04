@@ -35,8 +35,6 @@ Each record includes:
 - **Details** — the specifics of the change (e.g., old and new status values, the comment text, the budget change amounts)
 - **Timestamp** — exactly when it happened
 
-Agents see names too. When an agent reads a task's history to answer you, each entry names who did it, so the reply can use names instead of IDs.
-
 ---
 
 ## Reading the Activity Log

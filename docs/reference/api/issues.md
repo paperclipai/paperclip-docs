@@ -1701,7 +1701,6 @@ The response is `202 Accepted` when the retry is recorded and `200 OK` when it i
 | `requestId` | The retry request, or `null` when `stale`. |
 | `observedRunId` | The task's latest run as the server sees it. |
 | `presentation` | The task's refreshed `interruption` (see below). |
-| `refused` | Present as `{ "reason": "...", "message": "..." }` when a plain Retry was saved but couldn't start within the 5-second wait, and clicking again won't change that. `accepted` is then `false` and the status is `200`. `message` is safe to show as is. |
 | `alreadyMovedOn` | `true` when a `move_forward` request found nothing left to move: the task's latest run is no longer queued or running, and no continuation is waiting to be delivered. Nothing new is started. |
 | `scheduledRetry` | Present only when the task was counting down to a scheduled retry. Holds the `outcome` and `message` from [Retry a Scheduled Retry Now](#retry-a-scheduled-retry-now). |
 

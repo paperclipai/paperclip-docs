@@ -78,7 +78,6 @@ The top-level `ready` is strict: any run that can't carry on through the swap ho
 
 - `handoff.ready` — `true` when replacing the server now wouldn't lose any work.
 - `handoff.recoverableRuns` — the same count as `recoverableRuns`.
-- `handoff.restartableRuns` — [Paperclip Runner](../adapters/paperclip-runner.md) runs still being prepared.
 - `handoff.blockingRuns` — the runs that would lose work: `blockingRuns` minus the restartable ones.
 - `handoff.pendingWakes` — the same as `pendingWakes`.
 - `handoff.unsavedWakes` — pending wakeups whose queued run hasn't been saved yet. Once a wakeup's queued run is in the database, the new server runs it after it starts; one still held only in memory can disappear with this server.

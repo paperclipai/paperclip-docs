@@ -37,8 +37,6 @@ A browser sign-in grant eventually expires, and then the person who signed in ha
 
 ## Choose access
 
-Reach is the authorizing Sentry account's: with a user auth token, what the token's creator can reach. Sentry's own team membership and role decide the rest.
-
 > **Note:** The connector's definition mentions organization, project, and environment scope, but those are descriptive — Paperclip does not enforce a project or environment filter on top of what Sentry grants. If an agent should only see one project, authorize with an account whose team membership is limited to it.
 
 Most Sentry work is reading. Issue mutations — resolving, ignoring, assigning, deleting — change what your on-call engineers see, so keep them on **Ask first** or **Off**. An agent resolving an issue it misdiagnosed hides a live problem. See [Set action permissions](action-permissions.md).
