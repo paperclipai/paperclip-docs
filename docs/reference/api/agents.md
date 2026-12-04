@@ -1684,9 +1684,9 @@ Implementation reference: [file store](https://github.com/paperclipai/paperclip/
 `GET /api/agents/{agentId}/instructions-bundle/revision/{revisionId}?path=AGENTS.md`
 `GET /api/agents/{agentId}/instructions-bundle/diff?from={id}&to={id}&path=AGENTS.md`
 
-Every save of a managed bundle's files shows up in its history, whether it came from the board, the API, or an agent's tool. `history` returns `{ revisions, nextCursor }`, newest first, up to 50 at a time; pass `nextCursor` back as `cursor` for the next page. Leave out `path` to use the agent's entry file.
+Saves of a managed bundle's files show up in its history, whether they came from the board, the API, or an agent's tool. `history` returns `{ revisions, nextCursor }`, newest first, up to 50 at a time; pass `nextCursor` back as `cursor` for the next page. Leave out `path` to use the agent's entry file.
 
-Each entry credits whoever actually wrote it: `actorAgentId` or `actorUserId` (a plugin's save sets neither), plus `responsibleUserId`, the run (`sourceRunId`), `source`, and `createdAt`. Simply reading a file never makes you its writer.
+Each entry credits whoever actually wrote it: `actorAgentId` or `actorUserId`, plus `responsibleUserId`, the run (`sourceRunId`), `source`, and `createdAt`. Simply reading a file never makes you its writer.
 
 A history entry's `id` is either a revision from before agent files arrived or a save record. `revision` and `diff` accept either, plus the ID of the current content, which `GET .../instructions-bundle/file` reports as the file's revision. A malformed ID returns `422`, and one that isn't in this file's history returns `404`. A save record doesn't keep its own content, so reading a save whose content has since changed returns `404` with code `INSTRUCTION_REVISION_CONTENT_NOT_RETAINED`. The save itself stays in the history list.
 

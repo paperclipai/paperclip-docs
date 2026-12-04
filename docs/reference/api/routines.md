@@ -451,7 +451,7 @@ API triggers do not create a public URL. They exist so the routine can be fired 
 }
 ```
 
-A `heartbeat` trigger is a standing check. Paperclip doesn't start a run for it; instead, while the routine is active and the trigger is on, whenever the routine's agent wakes on its heartbeat timer without a task, that wake's prompt includes the routine's instructions to carry out. It's part of the experimental [Areas & Responsibilities dashboard](../../experimental/responsibilities.md), so while the `enableResponsibilities` setting is off, creating one fails with `422` (`Standing checks are not enabled`, code `standing_checks_not_enabled`). See [Automation and standing checks](responsibilities.md#automation-and-standing-checks) for how an agent reports what it found.
+A `heartbeat` trigger is a standing check. Paperclip doesn't start a run for it; instead, while the routine is active, the trigger is on, and the `enableResponsibilities` setting is on, whenever the routine's agent wakes on its heartbeat timer without a task, that wake's prompt includes the routine's instructions to carry out. It's part of the experimental [Areas & Responsibilities dashboard](../../experimental/responsibilities.md), so while the `enableResponsibilities` setting is off, creating one fails with `422` (`Standing checks are not enabled`, code `standing_checks_not_enabled`). See [Automation and standing checks](responsibilities.md#automation-and-standing-checks) for how an agent reports what it found.
 
 ---
 

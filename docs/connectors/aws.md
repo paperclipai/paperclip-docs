@@ -174,7 +174,7 @@ While you set up the role method, the AWS step can show one of these banners:
 | **Couldn’t load the AWS setup** | Paperclip couldn't fetch this connection's setup. The banner says why | Fix what it says, then open the setup again |
 | **AWS didn’t accept the connection yet** | **Test connection** failed. The banner shows the reason. When the server reports an AWS connection problem, that's a plain-language message such as the ones below; any other failure shows Paperclip's usual error text | Fix what the message says, then select **Test connection** again |
 
-Paperclip replaces AWS's error text with a message of its own, such as one of these:
+When Paperclip can't get AWS credentials for a connection, it replaces AWS's error text with a message of its own, such as one of these:
 
 | Message | Likely cause | Fix |
 | --- | --- | --- |
@@ -186,7 +186,6 @@ Paperclip replaces AWS's error text with a message of its own, such as one of th
 | *"This Paperclip instance's address changed since AWS was connected. Register the new identity provider address in AWS, then reconnect AWS."* | The instance's public address changed after a role connection was set up | Do what the message says |
 | *"This AWS connection's settings are incomplete. Reconnect AWS."* | A required setting is missing, or the saved address doesn't match the region | Reconnect AWS |
 | *"AWS did not respond. Try again shortly."* | AWS timed out or throttled the request. The connection shows as degraded rather than broken | Wait and retry |
-| AWS refuses a change on a working connection | The connection is on **Read only**, or the user or role lacks the permission | Expected on **Read only**. Otherwise, adjust the IAM permissions in AWS |
 
 A deleted, deactivated, or mistyped access key doesn't get a message of its own. It shows up as whichever of the read-only session, role, or MCP sign-in messages matches the first AWS call it fails, so if one of those appears and the permissions look right, check that the key is still active.
 

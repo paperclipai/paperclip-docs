@@ -1083,7 +1083,7 @@ ctx.connectors.listTools("records", async (connection) => [
 ]);
 ```
 
-Your worker only runs the tool; grants, action permissions, approvals, rate limits, and audit are handled by Paperclip. It validates settings against `settingsSchema`, resolves an `api_key` method's credential for that one call, and passes it in `runCtx.connection.credential`. That credential is the only secret your worker receives, and only for this call; the vault and other connections' credentials stay on Paperclip's side. Paperclip builds the run context from the gateway session, and a tool's arguments have no say in it. For a dynamic connector, Paperclip stores the tool list your handler returns with that connection, and asks for it again when the connection is made, when its settings change, or when someone asks for a refresh. If your worker is stopped, calls fail with the retryable `plugin_connector_unavailable` error.
+Your worker only runs the tool; grants, action permissions, approvals, rate limits, and audit are handled by Paperclip. It validates settings against `settingsSchema`, resolves an `api_key` method's credential for that one call, and passes it in `runCtx.connection.credential`. The vault and other connections' credentials stay on Paperclip's side. Paperclip builds the run context from the gateway session, and a tool's arguments have no say in it. For a dynamic connector, Paperclip stores the tool list your handler returns with that connection, and asks for it again when the connection is made, when its settings change, or when someone asks for a refresh. If your worker is stopped, calls fail with the retryable `plugin_connector_unavailable` error.
 
 #### Tool timeouts
 

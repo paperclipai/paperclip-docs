@@ -37,7 +37,7 @@ This is the simplest operating mode.
 
 The no-login trust in `local_trusted` is meant for you, the operator: your browser, your terminal, and the tools you run yourself. Your agents run on the same machine, though, and a command an agent's shell runs could otherwise reach the local API and act as you.
 
-So on Linux and macOS, Paperclip checks which local process each request comes from. Paperclip doesn't give implicit board access to requests sent by an agent run's process or by any process that run launched. The agent has to use its own run credentials, such as its Paperclip tools or the `PAPERCLIP_API_KEY` Paperclip gives the run, and it can only do what that run is allowed to do. The same check applies to the live-updates connection the app uses.
+So on Linux and macOS, Paperclip checks which local process each request comes from. When it can identify the process, Paperclip doesn't give implicit board access to requests sent by an agent run's process or by a process that run launched. The agent has to use its own run credentials, such as its Paperclip tools or the `PAPERCLIP_API_KEY` Paperclip gives the run, and it can only do what that run is allowed to do. The same check applies to the live-updates connection the app uses.
 
 What this means for you:
 

@@ -248,7 +248,7 @@ In a sandbox environment, **Automatic** keeps the sandbox warm when you haven't 
 - The sandbox provider keeps reusable sandboxes. Daytona, CreateOS, and boxd do. On a provider that doesn't, the run stays turn by turn, exactly as before.
 - If a managed AI **Connection** is selected, the harness is Codex. With a managed connection, OpenCode and Claude stay turn by turn on a sandbox.
 
-You don't need to turn on the environment's `reuseLease` for this. The sandbox then stays warm for the environment's `runnerIdleTimeoutMs`, or the agent's **Warm idle timeout (ms)**, or 5 minutes when neither is set. The sandbox provider gets that same number, so an idle auto-stop on the provider's side, like Daytona's, never fires before Paperclip's window (plus a 5-minute margin) has ended. If the sandbox Paperclip gets back turns out not to be reusable after all, the run quietly falls back to turn by turn instead of failing.
+You don't need to turn on the environment's `reuseLease` for this. The sandbox then stays warm for the environment's `runnerIdleTimeoutMs`, or the agent's **Warm idle timeout (ms)**, or 5 minutes when neither is set. The sandbox provider gets that same number, so Daytona's idle auto-stop never fires before Paperclip's window (plus a 5-minute margin) has ended. If the sandbox Paperclip gets back turns out not to be reusable after all, the run quietly falls back to turn by turn instead of failing.
 
 Other Runner harnesses, including Grok, Pi, and ACP Cursor, don't follow Automatic: a new one is saved as `per_turn`, and a saved value stays as it is. The exception is a new agent whose environment is a plugin driver with warm tasks: creation saves it as `warm` whatever you picked, except for OpenAI DOT, Grok Bot, and Muse agents. A value you pick yourself beats the Automatic default, though an environment's own lifecycle setting or a managed connection that can't stay warm can still override it. A run that's already been admitted, including its recovery, keeps its lifecycle, and the next run uses the current settings.
 
@@ -438,7 +438,7 @@ If you build your own sandbox images, keep two things in mind when you upgrade:
 
 If an agent uses up all the space in its sandbox, the Runner has nowhere to write its state and can't be started again. To keep that from stranding the task, Paperclip sets aside 256 MiB in each managed sandbox once the Runner has started, and only when at least 2 GiB would still be free afterwards, so an agent that's already short on space loses none of it. The reserve lives in `.paperclip-runtime/paperclip-runner/disk-reserve` inside the workspace, which saved copies and Git leave out.
 
-Before a relaunch, Paperclip removes the reserve to free that space, letting the turn continue while the agent's own tools report the full disk. If the disk is still full and there's no reserve left to free, the launch stops with `sandbox_disk_full` (*"the sandbox disk is full, so the runner cannot be started"*) instead of retrying for the rest of the recovery window. SSH machines don't get a reserve.
+Before a relaunch, Paperclip removes the reserve to free that space. If the disk is still full and there's no reserve left to free, the launch stops with `sandbox_disk_full` (*"the sandbox disk is full, so the runner cannot be started"*) instead of retrying for the rest of the recovery window. SSH machines don't get a reserve.
 
 ## Running several Runners on one machine
 

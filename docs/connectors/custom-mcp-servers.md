@@ -22,7 +22,7 @@ What happens next depends on the server:
 
 ### Choose how the server signs in
 
-You need this when the server's docs say exactly how to sign in. Select **Change** beside the sign-in line to see the options. Each one shows its fields right below it when you pick it:
+Select **Change** beside the sign-in line to see the options. Each one shows its fields right below it when you pick it:
 
 - **Let Paperclip check** is the default. Paperclip asks the server and walks you through it.
 - **Key or token**: *"Paperclip sends your key as an Authorization header."*
@@ -69,7 +69,7 @@ When the test fails, Paperclip keeps the draft connection and the key it created
 | *"Paperclip couldn't find this server's sign-in service. Enter the sign-in service address or token URL from the provider's docs."* | Fill in **Sign-in service**. |
 | *"Remove the key from the server address. Machine sign-in sends credentials only to the sign-in service."* | Paste the address without the token in it. |
 
-Paperclip remembers the sign-in service you set it up with and sends the key or secret only there. If the server later points at a different service, testing or rotating the connection fails with *"This server now sends sign-in to a different service"* and asks you to set up machine sign-in again before Paperclip trusts the new one.
+Paperclip remembers the sign-in service you set it up with and sends the key or secret only there. If you left **Sign-in service** blank and the server later points at a different service, testing the connection, rotating its secret, or completing a key rotation fails with *"This server now sends sign-in to a different service"* and asks you to set up machine sign-in again before Paperclip trusts the new one.
 
 There is no refresh token with this kind of sign-in. Paperclip asks for a fresh access token when the old one is about to run out, and agents sharing the connection share that one request.
 

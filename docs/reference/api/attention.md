@@ -126,7 +126,7 @@ For a card that isn't a company alert, Paperclip takes the first of these that n
 
 ### Stale cards
 
-Going stale doesn't close a card: you can still answer it. `stale.reason` is one of:
+Going stale doesn't close a card. `stale.reason` is one of:
 
 | Reason | When |
 |---|---|
@@ -197,7 +197,7 @@ curl -s \
 | Param | Description |
 |---|---|
 | `search` | Case-insensitive match against the record's title, the issue identifier, or the issue title. Up to 200 characters. |
-| `outcome` | Only records with this outcome. The history panel offers `accepted`, `answered`, `rejected`, `decided`, `withdrawn`, `expired`, `issue_closed` (closed with its task), and `cancelled`. `withdrawn` matches requests that were withdrawn, plus decisions and approvals a person withdrew. `expired` matches records that ran out of time or were replaced by a newer request, and leaves out requests that closed along with their task. Item reviews match `accepted` or `rejected` according to the verdicts they recorded, so a mixed review can match both. `answered` leaves out item reviews. |
+| `outcome` | Only records with this outcome. The history panel offers `accepted`, `answered`, `rejected`, `decided`, `withdrawn`, `expired`, `issue_closed` (closed with its task), and `cancelled`. `withdrawn` matches requests that were withdrawn, plus decisions and approvals a person withdrew. `expired` leaves out requests that closed along with their task. Item reviews match `accepted` or `rejected` according to the verdicts they recorded, so a mixed review can match both. `answered` leaves out item reviews. |
 | `scope` | `all` (default) for every person's history, or `mine` for records you acted on (answered, withdrew, or transferred), records another person handled on your behalf, and cards whose audience was you. |
 | `handledForMe` | `true` for only the cards meant for you that someone else handled. |
 | `agentId` | Only records raised by this agent (UUID). |
@@ -223,7 +223,7 @@ The response is a page of `{ items, nextCursor }`. `nextCursor` is `null` when y
 | `resultOutcome` | `withdrawn`, `skipped`, or `issue_closed` when the record closed that way and `outcome` doesn't show it; otherwise `null`. |
 | `label` | A short, readable result, such as `Approved`, `Changes requested`, `Answers recorded`, `Superseded`, `Answered in task`, `Withdrawn by user`, `Closed with task`, a tally like `2 approved · 1 rejected` for item reviews, or the label of the chosen option for a decision. |
 | `action` | `{ outcome, detail }` for what the person did, with the verbs [receipts](#receipts) use. On a decision, `detail` is the option picked; on an item review, it's the tally of verdicts. If nobody acted, for example on an expiry, `action` is `null`. |
-| `reason` | The reason given for a withdrawal or skip, or for a rejected confirmation, if any. |
+| `reason` | The reason, if any. |
 | `handledForUserId` | The person the card was meant for, when someone else answered or withdrew it. |
 | `resolvedAt` | When it was resolved. |
 | `resolvedByUserId` / `resolvedByAgentId` | Who resolved it, when that's recorded. |
@@ -321,7 +321,7 @@ POST /api/companies/{companyId}/attention/{sourceKind}/{sourceId}/close
 POST /api/companies/{companyId}/attention/{sourceKind}/{sourceId}/transfer
 ```
 
-When someone else answered or closed an interaction, decision, or approval first, any of them returns `409` with `"Already answered"` and details `{ code: "attention_already_closed", sourceKind, sourceId, status, resolvedByUserId, resolvedByAgentId, resolvedAt }`. The first answer wins.
+When someone else answered or closed an interaction first, any of them returns `409` with `"Already answered"` and details `{ code: "attention_already_closed", sourceKind, sourceId, status, resolvedByUserId, resolvedByAgentId, resolvedAt }`. The first answer wins.
 
 ### Claim a card
 
@@ -337,14 +337,14 @@ One route covers the three ways to close a card:
 
 | `mode` | Effect |
 |---|---|
-| `withdraw` | Ends the request for all viewers as no longer relevant, and doesn't count as approving it. Paperclip uses the source's own withdraw or cancel, so the agent hears about it. Works on `issue_thread_interaction`, `decision`, and `approval` cards other than hire requests. |
+| `withdraw` | Ends the request for all viewers as no longer relevant, and doesn't count as approving it. Paperclip uses the source's own withdraw or cancel. Works on `issue_thread_interaction`, `decision`, and `approval` cards other than hire requests. |
 | `archive` | Takes the card out of your own views until its content changes. The source isn't closed, and your teammates keep seeing the card. |
 | `snooze` | Takes the card out of your own views until the `until` time, or sooner if its content changes. Shared deadlines stay as they are. |
 
 | Field | Notes |
 |---|---|
 | `mode` | Required. `withdraw`, `archive`, or `snooze`. |
-| `reason` | Optional, up to 4000 characters. With `withdraw`, it explains why the request no longer applies; history shows it and the agent receives it. |
+| `reason` | Optional, up to 4000 characters. With `withdraw`, it explains why the request no longer applies; history shows it. |
 | `until` | Required for `snooze`, and must be a future ISO timestamp with an offset. Other modes must not send it (`"Only snooze takes an until time"`). |
 | `fingerprint` | Optional, for `archive` and `snooze`: the `changeFingerprint` you saw on the card. If the card's content moves on from that version, it comes back. Without it, Paperclip takes the card's current value. `withdraw` rejects it. |
 
@@ -383,7 +383,7 @@ The rules:
 
 ### Receipts
 
-When someone else acts on a card that was meant for you, `GET /attention?view=mine` returns a receipt for it in `receipts`, newest first. Receipts sit outside the card list and don't add to any badge count. You see each one for seven days unless you dismiss it sooner.
+When someone else acts on a card that was meant for you, `GET /attention?view=mine` returns a receipt for it in `receipts`, newest first. Receipts sit outside the card list and don't add to any badge count.
 
 | Field | What you get |
 |---|---|
