@@ -203,7 +203,7 @@ The issue is complete. Sending new work to an agent can reopen it; the completed
 **Blocked**
 The agent can't move forward. Something is preventing progress. Read the comment thread — the agent will have explained the blocker. Intervention is usually required: provide missing information, make a decision, reassign, or break the issue into smaller steps.
 
-When a recovery hold keeps a task in Blocked, for example because a failed run's work can't safely be replayed, the agent can't move it out of Blocked by itself until the hold is released. It can still cancel the task, or mark it done unless a review or approval step would send it to review instead, and it's told what has to happen first. You can still change the status or use **Retry**.
+When a recovery hold keeps a task in Blocked, for example because a failed run's work can't safely be replayed, the agent can't move it out of Blocked by itself until the hold is released. It can still cancel the task, or mark it done unless a review or approval step would send it to review instead, and it's told what has to happen first. You can still change the status.
 
 **Cancelled**
 The issue is no longer needed and won't be completed. This is also a terminal state.
@@ -591,7 +591,7 @@ The Activity tab does not accept input — it is read-only. Use Chat for anythin
 
 ## Private tasks and sharing
 
-A private task is visible only to the people and agents who have access to it. Everyone else in the company can't open it, search for it, or read its comments, documents, or run history. Where a private task shows up as a parent or blocker of something you can see, it appears as a locked reference without its title. The breadcrumb at the top of a task shows its parent task's title as a link; when you can't open the parent, that crumb reads **Private** with a lock and no link.
+A private task is visible only to the people and agents who have access to it. Where a private task shows up as a parent or blocker of something you can see, it appears as a locked reference without its title. The breadcrumb at the top of a task shows its parent task's title as a link; when you can't open the parent, that crumb reads **Private** with a lock and no link.
 
 ### Who can see a private task
 
@@ -712,7 +712,7 @@ Other waits are named too. A task created by a [routine](../projects-workflow/ro
 
 To take a waiting task out of line, press **Stop**, which shows as soon as the task has a run, even one that hasn't started. The waiting run is cancelled and nothing new starts for it. An **In Progress** task goes back to **Todo** when it's still assigned to that agent and has no other live run. The task's activity records the change.
 
-Work people asked for goes first. When an agent's line is long, a run you asked for, such as a **Retry**, starts ahead of Paperclip's own recovery work, and a run that has waited a long time gets its turn. The same goes for any run on a task a person created, or on a subtask under it (up to 32 levels down), including the parent's turn once its subtasks are done. Those runs go ahead of other agent work, so a task tree a person started isn't left waiting behind newer agent work. Paperclip's own recovery runs on those tasks don't get this head start. Some of Paperclip's own recovery work joins an agent's line only about three runs at a time, and the rest waits until one of those starts, so recovery can't flood the line.
+Work people asked for goes first. When an agent's line is long, a run you asked for, such as a **Retry**, starts ahead of Paperclip's own recovery work, and a run that has waited a long time gets its turn. The same goes for any run on a task a person created, or on a subtask under it (up to 32 levels down), including the parent's turn once its subtasks are done. Those runs go ahead of other agent work, so a task tree a person started isn't left waiting behind newer agent work. Paperclip's own recovery runs on those tasks don't get this head start. Some of Paperclip's own recovery work joins an agent's line only about three runs at a time, and the rest waits, so recovery can't flood the line.
 
 While paused, the composer says **Task is paused.** or **Subtree is paused.**, preserves your draft, and offers **Resume task** or **Resume subtree**. Resume releases the hold; waking agents is optional. Work the pause stopped or turned away, including a retry that came due while paused, starts again by itself, at most once, even if you don't wake agents, as long as that run is still the task's latest and the same agent can still take the task. A task that still has an execution blocker isn't restarted, and the blocker stays visible. If an interrupted run has uncertain outcomes, a resume that also tries to wake it is refused and the pause remains. Inspect the stopped run and follow its recovery instructions before continuing. See [Stop, pause, and resume](../../experimental/task-chat.md#stop-pause-and-resume) for the complete flow. A paused agent or company is a different hold, and a message you send during one isn't lost. See [Messages sent during a pause](../../how-to/debug-stuck-heartbeat.md#22-messages-sent-during-a-pause).
 

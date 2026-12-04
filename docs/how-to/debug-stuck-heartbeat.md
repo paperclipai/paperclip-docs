@@ -227,7 +227,7 @@ Click **Retry**. It continues in a fresh provider session, so check that the age
 | *The previous session is still shutting down. Your work is saved, and Paperclip finishes the cleanup automatically.* | Wait. This only shows while something is actually finishing that cleanup. When nothing is, the task offers **Retry** instead. |
 | *Retry is waiting for the previous execution to stop. Your message is saved.* | Wait. |
 | *Retry is waiting for the previous execution to finish recovery. Your message is saved.* | Wait. |
-| *Retry is waiting for Paperclip to verify that the previous execution stopped. Your message is saved.* | Wait. If a local run's process was never recorded, the task asks a board operator to confirm instead. See [section 17](#17-task-asks-you-to-confirm-the-previous-server-stopped). |
+| *Retry is waiting for Paperclip to verify that the previous execution stopped. Your message is saved.* | Wait. See [section 17](#17-task-asks-you-to-confirm-the-previous-server-stopped). |
 | *Retry is waiting for the current run to finish. Your message is saved.* | Wait, or stop the current run. |
 | *Retry is waiting for a pending approval or question to be resolved. Your message is saved.* | Answer the approval or question on the task. |
 | *Retry is waiting for the budget to allow new work. Check Costs for unrecorded or unpriced usage.* | See [When spend is uncertain](../guides/day-to-day/costs.md#when-spend-is-uncertain). |
