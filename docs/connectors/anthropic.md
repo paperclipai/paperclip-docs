@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Anthropic Connector
 seo_description: Give agents Claude model access with a subscription or an Anthropic API key. Runtime requirements, credential assignment, a test run, and fixes.
 ---
@@ -14,7 +14,7 @@ Two ways to authenticate: a Claude subscription, or an Anthropic API key.
 
 - Either a Claude subscription, or an Anthropic API key from the [Anthropic console](https://console.anthropic.com/settings/keys).
 - An agent that runs on the Claude runtime: **Claude Code**, or **Paperclip Runner → ACP agents → Claude**. A standard Anthropic connection is not compatible with a Codex or OpenCode harness. For other Claude-compatible endpoints, see [Custom model providers](custom-model-providers.md).
-- For subscription sign-in only: a sign-in environment. Paperclip offers two kinds — the Paperclip server host itself, or a sandbox environment that supports interactive sign-in. Which you get depends on how your instance is configured; see [With a Claude subscription](#with-a-claude-subscription).
+- For subscription sign-in only: a sign-in environment. Paperclip offers three kinds — the Paperclip server host itself, a sandbox environment that supports interactive sign-in, or an agent computer from a plugin environment. Which you get depends on how your instance is configured; see [With a Claude subscription](#with-a-claude-subscription).
 
 ## Choose a sign-in method
 
@@ -40,12 +40,13 @@ Paste the key. Paperclip stores it as a secret and it is not readable afterwards
 
 Paperclip never asks for your Claude password. It signs in through the `claude` CLI against a credential directory belonging to this connection alone.
 
-Sign-in runs in a **sign-in environment**, and there are two kinds. Which ones your instance offers is a configuration matter, not a choice you make per connection:
+Sign-in runs in a **sign-in environment**, and there are three kinds. Which ones your instance offers is a configuration matter, not a choice you make per connection:
 
 | Sign-in environment | What it needs | How you sign in |
 | --- | --- | --- |
 | **The Paperclip server host** | The `claude` CLI and Python 3 on that host (the Docker image includes both), and an active local environment | Paperclip runs the sign-in on the host for you and shows a **Sign in to Claude** link in your browser. You don't need a terminal |
 | **A sandbox environment** | A sandbox whose provider supports interactive sign-in, configured by an administrator | Sign-in happens in the environment Paperclip provides; no terminal on the server host is required |
+| **An agent computer** | An environment from a [plugin](../administration/plugins.md) that gives each agent its own computer and supports Claude sign-in, plus a **Paperclip Runner** agent on it whose computer is ready or still being verified and that isn't terminated, awaiting approval, or (when ready) paused | You don't choose a computer. Paperclip picks one for you, prefers a ready one, and skips any computer already hosting another sign-in. If none qualifies, you'll see *"No agent computer is available for sign-in."* See [Connect, configure, and finish](../guides/org/agents.md#connect-configure-and-finish) |
 
 If more than one is available, Paperclip shows a **Sign-in environment** selector. Note that the environment used to sign in may differ from the environment the agent later runs in; choosing it here does not change agent routing.
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Agent Chat
 seo_description: Keep one ongoing conversation with each agent, talk a goal through, and let the agent hand the real work off to tasks and report back when they're done.
 ---
@@ -24,15 +24,22 @@ Click it and Paperclip takes you back to the last agent chat you had open in thi
 
 A contact list sits beside the conversation, so you can switch chats without leaving the page:
 
-- Your existing conversations come first, most recent on top, followed by the other agents you can chat with in alphabetical order. Each row shows the agent's avatar, name, and title, and a terminated agent says **Terminated**.
+- Agents you've pinned come first, in your pin order. Your other conversations follow, most recent on top, then the other agents you can chat with in alphabetical order. Each row shows the agent's avatar, name, and title (or role, if it has no title); a terminated agent shows **Terminated** there instead.
 - **Search chats** filters the list by name, title, or role.
 - A number beside a name is how many messages from that agent you haven't read. You'll see a small dot instead when Paperclip knows there's something unread but doesn't have a count.
 - Hover a row and click the pin to add that agent to **Pinned** in the main sidebar, and click it again to remove it. See [The sidebar](coordinator-workspace.md#the-sidebar). You can pin from the **Agents** list too.
+- To reorder your pinned agents, hover a pinned row and drag it by its grip. From the keyboard, tab to the grip, press Space to pick the row up, move it with the arrow keys, and press Space again to drop it. The new order carries over to **Pinned** in the main sidebar.
 - **Create a new agent**, at the end of the list, opens the new-agent form.
 
 The **Chat** entry in the main navigation also carries a count of how many of your chats have unread agent messages. A message counts as read once you've scrolled to it at the bottom of the conversation while the window is in focus.
 
 The contact list and header stay in the same place whether or not you've picked an agent, so switching between conversations doesn't make the page jump around.
+
+### Your first chat after onboarding
+
+When you finish setting up a new company, **Get started** brings you straight here, to your chat with the agent you just created. The welcome waits until the chat is actually on screen: if the tab is in the background, the agent greets you when you come back to it. If you type a message or start a fresh session with `/new` before the welcome begins, the agent answers you instead of greeting you, and refreshing the page doesn't repeat a welcome you've already had.
+
+The agent then helps you shape a first task with a clear goal and finish line, and suggests it for you to accept. Onboarding itself creates no task or project. See [Your first chat](../guides/getting-started/your-first-company.md#your-first-chat) for the walk-through.
 
 ## One conversation per agent
 
@@ -46,7 +53,11 @@ The right side panel starts on **Tasks**, showing tasks this agent has worked on
 
 You can open **Artifacts** or **Properties** from the panel's **+** menu. The conversation stays alongside them while you review the result.
 
+When a message links a document to open in the side panel, it opens right there in the chat, at the revision the link points to, even when the document belongs to another task. Click **Open source task** at the top of the document to go to the task it came from. On a desktop screen, if the open document would leave the conversation too narrow, the chat list folds away to make room. Click **Browse chats** in the header to pick another conversation or reach your saved chats; the list comes back once there's room again.
+
 Conversations follow your company's normal task visibility. Teammates can read your conversation with an agent, but only you can send messages in it. Each person has their own conversation with each agent.
+
+If the agent has already used up its daily run limit or daily cost limit, your message isn't dropped. It waits above the composer with the reason, for example *Ada reached its daily run limit. Your message is saved and sends automatically when the limit resets at 00:00 UTC.*, and goes to the agent by itself once the limit resets. The limit still applies, so the message doesn't start a run early. While it waits, you can't edit or discard it from the queue.
 
 ## Talking it through, then handing off
 
@@ -54,9 +65,11 @@ In a chat, the agent's job is to understand what you want — not to quietly sta
 
 You can still pick **Plan mode** or **Ask mode** in the composer, just like on a task. Ask mode keeps the agent read-only; Plan mode is for clarifying and shaping a plan.
 
+Paperclip saves your browser's time zone for you, and the chat agent is told it. So when you say "nine in the morning" or "today", the agent reads it in your zone, and it saves schedules such as routine triggers in that zone too.
+
 When a reply is finished, the conversation simply waits for your next message. An idle chat doesn't count as unfinished work.
 
-Sometimes a turn finishes while something else is holding the task: an approval, an execution stage, or a blocker. The agent's reply still appears in the conversation, so you can read its answer while the task waits. On a [Paperclip Runner](../reference/adapters/paperclip-runner.md) turn, if Paperclip restarts before the reply is posted, it posts the same reply once it's back up. The exception is a question or confirmation card waiting on the task: that card stands in for the turn's reply.
+Sometimes a turn finishes while something else is holding the task: an approval, an execution stage, a blocker, or a card that this turn didn't create. The agent's reply still appears in the conversation, so you can read its answer while the task waits. On a [Paperclip Runner](../reference/adapters/paperclip-runner.md) turn, if Paperclip restarts before the reply is posted, it posts the same reply once it's back up. The exception is a turn that ends by asking you a question or asking you to confirm something: that card is the turn's reply.
 
 ### Who gets the task
 
@@ -64,7 +77,7 @@ A task the agent creates from your chat is assigned to that same agent, unless y
 
 ## Getting results back
 
-You don't have to keep checking on the tasks a chat created. When one of them is marked done, the agent you were chatting with wakes up and posts an update in the conversation: what finished, and where to find the result. If several finish before it gets round to replying, it covers them together. If it's in the middle of a reply when a task finishes, the update follows in its next turn.
+You don't have to keep checking on the tasks a chat created. When one of them is marked done, the agent you were chatting with wakes up and posts an update in the conversation: what finished, and where to find the result. If several finish before it gets round to replying, it covers them together. If it's in the middle of a reply when a task finishes, the update follows in its next turn. When a reply for another reason, such as your answer to a question, already read the done task and named it (for example PC-42), the agent doesn't report it a second time.
 
 Only finished tasks are reported this way — progress, blocked, failed, and cancelled tasks aren't announced in the chat. Reopening a task before its update has been posted cancels that update; finishing it again sends a new one.
 

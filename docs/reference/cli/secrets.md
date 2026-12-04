@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: CLI Secrets Commands
 seo_description: Manage the API keys, tokens, and credentials agents consume at runtime without ever pasting a raw value into an agent's configuration.
 ---
@@ -200,7 +200,7 @@ paperclipai secrets providers --company-id <company-id>
 
 ## Provider vault configs
 
-A company can have multiple provider vault configs (for example several AWS Secrets Manager instances), with one marked as the default. These are also configurable from the board UI under `Company Settings → Secrets → Provider vaults`, but every operation is available from the CLI. The mutating subcommands take a raw `--payload-json` so they track the server contract exactly.
+A company can have multiple provider vault configs (for example several AWS Secrets Manager instances), with one marked as the default. These are also configurable from the board UI under `Settings → Secrets → Vaults`, but every operation is available from the CLI. The create, update, and discovery-preview subcommands take a raw `--payload-json` so they track the server contract exactly.
 
 ```sh
 # List existing configs

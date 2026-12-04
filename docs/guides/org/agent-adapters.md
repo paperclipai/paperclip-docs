@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Choosing an Agent Adapter
 seo_description: Compare the adapters that run your agents — Claude Code, Codex, OpenCode, HTTP webhook and more — and pick the right bridge for each role you hire.
 ---
@@ -40,7 +40,7 @@ For most people getting started, **`claude_local`** is the right choice. It runs
 
 For the native lifecycle, choose **Paperclip Runner** and then select the provider: **Codex**, **OpenCode**, **Claude Managed**, **AWS AgentCore**, **ACP agents**, **Cursor Cloud (experimental)**, or **Grok Build**. Under **ACP agents**, you can pick Grok Build, Claude, Cursor, GitHub Copilot, Pi, or Kimi Code. To run agents on your Copilot plan, see [GitHub Copilot](../../connectors/github-copilot.md). Existing direct-adapter agents keep their current runtime until you change the adapter.
 
-You don't have to do anything for Codex, Claude Code, OpenCode, or Pi: a new agent on one of those harnesses runs on Paperclip Runner automatically when it runs on macOS or on Linux x64/ARM64 with GNU libc `2.39` or newer (OpenCode and Pi stay on the Legacy runner on Linux ARM64). The agent form no longer has a **Runner** setting, so to keep the classic `codex_local`, `claude_local`, `opencode_local`, or `pi_local` adapter, create or hire the agent through the API or CLI with the `legacy` runner. See [New Codex and Claude agents use the Runner](../../reference/adapters/paperclip-runner.md#new-codex-and-claude-agents-use-the-runner).
+You don't have to do anything for Codex, Claude Code, OpenCode, or Pi: a new agent on one of those harnesses runs on Paperclip Runner automatically when it runs on macOS or on Linux x64/ARM64 with GNU libc `2.39` or newer (OpenCode and Pi stay on the Legacy runner on Linux ARM64, and so does a Claude Code agent whose environment is a Mac reached over SSH). The agent form no longer has a **Runner** setting, so to keep the classic `codex_local`, `claude_local`, `opencode_local`, or `pi_local` adapter, create or hire the agent through the API or CLI with the `legacy` runner. See [New Codex and Claude agents use the Runner](../../reference/adapters/paperclip-runner.md#new-codex-and-claude-agents-use-the-runner).
 
 Already have a Claude Code, Codex, or Grok Build agent on the Legacy runner? If its environment qualifies, its **Harness / Runtime** page shows an **Upgrade to Paperclip Runner** notice. Click **Upgrade runner** to switch while keeping its model, account, and compatible settings. See [Upgrade an existing Claude or Codex agent](../../reference/adapters/paperclip-runner.md#upgrade-an-existing-claude-or-codex-agent).
 
@@ -82,6 +82,7 @@ You won't see this field when you create a new agent. It only appears when you e
 Which Claude model to use. If you leave it blank, Paperclip uses `claude-opus-5-5`. Some common choices:
 - `claude-opus-5-5` or `claude-opus-5` — most capable, best reasoning, highest cost. Good for your CEO or complex strategic agents.
 - `claude-sonnet-5-5` or `claude-sonnet-5` — fast, capable, lower cost. Good for worker agents doing routine tasks. Sonnet 5.5 needs Claude Code `2.1.284` or newer.
+- `claude-fable-5-2` — Claude Fable 5.2, at the top of the picker. It needs Claude Code `2.1.321` or newer.
 
 When in doubt, start with Sonnet for workers and Opus for the CEO. The **effort** options next to the model change with the model you pick — newer Opus, Sonnet 5 and 5.5, and Fable models add `xhigh` and `max`. See [Claude Code — Reasoning Effort](../../reference/adapters/claude-code.md#reasoning-effort).
 
@@ -120,6 +121,7 @@ The fields are the same as `claude_local` — mainly model selection and environ
 
 **Model** examples for Codex:
 - `gpt-6.1-sol` — the default and the normal starting point, with reasoning effort up to `ultra`
+- `gpt-6.2-sol` or `gpt-6.2-astra` — the newest GPT-6.2 models, at the top of the picker. With ChatGPT sign-in they need Codex CLI `0.169.1` or newer
 - `gpt-5.6-sol` — the previous default, still available if you'd rather stay on it
 - `gpt-6-astra`, `gpt-6-sol`, or `gpt-6-luna` — the GPT-6 family, with extra reasoning-effort levels
 - `o4-mini` — fast and cost-effective for routine tasks

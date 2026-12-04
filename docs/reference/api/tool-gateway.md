@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Tool Gateway API
 seo_description: Agents decide what to do; the tool gateway decides whether they may. It sits between every agent and every external tool you have connected.
 ---
@@ -24,7 +24,7 @@ Most routes on this page are connection-setup routes, and each one checks a perm
 |---|---|
 | `tools:manage_connections` | Creating, updating, reconnecting, refreshing, and deleting applications and connections, and starting their sign-in. |
 | `tools:manage_profiles` | Profiles, profile entries and bindings, company tool policies, trust rules, and changing a connection's company-wide install. An Owner or Admin without this key can use `tools:admin` instead. |
-| `tools:admin` | Creating, listing, and updating named MCP gateways; minting and revoking gateway tokens; managing approved stdio command templates. |
+| `tools:admin` | Creating, listing, and updating named MCP gateways; minting, revealing, and revoking gateway tokens; managing approved stdio command templates. |
 | `tools:manage_runtime` | Listing runtime slots, and stopping or restarting them. |
 | `tools:view_audit` | Reading the gateway audit feed and a connection's activity. |
 | `tools:use` | Running test calls against a connection (either this or `tools:manage_connections` is enough). |
@@ -41,17 +41,17 @@ An agent can call the same routes with its own token when it's setting up a conn
 
 The request is refused when the run has no responsible user, the run no longer owns its task, the task is in Ask or Plan mode (reads still work), or the run is a skill test or low-trust (these two are refused even for reads). An agent can't set `responsibleUserId`, `onBehalfOfUserId`, `createdByUserId`, or `createdByAgentId` in a body (*"Management identity is derived from authentication"*), and any `ownerUserId` or `subjectUserId` it sends must be its responsible user (*"Personal credentials must belong to the responsible user"*). List routes only return the rows the agent may manage.
 
-When a step needs a person — signing in, consent, or credentials — an agent's response includes a `requiredUserAction` block alongside the usual result:
+When a step needs a person — signing in, consent, credentials, or revealing a token value — an agent's response includes a `requiredUserAction` block alongside the usual result:
 
 | Field | Meaning |
 |---|---|
-| `kind` | `authenticate`, `consent`, `enter_credentials`, or `confirm_identity`. |
+| `kind` | `authenticate`, `consent`, `enter_credentials`, `confirm_identity`, or `reveal_credential`. |
 | `userId` | The responsible user who must take the step. |
-| `resource` | `{ type, id, companyId }`, where `type` is `connection`, `chat_endpoint`, or `ai_login`. |
+| `resource` | `{ type, id, companyId }`, where `type` is `connection`, `chat_endpoint`, `ai_login`, or `gateway_token`. |
 | `setupPath` | The Paperclip page where that person finishes the saved setup. |
 | `reason` | What the person needs to do. |
 
-Approving or declining action requests, OAuth callbacks, creating or disabling stdio command templates, MCP JSON import, and the smoke routes stay board-only. [How connector access works](../../connectors/access-model.md#when-an-agent-sets-up-a-connection-for-you) explains the model in plain terms.
+Approving or declining action requests, OAuth callbacks, creating or disabling stdio command templates, MCP JSON import, and the smoke routes stay board-only. Revealing a gateway token's value is for people only: an agent can create and revoke gateway client tokens, but it never receives the value of a client token it creates (see [Mint a gateway token](#mint-a-gateway-token)). [How connector access works](../../connectors/access-model.md#when-an-agent-sets-up-a-connection-for-you) explains the model in plain terms.
 
 ---
 
@@ -164,7 +164,7 @@ Requires `tools:admin`, and `companyId` in the body. Responds `201 Created`.
 |---|---|---|
 | `name` | yes | 1–160 characters. |
 | `clientLabel` | yes | 1–160 characters — which client this token is for. |
-| `ownerNote` | yes | 1–1,000 characters — who owns it and why it exists. |
+| `ownerNote` | no | Up to 1,000 characters — who owns it and why it exists. Defaults to an empty note. |
 | `subjectType` | no | Only `gateway_client` is accepted today. |
 | `subjectId` | no | 1–240 characters, or `null`. |
 | `allowedActions` | no | Any of `tools/list`, `tools/call`, `resources/list`, `resources/read`, `prompts/list`, and `prompts/get`. Defaults to `tools/list` and `tools/call`. |
@@ -172,6 +172,45 @@ Requires `tools:admin`, and `companyId` in the body. Responds `201 Created`.
 | `expiryOverrideReason` | no | Required when `expiresAt` is `null`. |
 
 Two rules are worth knowing before you script this. Asking for anything other than `gateway_client` as `subjectType` is rejected — `heartbeat_run` is runtime-managed, and `board_user` and `agent` are reserved for later OAuth and user-bound flows. And a token with no expiry is deliberately awkward: set `expiresAt` to `null` and you must also supply `expiryOverrideReason`, or you get `Non-expiring gateway tokens require an override reason`.
+
+#### Who receives the token value
+
+Whoever gets a token's value gets it just once, and for a client token an agent creates, that's a person, not the agent.
+
+When you mint a token yourself, the `201` response carries the token's details plus `token`, the value itself. This is the only time you get it, so copy it straight into your client.
+
+When an agent mints a token for you, the agent never sees a value. The token is saved without one and with `pendingReveal: true`, and the agent's response adds:
+
+| Field | Meaning |
+|---|---|
+| `tokensPath` | The gateway's Tokens page, `/<company prefix>/apps/gateways/<gatewayId>/tokens`, where you reveal the value. |
+| `requiredUserAction` | A `reveal_credential` step for the run's responsible user, with a `resource` of type `gateway_token`. |
+| `nextStep` | Instructions for the agent: link you to the Tokens page, and never ask for, accept, or repeat token values in chat. |
+
+A token that's still waiting to be revealed can't connect a client. Its value is generated only when you reveal it on the Tokens page.
+
+If the new token replaces an old one, keep the old one active for now. Its client keeps working on it until you've revealed the new value and installed it, and revoking it early disconnects that client. Revoke the old token once the client works with the new one — you can do that on the same Tokens page. An agent that creates a gateway is pointed at this page too: its `201` response adds `gatewayPath` (the gateway's Overview page) and `tokensPath`.
+
+### Reveal a gateway token
+
+```
+POST /api/tool-gateway/gateway-tokens/{tokenId}/reveal
+```
+
+This is how you collect a token an agent created for you. It's for people only, requires `tools:admin`, and takes `companyId` in the body. Paperclip generates the value and returns the token's details plus `token`, once.
+
+In the app you don't need to call this yourself. Open the gateway's **Tokens** tab: tokens an agent created for you are listed under **Waiting for you to reveal**, each with a **Reveal token** button. The value then appears under **New token — copy now**, with a **Copy** button. Until it's revealed, the token's status in the list reads **Not revealed**.
+
+Each agent-created token can be revealed exactly once. A refused reveal comes back as `{ "error": ..., "reasonCode": ... }`:
+
+| Status | `reasonCode` | When |
+|---|---|---|
+| `403` | `gateway_token_requires_person` | An agent called the route. |
+| `403` | `gateway_token_reveal_requires_responsible_person` | You aren't the person the agent created the token for. |
+| `404` | `gateway_token_not_found` | No such token in this company. |
+| `409` | `gateway_token_already_revealed` | The value was already shown once. Issue a new token to get a new value. |
+| `409` | `gateway_token_revoked` | The token was revoked before its value was revealed. |
+| `409` | `gateway_token_expired` | The token expired before its value was revealed. Create a new one instead. |
 
 ### Revoke a gateway token
 
@@ -198,7 +237,7 @@ The `POST` speaks JSON-RPC. Authenticate with `Authorization: Bearer <gateway-to
 
 | Method | What happens |
 |---|---|
-| `initialize` | Returns `protocolVersion` `2025-03-26`, a `capabilities` block advertising `tools`, `resources`, and `prompts`, and `serverInfo` naming `Paperclip MCP Gateway`. |
+| `initialize` | Returns `protocolVersion` `2025-03-26`, a `capabilities` block, and `serverInfo` naming `Paperclip MCP Gateway`. `capabilities` lists `tools`, `resources`, and `prompts` only when the token's `allowedActions` include `tools/list`, `resources/list`, or `prompts/list` respectively. |
 | `notifications/initialized` | Acknowledged with `202 Accepted` and no body. |
 | `tools/list` | Returns the tools this gateway's profile allows, each with `name`, `title`, `description`, and `inputSchema`. |
 | `tools/call` | Runs a tool. Takes `params.name` and `params.arguments`; a missing name is a JSON-RPC error `-32602` with `params.name is required`. |
@@ -206,7 +245,9 @@ The `POST` speaks JSON-RPC. Authenticate with `Authorization: Bearer <gateway-to
 
 Anything else returns `404` with JSON-RPC error `-32601`, `Method not found`. When a call is refused, the JSON-RPC `error` object carries a `data.reasonCode` so you can tell a policy block apart from a broken upstream.
 
-Listing, calling, and the resource and prompt methods each need the matching action in the token's `allowedActions`. A method outside the token's list is refused with `403`, the message `Gateway bearer token is not allowed to perform this MCP action`, and `data.reasonCode` `gateway_token_action_denied`.
+Listing, calling, and the resource and prompt methods each need the matching action in the token's `allowedActions`. Because `initialize` only advertises what the token may list, a client sees the capabilities it can actually use. A method outside the token's list is refused with `403`, the message `Gateway bearer token is not allowed to perform this MCP action`, and `data.reasonCode` `gateway_token_action_denied`.
+
+The `initialize` result's `_meta` also carries `"paperclip/mcp-app-ui": "host_rendered"`. Interactive `ui://` views from connected apps are shown in Paperclip's task chat, and the gateway doesn't pass them on to your client.
 
 A failure inside the provider is different: `tools/call` returns a normal result with `isError: true` and the message as text. That covers `tool_error` and `github_access_denied`, which is what you get when GitHub refuses a repository or account this connection can't reach. For GitHub, the text includes steps for repairing the connection's access. Don't retry the same call until that's done.
 
@@ -265,9 +306,28 @@ The call body takes:
 |---|---|---|
 | `tool` | yes | The tool name. A missing or non-string value returns `400` with `"tool" is required and must be a string`. |
 | `parameters` | no | The tool's arguments. Defaults to `{}`. |
-| `timeoutMs` | no | How long to wait on the upstream tool, capped at 60 seconds. Without it, most tools get 10 seconds; GitHub review bot tools get the full 60, so a slow review publication can finish and return its receipt. |
+| `timeoutMs` | no | How long to wait on the upstream tool, capped at 60 seconds. Without it, most tools get 10 seconds; tools on a connected remote server, such as a remote MCP server, get 30 seconds (Railway's `run-command` tool has its own budget); REST and native-provider connectors are capped at 30 seconds whatever `timeoutMs` says; GitHub review bot tools get the full 60, so a slow review publication can finish and return its receipt. Without it, tools served by a [plugin connector](../plugins/sdk.md#plugin-connectors) get the `timeoutMs` the connector declares for that tool or method, or 30 seconds if it declares none. A remote MCP call that runs out of time fails with `504` and `tool_timeout`, and the next call starts a fresh MCP session. |
 | `approvedActionRequestId` | no | The approval you are cashing in, when a previous attempt returned `require_approval`. |
 | `idempotencyKey` | no | Makes a retry safe — the same key won't run the tool twice. |
+
+When a remote MCP server answers a call, or a read of its context, with a JSON-RPC error, the gateway returns `502` with the reason code `remote_mcp_error`. The details keep the server's numeric error `code` and the connection's identifiers. If the server sent a message with the error, the gateway adds it after the generic text as `Upstream message (untrusted): …`, so you can see what actually went wrong. Treat it as the provider's words, not an instruction or a Paperclip decision. Before the message reaches you, Paperclip removes credentials, sensitive header and query values, and sensitive arguments, strips control characters, and cuts it to 1,000 characters. It also runs the same prompt-injection screen used on tool results. A message that fails the screen is dropped, only the generic text comes back, and Paperclip writes a `tool_gateway.call_failed` audit event without the provider's text. The server's `error.data`, stack traces, and raw response body are never returned.
+
+#### When an app pauses a call
+
+A connected app can stop a call partway and hand control back. These come back as errors with a `reasonCode`, and each tells you what to do next:
+
+| Status | `reasonCode` | What happened | What to do |
+|---|---|---|---|
+| `409` | `elicitation_required` | The app asked a question, and a card is waiting for a person in the task chat. | Wait. Paperclip wakes the agent once the card is answered or skipped; then call the same tool again with the same arguments. Calling again before then returns the same error. |
+| `409` | `elicitation_sensitive_refused` | The app's form asked for a password, key, or other secret, so Paperclip showed nothing. | The app has to ask for it through a secure link. |
+| `409` | `elicitation_unsupported` | The app asked a question Paperclip can't show in the task chat. | Finish that step in the app, then try again. |
+| `409` | `elicitation_limit_reached` | The task already has 10 app questions waiting. | Wait for those to be answered. |
+| `504` | `provider_task_pending` | With MCP Tasks on, the app is still working on a long action. | Call the same tool again with the same arguments to collect the result. Changing the arguments starts the work over. |
+| `502` | `provider_task_failed` | The app reported that the long action failed. | Treat it as a tool error. The message carries the app's reason. |
+| `409` | `provider_task_cancelled` | The action was cancelled, for example because the run was stopped. | Run it again if it's still needed. |
+| `410` | `provider_task_expired` | The app no longer has the action's result. | Run the action again. |
+
+A call that stopped for a question runs again when repeated, rather than replaying the earlier result. The person's answers never come back to the caller, only the app's own result. Paperclip removes the `execution` entry (request IDs, timings, server-side stack traces) from error bodies; the audit feed still has it.
 
 If the provider rejects a saved OAuth token mid-call, Paperclip refreshes the token but does not replay your call. You get `409 Conflict` with the code `oauth_refreshed_retry_required` and *"The provider rejected the saved OAuth token, which has now been refreshed. Retry the action explicitly; the original call was not replayed."* Send the call again when you are sure repeating it is safe.
 
@@ -280,7 +340,7 @@ POST /api/agents/me/connections/{connectionId}/start-authorization
 POST /api/agents/me/connections/{connectionId}/token
 ```
 
-`start-authorization` prepares a sign-in for the run's responsible user. It's a connection-setup change, so it needs the same delegated authority as the other setup routes (see [Agents calling these routes](#agents-calling-these-routes)). Its body needs a `subjectUserId`, which must be the run's responsible user, and takes optional `scopes` and `returnTo`. The agent never receives a provider sign-in link of its own: `url` points at the saved setup page in Paperclip, where the person starts the provider sign-in in their own browser session, and the response's `requiredUserAction` (kind `authenticate`) names that person. For Google Workspace, any services the agent requests are saved and preselected for the person.
+`start-authorization` prepares a sign-in for the run's responsible user. It's a connection-setup change, so it needs the same delegated authority as the other setup routes (see [Agents calling these routes](#agents-calling-these-routes)). Its body needs a `subjectUserId`, which must be the run's responsible user, and takes optional `scopes` and `returnTo`. The agent never receives a provider sign-in link of its own: `url` is a relative path to the saved setup page in Paperclip, such as `/{prefix}/apps/connect?resume={connectionId}` for a saved draft (`reconnect=` for an existing connection), where the person starts the provider sign-in in their own browser session, and the response's `requiredUserAction` (kind `authenticate`) names that person. For Google Workspace, any services the agent requests are saved and preselected for the person.
 
 `token` mints a short-lived token the agent can present to the upstream service. It needs a run id, so a token without one is refused `401` with `{ "error": "Agent run id required", "code": "run_id_required" }`, and if you also send an `X-Paperclip-Run-Id` header it must match the token's run or you get `403` with `run_id_mismatch`. A successful mint returns `200` with `status` `minted` and the `token`, `tokenType`, `expiresAt`, `ttlSeconds`, `scope`, and `grantId`. If the connection is backed by static credentials rather than a broker, minting is refused with `409 Conflict` and `status` `use_env_lease` — the signal to reach the credential through an audited environment lease instead.
 
@@ -396,7 +456,9 @@ POST /api/companies/{companyId}/tools/apps/{connectionId}/finish
 GET  /api/companies/{companyId}/tools/apps/attention
 ```
 
-`preflight` returns the metadata Paperclip needs to render the connect screen for a gallery app before you commit to it — pass an optional `methodKey` query to preview one specific auth method. `connect` creates the application, the connection, and the catalog in one step, and responds `201 Created`. If the app authenticates with OAuth, the response's `auth` block comes back with a `startUrl` you send the person to. `finish` then decides `access` and, from it, builds the profile, its entries, its bindings, and the ask-first policies — the response tells you how many of each it made.
+`preflight` probes a gallery app's hosted remote MCP endpoint before you commit to it. In the response, `endpointReachable` is `true` when the endpoint replied with a status below `500`, and `oauth` holds `metadataFound`, `registrationAdvertised`, and `clientIdMetadataDocumentSupported`, or is `null` for a method that doesn't use OAuth. Pass an optional `methodKey` query to check one specific auth method. A method without a fixed hosted endpoint gets `422` (`This app method does not use a hosted remote MCP endpoint`). `connect` creates the application and the connection in one step, reads the tool catalog when it can already reach the app, and responds `201 Created`. If the app authenticates with OAuth, `catalog` is empty until the person signs in, and the response's `auth` block comes back with a `startUrl` you send the person to. When the provider's sign-in server can't register Paperclip automatically, `startUrl` is `null` and `auth.manualClientRequired` is `true`: the connection is saved, and it needs an OAuth client you registered yourself.
+
+Send `saveDraft: true` to `connect` to save the connection as a `draft` without contacting the provider yet. It's accepted for remote MCP connectors and for methods whose credentials Paperclip makes per connection, such as the AWS role method; any other method gets a validation error, *"Draft saving requires a remote MCP connector or a method with minted credentials"*. The response has an empty `catalog`. Call `connect` again with `resumeConnectionId` set to the draft's ID to finish it. For an AWS role draft, Paperclip drops any `roleArn` you send with the draft; send it in `configValues` on the resume call instead. `finish` then decides `access` and, from it, builds the profile, its entries, its bindings, and the ask-first policies — the response tells you how many of each it made.
 
 The `attention` route is the one to poll on a dashboard: it lists apps that need a human — a broken health check, an expired credential, newly appeared tools nobody has reviewed.
 
@@ -455,6 +517,10 @@ GET    /api/tool-connections/{connectionId}/catalog
 GET    /api/tool-connections/{connectionId}/activity
 GET    /api/tool-connections/{connectionId}/review-counts
 GET    /api/tool-connections/{connectionId}/profile-configuration
+GET    /api/tool-connections/{connectionId}/stored-content
+POST   /api/tool-connections/{connectionId}/stored-content/deletion
+GET    /api/tool-connections/{connectionId}/stored-content/deletion
+GET    /api/tool-connections/{connectionId}/aws-setup
 ```
 
 `POST .../tools/connections` creates tool connections only. A `connectionPurpose` other than `tool` returns `422` with `Only tool connections can be created here`, and a `transport` of `chat_sdk` or `voice` returns `422` with `Chat and voice connections cannot be created here`. Neither writes anything. If you leave out `transportConfig`, the connection stores `config` there.
@@ -462,6 +528,10 @@ GET    /api/tool-connections/{connectionId}/profile-configuration
 `review-counts` returns `pendingActionRequestCount` and `quarantinedCatalogEntryCount` for the connection; both are `0` once the connection is archived. The connector sidebar uses it for the **Review** badge. `profile-configuration` returns `{ profiles }`: the saved profiles behind the connection's Permissions tab, with their `entries` and `bindings`. It lists only the profiles you can see, and it describes saved configuration, not effective access.
 
 Deleting a connection archives it rather than dropping it, and if it was the last connection on its application, that application is archived too.
+
+For a Google connection managed by Paperclip Cloud (Paperclip-managed sign-in), removing it also asks Cloud to end Paperclip's access at Google, and the response reports how that went in `removal.providerAccess`. Revoking one of its identities with `DELETE .../grants/{grantId}` does the same and returns `providerAccess` next to the grant. Both look like `{ "provider": "google", "result": "...", "outcomes": [...] }`, where `result` is `ended`, `ended_unconfirmed`, `other_connections_remain`, or `not_ended`, and `outcomes` holds one diagnostic code per Google sign-in Paperclip tried to end, in order. The field is absent for every other connection, and when every sign-in on it is still used by another Paperclip connection (so there was nothing to end), and a failure at Google never undoes the removal in Paperclip. See [Remove a connection](../../connectors/google-workspace.md#remove-a-connection) for what each result means.
+
+The three `stored-content` routes count and delete what Paperclip saved from the connection's tool calls: result previews, approval previews, app views, and the transcripts of runs that used the connection. They need a signed-in person (not an agent) with permission to configure the connection. `GET .../stored-content` returns the counts, `POST .../stored-content/deletion` starts a background deletion and returns `202` with `{ deletion }`, and `GET .../stored-content/deletion` returns the latest deletion's status (`pending` or `completed`). Add `?deleteStoredContent=true` to `DELETE /api/tool-connections/{connectionId}` to start the same deletion while removing the connection; the response then includes `contentDeletion`. See [Delete data read through a connection](../../connectors/reauthorize-and-disconnect.md#delete-data-read-through-a-connection).
 
 A connection can be **installed** onto a `company` or an `agent`, which is how you say who gets to see it at all:
 
@@ -473,6 +543,68 @@ PUT /api/tool-connections/{connectionId}/installs
 The `PUT` replaces the whole install set. If the company-wide install stays as it is, the check is `agents:configure` for each agent involved, and you must already have access to the connection. Adding or removing the company-wide install needs `tools:manage_profiles` and `tools:manage_connections` instead. An agent calling this route always needs both of those keys.
 
 Saving the install set gives the connection's app profile only to newly added targets. Targets that stay installed keep their current profile assignments, so a profile you removed from an agent stays removed. Removing a target and adding it back counts as a new install.
+
+#### AWS role setup
+
+An AWS role connection (method `aws-role`) needs a role in AWS that trusts that one connection. Once you've saved it as a draft (see `saveDraft` in [Wiring up an App](#wiring-up-an-app)), this route tells you what to create:
+
+```
+GET /api/tool-connections/{connectionId}/aws-setup
+GET /api/tool-connections/{connectionId}/aws-setup?accessLevel=full
+```
+
+It needs `connections:configure` for the connection and never returns a secret. The optional `accessLevel` query (`read_only` or `full`) sets up for an access level you haven't saved yet, such as one changed while reconnecting; without it, the saved access level is used.
+
+When the instance can serve the role method, the `200` response has `available: true` and:
+
+| Field | What it is |
+| --- | --- |
+| `issuer`, `audience`, `subject` | The company's identity provider address, `sts.amazonaws.com`, and `connection:<connectionId>` |
+| `providerHost` | The issuer without `https://`, as IAM uses it in the trust condition keys |
+| `roleName` | The role to create, `paperclip-<connectionId>` |
+| `savedRoleArn` | The saved role ARN on a finished connection when it's this connection's own `roleName` role, otherwise `null`. Drafts never have one |
+| `accessLevel` | `read_only` or `full` |
+| `trustPolicy` | The role's trust policy, for when you create the role yourself. Put your AWS account ID where it says `ACCOUNT_ID` |
+| `cloudFormationTemplate` | A CloudFormation template, in JSON, that sets up the role, and the identity provider too when its `CreateIdentityProvider` parameter is `true`, with a `RoleArn` output. For `read_only`, its `AccessPolicyArn` parameter defaults to `ReadOnlyAccess`; for `full` it has no default |
+| `cloudFormationConsoleUrl` | The AWS console page for creating a stack |
+| `issuerPublished` | `true` once the company's signing key is published, so AWS can validate the issuer |
+
+Otherwise it answers `200` with `{ "available": false, "reason": "..." }`, where `reason` is `no_public_url`, `not_https`, `has_port`, `loopback`, or `address_changed` (the instance's address changed after the draft was saved; saving the draft again uses the current address). A connection that doesn't use an AWS role returns `422` with code `aws_role_setup_unavailable`. See [AWS](../../connectors/aws.md#connect-aws-with-a-role) for the setup in the app.
+
+#### Machine sign-in
+
+An organization connection to a remote MCP server can sign in as a client registered with the provider, with no person involved. See [Machine sign-in for organization connections](../../connectors/custom-mcp-servers.md#machine-sign-in-for-organization-connections) for the setup in the app.
+
+```
+POST /api/companies/{companyId}/tools/machine-sign-in
+GET  /api/tool-connections/{connectionId}/machine-sign-in
+POST /api/tool-connections/{connectionId}/machine-sign-in/test
+POST /api/tool-connections/{connectionId}/machine-sign-in/rotate
+POST /api/tool-connections/{connectionId}/machine-sign-in/rotate/complete
+```
+
+All five need `connections:configure`, and creating one needs connection-manager authority. Personal connections are refused: *"Machine sign-in is only for connections your organization shares. Personal connections sign in as you."*
+
+The create route makes a draft connection, finds and pins the sign-in service, and either creates a signing key or stores the secret. It responds `201 Created`. Its body:
+
+| Field | Required | Notes |
+|---|---|---|
+| `link` | yes | The MCP server's full address. |
+| `method` | yes | `paperclip_key` or `client_secret`. |
+| `authorizationServer` | no | Where the sign-in service lives, or its token URL. If you skip it, Paperclip discovers it from the server. |
+| `clientId` | no | The client ID the provider gave you. With `paperclip_key` you can add it later, once the key is registered. |
+| `clientSecret` | no | For `client_secret`. Stored in the company vault and never returned. |
+| `scopes` | no | The scopes to request, as one string separated with spaces. |
+| `name` | no | A name for the connection, up to 160 characters. |
+| `applicationId` | no | The app to attach the connection to. |
+
+The `GET` returns the settings and, for a key, the public key. The private key and any secret stay in the vault and never appear in responses or activity.
+
+`test` takes optional `clientId`, `clientSecret`, and `scopes`. It asks the sign-in service for a token, lists the server's tools with it, and turns the connection on when both work. Nothing is stored until both steps succeed, so after a failure you can fix the provider's settings and call `test` again.
+
+`rotate` swaps the key or secret while the connection keeps signing in with the current one. Send `{ "method": "client_secret", "clientSecret": "..." }` and Paperclip first requests a token with the new secret, and stores it only if that works; a wrong secret changes nothing. Send `{ "method": "paperclip_key" }` and Paperclip generates a new key pair and holds it aside, returning its public key; signing in still uses the current key. Register it with the provider, then call `rotate/complete`, which tests the new key and only then switches to it and deletes the old one. Calling `rotate/complete` with nothing staged fails with *"There's no new key waiting. Start a key rotation first."*
+
+These routes log `tool_connection.machine_sign_in_created`, `tool_connection.machine_sign_in_verified`, `tool_connection.machine_sign_in_rotation_started`, and `tool_connection.machine_sign_in_rotated`.
 
 #### Connection identities (grants)
 
@@ -577,6 +709,43 @@ GET  /api/tool-connections/{connectionId}/test-calls/{actionRequestId}
 ```
 
 All of these need `tools:use` or `tools:manage_connections`, and you can only test as an agent you would be allowed to assign work to. `test-agents` lists those agents along with each one's `effectiveAccess` for that connection; the `test-agents/{agentId}/access` route drills into a single agent and returns its full `access` summary for the connection. `test-calls` takes an `agentId`, a `toolName`, and optional `parameters`. If the call needs approval, you get an action request back and poll the third route for its status. When the gateway service isn't configured at all, these respond `501 Not Implemented` with `{ "error": "Tool gateway service is not configured" }`.
+
+### Cards from connected apps in task chat
+
+When an agent calls a tool that declares an interactive `ui://` view (MCP Apps), Paperclip records the call so the task chat can show it as a card. These routes are what the chat uses:
+
+```
+GET  /api/issues/{issueId}/mcp-app-views
+GET  /api/issues/{issueId}/mcp-app-views/{viewId}
+POST /api/issues/{issueId}/mcp-app-views/{viewId}/tool-calls
+```
+
+All three are board-only and follow the task's read access. A task you can't read, or a view that isn't on that task, returns `404`. To load a single view, Paperclip checks that you can use the view's connection; if you can't, it returns `404` with `mcp_app_view_not_accessible`.
+
+- The list returns the task's newest 200 views, oldest first. Each has `id`, `runId`, `connectionId`, `applicationName`, `toolName` (the name the agent called), `upstreamToolName` (the app's own name), `resourceUri`, `toolInput`, and `createdAt`.
+- The single-view route adds the recorded `toolResult` and the `resource` Paperclip reads from the app: the view's `html`, its declared `csp` origins, its `permissions`, and `prefersBorder`. When the app doesn't return a valid view it fails with `502` and `mcp_app_resource_invalid`, and a view over 4 MB fails with `502`.
+- `tool-calls` is how a button on a card calls the app. The body takes `name` (the app's tool name, 1–256 characters) and optional `arguments`. Paperclip handles it as a [live test call](#testing-before-you-trust) on behalf of the agent that recorded the view, and checks the same things: `tools:use` or `tools:manage_connections`, access to the connection, and permission to test as that agent. Rules set on a task or project apply using the view's task. A tool the app doesn't offer to its views returns `404` with `mcp_app_tool_not_found`. When the view's agent no longer exists, the call is refused with `This view's agent no longer exists`. An action set to ask first returns a result with `isError: true` and the text *"This action needs approval first. It was sent for review."*
+
+Three more routes back the rest of what the task chat shows:
+
+```
+PUT  /api/issues/{issueId}/mcp-app-views/{viewId}/model-context
+POST /api/issues/{issueId}/mcp-app-views/{viewId}/messages
+GET  /api/issues/{issueId}/tool-call-progress
+```
+
+- `model-context` stores what a card reports about what the person is looking at. The body takes optional `content` (up to 64 blocks; only text is kept) and `structuredContent`. An empty body clears it, and the stored context is capped at 16 KB (a larger one returns `413`). It returns `{ "updated": <boolean> }`, `false` when nothing changed. A change logs `issue.mcp_app_context_updated`. The task's next run gets the three most recently updated contexts in a section headed `App context (untrusted)`.
+- `messages` marks a comment as sent from a card. The card proposes a message, the person sends it as their own comment, and the chat then posts `{ "clientRequestId": <uuid> }` with that comment's request ID. It only matches the caller's own comment on the same task from the last 10 minutes; anything else returns `404` with `Comment not found`. Success returns `201` with the `commentId` and logs `issue.mcp_app_message_sent`.
+- Both of those are for a signed-in person viewing the task who may comment on it. Board API keys and MCP clients get `403` with `Only a signed-in person viewing the task can do this` (agents are turned away earlier, because these routes are board-only), and someone who can't comment gets `403` with `You can't comment on this task`.
+- `tool-call-progress` gives a reloaded chat what it needs to redraw progress bars: the latest reported progress of up to 50 running app tool calls on the task from the last 24 hours, plus up to 50 calls that finished in the last hour, marked done. It's board-only and follows the task's read access.
+
+Provider tool icons come from:
+
+```
+GET /api/companies/{companyId}/tool-icons
+```
+
+It is board-only, needs `connections:read`, and returns `{ "icons": [...] }` for connections you can see. Icons are cleaned when the catalog refreshes and again on the way out: only `https:` URLs and `data:` URIs for PNG, JPEG, GIF, WebP, ICO, or SVG images are kept, SVG only as a `data:` URI, a `data:` icon is at most 32 KB, and a URL at most 2,048 characters.
 
 You can also look up how decisions landed for a specific agent run:
 

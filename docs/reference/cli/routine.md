@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.609.0
+paperclip_version: v2026.1202.0
 seo_title: CLI Routine Commands
 seo_description: Manage recurring and event-driven work: the payload a routine spawns, its status, its revision history, and the triggers that fire it.
 ---
@@ -156,7 +156,7 @@ Triggers are what cause a routine to run. A routine can have several. There are 
 | `webhook` | An external system POSTs to the trigger's webhook URL. | Carries a secret you can rotate. Use it to turn inbound events into Paperclip work. |
 | `api` (public) | A caller fires its public endpoint by `publicId`. | Fired with `routine trigger:fire`; the public id is shareable without exposing the routine id. |
 
-The exact shape of a trigger (its kind, schedule expression, webhook config, concurrency policy, and catch-up policy) is set through the JSON payload on `trigger:create` and `trigger:update`. The CLI passes that payload straight to the API, so the trigger schema is the source of truth for the available fields.
+The exact shape of a trigger (its kind, schedule expression, and webhook config) is set through the JSON payload on `trigger:create` and `trigger:update`. The CLI passes that payload straight to the API, so the trigger schema is the source of truth for the available fields. When an agent runs these commands, the API refuses `"signingMode": "none"` on a webhook trigger the agent creates, or on an authenticated one it updates (see [Agents can only create authenticated webhooks](../api/routines.md#agents-can-only-create-authenticated-webhooks)).
 
 ### Concurrency and catch-up
 
@@ -193,6 +193,8 @@ paperclipai routine trigger:update <trigger-id> --payload-json '{"schedule": "0 
 | Flag | Use |
 |---|---|
 | `--payload-json <json>` | Fields to update as a JSON string. Required. |
+
+To test a live webhook again without starting the routine, send `{"setupPending": true}`. Deliveries are then only recorded as tests. Send `{"setupPending": false}` to go live again. See [Testing a live webhook again](../api/routines.md#testing-a-live-webhook-again).
 
 ### `routine trigger:delete`
 

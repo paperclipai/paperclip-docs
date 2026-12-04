@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Environment Variables Reference
 seo_description: Every variable Paperclip reads for server configuration, plus the ones it injects into agent processes at runtime — the list to wire deployments from.
 ---
@@ -25,7 +25,9 @@ Use it when you are wiring a deployment, debugging a startup issue, or checking 
 | `DATABASE_IDLE_TIMEOUT_SECONDS` | `60` | Seconds an idle pooled connection stays open before it's closed. `0` keeps idle connections open indefinitely. |
 | `DATABASE_CONNECT_TIMEOUT_SECONDS` | `30` | Seconds to wait for a new database connection before giving up. |
 | `DATABASE_MAX_LIFETIME_SECONDS` | random, 30–60 minutes | Seconds a pooled connection is reused before it's replaced. |
-| `DATABASE_APPLICATION_NAME` | `paperclip` | Name Paperclip's connections report in PostgreSQL's `pg_stat_activity`. |
+| `DATABASE_APPLICATION_NAME` | `paperclip:<boot id>` for the server's main pool | Name Paperclip's connections report in PostgreSQL's `pg_stat_activity`. Setting it replaces that default, except in a few maintenance tools that pass their own pool settings and keep `paperclip`. Paperclip's named private pools, such as the controller-lease and file-storage pools, and its dedicated lock connections keep their own names. See [Database → Connection pool settings](database.md#connection-pool-settings). |
+| `DATABASE_DEDICATED_CONNECTION_MAX` | `24` | How many dedicated lock connections one server process uses at once before new requests for one wait their turn. See [Database → Connection pool settings](database.md#connection-pool-settings). |
+| `DATABASE_DEDICATED_CONNECTION_WAIT_MS` | `30000` | Milliseconds a request waits for a dedicated lock connection before it gets one anyway, over the limit. |
 | `PAPERCLIP_HOME` | `~/.paperclip` | Base directory for all Paperclip data |
 | `PAPERCLIP_INSTANCE_ID` | `default` | Instance identifier for multiple local instances |
 | `PAPERCLIP_DEPLOYMENT_MODE` | `local_trusted` | Runtime mode override |
@@ -56,7 +58,7 @@ Use it when you are wiring a deployment, debugging a startup issue, or checking 
 | `PAPERCLIP_GIT_CACHE_EXPIRATION_DRY_RUN` | on | While on, Git expiration only logs what it would remove. Set to `false` to let it actually delete. |
 | `PAPERCLIP_GIT_BASE_EXPIRATION_ENABLED` | off | Set to `true` to also remove a task's private source clone once every workspace using it has expired and its contents are verified reproducible. Shared project clones are never removed. |
 | `PAPERCLIP_GIT_RESTORE_POINTS_ENABLED` | off | Set to `true` to let Git expiration save a worktree's unsaved work (uncommitted changes, untracked files, unpushed commits, and non-regenerable ignored files, but never untracked `.env` files) as an encrypted restore point before removing it, and to expire idle worktrees of open tasks. Only takes effect while `PAPERCLIP_GIT_CACHE_EXPIRATION_ENABLED` is `true`. With S3 storage, `PAPERCLIP_SECRETS_MASTER_KEY` must be set, or worktrees that need a restore point stay on disk. See [Workspaces → Restore points for unsaved work](../../guides/projects-workflow/workspaces.md#restore-points-for-unsaved-work). |
-| `PAPERCLIP_GIT_RESTORE_POINT_TERMINAL_DELAY_DAYS` | `3` | How many days every task in the tree must have been done or cancelled before a worktree that needs a restore point is saved and removed. `0` means no delay beyond the 24 hours Git expiration already waits; a negative, empty, or non-numeric value falls back to the default. |
+| `PAPERCLIP_GIT_RESTORE_POINT_TERMINAL_DELAY_DAYS` | `3` | How many days every task in the tree that uses the worktree must have been done or cancelled before a worktree that needs a restore point is saved and removed. `0` means no extra delay; a negative, empty, or non-numeric value falls back to the default. |
 | `PAPERCLIP_GIT_RESTORE_POINT_IDLE_DAYS` | `7` | How many days an open task's isolated worktree can sit with no task, workspace, or run activity before it's removed, with a restore point if it has unsaved work. `0` turns idle expiration off; a negative, empty, or non-numeric value falls back to the default. |
 | `PAPERCLIP_GIT_RESTORE_POINT_RETENTION_DAYS` | `90` | How many days after the task tree was last done or cancelled a restore point is kept before it's deleted. A task reopened after that gets a fresh worktree on its branch and a warning comment. `0` is raised to `1`; a negative, empty, or non-numeric value falls back to the default. |
 | `PAPERCLIP_TASK_DIRECTORY_RETENTION_ENABLED` | off | Set to `true` to let Paperclip reclaim plain task directories (tasks with no project repository, under the instance's `isolated-workspaces` folder). A finished directory is saved to an encrypted restore point and removed once its task tree has been done or cancelled for `PAPERCLIP_GIT_RESTORE_POINT_TERMINAL_DELAY_DAYS`, then restored when the task reopens. That part needs `PAPERCLIP_GIT_RESTORE_POINTS_ENABLED=true`; Git expiration doesn't have to be on. Orphaned directories are deleted after the grace period. See [Workspaces → Task directories without a repository](../../guides/projects-workflow/workspaces.md#task-directories-without-a-repository). |
@@ -73,10 +75,17 @@ Use it when you are wiring a deployment, debugging a startup issue, or checking 
 | `PAPERCLIP_SKILL_PACKAGE_STORAGE_ENABLED` | on | Company skill package contents are kept in the configured storage provider, and packages still saved in the database move there in the background. Set to `false` only during a rolling upgrade while some servers run an older version: it stops new package writes to storage and pauses the move. See [Storage → Company skill packages](./storage.md#company-skill-packages). |
 | `PAPERCLIP_DB_BACKUP_IDLE_CHECKPOINT_ENABLED` | off | Set to `1` on an instance with automatic database backups so it can still sleep when idle: the server takes and verifies a fresh backup as the final check before it reports the instance quiet, and refuses sleep if that backup fails. Keep the database and backup volume attached across sleep. |
 | `PAPERCLIP_CONTROLLER_INSTANCE_LEASE` | on | Each server boot holds a lease in the database while it owns in-progress work, so a newer server can recover work left by a replaced or crashed one. If a server can't renew its lease for about 60 seconds while holding work (for example, the database was unreachable), it logs a fatal error and exits with code 1 so another server can take the work over. Run Paperclip under a supervisor that restarts it. Set to exactly `off` to turn the lease off. |
+| `PAPERCLIP_REATTACH_PHASE_CAP_MS` | `180000` (3 minutes) | The longest time, in milliseconds, a server holds back new runs and its assigned-work recovery sweep while it reattaches live runs a previous server left behind, counted from when the last of those runs became claimable. The phase ends early once there's nothing left to reattach or every run has settled. Values are clamped to 5000–600000; `0` or less turns the phase off, and a blank or non-numeric value uses the default. |
 | `PAPERCLIP_DB_RESPONSE_CAPTURE_WINDOW` | unset | Diagnostic only. Set to a UTC time window, `<start>/<end>` in ISO form such as `2026-11-17T10:00:00Z/2026-11-17T10:01:00Z`, to log row counts, timings, and sampled response sizes for the server's database queries during that window. The window can be at most 60 seconds long, must end in the future, and must start within the next 30 minutes; any other value is ignored. |
 | `PAPERCLIP_ISSUE_PRIVACY_MODE` | `enforce` | How private tasks and projects are enforced. `enforce` hides them from anyone without access. `shadow` only logs the reads it would deny, and `off` skips the check; use those two only to diagnose a rollout, never when private tasks must stay confidential. |
 | `PAPERCLIP_NATIVE_MCP_STDIO` | unset | Set on the **execution host**, not in task environments: a JSON array of local stdio MCP server bindings (`name`, `command`, `args`, `env`, `sha256`, `serialResource`) that Paperclip Runner offers to native sessions. Each command is checked against its digest before it runs. Read-only sessions leave these tools out. See [Local MCP tools on the execution host](../adapters/paperclip-runner.md#local-mcp-tools-on-the-execution-host). |
 | `PAPERCLIP_NATIVE_MCP_PROXY` | unset | Set on the execution host together with `PAPERCLIP_NATIVE_MCP_STDIO`: the path of the assigned Paperclip Runner executable. Neither variable is passed into configurable task environments or provider shells. |
+| `PAPERCLIP_RUNNER_PUBLIC_URL` | unset | The `wss:` address a [Paperclip Runner](../adapters/paperclip-runner.md) on a remote machine, such as an SSH machine, connects back to this server on. Paperclip adds the run's own path to it. It's needed when a remote environment other than a Daytona sandbox doesn't offer the sandbox provider's own WebSocket ingress; without either, the run stops with `runner_transport_ineligible`. An address that isn't `wss:`, or that has a user name, password, query string or fragment, stops the run with `runner_direct_wss_failed`. |
+| `PAPERCLIP_RUNNER_CA_BUNDLE_PATH` | unset | Path to a CA bundle the remote Runner trusts when it connects to `PAPERCLIP_RUNNER_PUBLIC_URL`. It's only used with that address. |
+| `PAPERCLIP_RUNNER_REMOTE_BINARY_PATH` | unset | Absolute path, on the Paperclip server, to the Runner daemon Paperclip copies to a remote machine, in place of the one bundled for that machine's OS and architecture. A relative path is refused, and a daemon built for a different platform stops the run with `runner_remote_artifact_platform_mismatch`. |
+| `PAPERCLIP_RUNNER_REMOTE_CODEX_PATH` | unset | Path, on the Paperclip server, to a `codex` binary that Paperclip copies to the remote machine for native Codex agents on Paperclip Runner. If the file isn't there, the run stops with `runner_remote_codex_artifact_unavailable`. Don't set it together with `PAPERCLIP_RUNNER_REMOTE_CODEX_NPM_SPEC`: that stops the run with `runner_remote_codex_source_conflict`. |
+| `PAPERCLIP_RUNNER_REMOTE_CODEX_NPM_SPEC` | unset | npm package spec for installing Codex on the remote machine for native Codex agents on Paperclip Runner. Paperclip first looks for a Codex already installed there; if there's none, or it fails Paperclip's check, it runs `npm install` with this spec, and a failed install stops the run with `runner_remote_codex_install_failed`. When neither this nor `PAPERCLIP_RUNNER_REMOTE_CODEX_PATH` is set, Codex has to be installed on the remote machine already, or the run stops with `runner_remote_codex_artifact_unavailable`. |
+| `PAPERCLIP_RUNNER_REMOTE_PROVIDER_PACK_PATH` | unset | Path, on the Paperclip server, to a provider pack directory that Paperclip uploads to the remote machine in place of the one it bundles. If it doesn't point at a directory, the run stops with `runner_remote_provider_artifact_incompatible`. |
 
 > **Note:** `DATABASE_URL` is the main switch between the embedded database and external PostgreSQL.
 
@@ -89,6 +98,7 @@ These variables matter most once you move beyond a default local install.
 | Variable | Meaning |
 |---|---|
 | `PAPERCLIP_PUBLIC_URL` | Canonical public URL for invites, redirects, and auth origin wiring. |
+| `PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL` | Optional HTTPS origin that chat providers such as Slack or Telegram call back on, for when those callbacks reach your server on a different address from the board. It must be an origin only, with no credentials, path, query, or fragment; anything else stops the server at startup. Unset, callbacks use the board's public address. It's used only to build provider callback URLs, never for board links or sign-in. With `private` exposure, its hostname must also pass the hostname check: list it in `PAPERCLIP_ALLOWED_HOSTNAMES` unless it's the same hostname as the board's public address (which is always allowed), or the check answers the provider's callbacks with `403` before they reach the webhook. That check reads `X-Forwarded-Host` before `Host`, so behind a reverse proxy it's the forwarded hostname that has to be allowed. See [HTTPS → Let connections receive public webhooks](https.md#let-connections-receive-public-webhooks). |
 | `PAPERCLIP_MCP_AUTHORIZATION_ORIGIN` | Optional second HTTPS origin for the public MCP server's browser pages: the advertised authorization endpoint, consent pages, and device verification pages. Use it when an MCP client's browser can't reach the `PAPERCLIP_PUBLIC_URL` host but can reach another trusted ingress for the same instance. The MCP resource, issuer, and token endpoint stay on `PAPERCLIP_PUBLIC_URL`. Plain HTTP is accepted only for loopback hosts. |
 | `PAPERCLIP_AUTH_PUBLIC_BASE_URL` | Explicit auth base URL when you want Better Auth to use a fixed public origin. Include the scheme (`https://`). When the server picks the API URL it hands to agents (`PAPERCLIP_API_URL`), a value written as plain `host:port` is treated as unset and the server falls back to its derived URLs instead of failing to start. |
 | `BETTER_AUTH_URL` | Alternate Better Auth base URL input. |
@@ -395,12 +405,40 @@ If neither variable is set, feedback submissions are stored locally and never le
 
 ### Turning off telemetry
 
-Paperclip ships anonymized usage telemetry (which adapters you run, and similar coarse signals) that helps the project understand how Paperclip is used. When telemetry is on, the server also sends a `server.started` event at startup that records its operating system as `os_platform`. When a tool connection is created, changes status or is turned on or off, or finishes a call, it sends a `connection.created`, `connection.updated`, or `connection.invoked` event with coarse details such as the connector key, transport, and status. Telemetry carries no personal data, and you can turn it off completely by setting either of these variables. Both are checked for the exact value `1`, and either one on its own disables telemetry.
+Paperclip ships anonymized usage telemetry (which adapters you run, and similar coarse signals) that helps the project understand how Paperclip is used. When telemetry is on, the server also sends a `server.started` event at startup that records its operating system as `os_platform`. When a tool connection is created, changes status or is turned on or off, or finishes a call, it sends a `connection.created`, `connection.updated`, or `connection.invoked` event with coarse details such as the connector key, transport, and status.
+
+It also sends a small set of product-path events, once per real change: `model.connected` (a new AI provider connection), `task.created`, `task.completed`, `task.blocked`, `plan.created`, `plan.approved`, and `artifact.created`. These carry only fixed codes, yes/no flags, and counts, such as who made the change (a person, an agent, or the system) or why a task is blocked. They never include a task title, a document body, a plan step, a connection or account name, an email, a URL, or a repository name. When an agent run fails, times out, or is interrupted, its run event also carries a `failure_cause` code from a fixed list, never the error text itself.
+
+On a self-hosted instance, telemetry carries no personal data (Paperclip Cloud works differently; see [below](#paperclip-cloud-analytics-posthog)), and you can turn it off completely by setting either of these variables. Both are checked for the exact value `1`, and either one on its own disables telemetry.
 
 | Variable | Meaning |
 |---|---|
 | `PAPERCLIP_TELEMETRY_DISABLED` | Set to `1` to disable Paperclip's anonymized telemetry. |
 | `DO_NOT_TRACK` | The cross-tool [Console Do Not Track](https://consoledonottrack.com/) convention. Set to `1` to disable telemetry. |
+
+### Paperclip Cloud analytics (PostHog)
+
+This section only matters on Paperclip Cloud. A self-hosted instance ignores every variable below: it keeps sending telemetry the way the section above describes, never loads PostHog in the browser, and doesn't serve the PostHog proxy.
+
+On a Cloud-managed stack that has a PostHog project token and a stack ID, two things change:
+
+- **Server telemetry goes straight to PostHog** instead of through the collector, as long as `PAPERCLIP_POSTHOG_ENVIRONMENT` is also set. On this path, task IDs are sent unhashed, and each event also carries the stack ID and, when known, the company and the acting person.
+- **Browser analytics can be turned on** for the board UI: page views, clicks, Web Vitals, and session recordings, sent through a same-origin proxy at `/_ph`. Visitors in the EU, the EEA, the UK, and Switzerland see a banner and must choose **Accept** before anything loads. Everyone else has it on by default, except that when the country isn't known, a browser with a European time zone, UTC, GMT, an `Etc/` zone, or no time zone sees the banner too. Anyone can change their choice later with the **Product analytics** switch on their profile settings page. In those consent regions, a browser that sends Do Not Track or Global Privacy Control counts as a decline, and the switch stays off. Recordings hide what you type and customer content such as messages, documents, and connected accounts, but show other page text, such as task titles.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PAPERCLIP_POSTHOG_PROJECT_TOKEN` | unset | PostHog project token. Cloud direct delivery and browser analytics both need it, plus `PAPERCLIP_CLOUD_STACK_ID`. |
+| `PAPERCLIP_CLOUD_STACK_ID` | unset | The Cloud stack's ID, used as the workspace key on every event. |
+| `PAPERCLIP_POSTHOG_HOST` | `https://us.i.posthog.com` | PostHog ingest host. |
+| `PAPERCLIP_POSTHOG_ENVIRONMENT` | unset | `staging` or `production`, added to every event. Server events stay on the collector until it's set. |
+| `PAPERCLIP_POSTHOG_DIRECT` | on | `0` sends server telemetry through the collector again. |
+| `PAPERCLIP_POSTHOG_BROWSER_ENABLED` | off | `1` turns browser analytics on for the stack. |
+| `PAPERCLIP_POSTHOG_REPLAY_ENABLED` | on when browser analytics is on | `0` turns session recordings off and keeps the rest of browser analytics. |
+| `PAPERCLIP_POSTHOG_PROXY_MAX_IN_FLIGHT` | `1024` | Most proxy requests in flight for the whole server. |
+| `PAPERCLIP_POSTHOG_PROXY_MAX_IN_FLIGHT_PER_CLIENT` | `128` | Most proxy requests in flight from one public client address. |
+| `PAPERCLIP_POSTHOG_COUNTRY_HEADER` | unset | Name of a request header that the platform edge fills with the visitor's two-letter country code. When it's unset, the browser decides whether to ask for consent from its time zone. |
+
+The two proxy limits take a whole number from 1 to 65536. The server reads them at startup, and an invalid value logs a warning and falls back to the default. A request over a limit gets a `429` with `Retry-After: 1`. The per-client limit is keyed on `req.ip` and only applies when that's a public address, which behind a proxy depends on `TRUST_PROXY` (see [above](#deployment-and-auth)). Behind an untrusted platform hop on a private address, only the server-wide limit applies.
 
 ---
 
@@ -418,6 +456,15 @@ To turn it on, set `OTEL_EXPORTER_OTLP_ENDPOINT` and install the OpenTelemetry p
 | `OTEL_SERVICE_VERSION` | `unknown` | Service version reported on spans. |
 
 A bad endpoint or an unreachable collector never takes the server down — the SDK logs the failure and tracing simply stays off. On shutdown the server flushes buffered spans (with a short timeout) before exiting.
+
+### Load metrics and work-signal logging
+
+Two more switches help when you're measuring how a busy server copes. Both are off by default and are read once at startup, so restart the server after you change them.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PAPERCLIP_SERVER_METRICS` | off | Set to `true` (or `1`) to turn on the instance-admin [server metrics endpoint](../api/instance-admin.md#server-metrics), which reports one server process's CPU, event-loop, database and run-event load over about the last minute. `false` or `0` keeps it off. Any other value stops startup with an error. |
+| `PAPERCLIP_DEBUG_WORK_SIGNALS` | unset | Diagnostic only. A comma-separated list of internal work-signal topics, each optionally followed by `:N`, for example `stranded-assignments:10,queued-run-dispatch`. For each listed topic the server writes JSON lines to stderr about the signals it sends and the recovery checks they trigger, with the calling code's stack on one signal in `N` (default 20). Lines carry internal IDs only (company, task, run), never secrets or user details, and each topic is capped at 10 lines a second per event, with a `suppressed` line counting what was dropped. Unset or empty turns it off completely. |
 
 ---
 
@@ -536,6 +583,8 @@ You can define your own environment variables on an agent, project, routine, or 
 
 > **Tip:** If an adapter test is failing, start by checking whether the expected provider key is present in the process environment.
 
+> **Heads-up:** Don't set any `ACPX_AUTH_*` variable on the Paperclip server. ACP would use it to sign in every agent with the host's credentials, so while one is set, every run on the ACP engine fails before it starts and the error names the variables to remove. See [Claude Code → ACP Engine](../adapters/claude-code.md#acp-engine).
+
 ---
 
 ## Adapter Provider Overrides
@@ -588,6 +637,19 @@ The instance ID, both private keys, and the environment work as a set. Once you 
 | `PAPERCLIP_ID_CONNECTOR_SEAL_PRIVATE_KEY` | retired |
 
 These belonged to the older Paperclip ID broker, which used a different, incompatible protocol. They are not aliases for the `PAPERCLIP_CLOUD_CONNECTOR_*` variables above. If an instance still sets them and has no Paperclip Cloud enrollment, the Google connector reports `CONNECTOR_MIGRATION_REQUIRED`. To fix it, enroll the instance with Paperclip Cloud, remove the old values, and reconnect each Google account that was linked through the old broker.
+
+---
+
+## Tailscale Connector
+
+The [Tailscale connector](../../connectors/tailscale.md) runs its own private Tailscale device for each connected tailnet, so the Paperclip server needs the `tailscale` and `tailscaled` programs. The official Docker image ships both, and on other installs Paperclip looks for them on the server's `PATH`. Set these only when the programs live somewhere else:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PAPERCLIP_TAILSCALE_CLI` | `tailscale` | The `tailscale` command Paperclip uses to sign in, list machines, and carry SSH connections to tailnet machines. A bare name is looked up on the server's `PATH`; give a full path if the program isn't there. |
+| `PAPERCLIP_TAILSCALED` | `tailscaled` | The `tailscaled` command Paperclip starts for each connection's device. A bare name is looked up on the server's `PATH`; give a full path if the program isn't there. |
+
+Both can go in your `.env` file like any other server setting. Restart the server after you change them. If Paperclip can't start the programs, connecting a tailnet fails with *"Tailscale sign-in could not start. Check that Tailscale is installed, then try again."*
 
 ---
 

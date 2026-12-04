@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Paperclip Runner Setup and Providers
 seo_description: Configure Paperclip Runner for native agent sessions. Choose a supported provider, set permissions and model access, and understand runtime limits.
 ---
@@ -8,7 +8,7 @@ seo_description: Configure Paperclip Runner for native agent sessions. Choose a 
 
 Use `paperclip_runner` when you want Paperclip's native run lifecycle, durable session recovery, and built-in task tools. You select the provider separately from the adapter, then configure model access and the execution environment.
 
-Paperclip Runner is experimental. Native Codex, native OpenCode, **ACP agents → Claude**, **ACP agents → Pi**, and **ACP agents → GitHub Copilot** are the exceptions to the rollout switch. Copilot agents keep running when the switch is off. First-run setup offers only Claude and Codex; you add Copilot agents afterwards. New Codex, Claude, OpenCode, and Pi agents also use the Runner by default on supported machines (see [New Codex and Claude agents use the Runner](#new-codex-and-claude-agents-use-the-runner)). OpenAI Dot has its own switch instead (see [Experimental external providers](#experimental-external-providers)). Every other provider needs the `enableNativeRunner` setting, which is **on by default for self-hosted instances** and **off by default for Cloud-managed instances**. Deployment settings can override those defaults. Turning the setting on doesn't convert your existing agents. Saved agents keep the runner they were created with.
+Paperclip Runner is experimental. Native Codex, native OpenCode, **ACP agents → Claude**, **ACP agents → Pi**, and **ACP agents → GitHub Copilot** are the exceptions to the rollout switch. Copilot agents keep running when the switch is off. **Grok Build** is a partial exception: you can create and save a Grok Build agent on the Runner with the switch off, but its runs still need the switch. First-run setup offers only Claude and Codex; you add Copilot agents afterwards. New Codex, Claude, OpenCode, Pi, and Grok Build agents also use the Runner by default on supported machines (see [New Codex and Claude agents use the Runner](#new-codex-and-claude-agents-use-the-runner)). OpenAI Dot has its own switch instead (see [Experimental external providers](#experimental-external-providers)). Every other provider needs the `enableNativeRunner` setting, which is **on by default for self-hosted instances** and **off by default for Cloud-managed instances**. Deployment settings can override those defaults. Turning the setting on doesn't convert your existing agents. Saved agents keep the runner they were created with.
 
 ## Before you start
 
@@ -91,9 +91,10 @@ The notice only appears for Claude Code, Codex, and Grok Build agents on the Leg
 
 A Claude agent that lands on the Runner keeps your connection, instructions, skills, timeouts, and session behavior. A few settings are translated on the way:
 
-- **Model.** If you leave the model blank, the agent uses `claude-opus-5-5`. A model you pick, or one set through `ANTHROPIC_MODEL`, wins. If the agent routes through Bedrock or Vertex (`CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, or `ANTHROPIC_BEDROCK_BASE_URL`), choose the model yourself, because those providers use their own model IDs.
+- **Model.** If you leave the model blank, the agent uses `claude-opus-5-5`. A model you pick, or one set through `ANTHROPIC_MODEL`, wins. If the agent routes through Bedrock or Vertex (`CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, or `ANTHROPIC_BEDROCK_BASE_URL`), choose the model yourself, because those providers use their own model IDs. If Claude Code says it can't run the model you picked, the task shows **Model unavailable** and names that model, and automatic retries stop. Choose a supported model for the agent, then retry the task.
 - **Effort.** The thinking effort you chose is saved as `modelReasoningEffort`. The Runner waits for Claude to confirm that effort before it sends the first prompt, and again when it resumes a session. If Claude ignores the setting, or the model isn't available, the run stops with an error instead of carrying on without it.
 - **Permissions.** The Runner uses `acpxPermissionMode`, which defaults to `approve-all`. An older `permissionMode` of `approve-all`, `approve-reads`, or `deny-all` is carried over; any other value fails.
+- **Managed GitHub access.** With a [managed GitHub connection](../../connectors/github.md), Claude's shell `git` and `gh` commands sign in with the run's GitHub identity, just like its GitHub connector tools. Earlier versions could drop that access on the way to the shell, so those commands printed `Paperclip: GitHub capability_missing; continuing without managed credentials.` even though the connector tools worked.
 
 A few older Claude tuning options have no Runner equivalent, so the Runner ignores them instead of failing: `maxTurnsPerRun`, `chrome`, `warmHandleIdleMs`, and `acpWarmHandleIdleMs`. If one is set, Paperclip drops it when the agent is saved or upgraded and shows a warning such as *"Max turns per run (maxTurnsPerRun) is not supported by Paperclip Runner and is ignored. The agent can still run."* The agent keeps running, but without a turn cap, Chrome integration, or the old idle-time tuning.
 
@@ -126,12 +127,12 @@ Pi also needs its pinned runtime installed on the execution host before it can r
 
 | Provider | Runtime and setup |
 | --- | --- |
-| **Codex** (`codex`) | Native Codex app-server route, pinned to Codex `0.160.0`. Configure an OpenAI connection or another compatible Responses route. |
+| **Codex** (`codex`) | Native Codex app-server route, pinned to Codex `0.170.0`. Configure an OpenAI connection or another compatible Responses route. |
 | **OpenCode** (`opencode`) | Native OpenCode server route, pinned to `1.18.34`. Use a model in `provider/model` form. |
-| **ACP agents → Claude** (`acpx`, `claude`) | Qualified Claude ACP runtime — Claude Agent SDK `0.3.286`, which runs Claude Code `2.1.286`. Configure a Claude-compatible AI connection. |
+| **ACP agents → Claude** (`acpx`, `claude`) | Qualified Claude ACP runtime — Claude Agent SDK `0.3.328`, which runs Claude Code `2.1.328`. Configure a Claude-compatible AI connection. |
 | **ACP agents → Grok Build** (`acpx`, `grok`) | Qualified Grok Build runtime. See [Grok setup](grok-local.md#grok-build-on-paperclip-runner). |
 | **ACP agents → Cursor** (`acpx`, `cursor`) | Pinned Cursor runtime with an explicit model and Agent, Plan, or Ask mode. See [Cursor setup](cursor-local.md#cursor-on-paperclip-runner). |
-| **ACP agents → GitHub Copilot** (`acpx`, `copilot`) | Qualified Copilot runtime, pinned to Copilot CLI `1.0.88` and installed with Paperclip's packages on macOS and Linux x64. Connect a Copilot token through **Connectors → GitHub → Connect Copilot** and pick an explicit model. See [GitHub Copilot](../../connectors/github-copilot.md). |
+| **ACP agents → GitHub Copilot** (`acpx`, `copilot`) | Qualified Copilot runtime, pinned to Copilot CLI `1.0.88` and installed with Paperclip's packages on macOS and Linux x64. Connect a Copilot token through **Connectors → GitHub Copilot** and pick an explicit model. See [GitHub Copilot](../../connectors/github-copilot.md). |
 | **ACP agents → Kimi Code** (`acpx`, `kimi`) | Qualified Kimi Code runtime, pinned to `@moonshot-ai/kimi-code` `2.3.3`, on macOS ARM64 and Linux x64. Install it with `paperclipai runtime setup kimi`, bind a company secret as `KIMI_API_KEY`, and type an exact model ID. See [Kimi Code on Paperclip Runner](#kimi-code-on-paperclip-runner). |
 | **ACP agents → Pi** (`acpx`, `pi`) | Qualified Pi 1.0 runtime. Enter an explicit `provider/model` ID; Pi uses the company credentials bound to the agent's environment, such as `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `GEMINI_API_KEY`. See [Pi on Paperclip Runner](#pi-on-paperclip-runner). |
 | **Cursor Cloud (experimental)** (`cursor_cloud`) | Cursor hosts the model and commands in its own cloud environment, so there's no Paperclip computer to choose. Needs an exact model, a `CURSOR_API_KEY`, and a GitHub repository or named Cursor cloud environment. See [Cursor Cloud on Paperclip Runner](#cursor-cloud-on-paperclip-runner-experimental). |
@@ -145,7 +146,7 @@ Managed providers need operator-prepared profiles; they are not configured by pa
 ## Configure an agent
 
 1. Create or edit the agent and choose **Paperclip Runner**.
-2. Select **Harness**. For **ACP agents**, select the **ACP agent** too. When you pick a harness such as Claude or Pi directly in the agent form, that choice already sets the Runner profile, so there's no separate **ACP agent** selector to fill in.
+2. When you pick a harness such as Claude or Pi directly in the agent form, that choice already sets the Runner profile, so there's no separate **ACP agent** selector to fill in.
 3. Select a model. When you edit a saved agent, choose a compatible **Connection** for Codex, OpenCode, Claude, Grok, Pi, or GitHub Copilot; Cursor, Cursor Cloud, and Kimi Code use their secret-backed credential environment instead.
 4. Choose the execution environment and review permissions. Cursor Cloud skips this step: Cursor hosts the execution environment, and the form doesn't show an environment picker.
 5. Save and use **Test Environment** before assigning work.
@@ -200,15 +201,29 @@ The Runner records native session identity and recovers through the provider's s
 
 In a plugin environment, the plugin chooses the working directory, not Paperclip. The Runner records the directory the plugin prepared with the session, and recovery fails rather than resuming the session somewhere else.
 
-A Runner agent with the **Warm session** or **Automatic** Runner lifecycle can also stay warm in a plugin environment, as long as the plugin supports it and the agent has a selected AI account. The next run then picks up the same provider process instead of starting a new one. OpenAI DOT, Grok Bot, Muse, and Cursor Cloud agents run turn by turn. If the environment itself sets a Runner lifecycle, that setting wins over the agent's.
+A Runner agent with the **Warm session** or **Automatic** Runner lifecycle can also stay warm in a plugin environment, as long as the plugin supports it and the agent has a selected AI account. The next run then picks up the same provider process instead of starting a new one. OpenAI DOT, Grok Bot, Muse, and Cursor Cloud agents always run turn by turn. For other agents, a Runner lifecycle set on the environment itself wins over the agent's.
 
 For Claude, the Runner loads three task tools up front — `set_task_title`, `paperclip_finish`, and `paperclip_block` — so Claude doesn't have to search for them before it can name or finish a simple task. Its other Paperclip tools load on demand, with the same access checks.
+
+Claude's own scheduling tools are off on the Runner. Every Claude launch gets `CLAUDE_CODE_DISABLE_CRON=1`, and in the default isolated provider home, `CronCreate`, `CronDelete`, `CronList`, and `ScheduleWakeup` are on Claude's deny list. If your custom instructions tell Claude to schedule its own follow-ups with those tools, move that to Paperclip [routines](../../guides/projects-workflow/routines.md) instead.
+
+When a Claude turn ends while a shell command Claude started in the background is still running, the run doesn't finish yet. It waits for Claude to start its next turn when the command is done, and carries on in that turn. The wait lasts at most 10 minutes, less if the run's own time limit comes sooner, and a comment you post on the task ends it early.
 
 A Runner agent reports how its task ended with `paperclip_finish` or `paperclip_block`, and Paperclip sets the task status from that report. While the run holds the task, the agent's own status change through `PATCH /api/issues/{id}` is refused with `409 native_run_status_reported_by_finish`. If your custom instructions or skills tell Runner agents to PATCH their own status, switch them to the finish tools.
 
 Runner agents can also manage their own task workspace. `get_workspace` shows the current folder, any pending selection, and what the agent can prepare. `list_workspaces` lists the existing folders it may use, and `list_project_repositories` lists its repository choices. `select_workspace` and `prepare_repository` only request a change: Paperclip validates and prepares it, and a different workspace applies at the task's next normal start rather than interrupting the current run. Grok Bot and Muse agents don't get `get_workspace`, `list_workspaces`, `select_workspace`, or `prepare_repository`.
 
 When an assigned tool returns more than about 500 KB, the Runner saves the full result and hands the agent a reference instead. The agent reads it in pages with `read_tool_result`, passing `artifactId` and then each `responseText.nextOffsetBytes` until it's `null`, so the original action never has to run twice.
+
+To hand a whole API response to a local helper, an agent can call `save_api_response` with a GET operation it found through `search_api`. The tool only reads: it saves a complete, non-empty response as an artifact, even a small one, and the agent can fetch an artifact of up to 10 MiB with `download_artifact`. Sensitive and non-GET operations are refused before anything is sent, and denied or partial responses aren't saved.
+
+A model can get stuck sending a refused call again and again, for example when its host strips or reshapes the call's arguments. The Runner stops that loop. When a Paperclip tool rejects the same call as invalid a second time with the same error, the agent gets the original error plus the names of the arguments that actually arrived. From the third identical attempt on, Paperclip doesn't run that exact call again in the run, and tells the agent to change the arguments or stop and tell you what blocked it. A call with different arguments runs normally. The count covers validation refusals only: one Paperclip makes before sending the call, and a `400` or `422` the route itself returns. Anything else, such as a timeout, a rate limit, a conflict or a server error, isn't counted. Once any call succeeds, Paperclip forgets the `400` and `422` responses that routes returned up to then. When a host sends an object argument as JSON text, the Runner parses it back into the object if that makes the call valid, and records the change as a run event.
+
+ACP agents, such as Claude, also learn what was wrong with a refused call. Instead of a bare *Paperclip semantic operation failed*, the agent sees the error code and up to five failing fields with the rule each one broke, for example `Paperclip semantic operation failed: invalid input: payload.prompt: too_big, string max 1000`. The message the server wrote and the argument values the agent passed are left out. Server errors (status `500` or higher), and refusals with no recognizable code or field, keep the short generic message.
+
+When an agent calls an assigned tool by a name that isn't exactly one it was given, the `assigned_mcp_tool_unknown` error also names up to three assigned tools whose names are close to it, when there are any, so the agent can correct the name instead of guessing.
+
+If the agent keeps sending the refused call anyway, Paperclip ends the turn for it. That happens on the 6th refusal of one exact call, or the 20th refusal across the run. The task then carries on by itself in a fresh session, with a hint to use a dedicated Paperclip tool such as `set_task_title`, `report_progress` or `write_document` instead of `call_api`. You don't get a **Retry** banner, because nothing needs you, and the agent stops holding a slot your other work is waiting for. If Paperclip can't queue that fresh session, for example because a stop was already requested for the run, the agent still gets the refusal, but the turn isn't ended for it and no fresh session follows.
 
 Standard, planning, and ask tasks are supported. Cursor additionally has `acpxSessionMode`: `agent` (default), `plan`, or `ask`. Selecting Plan or Ask changes native Cursor session behavior, while Paperclip permissions and environment boundaries remain in force.
 
@@ -218,15 +233,22 @@ The agent form's **Runner lifecycle** field decides whether the Runner keeps the
 
 | Option | Stored `lifecycleMode` | What it does |
 | --- | --- | --- |
-| **Automatic** | none | Paperclip picks for you. A local Codex or OpenCode agent stays warm for 5 minutes after a run, and a plugin environment that supports warm reuse can keep an agent warm too. Everything else runs turn by turn. |
+| **Automatic** | none | Paperclip picks for you. A local Codex agent, or a local OpenCode agent with no managed AI connection, stays warm for 5 minutes after a run. In a sandbox environment, a Codex agent, or an OpenCode or Claude agent with no managed AI connection, keeps its sandbox warm between runs when the sandbox provider supports reuse. A plugin environment that supports warm reuse can keep an agent warm too. Everything else runs turn by turn. |
 | **Turn by turn** | `per_turn` | Suspends after each run. |
 | **Warm session** | `warm` | Keeps the same provider process available between runs. The **Warm idle timeout (ms)** field sets how long, up to 24 hours. |
 
-Outside plugin environments, **Automatic** keeps an agent warm only when all of these are true:
+On a local target, **Automatic** keeps an agent warm only when all of these are true:
 
-- The harness is Codex or OpenCode. ACP Claude agents follow Automatic but stay turn by turn, because Claude relaunches its provider process on every follow-up either way.
-- The run is on a local target, not a remote one. A sandbox environment runs turn by turn under Automatic, unless the environment sets a Runner lifecycle of its own.
+- The harness is Codex or OpenCode. ACP Claude agents follow Automatic but run turn by turn locally, since a warm session wouldn't save Claude a process start there.
 - For OpenCode, no managed AI **Connection** is selected. Managed connections keep an OpenCode agent turn by turn even with **Warm session**. Codex can stay warm with one.
+
+In a sandbox environment, **Automatic** keeps the sandbox warm when you haven't picked a lifecycle on the agent and the environment's `runnerLifecycleMode` is left on `inherit` (see [Sandbox providers](sandbox-providers.md)). Then a follow-up on the same task keeps its sandbox, its Runner, and its workspace, so Paperclip doesn't upload the whole workspace again for every turn. That happens only when all of these are true:
+
+- The harness is Codex, OpenCode, or ACP Claude.
+- The sandbox provider keeps reusable sandboxes. Daytona, CreateOS, and boxd do. On a provider that doesn't, the run stays turn by turn, exactly as before.
+- If a managed AI **Connection** is selected, the harness is Codex. With a managed connection, OpenCode and Claude stay turn by turn on a sandbox.
+
+You don't need to turn on the environment's `reuseLease` for this. The sandbox then stays warm for the environment's `runnerIdleTimeoutMs`, or the agent's **Warm idle timeout (ms)**, or 5 minutes when neither is set. The sandbox provider gets that same number, so Daytona's idle auto-stop never fires before Paperclip's window (plus a 5-minute margin) has ended. If the sandbox Paperclip gets back turns out not to be reusable after all, the run quietly falls back to turn by turn instead of failing.
 
 Other Runner harnesses, including Grok, Pi, and ACP Cursor, don't follow Automatic: a new one is saved as `per_turn`, and a saved value stays as it is. The exception is a new agent whose environment is a plugin driver with warm tasks: creation saves it as `warm` whatever you picked, except for OpenAI DOT, Grok Bot, and Muse agents. A value you pick yourself beats the Automatic default, though an environment's own lifecycle setting or a managed connection that can't stay warm can still override it. A run that's already been admitted, including its recovery, keeps its lifecycle, and the next run uses the current settings.
 
@@ -236,7 +258,7 @@ In a plugin environment, an agent on **Automatic** with a selected AI account ge
 
 ### Pi on Paperclip Runner
 
-A new Pi agent lands here automatically on a supported machine. You can also pick it yourself: choose **ACP agents**, then **Pi**. Pi accepts any `provider/model` ID, so type the exact model you want. A **Pi thinking level** field appears with `off`, `low` (the default), `high`, and `max`; it's saved as `piThinkingLevel`. The Runner checks that exact level before each session can prompt, and changing it starts a new session. To install the pinned Pi runtime on a host, use [`paperclipai runtime setup pi`](../cli/runtime.md#set-up-pi). You can connect an OpenRouter, OpenAI, Anthropic, or Google API-key account. The model ID should start with that account's provider, for example `openrouter/…` for an OpenRouter account. Pi can also read a key from the secrets bound to the agent's execution environment, such as `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `GEMINI_API_KEY`. For custom Pi providers, set `PAPERCLIP_PI_PROVIDERS` as described on the [Pi adapter page](pi.md#custom-providers--gateway-routing). Don't combine it with a Paperclip-managed account: that fails with *"The configured provider routing is incompatible with this AI connection"*.
+A new Pi agent lands here automatically on a supported machine. You can also pick it yourself: choose **ACP agents**, then **Pi**. Pi accepts any `provider/model` ID, so type the exact model you want. A **Pi thinking level** field appears with `off`, `low` (the default), `high`, and `max`; it's saved as `piThinkingLevel`. The Runner checks that exact level before each session can prompt, and changing it starts a new session. To install the pinned Pi runtime on a host, use [`paperclipai runtime setup pi`](../cli/runtime.md#set-up-pi). You can connect an OpenRouter, OpenAI, Anthropic, or Google API-key account. The model ID should start with that account's provider, for example `openrouter/…` for an OpenRouter account. For custom Pi providers, set `PAPERCLIP_PI_PROVIDERS` as described on the [Pi adapter page](pi.md#custom-providers--gateway-routing). Don't combine it with a Paperclip-managed account: that fails with *"The configured provider routing is incompatible with this AI connection"*.
 
 ### Kimi Code on Paperclip Runner
 
@@ -377,26 +399,46 @@ Existing `cursor`, `cursor_cloud`, `grok_local`, `claude_local`, `codex_local`, 
 
 ## OpenCode on the Runner
 
-- **Follow-ups start warm locally.** Under the **Automatic** [Runner lifecycle](#runner-lifecycle), a local OpenCode agent with no managed connection stays warm for 5 minutes after a run.
+- **Follow-ups start warm.** Under the **Automatic** [Runner lifecycle](#runner-lifecycle), a local OpenCode agent with no managed connection stays warm for 5 minutes after a run. In a sandbox environment whose provider supports reuse, an OpenCode agent with no managed connection keeps its sandbox warm between runs too.
 - **Replies stream as they're written.** Native OpenCode forwards text and reasoning as they arrive. Queued chat messages are dispatched as soon as the session is ready.
 - **No install step to run first.** The server ships `opencode-ai@1.18.34` as a dependency, and the Runner finds the right platform package even if your package manager skipped postinstall scripts.
 - **Remote runs use the bundled Linux assets.** In a remote sandbox the Runner selects its bundled Linux daemon and OpenCode pack, so the image and Paperclip package need to come from the same release.
 - **Managed GitHub access carries over.** OpenCode's shell commands get the same managed GitHub credentials as other native providers.
 - **Your configured variables reach its shell tools.** OpenCode's shell commands receive the plain values and resolved company secrets from the agent's `env`, and those values are redacted from diagnostics and provider traces. OpenCode owns the `OPENCODE_*` and `XDG_*` names, so a task variable with one of those names isn't passed through.
+- **Secret values are taken out of tool output.** When the agent's `env` includes secrets, the Runner swaps each exact secret value for `[REDACTED]` in what OpenCode captures from its tools, both shell command output and results such as file reads and searches, before anything is saved or sent to the model. Each line of a multi-line secret is matched too. Only exact values are caught, so an encoded copy such as base64 isn't. Values shorter than 4 characters are skipped, and a secret with no line of at least 4 characters stops the launch. The launch also stops with `opencode_output_custody_unavailable` if `awk`, `mkfifo`, or `rm` can't be found on the machine.
+- **No Paperclip tools, no run.** Before the session starts, the Runner checks that OpenCode loaded its Paperclip tools, and asks it to reconnect up to twice if not. If they're still missing, that start fails with `paperclip_tools_unavailable` and the Runner starts OpenCode again, up to three attempts in all.
 - **A cut-off reply doesn't count as the answer.** When the model stops at its output limit, the Runner discards that text. If the agent already reported its result, that report becomes the reply. Otherwise the Runner asks once for a concise final answer, and if that stops at the limit too, the run fails with `opencode_output_limit_reached`.
+- **Tool-call markup in the text isn't taken as the answer.** Some hosts return a tool call as raw call syntax inside the reply text instead of as a real tool call. The Runner keeps that markup out of the streamed reply and records `opencode_tool_call_markup_discarded`. If that leaves the turn without an answer, the Runner's request for a final response tells the model the tool didn't run and to call tools only through the tool interface. Stray closing tags left behind after a real tool call (such as `</｜DSML｜ invoke>`) are hidden the same way.
+- **Model control tokens stay out of the chat.** If the model writes raw tokenizer tokens such as `<｜begin▁of▁sentence｜>` or `<|im_end|>` as text, the Runner hides them and anything after them, in the streamed progress and in the reply. Any prose before the token is still your answer. A reply with no prose before its first control token is discarded with `opencode_control_token_reply_discarded`, and the Runner asks the model for a real answer. Tags and tokens inside inline code or a code block, as in an answer that explains them, stay as written.
+- **Finished work gets asked for a reply.** When a turn did tool work but ends with no text and no completion report, the Runner asks once for a final response. If that comes back empty too, it asks one more time for a short plain-text answer. If that still brings no answer, the run fails with `opencode_empty_response`, or `opencode_output_limit_reached` when the turn hit the model's output limit. A turn that did no tool work gets the single request.
+- **A text-only model isn't confused by its own screenshots.** When an agent on an OpenRouter or Paperclip-connection model reads an image the model can't see, OpenCode replaces it with a notice. The Runner moves that notice into the tool results of the step that produced the image, marked as a runner note that needs no reply, so the model doesn't mistake it for a message from you and carries on with its work. Images you attach yourself are left as they are.
 - **A model the provider doesn't recognize shows as a model problem.** If a provider such as OpenRouter says the model ID isn't valid and the error can't be retried, the task shows **Model unavailable** with the provider's own message. The run is saved as `native_provider_model_rejected`. Choose another model and try again.
 - **A saved session needs a matching runtime.** Saved OpenCode and Cursor Cloud session state is tied to the launch profile that created it. OpenCode can re-bind a settled session when its release is unchanged; Cursor Cloud never re-binds. If the session can't be re-bound, a run that allows a replacement opens a fresh provider session. Otherwise it fails with `native_provider_state_incompatible` and isn't retried automatically. Retry the task to continue in a fresh provider session with the same workspace; the earlier provider conversation isn't carried over.
 
 ## Sandbox images and runtime versions
 
-When native Codex runs in a remote sandbox, the Runner checks the Codex version installed there before it starts. Any stable release from `0.149.0` up to but excluding `0.161.0` is accepted, so an image doesn't have to match the `0.160.0` install pin exactly; a compatible version that differs from the pin is noted in the run log. A version outside that window, or a prerelease, stops the run with `runner_remote_provider_artifact_incompatible`. The message tells you to install a supported stable Codex release or set `PAPERCLIP_RUNNER_REMOTE_CODEX_NPM_SPEC` to the pinned package.
+When native Codex runs in a remote sandbox, the Runner checks the Codex version installed there before it starts. It doesn't have to match the `0.170.0` install pin: a different version is noted in the run log, and the Codex app-server itself decides whether it can run.
 
-Some Codex models need a newer CLI when you sign in with ChatGPT: `gpt-6.1-sol` needs `0.159.0` or newer, and `gpt-6-sol` and `gpt-6-luna` need `0.157.0` or newer. If a fresh run's sandbox has a Codex release that's too old for the selected model, the Runner switches to the closest older model in the same family before launch, or to `gpt-5.6-sol`, which has no minimum CLI version. The task shows a warning such as *"Using gpt-5.6-sol because the sandbox's Codex 0.156.1 does not support gpt-6-sol."*, and the run log records a `runner.model_fallback` event. The agent and task settings keep the model you asked for. Update the sandbox's Codex CLI to use it.
+Some Codex models need a newer CLI when you sign in with ChatGPT: `gpt-6.2-sol` and `gpt-6.2-astra` need `0.169.1` or newer, `gpt-6.1-sol` needs `0.159.0` or newer, and `gpt-6-sol` and `gpt-6-luna` need `0.157.0` or newer. If a fresh run's sandbox has a Codex release that's too old for the selected model, the Runner switches to the closest older model in the same family before launch, or to `gpt-5.6-sol`, which has no minimum CLI version. The task shows a warning such as *"Using gpt-5.6-sol because the sandbox's Codex 0.156.1 does not support gpt-6-sol."*, and the run log records a `runner.model_fallback` event. The agent and task settings keep the model you asked for. Update the sandbox's Codex CLI to use it.
+
+ACP agents on the Runner use the Claude Code and Codex versions bundled with the Runner itself, so there's no sandbox CLI to fall back from. If you pick a model that needs a newer CLI than the Runner bundles, the run stops before it starts with `paperclip_runner_claude_cli_version_incompatible` or `paperclip_runner_codex_cli_version_incompatible`, and the message names both versions:
+
+```
+<model> requires Claude Code <minimum> or newer; this Paperclip Runner bundles Claude Code <bundled version>. Choose another model or use the legacy Claude runner until the Runner is updated.
+```
+
+The Codex message reads the same way. The versions bundled today, Claude Code `2.1.328` and Codex `0.170.0`, already meet the minimums for Claude Fable 5.2 and GPT-6.2, so neither model hits this check.
 
 If you build your own sandbox images, keep two things in mind when you upgrade:
 
 - **Deploy first, then promote the image.** Upgrade the Paperclip controller and Runner before you promote a sandbox image that carries the new runtime pins. Older controllers reject the new provider-pack pins.
 - **Rebuild old Claude Code images for Sonnet 5.5.** An image built with Claude Code older than `2.1.284` must be rebuilt before Claude Sonnet 5.5 works on the CLI path. See the [Claude Code model requirements](claude-code.md#model-discovery).
+
+### When the sandbox disk fills up
+
+If an agent uses up all the space in its sandbox, the Runner has nowhere to write its state and can't be started again. To keep that from stranding the task, Paperclip sets aside 256 MiB in each managed sandbox once the Runner has started, and only when at least 2 GiB would still be free afterwards, so an agent that's already short on space loses none of it. The reserve lives in `.paperclip-runtime/paperclip-runner/disk-reserve` inside the workspace, which saved copies and Git leave out.
+
+Before a relaunch, Paperclip removes the reserve to free that space. If the disk is still full and there's no reserve left to free, the launch stops with `sandbox_disk_full` (*"the sandbox disk is full, so the runner cannot be started"*) instead of retrying for the rest of the recovery window. SSH machines don't get a reserve.
 
 ## Running several Runners on one machine
 
@@ -425,14 +467,18 @@ An execution host can hand a native session its own local stdio MCP servers, alo
 
 These variables belong to the execution host. They can't be set through task environment configuration, and provider shells don't inherit them.
 
+Native agents don't receive `PAPERCLIP_NATIVE_MCP_NAME`, `PAPERCLIP_NATIVE_MCP_URL`, or `PAPERCLIP_NATIVE_MCP_TOKEN`: the agent's assigned gateway tools come straight from Paperclip, so these names are removed before the provider starts. You can't set these names through task environment configuration either. If your custom instructions or skills read them, they stop working.
+
+For ACP Claude agents, the bearer token for each HTTP MCP server stays out of the process's command-line arguments, so it doesn't show up in process listings. The Runner passes each token to Claude in a launch environment variable named `PAPERCLIP_ACPX_MCP_BEARER_<n>`, and the MCP configuration refers to it as `${PAPERCLIP_ACPX_MCP_BEARER_<n>}`, which Claude Code fills in when it connects. Other ACP agents still receive the header value directly.
+
 ## Experimental external providers
 
 Three more Runner providers connect an assistant that runs outside Paperclip, rather than a coding runtime on your machine. The Runner still owns the assignment lifecycle, durable waits, Paperclip tools, and completion review, but the provider manages its own model and billing. Each has its own switch under **Settings → Experimental**, and all three are off by default:
 
 | Provider | Setting | Also needs | Notes |
 | --- | --- | --- | --- |
-| **Grok Bot** (`grok_bot`) | `enableGrokBot` | **Assistant connections (MCP)** and **Paperclip Runner** | An existing Grok Bot joins as an agent. It isn't the [Grok Build](grok-local.md#grok-build-on-paperclip-runner) coding runtime. Usage isn't reported. |
-| **OpenAI Dot** (`openai_dot`) | `enableOpenAiDot` | **Assistant connections (MCP)** | A standalone agent choice that wakes your existing Dot. It doesn't need the general **Paperclip Runner** setting and doesn't turn on other Runner providers. Pair your Dot and verify event delivery before assigning work. Dot doesn't report token usage or cost, so Paperclip can't enforce a provider spend ceiling, though known company and agent budget limits still apply. |
+| **Grok Bot** (`grok_bot`) | `enableGrokBot` | **Paperclip Runner** | An existing Grok Bot joins as an agent. It isn't the [Grok Build](grok-local.md#grok-build-on-paperclip-runner) coding runtime. Usage isn't reported. |
+| **OpenAI Dot** (`openai_dot`) | `enableOpenAiDot` | No other setting | A standalone agent choice that wakes your existing Dot. It doesn't need the general **Paperclip Runner** setting and doesn't turn on other Runner providers. Pair your Dot and verify event delivery before assigning work. Dot doesn't report token usage or cost, so Paperclip can't enforce a provider spend ceiling, though known company and agent budget limits still apply. |
 | **Muse — Personal agent** (`muse`) | `enableMuse` | **Paperclip Runner** | Your personal Meta Muse. Muse runs report no usage or cost, so Paperclip can't enforce a spend ceiling for Muse, though known company and agent budget limits still apply. The Costs page says *"Paperclip cannot enforce a Muse spend ceiling."* |
 
 All three need an authenticated instance with a public HTTPS URL. Trying to save one while its switch is off fails with `paperclip_runner_grok_disabled`, `paperclip_runner_dot_disabled`, or `paperclip_runner_muse_disabled`. Their permission policy belongs to the provider, so there's no Runner permission mode to pick. Live steering, provider transcripts, and stopping remote work are unavailable or best effort. Stopping the Paperclip work revokes the session's Paperclip access, but the assistant may keep going on its own side.

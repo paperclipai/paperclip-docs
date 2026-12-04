@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1012.0
+paperclip_version: v2026.1202.0
 seo_title: The Dashboard
 seo_description: Your control centre: agent status, overview cards, and the recent activity feed — plus how to read all three at a glance and catch trouble early.
 ---
@@ -10,13 +10,15 @@ The dashboard is your control centre. When your AI company is running, this is t
 
 Think of it like the cockpit instruments on a plane. You don't need to read every dial every second, but you do want a clear signal when something is off. The dashboard gives you that signal.
 
+> **Experimental alternative:** with **Areas & Responsibilities dashboard** turned on in **Settings → Experimental**, a dashboard built around the areas you care about and the responsibilities you own replaces this one in the navigation and becomes your company's home page. Turning it off brings this page back. See [Areas & Responsibilities](../../experimental/responsibilities.md).
+
 ![The Paperclip dashboard showing the current overview cards, charts, recent activity, and recent tasks](../../user-guides/screenshots/light/dashboard/dashboard-overview.png)
 
 ---
 
 ## Agents Section
 
-At the top of the dashboard, Paperclip shows your live agent activity in the **Agents** panel, followed by a row of overview cards. This is the quickest way to tell whether work is moving.
+At the top of the dashboard, Paperclip shows your live agent activity in the **Agents** panel, followed by a row of overview cards. This is the quickest way to tell whether work is moving. The live counts on the sidebar's Dashboard and agent entries include only runs that have started, not ones still waiting in line.
 
 The first overview card, **Agents Enabled**, rolls your agent states into one number: the total count of enabled agents, with a line underneath that breaks out how many are running, paused, or in error. Click the card to jump to your agents list.
 

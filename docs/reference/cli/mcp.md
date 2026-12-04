@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1202.0
 seo_title: MCP Device Login and Proxy Commands
 seo_description: Authorize an assistant through browser device consent, then expose Paperclip tools over local stdio with the CLI's private credential store.
 ---
@@ -8,7 +8,7 @@ seo_description: Authorize an assistant through browser device consent, then exp
 
 Use `mcp` to connect an assistant as your human Paperclip account. Device login works without a local browser callback listener; the proxy gives a stdio-only MCP client access to the authorized remote tools.
 
-Assistant connections are experimental and off by default. These commands require an authenticated instance with [Assistant connections (MCP)](../../experimental/assistant-connections.md) enabled.
+These commands need an authenticated instance. [Assistant connections (MCP)](../../experimental/assistant-connections.md) have no setting to enable first; they're available whenever the server has an HTTPS public URL (HTTP is allowed only on a loopback address, for development).
 
 ```sh
 paperclipai mcp login --device --url https://YOUR-PAPERCLIP-HOST/mcp/paperclip

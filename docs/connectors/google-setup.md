@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Set Up Your Own Google OAuth App
 seo_description: One reusable procedure for connecting any Google Workspace connector with your own OAuth client — preview access, APIs, callback URI, and fixes.
 ---
@@ -14,7 +14,7 @@ Connecting Google with **your own** OAuth client follows the shared steps below,
 
 Read it once and reuse it. Choose the APIs and scopes for the services you plan to connect. Google Chat also needs a configured Chat app.
 
-> **Note:** You need this page only if you are bringing your own OAuth client. If **Connect with Paperclip** is offered on the connector and you are happy to use it, that path needs no Cloud console work — skip to [Check you can use the managed path first](#check-you-can-use-the-managed-path-first).
+> **Note:** You need this page only if you are bringing your own OAuth client. If Paperclip-managed sign-in is offered on the connector and you are happy to use it, that path needs no Cloud console work — skip to [Check you can use the managed path first](#check-you-can-use-the-managed-path-first).
 
 ## Check you can use the managed path first
 
@@ -22,10 +22,14 @@ Two paths exist, and it is worth knowing which you are on before spending time i
 
 | Path | What it needs from you | When it is offered |
 | --- | --- | --- |
-| **Connect with Paperclip** | Nothing in the Cloud console. Paperclip owns the OAuth client | Only when the instance is enrolled with Paperclip Cloud *and* Cloud advertises that connector's profile. If it is missing, ask an administrator to check enrollment and profile availability |
+| Paperclip-managed sign-in | Nothing in the Cloud console. Paperclip owns the OAuth client | Only when the instance is enrolled with Paperclip Cloud, Cloud advertises that connector's profile, *and* the connector's permissions are within the 14 Paperclip's Google app covers. If it is missing, ask an administrator to check enrollment and profile availability |
 | **Use your own Google OAuth app** | Everything on this page | Where the connector is available, which for new Google Workspace setup means [the toggle is on](google-workspace.md#turn-on-the-built-in-connector); provider approval and instance restrictions still apply |
 
 Either way, **Google's Developer Preview registration in step 1 applies.** On the managed path Google still has to have registered the Workspace account that signs in; only the Cloud project differs.
+
+Paperclip-managed sign-in only covers the 14 Google permissions listed on the [Google Workspace](google-workspace.md#choose-services-and-access) page. Anything that needs more, namely Gmail's **Read & archive** group, [Google Chat](google-chat.md), [Google People](google-people.md), and [Google Workspace Search](google-workspace-search.md), is no longer offered through Paperclip for new setup. Saved connections of those kinds keep working, but they can't be signed in again through Paperclip: a reconnect is refused with a message naming the connector, such as *"Google Chat can no longer be connected through Paperclip with these permissions. Connect Google Workspace, or set up Google Chat with your own Google OAuth app."* Connections made with your own OAuth app are not affected.
+
+The two paths also differ when you remove a connection. Removing a Paperclip-managed connection also asks Paperclip Cloud to end Paperclip's access at Google, when nothing else in Paperclip still relies on it, and the confirmation says whether that worked. Removing a connection made with your own OAuth app only removes it in Paperclip. [Google Workspace → Remove a connection](google-workspace.md#remove-a-connection) lists the messages.
 
 ## 1. Get Developer Preview access
 
@@ -85,7 +89,7 @@ In the Cloud console, open the **Chat API** → **Configuration** and complete t
 1. Open **Connectors** and select the connector.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it.
 3. On **Google Workspace**, skip this step: you choose services and access in a picker after you start the connection. **Reconnect** keeps those choices; to change them, add a new connection. On a single-service connector, check the **capability group**. Most of them offer a read group and a write group, and setup starts on the write (or draft) group. To connect read-only instead, select **Change** and pick the read group under **What should Paperclip be able to do?**. **The group is fixed for the life of the connection**: to change it you make a new connection, because **Reconnect** re-runs sign-in for the same group.
-4. Select **Use your own Google OAuth app** and supply the client ID and secret from step 3.
+4. Select **Use your own Google OAuth app** and supply the client ID and secret from step 3. If setup opens on **Connect with Paperclip** or a *… sign-in is unavailable* card instead, the link names the connector, such as **Use your own Google Calendar OAuth app**.
 5. Complete Google's consent screen **signed in as the registered Workspace account**. On Google Workspace, the service picker opens first; choose services and access, then select **Continue**.
 
 Then open the **Permissions** tab and set the actions. Reads **Allowed**; writes and destructive actions **Ask first** or **Off** until you have watched the agent work.
@@ -104,7 +108,7 @@ Each connector page has a worked example for its own resource type.
 | `redirect_uri_mismatch` | The redirect URI on the OAuth client does not match the one Paperclip shows | Copy the URI from Paperclip's setup screen exactly |
 | Consent completes but the connection shows **Setup incomplete** | The final step was not finished | Select **Finish setup** |
 | An API-not-enabled error at first use | One of the APIs in step 2 is missing on the project — often the MCP API rather than the service API | Enable it and retry; no reconnect needed |
-| **Connect with Paperclip** is not offered | The instance is not enrolled with Paperclip Cloud, or Cloud is not advertising that profile | Use your own OAuth client, or ask an administrator about enrollment |
+| Setup opens on **Connect with Paperclip**, or on a card such as *Google Chat sign-in is unavailable* | The instance is not enrolled with Paperclip Cloud, Cloud is not advertising that profile, or the connector needs permissions outside the 14 Paperclip's Google app covers | Select the link on that screen that offers your own OAuth app for the connector, such as **Use your own Google Chat OAuth app**, or ask an administrator about enrollment |
 | A tool you expected is missing or disabled | It is outside the reviewed operation list for the capability group you connected | Check the connector page's action list; a preview tool outside the list is blocked and no switch enables it |
 | Google Chat authorization fails though the API is enabled | No Chat app is configured on the project | Complete [step 4](#4-google-chat-only-configure-a-chat-app) |
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Skills Reference
 seo_description: The reference for company skills: file shape on disk, the install pipeline, attaching to agents, scoping rules, canonical keys, and versioning.
 ---
@@ -150,6 +150,7 @@ A few smaller changes to the bundled skills are worth knowing about, because the
 - **Artifact helper state stays in the workspace.** `scripts/paperclip-upload-artifact.sh` now keeps its temporary responses and retry receipts in the workspace's private `.paperclip/artifact-helper` folder, so it works inside CLI sandboxes that can't reach the system temp folder. Set `PAPERCLIP_HELPER_STATE_DIR` to put them somewhere else.
 - **Incidental feedback.** The `paperclip` skill now mentions the `complain` and `suggestion-box` skills that sit alongside it, and encourages agents to use them when something about the work genuinely warrants it — once, quietly, without letting it interrupt the task. See [Agent complaints and suggestions](../administration/agent-commentary.md).
 - **Review handoffs need a real card.** When an agent opens a pull request that a person has to review or merge, the skill tells it to put the PR link in the work product's `url`, create a human-only interaction that names the action, and leave the task `in_review`. A `needs_board_review` flag or a periodic monitor on its own doesn't put a card in front of anyone.
+- **Paperclip links stay relative.** If an agent's task comment still links a Paperclip board or API route on a made-up host, Paperclip rewrites it to a relative link; localhost links are rewritten only for this company's board pages, and links inside code are left alone. See [Bubbles](../experimental/task-chat.md#bubbles) for exactly which links change.
 - **Sandboxed agents can read task context.** The skill's API reference now lists the routes a sandboxed agent can reach through its callback bridge to read what a task points at: company skill details and files (pass `path` to the skill files route to read a referenced script or instruction file), `GET /api/assets/{assetId}/content` for a screenshot embedded in the task, `GET /api/issues/{id}/diagnostics/wakes`, and `POST /api/issues/{id}/monitor/check-now`. Reaching a route doesn't grant access: Paperclip still checks company, task, and skill visibility and monitor-management permission, and changing assets or skill files, or resolving recovery actions, stays off-limits from the sandbox.
 - **Choosing a runner when hiring.** `paperclip-create-agent` explains that new Codex and Claude Code agents use Paperclip Runner automatically on supported targets, so a saved agent can come back as `adapterType: paperclip_runner` with a resolved `provider`. The optional `runner` field on the create request takes `auto`, `paperclip`, or `legacy`; the skill points agents at `legacy` when someone needs CLI settings the native runtime can't honour (CLI: `paperclipai agent create --runner legacy` or `paperclipai agent hire --runner legacy`).
 
@@ -226,6 +227,8 @@ An agent using the native Runner can save a reusable procedure with `create_skil
 After a lost response, retry with exactly the same inputs and key to receive the original receipt. After a version conflict, read the current skill, reapply the edit, and use a new key. A key reused with different inputs is a conflict. Policy is checked again on exact retries.
 
 `create_skill` takes `name`, `description`, `markdown`, and `idempotencyKey`, plus an optional `slug`. The name is lowercase and hyphenated; the complete file's name and description must match those inputs, and a supplied slug must equal the name. Company, agent, task, and run identity come from the authenticated run. A successful creation appears as a **Skill created** card in the task thread; see [Skills your agents create during a task](../guides/org/skills.md#skills-your-agents-create-during-a-task). The tool is for newly written content. Its description tells agents to import a `SKILL.md` already in a local directory, repository, URL, or catalog, even when the company library has no match, so the skill keeps its source.
+
+`update_skill_details` changes a skill's catalog details that live outside `SKILL.md`: send `skillId` with `tagline` (one line, up to 120 characters, or `null` to clear it), `categories` (up to 20, replacing the current ones), or both. Without either it changes nothing. The name and description are `SKILL.md` frontmatter, so they change through `update_skill`. It's available in Auto (`standard`) work and uses the skill page's edit policy.
 
 `search_skills` and `load_skill` let a Runner agent use a company library skill that isn't assigned to it. Search takes an optional `query` (up to 240 characters), `limit` (1 to 20, default 10), and `cursor`, and matches key, slug, name, and description. It reads stored records only, so it never syncs a source or fetches a repository. Each result includes the skill's ID and `versionId`, and `nextCursor` gets the next page.
 
@@ -383,6 +386,26 @@ A few rules apply to project-repository imports:
 **Policy.** Scanning, previewing, creating, and importing a project repository check `skills.import`; a refresh checks `skills.update`; changing the selection, the settings, or listing branches checks `skills.edit`. Removing a source checks `skills.edit`, plus `skills.remove` on each imported skill when you delete them, or `skills.edit` and `skills.create` on each one when you keep copies. Automatic updates are evaluated against the policy for the identity that set up the source. The policy resource uses source type `git` and the repository URL as its locator — see [Company Skill Policy](./api/company-skill-policy.md).
 
 Synced skills are read-only. To change one, edit the repository and let it update, or fork it into an editable copy.
+
+### Skills from connected apps
+
+A connected MCP server can publish its own skills. These don't join the company skill library. They're reviewed on their own list, and an approved skill is delivered to the agents that can use its connection. The guide's [Skills from connected apps](../guides/org/skills.md#skills-from-connected-apps) section covers the review screen.
+
+| Action | Endpoint |
+|---|---|
+| List skills from connected apps | `GET /api/companies/{companyId}/mcp-skills` |
+| Read a skill's instructions for review | `GET /api/companies/{companyId}/mcp-skills/{skillId}/content` |
+| Approve a skill | `POST /api/companies/{companyId}/mcp-skills/{skillId}/approve` |
+| Decline or turn off a skill | `POST /api/companies/{companyId}/mcp-skills/{skillId}/decline` |
+| Read a file of an approved skill (agent in an active run) | `GET /api/agents/me/mcp-skills/{skillId}/files?path=...` |
+
+The list returns `{ "skills": [...] }`. Each entry carries `appName`, `name`, `description`, `status` (`pending_review`, `approved`, `declined`, or `unavailable`), a `statusReason` (`new`, `changed`, `dynamic`, `too_large`, `invalid`, `verification_failed`, `removed`, or `null`), the `manifestDigest` to approve, `fileCount`, `totalBytes`, the `requestedTools` from the skill's `allowed-tools`, `allowedToolsApproved`, and `nameCollision`.
+
+The approve body takes the `manifestDigest` you reviewed, as `sha256:` followed by 64 lowercase hex characters, and an optional `allowTools: true` to honor the skill's `allowed-tools`. Approving a digest that's no longer current returns `409` with code `mcp_skill_manifest_changed` and *"This skill changed since you opened it. Review it again."* A skill that can't be approved, such as one marked `unavailable`, returns `422` with code `mcp_skill_not_approvable`.
+
+Review routes are board-only. Approving or declining is refused with code `skill_actor_restricted` when your access rules restrict changes to skill configuration. It's also checked as a `skills.install` action against the [company skill policy](./api/company-skill-policy.md), with source type `external_package` and the locator `mcp-connection:<connectionId>`; a policy denial returns code `skill_policy_denied`.
+
+The file route serves an approved skill's files to an agent with a live run, as `application/octet-stream`. Without an active run token it returns `401`. An `X-Paperclip-Run-Id` header that doesn't match the token returns `403` with code `run_id_mismatch`.
 
 ---
 

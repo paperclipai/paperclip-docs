@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1202.0
 seo_title: Set Connector Action Permissions
 seo_description: Switch each connector action to Allowed, Ask first, or Off, refresh the action list when a provider changes it, and see how new actions are handled.
 ---
@@ -28,7 +28,7 @@ Changes take effect on the next call. There is no reconnect and no restart.
 
 ## Change a whole group at once
 
-The list is split into **Read** and **Write** groups. Next to each group heading is a **Set all** menu. Choose **Set all: Off**, **Set all: Ask first**, or **Set all: Allowed** to change every action in that group in one go. When the actions in a group have different settings, the menu shows **Mixed**.
+The list is split into **Read** and **Write** groups. If you can configure the connection, next to each group heading is a **Set all** menu. Choose **Set all: Off**, **Set all: Ask first**, or **Set all: Allowed** to change every action the group lists in one go. While a search is active, that means only the actions that match it. When the actions in a group have different settings, the menu shows **Mixed**.
 
 This is the quick way to lock down a fresh connection: set the whole **Write** group to **Ask first** or **Off**, then open up individual actions on their own rows as you need them. Per-action settings always stay available underneath.
 
@@ -78,7 +78,7 @@ The refresh reports how many actions it discovered — *"Found 24 actions"* — 
 
 | How the connection was set up | A newly discovered or changed action |
 | --- | --- |
-| **Managed — "Connect with Paperclip"** | New or changed actions are normally quarantined on refresh. Where safe defaults are enabled, read-classified actions are exempt. Check the resulting action list |
+| **Paperclip-managed sign-in** | New or changed actions are normally quarantined on refresh. Where safe defaults are enabled, read-classified actions are exempt. Check the resulting action list |
 | **Your own credential or OAuth client** — the ordinary catalog setup for most connectors | Becomes **active** on discovery. It is then governed by the action policies already in force for that connection, not held in a separate review queue |
 | **A custom MCP server you pasted a URL for** | Becomes active on discovery, as above |
 | **A Paperclip example connection** | Safe defaults exempt read-classified actions; new or changed write and destructive actions are held back |

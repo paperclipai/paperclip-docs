@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Claude Code Adapter
 seo_description: Run Anthropic's Claude Code CLI on the Paperclip host, with session persistence, skills injection, and configuration managed from your agent.
 ---
@@ -33,7 +33,7 @@ The Claude Code adapter, `claude_local`, runs Anthropic's Claude Code CLI on the
 |---|---:|---|
 | `cwd` | no | Deprecated. A legacy fallback working directory, used only when a run has no project workspace. The create flow no longer shows it, and an existing agent that still has a value shows it as **Working directory (deprecated)**. Set the repository on the [project](../../guides/projects-workflow/projects.md) instead. |
 | `engine` | no | How Claude Code is run: `auto` (the default — runs ACP), `acp` (always the Agent Client Protocol), or `cli` (always the classic Claude CLI). See [ACP Engine](#acp-engine). |
-| `model` | no | Claude model id. Common choices include `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-opus-4-8`, `claude-sonnet-5`, and `claude-fable-5-1`. |
+| `model` | no | Claude model id. Common choices include `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-opus-4-8`, `claude-sonnet-5`, `claude-fable-5-2`, and `claude-fable-5-1`. |
 | `promptTemplate` | no | Prompt template used for the run. |
 | `env` | no | Environment variables passed to Claude Code. Secret refs are supported. |
 | `command` | no | Defaults to `claude`. Override only if you need a different executable path. |
@@ -76,7 +76,7 @@ The `effort` choices in the agent form follow the model you pick:
 
 | Model | Effort levels |
 |---|---|
-| `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-fable-5-1`, `claude-fable-5` | `low`, `medium`, `high`, `xhigh`, `max` |
+| `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-fable-5-2`, `claude-fable-5-1`, `claude-fable-5` | `low`, `medium`, `high`, `xhigh`, `max` |
 | `claude-opus-4-6`, `claude-sonnet-4-6` | `low`, `medium`, `high`, `max` |
 | `claude-haiku-4-5` | No effort control |
 | Other models | `low`, `medium`, `high` |
@@ -106,6 +106,8 @@ When the engine resolves to ACP (`auto` or `acp`), these extra fields apply:
 | `warmHandleIdleMs` | `0` | How long to keep the ACP process warm between runs, in milliseconds. `0` closes it after each run while still retaining persistent session state. |
 | `stalledToolTimeoutSec` | `1800` | Ends the turn as failed with `acpx_tool_stalled` when a pending tool call gets no ACP update for this many seconds. `0` turns the watchdog off. |
 
+> **Heads-up:** Remove any variable whose name starts with `ACPX_AUTH_` from the Paperclip server's own environment. ACP would use it to sign in every agent with the host's credentials, so while one is set, each ACP run fails before it starts with `Remove <names> from the Paperclip server environment; ACPX would use it to authenticate agents.` This applies to every agent on the ACP engine, including Codex and Gemini.
+
 ### Tool calls that stop responding
 
 On ACP, a tool call that goes quiet can't hold a run open forever:
@@ -127,7 +129,7 @@ In the default `approve-all` ACP permission mode, a sandbox session starts Claud
 
 A sandbox has a fixed memory limit, and a heavy tool command such as a type check or a dependency install can use most of it. When memory runs out, the kernel kills a process, and you don't want that to be Claude Code itself.
 
-So when Claude Code runs in a sandbox environment (not over SSH), Paperclip installs a small `tool-shell-prefix.sh` script and points `CLAUDE_CODE_SHELL_PREFIX` at it. The script raises each tool command's `oom_score_adj` to `1000`, which makes the command the kernel's first choice. Claude sees a failed command it can recover from, and the run carries on. If you set `CLAUDE_CODE_SHELL_PREFIX` in the adapter's `env` yourself, Paperclip keeps your value and doesn't install the script. The script comes with Paperclip's managed Claude config, so you don't get it if a `CLAUDE_CONFIG_DIR` in the adapter's `env` keeps Paperclip from materializing that config.
+So when Claude Code runs in a sandbox environment, or over SSH on a managed AI connection that doesn't use the host's own sign-in, Paperclip installs a small `tool-shell-prefix.sh` script and points `CLAUDE_CODE_SHELL_PREFIX` at it. The script raises each tool command's `oom_score_adj` to `1000`, which makes the command the kernel's first choice. If you set `CLAUDE_CODE_SHELL_PREFIX` in the adapter's `env` yourself, Paperclip keeps your value and doesn't install the script. The script comes with Paperclip's managed Claude config, so you don't get it if a `CLAUDE_CONFIG_DIR` in the adapter's `env` keeps Paperclip from materializing that config.
 
 ---
 
@@ -138,7 +140,7 @@ When you pick a model in the agent config form, Claude Code fills the model drop
 Here's how the list is built:
 
 - **With an API key.** If `ANTHROPIC_API_KEY` is set, the adapter calls the Anthropic models endpoint (`/v1/models`) — at `ANTHROPIC_BASE_URL` if you've set one, otherwise `https://api.anthropic.com` — and offers everything it returns. The live results are merged with Paperclip's built-in list and de-duplicated, so you always see at least the known-good models, plus anything new from your account.
-- **On Bedrock.** If the adapter detects AWS Bedrock (for example `CLAUDE_CODE_USE_BEDROCK=1`), it offers the region-qualified Bedrock model IDs instead, such as `us.anthropic.claude-opus-5-5`, `us.anthropic.claude-sonnet-5-5`, `us.anthropic.claude-sonnet-5`, and `us.anthropic.claude-fable-5-1`.
+- **On Bedrock.** If the adapter detects AWS Bedrock (for example `CLAUDE_CODE_USE_BEDROCK=1`), it offers the region-qualified Bedrock model IDs instead, such as `us.anthropic.claude-opus-5-5`, `us.anthropic.claude-sonnet-5-5`, `us.anthropic.claude-sonnet-5`, and `us.anthropic.claude-fable-5-1`. Claude Fable 5.2 is the exception: Paperclip lists it on Bedrock only under its global ID, `global.anthropic.claude-fable-5-2`.
 - **No key, or the lookup fails.** If there's no API key, or the request times out or comes back empty, you simply get Paperclip's built-in fallback list. Discovery never blocks you from saving an adapter.
 
 Whichever way the list is built, the dropdown shows it in the same order the Claude app uses, so you find the model you expect where you expect it. The newest release of each family comes first, from most to least capable — Fable, Mythos, Opus, Sonnet, then Haiku — followed by older releases grouped by family with the newest versions first. A model alias sorts ahead of its dated snapshots, and any id that doesn't look like a Claude model keeps its place at the end of the list.
@@ -151,11 +153,27 @@ Discovered models are cached for about a minute (keyed to the API key and base U
 >
 > - Claude Opus 5.5 (`claude-opus-5-5`, or `us.anthropic.claude-opus-5-5` on Bedrock) needs Claude Code `2.1.280` or newer.
 > - Claude Sonnet 5.5 (`claude-sonnet-5-5`, or `us.anthropic.claude-sonnet-5-5` on Bedrock) needs Claude Code `2.1.284` or newer.
+> - Claude Fable 5.2 (`claude-fable-5-2`, or `global.anthropic.claude-fable-5-2` on Bedrock) needs Claude Code `2.1.321` or newer.
 > - Claude Fable 5.1 (`claude-fable-5-1`, or `us.anthropic.claude-fable-5-1` on Bedrock) needs Claude Code `2.1.251` or newer.
+>
+> On Bedrock, the region prefix doesn't change the minimum: an ID that starts with `eu.`, `apac.`, `jp.`, or `au.` instead of `us.` or `global.` needs the same version.
 >
 > If the installed CLI is older, the environment test and the run both fail fast with `claude_cli_version_incompatible` instead of launching against an unsupported binary — upgrade Claude Code on the target host to use the model.
 >
 > In a sandbox environment there's usually nothing for you to upgrade. When the sandbox's default `claude` command is too old for the selected model, Paperclip installs the exact minimum version into a private folder in the workspace (`.paperclip-runtime/claude-cli/<version>`), verifies it, and uses it for both the environment test and normal runs, reusing it next time. The image's own CLI, your model, your account, and your engine stay as they are. If the install or the version check fails, you still get `claude_cli_version_incompatible`. Local and SSH targets and custom `command` values stay yours to upgrade.
+>
+> The ACP engine checks the same minimums. On a local run, ACP launches the Claude Code that ships bundled with Paperclip's ACP bridge, and that copy can be older than the model you picked. When it is, the run stops before it starts, with the code `claude_cli_version_incompatible` and a message like this in the run log:
+>
+> ```
+> [paperclip] <model> requires Claude Code <minimum> or newer; the ACP lane runs the bundled Claude Code <bundled version>. Set CLAUDE_CODE_EXECUTABLE in the agent env to a newer Claude Code, or set engine=cli, before retrying.
+> ```
+>
+> To fix it, do one of these and retry:
+>
+> - Add `CLAUDE_CODE_EXECUTABLE` to the agent's `env`, pointing at a newer Claude Code you've installed.
+> - Set `engine` to `cli` so the run uses the Claude CLI on the host instead.
+>
+> Paperclip skips this check when the bundled copy isn't the one that runs: on a remote target, when you set a custom `agentCommand`, or when `CLAUDE_CODE_EXECUTABLE` is already in the agent's `env`.
 
 ---
 

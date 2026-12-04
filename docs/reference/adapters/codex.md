@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Codex Adapter
 seo_description: Run OpenAI's Codex CLI on the Paperclip host as a local coding agent, with persistent session state and a managed CODEX_HOME per agent.
 ---
@@ -80,7 +80,6 @@ Some `codex_local` settings have no Runner equivalent, including a custom `comma
     "instructionsFilePath": "/Users/me/projects/paperclip-workspace/INSTRUCTIONS.md",
     "modelReasoningEffort": "medium",
     "search": false,
-    "dangerouslyBypassApprovalsAndSandbox": true,
     "env": {
       "OPENAI_API_KEY": {
         "type": "secret_ref",
@@ -104,8 +103,6 @@ Paperclip skips the bypass, keeping Codex in its writable workspace sandbox or i
 - Your `extraArgs` pick a sandbox mode or profile yourself, for example `--sandbox`, `--profile`, `--full-auto` or a `sandbox_mode=` config override.
 - Your `extraArgs` set an `approval_policy=` override, or switch network access off with `sandbox_workspace_write.network_access=false`.
 - The execution target denies network access.
-
-The bypass applies to the classic Codex CLI lane (`engine: "cli"`). The ACP engine keeps Codex in its writable workspace sandbox, with network access switched on for each turn.
 
 > **Heads-up:** On the classic CLI engine, earlier versions kept Codex in the workspace sandbox unless you opted in to the bypass. If you relied on that, set `dangerouslyBypassApprovalsAndSandbox` to `false` explicitly.
 
@@ -134,7 +131,7 @@ Run the environment test before you assign real work. On the agent's **Harness /
 - The Codex CLI is installed and executable.
 - The working directory is absolute and usable.
 - Authentication is ready through `OPENAI_API_KEY` or Codex's own login state.
-- The installed Codex CLI is new enough for the selected model. With ChatGPT sign-in, `gpt-6.1-sol` needs Codex `0.159.0` or newer, and `gpt-6-sol` and `gpt-6-luna` need `0.157.0` or newer. The test runs `codex --version` where the agent runs (locally, over SSH or in the sandbox) and reports `codex_cli_version_compatible` or `codex_cli_version_incompatible`. When the CLI is too old, the hello probe is skipped.
+- The installed Codex CLI is new enough for the selected model. With ChatGPT sign-in, `gpt-6.2-sol` and `gpt-6.2-astra` need Codex `0.169.1` or newer, `gpt-6.1-sol` needs `0.159.0` or newer, and `gpt-6-sol` and `gpt-6-luna` need `0.157.0` or newer. The test runs `codex --version` where the agent runs (locally, over SSH or in the sandbox) and reports `codex_cli_version_compatible` or `codex_cli_version_incompatible`. When the CLI is too old, the hello probe is skipped.
 - The hello probe can run `codex exec --json -` with the prompt `Respond with hello.`
 
 If the probe fails, fix the command or auth path before saving the adapter. If the Codex backend rejects the model for your ChatGPT account, the test reports `codex_hello_probe_model_rejected` and names the likely cause: a Codex CLI that's too old, a plan that doesn't include the model or a rollout that hasn't reached your account yet. In a sandbox, the fix for an old CLI is to promote an image that ships the Codex version Paperclip pins. Adding a model to the catalog doesn't update the CLI baked into existing images. When the rejected model is one OpenAI retired from ChatGPT sign-in, the hint says so instead, for example *"OpenAI retired gpt-5.5 from Codex with ChatGPT sign-in on 2026-10-14. Choose gpt-6.1-sol (gpt-6-luna on Free and Go plans), or use an OpenAI API key; API-key sessions are not affected."* The same hint appears when the agent runs on [Paperclip Runner](/reference/adapters/paperclip-runner/).
@@ -203,9 +200,9 @@ On native Codex (Paperclip Runner, `provider: "codex"`), a few behaviors differ:
 
 - **A turn cut off by a restart can resume once.** If a server restart kills a native Codex turn mid-flight, Paperclip makes sure the old process is gone, then resumes the request once in the same conversation and workspace and asks the agent to check unfinished commands or outside actions before carrying on. It doesn't resend the task. The run log records the interrupted turn with `provider_turn_lost_on_restore`. Anything that can't be reconciled stops for a person.
 - **Codex keeps its own base prompt.** Paperclip sends task context as additive `developerInstructions`, so Codex's stock base instructions stay in place. Conversations created before this change keep their saved prompt when resumed. Reset those sessions if you want the stock base instructions back.
-- **A model your ChatGPT account can't use says so.** The task shows **Model unavailable.** Paperclip doesn't retry that request automatically. Choose a supported model or clear the task's model override, then retry.
+- **A model Codex can't use says so.** This works whether Codex signs in with a ChatGPT account or an OpenAI API key. Either way, the task shows **Model unavailable** and names the model the provider rejected. Paperclip doesn't retry that request automatically. Choose a supported model or clear the task's model override, then retry.
 - **A busy model retries on its own.** When the selected model is at capacity, Paperclip shows **Model at capacity** and retries after one minute, then after two.
-- **Local follow-ups start faster.** Under the **Automatic** [Runner lifecycle](/reference/adapters/paperclip-runner/#runner-lifecycle), a native Codex agent on a local target stays warm for 5 minutes after a run, so a follow-up skips the launch and session load. Pick **Turn by turn** in the agent form if you'd rather suspend after each run.
+- **Follow-ups start faster.** Under the **Automatic** [Runner lifecycle](/reference/adapters/paperclip-runner/#runner-lifecycle), a native Codex agent on a local target stays warm for 5 minutes after a run, so a follow-up skips the launch and session load. In a sandbox environment on a provider that supports reusable leases, the agent keeps its sandbox, Runner, and workspace warm between runs too, with or without a managed connection, so a follow-up doesn't upload the whole workspace again. Pick **Turn by turn** in the agent form if you'd rather suspend after each run.
 - **It can make images on an OpenAI API key.** A native Codex agent on a direct OpenAI API-key connection gets a `generate_image` tool that uses that key. Conditions, limits and billing are in [Generate images](/reference/adapters/paperclip-runner/#generate-images).
 
 ---
@@ -240,9 +237,9 @@ The old standalone `acpx_local` adapter is retired, and its capabilities live he
 
 The `model` picker lists known Codex model ids, newest version first and most capable first within each version:
 
-`gpt-6.1-sol` (the default for agents created in the UI or on Paperclip Runner), `gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gpt-5.5`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `o3`, `o4-mini`, `o3-mini` and `codex-mini-latest`.
+`gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.1-sol` (the default for agents created in the UI or on Paperclip Runner), `gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gpt-5.5`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `o3`, `o4-mini`, `o3-mini` and `codex-mini-latest`.
 
-> **Heads-up:** New Codex agents created in the UI or on Paperclip Runner default to `gpt-6.1-sol`. Agents that already have a saved model keep it, and `gpt-5.6-sol` stays in the picker. With ChatGPT sign-in, `gpt-6.1-sol` needs Codex CLI `0.159.0` or newer; see [Check auth and the environment](#check-auth-and-the-environment) for how Paperclip checks this.
+> **Heads-up:** New Codex agents created in the UI or on Paperclip Runner default to `gpt-6.1-sol`. Agents that already have a saved model keep it, and `gpt-5.6-sol` stays in the picker. With ChatGPT sign-in, `gpt-6.1-sol` needs Codex CLI `0.159.0` or newer, and the newer `gpt-6.2-sol` and `gpt-6.2-astra` need `0.169.1` or newer; see [Check auth and the environment](#check-auth-and-the-environment) for how Paperclip checks this.
 
 > **Heads-up:** OpenAI retired `gpt-5.5` (on 2026-10-14) and `gpt-5.4` and `gpt-5.4-mini` (on 2026-08-31) from Codex with ChatGPT sign-in. They stay in the picker because OpenAI API-key sessions still serve them. If you sign in with ChatGPT, switch to the replacement instead:
 >
@@ -252,7 +249,7 @@ The `model` picker lists known Codex model ids, newest version first and most ca
 > | `gpt-5.4` | `gpt-6-sol` |
 > | `gpt-5.4-mini` | `gpt-6-luna` |
 
-Fast mode (`fastMode`) is supported on `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gpt-5.5` and `gpt-5.4`.
+Fast mode (`fastMode`) is supported on `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gpt-5.5` and `gpt-5.4`.
 
 This is a curated list. The picker doesn't fill itself from OpenAI's model catalog, because that catalog also includes image, audio and embedding models Codex can't run. To add models to the dropdown, for example ones served through your own gateway, declare them with [`PAPERCLIP_ADAPTER_MODELS`](/reference/deploy/environment-variables/#adding-models-to-the-model-picker).
 
@@ -264,7 +261,7 @@ On a `codex_local` agent created through the API, leave `model` empty to let Cod
 
 | Model | Effort levels |
 | --- | --- |
-| `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-sol`, `gpt-5.6-sol`, `gpt-5.6-terra` | `low`, `medium`, `high`, `xhigh`, `max`, `ultra` |
+| `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-sol`, `gpt-5.6-sol`, `gpt-5.6-terra` | `low`, `medium`, `high`, `xhigh`, `max`, `ultra` |
 | `gpt-6-luna`, `gpt-5.6-luna` | `low`, `medium`, `high`, `xhigh`, `max` |
 | Other models | `minimal`, `low`, `medium`, `high`, `xhigh` |
 

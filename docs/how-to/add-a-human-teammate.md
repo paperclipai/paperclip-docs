@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1023.0
+paperclip_version: v2026.1202.0
 seo_title: Add a Human Teammate
 seo_description: Bring a co-founder, operator, or read-only viewer into your company as a board member, and pick the access level that matches what they need to do.
 ---
@@ -44,6 +44,8 @@ Use the **Copy link** button next to the URL if you need to copy it again. The l
 ## 3. Share the link
 
 Send the URL however you normally share a secret — a DM, your password manager, a private channel. Whoever accepts an active link joins your company with the role it carries, so treat it like a short-lived password and don't post it anywhere public. Changed your mind about one that's still outstanding? Hit **Revoke** on its row in the **Invite history** table.
+
+Paperclip keeps the secret part of the link out of its own logs. In the server's HTTP request log, the token part of an invite URL is replaced with a placeholder; method and status are still logged. An agent's run log replaces invite tokens the same way, including when an agent creates an invite and shares the link in chat. The person the agent is talking to still gets the full, working link in the reply.
 
 ---
 

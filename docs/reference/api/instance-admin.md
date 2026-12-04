@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Instance Admin API
 seo_description: Instance-scoped endpoints that fit nowhere else: general and experimental settings, on-demand database backups, and the LLM reflection endpoint.
 ---
@@ -30,6 +30,8 @@ The two `GET` routes only need authenticated org access; every `PATCH` requires 
 General settings no longer have a `keyboardShortcuts` field. Keyboard shortcuts are always on for every signed-in user, so there's no instance switch and no personal preference to read or change. The general-settings patch body is strict: sending `keyboardShortcuts` now fails with `400`. The per-user preferences endpoints that briefly held a personal shortcuts switch have been removed too.
 
 The experimental-settings response and patch body include `enableBuiltInAgents` as a boolean. Set it to `true` before using the [Built-in Agents API](./built-in-agents.md); while it is off, those routes return `404 Not Found`.
+
+They also include `enableMcpTasks`, the **Durable app actions (MCP Tasks)** card. It's `false` by default. Set it to `true` to let connected apps that support MCP Tasks run long actions as tasks Paperclip keeps track of. See [Long-running actions](../../connectors/custom-mcp-servers.md#long-running-actions-experimental).
 
 ---
 
@@ -69,6 +71,19 @@ The fields you'll care about most:
 - `observedAt`, `version`, `controllerBootId`, `supportedOutageMs` (five minutes) and `recoveryGraceMs` (seven minutes).
 
 Only [Paperclip Runner](../adapters/paperclip-runner.md) runs on a remote computer, with a saved checkpoint and a live hold from this server, count as recoverable. Everything else, apart from the leftover runs in `retainedBlockedRuns`, counts as blocking. `ready` is `false` whenever any run is blocking, wakeups are pending, a drain is on, or the report was truncated. If it's `false`, drain and let the work finish before you upgrade. The report can go stale as work starts and stops, so read it right before you act.
+
+#### The handoff verdict
+
+The top-level `ready` is strict: any run that can't carry on through the swap holds it at `false`, even one that hasn't done anything yet. When you're replacing the server you usually only need to know whether anything would actually be lost. The report's `handoff` object answers that. The fields above don't depend on it.
+
+- `handoff.ready` — `true` when replacing the server now wouldn't lose any work.
+- `handoff.recoverableRuns` — the same count as `recoverableRuns`.
+- `handoff.blockingRuns` — the runs that would lose work: `blockingRuns` minus the restartable ones.
+- `handoff.pendingWakes` — the same as `pendingWakes`.
+- `handoff.unsavedWakes` — pending wakeups whose queued run hasn't been saved yet. Once a wakeup's queued run is in the database, the new server runs it after it starts; one still held only in memory can disappear with this server.
+- `handoff.version` — `1`.
+
+`handoff.ready` is `false` only when `handoff.blockingRuns` or `handoff.unsavedWakes` is above zero, a drain is on, or the report was truncated. Restartable runs and saved wakeups don't block it.
 
 ---
 
@@ -116,6 +131,18 @@ POST /api/instance/database-backups
 Trigger a manual database backup. Returns a structured result that includes the backup directory, retention policy, and timing. Scheduled backups follow the same code path but are not exposed as a separate route.
 
 Instance-admin only.
+
+---
+
+## Server metrics
+
+```
+GET /api/instance/server-metrics
+```
+
+Check how hard one server process is working. Each server process keeps its own numbers, so you see only the one your request reached. The figures cover a rolling window of roughly a minute, whose exact length is `windowMs`: `statementsPerSecond` for database load, `processCpu` and `mainThreadCpu` for CPU, `eventLoopUtilization` and `eventLoopDelayP99Ms` for the event loop, `agentApiPreHandlerP99Ms` for how long agent API requests wait before their handler runs, and `runEventLatenessP99Ms` for how late run events arrive. It also reports `leaseRenewalsMissed`, counted since the process started, and `dedicatedConnections`, the current use of the server's [dedicated database connections](../deploy/database.md#connection-pool-settings). It also names the process (`processId`, `buildRevision`, `uptimeSec`) and when it was sampled (`sampledAt`). Responses are never cached.
+
+The endpoint is off by default and returns `404` until you set [`PAPERCLIP_SERVER_METRICS=true`](../deploy/environment-variables.md#load-metrics-and-work-signal-logging) and restart. Agents and board users who aren't instance admins get `403`.
 
 ---
 

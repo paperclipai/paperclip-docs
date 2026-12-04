@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Agents API
 seo_description: Create agents, inspect and update configuration, manage lifecycle, rotate keys, sync skills, trigger runs, and register managed and remote agent profiles.
 ---
@@ -37,7 +37,7 @@ The agent payload is a normal JSON object. These are the fields you will see mos
 | `adapterType` | Runtime type such as `process`, `http`, `paperclip_runner`, `claude_local`, `codex_local`, `gemini_local`, `opencode_local`, `pi_local`, `hermes_local`, `cursor`, or `openclaw_gateway`. External adapters can also be registered. |
 | `adapterConfig` | Adapter-specific config. Secret references are allowed inside `env`. |
 | `runtimeConfig` | Runtime settings. `heartbeat.enabled` defaults to `false` when you create an agent. |
-| `budgetMonthlyCents` | Monthly budget in cents. If this is greater than `0` on create, the server creates a matching budget policy automatically. |
+| `budgetMonthlyCents` | Monthly budget in cents. Budgets are board-only: see [Who can set a budget](#who-can-set-a-budget). When a board user creates an agent with a value above `0`, the server creates a matching budget policy automatically, except for a `setupId` draft. |
 | `status` | Lifecycle state. The shared enum includes `active`, `paused`, `idle`, `running`, `error`, `pending_approval`, and `terminated`. While setup, pause, or resume is in progress the agent reports `paused`; while termination or cleanup is in progress it reports `terminated`. Read `lifecycleState` for the precise step. |
 | `lifecycleState` | Read-only. Where the agent is in its hire-to-termination lifecycle: `pending_approval`, `preparing`, `verifying`, `ready`, `pausing`, `paused`, `resuming`, `terminating`, `cleaning_up`, `terminated`, or `rejected`. Only `ready` admits work; work assigned earlier stays queued. See [Lifecycle Steps and Retry](#lifecycle-steps-and-retry). |
 | `lifecycleError` | Read-only. A fixed, credential-free message naming the step that failed and what to fix, or `null`. |
@@ -137,6 +137,14 @@ agent = res.json()
 ```
 <!-- /tabs -->
 
+### Which environment the agent runs in
+
+Sometimes you need to know what kind of computer an agent uses, for example to decide whether a plugin's view applies to it. The agent record carries `defaultEnvironmentId`. When it's `null`, the agent falls back to the instance's default environment, or to the local environment when the instance has no default.
+
+Look the environment up with `GET /api/environments/{environmentId}`, or list them all with `GET /api/companies/{companyId}/environments`. Both are board routes; you need membership in a company or instance admin access, otherwise you get `403` with `Company membership or instance admin access required`.
+
+For a plugin environment (`driver: "plugin"`), the response includes `pluginDriver`, with the environment's `pluginKey` and `driverKey`. It's there even when the rest of the configuration is redacted for you, and it never contains driver settings, environment variables, or credentials. This is how the agent page decides which [environment-specific plugin views](../plugins/sdk.md#adding-a-view-to-an-agents-page) to show.
+
 ---
 
 ## Public Identity
@@ -191,7 +199,7 @@ The response is intentionally narrower than the full issues list endpoint — ea
 
 Use this route in preference to the full company issues list during heartbeat startup. Fall back to `GET /api/companies/{companyId}/issues?assigneeAgentId=...` only when you need the complete issue object.
 
-This route is agent-only.
+This route is agent-only. It follows the same private-task rules as the rest of the API: a private task the agent isn't allowed to read stays out of the list, even when it's assigned to the agent.
 
 <!-- tabs: cURL, JavaScript, Python -->
 
@@ -410,7 +418,7 @@ Important behavior:
 - Duplicate names are deduplicated on create. If the name already maps to an existing company shortname, the server appends a numeric suffix.
 - `runtimeConfig.heartbeat.enabled` defaults to `false` if you omit it.
 - `adapterConfig.env` can contain secret references, but those secrets must belong to the same company.
-- If `budgetMonthlyCents > 0`, the server creates a matching monthly budget policy automatically, except for a `setupId` draft.
+- Sending `budgetMonthlyCents` above `0` is board-only. An agent caller gets `403` with `Board access required`. When a board user sends it, the server creates a matching monthly budget policy, except for a `setupId` draft.
 - An agent denied hiring because it lacks the grant gets `403`. The message adds that no other route overrides the denial, and that a board user can hire the agent directly or turn on hiring for this agent on its permissions page.
 - If you omit `appearance`, the server picks a random character palette for the new agent and saves it, so the agent keeps the same look from then on.
 - For adapters that support an instructions bundle, send the agent's instructions as `instructionsBundle.files` — for example `{"files": {"AGENTS.md": "You are the CTO. You own technical direction."}}`, with an optional `entryFile`. If you leave it out, the server seeds a short default `AGENTS.md`: a one-line role description for `role: "ceo"`, or a one-line generic placeholder for every other role. Keep it short — Paperclip's runtime and installed skills already supply the operating procedures. Don't use `adapterConfig.promptTemplate` or `bootstrapPromptTemplate` for new agents.
@@ -554,10 +562,24 @@ Important behavior:
 - You can include `sourceIssueId` or `sourceIssueIds` to link the hire back to one or more issues.
 - An agent on the `paperclip_runner` adapter can send `"inheritRuntimeFrom": "caller"` to give the new hire the calling agent's runner settings and default environment. The new agent must also use `adapterType: "paperclip_runner"`, and you can't combine this with `adapterConfig`, `runtimeConfig`, or `defaultEnvironmentId` — the server copies the adapter config and default environment from the calling agent. Board users can't use this option; it's rejected with `403 Forbidden`.
 - If the company requires board approval for new agents, this route creates a pending approval record and stores the requested config snapshot.
+- An agent can propose a `budgetMonthlyCents` above `0` only when the company requires board approval for new agents. The budget then takes effect when a board user approves the hire. Without that setting, an agent that sends a budget gets `403` with `Board access required`. A board user's hire that goes live straight away creates the matching monthly budget policy.
 - An agent denied hiring because it lacks the grant gets the same `403` message as on the create route.
 - The route still runs the same config normalization and adapter validation as the direct create route.
 - When obsolete Claude options were ignored, the returned `agent` object carries a `configurationWarnings` array, just like the create route. See [Configuration warnings](#configuration-warnings).
 - To finish an agent saved with `setupId` on the create route, send its ID as `setupAgentId`. The hire completes that same agent instead of creating a new one, and any board-approval requirement applies here. Repeating the call for an agent whose setup is already finished returns the agent and its approval with `idempotent: true`. An unknown ID returns `404` with `Agent setup not found`.
+
+### Who can set a budget
+
+Agent budgets are a board decision. These routes accept a budget only from a board user:
+
+- [Create Agent](#create-agent) with `budgetMonthlyCents` above `0`
+- [Hire Agent](#hire-agent) with `budgetMonthlyCents` above `0`, unless the company requires board approval for new agents (the board approves the proposed budget along with the hire)
+- [Update Agent](#update-agent) when `budgetMonthlyCents` differs from the current value
+- [Configuration rollback](#configuration) to a revision whose `budgetMonthlyCents` differs from the current value
+- [Built-in agent provisioning](built-in-agents.md#provision) with any `budgetMonthlyCents`
+- [Set agent budget](costs.md#set-agent-budget) and the other budget routes
+
+An agent caller gets `403` with `Board access required`. The response also carries `code: "board_access_required"` and a `remediation` telling the agent to hand the step to a person, with a link to the budget page to use. See [Board-only denials](overview.md#board-only-denials).
 
 ---
 
@@ -581,6 +603,7 @@ Important behavior:
 - Terminated agents cannot be resumed through a status patch.
 - Sending `status: "terminated"` is board-only, the same as [`POST /api/agents/{agentId}/terminate`](#pause-resume-terminate-delete). Any other caller gets `403`.
 - Sending `status: "paused"` is board-only, the same as `POST /api/agents/{agentId}/pause`. Sending `status: "idle"` gets the same check as `POST /api/agents/{agentId}/resume`: an agent caller needs a grant to change the target agent's configuration (`agents:configure`). If the agent's reporting chain is invalid, `status: "idle"` returns `409` until the chain is repaired, as resume does.
+- Changing `budgetMonthlyCents` is board-only. An agent caller gets `403` with `Board access required`, and the `remediation` links the agent's budget page. Use [Set agent budget](costs.md#set-agent-budget) for budget changes.
 - Pending approval agents cannot be activated directly through a status patch.
 - Saving a Claude agent on Paperclip Runner with obsolete options drops them and returns a `configurationWarnings` array. See [Configuration warnings](#configuration-warnings).
 - The response includes the agent's configuration fields and a fresh `configurationRevision`, so you can chain another guarded update without re-reading. See [Guard against stale writes](#guard-against-stale-writes-expectedconfigurationrevision).
@@ -608,15 +631,24 @@ The agent's **Advanced** page sends this guard whenever a save changes the agent
 
 Sometimes a saved agent carries settings that Paperclip Runner no longer uses. Rather than refusing the whole save, the server ignores those settings and tells you which ones it dropped.
 
-The create, hire, and update responses add a `configurationWarnings` array only when something was ignored. Each entry looks like this:
+The create, hire, update, and [configuration rollback](#configuration) responses add a `configurationWarnings` array only when there is something to tell you. Each entry looks like this:
 
 | Field | Meaning |
 |---|---|
-| `code` | Always `runner_option_ignored`. |
-| `field` | The ignored `adapterConfig` key, such as `maxTurnsPerRun` or `chrome`. |
-| `message` | A readable explanation you can show to people, ending with "The agent can still run." |
+| `code` | `runner_option_ignored` for a dropped Runner option, or `protected_environment_variable` for an environment variable a plugin environment sets itself (see below). |
+| `field` | For `runner_option_ignored`, the ignored `adapterConfig` key, such as `maxTurnsPerRun` or `chrome`. For `protected_environment_variable`, the variable's path, such as `adapterConfig.env.KEY`. |
+| `message` | A readable explanation you can show to people. For `runner_option_ignored`, it ends with "The agent can still run." |
 
 In the agent's settings, these messages appear in the **Agent saved** toast.
+
+### Environment variables a plugin environment sets itself
+
+Some plugin environments set certain environment variables on their own tasks. The plugin's environment driver lists them as `protectedEnvironmentKeys`. If you put the same variable in an agent's `adapterConfig.env`, the two values compete, so Paperclip checks creates, hires, updates, and configuration rollbacks against the active plugin environments:
+
+- **The agent runs in that environment.** When the agent's environment protects one of the variables, the save is refused with `422` and code `protected_environment_variable`. The agent's environment is its `defaultEnvironmentId`, or the instance's default environment when it has none. The error reads `<KEY> is set by <environment name> on its tasks. Remove it from the environment variables, or choose another environment.` (when several variables match, they're listed together, with "are" and "them"), and `details` lists the `keys` and the `environmentId`. Remove the variable from `env`, or pick a different environment for the agent.
+- **Another active environment sets it.** The save goes through, and the response carries a `configurationWarnings` entry with code `protected_environment_variable` for each such variable. Its `message` names the environments and warns that agents running there may see the platform's value instead of yours.
+
+An update runs this check only when it touches the agent's `adapterType`, `adapterConfig` (a `runtimeSettings` model change counts), or `defaultEnvironmentId`.
 
 ### Change only the connection or default model (`runtimeSettings`)
 
@@ -750,6 +782,55 @@ A few details:
 
 When you toggle `canAssignTasks`, the server ensures the agent has an active `companyMembership` row and writes (or clears) the `tasks:assign` entry in `principalPermissionGrants`. The CEO role and the legacy `canCreateAgents` flag both keep their implicit assignment authority — `canAssignTasks` only adds an explicit grant on top.
 
+## Grant or Revoke One Permission
+
+`PATCH /api/agents/{agentId}/permission-grants`
+
+Adds or removes a single [permission key](#permission-keys) on an agent and leaves its other grants alone. The CLI wraps it as `agent permission:grant` and `agent permission:revoke`.
+
+```json
+{ "permissionKey": "commentary:view", "enabled": true }
+```
+
+| Field | Type | Notes |
+|---|---|---|
+| `permissionKey` | string | One of the permission keys. Unknown keys are rejected. |
+| `enabled` | boolean | `true` writes an unscoped, company-wide grant (replacing any existing scope for that key). `false` deletes the key. |
+
+This is a board route: the caller needs `users:manage_permissions` in the agent's company. The response is `{ agentId, companyId, permissionKey, enabled }`, and the change is logged as `agent.permission_grant_updated`.
+
+| Status | When |
+|---|---|
+| `403` | `Missing permission: users:manage_permissions`. |
+| `409` | Granting to an agent that's pending approval or terminated (`Cannot grant permissions to an unapproved or terminated agent`), or whose membership isn't active (`Agent company membership is not active`). |
+
+## Interaction Permissions
+
+`GET /api/agents/{agentId}/interaction-permissions`
+`PATCH /api/agents/{agentId}/interaction-permissions`
+
+Reads or changes an agent's [interaction permissions](../../administration/roles-and-permissions.md#limiting-how-one-agent-works-with-other-agents): optional switches that stop specific agent-to-agent actions. The eleven keys are `canAssignTasksToAgents`, `canReceiveAssignmentsFromAgents`, `canAssignTasksToHumans`, `canMentionAgents`, `canReceiveMentionsFromAgents`, `canCommentOnOtherTasks`, `canReceiveCommentsFromAgents`, `canEditOtherTasks`, `canReceiveTaskEditsFromAgents`, `canConfigureOtherAgents`, and `canReceiveConfigurationChangesFromAgents`. A missing key means allowed.
+
+Both routes return:
+
+| Field | Meaning |
+|---|---|
+| `agentId`, `companyId` | The agent. |
+| `overrides` | Only the keys someone has set explicitly. |
+| `effective` | All eleven keys resolved to `true` or `false`. This describes this restriction layer only, not the result of every other permission check. |
+
+**Reading** follows the same rule as reading the agent's configuration.
+
+**Changing** takes a non-empty partial map of keys to `true`, `false`, or `null`. `null` removes the override; keys you leave out are kept. Unknown keys and non-boolean values are rejected. Only a board user with `users:manage_permissions` can change these, never an agent: an agent gets the board-access `403`, and a plugin call made on an agent's behalf gets `Only human permission managers can change interaction permissions`, even when it carries board authority. An agent that's still pending approval returns `409`. Each change is logged as `agent.interaction_permissions_updated` with the before and after values.
+
+```json
+{ "canReceiveCommentsFromAgents": false, "canMentionAgents": null }
+```
+
+This route is the only way to change them. Including `interactions` in `PATCH /api/agents/{agentId}/permissions` returns a `400` validation error. Including `permissions.interactions` in `PATCH /api/agents/{agentId}` returns `422` (`Use /api/agents/:id/interaction-permissions to change interaction permissions`). Including it when you create or hire an agent, or sending a different value through another configuration save, returns `403` with code `agent_interaction_permissions_separate_endpoint`. Saves that leave `interactions` out keep the stored settings.
+
+When an agent's action is blocked, it gets a `403` with code `agent_interaction_denied`, a message such as `Agent interaction is disabled by canReceiveCommentsFromAgents. A human permission manager can change this setting.`, and details naming the `operation`, `permission`, `direction` (`incoming` or `outgoing`), `policyAgentId`, `actorAgentId`, `targetAgentId`, and `issueId`.
+
 ## Allowed Projects (Project Access)
 
 Lets an operator see and extend the projects a low-trust agent may work in.
@@ -860,7 +941,7 @@ The `permissionKey` field on a grant is one of:
 | `tasks:assign` | Assign any issue in the company to any active agent or human member. |
 | `tasks:assign_scope` | Assign issues only when the scope matches the grant (see below). Requires a structured scope on the grant. |
 | `tasks:manage_active_checkouts` | Force-release or otherwise manage a checkout owned by another agent. |
-| `environments:manage` | Reserved for managing execution environments. Roles carry it, but the environment routes don't check it yet: they need instance admin access. |
+| `environments:manage` | Reserved for managing execution environments. Roles carry it, but the environment routes don't check it yet. Reading the environment list or one environment needs a board user with company membership or instance admin access; full details and changes need instance admin access. |
 | `users:invite` | Invite new humans to the company. |
 | `users:manage_permissions` | Edit roles and grants for other members. |
 | `joins:approve` | Approve pending join requests. |
@@ -971,6 +1052,14 @@ Important edge cases:
 - You can only delete an agent once termination has fully finished (or its hire was rejected). Otherwise the call returns `409 Conflict` with `Complete termination before deleting the agent`.
 - An agent referenced by cost or finance events, directly or through one of its runs, can't be deleted. The call returns `409 Conflict` with code `agent_cost_history_retained` and `Cost history requires this agent record. Keep the agent terminated instead of permanently deleting it`. Nothing is deleted, and the agent stays terminated.
 - A lifecycle request that doesn't fit the agent's current step (for example resuming an agent that is still terminating) returns `409 Conflict` with a message like `Cannot resume an agent in state terminating`.
+
+### Clear an Agent's Error
+
+`POST /api/agents/{agentId}/clear-error`
+
+Returns an agent in `error` status to `idle` so it takes work again. This is what **Clear error** on the agent's page does. It needs board access, there's no request body, and the response is the updated agent. The change is logged as `agent.error_cleared`.
+
+The call returns `409 Conflict` when the agent isn't in `error` (`Only agents in error status can have their error cleared`), is terminated, or is still pending approval. It also returns `409` when the agent's reporting chain is broken; repair the chain first.
 
 ### Lifecycle Steps and Retry
 
@@ -1204,6 +1293,53 @@ Once a Codex or Claude agent on Paperclip Runner has reported its provider's lim
 | `observedAt` | When this snapshot was reported. |
 
 While the provider's limit is active, a queued automatic run for the agent is cancelled with `errorCode: "provider_limit_wait"` and retried at the reset. See [When a provider usage limit is reached](../../guides/org/agents.md#when-a-provider-usage-limit-is-reached). To compact an agent's context from a task, see [Context Window and Compaction](./issues.md#context-window-and-compaction).
+
+---
+
+## Check for Stranded Assigned Work
+
+`GET /api/companies/{companyId}/assigned-work-invariant`
+
+An open task assigned to an agent is healthy when a live run is queued or running for it (unless the task is blocked with nothing to wait on), when something will start a run without anyone acting, or when it's waiting on someone else, such as an answer to a question or an approval. A task with none of those is stranded. Paperclip looks for stranded tasks in the background and starts them again on its own. This report lets you see how that's going, for example right after you upgrade or redeploy, when the count should drop back to zero.
+
+The route is read-only and board-only; agents can't call it. It looks at open tasks (`todo`, `in_progress`, or `blocked`) assigned to an agent, newest-updated first, and leaves any task you don't have permission to read out of both the counts and the sample.
+
+The response contains:
+
+| Field | Meaning |
+|---|---|
+| `checked` | How many tasks the report classified. It reads at most 2,000. |
+| `openTasks` | How many open, agent-assigned tasks you can read in total. |
+| `truncated`, `violationCountIsLowerBound` | Both `true` when there were more than 2,000 tasks. The counts then cover only the 2,000 newest, so the real number of stranded tasks can be higher, never lower. |
+| `ok` | Healthy tasks, counted by why they're fine: `live_run`, `pending:<intent>` (for example `pending:queued_wake` or `pending:scheduled_retry`), or `waiting:<reason>` (for example `waiting:question` or `waiting:approval`). |
+| `violations` | Stranded tasks, counted by reason (see below). |
+| `violationCount` | The total number of stranded tasks. Aim for `0`. |
+| `heldByRecoveryOwner` | Stranded tasks that are `blocked` under a recovery hold the background check doesn't continue itself. It mostly leaves those to the hold's owner. |
+| `staleBlocked` | Stranded blocked tasks that have been blocked for more than 7 days. They're reported here and not counted in `violationCount`, and Paperclip doesn't restart them on its own. |
+| `settling` | Tasks that changed moments ago: their last run just ended, they were just created and haven't run yet, or a task blocking them just finished. They're checked again shortly. |
+| `sample` | Up to 20 stranded tasks, each with its `identifier`, `status`, and `reason`. |
+| `agentsWithStalledSlots` | Up to 20 agents whose run slots are held by stalled runs, each with `agentName`, `stalledRuns`, and `queuedRuns` (the work waiting behind them). |
+| `automaticWork` | Whether Paperclip is holding back automatic work for the company (see below): `state` (`closed`, `open`, or `half_open`), `pausedSince`, `nextTryAt` (only while `open`), `recentAutomaticRuns`, `failedBeforeStarting`, and a plain-language `summary`. |
+
+The reasons in `violations` and `sample` are:
+
+- `no_pending_path`: no run is active, nothing is scheduled to start one, and no reason to wait applies.
+- `retry_offered`: the task shows a failure that's the system's to fix, with a Retry available.
+- `recovery_block`: the task is `blocked`, and the block came from Paperclip's automatic recovery rather than a person.
+- `unknown_block`: the task is `blocked`, but there's no record of the reason.
+- `blocked_with_live_run`: the task is blocked with no reason to wait, while a run is still active on it.
+- `run_owner_gone`: a run is still marked `running`, but its server has been confirmed gone.
+- `native_run_stalled`: a native run is still marked `running`, but its claim hasn't been renewed for 5 minutes. Until native recovery ends that run, the agent's run slot stays taken.
+- `saved_work_recovery_overdue`: the task can't run until its saved files are recovered, and the recovery queue missed its deadline to start that. The fix is to start the recovery; Paperclip doesn't send the agent a wake for it.
+- `queued_run_stalled`: the task's run is its agent's oldest waiting run, it has waited past the aging limit, and the agent keeps starting other runs ahead of it. Work a person asked for going first doesn't count against a run nobody asked for.
+
+A task whose saved files are due for recovery, while that recovery still has time to start, counts as healthy, under `pending:saved_work_recovery`.
+
+### When automatic work is paused
+
+If most of a company's recent automatic runs fail before the agent even starts, for example while a sandbox provider refuses to create sandboxes, Paperclip stops starting new automatic runs for that company instead of piling up failures. Automatic here means runs nobody asked for: recovery continuations and automatic retries. Work a person asked for, such as a **Retry** click or a reply on a task, isn't held back.
+
+Automatic runs that are already waiting in line stay queued while the pause is on. Paperclip tries one run now and then, lets a few more through once runs start normally again, and then goes back to full speed by itself. Nobody needs to act. `automaticWork.summary` says what's happening, for example *Automatic work is paused for this company since … because 12 of 14 recent automatic runs failed before starting; next try at ….*, *Automatic work is resuming gradually since … because recent runs started normally again.*, or *Automatic work is running normally.*
 
 ---
 
@@ -1445,6 +1581,7 @@ Important notes:
 - `agents:read` doesn't cover changes. Changing or rolling back another agent's configuration needs `agents:configure`; `agents:suggest-changes` with an accepted change covers only instructions and profile fields. An agent can change or roll back its own configuration without a grant, subject to its responsible user's access and the limits on what agents may set; a low-trust agent can't. `POST /api/companies/{companyId}/adapters/{type}/test-environment` needs permission to create agents. Testing a saved agent by passing `agentId` also needs permission to change it.
 - Revisions redact secret-bearing fields before returning them, so reads never expose secrets regardless of who you are.
 - A rollback can fail if the target revision contains redacted secret values.
+- A rollback gets the same [protected environment variable](#environment-variables-a-plugin-environment-sets-itself) check as an update: it's refused with `422` when the revision's `env` sets a variable that the revision's environment (or the instance default, when the revision has none) sets itself, and it returns `configurationWarnings` when another environment sets one.
 
 ---
 
@@ -1541,6 +1678,18 @@ Run synchronization saves only changed or deleted files. If separate runs or a b
 
 Implementation reference: [file store](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/server/src/services/agent-file-store.ts), [managed directory path](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/server/src/services/agent-instructions.ts), and [instruction entry validation](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/server/src/services/agent-instruction-files.ts).
 
+### Instruction history
+
+`GET /api/agents/{agentId}/instructions-bundle/history?path=AGENTS.md&cursor={id}`
+`GET /api/agents/{agentId}/instructions-bundle/revision/{revisionId}?path=AGENTS.md`
+`GET /api/agents/{agentId}/instructions-bundle/diff?from={id}&to={id}&path=AGENTS.md`
+
+Saves of a managed bundle's files show up in its history, whether they came from the board, the API, or an agent's tool. `history` returns `{ revisions, nextCursor }`, newest first, up to 50 at a time; pass `nextCursor` back as `cursor` for the next page. Leave out `path` to use the agent's entry file.
+
+Each entry carries `actorAgentId`, `actorUserId`, `responsibleUserId`, the run (`sourceRunId`), `source`, and `createdAt`. Simply reading a file never makes you its writer.
+
+A history entry's `id` is either a revision from before agent files arrived or a save record. `revision` and `diff` accept either, plus the ID of the current content, which `GET .../instructions-bundle/file` reports as the file's revision. A malformed ID returns `422`, and one that isn't in this file's history returns `404`. A save record doesn't keep its own content, so reading a save whose content has since changed returns `404` with code `INSTRUCTION_REVISION_CONTENT_NOT_RETAINED`. The save itself stays in the history list.
+
 ### Older revision and conflict routes
 
 `GET /api/agents/{agentId}/instructions-bundle/history`
@@ -1550,7 +1699,7 @@ Implementation reference: [file store](https://github.com/paperclipai/paperclip/
 `GET /api/agents/{agentId}/instructions-bundle/candidates`
 `POST /api/agents/{agentId}/instructions-bundle/candidates/{runId}/resolve`
 
-These exist for compatibility with instances that saved instruction revisions before agent files arrived. New saves never add revisions, so `history` only lists entries recorded before the upgrade. `restore` takes `path`, `revisionId`, and `baseRevisionId`. The `candidates` routes list and resolve edits preserved from older instruction-only sessions; `resolve` takes `baseRevisionId` and `content`.
+The first three are the current history routes described in [Instruction history](#instruction-history). The rest exist for compatibility with instances that saved instruction revisions before agent files arrived. `restore` takes `path`, `revisionId`, and `baseRevisionId`. The `candidates` routes list and resolve edits preserved from older instruction-only sessions; `resolve` takes `baseRevisionId` and `content`.
 
 Notes:
 
@@ -1573,13 +1722,13 @@ This is board-only and only works for `claude_local` agents.
 
 ## Claude subscription login (setup-token)
 
-Instead of pasting an `ANTHROPIC_API_KEY`, a company owner can log Claude in with a Claude subscription using a **setup-token** flow. The flow is company-and-environment scoped (it carries no agent id, so you can run it during a hire before any agent exists), and the server derives the owner from the authenticated actor.
+Instead of pasting an `ANTHROPIC_API_KEY`, a company owner can log Claude in with a Claude subscription using a **setup-token** flow. The flow is company-and-environment scoped (on a sandbox environment you don't need an agent, so you can run it during a hire before any agent exists), and the server derives the owner from the authenticated actor. When the environment is a plugin environment that hosts sign-in on an existing agent computer, also send `agentId` to choose that computer; the rules and errors match [adapter device login](./adapters.md#adapter-device-login). The chosen agent doesn't become the token's owner.
 
 | Route | Purpose |
 |---|---|
 | `GET /api/companies/{companyId}/claude-oauth-token-status` | Read whether a stored Claude OAuth token exists for the authenticated owner. Returns only the secret id and latest version — never a token. A missing or foreign value returns the same fixed `404`. |
-| `POST /api/companies/{companyId}/setup-token-login-sessions` | Start a login session. Body: `{ "environmentId": "<uuid>", "adapterType": "claude_local", "overwrite"?: { … } }`. Returns `201`. |
-| `GET /api/companies/{companyId}/setup-token-login-sessions/active` | Rediscover the caller's own active session without a session id — handy after a browser reload with no local state. Returns the panel mode and the one-time prompt, sent with `Cache-Control: no-store, private`. A non-owner, a foreign company, or no active session all return the same fixed `404`. |
+| `POST /api/companies/{companyId}/setup-token-login-sessions` | Start a login session. Body: `{ "environmentId": "<uuid>", "adapterType": "claude_local", "agentId"?: "<uuid>", "overwrite"?: { … } }`. Returns `201`. |
+| `GET /api/companies/{companyId}/setup-token-login-sessions/active` | Rediscover the caller's own active session without a session id — handy after a browser reload with no local state. Returns the panel mode and the one-time prompt (plus `agentId` when the session targets an agent computer), sent with `Cache-Control: no-store, private`. A non-owner, a foreign company, or no active session all return the same fixed `404`. |
 | `GET /api/companies/{companyId}/setup-token-login-sessions/{sessionId}` | Read the session status. |
 | `GET /api/companies/{companyId}/setup-token-login-sessions/{sessionId}/prompt` | Read the one-time login prompt (the authorization URL to open in a browser). |
 | `POST /api/companies/{companyId}/setup-token-login-sessions/{sessionId}/code` | Submit the code the browser hands back. Body: `{ "browserCode": "…" }`. |

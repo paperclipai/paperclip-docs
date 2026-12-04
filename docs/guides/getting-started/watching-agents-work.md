@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Watching Your Agents Work
 seo_description: Turn on the CEO's heartbeat and follow its first execution cycle: read the run transcript, review the strategy, and watch tasks reach the board.
 ---
@@ -112,7 +112,7 @@ The CEO cannot create tasks or assign work until you approve its strategy. This 
 
    Agents post updates as they work — explaining what they're doing, what decisions they made, and what they found. This is your primary window into what's actually happening inside each task.
 
-   You can reply too, using the message box at the bottom ("Message CEO — describe what you want done…"). Your message reaches the agent the task is assigned to, so this is how you give direct feedback or ask questions without waiting for the next scheduled heartbeat. @-mentioning a different agent (e.g. `@CEO`) only adds context — it doesn't start a run. To bring another agent in, assign the task to them or request their review.
+   You can reply too, using the message box at the bottom ("Work with CEO"). Your message reaches the agent the task is assigned to, so this is how you give direct feedback or ask questions without waiting for the next scheduled heartbeat. @-mentioning a different agent (e.g. `@CEO`) only adds context — it doesn't start a run. To bring another agent in, assign the task to them or request their review.
 
 ---
 
@@ -147,6 +147,10 @@ A heartbeat that takes longer than expected is usually caused by one of three th
 Open the agent's **Runs** (under **Audit** in its side menu) and click the failed run. The transcript will show the error message. Common causes are an expired API key, an invalid model name, or a file permission issue in the working directory. If the model provider reported the failure on a Paperclip Runner run, the run shows a [red notice](../../how-to/debug-stuck-heartbeat.md#8-run-fails-with-a-red-provider-notice) with the provider, the reason, and its message.
 
 > **Warning:** An agent in "error" status won't fire new heartbeats until the underlying issue is resolved. Check and fix the error, then open the **⋯** actions menu at the top right of the agent's page and choose **Clear error** to return it to idle.
+
+**A "You completed 5 tasks!" dialog appeared**
+
+On a self-hosted instance, Paperclip asks once whether you'd like to star it on GitHub after a company reaches five done tasks. **Star on GitHub** opens the repository in a new tab; **Not now** closes it. Once a browser has shown it, that browser never shows it again, and it stays hidden while onboarding is unfinished, while another dialog is open, or on a task or chat page. A company that already had five done tasks the first time your browser checked never shows it.
 
 ---
 

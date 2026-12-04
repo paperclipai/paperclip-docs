@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Set Up the GitHub Connector
 seo_description: Step-by-step setup for both GitHub routes — repository tools with a managed identity or a fine-grained token, and the GitHub App for chat from issues.
 ---
@@ -11,7 +11,7 @@ Two separate procedures, because GitHub does two unrelated jobs. Pick the one yo
 - [Set up GitHub as an agent tool](#set-up-github-as-an-agent-tool) — agents read and act on repositories.
 - [Set up chat from GitHub](#set-up-chat-or-a-pr-review-bot-from-github) — people work with an agent from issue and pull-request comments.
 
-Want agents to run on your GitHub Copilot plan instead? That's a separate AI connection under **Connect Copilot** on the same **GitHub** row. See [GitHub Copilot](github-copilot.md).
+Want agents to run on your GitHub Copilot plan instead? That's a separate AI connection on its own **GitHub Copilot** card. See [GitHub Copilot](github-copilot.md).
 
 For what each route governs, and the shell Git and `gh` exception, see [GitHub](github.md). Read the exception before granting an agent a dedicated identity.
 
@@ -44,10 +44,14 @@ For anything that pushes code, a dedicated account is the better answer. Its act
 
 ### 3a. Managed path — authorize and choose repositories in GitHub
 
+Before you sign in, the setup screen explains that Paperclip connects through the **Paperclip for GitHub** app: you sign in to GitHub, then install the app on the account or organization that owns your repositories. An organization owner may need to approve the install.
+
 1. Select **Continue to GitHub** and authorize.
 2. On GitHub's installation screen, select the specific repositories the agent should reach. Avoid **All current and future repositories** unless that is genuinely the intent — Paperclip flags such an installation in the repository row, because it widens on its own as the organization grows.
 
 Back in Paperclip, the identity card shows **Accessible GitHub repositories**. To change the list later use **Add More Repos on GitHub** or **Configure access on GitHub**, then **Refresh access** so Paperclip re-reads the installation.
+
+If you sign in but the app isn't installed on any account you can use, setup says so and, when it has the links, offers **Install Paperclip on GitHub**, **Manage repositories on GitHub**, or both above the **Try again** button. Install the app, choose at least one repository, and try again.
 
 This branch is the only one that produces a durable identity for shell Git and `gh`.
 

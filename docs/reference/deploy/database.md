@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Database Configuration
 seo_description: Paperclip runs PostgreSQL through Drizzle ORM. One schema across every supported mode — what differs is where Postgres runs and how it is reached.
 ---
@@ -112,6 +112,8 @@ The variable has three settings:
 | `false` | Paperclip never prepares statements. Use this behind a pooler that doesn't support them. |
 | `true` | Paperclip also prepares its ordinary queries, including the ones inside transactions. Only use this on a direct connection or a pooler that supports named prepared statements, so check your provider's settings first. Preparing caches statement metadata on the connection, never query results. |
 
+With `true`, a database client stops preparing new statements once it holds 1,000 of them, and never prepares a query whose text is longer than 8,192 characters. If PostgreSQL rejects a statement's prepared copy as missing or outdated, Paperclip stops preparing that statement. Outside a transaction it retries the statement once without preparing it; if the failure hits a transaction's first statement, it restarts the transaction and runs it unprepared. Later in a transaction, the error reaches the caller.
+
 > **Warning:** Use the direct connection for schema changes. Pointing migrations at the pooled endpoint is a common way to get avoidable connection errors.
 
 ---
@@ -126,7 +128,9 @@ Paperclip keeps a pool of open connections to PostgreSQL and reuses them across 
 | `DATABASE_IDLE_TIMEOUT_SECONDS` | `60` | Closes a connection after it has sat idle this long, so a quiet server gives its connections back. `0` keeps idle connections open indefinitely. |
 | `DATABASE_CONNECT_TIMEOUT_SECONDS` | `30` | How long to wait for a new connection before giving up. |
 | `DATABASE_MAX_LIFETIME_SECONDS` | a random 30–60 minutes | Replaces a pooled connection with a fresh one once it's this old. |
-| `DATABASE_APPLICATION_NAME` | `paperclip` | The name Paperclip's connections show in PostgreSQL's `pg_stat_activity` view, so you can tell them apart from other clients. |
+| `DATABASE_APPLICATION_NAME` | `paperclip:<boot id>` (main pool) | The name Paperclip's connections show in PostgreSQL's `pg_stat_activity` view, so you can tell them apart from other clients. See below for what the boot id is. |
+| `DATABASE_DEDICATED_CONNECTION_MAX` | `24` | How many dedicated lock connections (see below) one server process uses at once. Past that, new requests for one wait in line. Work that already holds one, or is inside a database transaction, doesn't wait. |
+| `DATABASE_DEDICATED_CONNECTION_WAIT_MS` | `30000` | How long, in milliseconds, a request waits in that line. After that it gets a dedicated connection anyway, over the limit, so nothing stalls indefinitely. |
 | `DATABASE_PREPARED_STATEMENTS` | unset | Prepared statements. See [Hosted PostgreSQL](#hosted-postgresql). |
 
 Values are checked when the server starts, and a bad one stops startup with an error that names the variable instead of being quietly ignored. The number settings take whole numbers of `1` or more, except `DATABASE_IDLE_TIMEOUT_SECONDS`, which also accepts `0`. `DATABASE_PREPARED_STATEMENTS` takes `true` or `false` (`1` and `0` work too).
@@ -137,17 +141,19 @@ To see Paperclip's connections, run this against your database:
 SELECT * FROM pg_stat_activity WHERE application_name LIKE 'paperclip%';
 ```
 
-If you've set `DATABASE_APPLICATION_NAME`, the main pool uses your name instead, so search for that too. The named helper pools below keep their own names.
+The server's main pool reports `paperclip:` followed by a boot id, a random id each server process picks when it starts. After a restart, or with several server processes, that tells you which process each session belongs to. The second pool you get with `DATABASE_MIGRATION_URL` reports plain `paperclip`. If you've set `DATABASE_APPLICATION_NAME`, both use your name instead, so search for that too. The private pools and dedicated lock connections below keep their own names.
+
+**When runs seem stuck on the database.** Paperclip watches the work of taking in a run's events: receiving them from the Runner, writing them to the database, and recording the identity of the process a run started (its process id and start time). If any of that stays unfinished for 30 seconds, the server logs a warning: *runner event intake stalled; pending run writes, database sessions and lock waits*. It lists up to 20 stalled operations and the 20 runs with the oldest pending work, the pool's size, how many database sessions each application name has in each state (the 40 largest groups), and up to 50 sessions worth a look: ones waiting on a lock or holding one that others wait for, ones idle in a transaction, and ones whose transaction has been open longer than 30 seconds. Their query text is cut to 160 characters, with literal values left out. It also records how far the server's event loop is lagging. Each stalled run is reported once while it stays stalled, and the server logs at most one of these warnings every 30 seconds. When a reported operation finally finishes, an info line, *runner event intake stall cleared*, says how long it was pending. Nothing is checked while no run-intake work is outstanding, and this watch queries `pg_stat_activity` only to build a stall warning.
 
 **Sizing `max_connections`.** Each server process can use more than `DATABASE_POOL_MAX` connections. When you set PostgreSQL's `max_connections`, budget for these per server process, plus your other clients:
 
 - the main pool, up to `DATABASE_POOL_MAX`
 - a second pool of the same size when `DATABASE_MIGRATION_URL` is set
-- up to 2 connections named `paperclip-controller-lease`, used for lease renewals so they never wait behind slow queries
-- up to 3 connections named `paperclip-runner-checkpoint`, which save Paperclip Runner checkpoints
-- up to 2 connections named `paperclip-file-storage`, used while agent files are written to storage
-- a short-lived single connection named `paperclip-workspace-finalization-lock` while a workspace is being finalized
-- one connection under the main pool's name while an installed plugin listens for agent lifecycle events
+- 9 connections in small private pools: lease renewals that keep agent runs alive (`paperclip-controller-lease`, `paperclip-legacy-controller-lease`, `paperclip-controller-instance-lease`), Runner checkpoints (`paperclip-runner-checkpoint`), and file storage (`paperclip-file-storage`)
+- 2 connections that listen for database notifications: one under the main pool's name, and one named `paperclip-deployment-notifications`
+- dedicated lock connections named `paperclip-workspace-finalization-lock`, for work that holds a database lock. `DATABASE_DEDICATED_CONNECTION_MAX` bounds how many are in use. A dedicated connection whose work succeeds goes back to an idle set instead of closing, as long as fewer than 4 are already idle or the idle and in-use count together is within `DATABASE_DEDICATED_CONNECTION_MAX`; otherwise it's closed. Idle ones are subject to the same `DATABASE_IDLE_TIMEOUT_SECONDS` limit as the main pool. Budget 2 × `DATABASE_DEDICATED_CONNECTION_MAX` + 4 of them (52 at the default of 24)
+
+Added up at the defaults, that's 73 connections per server process: 10 main pool, 9 private, 2 listener, and 52 dedicated lock connections. If that doesn't fit your plan's `max_connections`, lower `DATABASE_DEDICATED_CONNECTION_MAX`.
 
 Paperclip closes its pools when the server shuts down, and when startup fails after a pool has opened, so restarts don't leave idle connections behind.
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Coordinator Workspace
 seo_description: The standard Paperclip workspace, built around Chat, Tasks, and Inbox, so a conversation leads straight to assigned tasks and the decisions they raise.
 ---
@@ -43,17 +43,25 @@ Your three main destinations sit together in one group, between the **New task**
 
 - **Chat** opens your conversations with agents. Its badge counts chats with unread agent messages.
 - **Tasks** opens the company task list. Hover the row for a **New task** shortcut.
-- **Inbox** collects everything waiting on your decision. Its badge counts what's open.
+- **Inbox** collects everything waiting on your decision. Its badge counts your open cards in the **Assigned to you** view, the ones meant for you, not everyone's.
 
-Want to hand off work right away? A **New task** button sits at the top, just above **Chat**, and opens the usual new-task form. It stays there when you collapse the sidebar too, as an icon you can hover to see its name.
+Want to hand off work right away? A **New task** button sits at the top, above **Chat**, and opens the usual new-task form.
 
-Looking for something? Click the search icon beside the organization menu, at the very top of the sidebar. It's there when the sidebar is collapsed too, and it opens the same quick search as ⌘K (Ctrl+K), covering tasks, agents, and projects.
+Looking for something? Click the search icon beside the organization menu, at the very top of the sidebar. It opens the same quick search as ⌘K (Ctrl+K), covering tasks, agents, and projects.
 
-Other pages live under **More**: **Search**, **Dashboard**, **Projects**, **Routines**, **Artifacts**, **Agents**, **Skills**, **Connectors**, **Audit**, and **Settings**, plus **Cases** when that experiment is on. Hover any of them and click the pin to add it to the **Pinned** section below **More**. To take one back off, hover it and click its unpin icon.
+Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas & Responsibilities dashboard** experiment is on), **Projects**, **Routines**, **Artifacts**, **Agents**, **Skills**, **Connectors**, **Audit**, and **Settings**, plus **Cases** when that experiment is on. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. To take one back off, hover it and click its unpin icon.
 
 You can pin agents too, from the chat [contact list](agent-chat.md#opening-a-chat) or the **Agents** list. A pinned agent opens straight into your chat with it. Pages and agents share one list, in the order you pinned them, and you can drag a row by its grip to reorder it (or use the keyboard on the grip). Pins are saved in this browser, for your account, and a pinned agent only shows while its company is selected.
 
-Below that, **Recents** mixes the tasks you've opened, your agent conversations, and projects you've visited in this session, newest first. Chats show the agent's avatar and name. Expand a project there to see its most recently updated tasks without leaving the page. The list scrolls on its own, so a long history doesn't crowd the rest of the sidebar. It only appears once it has something to list, and it's hidden while the sidebar is collapsed.
+Below **More**, **Recents** mixes your recent tasks, your agent conversations, and projects you've visited in this session, newest first. Opening a task moves it to the top. Chats show the agent's avatar and name. The list scrolls on its own, so a long history doesn't crowd the rest of the sidebar. It only appears once it has something to list. To tuck the whole list away, click the arrow beside the **Recents** heading.
+
+Recents only lists tasks you've taken part in yourself: ones you created, are assigned, have commented on or changed, or that are waiting on a request to you. Opening a task you haven't been involved in doesn't add it, and neither does work that agents or routines did in your name. A task you archive from your inbox leaves Recents. Done and cancelled tasks stay. A task whose title or status changes is kept up to date without jumping up the list; only what you do yourself moves it.
+
+Each task, subtask included, has its own row. A task with something new for you shows its title in bold with a small unread dot.
+
+To keep something from Recents close at hand, pin it. Hover a task, chat, or project row (or move to it with the keyboard) and click its pin button; the button also shows on the row for the page you're on. Pinned items join your pinned links above **More**, in the same draggable order as pinned pages and agents, and stay there even after they drop out of Recents.
+
+A project link, in Recents or pinned, opens the project's **Tasks** tab. Click the arrow at the right of the project's row to see up to 12 of its most recently updated tasks without leaving the page, each with its status and unread marker.
 
 On a phone, the bottom bar carries **Chat**, **Tasks**, **Inbox**, and **New task**.
 
@@ -130,18 +138,21 @@ If an agent asks for confirmation more than once on a task, even about different
 
 Use the toolbar above the queue to narrow it down:
 
-- **Search** decisions or task IDs.
+- **Search** your cards.
 - Filter by agent (**All agents**) or project (**All projects**).
-- Group the cards by task, agent, or project (**No grouping** by default).
-- Sort by **Newest first** or **Oldest first**.
+- Choose whose cards you see. **Assigned to you** is the default. **No owner yet** shows cards nobody has claimed; after a week without an owner they move to **Company alerts**, which also shows company-wide problems. If you can act in the company, you also get **All assignees** and each person by name.
+- Group the cards **By type** (the default, which splits them into **Decisions** and **Problems**), **By task**, **By agent**, or **By project**, or pick **No grouping**.
+- The **View** menu opens **Archived**, the cards you hid for yourself, and **Decision history**.
 
-When you answer something, it settles into a receipt under **Recent Decisions**, where it stays for a day. When the queue is empty you'll see *"You're caught up."*
+An ownerless request has a **Claim** button, and a card's **Close…** menu (**⋯**) offers whichever of transferring, withdrawing, archiving, or snoozing that card supports. See [Claim, hand off, or withdraw a card](../guides/day-to-day/decisions.md#claim-hand-off-or-withdraw-a-card). On a desktop, when a card points at a document, you can open it beside the queue in a side panel tab.
+
+Once you answer a card, a short receipt replaces it for a moment before it drops off the queue. When someone else handles a card that was meant for you, a note about it shows under **Updates**. When your **Assigned to you** queue is empty, with no updates or stale cards, you'll see *"You're caught up."*
 
 ### Decision history
 
-Click **Decision history** to open every decision you can see, not just the last day's. It opens in the side panel on a desktop, or full-screen on a phone. You can search it, filter by outcome (**Approved**, **Answered**, **Changes requested**, **Decided**, **Cancelled**, **Expired**), agent, or project, group it, and sort it. Each entry links back to the decision in its task. Scroll down and click **Load more decisions** to go further back.
+Choose **Decision history** from the **View** menu to see closed requests, agent decisions, and approvals. It replaces the queue in the main pane, and **Needs You** takes you back. By default it shows **Handled by me or for me**; pick **Everyone** to include other people's decisions too. You can search it, filter by outcome (**Approved**, **Answered**, **Changes requested**, **Decided**, **Withdrawn**, **Expired**, **Closed with task**, **Cancelled**, or **Handled for me**), agent, or project, group it, and sort it. Each entry links back to its task or approval. Scroll down and click **Load more decisions** to go further back.
 
-History only includes decisions on tasks you're allowed to read. The [Attention API](../reference/api/attention.md#read-decision-history) serves the same list.
+History only includes records you're allowed to read. The [Attention API](../reference/api/attention.md#read-decision-history) serves the same list.
 
 ## Caveats
 

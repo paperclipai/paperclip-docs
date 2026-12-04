@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1202.0
 seo_title: Set Up HTTPS for Paperclip
 seo_description: Give Paperclip a trusted HTTPS address with Tailscale or a reverse proxy, and make connection webhooks reachable by external services.
 ---
@@ -69,7 +70,7 @@ Add the separate callback origin to Paperclip's environment and restart:
 PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL=https://paperclip.your-tailnet.ts.net:8443
 ```
 
-This value must be an HTTPS **origin only**: no callback path, query, or fragment. Reopen connection setup and use its regenerated webhook URL or app manifest. Add routes for any other callback paths the connector requires. Keep the server and Tailscale running so the provider can deliver events.
+This value must be an HTTPS **origin only**: no callback path, query, or fragment. Because the instance is private, the callbacks also go through Paperclip's hostname check. Here they use the board's own hostname (the check ignores the `:8443` port), which is already in `PAPERCLIP_ALLOWED_HOSTNAMES`. If your callbacks arrive on a different hostname, add that one too, or the providers get `403` before their events reach Paperclip. Reopen connection setup and use its regenerated webhook URL or app manifest. Add routes for any other callback paths the connector requires. Keep the server and Tailscale running so the provider can deliver events.
 
 Do not publish an entire `local_trusted` instance through Funnel: that mode has no board login. For a public board, use authenticated public deployment as below.
 
@@ -104,6 +105,8 @@ PAPERCLIP_PUBLIC_URL=https://paperclip.example.com
 Complete authentication setup through [Deployment Modes](./deployment-modes.md). If the board and chat webhooks share this public origin, leave `PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL` unset. Existing `PAPERCLIP_AUTH_PUBLIC_BASE_URL` or `BETTER_AUTH_URL` overrides should also match the new address.
 
 NGINX, another reverse proxy, or your hosting provider's load balancer can serve the same role. Configure a trusted certificate, automatic renewal, and proxying to Paperclip.
+
+If you only pass `/api` and the web app through, also pass `/oidc/companies/` through publicly, with no sign-in in front of it, when you connect AWS with a role. Those paths sit outside `/api`, and AWS fetches them to check Paperclip's identity tokens. See [AWS → For developers](../../connectors/aws.md#for-developers).
 
 ## Check the Result
 

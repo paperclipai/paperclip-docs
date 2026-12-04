@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: OpenAI Connector
 seo_description: Give agents OpenAI model access with a Codex subscription sign-in or an API key. Runtime requirements, assignment, a test run, and fixes.
 ---
@@ -14,7 +14,7 @@ Two ways to authenticate: a subscription sign-in through the Codex CLI, or an Op
 
 - Either a plan that covers Codex CLI sign-in, or an OpenAI API key from the [OpenAI dashboard](https://platform.openai.com/api-keys).
 - An agent that runs on Codex: the **Codex** adapter, or **Paperclip Runner** with the **Codex** provider. A standard OpenAI connection is not compatible with a Claude or OpenCode harness. For a compatible Responses endpoint, see [Custom model providers](custom-model-providers.md).
-- For subscription sign-in only: a sign-in environment — either the Paperclip server host, or a sandbox environment that supports interactive sign-in. See [With a subscription](#with-a-subscription).
+- For subscription sign-in only: a sign-in environment — the Paperclip server host, a sandbox environment that supports interactive sign-in, or an agent computer from a plugin environment. See [With a subscription](#with-a-subscription).
 
 ## Choose a sign-in method
 
@@ -40,14 +40,15 @@ Paste the key. Paperclip stores it as a secret and it is not readable afterwards
 
 ### With a subscription
 
-Sign-in runs in a **sign-in environment**, and there are two kinds. Which ones your instance offers is a configuration matter, not a per-connection choice:
+Sign-in runs in a **sign-in environment**, and there are three kinds. Which ones your instance offers is a configuration matter, not a per-connection choice:
 
 | Sign-in environment | What it needs | How you sign in |
 | --- | --- | --- |
 | **The Paperclip server host** | The `codex` CLI and Python 3 on that host (the Docker image includes both), and an active local environment | Paperclip runs the sign-in on the host for you and shows a **Sign in to OpenAI** link and a one-time code in your browser. You don't need a terminal |
 | **A sandbox environment** | A sandbox whose provider supports interactive sign-in, configured by an administrator | Sign-in happens in the environment Paperclip provides; no terminal on the server host is required |
+| **An agent computer** | An environment from a [plugin](../administration/plugins.md) that gives each agent its own computer and supports Codex sign-in, plus a **Paperclip Runner** agent on it whose computer is ready or still being verified | You don't choose a computer. Paperclip picks one for you, prefers a ready one, and skips any computer already hosting another sign-in. If none qualifies, you'll see *"No agent computer is available for sign-in."* See [Connect, configure, and finish](../guides/org/agents.md#connect-configure-and-finish) |
 
-When both are available Paperclip shows a **Sign-in environment** selector. The environment used to sign in may differ from where the agent later runs; picking one here does not change agent routing.
+When more than one is available Paperclip shows a **Sign-in environment** selector. The environment used to sign in may differ from where the agent later runs; picking one here does not change agent routing.
 
 **On the Paperclip server host:**
 
@@ -107,7 +108,18 @@ If you are the responsible person and simply haven't connected your own OpenAI a
 
 ## See which account is connected
 
-Open the saved connection's **Permissions** tab and look under **Connected account**. It shows the **OpenAI account** label Paperclip saved for the credential (or **Not available**), the **Sign-in method** (**ChatGPT subscription** or **API key**), and **Access**: **Company shared**, or **Personal** with the owner's name.
+Open the saved connection's **Permissions** tab and look under **Connected account**:
+
+| Field | What it shows |
+| --- | --- |
+| **OpenAI account** | The label Paperclip saved for the credential, such as your email, or **Not available** |
+| **ChatGPT workspace** | For a ChatGPT subscription, the workspace this connection uses, or **Not available** |
+| **Sign-in method** | **ChatGPT subscription** or **API key** |
+| **Access** | **Company shared**, or **Personal** with the owner's name |
+
+One OpenAI email can belong to both a personal and a business ChatGPT workspace, so **ChatGPT workspace** tells you which one your agents will use. For a connected subscription, Paperclip asks OpenAI for the name of the workspace saved with this connection when you open the page, and shows *"Checking account details…"* meanwhile. It never guesses the workspace from your email or picks a default one. A personal workspace with no name shows **Personal workspace**. API-key connections don't show this field.
+
+If OpenAI can't supply the name, the field reads **Not available** with a message such as *"OpenAI did not return the selected workspace name."* or *"OpenAI did not permit this connection to read the workspace name."* When the check failed for a temporary reason, select **Retry account check**. The connection keeps working either way, and the account details never block the controls below them.
 
 If the page can't load the account at all, it shows the error and a **Retry** button instead of waiting forever on *"Loading AI account…"*.
 

@@ -22,9 +22,16 @@ The agent list is the front door. Open **Agents** in the sidebar and you land on
 
 ### Search and filter
 
-A toolbar at the top of the page holds a **Search agents…** box, the view toggle, and the **New Agent** button. Type in the search box to narrow the list by name, role, or title — it works in both the list and the org chart.
+A toolbar at the top of the page holds a **Search agents…** box, the view toggle, the filter button, and the **New Agent** button. Type in the search box to narrow the list by name, role, or title — it works in both the list and the org chart.
 
-In the list view, a filter button sits above the roster. Click it to open **Filters** and pick a **Harness** — for example only your Codex agents — or **All harnesses** to see everyone again. A small count shows how many agents match. If nothing matches, you'll see *"No agents match these filters."* (or *"No agents match your search and selected status."* in the org chart).
+The filter button sits right beside the view toggle. Click it to open **Filters**, where you can narrow the roster by four things at once:
+
+- **Model**: the agent's default model, or **Harness default** for agents that use their harness's own choice.
+- **Status**: for example only paused agents.
+- **Harness**: for example only your Codex agents.
+- **Connection**: which AI connection the agent uses, such as a named connection or pool, **Local credentials**, **Responsible user's default**, or **Managed externally**.
+
+Each menu starts with an **All** option (**All models**, **All statuses**, and so on). Filters combine with each other and with your search, and the button shows a small badge with how many are active. Click **Clear filters** to reset them without losing your search. Your filters stay in place when you switch between the list and the org chart. In the org chart, nothing moves: every agent keeps its place in the tree, and agents that don't match are dimmed, along with their reporting lines. Dimmed cards still open the agent when you click them. In the list view, the heading above the agent names shows how many agents match, for example **12 agents**. If nothing matches, the list shows *"No agents match these filters."*
 
 There are no status tabs any more. Paused agents stay in the full roster and carry a `paused` status badge, so you can spot them without switching views. Old bookmarks such as `/agents/active` or `/agents/paused` simply open the full roster at `/agents/all`.
 
@@ -49,7 +56,7 @@ Every agent row shows the same pieces of information, just arranged differently 
 - **Name, role, and title** (e.g. "Ada" with "Engineer - Backend Engineer" underneath). A small crown next to the name marks [your primary agent](#your-primary-agent).
 - **Chat button** (list view in the streamlined UI) — a **Chat** button that appears when you hover over the row or tab to it, and opens a chat with this agent. Hover it to see *chat with this agent*.
 - **Live run pill** — a pulsing blue "Live" badge when the agent has a run currently in flight; click it to jump straight into the live transcript
-- **Harness**, **Connection**, and **Default model** columns (list view) — which AI runtime powers the agent, which AI connection it signs in with, and the model it uses when a task doesn't ask for another. **Harness default** means no model is pinned, **Local credentials** means no AI connection is assigned, and **Managed externally** means the adapter handles its own connection.
+- **Harness**, **Default model**, and **Connection** columns (list view) — which AI runtime powers the agent, the model it uses when a task doesn't ask for another, and which AI connection it signs in with. **Harness default** means no model is pinned, **Local credentials** means no AI connection is assigned, and **Managed externally** means the adapter handles its own connection.
 - **Last heartbeat** — a relative time like "4m ago"
 - **Status badge** — the agent's current status, such as `idle`, `running`, or `paused`. In the list view it sits under the **Status** heading, next to the live run pill.
 
@@ -120,6 +127,8 @@ After the dialog, you land on a setup page with your agent's character and name 
 **Environments that give each agent its own computer.** Some environments come from a [plugin](../../administration/plugins.md) that creates a separate computer for every agent. When you pick one, Paperclip saves your choice straight away and starts preparing that agent's computer in the background. You'll see **Preparing your agent computer…** while it works, and the test waits until it's done, because it runs on that computer. If preparation fails, the error appears with a **Retry preparation** button. Switching to a different environment keeps the account you already connected but clears the previous test result, so run the test again. If the switch can't be saved, click **Retry saving environment**. The agent still won't take ordinary work until you finish setup.
 
 If your company requires approval for new agents, the computer isn't created until the hire is approved. The test tells you *"The selected account will be verified on the agent computer after hire approval."* and you can finish setup without it.
+
+**Signing in to Claude or Codex on an agent computer.** If the environment's plugin supports it, you can sign in with your Claude or ChatGPT subscription right on an agent's computer instead of in a temporary sandbox. When you sign in from a saved agent's settings, Paperclip uses that agent's computer. Otherwise, when the sign-in saves an AI connection, there's nothing to choose: Paperclip picks a Paperclip Runner agent on that environment that isn't terminated or awaiting approval, and whose computer is either ready (with the agent not paused) or still being verified. It prefers a ready computer and skips any computer that's already hosting another sign-in. If none is available, you'll see *"No agent computer is available for sign-in."* The computer Paperclip picks only hosts the sign-in. It doesn't change who owns the account or which agents may use it.
 
 **Coming back to an unfinished agent.** If you close setup part-way, the agent stays paused in your list. Its page header shows **Finish setup** as the main button, where **New task** would normally be. Click it to return to setup with your saved choices. An unfinished agent can't be resumed, and API keys can't be created for it, until setup is done.
 
@@ -221,21 +230,21 @@ To see or change who an agent reports to, use the **Reports to:** picker in the 
 
 ### Header actions
 
-On the right of the header, you get an actions menu (`⋯`), a chat button, and one main button.
+On the right of the header, you get an actions menu (`⋯`), a **Chat** button, and one main button, side by side and the same size.
 
-The chat button (*Chat with this agent*) opens a chat with this agent.
+**Chat** (hover it to see *Chat with this agent*) opens a chat with this agent.
 
 The main button is usually **New task**, which opens the new-task dialog with this agent already picked as the assignee. While the agent's setup isn't finished, the main button is **Finish setup** instead. Click it to return to setup with the same saved agent and your earlier choices; once setup finishes, **New task** comes back. If you have unsaved edits on the page, Paperclip asks before leaving.
 
 The actions menu holds everything else:
 
 - **Run now** — wakes the agent for a heartbeat right away and takes you to the new run. Handy for testing an instruction change. While setup is unfinished, **New task** takes this spot.
-- **Pause** / **Resume** — switches the agent between `paused` and `active`. When the agent is in `error`, you see **Clear error** here instead, which returns it to idle. None of these show while setup is unfinished.
+- **Pause** / **Resume** — switches the agent between `paused` and `idle`. A new `todo` task you assign to an agent you've paused stays in `todo` and starts once you resume the agent, instead of being moved to `blocked`. When the agent is in `error`, you see **Clear error** here instead, which returns it to idle. None of these show while setup is unfinished.
 - **Agent history** — every saved change to the agent, with a way to restore an earlier version. See [Agent history](#agent-history).
 - **Duplicate agent** — makes a copy of the agent, including its instruction files, after you confirm.
 - **Copy agent ID** — copies the agent's ID to your clipboard.
 - **Reset sessions** — clears the agent's saved conversation state so its next run starts fresh.
-- **Terminate** — shuts the agent down for good. It acts straight away, with no confirmation step, so be sure before you click it. Only a board user can terminate an agent, and another agent that tries through the API is refused with a link to this page. Built-in agents don't have this item, and pausing one asks you to confirm first.
+- **Terminate** — shuts the agent down for good. It acts straight away, with no confirmation step, so be sure before you click it. Once Paperclip accepts it, you're taken back to the agent list, even while cleanup is still finishing. If you have unsaved edits on the page, Paperclip first asks whether to leave them, and if you say no, the agent isn't terminated. Only a board user can terminate an agent, and another agent that tries through the API is refused with a link to this page. Built-in agents don't have this item, and pausing one asks you to confirm first.
 
 If the agent's reporting chain is broken, **New task** and **Run now** stay disabled until you repair it (see [Banners at the top of the page](#banners-at-the-top-of-the-page)).
 
@@ -320,11 +329,13 @@ The counts look at a limited number of recent items. When the agent is very busy
 Below the tiles, two panels sit side by side:
 
 - **Profile** — the top of the panel shows when the agent was added, for example **Created** and the date. In a company with two or more people, it reads **Created by** with the name of the person who added it and the date, so you know who to ask about it. If that person has since left the company, it reads **Former member**. Agents created by other agents, or before Paperclip started recording creators, show only the date. **Reports to:** shows the agent's manager, linking to its page, with a pencil button (**Change manager**) beside it that opens the manager picker — see [Changing an agent's manager](./org-structure.md#changing-an-agents-manager). If the agent has no manager, the button reads **No manager**; if its saved manager can't be shown, for example because that manager was terminated, it reads **Manager unavailable**. When the agent has reports, **Direct reports:** lists them, each linking to its own page. If there are more than fit on two lines, a **+N more** button (for example **+3 more**) shows the rest, and **Show less** folds them away again.
-- **Skills** — the skills enabled for this agent, with a count such as **3 enabled**, or **No skills enabled.**
+- **Skills** — the skills enabled for this agent, with a count such as **3 enabled**. The **Explore skills** link at the end of the list opens the agent's [Skills](#skills) page, where you can turn more on.
 
 ### Recent tasks
 
 A list of up to five tasks this agent has worked on, most recently updated first. **See all tasks** opens the full task list filtered to this agent. Use it to pick up context before you run the agent or reassign work.
+
+A brand-new agent has no tasks yet, so this section offers a few to get you started under **Start with a suggested task** — for example *Research a topic and summarize the key findings*. Click one to open the new-task dialog with that title filled in and this agent already picked as the assignee.
 
 To see the agent's current or latest run, open **Runs** under **Audit**, or click the **Runs** tile. For spending charts and how costs are worked out, see [Costs & budgets](../day-to-day/costs.md).
 
@@ -370,7 +381,7 @@ With a managed bundle, the folder on this page is the agent's single, current ho
 A few things are worth knowing:
 
 - **Task work stays separate.** The agent's folder lives outside the task's working directory. Deliverables still belong in the task workspace; the agent folder is for the agent's own working material, and it isn't part of the task's Git changes.
-- **There's no revision history.** Paperclip keeps the current files only. If two runs — or a run and your own edit in the browser — change the same file, the last completed synchronization wins, and the overwritten version can't be recovered from Paperclip. Files nobody touched are left alone, and new unrelated files survive. Temporary run copies are removed when the owning session stops; they aren't archives.
+- **There's no revision history.** Paperclip keeps the current files only. If two runs — or a run and your own edit in the browser — change the same file, the last completed synchronization wins, and the overwritten version can't be recovered from Paperclip. Files nobody touched are left alone, and new unrelated files survive. Paperclip does keep a record of each save of the entry file: who wrote it, from which run, and when. The [instruction history API](../../reference/api/agents.md#instruction-history) lists those saves, but a save's content can only be read back while it's still the current version. Temporary run copies are removed when the owning session stops; they aren't archives.
 - **Your edits are protected from stale saves.** If a file changed since you opened it, saving is refused and your unsaved draft is kept, so you can reload and reapply your change.
 - **Regular files persist.** Text and binary files are supported; symlinks and special files are not. The instruction entry must remain valid UTF-8 and no larger than 1 MiB.
 - **Storage has limits.** A folder holds up to 100,000 files and folders, 256 MiB per file, and 2 GiB in total. Going over never pauses the agent or fails its run. Instead, the run shows an **Agent storage warning**, none of that run's folder changes are saved, and the next run starts from the last saved folder. Remove or shrink files and the warning clears. If saving fails for another reason, the run shows **Agent file sync failed for this run**.
@@ -461,13 +472,15 @@ Existing agents keep whatever files they already have — Paperclip doesn't rewr
 
 ### Editing files
 
-The **Files** panel lists the agent's files and folders; the entry file is tagged **entry**, and other files show their size. Click a file to open it on the right. Add a file with the **+** button (**Add agent file**) at the top of the list — type a name such as `TOOLS`, then click **Create**. Paperclip adds `.md` for you, and the name can use letters, numbers, hyphens, and underscores, so you can't create a file inside a folder from here. The new file opens empty and is written when you click **Save changes** in the bar at the bottom. Rename is via delete + create for now.
+The **Files** panel lists the agent's files and folders; the entry file is tagged **ROOT**, and other files show their size. Click a file to open it on the right. To add a file, click the **+** button (**Add agent file**) at the top of the list. A new, empty file called `Untitled.md` opens on the right, with its name ready to edit at the top of the preview — type a name such as `TOOLS` and press Enter. Paperclip adds `.md` for you, and the name can use letters, numbers, hyphens, and underscores, so you can't create a file inside a folder from here. If the name is taken or not allowed, a message under the title tells you (*"A file with this name already exists."* or *"Use letters, numbers, hyphens or underscores."*). The new file is written when you click **Save changes** in the bar at the bottom.
+
+To rename a Markdown file, click its name at the top of the preview and type a new one. Press Escape to put the old name back. The rename is saved with **Save changes**, like any other edit.
 
 A file opens as a read-only preview of its raw text, exactly as the agent sees it. Under the file name, a date reads **Last updated** or **Date created** when Paperclip knows it, and **Date unavailable** when it doesn't. Next to the file name you'll find three icon buttons:
 
 - **Edit** (pencil) — switches the file into a plain text editor. Click the pencil again to go back to the preview.
 - **Copy as markdown** — copies the file's text to your clipboard.
-- **Delete file** (bin) — removes the file after you confirm. It isn't offered for the entry file.
+- **Delete file** (bin) — removes the file after you confirm. For the entry file the bin is greyed out; hover it to see *This file is required*.
 
 The editor handles text files up to 1 MiB. For a binary file, or one too large to edit, the page shows a download link instead.
 
@@ -560,14 +573,13 @@ The **Test your agent** card checks that the runtime and model can respond. Clic
 
 ### Saving changes
 
-Edits are tracked as you make them, on Harness / Runtime, [Identity](#identity), and [Secrets & variables](#secrets-tools-and-channels). A bar stays pinned to the bottom of the page while you scroll:
+Edits are tracked as you make them, on Harness / Runtime, [Identity](#identity), and [Secrets & variables](#secrets-tools-and-channels). As soon as you change something, a save bar appears at the bottom of the screen and stays there while you scroll:
 
-- An **amber dot** with **Unsaved changes** means you've edited something that isn't saved yet.
+- A dot with **Unsaved changes** means you've edited something that isn't saved yet.
 - **Saving changes…** shows while Paperclip saves.
-- A **green dot** with **Changes saved** confirms the save went through.
-- **No unsaved changes** means there's nothing pending.
+- A green dot with **Saved changes** confirms the save went through. It stays for a couple of seconds, then the bar slides away.
 
-The [Identity](#identity) page uses a lighter version: the bar only appears once you've changed something. After a save it reads **Saved changes** for a couple of seconds and then slides away.
+If nothing has changed, there's no bar at all.
 
 **Discard** puts every changed field back the way it was; **Save changes** saves them. Saving a change to the agent's settings (Harness / Runtime, Secrets, or the YAML on Advanced) adds an entry to its [Agent history](#agent-history). Saving instruction files on the Identity page doesn't, and a managed bundle keeps only the current files — see [Agent files persist across tasks](#agent-files-persist-across-tasks).
 
@@ -616,7 +628,7 @@ Open the actions menu (`⋯`) in the header and choose **Agent history**. A dial
 - **Date configured** — when the change was saved.
 - **Restore** — puts the agent back to that version.
 
-When you click **Restore**, Paperclip asks **Restore this version?** and shows the date, who made it, and what it changed. Click **Restore version** to go ahead, or **Cancel**. Anything changed since then is replaced, but the current version stays in Agent history, so you can always undo an undo. If the restore fails, the reason shows inside the confirmation.
+When you click **Restore**, Paperclip asks **Restore this version?** and shows the date, who made it, and what it changed. Click **Restore version** to go ahead, or **Cancel**. The settings that version recorded replace the current ones, except the agent's icon and appearance, which stay as they are, as do permission changes made since then. The current version stays in Agent history, so you can always undo an undo. If the restore fails, the reason shows inside the confirmation.
 
 > **Tip:** Use restore when a change breaks an agent and you don't have time to debug. Pause the agent, restore the last known-good version, resume, and investigate the bad change later.
 
@@ -709,6 +721,8 @@ Every agent can have its own monthly budget, so one busy agent can't run away wi
 
 - **Budget incidents** — when this agent's budget has crossed its warning or hard-stop threshold, an incident card appears at the top. Resolve a hard stop with **Raise budget & resume**, or click **Keep paused**. For a warning, the buttons are **Raise budget** and **Dismiss warning**. If an action fails, the reason appears right under that incident.
 - **The budget card** — what the agent has spent this month against its cap, what's **Remaining**, and a progress bar. Type an amount under **Budget (USD)** and click **Set budget** (or **Update budget** if a cap is already set). Under **Advanced settings** you can choose whether to block new work when usage has no reliable price, and set an amount to **Reserve per run (USD)**.
+
+Budgets are yours to set. Agents can't change their own or anyone else's budget; if one tries, it's told that a board user must do it, with a link to the budget page to use.
 
 The setup flow in the app doesn't set a budget, so new agents start with **No cap configured**. Set one here whenever you like. You can also use the CLI's `budget agent:update` command (see [Cost & budget commands](../../reference/cli/cost.md)) or the [Set agent budget](../../reference/api/costs.md#set-agent-budget) API. To see every budget in the company at once, open the company-wide **Audit** page and its **Budgets** tab.
 
@@ -832,7 +846,7 @@ The status badge on every row and on the agent header reflects one of these valu
 
 Claude and Codex accounts come with usage allowances. When an agent's provider says its allowance has run out, Paperclip holds the agent's new work until the limit resets, so you don't get a string of runs that all fail the same way.
 
-- **The work waits.** Before any workspace or provider work starts, the queued run is cancelled with the code `provider_limit_wait` and a retry of the same wake is scheduled for the reset time. The run's record says when the limit is expected to reset. If the provider didn't report a reset time, Paperclip waits one hour.
+- **The work waits.** Before any workspace or provider work starts, the queued run is cancelled with the code `provider_limit_wait` and a retry of the same wake is scheduled for the reset time, or 24 hours from now if the reset is further away. The run's record says when the limit is expected to reset. If the provider didn't report a reset time, Paperclip waits until one hour after the limit was recorded. Wherever the wait message appears, such as on the task, the run, or its log, the reset reads as a countdown with the exact time in your own time zone, for example *in 44 minutes (Nov 18, 2026, 12:17 PM PST)*. The countdown keeps ticking while the tab is in view.
 - **It tries again at the reset.** A wake that's still limited at its retry waits again.
 - **Some runs still start.** Manual runs, runs that are recovering, chat turns, and agents on a connection pool aren't held, so you can test a fix straight away.
 

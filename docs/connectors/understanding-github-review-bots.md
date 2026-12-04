@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Understanding GitHub PR Review Bots
 seo_description: Learn why installing a review bot, choosing when it runs, and requiring its check before merging are three independent decisions.
 ---
@@ -186,6 +186,37 @@ genuinely needs your input, such as repository access.
 
 See [GitHub's Checks API guide](https://docs.github.com/en/rest/guides/using-the-rest-api-to-interact-with-checks).
 
+### When does the bot's Paperclip task finish?
+
+The score drives the **Paperclip Review** check. It doesn't set the status of
+the bot's Paperclip task. You decide when that task is finished by writing a
+completion rule into the agent's instructions or into **Instructions** on the
+bot's **Settings**. CI or a merge only counts when your rule explicitly asks for
+it.
+
+Say your rule lets a review-only assignment finish at 5/5. The agent marks the
+task done once a complete assessment of the current PR head is rated 5/5 and
+its publication on GitHub is confirmed. Its report includes the publication
+link, the reviewed commit, the score, coverage limits, and whatever check
+evidence is available. If CI results aren't available, it says so rather than
+claiming they passed. An incomplete assessment, a publication that is still
+queued or uncertain, or a newer head on the PR doesn't satisfy the rule. The
+agent also won't publish the same review again just to change the task's status.
+
+A plain discussion reply, such as an answer to a question someone asked the bot,
+finishes the same way. Once the reply is published and nothing else is assigned,
+the task is done. It doesn't need a new assessment or score.
+
+A low score, pending CI, or an unmerged PR doesn't call you into Paperclip on its
+own. The bot's task only waits for a later GitHub event when the assignment
+still needs an authorized reply or a later review, for example when you've told
+it to keep tracking PRs that score below 5. An open PR alone isn't a reason to
+wait. While it waits, it stays out of your **Mine** view. You only hear from the
+bot when it genuinely needs your input, such as repository access.
+
+[Set up a GitHub review bot](github-review-bot-setup.md#7-give-the-storybook-bot-a-concrete-review-instruction)
+includes an example completion rule you can paste.
+
 ## 4. GitHub's repository rules decide whether the check blocks merging
 
 Our example PR now has a red **Paperclip Review** check. We still have one choice
@@ -270,6 +301,33 @@ What happens next depends on the trigger choice we made earlier:
 The agent reviews the new commit, submits a complete 5/5, and Paperclip publishes
 a successful check. The PR has now satisfied **this** merge requirement. Other
 required checks or human approvals may still be outstanding.
+
+What if you push while the agent is still reviewing the previous commit? When
+the bot's agent runs on [Paperclip Runner](../reference/adapters/paperclip-runner.md),
+Paperclip tries to hand the new push, or a new message to the bot, straight to
+the review that's already running, so the agent can pick up the newest head
+without starting over. That only happens when the running review belongs to the
+same task, agent, and conversation, on behalf of the same person and with the
+same trust level. A message with attachments, or one that needs a fresh session,
+waits for its own turn. If the running review can't take the update, the update
+waits, and it starts the next turn instead of an automatic continuation of a
+review that stopped on a blocker. That way the next review is bound to the
+newest commit rather than to the one the stopped review started on.
+
+An automatic review is only allowed to review the commit it was started for. If
+the PR has moved on to a newer commit by the time the agent uses its review
+tools, the review is superseded and the tools refuse it. The refusal names both
+commits, says whether a newer automatic review for the new commit is already
+queued on the task, and tells the agent to stop: *"Stop this review: do not call
+review tools again and do not post the review as an ordinary comment."* When no
+newer review is queued, it adds that an authorized person can request a manual
+review. The refusal is final for that run, so retrying it won't help.
+
+A complete assessment has to cover every changed file in the PR that isn't
+excluded, not only the files that changed since the last review. If the agent
+leaves some out, Paperclip refuses the submission and names up to 20 of the
+missing files, so the agent can review them, or submit an incomplete assessment
+that lists what it couldn't cover.
 
 A repeat review mention can also request a fresh assessment of the same commit.
 The conversation continues in the same Paperclip task, with review history

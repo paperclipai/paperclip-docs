@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Issues: Creating and Tracking Work
 seo_description: Each issue is one unit of work tied to your company goal. Create them yourself or let the CEO do it, then track progress, comment, and close them.
 ---
@@ -70,6 +70,8 @@ Open **Tasks** to see the work across your company. The API calls these records 
 
    Tasks with an agent actively running on them show a live-run indicator. Live updates keep that indicator current so you can see which tasks are being worked on without refreshing.
 
+   A task whose run hasn't started yet doesn't pretend to be working. When every run on it is still waiting in line, the row shows a muted **Waiting** with an hourglass instead. Hover it to see why, for example *Waiting for Ada · 3 slots max · 2 of 7 in line*: the agent is already running as many tasks as its limit allows, and this one is 2nd in line. Counts of live subtasks on a parent row include only runs that have started.
+
 Implementation reference: [Tasks page and live updates](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/ui/src/pages/Issues.tsx).
 
 ---
@@ -101,6 +103,8 @@ Implementation reference: [Tasks page and live updates](https://github.com/paper
    Files you add here are saved in your browser until the task is created, so a reload doesn't lose them. Once you create the task, the saved copies are cleared.
 
 6. **Click Create task**, or press **Enter**. If your instance has **Command/Ctrl+Enter to Submit** turned on, press **⌘+Enter** (**Ctrl+Enter** on Windows and Linux) instead.
+
+   The dialog closes straight away and the task saves in the background, so you can start the next one without waiting. If a save fails, Paperclip reopens the dialog with that task filled back in. If you've already started on another task, you see **A task could not be saved** instead. Open **New task** to find the failed request kept for you, with a button for it that reads **Retry saved task:** and then the task's title.
 
    The task opens after creation. Its **Properties** panel lets you adjust status, parent, project, and the other task fields. Status, reviewers, approvers, and a [task watchdog](#task-watchdogs) aren't set in the new-task dialog — add them from **Properties** once the task exists. A paused assignee can receive the task, but won't start until you resume it.
 
@@ -168,6 +172,8 @@ If the issue is complete and you're satisfied, the done status is terminal — n
 
 You can also close a task yourself by setting it to **Done** or **Cancelled**. If an agent is still running on it through the [Paperclip Runner](../../reference/adapters/paperclip-runner.md), Paperclip stops that run first and only then releases the task, so the agent doesn't keep working on a task that's already closed. If the run can't be confirmed as stopped, the task stays open and you see an error instead.
 
+When you set a task to **Cancelled** and it still has subtasks that aren't done or cancelled (at any depth), Paperclip asks first. The dialog, **Cancel N active subtasks?**, lists them. Choose **Cancel task only** to leave the subtasks as they are, or **Cancel task and subtasks** to cancel them too. Closing the dialog cancels nothing. If some subtasks can't be cancelled, the task is still cancelled and an error names the ones that are left, so you can try them again.
+
 ---
 
 ## Issue Status Reference
@@ -184,7 +190,7 @@ The issue is ready to start. An agent has been assigned and is waiting to check 
 An agent has checked out the issue and is actively working on it. Only one agent can hold an issue in this state at a time — if another agent tries to take it simultaneously, it will be rejected until the first agent releases it. On a task assigned to an agent, this label appears only while a run for the task is queued or running. Once the run has stopped, the task shows what it's waiting on instead: **Blocked**, **In Review**, **Monitoring**, or **Todo**. Its stored status stays `in_progress`.
 
 **Monitoring**
-A display-only label for an **In Progress** task that's waiting on a scheduled [monitor](#the-issue-detail-sidebar) check. You see it, with a blue clock icon, when the task is assigned to an agent, has a scheduled monitor, and nothing is running or queued on it right now (no active run, no recovery in progress, and no review or response pending). Monitoring appears in status icons, list groups, its own board column, status filters, and search filters. The task's stored status is still `in_progress`, and the label never gives the agent permission to run. As soon as a check starts, the task shows as **In Progress** again. A monitor waiting on provider usage limits doesn't show as Monitoring. You can't drag a card into the Monitoring board column; it only reflects what the monitor is doing.
+A display-only label for an **In Progress** task that's waiting on a scheduled [monitor](#the-issue-detail-sidebar) check. You see it, with a blue clock icon, when the task is assigned to an agent, has a scheduled monitor, and nothing is running or queued on it right now (no active run, no recovery in progress, and no review or response pending). Monitoring appears in status icons, list groups, its own board column, status filters, and search filters. The task's stored status is still `in_progress`, and the label never gives the agent permission to run. As soon as a check starts, the task shows as **In Progress** again. A monitor waiting on provider usage limits doesn't show as Monitoring. You can't drag a card into the Monitoring board column; it only reflects what the monitor is doing. A task (other than a chat with an agent) that recovery is holding, because a failed run's work can't safely be replayed, shows as **Blocked** instead of Monitoring, even while its monitor check is due. Until someone resolves the hold, Paperclip skips the due check, and the task stays on **Blocked** with its recovery controls for a person to use.
 
 **In Review**
 The agent has completed the work and moved the issue to review. It's waiting for sign-off before being closed.
@@ -194,6 +200,8 @@ The issue is complete. Sending new work to an agent can reopen it; the completed
 
 **Blocked**
 The agent can't move forward. Something is preventing progress. Read the comment thread — the agent will have explained the blocker. Intervention is usually required: provide missing information, make a decision, reassign, or break the issue into smaller steps.
+
+When a recovery hold keeps a task in Blocked, for example because a failed run's work can't safely be replayed, the agent can't move it out of Blocked by itself until the hold is released. It can still cancel the task, or mark it done unless a review or approval step would send it to review instead, and it's told what has to happen first. You can still change the status.
 
 **Cancelled**
 The issue is no longer needed and won't be completed. This is also a terminal state.
@@ -304,7 +312,7 @@ The fields are grouped into sections, in this order. Some rows only appear when 
 - **Status** — the lifecycle status (see reference above). Click it to open a picker. On a task assigned to an agent, **In Progress** appears only while a run for the task is queued or running. Once the run has stopped, the task shows what it's actually waiting on: **Blocked** for a recovery action, **In Review** for a pending review or response, **Monitoring** for a scheduled check, or **Todo** for remaining work. This only changes what you see, and the task's stored status stays `in_progress`. A task assigned to a person keeps the status it has.
 - **Assignee** — an agent or a user. The arrow button next to a resolved agent opens that agent's profile. Assigning to an agent triggers a wake-on-assignment heartbeat by default.
 - **Model** — appears when the assigned agent's adapter offers model options, so you can pick one for this task.
-- **Usage limit** — how much of the assigned agent's provider allowance is used, once a Codex or Claude agent on Paperclip Runner has reported it. The row shows the fullest current window, such as `5h 78% · resets 15:40`. It turns amber above 80% and red when a window is used up. **Limited until 15:40** means the provider is refusing work, and `using credits` means a used-up window has fallen back to account credits. Click the row for every window and a **View agent** link. You only see this row if you can manage agents. See [When a provider usage limit is reached](../org/agents.md#when-a-provider-usage-limit-is-reached) for what happens to the agent's work.
+- **Usage limit** — how much of the assigned agent's provider allowance is used, once a Codex or Claude agent on Paperclip Runner has reported it. The row shows the fullest current window, with a live countdown to its reset and the exact time in your own time zone, such as `5h 78% · resets in 44 minutes (Nov 18, 2026, 12:17 PM PST)`. It turns amber above 80% and red when a window is used up. **Limited · resets in …** means the provider is refusing work, and `using credits` means a used-up window has fallen back to account credits. Click the row for every window and a **View agent** link. You only see this row if you can manage agents. See [When a provider usage limit is reached](../org/agents.md#when-a-provider-usage-limit-is-reached) for what happens to the agent's work.
 - **Project** — the project this task belongs to. The arrow button deep-links to the project page.
 - **Labels** — free-form company-scoped labels with a colour. You can create a new label straight from the picker by typing a name and choosing a colour.
 
@@ -354,7 +362,7 @@ On the default chat-style task page, you can read the task's plan and outputs be
 - **Properties** — the task fields above.
 - **Plan** — the task's plan document and accepted-plan history.
 - **Artifacts** — work products, attachments, and the plan document in one list, newest first, below a **Documents** section for general documents.
-- **Tasks** — ancestors from the root down to the immediate parent, then subtasks and tasks created from this work, grouped by project.
+- **Tasks** — ancestors from the root down to the immediate parent, then subtasks and tasks created from this work, grouped by project. Each task appears once: a subtask that was also created from this work isn't repeated in its project group, and a project group whose tasks all appear above is left out.
 
 A skill or a text attachment can open a named tab of its own. Tabs remember what you opened, so you can return to a document without losing the thread. Clicking a **Skill created** card opens the live company skill — see [Skills your agents create during a task](../org/skills.md#skills-your-agents-create-during-a-task).
 
@@ -458,6 +466,8 @@ Paperclip looks for these links across the surfaces you already use:
 - References contributed by **plugins**.
 
 Each place a link appears is recorded as a source, so a pill knows it was mentioned in, say, the description and twice in comments. When the same object is referenced more than once, the pill shows a small `×N` count, and hovering it tells you where those mentions came from.
+
+A pull request link written into task Markdown gets a preview card as well. Hover it for a moment, or tab to it, and a small card shows the pull request's title, author, and status, including **Merge conflicts** when it can't merge cleanly. Paperclip looks it up when you hover or focus the link, and quietly in the background once the page has loaded, uses your own GitHub connection when you have one, and keeps the result for you. If GitHub can't be reached, the card keeps the last status Paperclip saved; with nothing saved, it shows only the `owner/repo#number` label and the pull request's address. See [Chat-Style Tasks](../../experimental/task-chat.md#bubbles) for the full card.
 
 ### What the pill tells you
 
@@ -572,7 +582,7 @@ The Activity tab does not accept input — it is read-only. Use Chat for anythin
 
 ## Private tasks and sharing
 
-A private task is visible only to the people and agents who have access to it. Everyone else in the company can't open it, search for it, or read its comments, documents, or run history. Where a private task shows up as a parent or blocker of something you can see, it appears as a locked reference without its title.
+A private task is visible only to the people and agents who have access to it. Where a private task shows up as a parent or blocker of something you can see, it appears as a locked reference without its title. The breadcrumb at the top of a task shows its parent task's title as a link; when you can't open the parent, that crumb reads **Private** with a lock and no link.
 
 ### Who can see a private task
 
@@ -590,6 +600,8 @@ If no one else has access, the dialog reads *Only you can see this task.*
 ### Sharing a task
 
 In the share dialog, choose a person or agent and click **Add**. Sharing gives them this task and all its subtasks, including comments, documents, and run history. It doesn't open the parent or sibling tasks. Those need their own access.
+
+An agent that can see a private task can also work on it when the task sits in your **My private tasks** project. Access to the task is enough as long as that project has no project workspace set up. The agent doesn't get access to the project or your other private tasks.
 
 When you share with a shared agent, the dialog warns you. Content from this task may stay in that agent's memory and workspace and come up in later runs for other people. Share it only if that's acceptable.
 
@@ -634,7 +646,7 @@ Because agents can now write more widely, Paperclip makes each write easy to acc
 
 - **Attribution on comments.** When an agent comments on an issue it isn't the assignee of, its comment carries an attribution chip naming the **responsible user** the agent acted for. So a comment posted by an agent on behalf of a colleague reads as exactly that, rather than looking like the agent acted on its own.
 - **Field-level receipts.** When an agent changes a field, the change is recorded with the value **before**, the value **after**, and why the write was permitted. You'll find these receipts in the [Activity tab](#the-activity-tab), alongside the other status and property transitions.
-- **Actionable denials.** When a write is refused, the message doesn't stop at an opaque "not allowed". It names the boundary that fired, tells you **who can act instead**, and points at the sanctioned path forward — for example, creating a child issue whose assignee can carry the request. So a blocked agent (or the person reading over its shoulder) knows the next move, not just that the door was closed.
+- **Actionable denials.** When a write is refused, the message doesn't stop at an opaque "not allowed". It says which rule blocked the write, tells you **who can act instead**, and suggests what to do next — for example, asking the board to widen the agent's visibility. So a blocked agent (or the person reading over its shoulder) knows the next move, not just that the door was closed.
 
 ### Keeping one run from cascading across issues
 
@@ -679,19 +691,37 @@ While your response is waiting, the agent can't hand the task back to you for re
 
 An empty composer shows **Stop** while the task is running and you can manage task controls. Click it to create a manual pause; on a parent task it applies to descendants too. Typing a message or adding an attachment switches the button back to Send. Stop waits for affected runs to stop, and an unconfirmed stop reports an inline error.
 
+### Tasks waiting in an agent's line
+
+Each agent runs only so many tasks at once. Other work waits in that agent's line, and a task in line says so instead of looking busy. Its header shows **Waiting** rather than a live badge, and the conversation reads, for example, *Waiting for Ada · 3 slots max · 2 of 7 in line · Configure*. Paperclip works out places in line for at most 8 busy agents each time it reads your tasks, so when tasks are waiting on more busy agents than that, some of them don't show their place. There's no spinner or ticking timer, because nothing is running yet. **Configure** opens the agent's **Advanced** settings, where you can raise how many runs it takes at once.
+
+Other waits are named too. A task created by a [routine](../projects-workflow/routines.md) that runs one task at a time reads *Waiting for PAP-5656 to finish* while an earlier task of the same routine is still open with its run. When that earlier task is private, it reads *Waiting for another task in this routine to finish*. If a turn has been queued for more than 30 seconds and Paperclip can't name a reason, it reads **Waiting to start** instead of **Working**. Each wait is named once, in the turn's header.
+
+To take a waiting task out of line, press **Stop**, which shows as soon as the task has a run, even one that hasn't started. The waiting run is cancelled and nothing new starts for it. An **In Progress** task goes back to **Todo** when it's still assigned to that agent and has no other live run. The task's activity records the change.
+
+Work people asked for goes first. When an agent's line is long, a run you asked for, such as a **Retry**, starts ahead of Paperclip's own recovery work, and a run that has waited a long time gets its turn. The same goes for any run on a task a person created, or on a subtask under it (up to 32 levels down), including the parent's turn once its subtasks are done. Those runs go ahead of other agent work, so a task tree a person started isn't left waiting behind newer agent work. Paperclip's own recovery runs on those tasks don't get this head start.
+
 While paused, the composer says **Task is paused.** or **Subtree is paused.**, preserves your draft, and offers **Resume task** or **Resume subtree**. Resume releases the hold; waking agents is optional. Work the pause stopped or turned away, including a retry that came due while paused, starts again by itself, at most once, even if you don't wake agents, as long as that run is still the task's latest and the same agent can still take the task. A task that still has an execution blocker isn't restarted, and the blocker stays visible. If an interrupted run has uncertain outcomes, a resume that also tries to wake it is refused and the pause remains. Inspect the stopped run and follow its recovery instructions before continuing. See [Stop, pause, and resume](../../experimental/task-chat.md#stop-pause-and-resume) for the complete flow. A paused agent or company is a different hold, and a message you send during one isn't lost. See [Messages sent during a pause](../../how-to/debug-stuck-heartbeat.md#22-messages-sent-during-a-pause).
 
 If a run stops for a reason Paperclip can repair itself, the task shows one short status line instead of a stack of warnings: *Trying again in …* while an automatic retry is lined up, or *Couldn’t finish this attempt. Your message is saved.* once it has stopped retrying. **Retry** asks Paperclip to try the task again with your saved messages. If the provider rejected the selected model, choose a supported model or clear the task override, then retry. A rejection as the session opens stops straight away with **Model unavailable** (`native_provider_model_rejected`), because retrying would fail the same way. A provider sign-in request needs your authentication step before the run can continue. See [When a run needs attention](../../experimental/task-chat.md#when-a-run-needs-attention).
 
 When the model provider reports the failure on a [Paperclip Runner](../../reference/adapters/paperclip-runner.md) run, you get a red notice instead, unless a **Retry** is still waiting on cleanup or checks. Its title gives the provider and the reason, such as **Claude: Rate limit reached**. It shows the provider's message and whether the run *Failed before work started* or *Failed during work*, plus the HTTP status, provider code, and request ID when they're available. While an automatic retry is lined up, it adds *Paperclip will retry automatically.* When the task can be retried, the notice has its own **Retry** button. Separately, when a run fails during startup and the provider reported a rate limit or usage limit, Paperclip waits that out before its next attempt. The run's page shows the same provider, reason, message, and details, but the notice there has no retry line or **Retry** button of its own. If a failed run still has a retry pending and no accepted result, that page also offers **Stop**. See [Debug a stuck heartbeat](../../how-to/debug-stuck-heartbeat.md#8-run-fails-with-a-red-provider-notice).
 
+If a setup command configured for the task's workspace fails before the agent starts, the line names it instead, for example *Couldn’t set up the task workspace. The project's workspace provision command "bash ./scripts/provision-worktree.sh" failed with exit code 127: …* It shows the command as configured, its exit code, and the last part of its output, and ends with *Fix the command in the project’s workspace settings, then retry.* While an automatic retry is lined up, the line shows just the command's failure (for example *The project's workspace provision command "…" failed with exit code 127: …*) followed by the *Trying again in …* countdown. See [Couldn’t set up the task workspace](../../reference/adapters/troubleshooting.md#couldnt-set-up-the-task-workspace).
+
 If another run holds a workspace this task shares, or has ended but is still saving it, the strip above the composer and the **Workspace** row show **Waiting for workspace**, and the task starts by itself when the workspace is free. You don't need to retry. See [Debug a stuck heartbeat](../../how-to/debug-stuck-heartbeat.md#11-task-says-waiting-for-workspace).
 
-The red *Couldn’t finish this attempt* line is only for real failures. A wait for a shared resource, such as a busy AI connection or a remote Runner update, doesn't show it or offer **Retry**. Neither does a task that's waiting on unfinished dependencies, which keeps showing its dependency state. A task that's automatically resuming after a restart shows *Trying again in …*, and saved-work recovery names its step, such as *Saving files from the previous attempt*. **Retry** stays away during the automatic resume and while a recovery step is actually running, so they can't compete.
+The red *Couldn’t finish this attempt* line is only for real failures. A wait for a shared resource, such as a busy AI connection, a remote Runner update, or a sandbox provider that's down, doesn't show it or offer **Retry**. While the sandbox provider is down, the task reads *Waiting for "…" to come back. Paperclip continues this task automatically when it does.* for up to 30 minutes before **Retry** appears. See [Task can't reach its sandbox provider or remote Runner](../../how-to/debug-stuck-heartbeat.md#19-task-cant-reach-its-sandbox-provider-or-remote-runner). A task that's waiting on unfinished dependencies doesn't show the red line either; it keeps showing its dependency state. A task that's automatically resuming after a restart shows *Trying again in …*, and saved-work recovery names its step, such as *Saving files from the previous attempt*. **Retry** stays away during the automatic resume and while a recovery step is actually running, so they can't compete.
 
-When you do click **Retry**, Paperclip saves the request first. If something still has to finish, the status line says what, for example *Retry is waiting for the previous environment to stop. Your message is saved.* The Retry then starts by itself. When it's waiting on tasks this one is blocked by, the line lists them, so you can open a blocked one and retry it there. See [Retry says it's waiting](../../how-to/debug-stuck-heartbeat.md#15-retry-says-its-waiting) for every message and which ones need you.
+When you do click **Retry**, Paperclip saves the request first. If something still has to finish, the status line says what, for example *Retry is waiting for the previous environment to stop. Your message is saved.* The Retry then starts by itself. Whenever a Retry doesn't start work, the line says why rather than looking like it worked. When it's waiting on tasks this one is blocked by, the line lists them, so you can open a blocked one and retry it there. See [Retry says it's waiting](../../how-to/debug-stuck-heartbeat.md#15-retry-says-its-waiting) for every message and which ones need you.
 
 Retry keeps the agent's work when it can. If the task has its own local workspace that nothing else is using, the new attempt continues there with the uncommitted files and task branch intact. When Paperclip has to start a fresh attempt instead, the old folder stays as it was and, when that folder is the task's own, the agent is told its path, its branch if known, and up to 50 changed files. On a remote task, the newest verified saved files are attached under `.paperclip-recovered/` for the agent to read.
+
+Paperclip checks a **Retry** before it answers you. If it can't start for a reason another click won't change, the status line gives that reason instead of looking as though Retry worked. If you clicked **Move it forward now** (see below) and the task had already moved on, you see *The task already moved on, so nothing new was started. It now shows its current state.*
+
+When Paperclip is continuing a task by itself, for example in a fresh run from saved work after a provider error or a server swap, the task keeps showing as working, however long that takes, and offers no **Retry**. A second run would compete with the one already lined up. If that next run has waited 15 minutes, the line reads *Waiting for the agent to finish other work. Paperclip continues this task by itself.* with a **Move it forward now** button. Clicking it moves the waiting run ahead of automatic work in the agent's line. It never starts a second run. **Retry** comes back as soon as Paperclip hands the task to you.
+
+That includes a run that had started its work and then hit a setup failure, such as a sandbox that couldn't be resumed because of a timeout or a provider outage. Once Paperclip has saved that run's files, it continues the task in a fresh run instead of leaving it on **Retry**. This doesn't cover a run that failed before any work started, or one that failed for a reason only a person can fix. Those follow their usual retries, and then offer **Retry**.
 
 **Interrupt** on a queued message is a hand-off, not a failure. The stopped turn appears once, the task keeps showing as working, and your message goes next. If the hand-off still hasn't started after five minutes, you get one **Retry**. Clicking **Send** on a queued message while the previous run hasn't started yet is accepted too. You'll see *Messages are still queued. They will send when the task is ready.*, and the message goes as soon as that run stops.
 
@@ -703,7 +733,7 @@ Sometimes an issue's run finishes without choosing a next step, or an assigned i
 
 Recovery preserves the original assignee and only retries it when that's safe. It **doesn't take over or reassign the stranded work by itself** — once retries are exhausted or a takeover would be unsafe, the recovery action is **owned by the board** so a person decides the next step.
 
-That includes runs that keep getting cut off — for example by several server restarts in a row. Once an interrupted or failed run has used up its automatic retries and nothing else is working the issue, Paperclip moves the issue to `blocked` with a notice explaining why (for a stalled `in_progress` or `todo` issue it's usually titled **No live execution path**), so it lands in front of you instead of sitting silently with no run.
+That includes runs that keep getting cut off — for example by several server restarts in a row. Each task gets at most six automatic continuations an hour, so a lasting outage can't loop. Once an interrupted or failed run has used up its automatic retries and nothing else is working the issue, Paperclip moves the issue to `blocked` with a notice explaining why, so it lands in front of you instead of sitting silently with no run.
 
 A recovery action carries:
 
@@ -713,9 +743,13 @@ A recovery action carries:
 - A **wake policy** that decides when the owner is nudged again.
 - A **resolution outcome** when the action is closed.
 
+If the assigned agent can't run and isn't still being set up, Paperclip stops a task that isn't in review instead of retrying it and says so plainly, for example *Ada can't run right now, so Paperclip stopped this task instead of retrying it. It is still assigned to them. To continue, resume or fix the agent, or assign the task to someone else.* An agent you paused yourself is the exception: Paperclip doesn't stop its **Todo** or **In Progress** tasks that haven't had a run yet, or whose last run your pause stopped, because that would fight your pause. They carry on when you resume the agent. An agent paused for another reason, such as its budget, still gets the notice.
+
+When most of a company's automatic runs fail before the agent starts, for example while a sandbox provider is down, Paperclip pauses its own automatic work for that company instead of piling up failures. Work you ask for isn't held back. Automatic work picks up again by itself once runs start normally. See [When automatic work is paused](../../reference/api/agents.md#when-automatic-work-is-paused).
+
 You'll see recovery indicators surface in four places: on rows in the **Issues** list, on the issue **detail surface**, on **active run** panels in the Chat tab, and inside **blocker notices** on issues that escalated.
 
-When Paperclip itself owns the repair, task rows in the Issues list and the inbox stay quiet: they don't show a recovery label at all, so the list stays easy to scan. Open the task to see how the repair is going and to click **Retry** once retrying has stopped. Automatic repair keeps trying only a limited number of times, and a **Retry** click then starts a new round of attempts, so you don't have to clear old recovery records first. Saved files work differently, in two ways. When a run's files couldn't be copied back, the recovery action moves to the board once the attempts run out. **Retry** stays hidden while the recovery panel has its own control, which is while Paperclip is checking the files' source or has verified it and the files aren't recovered yet. Use the controls in [Recovering saved files](#recovering-saved-files) for that. If the source can't be verified, **Retry** stays available. When a **Retry** you already clicked is waiting for Paperclip to save the agent's files and those attempts run out, the task instead says *Saving the agent's files failed after automatic retries. Retry to try again; the agent will not repeat its work.* The task page can still hide **Retry** here while that recovery panel has its own control, so use **Recover saved files** in that case. Otherwise, **Retry** starts a new round of saving, not a new turn for the agent.
+When Paperclip itself owns the repair, task rows in the Issues list and the inbox stay quiet: they don't show a recovery label at all, so the list stays easy to scan. Open the task to see how the repair is going and to click **Retry** once retrying has stopped. Automatic repair keeps trying only a limited number of times, and a **Retry** click then starts a new round of attempts, so you don't have to clear old recovery records first. Saved files work differently, in two ways. When a run's files couldn't be copied back, the recovery action moves to the board once the attempts run out. **Retry** stays hidden while the recovery panel has its own control, which is while Paperclip is checking the files' source or has verified it and the files aren't recovered yet. Use the controls in [Recovering saved files](#recovering-saved-files) for that. If the source can't be verified, **Retry** stays available, though when the files are lost for good Paperclip often continues the task on its own (see [Recovering saved files](#recovering-saved-files)). When a **Retry** you already clicked is waiting for Paperclip to save the agent's files and those attempts run out, the task instead says *Saving the agent's files failed. Retry to try again; the agent will not repeat its work.* The task page can still hide **Retry** here while that recovery panel has its own control, so use **Recover saved files** in that case. Otherwise, **Retry** starts a new round of saving, not a new turn for the agent.
 
 Remote workspace failures name what went wrong on the failed run: which restore step stopped (`remote_workspace_restore_failed`), or why saving the workspace failed after the agent finished. See [Saved workspace can't be restored](../../how-to/debug-stuck-heartbeat.md#12-saved-workspace-cant-be-restored) and [Run fails after the agent finished](../../how-to/debug-stuck-heartbeat.md#13-run-fails-after-the-agent-finished).
 
@@ -733,6 +767,8 @@ To move things along, click **Recover saved files**. Paperclip checks that the e
 The task stays on hold until the server has recorded verified copies of the files. If you lose your connection, click **Check file recovery status**. Trying again reuses the same request, so it can't start a second recovery. If a confirmed attempt failed and another one can help, you'll see **Try file recovery again**. When an attempt has failed or can't be retried, the task also says *File recovery has not finished. The saved files remain protected and are not applied.*
 
 Sometimes Paperclip can't verify where the saved files came from, for example when a sandbox dates from an older release. The task then says why, such as *Paperclip can’t confirm that this run alone used the sandbox that holds the saved files.* or *Paperclip can’t verify the saved files’ recorded source*, followed by a code, and adds *Paperclip does not apply files it can’t verify.* **Recover saved files** doesn't appear in that case. Use **Retry** instead, which starts a new round of recovery.
+
+Often you won't need to. When file recovery has run out of attempts because the files' source can never be verified or read, for example because the sandbox that held them no longer exists, the only way forward is a fresh workspace. If the run stopped for a reason on Paperclip's side, rather than something only you can sort out (such as a pause, a budget stop, or a missing credential), Paperclip doesn't wait for your **Retry**: it continues the task in a fresh workspace on its own. This covers runs that stopped in the last 24 hours.
 
 You need board access to this task to request recovery. Company members with the viewer role can't, and they see *A board member with task access can request file recovery.* You can do the same thing from the failed run's page: click **Inspect recovery** and the recovery controls appear with the run's recorded failure.
 

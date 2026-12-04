@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Projects: Grouping Related Work
 seo_description: Projects bind work to a repository, a working directory, and a budget envelope. Tour the tasks, workspaces, configuration, and budget tabs.
 ---
@@ -41,7 +41,13 @@ Archived projects are filtered out of this list. You can still reach them by fol
 
 To find a project quickly, type in the **Search projects…** box. It matches words in each project's name and description; if nothing matches, you'll see *"No projects match your search."* There are no other filters, but you can change the order. Click **Sort: Name** and choose **Name**, **Updated**, **Created**, or **Target date**. Click the active option again to flip between ascending and descending.
 
-The **Create project** button opens the **Create project** dialog. Give the project a name and, if you want, pick source repositories or connect GitHub. Paperclip assigns a random color and starts the project in `planned` status. The Configuration tab is where you come back later to change repository bindings, environment variables, and execution workspace behaviour — the create dialog only covers the minimum a project needs to exist.
+The **Create project** button opens the **Create project** dialog. Give the project a name and, if you want, pick source repositories or connect GitHub. Paperclip assigns a random color and starts the project in `planned` status.
+
+Every project also gets a home for its working files. Paperclip picks it from your own default environment: an agent creating a project uses its default environment, and a person uses their primary agent's default. Without one, it falls back to the instance default, then to running locally. Instance-wide rules still win: forced Kubernetes execution picks the Kubernetes environment, and managed-sandbox-only mode swaps running locally for the managed sandbox. The project keeps the storage that environment uses. It doesn't keep the environment itself, so the project doesn't decide where a task runs.
+
+Sometimes you have two or more places a project's files could live, for example when one environment keeps code in a storage plugin and another uses Paperclip's own storage. Then the dialog shows an **Available in** dropdown. Each choice lists every environment that can share the project's files, and the note under it reads *"These environments can share this project's working files. The storage choice stays with the project."* It starts on the choice that holds your default environment. When there's only one option, there's no dropdown: Paperclip uses that option for you. If you have several options and your default environment can't hold project files, the dialog says *"The default environment cannot use project workspace storage. Select an available environment or repair the default environment configuration."* Choose one of the options to carry on, or fix the default first.
+
+The Configuration tab is where you come back later to change repository bindings, environment variables, and execution workspace behaviour — the create dialog only covers the minimum a project needs to exist.
 
 If the company has no projects yet, the list is replaced with a large illustration, the message *No projects yet.*, and its own **Create project** button.
 
@@ -199,6 +205,12 @@ Each project can define environment variables that are injected into agent runs 
 - Secret-valued variables are stored via the secrets store and rendered masked.
 - Project variables extend the environment an agent sees when it runs inside this project; they don't change anything at the company level.
 
+### Project storage
+
+When this project is on a storage plugin, or a storage plugin is available to your company, the Configuration tab shows an **Available in** row. It lists the environments that can use this project's storage, so you can see which agents' environments can work on it. The note under it names the storage, for example *"Core / local workspace storage was chosen when this project was created and does not change."* There's nothing to pick here: storage is the one placement choice a project owns, and it's settled when you create the project. If no environment can use it right now, the row reads **No available environments**. If the project's storage plugin has been removed or turned off, it shows **Storage plugin unavailable**.
+
+Where a task runs isn't a project setting (see [Environments](../../experimental/environments.md)).
+
 ### Execution workspace configuration
 
 When isolated workspaces are enabled, the Configuration tab shows an **Execution Workspaces** section with the per-project knobs:
@@ -209,7 +221,6 @@ When isolated workspaces are enabled, the Configuration tab shows an **Execution
 
 Click **Show advanced checkout settings** for the rest:
 
-- **Environment** — saves an environment choice on the project, and the task's workspace card shows it (only shown when environments are enabled and more than one is available). It doesn't pick where runs go: a run uses the agent's override, then the instance default. See [Environments](../../experimental/environments.md).
 - **Base ref** — the git ref (branch, tag, or commit) new isolated workspaces branch from.
 - **Branch template** — the naming convention Paperclip uses for new branches (for example, a template that includes the task identifier).
 - **Worktree parent dir** — where Paperclip places new git worktrees on disk.

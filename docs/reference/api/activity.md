@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Activity API
 seo_description: Paperclip's audit trail: what changed, who changed it, which object, and when. Two reads of the same underlying log, for auditing and for debugging.
 ---
@@ -337,6 +337,8 @@ You can pass either:
 
 The route resolves the identifier before loading activity, so this is the best endpoint when you are investigating one task and want the full history in order.
 
+Each row carries `actorName` next to `actorType` and `actorId`, so you can say who made a change, such as an agent's name or `Board`, without looking the ID up yourself. The company feed above includes it too.
+
 <!-- tabs: cURL, JavaScript, Python -->
 
 <!-- tab: cURL -->
@@ -411,6 +413,12 @@ The response includes run metadata such as:
 - `usageJson`
 - `resultJson`
 - `logBytes`
+- `failureCause`
+- `retriedBy`
+
+`failureCause` names why a run with a generic failure code (`adapter_failed` or `setup_failed`) failed, as one short code of up to 80 characters: for example a provider HTTP status such as `provider_http_429` or a provider category such as `provider_authentication`, a database or network code such as `40001` or `ECONNRESET`, an error class name, the adapter's error family, `signal_SIGKILL`, `exit_code_2`, `process_cancellation_failed`, `adapter_reported_error`, or `unknown_error`. It's a single token made only of letters, digits, and `_`, `.`, `:`, or `-`, so there's no room for an error message in it. Older runs that never stored a cause come back as `null`. See [Adapter errors](../adapters/troubleshooting.md#adapter-failed-with-a-code) for how the board shows it.
+
+`retriedBy` says who started a retry run. It's `{ "kind": "person", "personName": ..., "summary": ... }` when someone pressed **Retry**, or `{ "kind": "automatic", "summary": ... }` when Paperclip's own recovery retried the failed run. `summary` is a ready-made sentence, such as *Paperclip retried the failed run automatically; no person pressed Retry.* It's `null` for a run that isn't a retry, and for a retry Paperclip can't attribute either way. `invocationSource` alone can't tell a person's Retry from an automatic one, so use `retriedBy` for that.
 
 ## Issues for a run
 
@@ -437,6 +445,7 @@ Each activity row stores:
 | `companyId` | Which company the event belongs to |
 | `actorType` | `agent`, `user`, `system`, or `plugin` |
 | `actorId` | Text label or ID for the actor |
+| `actorName` | The actor's name for people to read, returned by the company feed and issue activity: the agent's or member's name, `Board` for the local board, or a plain fallback such as `A board member`, `An agent`, `A plugin`, or `Paperclip` when there's no name to show. |
 | `action` | Event name |
 | `entityType` | What was changed |
 | `entityId` | Which entity changed |

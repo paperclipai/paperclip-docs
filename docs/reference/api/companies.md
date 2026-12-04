@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Companies API
 seo_description: Companies are the tenant boundary every agent, project, issue, and cost event belongs to. Endpoints for managing them, and how scoping is enforced.
 ---
@@ -27,6 +27,8 @@ The company API returns a compact company object with the fields you will use mo
 | `budgetMonthlyCents` | Company budget ceiling in cents |
 | `spentMonthlyCents` | Current month spend in cents |
 | `requireBoardApprovalForNewAgents` | Whether hires need board approval |
+| `defaultDecisionOwnerUserId` | Person who gets inbox cards nobody else owns, or `null`. See [Decision owners](attention.md#decision-owners) |
+| `budgetOwnerUserId` | Person who also gets budget hard stops, or `null`. See [Decision owners](attention.md#decision-owners) |
 | `logoAssetId` | Stored logo asset id, or `null` |
 | `logoUrl` | Derived content URL for the stored logo, or `null` |
 | `createdAt` | Creation timestamp |
@@ -62,7 +64,7 @@ Returns one company object if the caller has access to that company.
 GET /api/companies/{companyId}/artifacts
 ```
 
-Returns a company-wide projection of the outputs agents produced while working. It flattens three sources — agent-authored issue documents, direct issue attachments, and `artifact` work products — into one card-ready list, so callers do not have to stitch per-issue endpoints together. Company access is checked before the projection runs.
+Returns a company-wide projection of the outputs agents produced while working. It flattens three sources — agent-authored issue documents, direct issue attachments, and `artifact` work products — into one card-ready list, so callers do not have to stitch per-issue endpoints together. Company access is checked before the projection runs, and the list only includes artifacts from tasks you can read. Outputs on a private task you haven't been given access to are left out, and so are tasks you can't read when results are grouped by task or parent task.
 
 ### Query parameters
 
@@ -215,7 +217,7 @@ PATCH /api/companies/{companyId}
 }
 ```
 
-Board callers can update the full company record here. CEO agents can also call this route, but only with branding fields. If you only want to change branding, the dedicated `/branding` route below is the clearer option.
+Board callers can update the full company record here. CEO agents can also call this route, but only with branding fields. Board users can also set `defaultDecisionOwnerUserId` and `budgetOwnerUserId` here; each must be an active member of the company, and `null` clears it (see [Decision owners](attention.md#decision-owners)). If you only want to change branding, the dedicated `/branding` route below is the clearer option.
 
 Important branding caveat:
 
@@ -394,6 +396,81 @@ Board-only route for reviewing feedback activity across a company. Query filters
 - `includePayload`
 
 Use this when you want to inspect the feedback loop, not normal company activity.
+
+---
+
+## Link preview
+
+```
+GET /api/companies/{companyId}/link-preview?url={url}
+```
+
+Returns the status card the app shows when you hover a GitHub pull request link in task Markdown (see [Chat-Style Tasks](../../experimental/task-chat.md#bubbles)). This route is board-only, and it checks your company access first.
+
+`url` is required and can be at most 2048 characters; otherwise the call fails with `400` and `A link URL is required`. Only GitHub pull request links are recognized: `https://github.com/{owner}/{repo}/pull/{number}`, also on `www.github.com` and with a trailing path such as `/files`. Anything else returns `"preview": null`.
+
+```json
+{
+  "preview": {
+    "target": {
+      "provider": "github",
+      "kind": "pull_request",
+      "canonicalUrl": "https://github.com/acme/app/pull/42",
+      "label": "acme/app#42"
+    },
+    "title": "Add billing export",
+    "state": "open",
+    "author": "octocat",
+    "updatedAt": "2026-11-10T09:30:00Z"
+  },
+  "maxAgeMs": 60000
+}
+```
+
+- `state` is `open`, `draft`, `merged`, `closed`, `conflicts`, or `unknown`.
+- `preview` is `null` when the link isn't supported, or when GitHub can't be read with the credential available and no status was saved for that link before. If one was, a failed lookup returns that last known `preview` instead. A failed lookup is still a normal `200` response.
+- `maxAgeMs` is how many more milliseconds the result counts as current, at most an hour. The server saves each result per company, per user, and per pull request. Once it's out of date, the saved status is still kept, so it can show straight away, until a newer lookup replaces it or it's cleaned out. Cleanup happens whenever Paperclip saves a status for you in that company: it removes your saved statuses that went out of date more than 30 days earlier, and any past your 1,000 most recently checked links there.
+- GitHub is read with the caller's own managed GitHub connection when one is configured, never the task assignee's. If that connection is configured but can't supply access, the lookup fails as above (`null`, or the last saved `preview`); it doesn't fall back to other credentials. When no managed GitHub connection is installed for the whole company, the server tries a company secret named `GITHUB_TOKEN`, `GH_TOKEN`, or `PAPERCLIP_GITHUB_TOKEN`, then the server's `GITHUB_TOKEN` or `GH_TOKEN`, and finally no token.
+
+Each person can make 600 lookups a minute per company on each server process. Past that, the call fails with `429`, `Link preview rate limit exceeded`, and a `Retry-After` header saying how many seconds to wait. Once `url` passes its check, the response carries `X-RateLimit-Limit` and `X-RateLimit-Remaining`, and `Cache-Control: private, no-store`.
+
+### Saved link statuses
+
+```
+GET /api/companies/{companyId}/link-previews/cached?url={url}&url={url}
+```
+
+Returns the statuses Paperclip already saved for you, without contacting GitHub. The app uses it to fill in pull request icons when a page loads. Like the single lookup, it's board-only and checks your company access first.
+
+Repeat `url` for each link, up to 50, each at most 2048 characters. No `url` at all, more than 50, or a link longer than that fails with `400` and `A bounded list of link URLs is required`. This route isn't rate limited.
+
+```json
+{
+  "results": {
+    "https://github.com/acme/app/pull/42": {
+      "preview": {
+        "target": {
+          "provider": "github",
+          "kind": "pull_request",
+          "canonicalUrl": "https://github.com/acme/app/pull/42",
+          "label": "acme/app#42"
+        },
+        "title": "Add billing export",
+        "state": "merged",
+        "author": "octocat",
+        "updatedAt": "2026-11-10T09:30:00Z"
+      },
+      "maxAgeMs": 0
+    }
+  }
+}
+```
+
+- `results` is keyed by each link's canonical URL, so links to the same pull request, such as its `/files` page, share one entry.
+- A link with no saved status, or one that isn't a GitHub pull request, is left out.
+- A saved status that's out of date still comes back, with `maxAgeMs` set to `0`. Call the single lookup above to refresh it.
+- A saved lookup that failed, with no earlier status to keep, comes back with `"preview": null`.
+- The response is sent with `Cache-Control: private, no-store`.
 
 ---
 

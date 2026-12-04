@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Storage Configuration
 seo_description: Where uploads, run logs, skill packages, agent files, and remote task workspaces are stored, and what S3 needs so a replacement server picks them up.
 ---
@@ -54,6 +54,8 @@ pnpm paperclipai configure --section storage
 ```
 
 Use this when the instance may run on more than one machine or when local disk would not be durable enough.
+
+**Storage outages and rotating keys make work wait instead of failing.** If the store has a short blip, Paperclip resends small uploads and resumes a download that broke partway. A longer outage, or the store rejecting credentials that expired or were rotated, ends that attempt, but the task usually waits instead of failing: Paperclip retries the task about once a minute, up to 10 times, and after a rejection it fetches fresh credentials from its credential source. A plain access-denied error isn't retried, so check the bucket permissions if you see one. For what the task shows while it waits, see [Run stops because file storage was unavailable](../../how-to/debug-stuck-heartbeat.md#23-run-stops-because-file-storage-was-unavailable).
 
 ---
 
@@ -125,6 +127,8 @@ A run's log (what the agent printed while it worked) and any raw provider traces
   ```
 
   Because the log is written to storage as the run goes, it survives losing the web server's disk. Output is shown in the live log once it's stored.
+
+  A run that failed before it wrote any log has no log to show. Reading it through `GET /api/heartbeat-runs/{runId}/log` answers `404` with `Run log not found`, the same as on `local_disk`, rather than a server error. A real storage failure still answers `500`.
 - **`local_disk`** — logs and traces stay as files on the server, as before.
 
 After you upgrade an S3 instance, Paperclip moves older run logs and traces that were kept on local disk into the bucket in the background. It checks each one before switching over. If an item can't be moved yet, it stays where it is and Paperclip tries again later, starting at five minutes and backing off to every 30 minutes. Keep the original files in place until the server logs `Run evidence migration complete`.
@@ -139,17 +143,18 @@ A few things to plan for:
 
 ### Remote task workspaces
 
-When a task runs on [Paperclip Runner](../adapters/paperclip-runner.md) in a cloud sandbox, its working files can live in that sandbox instead of on your web server. Paperclip saves encrypted copies of the workspace to S3 when it's prepared and when each run finishes. A replacement server picks up where the old one left off, and if the sandbox goes away, a new one is restored from the last saved copy. That copy includes Git history you haven't pushed yet.
+When a task runs on [Paperclip Runner](../adapters/paperclip-runner.md) in a cloud sandbox, or in an SSH environment, its working files can live on that sandbox or SSH computer instead of on your web server. Paperclip saves encrypted copies of the workspace to S3 when it's prepared and when each run finishes. A replacement server picks up where the old one left off, and if the sandbox goes away, a new one is restored from the last saved copy. That copy includes Git history you haven't pushed yet.
 
-**It's on by default, but only kicks in when your instance can support it.** A new sandbox task uses remote workspace storage when all of these are true:
+**It's on by default, but only kicks in when your instance can support it.** A new task uses remote workspace storage when all of these are true:
 
+- The task runs on Paperclip Runner in a sandbox environment, or in an SSH environment with Paperclip Runner, Claude Code, Codex, Cursor, Gemini, Grok, Kimi, OpenCode, or Pi.
 - The database is an external PostgreSQL server, set through `DATABASE_URL` or your config file. The embedded database doesn't qualify.
 - Storage is `s3`. `local_disk` doesn't qualify.
 - The encryption key is stable: `PAPERCLIP_SECRETS_MASTER_KEY`, or a master key file that exists on disk (`PAPERCLIP_SECRETS_MASTER_KEY_FILE` or the instance's key file) and that you keep when you replace a server. Every replacement server needs the same key.
 - The task starts from an empty folder, or from a project Git repository that has a remote URL and no local folder. Any other repositories in that project need remote URLs and no local folder too.
 - The project the task's workspace comes from doesn't use a workspace storage plugin.
 
-If any of these is missing, new tasks keep using a folder on the web server, as before. Existing workspaces, local SSH and plugin environments, configured local folders, and older adapters are never converted automatically.
+If any of these is missing, new tasks keep using a folder on the web server, as before. Existing workspaces, plugin environments, configured local folders, and any other adapter and environment combination (such as Claude Code in a sandbox) are never converted automatically.
 
 **Give the bucket the right permissions.** Paperclip needs to put, read, and delete objects. To expire old saved copies, it also needs `s3:ListBucketVersions` on the bucket and `s3:DeleteObjectVersion` on the snapshot prefix, so S3-compatible providers must support listing object versions. Test these with your deployment credentials before you rely on it. A denied permission or an object lock doesn't lose data; Paperclip simply keeps retrying the cleanup.
 
@@ -157,6 +162,7 @@ What's protected, and what isn't:
 
 - **Saved copies are.** Older copies are kept for seven days after they're replaced, unless a run or restore still needs them.
 - **Edits since the last save aren't.** They only exist in the live sandbox. If it's lost, those changes go with it. There's no periodic backup in between.
+- **Links that leave the workspace aren't.** A saved copy keeps a symbolic link only when it points somewhere inside the workspace. A link with an absolute target, or one that leads out of the workspace, is left out while the rest of the workspace still saves, so that link is missing after a restore.
 - **Disaster recovery needs all three pieces.** A database backup holds the record of each saved copy, not the files or the key. To restore, you need the database, the bucket, and the original master key.
 
 **Closing a remote workspace** needs a clean saved copy and no agent writing to it. Closing frees the sandbox and keeps the saved copy, so reopening the task restores from it. Custom cleanup or teardown commands, and manual workspace commands, jobs, and services, are refused for remote workspaces. Run that work through an agent task instead.

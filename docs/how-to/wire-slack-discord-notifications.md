@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1005.0
+paperclip_version: v2026.1202.0
 seo_title: Wire Slack or Discord Notifications
 seo_description: Pipe approvals, blocked high-priority issues, and budget breaches into a channel so the board sees decisions without anyone watching the UI.
 ---
@@ -241,7 +241,7 @@ curl -X POST "$PAPERCLIP_API_URL/api/routines/<routine-id>/run" \
   -d '{ "source": "manual" }'
 ```
 
-Check the resulting issue from the routine detail page's **Runs** tab. The first run will post one message per currently-pending approval and currently-blocked high-priority issue, then write its cursor. The next minute's tick should be a no-op.
+Check the resulting task under **History** on the routine's page. The first run will post one message per currently-pending approval and currently-blocked high-priority issue, then write its cursor. The next minute's tick should be a no-op.
 
 ---
 

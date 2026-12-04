@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Plugins: Extending Paperclip
 seo_description: Add dashboard widgets, file browsers, and custom tooling. Covers the Plugin Manager, installing, self-installing plugins, enabling, and handling upgrades.
 ---
@@ -49,6 +49,7 @@ The summary is usually enough to know what to do:
 - **"Cannot find module ..."** or **"Failed to load manifest"** — the package is malformed or its build output is missing. Reinstall it, or rebuild it if you're developing locally.
 - **"Worker exited with code 1"** — the worker crashed on startup. The full error has the stack trace. Most common causes: missing configuration (go fill in the settings form), a secret that hasn't been provided, or an external service the plugin depends on being unreachable.
 - **"Health check failed: ..."** — the worker started but a health check didn't pass. The message names which check failed; fix the underlying issue, then click the power button to re-enable the plugin.
+- **"Activation timed out after 4 retries: ..."** — the worker didn't answer in time while the plugin was starting. Paperclip already tried again after 5, 15, 45, and 120 seconds, and the plugin stays `ready` during those retries. When a run needs a sandbox provider from this plugin, Paperclip tries to start it again, at most once a minute. Any other startup failure reads **"Activation failed: ..."** and goes straight to `error`.
 
 An errored plugin stays installed — you don't need to uninstall and reinstall to try again. Once you've addressed the cause, clicking **Enable** puts it through the `error → ready` transition and Paperclip tries to start the worker again.
 
@@ -173,33 +174,40 @@ This matters for plugins that integrate with billed services. Disabling stops th
 
 Some plugins are a required part of an agent's setup — they prepare something the agent can't work without (a sandbox, say) and clean it up when the agent is terminated. Paperclip remembers which of these plugins each agent needs from the moment the agent is first set up.
 
-A plugin whose non-sandbox environment has to prepare something for each agent is only required for agents on that environment: the agent's default environment, or the instance default if it has none. Any other plugin that takes part in agent setup, such as a sandbox provider that does, is required for every agent. If an agent later moves onto one, the plugin is added the next time the agent is prepared or resumed. A `ready` agent has to be paused first, so you'll see *"This environment needs setup for the agent. Pause the agent, change its environment, and then resume it."* An agent that moves away keeps the plugin until it's terminated. Saving an environment or the instance default can stop the same way, with *"Agents that use this environment need setup first. Pause those agents, save this change, and then resume them."*
+A plugin whose non-sandbox environment has to prepare something for each agent is only required for agents on that environment: the agent's default environment, or the instance default if it has none. Any other plugin that takes part in agent setup, such as a sandbox provider that does, is required for every agent. If an agent later moves onto one, the plugin is added the next time the agent is prepared or resumed. You don't need to pause a `ready` agent yourself: saving the new environment pauses it automatically, then resumes it with the plugin added so the plugin can prepare it, and checks the saved setup before it picks up work again. Permission to change the agent's configuration is enough for this; you don't need separate permission to pause it. If a manual pause, budget stop or company pause is added before the automatic resume, the agent stays paused until that hold is lifted. An agent that moves away keeps the plugin until it's terminated. Saving an environment or the instance default isn't handled automatically: if it would give the plugin to `ready` or `verifying` agents that haven't been prepared, the save fails with *"Agents that use this environment need setup first. Pause those agents, save this change, and then resume them."*
 
 If you disable or uninstall one of those plugins, the agents that rely on it can't finish setting up, pausing, resuming, or being cleaned up. Their page shows a failed step with the message *"A required plugin is unavailable. Check the plugin's status in Settings. Paperclip will retry automatically."* Re-enable the plugin and the step completes on its own (or click **Retry now** on the agent's page). See [Setup checks before a new agent starts work](../guides/org/agents.md#setup-checks-before-a-new-agent-starts-work).
 
 An environment plugin can also bring skills its agents need, such as instructions for a desktop or browser it provides. Agents using that environment get those skills automatically, and newly installed ones appear in your skill library with names starting `plugin-`. If an agent also has a company skill with the same name, the plugin's skill is used for the run and the run log notes which skill was skipped; nothing in your library or the agent's assignments changes.
 
+### Plugins that add connectors
+
+A plugin can add its own connector types to the **Connectors** catalog. Its manifest asks for the `connectors.provide` permission. You set these connectors up the same way as a built-in one: open **Connectors**, add a connection, and choose which agents get it. Enabling the plugin only adds its connector types to the catalog. No agent gets their tools until you connect one and install it for that agent or for the whole company. See [Connectors](../connectors.md).
+
+While the plugin is disabled, or in `error` or `upgrade_pending`, its connector types and connections disappear from **Connectors** and no agent can reach them. Re-enabling the plugin brings them back with their settings, credentials, and agent access as they were. Uninstalling the plugin removes its connections and the credentials they own.
+
+Older plugins that give agents tools directly now offer those tools as a connector named after the plugin. If such a plugin was already installed when your instance picked up this change, each company got one connection of it that every agent can use, so your agents still have its tools. If you install one later, connect it on the **Connectors** page and install it for the agents that need its tools.
+
 ### Plugins that store your project's code
 
 A plugin can also take over where a project's repository lives. Instead of Paperclip keeping the code on its own disk and making each task's checkout there, the plugin keeps the project's storage — inside remote agent computers, for example — and prepares a checkout there for each task.
 
-A project stays on the storage it got when it was created. Installing or disabling a storage plugin later never moves an existing project somewhere else.
+A project stays on the storage it got when it was created. Storage is the one placement choice a project owns, and nothing moves it afterwards: not installing or disabling a storage plugin, and not editing the project.
 
 **When a project is created,** Paperclip settles its storage once and saves the answer:
 
-- **One plugin claims the default.** The new project goes on that plugin, unless the plugin is turned off for that company.
-- **No plugin claims it.** The new project uses Core / local storage on the Paperclip host.
-- **More than one enabled plugin claims it.** A project with no explicit choice is refused, with *"Multiple workspace storage plugins claim the project default: …. Select a storage provider in project configuration or disable a conflicting provider."* Disable one of them for the company, or create the project through the [projects API](../reference/api/goals-and-projects.md) with an explicit choice. The same refusal applies to a person's **My private tasks** project, which Paperclip creates for them.
+- **The environment it's created in decides.** That's your default environment, or the one you pick under **Available in**. If it's one of a storage plugin's own task environments, the project goes on that plugin. A project created in a local, SSH, or sandbox environment uses Core / local storage. A plugin that's turned off for the company doesn't offer its environments here.
+- **An explicit choice has to agree.** If you name a storage plugin through the [projects API](../reference/api/goals-and-projects.md) and an environment too, the two must match, or the request is refused with *"The selected environment cannot use the requested project workspace storage."*
+- **A plugin's project default doesn't attach projects.** A storage plugin can still declare a default workspace mode and strategy, but that only fills in settings for projects already on it. A person's **My private tasks** project, which Paperclip creates for them, uses Core / local storage.
 
-**After that,** open the project's configuration and use **Workspace storage**. It lists **Core / local** and each storage plugin available to this company.
+**After that,** when the project is on a storage plugin or the company has one available, the project's configuration shows its storage read-only, in an **Available in** row that lists the environments able to use it. The note under it reads *"… workspace storage was chosen when this project was created and does not change."*
 
-- **A Core / local project can move to a plugin.** Pick the plugin in the list. The move is one way, so the note under the picker warns you: *"A project moved to a storage plugin stays on that plugin."*
-- **A plugin-backed project stays on its plugin.** The picker is locked, and the note reads *"This project stays on …."* A request to change it through the API is refused with *"A plugin-backed project stays attached to its storage plugin"*, while an update that leaves the field out keeps it attached.
-- **There's no fallback.** If the plugin is disabled, uninstalled, or turned off for the company, the picker shows **Unavailable provider** and runs fail with *"The workspace storage plugin is unavailable"* until you restore it. If the plugin is enabled but not running, runs fail too.
+- **It can't be changed.** There's no picker. A request through the API that asks for different storage is refused with *"A project stays on the workspace storage chosen when it was created"*, while an update that leaves the field out keeps the current storage.
+- **There's no fallback.** If the plugin is disabled, uninstalled, or turned off for the company, the row shows **Storage plugin unavailable** and runs fail with *"The workspace storage plugin is unavailable"* until you restore it. If the plugin is enabled but not running, runs fail too.
 
-The same setting is `executionWorkspacePolicy.storageProviderPluginId` in the [projects API](../reference/api/goals-and-projects.md): a plugin ID, or `null` for Core / local. If you leave it out when you create a project, the installed default applies.
+The same setting is `executionWorkspacePolicy.storageProviderPluginId` in the [projects API](../reference/api/goals-and-projects.md): a plugin ID, or `null` for Core / local. If you leave it out when you create a project, the project takes its storage from the environment it's created in, so a plugin's project default doesn't attach new projects by itself. See [Creating a project](../guides/projects-workflow/projects.md) for how the **Available in** choice works.
 
-> **Upgrading from a version where projects inherited the default?** A project that used a plugin only through the installed default, with no saved choice, is Core / local after the upgrade. New tasks use Core / local, and a task that already has a plugin task workspace stays on it. To put the project back on the plugin, pick it in **Workspace storage**. If the plugin still has task workspaces for that project, the move is refused with *"Retire managed execution workspaces before changing their storage owner or repository source"* until they've been removed, so tasks start with new workspaces after the move.
+> **Upgrading from a version where projects inherited the default?** A project that used a plugin only through the installed default, with no saved choice, is Core / local after the upgrade. New tasks use Core / local, and a task that already has a plugin task workspace stays on it. Its storage can't be switched afterwards, so to keep new work on the plugin, create a new project in one of the plugin's environments.
 
 A few things behave differently for those projects:
 
@@ -252,7 +260,7 @@ From your perspective as an operator, plugin pages behave like any other Papercl
 
 Plugins can also contribute smaller pieces — a widget on the dashboard, a tab on the project detail page, a link in a sidebar — rather than a full standalone page. These show up inline in the surfaces you already use, so you don't always have to navigate to the plugin detail page to get value out of it. The Hello World example adds a dashboard widget; the file-browser example adds a project tab; the kitchen-sink example scatters contributions across several surfaces so you can see what's possible.
 
-A plugin can also add its own view to each agent's page. These views are listed under **Apps** in the agent's sidebar, and opening one keeps the usual breadcrumbs back to the agent. You only see them for agents you're already allowed to view. Some of these views stream live data, such as build output or metrics. Those live connections need you to be signed in to the board and last at most five minutes at a time. The plugin's view can then reconnect, and Paperclip rechecks your access on every reconnect.
+A plugin can also add its own view to each agent's page. These views are listed under **Apps** in the agent's sidebar, and opening one keeps the usual breadcrumbs back to the agent. You only see them for agents you're already allowed to view. A plugin can also tie a view to its own execution environment, such as a console for the computers it provides. That view then appears only for agents whose own environment setting uses the plugin environment driver the view names, including agents that inherit the instance default when it's one of those. Switch the agent to a different environment and the view goes away. Some of these views stream live data, such as build output or metrics. Those live connections need you to be signed in to the board, and the WebSocket ones last at most five minutes at a time. The plugin's view can then reconnect, and Paperclip rechecks your access on every reconnect.
 
 If two plugins happen to contribute a page on the same route, Paperclip refuses to choose between them and surfaces a conflict message instead. Uninstall one of the colliding plugins, or use the plugin-id URL directly (`/<prefix>/plugins/<plugin-id>`) to reach a specific one while you sort it out.
 

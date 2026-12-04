@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.824.0
+paperclip_version: v2026.1202.0
 seo_title: Secrets API
 seo_description: Keep sensitive values out of agent configs while agents still use them at runtime. Board-only, company-scoped endpoints for defining and resolving secrets.
 ---
@@ -508,6 +508,9 @@ This is a hard delete at the API layer:
 - the secret row is removed
 - the version rows cascade away with it
 - future runtime resolution will fail for any configs still pointing at that secret
+- any `binding` proposals that point at the secret through `secretId` are removed with it
+
+Before those proposals go, Paperclip rejects the ones still `pending`, with the reason *"The referenced secret was deleted."* The proposing agent hears back the same way it does for any rejection — see [When a proposal resolves](#when-a-proposal-resolves). Once the delete has started, a new binding proposal for that secret is refused with `404` `Secret not found`.
 
 Delete only when you are sure nothing should resolve that secret anymore.
 
@@ -649,7 +652,7 @@ requests.post(
 There is more than one way for a secret to reach an agent, and the difference matters when you care about how long a value sits in memory.
 
 - **Environment injection (`env`)** is the classic path described above. Paperclip resolves the secret at launch and injects the plaintext into the agent process environment. The value is present for the whole run.
-- **Run-bound access (`api`)** exposes the secret through an API the running agent calls on demand, instead of pre-loading it into the environment. Nothing is injected up front; the agent fetches the value only when it needs it.
+- **Run-bound access (`api`)** exposes the secret through an API the running agent calls on demand, instead of pre-loading it into the environment. Nothing is injected up front and no environment variable is set; the agent fetches the value only when it needs it. The **Secret access** editor lists these grants under **API access (no env var)**.
 - **`both`** means the same secret is available through environment injection *and* the run-bound access API.
 
 When you list an agent's granted secrets (see below), each entry reports its `delivery` as `env`, `api`, or `both`, so an agent can tell how a given credential will be delivered before it reaches for it.
@@ -694,6 +697,8 @@ There are two kinds of proposal, and the `kind` field picks between them:
 
 - `secret` — "please create this company secret." The agent supplies a name, a value, and a justification. On approval the board creates a real company secret from the proposed value.
 - `binding` — "please wire a secret into an agent's config." The agent points at an existing secret (`secretId`) or at another pending secret proposal (`secretProposalId`), and names the `configPath` to bind it to. On approval the board writes a `secret_ref` into the target agent's adapter config.
+
+A `binding` proposal is how an agent gets access to a company secret that already exists. To give itself, or an agent that reports to it, a secret, the agent sends `kind: "binding"` with the secret's `secretId`, the `configPath` to fill, for example `env.DEPLOY_API_KEY`, a `justification`, and, for a report, that agent's `targetAgentId`. Once a board member approves, Paperclip writes the binding into the target agent's config.
 
 A binding can depend on a secret proposal that hasn't been approved yet, so an agent can raise both in one go: propose the secret, then propose a binding that references the secret proposal by ID. The board can approve them together (see [Approve a proposal](#approve-a-proposal)).
 
@@ -779,6 +784,13 @@ There are guardrails on how fast and how many an agent can raise. An agent may h
 { "error": "Agents may have at most 20 pending secret proposals" }
 ```
 
+A proposal that leaves out its `name`, `value`, or `justification` is also refused with `422`, and the message names what's missing. A `secret` proposal without a `name` returns `Secret name is required`, one without a `value` returns `Secret value is required`, and either kind without a `justification` returns `Justification is required`:
+
+```json
+422 Unprocessable Entity
+{ "error": "Justification is required" }
+```
+
 ### List your proposals
 
 ```http
@@ -824,11 +836,13 @@ Only the original proposer may withdraw, and only a pending proposal can be reso
 GET /api/companies/{companyId}/secret-proposals
 ```
 
-The same list is what the board sees under **Company settings → Secrets → Proposals**, where the tab carries a count badge while anything is pending:
+The same list is what the board sees under **Settings → Secrets → Proposals**, where the tab carries a count badge while anything is pending. Requests waiting for a decision are listed first. If you're allowed to decide one, it has a **Reject** button, which asks you for a reason, and an approve button that says what it will do, such as **Approve access** or **Approve and save secret**. If you aren't, the request says who can. Once anything has been decided, a **Recently decided** section below shows the latest outcomes:
 
 ![The Proposals tab in company secrets settings: one pending proposal showing its path-style name, the proposing agent, the value's fingerprint and byte length, its expiry, the agent's stated reason, and Approve and Reject buttons](../../user-guides/screenshots/light/secrets/proposals-tab.png)
 
 The board-side list. Returns proposals for the company, newest first, as a plain array (not wrapped). Add `?status=` to filter by one of `pending`, `approved`, `rejected`, `withdrawn`, or `expired`. It takes the same `limit`/`offset` paging and the same `X-Page-*` headers as the agent list.
+
+Add `?order=resolved` to list the most recent decisions first instead, which is handy with `?status=approved` or `?status=rejected`. Proposals that haven't been decided yet follow, newest first. The default is `order=created`. Any other value is rejected with `422` and `order must be created or resolved`.
 
 Each row is enriched for review: alongside the proposal fields it carries `proposedBy`, the `target` agent (for bindings), the `originIssue` it came from, and the resolved names of any referenced secret (`secretName`) or prerequisite secret proposal (`secretProposalName`). It also carries two review hints:
 
@@ -872,6 +886,8 @@ curl -X POST "http://localhost:3100/api/companies/company-1/secret-proposals/pro
 ```
 
 Approval fails safely if the situation has shifted since the proposal was raised. A proposal past its expiry can't be approved (`Expired proposals cannot be approved`), a binding whose prerequisite is still pending needs the cascade flag (`Binding proposal requires pending secret proposal <id>; retry with cascade=true`), and a binding whose target has since moved out of the proposer's chain of command is refused (`Binding proposal target is no longer allowed by its proposal-time and current chain-of-command policy`). These come back as `409 Conflict`.
+
+A binding also won't overwrite a value someone already set. If the target agent's config already holds a different, non-empty value at the `configPath`, approval fails with `409 Conflict` and `Agent config path already exists: <configPath>`. A blank value doesn't count: if the field is missing, an empty string `""`, or a plain value that's empty (`{ "type": "plain", "value": "" }`), the approved binding simply fills it in. This applies to `env.<KEY>` and to the other config paths alike.
 
 ### Reject a proposal
 

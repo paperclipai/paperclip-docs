@@ -255,6 +255,10 @@
               "file": "../docs/connectors/asana.md"
             },
             {
+              "title": "AWS",
+              "file": "../docs/connectors/aws.md"
+            },
+            {
               "title": "Bitly",
               "file": "../docs/connectors/bitly.md"
             },
@@ -273,6 +277,10 @@
             {
               "title": "Calendly",
               "file": "../docs/connectors/calendly.md"
+            },
+            {
+              "title": "Circleback",
+              "file": "../docs/connectors/circleback.md"
             },
             {
               "title": "ClickHouse",
@@ -528,6 +536,10 @@
               "file": "../docs/connectors/supermemory.md"
             },
             {
+              "title": "Tailscale",
+              "file": "../docs/connectors/tailscale.md"
+            },
+            {
               "title": "Tavily",
               "file": "../docs/connectors/tavily.md"
             },
@@ -696,6 +708,10 @@
         {
           "title": "Status Cards",
           "file": "../docs/experimental/status-cards.md"
+        },
+        {
+          "title": "Areas & Responsibilities",
+          "file": "../docs/experimental/responsibilities.md"
         },
         {
           "title": "Cloud Sync",
@@ -986,6 +1002,10 @@
         {
           "title": "Status Cards",
           "file": "../docs/reference/api/status-cards.md"
+        },
+        {
+          "title": "Responsibilities",
+          "file": "../docs/reference/api/responsibilities.md"
         },
         {
           "title": "Dashboard",

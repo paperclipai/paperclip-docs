@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Blocked Inbox: Triaging Stalled Work
 seo_description: The Blocked tab surfaces issues waiting on a decision, a recovery run, an external person, or a paused owner — and shows who owns each unblock.
 ---
@@ -62,7 +62,7 @@ An unblock owner is one of three things:
 - **A specific person.** Anyone who's an active member of the company. People aren't woken — nothing pings their terminal — so the task instead surfaces for them to pick up.
 - **The board.** That's you, collectively. Use this when the call genuinely belongs to the board rather than to one named person.
 
-Blocks owned by a human land in an attention feed rather than waking anything: a board-owned block appears for everyone on the board, and a person-owned one appears only in that person's feed. Either way it arrives as something needing a decision, marked high severity, with the recorded action as the "why now" line. You get two offered next steps: **Unblock** — described by that same action text — and **Reassign**, *"Route this blocked issue to another owner."* The item clears when the task leaves blocked status. Agent-owned blocks skip the feed, because the agent has already been woken.
+Blocks owned by a human land in an attention feed rather than waking anything. A person-owned block goes to that person's **For you** list. A board-owned one follows the task instead: it goes to the chat's person, the human assignee, or whoever created the original task, then to the project's or company's decision owner, and otherwise waits in **Unassigned** for anyone on the board to pick up (see [Decisions](./decisions.md#choose-whose-cards-you-see)). Either way it arrives as a problem card, marked high severity. The item clears when the task leaves blocked status. If a failed run caused the block, you see one card instead of two: the failed run leads, with its retry action, and the blocked task folds into it. It still goes to the same person; if the blocked task had no one, it shows under **Company** instead. Agent-owned blocks skip the feed, because the agent has already been woken.
 
 The action itself is plain text, required, and capped at 2,000 characters. It's the line you'll read in the attention feed when you come back to this in three days, so write it for your future self: "Confirm which pricing tier the trial converts to" beats "needs a decision".
 
@@ -92,6 +92,16 @@ When you block a task from the board side, you can name anyone, within two sanit
 An agent owner is woken exactly once per block, under the reason `issue_unblock_requested`. Repeated processing of the same blocked task won't wake it again, so you won't get notification storms from a task that keeps getting touched.
 
 If a task bounces out of Blocked and later goes back in, that's a fresh block: a new owner and action get recorded, and the new owner is woken again. Leaving Blocked clears the recorded owner and action entirely — there's no stale ownership hanging around on a task that's moving again.
+
+### When a Runner agent reports a blocker it can't hand on
+
+A [Paperclip Runner](../../reference/adapters/paperclip-runner.md) agent can end its run by reporting a blocker on the whole task, naming the system or itself as the owner rather than a person. Waking the same agent over and over wouldn't help, so Paperclip makes sure each such blocker has a next step:
+
+- **A blocker owned by the system**, such as a broken tool or an unavailable environment, is continued automatically in a fresh session, at most twice, as long as the task isn't paused and isn't a chat. So is one the agent owns with the reason `environment_unavailable` or `tool_unavailable`. If the agent still reports the blocker after that, the task goes to the board with its saved work kept. Blockers that only a person can clear (`permission_denied`, `credential_missing`, `policy_restricted`, and `budget_exhausted`) aren't continued this way.
+- **Any other blocker the agent says it owns itself** gets one fresh-session continuation, about 30 seconds later, as long as no other automatic retry has already run for it and the task isn't paused or a chat.
+- **Anything else, or that blocker again,** goes to the board with the agent's recorded unblock action, except in a chat, where the agent stays the owner. The task reads *The agent stopped and needs your help to continue. Read its last comment, do what it asks, then Retry.* with a **Retry** button. Do what the agent's last comment asks, then click **Retry**. If the agent asked you a question on the task, answering it still wakes the agent.
+
+If a new chat message for the same agent is already queued on the task when the blocker is reported, such as a fresh GitHub review request after a push, that message takes the next turn instead of the continuation. This doesn't apply while the task is paused or when the blocker is owned by the board.
 
 ### Tasks blocked before this shipped
 
@@ -156,7 +166,7 @@ The line you'll see depends on the shape of the block:
 
 If the chain is healthy and something in it is actually running, the notice turns blue and reads **Waiting on live work**: *"Queued behind 3 tasks being worked in order. This task resumes automatically when the chain is done. Comments still notify the assignee."* It draws the queue as a progress bar with an *"N of M done"* count, and the last step in the list is your task, labelled *"This task — resumes automatically when the chain is done"*. Nothing needs doing here — this is the reassuring variant.
 
-The recurring promise across all of these is worth internalising: **comments still notify the assignee**. A blocked task isn't a dead task. You can ask a question on it at any time and the assignee hears you, even when your message won't move the status by itself.
+The recurring promise across all of these is worth internalising: **comments still notify the assignee**. A blocked task isn't a dead task. You can ask a question on it at any time and the assignee hears you, even when your message won't move the status by itself. The same goes for your answer to a question or confirmation the assignee asked you on that task: it reaches the agent even while the dependencies are unfinished. The agent gets a short turn to read and act on your answer, but the task stays blocked, keeps its dependencies, and isn't started early.
 
 A task sitting in backlog with an assignee gets its own version of the same courtesy: *"Parked — [assignee] will not be asked to work on this until status changes to To do or In progress."*
 

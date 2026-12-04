@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Plugin SDK
 seo_description: The worker-side authoring kit for Paperclip plugins. Import it in your worker entrypoint to declare a plugin and subscribe to host events.
 ---
@@ -47,7 +47,7 @@ All identifiers below are exported from `@paperclipai/plugin-sdk`. They are the 
 Most UI slots mount on one page or one entity. Two slot types in `PLUGIN_UI_SLOT_TYPES` instead attach to the signed-in application shell itself:
 
 - **`appShellOverlay`** — a persistent piece of UI that lives alongside the whole app, such as a floating panel. It needs the `ui.action.register` capability and gets the same host context as a widget. It stays mounted while the user navigates between pages, and it's torn down when the user switches account or company, signs out, or enters onboarding — so cancel any requests or subscriptions when your component unmounts. Your plugin is responsible for the panel's accessibility.
-- **`organizationSwitcher`** — replaces the organization menu at the top of the sidebar with your own component. It needs the `ui.sidebar.register` capability, and it must be a React component (a custom-element export isn't supported for this slot). The host passes `PluginOrganizationSwitcherProps`, whose `organizationSwitcher` object holds the current company's `name` and `logoUrl` in `currentCompany`, the sidebar's `collapsed` and `open` state with `onOpenChange`, `onNavigate` to close mobile navigation before you leave the page, `onSignOut` and `signingOut` so you use the host's own sign-out, and `renderIcon` to draw a company icon the way the host does.
+- **`organizationSwitcher`** — replaces the organization menu at the top of the sidebar with your own component. It needs the `ui.sidebar.register` capability, and it must be a React component (a custom-element export isn't supported for this slot). The host passes `PluginOrganizationSwitcherProps`, whose `organizationSwitcher` object holds the current company's `name` and `logoUrl` in `currentCompany` (or `null` when no company is selected), `collapsed` (always `false`, since the desktop sidebar no longer collapses to an icon rail), the menu's `open` state with `onOpenChange`, `onNavigate` to close mobile navigation before you leave the page, `onSignOut` and `signingOut` so you use the host's own sign-out, and `renderIcon` to draw a company icon the way the host does.
 
 The organization switcher is deliberately cautious. The host reserves the space while plugins load, and falls back to its built-in menu if no plugin contributes the slot, more than one does, discovery fails, or your component throws — so users can always reach their organizations. `currentCompany` describes the company inside this Paperclip instance; if your menu shows an external account or organization, fetch that from the service that owns it. For both slots, treat the props and host context as display information, not proof of who the user is: authenticate anything sensitive at the service that owns it. Replacing the menu changes only how it looks, not who can access which company.
 
@@ -56,6 +56,21 @@ The organization switcher is deliberately cautious. The host reserves the space 
 You can give every agent its own plugin view, such as a report, notes, or a live console, by declaring a `detailTab` slot with `entityTypes: ["agent"]`. The slot needs the `ui.detailTab.register` capability. The view doesn't have to use WebSockets. A component backed by your normal JSON API or UI bridge works the same way.
 
 Each declared slot shows up in an **Apps** section of the agent's sidebar, labelled with the slot's `displayName`. When someone opens it, Paperclip mounts your component with the agent as the host context (`entityType: "agent"`, `entityId`, `companyId`) and adds a breadcrumb trail that ends in your `displayName`. If the agent can't be loaded, or your slot is no longer available, the page shows a short notice instead of a blank screen.
+
+If your view only makes sense for agents that run in your plugin's own execution environment, such as a console for the computers your driver provides, add `agentEnvironmentDriver` to the slot, set to the `driverKey` of that driver's entry in `environmentDrivers`:
+
+```json
+{
+  "type": "detailTab",
+  "id": "computer-console",
+  "displayName": "Computer console",
+  "exportName": "ComputerConsole",
+  "entityTypes": ["agent"],
+  "agentEnvironmentDriver": "my-driver"
+}
+```
+
+Paperclip then shows the tab, and its [task side panel](#showing-the-view-beside-a-running-task) entry, only for agents whose environment is a plugin environment (`driver: "plugin"`) from your plugin with that driver key. That means an `environment_driver` entry: a `kind: "sandbox_provider"` driver backs `driver: "sandbox"` environments, so a view tied to it never shows. An agent with no default environment of its own uses the instance default. If the agent's environment can't be read, or uses a different driver, the view stays hidden. `agentEnvironmentDriver` only works on a `detailTab` whose `entityTypes` is exactly `["agent"]`; anything else fails manifest validation with "agentEnvironmentDriver requires an agent-only detailTab". Leave it out and the view appears for every agent, as before.
 
 If your view needs data about the agent from your own API routes, use `companyResolution: { from: "agent", param: "agentId" }` on those routes (see [Plugin API routes over WebSocket](#plugin-api-routes-over-websocket)). Paperclip then applies the same `agent:read` check the agent's own page uses before your worker sees the request.
 
@@ -241,7 +256,7 @@ Don't cancel useful work just to look idle. The SDK already counts requests and 
 | `PluginSecretsClient` | Resolve secret refs declared in instance config. Declare a secret field as `type: "string"` with `format: "secret-ref"`. When someone picks a stored secret, the settings form saves a `{ type: "secret_ref", secretId, version }` binding there, and config validation checks the binding's `secretId` against the field's schema instead of rejecting the object. |
 | `PluginActivityClient` | Append `PluginActivityLogEntry` rows to the host activity log. |
 | `PluginStateClient` | Scoped key-value state under a `ScopeKey`. |
-| `PluginEntitiesClient` | Upsert and query plugin-owned entities (`PluginEntityUpsert`, `PluginEntityQuery`, `PluginEntityRecord`). |
+| `PluginEntitiesClient` | Upsert and query plugin-owned entities (`PluginEntityUpsert`, `PluginEntityQuery`, `PluginEntityRecord`). A `ctx.entities.list` query can filter by `entityType`, `externalId`, `scopeKind`, and `scopeId`, with `limit` and `offset` for paging. |
 | `PluginProjectsClient`, `PluginExecutionWorkspacesClient`, `PluginCompaniesClient`, `PluginIssuesClient`, `PluginIssueRelationsClient`, `PluginIssueSummariesClient`, `PluginAgentsClient`, `PluginAgentSessionsClient`, `PluginGoalsClient`, `PluginSkillsClient` | Read/write access to the core Paperclip domain via the host. A child issue you create with `ctx.issues.create` gets its own execution workspace, unless it runs in shared workspace mode, where every task uses the project's one folder. It takes the parent's project unless you set one, and inside that project it keeps the parent's workspace strategy. It never gets the parent's checkout, branch, or unmerged changes. `inheritExecutionWorkspaceFromIssueId` likewise copies only the source issue's project and workspace strategy. See [Subtasks get their own workspace](../../guides/projects-workflow/workspaces.md#subtasks-get-their-own-workspace). |
 | `ctx.approvals` | Read and decide company approvals — see [Responding to interactions and approvals](#responding-to-interactions-and-approvals). Requires `approvals.read` for `list` / `get` and `approvals.respond` for `decide`. The interface is named `PluginApprovalsClient` in the SDK source but is not currently re-exported as a name; it is reachable from `PluginContext`. |
 | `ctx.routines` | Resolve and reconcile plugin-managed Paperclip routines (`ctx.routines.managed`). Requires the `routines.managed` capability. The interface type is not currently re-exported as a name, but it is reachable from `PluginContext`. |
@@ -253,6 +268,7 @@ Don't cancel useful work just to look idle. The SDK already counts requests and 
 | `PluginDataClient` | Register data feeds the UI can query (`ctx.data.register(...)`). |
 | `PluginActionsClient` | Register host-invokable actions. |
 | `PluginStreamsClient` | Stream-style host APIs. |
+| `PluginConnectorsClient` | Serve the tools of the connectors your plugin adds to the Connectors catalog (`ctx.connectors.register(...)`, `ctx.connectors.listTools(...)`) — see [Plugin connectors](#plugin-connectors). Requires `connectors.provide`. |
 | `PluginToolsClient` | Register tool implementations declared in the manifest (`ToolRunContext`, `ToolResult`). `ToolRunContext.projectId` is an empty string when the run has no project, so check it before you use it as a project ID. |
 | `PluginMetricsClient`, `PluginTelemetryClient` | Emit metrics and telemetry. |
 | `PluginTracer`, `PluginSpan` | Open tracing spans around your plugin's work (`ctx.tracer.startSpan(...)`). |
@@ -278,7 +294,7 @@ Workspace metadata for `ctx.executionWorkspaces`: `PluginExecutionWorkspaceMetad
 
 Agent-session helpers: `AgentSession`, `AgentSessionEvent`, `AgentSessionSendResult`. When you send a message with `ctx.agents.sessions.sendMessage(...)`, the `message` field on the `AgentSessionEvent` you receive with `eventType: "done"` is the canonical final user-facing assistant reply for that run — or `null` when the run produced no reply text. That is the field to relay back to whoever asked; you no longer need to reassemble it from the `"chunk"` events. An `eventType: "error"` event carries a run-status string in `message` instead.
 
-Workspace, event, and scope helpers: `PluginWorkspace`, `PluginEvent`, `EventFilter`, `ScopeKey`, `PluginJobContext`, `ResourceLifecycleEvent`, `ResourceLifecycleResult`.
+Workspace, event, and scope helpers: `PluginWorkspace`, `PluginProjectSnapshot` (returned by [`ctx.projects.readSnapshots`](#private-per-project-credentials)), `PluginEvent`, `EventFilter`, `ScopeKey`, `PluginJobContext`, `ResourceLifecycleEvent`, `ResourceLifecycleResult`.
 
 Agent lifecycle and runtime shapes: `AgentLifecycleRequest`, `AgentLifecycleResult`, `PluginAgentRuntimeState`, `PluginAgentRuntimeSkill`, `PluginAgentConnectionAssignments`.
 
@@ -400,6 +416,23 @@ A few rules shape how this works:
 
 Outside a lifecycle callback, trusted worker code can read the values with `ctx.projects.getInstanceSecrets(projectId, companyId)` during a call scoped to that company. Archived or missing projects can't be read this way.
 
+When you need the same picture for many projects at once, such as when your worker starts up and reconciles everything it manages, you can read them in one call instead of one project at a time:
+
+```ts
+const snapshots = await ctx.projects.readSnapshots(projectIds, companyId, "storage-binding");
+if (snapshots === null) {
+  // Older Paperclip host: fall back to per-project reads.
+}
+```
+
+Each `PluginProjectSnapshot` carries the `projectId`, its `workspaces`, your `instanceSecrets` for that project, and `entity`: the one plugin entity of the given type that your plugin saved at company scope with that project's ID as its `externalId` (or `null` if there isn't one). A few things to know:
+
+- **Capabilities.** It needs `projects.read`, `project.workspaces.read`, `projects.instance-secrets`, and `events.subscribe`, with `"project"` in `resourceLifecycle`.
+- **Limits.** Send 1 to 64 distinct project UUIDs. The `entityType` must be 1–128 letters, digits, `.`, `_`, or `-`. Anything else fails with "Invalid project snapshot scope".
+- **All or nothing.** If any project is missing, archived, outside the company, or changes while it's being read, the whole call fails. Retry rather than trusting a partial result.
+- **Older hosts.** On a Paperclip version without this call, the SDK returns `null` instead of throwing.
+- **Keep it in the worker.** The result includes instance secrets, so it follows the same rules as `getInstanceSecrets`.
+
 These values never appear in lifecycle inbox listings or the company's secret list. Keep them out of plugin entities, state, data handlers, UI, and logs too. Agent instance secrets keep their own [lifecycle contract](#required-agent-lifecycle-work).
 
 ##### Git credentials for a project's repositories
@@ -489,7 +522,7 @@ Your plugin is only selected for agents on that environment: the agent's default
 
 Agents can change environments later, so plan for these cases:
 
-- **An agent moves onto your environment.** Paperclip adds your plugin at the agent's next `preparing` or `resuming` step, and your hook then runs. An agent in `verifying` returns to `preparing`. An agent in `ready` must be paused first, and the change fails with "This environment needs setup for the agent. Pause the agent, change its environment, and then resume it."
+- **An agent moves onto your environment.** Paperclip adds your plugin at the agent's next `preparing` or `resuming` step, and your hook then runs. An agent in `verifying` returns to `preparing`. An agent in `ready` is paused automatically when the change is saved: once the host and existing plugins finish stopping, it resumes with your plugin added and returns to `verifying` before it takes work. A hold added while it's pausing, such as a manual pause, keeps it paused.
 - **An agent moves away.** It keeps your plugin selected until it's terminated, so hold on to its resources until your `cleaning_up` phase.
 - **Someone saves the environment or the instance default.** If the save would give your plugin to `ready` or `verifying` agents that haven't selected it, it fails with the `environment_requires_agent_setup` conflict: "Agents that use this environment need setup first. Pause those agents, save this change, and then resume them."
 
@@ -507,15 +540,16 @@ A storage provider needs four things in its manifest:
 
 Without the capability and the project lifecycle stream, the manifest is rejected with "Workspace providers require workspaces.manage and project resource lifecycle".
 
-`workspaceProvider` also takes five optional fields:
+`workspaceProvider` also takes these optional fields:
 
-- `defaultForProjects` — a `{ mode, strategy }` pair that makes your plugin the [default storage for new projects](#becoming-the-default-for-projects).
+- `defaultForProjects` — a `{ mode, strategy }` pair that Git projects on your storage [start with](#becoming-the-default-for-projects).
 - `finalizationVersion: 1` — you support the lighter [`finalize`](#what-each-operation-does) step when a run completes.
 - `freshWorkspaceVersion: 1` — you can prepare [fresh retry workspaces](#fresh-retry-workspaces).
+- `workspaceEnvironmentVersion: 1` — you want to know which environment a run picked. See [What each operation does](#what-each-operation-does).
 - `supportsMergeAncestry: false` — your inspection can't tell whether a branch was merged. Automatic cleanup then checks GitHub first, using the head from your latest successful `finalize`, and inspects a workspace only once that commit is in the destination branch or a matching pull request has merged. Open or unknown delivery keeps a bounded retry, and an explicit close still runs its usual checks. Leave the field out to keep the usual ancestry checks.
 - `recoveryPullRequestVersion: 1` — Paperclip can add a `recoveryPullRequest` (`{ number, headSha }`) to `inspect` and `remove`. It's a recovery hint, not permission to delete: confirm that pull request still points at `headSha` in your own trusted repository, and check the workspace yourself.
 
-The same plugin implements two hooks. `onResourceLifecycle` creates and retains the project's storage as projects come and go. `onWorkspaceOperation(params: PluginWorkspaceParams): Promise<PluginWorkspaceResult>` manages the per-task checkouts inside that storage.
+The same plugin implements two hooks. `onResourceLifecycle` creates and retains the project's storage as projects come and go. `onWorkspaceOperation(params: PluginWorkspaceParams): Promise<PluginWorkspaceResult>` manages the per-task checkouts inside that storage. You can add a third, optional `onWorkspacePrepare`, to [prepare checkouts in the background](#preparing-a-workspace-in-the-background-optional).
 
 #### Pointing a project at your plugin
 
@@ -524,19 +558,19 @@ A project's `executionWorkspacePolicy.storageProviderPluginId` decides who owns 
 | Value | What happens |
 |---|---|
 | Your installed plugin's ID | The project is attached to your storage and stays there. |
-| `null` or not set | The project uses Core / local storage on the Paperclip host. It can move to a plugin later. |
+| `null` or not set | The project uses Core / local storage on the Paperclip host and stays there. |
 
-The move only goes one way. A Core / local project can move to a plugin, but a request to change a plugin-backed project's storage fails with "A plugin-backed project stays attached to its storage plugin". An update that leaves the field out keeps the attachment.
+The choice is made once, when the project is created, and never changes. A request to change it in either direction fails with the `project_storage_locked` conflict, "A project stays on the workspace storage chosen when it was created". An update that leaves the field out keeps the current storage.
 
 Whichever owner is picked, Paperclip reserves the execution workspace record and binds the task to it *before* calling your hook. The choice stays fixed while that task's workspace is being prepared. Tasks that don't need a project source don't prepare project storage at all.
 
-A project with no repository or folder ignores its saved storage when a task runs, and its tasks use a plain task directory. On a remote environment, this only applies if the project has no other saved workspace settings. It can still be attached to you, for example through the default below, so you can receive lifecycle events for a project you'll never get workspace operations for.
+A project with no repository or folder ignores its saved storage when a task runs, and its tasks use a plain task directory. On a remote environment, this only applies if the project has no other saved workspace settings. It can still be attached to you, for example when it's created in one of your environments, so you can receive lifecycle events for a project you'll never get workspace operations for.
 
-Operators can make the same choice in the project's configuration, under **Workspace storage**. It offers **Core / local** and each storage plugin available to this company. The picker is locked on a plugin-backed project, and any configuration error shows below it.
+Operators don't pick storage in the project's configuration. It shows the choice read-only, in an **Available in** row that lists the environments able to use it, with any configuration error below it.
 
 #### Becoming the default for projects
 
-Want new projects to use your storage without anyone choosing it each time? Declare `defaultForProjects` with one of the modes and strategies you support:
+Want the Git projects on your storage to start with a sensible workspace mode and strategy? Declare `defaultForProjects` with one of the modes and strategies you support:
 
 ```ts
 workspaceProvider: {
@@ -548,15 +582,14 @@ workspaceProvider: {
 
 If the pair isn't in your own `modes` and `strategies`, the manifest is rejected with "Project defaults must use a declared workspace mode and strategy".
 
-Paperclip applies the default once, when it creates a project with no explicit choice, and saves your plugin's ID on the project. That includes the personal private project it creates for each person. Installing your plugin doesn't change existing projects, and neither does turning it off for a company. A company where your plugin is off doesn't get the default for its new projects.
+`defaultForProjects` doesn't attach projects to you. A new project lands on your storage when it's created in one of your plugin's task environments: an `environmentDrivers` entry that isn't `kind: "sandbox_provider"` and has `supportsTasks: true`, from a plugin with the `environment.drivers.register` capability. Someone creating a project through the API can also name your plugin directly. A company where your plugin is off doesn't offer your environments for new projects.
 
-For Git projects attached to you, Paperclip also fills in your default mode and strategy where the project hasn't set its own. It works this out each time and never writes those two settings into the project's saved policy.
+For Git projects attached to you, Paperclip fills in your default mode and strategy where the project hasn't set its own. It works this out each time and never writes those two settings into the project's saved policy.
 
 A few rules keep the default predictable:
 
 - **Explicit choices win.** A project created with a specific plugin, or with `null` for Core / local, keeps that choice.
-- **Clashing settings fail clearly.** If a Git project's own mode or strategy isn't one you support, or it has turned execution workspaces off, runs fail with a configuration error asking the operator to change the setting or pick another storage provider.
-- **Only one default at a time.** If more than one enabled plugin claims the default, creating a project with no explicit choice is refused with "Multiple workspace storage plugins claim the project default: …". Existing projects aren't affected.
+- **Clashing settings fail clearly.** If a Git project's own mode or strategy isn't one you support, runs fail with a configuration error asking the operator to change the setting or pick another storage provider.
 - **No silent fallback.** An attached project never switches to local storage. If your worker is down, runs fail. If your plugin is disabled, uninstalled, or turned off for the company, runs fail with "The workspace storage plugin is unavailable".
 - **Existing workspaces keep their owner.** Adding a default never moves, resets, or recreates a workspace that already exists, local ones included.
 
@@ -565,6 +598,8 @@ The project API returns the saved `executionWorkspacePolicy` as before, plus a s
 #### What each operation does
 
 Every call carries `pluginId`, `companyId`, `projectId`, `executionWorkspaceId`, a `generation` number, a `deadline`, a stable `operationId`, and the `operation` itself. `runId` and `agentId` are optional context — your hook must work without an environment lease, a live agent, or any folder on the Paperclip host. The exception is `finalize`, which always carries the run and agent it's finishing.
+
+If your plugin also provides the environment drivers its runs use, a `prepare` alone may not tell you enough: a sandbox you create per run needs that environment's settings before you can find or start it. Declare `workspaceEnvironmentVersion: 1` in `workspaceProvider`, and the `prepare` a run sends to set up its workspace, including fresh preparation, carries `environment: { id, driverKey, config }` whenever the run's environment uses one of your own drivers. `config` holds the same driver settings your driver is given when it acquires a lease for that environment. The field is left out for environments from another plugin or a non-plugin driver, and for calls made outside a run's environment, such as `finalize`. It's context only: it doesn't change the `operationId` or the order in which Paperclip prepares the workspace and acquires the environment.
 
 | `operation.kind` | Return | What you do |
 |---|---|---|
@@ -606,7 +641,39 @@ throw new PluginWorkspaceOperationError("storage_pending");
 
 A failure with no reason shows as "Workspace storage provider reported a failure; retry the same workspace" and counts as retryable.
 
-Because the files don't live on the Paperclip host, Paperclip stores no local folder for these workspaces, and file browsing and other host-side file operations aren't available for them. Archive, reopen, and cleanup rules still apply. While live workspaces depend on it, a project's repository source and storage owner can't be changed, and your plugin should refuse to retire project storage while task workspaces still hold local data.
+Because the files don't live on the Paperclip host, Paperclip stores no local folder for these workspaces, and file browsing and other host-side file operations aren't available for them. Archive, reopen, and cleanup rules still apply. A project's storage owner never changes, and its repository source can't be changed while live workspaces depend on it. Your plugin should refuse to retire project storage while task workspaces still hold local data.
+
+#### Preparing a workspace in the background (optional)
+
+Making a checkout can take a while, for example when you clone a large repository inside a remote computer. Rather than holding one long call open, you can accept the work, then let Paperclip check back until it's ready. Add the optional `onWorkspacePrepare` hook next to `onWorkspaceOperation`:
+
+```ts
+async onWorkspacePrepare(params) {
+  if (params.phase === "submit") {
+    await startCheckout(params);
+    return { kind: "pending", deadline: new Date(Date.now() + 120_000).toISOString() };
+  }
+  const done = await checkoutResult(params.operationId);
+  return done ?? { kind: "pending", deadline: params.deadline };
+}
+```
+
+`params` is a `PluginWorkspacePrepareParams`: the same fields as a `prepare` call to `onWorkspaceOperation`, plus a `phase` of `"submit"` or `"poll"`. Defining the hook advertises the `workspacePrepare` method, and Paperclip then sends ordinary `prepare` operations here first. You still need `onWorkspaceOperation` for everything else. A prepare that only verifies an existing checkout (`verifyExisting: true`) always goes to `onWorkspaceOperation`.
+
+**Submitting.** Paperclip gives the first call 15 seconds. Reply with one of the three `PluginWorkspacePrepareResult` shapes:
+
+- `{ kind: "unsupported" }` — you'd rather not prepare this one in the background. Paperclip sends the same request to `onWorkspaceOperation` instead.
+- A `prepared` result — the checkout was quick, so you're already done.
+- `{ kind: "pending", deadline }` — a receipt. `deadline` is an ISO date-time by which you promise to finish. Paperclip waits until then and never shortens it, but an offer more than 310 seconds away fails with "Workspace provider offered a deadline outside the supported lifecycle budget", and it isn't retried.
+
+**Polling.** After a receipt, Paperclip calls again about once a second with `phase: "poll"` and your `deadline`. Each poll gets up to 15 seconds, or whatever is left before the deadline. Reply `pending` with the same deadline while you're still working, and the `prepared` result once you're done. A poll can't change its mind: returning `unsupported` fails with "Workspace provider withdrew asynchronous preparation", and a different deadline fails with "Workspace provider changed the preparation deadline".
+
+A few things to know:
+
+- **Lost replies are retried.** If a poll's reply goes missing or times out, Paperclip keeps polling until the deadline. Other errors end the preparation, and you can throw a `PluginWorkspaceOperationError` with the same reasons as above.
+- **The deadline is firm.** Once it passes, the run fails with "Workspace storage operation expired; retry the same workspace", which counts as retryable.
+- **Same checks on the result.** A `prepared` reply goes through the same validation as one from `onWorkspaceOperation`, including the binding checks. Keep using the `operationId` to find work you've already started.
+- **Validating on your side.** The SDK exports `pluginWorkspacePrepareParamsSchema` and `parseWorkspacePrepareResult`, the same checks Paperclip runs on these calls.
 
 #### Running agents in your workspaces
 
@@ -639,7 +706,7 @@ To opt in, declare:
 - `freshWorkspaceVersion: 1` on the task-capable entry in `environmentDrivers`.
 - `freshWorkspaceVersion: 1` in your `describe` result.
 
-If the storage provider or the environment driver hasn't opted in, the retry fails with the "fresh attempt is unavailable" error above, and the existing workspace is kept. If your `describe` result doesn't report `freshWorkspaceVersion: 1`, the task call fails with "Plugin-provided Runner execution operation unavailable; reconcile the same task before retrying".
+If the storage provider or the environment driver hasn't opted in, the retry fails with the "fresh attempt is unavailable" error above, and the existing workspace is kept. If your `describe` result doesn't report `freshWorkspaceVersion: 1`, the task call fails with "Plugin-provided fresh workspace preparation unavailable".
 
 Paperclip then sends a `fresh` object (a `PluginFreshWorkspace`) on the workspace `prepare` operation and as `PluginEnvironmentTaskParams.fresh` on the launch-related task calls. It holds:
 
@@ -662,14 +729,14 @@ Two top-level manifest fields opt into lifecycle features: `agentLifecycle: true
 
 Two more opt into execution features. The top-level `workspaceProvider` object (`modes` and `strategies`, plus optional `defaultForProjects`, `finalizationVersion`, and `freshWorkspaceVersion`) makes your plugin the owner of a project's [storage and task workspaces](#project-storage-and-task-workspaces) — it needs `workspaces.manage` plus `"project"` in `resourceLifecycle`. And `supportsTasks: true` on an entry in `environmentDrivers` (a `PluginEnvironmentDriverDeclaration`) says that driver can [run Runner tasks](#running-runner-tasks-optional); the same entry can add `freshWorkspaceVersion: 1` and `warmTaskVersion: 1`. An `environmentDrivers` entry can also list [`skillKeys`](#skills-that-come-with-an-environment) to hand agents your managed skills, and set [`requiresAgent: true`](#environments-that-need-the-agent-first) when its leases depend on a prepared agent. Set [`creationOperationVersion: 1`](#recovering-an-interrupted-create-optional) to let the host recover sandboxes from interrupted creates.
 
-On a `PluginUiSlotDeclaration`, the optional `taskSidePanel` object (`{ availabilityPath, activation? }`, where `activation` is `{ namespace, activityKey }`) lets an agent `detailTab` [appear beside a task](#showing-the-view-beside-a-running-task), with `activation` only requesting automatic opening.
+On a `PluginUiSlotDeclaration`, the optional `taskSidePanel` object (`{ availabilityPath, activation? }`, where `activation` is `{ namespace, activityKey }`) lets an agent `detailTab` [appear beside a task](#showing-the-view-beside-a-running-task), with `activation` only requesting automatic opening. The optional `agentEnvironmentDriver` string [limits an agent `detailTab`](#adding-a-view-to-an-agents-page) to agents on that plugin environment driver.
 
 | Type | Declares |
 |---|---|
 | `PaperclipPluginManifestV1` | Top-level manifest shape. |
 | `PluginJobDeclaration` | Scheduled / triggered job. |
 | `PluginWebhookDeclaration` | Inbound webhook endpoint. |
-| `PluginToolDeclaration` | Tool exposed to agents. |
+| `PluginToolDeclaration` | Tool exposed to agents (legacy; prefer a [plugin connector](#plugin-connectors)). |
 | `PluginEnvironmentDriverDeclaration` | Environment / sandbox driver. |
 | `PluginManagedAgentDeclaration` (+ `PluginManagedAgentResolution`) | Plugin-managed agent. |
 | `PluginManagedProjectDeclaration` (+ `PluginManagedProjectResolution`) | Plugin-managed project. |
@@ -959,6 +1026,81 @@ Return an `AiConnectionRouterResult`:
 
 Your result is only a proposal. The host rechecks authorization and can't be made to use an account the responsible person isn't allowed to use. The SDK re-exports the related types: `AiConnectionPool`, `AiConnectionPoolConfig`, `AiConnectionPoolMember`, `AiConnectionRouterRequest`, `AiConnectionRouterResult`, and `AiConnectionRouterSelection`.
 
+### Plugin connectors
+
+A plugin can add its own connector types to the **Connectors** catalog. Operators then set them up, sign in, choose which agents get them, and set action permissions exactly as they would for a built-in connector. This is the recommended way for a new plugin to give agents tools.
+
+Declare each connector in the manifest's `apps` array and add the `connectors.provide` capability:
+
+```ts
+capabilities: ["connectors.provide"],
+apps: [
+  {
+    schemaVersion: 1,
+    slug: "records",
+    // ...name, description, categories, branding, urlPatterns...
+    methods: [
+      {
+        key: "default",
+        transport: "plugin",
+        auth: "none",
+        timeoutMs: 30000,
+        settingsSchema: { /* simple per-connection settings */ },
+        tools: {
+          kind: "static",
+          list: [
+            { name: "lookup_record", risk: "read", parametersSchema: { type: "object" } },
+            { name: "build_report", risk: "read", parametersSchema: { type: "object" }, timeoutMs: 60000 },
+          ],
+        },
+        // ...ownershipModes, whenToUse, guidanceMd, riskTier...
+      },
+    ],
+  },
+],
+```
+
+Each entry uses the same app-definition schema as Paperclip's built-in connectors. The manifest validator rejects `apps` without `connectors.provide`, duplicate slugs, and the fields the host fills in itself (`plugin`, `aiConnectionRouter`, `experimentalFeatureKey`, `availability`). Paperclip prefixes each slug with your plugin key, so your connector can't replace a built-in one or another plugin's.
+
+A method can use one of three transports:
+
+- `mcp_remote` or `local_stdio`: Paperclip runs the connector like any built-in MCP connector, with your definition supplying the setup details.
+- `plugin`: your worker serves the tools. Declare `tools` as `{ kind: "static", list }`, with a `risk` (`read`, `write`, or `destructive`) on each tool, or as `{ kind: "dynamic" }` to list tools per connection. Tool names use lowercase letters, digits, and underscores. `auth` must be `none` or `api_key`. An optional `settingsSchema` describes per-connection settings, limited to string, number, integer, and boolean fields.
+
+The validator rejects a method with any other transport. A definition can also declare `reviewedTools` to say which tool names are reads, writes, and destructive actions, and what risk an unlisted tool gets.
+
+In a `plugin` method, each static tool needs its `ctx.connectors.register` handler in place by the end of `setup`; a missing one stops the worker from starting:
+
+```ts
+ctx.connectors.register("records", "lookup_record", async (params, runCtx) => {
+  // runCtx.connection: { id, appSlug, methodKey, grantId, settings, credential? }
+  return { content: `Record for ${runCtx.connection.settings.region}` };
+});
+
+// Only for tools: { kind: "dynamic" }
+ctx.connectors.listTools("records", async (connection) => [
+  { name: "lookup_record", risk: "read", parametersSchema: { type: "object" } },
+]);
+```
+
+Your worker only runs the tool; grants, action permissions, approvals, rate limits, and audit are handled by Paperclip. It validates settings against `settingsSchema`, resolves an `api_key` method's credential for that one call, and passes it in `runCtx.connection.credential`. The vault and other connections' credentials stay on Paperclip's side. Paperclip builds the run context from the gateway session, and a tool's arguments have no say in it. For a dynamic connector, Paperclip stores the tool list your handler returns with that connection, and asks for it again when the connection is made, when its settings change, or when someone asks for a refresh. If your worker is stopped, calls fail with the retryable `plugin_connector_unavailable` error.
+
+#### Tool timeouts
+
+Paperclip waits 30 seconds for a plugin connector tool by default. If your backend needs longer, set `timeoutMs` (an integer from `1000` to `60000`) on the method, or on a single static tool to override the method's value. Values outside that range fail manifest validation. A call that a person approved under an **Ask first** permission always gets Paperclip's fixed 60-second budget for approved calls instead. A timed-out call can still finish in your worker, so make write tools safe to retry with the same arguments.
+
+#### How agents get your connector's tools
+
+- Installing or enabling the plugin grants no tools. It only adds your connector types to the catalog.
+- Connecting an account grants no tools either.
+- For a `plugin` connection, an agent gets the tools only when the connection is installed for that agent, or for the whole company. Paperclip checks this before it looks at grants, trust rules, or policies, so none of them can stand in for the install. An agent without one is denied with `deny_connection_not_installed`.
+- A `plugin` method with agent grants (`grantKinds: ["agent"]`) belongs to one agent, whether its `auth` is `none` or `api_key`. The connect form asks *"Which agent uses this connection?"* and requires exactly one agent. An API key is stored on that agent's grant.
+- While your plugin is not `ready`, or after an upgrade removes an app, its connector types and connections are hidden and reach no agent. Nothing is lost while they're hidden: once the plugin is ready again, its connections come back with the same grants, installs, credentials, and settings. Uninstalling the plugin archives its connections, revokes their grants, and deletes the credentials they own.
+
+#### Legacy top-level tools
+
+Top-level `tools` with `ctx.tools.register` still work in a plugin that declares no `apps`. Paperclip now offers them as one implicit connector named after your plugin, with no sign-in, and the tools keep their names. A plugin that was already installed when this change arrived gets, in each company, a connection installed company-wide, so no agent loses a tool it had. A plugin installed after that follows the rules above: an operator connects it on the **Connectors** page and installs it for the agents that should have its tools.
+
 ### JSON-RPC protocol
 
 The SDK speaks JSON-RPC 2.0 between host and worker. Most plugin authors never call these directly, but they are exported for advanced use (custom transports, tests, replay tools).
@@ -981,7 +1123,7 @@ It also includes `INVOCATION_SCOPE_DENIED`, raised when a worker-to-host call as
 
 The worker-to-host method table `WorkerToHostMethods` gained the calls that back the clients above: `issues.listInteractions`, `issues.respondInteraction`, `issues.listAttachments`, `issues.getAttachmentContent`, `approvals.list`, `approvals.get`, and `approvals.decide`.
 
-Protocol types: `JsonRpcId`, `JsonRpcInvocationScope`, `JsonRpcInvocationContext`, `JsonRpcRequest`, `JsonRpcSuccessResponse`, `JsonRpcError`, `JsonRpcErrorResponse`, `JsonRpcResponse`, `JsonRpcNotification`, `JsonRpcMessage`, `JsonRpcErrorCode`, `PluginRpcErrorCode`, the invocation-scope shapes `PluginInvocationScope`, `PluginInvocationContext`, and `WorkerHostCallContext`, plus the parameter shapes for each RPC method: `InitializeParams`, `InitializeResult`, `ConfigChangedParams`, `ValidateConfigParams`, `OnEventParams`, `RunJobParams`, `GetDataParams`, `PerformActionParams`, `PluginPerformActionActorType`, `PluginPerformActionActorContext`, `PluginPerformActionContext`, `ExecuteToolParams`, and the host method tables `HostToWorkerMethods` / `HostToWorkerMethodName` / `WorkerToHostMethods` / `WorkerToHostMethodName` / `HostToWorkerRequest` / `HostToWorkerResponse` / `WorkerToHostRequest` / `WorkerToHostResponse` / `WorkerToHostNotifications` / `WorkerToHostNotificationName`.
+Protocol types: `JsonRpcId`, `JsonRpcInvocationScope`, `JsonRpcInvocationContext`, `JsonRpcRequest`, `JsonRpcSuccessResponse`, `JsonRpcError`, `JsonRpcErrorResponse`, `JsonRpcResponse`, `JsonRpcNotification`, `JsonRpcMessage`, `JsonRpcErrorCode`, `PluginRpcErrorCode`, the invocation-scope shapes `PluginInvocationScope`, `PluginInvocationContext`, and `WorkerHostCallContext`, plus the parameter shapes for each RPC method: `InitializeParams`, `InitializeResult`, `ConfigChangedParams`, `ValidateConfigParams`, `OnEventParams`, `RunJobParams`, `GetDataParams`, `PerformActionParams`, `PluginPerformActionActorType`, `PluginPerformActionActorContext`, `PluginPerformActionContext`, `ExecuteToolParams`, `ListConnectorToolsParams`, `ListConnectorToolsResult` (for the optional `listConnectorTools` method behind [dynamic plugin connectors](#plugin-connectors)), and the host method tables `HostToWorkerMethods` / `HostToWorkerMethodName` / `WorkerToHostMethods` / `WorkerToHostMethodName` / `HostToWorkerRequest` / `HostToWorkerResponse` / `WorkerToHostRequest` / `WorkerToHostResponse` / `WorkerToHostNotifications` / `WorkerToHostNotificationName`.
 
 External-object protocol shapes: `PluginExternalObjectUrlCandidate`, `PluginExternalObjectSourceContext`, `DetectExternalObjectsParams`, `PluginExternalObjectDetection`, `DetectExternalObjectsResult`, `PluginExternalObjectRecordSnapshot`, `ResolveExternalObjectParams`, `PluginExternalObjectResolvedSnapshot`, `PluginExternalObjectResolveResult`, `RefreshExternalObjectsParams`, `RefreshExternalObjectsResult`. See [External-object reference providers](#external-object-reference-providers) for the lifecycle that uses them.
 
@@ -1204,20 +1346,20 @@ The SDK validates every operation and result for you. Each result must carry the
 
 | `operation.kind` | Return `kind` | What you do |
 |---|---|---|
-| `describe` | `description` | Report the installed Runner `version` and SHA-256 `digest`. Add `launchPreparationVersion: 1` and `projectAuthCheckVersion: 1` if you support those steps — native execution needs both. Add `freshWorkspaceVersion: 1`, `workspaceFileReadVersion: 1`, `warmTaskVersion: 1`, `releaseResumeVersion: 1`, or `githubCredentialBrokerVersion: 1` for the optional features below. Add `codexSourceRecoveryVersion: 1` or `acpxSourceRecoveryVersion: 1` only if your host can verify and restore a stopped session for that provider without starting another turn; the two are separate promises. |
-| `prepare` | `prepared` | Build the provider configuration for the exact `requirements` (schema `paperclip.runner.launch-requirements.v1`) without starting a process. Return a `launch` with a `configurationId`, a `requirementsDigest`, and a `provider` descriptor. For a provider that works in a filesystem directory, the descriptor's `cwd` sets the working directory (see below). You can add `projectAuthCheckAtSubmit: true` to skip the separate `check_project_auth` step (see below). A warm handoff also sends `priorIdentity` and `accountIdentity`. If you advertise the GitHub broker, it can also carry a `githubBroker` (see below). |
+| `describe` | `description` | Report the installed Runner `version` and SHA-256 `digest`. Add `launchPreparationVersion: 1` and `projectAuthCheckVersion: 1` if you support those steps — native execution needs both. Add `freshWorkspaceVersion: 1`, `workspaceFileReadVersion: 1`, `warmTaskVersion: 1`, `releaseResumeVersion: 1`, `resumeLaunchInputsVersion: 1`, `resumeRelaunchedRunnerVersion: 1`, `resumeIdentityVersion: 1`, `githubCredentialBrokerVersion: 1`, `configuredEnvironmentVersion: 1`, or `launchDigestVersion: 1` for the optional features below. Add `codexSourceRecoveryVersion: 1` or `acpxSourceRecoveryVersion: 1` only if your host can verify and restore a stopped session for that provider without starting another turn; the two are separate promises. |
+| `prepare` | `prepared` | Build the provider configuration for the exact `requirements` (schema `paperclip.runner.launch-requirements.v1`) without starting a process. Return a `launch` with a `configurationId`, a `requirementsDigest`, and a `provider` descriptor. For a provider that works in a filesystem directory, the descriptor's `cwd` sets the working directory (see below). You can add `projectAuthCheckAtSubmit: true` to leave the authentication check to `submit`, or `projectAuthChecked: true` once you've already run it inside this preparation; either skips the separate `check_project_auth` step (see below). On a warm attach, which has no `submit`, only `projectAuthChecked` skips it. A warm handoff also sends `priorIdentity` and `accountIdentity`. If you advertise the GitHub broker, it can also carry a `githubBroker` (see below). |
 | `check_project_auth` | `project_auth` | Check that nothing in the prepared configuration for these projects can replace or redirect the selected account. Return `allowed: true` only if the checks pass. |
 | `read_file` | `file` | Only sent if you advertise `workspaceFileReadVersion: 1`. Read one file from the active task — see [Reading task output files](#reading-task-output-files). |
-| `submit` | `accepted` | Start the task at most once, using the structured launch inputs — the Runner protocol range, Runner identity, `bootstrapTicket`, and optional `preparedLaunchId`, `credential`, and `launch` limits. Paperclip never sends a command line or a guest path. |
+| `submit` | `accepted` (or `admission_rejected`) | Start the task at most once, using the structured launch inputs — the Runner protocol range, Runner identity, `bootstrapTicket`, and optional `preparedLaunchId`, `credential`, `configuredEnvironment` (see [Passing the run's environment variables](#passing-the-runs-environment-variables)), and `launch` limits. Paperclip never sends a command line or a guest path. If you decide not to start it at all, return `admission_rejected` instead (see [Telling Paperclip why a task failed](#telling-paperclip-why-a-task-failed)). |
 | `connection` | `connection` | Return an `authenticated_websocket` endpoint: a `wss://` `websocketUrl` with no user info, query, or fragment, `secretHeaders` for authentication, and a `generation`. |
-| `status` | `status` | Report the `phase` and, once the Runner and everything it started have stopped, `executionStopped: true`. |
+| `status` | `status` | Report the `phase` and, once the Runner and everything it started have stopped, `executionStopped: true`. A released task that can still be resumed reports `executionStopped: false`, even if its Runner process has stopped (see [Releasing and resuming a settled Runner](#releasing-and-resuming-a-settled-runner-gated)). |
 | `read_state` / `archive_state` | `state` | Read, or archive under an idempotent `archiveKey`, that task's retained Runner state. |
 | `credentials` | `credentials` | Return the selected account's credential after the process has stopped. |
 | `copilot_metadata` | `copilot_metadata` | Check a Copilot account and model on a private setup lease without sending a prompt. |
 | `stop` | `accepted` | Stop the task and everything it started. |
 | `complete` | `accepted` | Release the task's resources once Paperclip has saved what it needs. |
 | `release` | `released` | Only sent if you advertise `releaseResumeVersion: 1`. End active use of the exact, settled Runner session named by `identity` — see [Releasing and resuming a settled Runner](#releasing-and-resuming-a-settled-runner-gated). |
-| `resume` | `resume` | Only sent if you advertise `releaseResumeVersion: 1`. Ask for that same session back using `identity` and a fresh `bootstrapTicket`, and return an `outcome` of `resumed` or `unavailable`. |
+| `resume` | `resume` | Only sent if you advertise `releaseResumeVersion: 1`. Ask for that same session back using `identity` and a fresh `bootstrapTicket`, and return an `outcome` of `resumed` or `unavailable`. If you also advertise `resumeLaunchInputsVersion: 1`, every `resume` carries the same launch inputs a `submit` would for the claiming run: its `credential` when the run has one, and `configuredEnvironment` when you also advertise `configuredEnvironmentVersion: 1`. Without it, `configuredEnvironment` comes only when the resume moves the session onto a new task and you advertise `configuredEnvironmentVersion: 1`. |
 
 A few rules keep this safe:
 
@@ -1225,6 +1367,7 @@ A few rules keep this safe:
 - **Accepting a stop isn't proof.** Set `executionStopped: true` only after you've observed the process and its descendants stop. A terminal `phase` on its own doesn't let Paperclip release the environment.
 - **Credentials are transient.** A `credential` is either `codex-auth-json` or `claude-env` (exactly one of `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY`). Don't write it into task metadata or logs. A `null` credential result means cancellation stopped the task before it started — never that an export failed.
 - **Checking authentication at submit is a promise.** Returning `projectAuthCheckAtSubmit: true` from `prepare` tells Paperclip to skip `check_project_auth` and leave that check to your `submit` handler. It doesn't mean preparation already checked anything. Inside `submit`, validate the effective configuration and the current project grants *before* you install credentials or start the task, and reject anything that conflicts or has changed since preparation. Paperclip pins the configuration, provider, and projects on the lease and checks them again at dispatch; a new preparation clears that. Leave the flag off to keep the separate check. Older Paperclip versions reject the flag.
+- **Saying you already checked is a promise too.** Return `projectAuthChecked: true` from `prepare` only when that preparation ran the managed project-authentication check for this launch's configuration, provider and projects, and the check allowed them. Paperclip then records the same proof an allowed `check_project_auth` would and doesn't send the separate check. It matters most on a warm attach, which has no `submit` step, so it saves a round trip on every warm turn. Without the flag, Paperclip sends the separate check as before.
 - **Preparation is idempotent.** The same task and requirements must give the same configuration, and a late preparation result must not authorize anything after a cancellation.
 - **You choose the working directory.** Paperclip doesn't supply one. Resolve the assignment into mounts and a `cwd`, which must be a normalized absolute path that isn't a filesystem root. Runner checks the directory on its own filesystem, and the session records it. Keep it the same for recovery: a different directory fails the recovery, and Paperclip won't substitute a folder of its own.
 
@@ -1237,6 +1380,22 @@ When an agent in your environment uploads a file through an API call or register
 The request carries the submitted Runner `identity`, the validated `projectIds`, a `path`, and a `maxBytes` limit of at most 10 MiB (exported as `MAX_ENVIRONMENT_TASK_FILE_BYTES`). Relative paths resolve from the task's prepared workspace. Absolute paths can reach other locations granted to the task, such as the agent's home, but never your supervisor's files or another agent's.
 
 Refuse inactive tasks, paths that escape, symlinks, hard links, anything that isn't a regular file, protected credentials, oversized files, and files that change while you read them. Return a `file` result with the content as `base64`, its `byteSize`, and its `sha256` digest. Paperclip checks the result and the task's authority again before publishing it.
+
+##### Passing the run's environment variables
+
+People can set environment variables for an agent's runs, for example in the agent's configuration. On your Runner tasks, Paperclip only hands them over when you ask for them. Return `configuredEnvironmentVersion: 1` from `describe`, and each `submit` carries a `configuredEnvironment`: a plain object of variable names and values. Set them for the Runner you launch, and treat values as you would a credential, because some of them can come from secrets. Keep them out of task metadata, status, and logs.
+
+The SDK validates the object for you with `environmentTaskConfiguredEnvironmentSchema` (the TypeScript type is `PluginEnvironmentTaskConfiguredEnvironment`). Names must match `^[A-Za-z_][A-Za-z0-9_]{0,127}$`, values can't contain a NUL character, and three exported limits apply:
+
+| Constant | Value | Limit |
+|---|---|---|
+| `MAX_CONFIGURED_ENVIRONMENT_KEYS` | `128` | Variables per task |
+| `MAX_CONFIGURED_ENVIRONMENT_ENTRY_BYTES` | `65536` | UTF-8 bytes of one name plus its value |
+| `MAX_CONFIGURED_ENVIRONMENT_BYTES` | `262144` | UTF-8 bytes of all names and values together |
+
+If your plugin doesn't advertise the version and the run has variables set, the run still starts without them, and its log says *The environment plugin does not support configured environment variables. These variables were not set:* followed by their names and *Update the plugin to deliver them.*
+
+**Variables your platform sets itself.** If your platform sets some variables on every task, so that a person's value would be overridden, list their names in `protectedEnvironmentKeys` on the task-capable entry in `environmentDrivers` (up to 64 names, in the same format). Paperclip then refuses to save those names in the environment variables of one of your environments, or of an agent that runs in one, with a message that names the environment, like *FOO is set by My Environment on its tasks. Remove it from the environment variables, or choose another environment.* Elsewhere, such as in a project's or routine's environment variables or on an agent that runs in a different environment, it saves the value and warns instead: *FOO is set by My Environment on its tasks. Agents running there may see the platform's value instead of this one.*
 
 ##### Giving task commands the run's GitHub identity
 
@@ -1259,7 +1418,7 @@ By default, each run gets its own Runner task. A driver can instead keep a Codex
 - Declare `warmTaskVersion: 1` on the driver and return `warmTaskVersion: 1` from `describe`, but only when your host supports attaching a new run to a running task.
 - Implement `onEnvironmentResumeLease`. Its params now include the new run's `runId`. See [When a sandbox can't be resumed](#when-a-sandbox-cant-be-resumed) for how to report a failure.
 
-An agent gets warm reuse when its Runner lifecycle is **Warm session** or [Automatic](../adapters/paperclip-runner.md#runner-lifecycle) (anything but **Turn by turn**), it has a selected AI account, and your driver declares `warmTaskVersion: 1`. This isn't limited to Codex. A new Runner agent on such a driver is saved as warm, except Muse, OpenAI DOT and Grok Bot agents. Paperclip then sends a `warm` `lifecyclePolicy` (with an `idleTimeoutMs`) in the `submit` launch limits. Each later run's `prepare` carries the exact `priorIdentity` and a stable `accountIdentity`. Record that handoff idempotently before letting the new run in. If anything that matters changes — the account, credentials, workspace, authorized projects, or runtime settings — Paperclip retires the old process first and recovers from its checkpoint. A `runnerLifecycleMode` set on the environment's config overrides the agent's lifecycle.
+An agent gets warm reuse when its Runner lifecycle is **Warm session** or [Automatic](../adapters/paperclip-runner.md#runner-lifecycle) (anything but **Turn by turn**), it has a selected AI account, and your driver declares `warmTaskVersion: 1`. This isn't limited to Codex. A new Runner agent on such a driver is saved as warm, except Muse, OpenAI DOT and Grok Bot agents. Paperclip then sends a `warm` `lifecyclePolicy` (with an `idleTimeoutMs`) in the `submit` launch limits. When Paperclip acquires a lease for a warm Runner, the same idle window also reaches `onEnvironmentAcquireLease` as `runnerLifecyclePolicy: { mode: "warm", idleTimeoutMs }`, so you know how long the sandbox may sit idle between runs. Each later run's `prepare` carries the exact `priorIdentity` and a stable `accountIdentity`. Record that handoff idempotently before letting the new run in. If you return `launchDigestVersion: 1` from `describe`, every `prepare` also carries two digests. `preparationDigest` is a hash of the launch `requirements` minus the values that belong to a single run. It doesn't cover `identity.runId`, `identity.turnId`, `identity.itemId`, or `runtimeContext.mcp` (and `runtimeContext.aggregateDigest`, which depends on it), so it doesn't change between a warm Runner's turns while that preparation is still valid. `runDigest` adds the run, turn and item IDs and the MCP assignment to `preparationDigest`, so it changes from one run to the next. When `preparationDigest` matches the preparation you saved, you only need to move the run identity across. Paperclip recomputes both and refuses a `prepare` whose digests are missing in part or don't match, before it reaches your plugin. If anything that matters changes — the account, credentials, workspace, authorized projects, or runtime settings — Paperclip retires the old process first and recovers from its checkpoint. A `runnerLifecycleMode` set on the environment's config overrides the agent's lifecycle.
 
 ##### Releasing and resuming a settled Runner (gated)
 
@@ -1284,11 +1443,20 @@ Anything else stays an error: a source mismatch, failed authentication, a confli
 
 **Retries.** Replay the original result. A repeated `release` must not release a session that has since resumed, and a repeated `resume` with the same source, claimant, and ticket returns the original outcome. A changed claimant or ticket is a conflict. Keep your replay fencing even after you reclaim the resources, so a delayed request can't change a newer owner.
 
+**Starting the Runner again on resume.** If your host stops a released Runner and has to start it again to resume, two optional `describe` capabilities cover that:
+
+- `resumeRelaunchedRunnerVersion: 1` — every `resume` then carries `relaunchedRunnerVersion: 1`, and you may start the Runner on a different build, as long as its version can read the parked Runner's state: the same version or a newer semantic version (a prerelease counts as older than its release). Report the build as `runner: { version, digest }` on the `resumed` result. Paperclip treats a build that can't read the state as `unavailable`. Without this capability, restart only on the parked build and leave `runner` off the result.
+- `resumeIdentityVersion: 1` — advertise it only if every `resume` starts the Runner again. Paperclip moves the session to the claiming run before it calls `resume`, and adds that run's `runner: { runId, turnId, itemId }` to the request. Archive the source's `runner-state.json` out of the Runner state directory so the Runner starts with fresh state, start the Runner as the claiming run with the new `bootstrapTicket`, and return `runner: { version, digest }` and the archived state as `archivedState` on the `resumed` result. Paperclip accepts that state only if the source had settled: `suspended`, or `ready` with nothing waiting to be sent, every event acknowledged, and no command in progress. A retry with the same source, ticket, and `runner` must return the original result without starting a second Runner.
+
+  Paperclip prepares the claiming run before this `resume`: its `prepare` carries the released source as `priorIdentity`, and the released task isn't claimed yet. The same path also applies after a Paperclip restart. When Paperclip recovers a released task, it starts the Runner again as the claiming run, provided it recorded the build the task was released on, the session's process configuration hasn't changed, it still has the session's saved warm checkpoint, the session isn't moving to another task, and the new run doesn't ask to refresh the agent's tools. So your `prepare` must accept that claiming run without relying on anything you kept in memory before the restart. Otherwise, or without this capability, a restart recovers the task through the older handoff: the task resumes as the previous run and then passes to the new one.
+
+Either way, while a released task can still be resumed, its `status` must report `executionStopped: false`, even when the Runner process is stopped. If it reports a stop, Paperclip replaces the task and can no longer resume the released session on it. Report the stop only once the task can't be resumed. Older Paperclip versions reject these fields, so advertise them only to a version that accepts them.
+
 If you evict a released session gracefully and save it as suspended first, a later run can still continue it through ordinary `resumeFrom` recovery once Paperclip has recorded the physical stop. Missing state, a foreign identity, or an unsettled checkpoint refuses the continuation rather than starting a replacement session.
 
 ##### Telling Paperclip why a task failed
 
-Paperclip doesn't read the text of a task error, so a plain `Error` is an ordinary setup failure. Two structured signals are worth sending.
+Paperclip doesn't read the text of a task error, so a plain `Error` is an ordinary setup failure. Three structured signals are worth sending.
 
 **The installed Runner is the wrong revision.** Throw `PluginEnvironmentTaskError` from `describe` or `submit`, before you prepare or start anything:
 
@@ -1304,17 +1472,29 @@ if (installed.revision !== expectedRevision) {
 
 **A saved session can't be used.** When you refuse a `submit` that has `resumeFrom`, throw an error with `status: 409`, `code: "SESSION_STATE_UNAVAILABLE"`, and a `reason` of `unresolved_operation` or `source_state_unverified`. The worker sends only those three fields and replaces your message with "Plugin Runner source state unavailable". It's a diagnostic only, and never authorizes a retry, a replacement, or cleanup.
 
+**You refused to start the task.** Sometimes your `submit` handler checks the request and decides, for certain, not to start anything. Instead of throwing, return a refusal for the same `taskId`:
+
+```ts
+return { kind: "admission_rejected", taskId, reason: "account_binding_mismatch" };
+```
+
+The `reason` is either `session_state_unavailable` or `account_binding_mismatch`. Only `submit` can return this result; for any other operation it's an invalid reply. The difference from throwing matters: a thrown error leaves Paperclip unsure whether the task started, so it checks the same task's status. A refusal tells Paperclip nothing is running. Paperclip records the refusal on the lease, fails the run with the `runner_task_admission_rejected` cause, and stops automatic retries. The person looking at the run sees "The execution provider refused to start this task. Review the admission reason before retrying. Automatic retries are stopped."
+
 #### Login PTY and duplex channel streaming (optional)
 
 Some environment-driver work is a live, bidirectional stream rather than a one-shot command — a Claude `setup-token` login prompt an operator types into, or a long-lived process the host pipes data through. Two matched sets of optional hooks cover those, and each set advertises its methods only when you implement it. A driver that just leases and executes can ignore both entirely.
 
 **Login pseudo-terminal.** Implement `onLoginPtyOpen`, `onLoginPtyInput`, `onLoginPtyStop`, and `onLoginPtyClose` to run one live login terminal. The worker streams the terminal's output and its eventual exit back through `ctx.loginPty` — `output(hostRouteId, workerSessionId, chunk)` for each fresh chunk and `exit(hostRouteId, workerSessionId, exitCode)` when the child ends — never as an RPC reply. The host correlates each chunk to its route by the identifiers you echo, drops anything with an unknown or mismatched id, and never logs the raw bytes; the default client is a no-op that never throws.
 
+**Sign-in on an existing agent computer.** An `environment_driver` (not just a sandbox provider) can host Claude and Codex sign-in on a saved agent's computer. Set `supportsLoginPty: true` and `creationOperationVersion: 1` on the driver, and implement `onEnvironmentAcquireLease`, `onEnvironmentInspectLease`, and `onEnvironmentReleaseLease` alongside the four login hooks; Paperclip only offers sign-in when all of them are live on the worker. For these logins, lease acquisition receives `purpose: "login"`, a fixed `loginCommandKey` (`"claude"`, `"codex"`, or `"grok"`), a stable `creationOperationId`, and an absolute `requestedExpiresAt`; your lease must not outlive that deadline. Releasing or destroying the lease should remove only the login resources and leave the computer and its other work alone. An omitted `purpose` means an ordinary run, as before. `onLoginPtyOpen` also gets an `expiresAt`, each `onLoginPtyInput` carries an `inputId` (keep the same id and bytes if you retry delivery), and input, stop, and close carry the opening `companyId`.
+
+Codex sign-in also needs the optional `onLoginPtyReadCredential` hook. It receives the `driverKey`, `companyId`, `environmentId`, `providerLeaseId`, and `loginCommandKey: "codex"` (never a path or command) and returns `{ kind: "codex-auth-json", authJson }`. Without it, only Claude sign-in is offered on your computers. Treat the result as secret: don't log or store it.
+
 **Persistent duplex channel.** Implement `onDuplexChannelOpen`, `onDuplexChannelWrite`, `onDuplexChannelStop`, and `onDuplexChannelClose` for a persistent bidirectional channel. The worker streams through `ctx.duplexChannel` — `data(hostRouteId, workerSessionId, chunk)` and `exit(hostRouteId, workerSessionId, exitCode, transportClosed?)`. Unlike login PTY chunks, channel chunks are raw `Uint8Array` bytes, so the worker-to-host hop base64-encodes them: the exported helpers `encodeChannelBytes(bytes)` and `decodeChannelBytes(value)` convert to and from that wire form, and `decodeChannelBytes` returns `null` for a malformed frame so a caller on the trust boundary treats it as a protocol error rather than silently substituting empty bytes. HTTP/2 is the preferred transport; `queue_v1` is the soft-deprecated fallback.
 
 The four worker-to-host notification method names are exported as constants: `LOGIN_PTY_OUTPUT_NOTIFICATION`, `LOGIN_PTY_EXIT_NOTIFICATION`, `DUPLEX_CHANNEL_DATA_NOTIFICATION`, and `DUPLEX_CHANNEL_EXIT_NOTIFICATION`. The per-hook parameter shapes (`PluginLoginPtyOpenParams`, `PluginDuplexChannelOpenParams`, and friends) live in the SDK's `protocol.ts` but are reachable through the hook signatures rather than re-exported as names.
 
-Runner task and storage-provider exports: `MAX_ENVIRONMENT_TASK_FILE_BYTES`, `environmentTaskOperationSchema`, `environmentTaskResultSchema`, `environmentTaskCredentialSchema`, `environmentRunnerLaunchRequirementsSchema`, and `parseEnvironmentTaskResult`, with the types `PluginEnvironmentTaskOperation`, `PluginEnvironmentTaskParams`, `PluginEnvironmentTaskResult`, and `PluginEnvironmentTaskCredential`; plus `workspaceProviderOperationSchema`, `workspaceProviderResultSchema`, `pluginWorkspaceParamsSchema`, `freshWorkspaceSchema`, and `parseWorkspaceProviderResult`, with the types `PluginWorkspaceOperation`, `PluginWorkspaceResult`, `PluginWorkspaceParams`, and `PluginFreshWorkspace`. The host-to-worker methods behind them are `environmentTask` and `workspaceOperation`.
+Runner task and storage-provider exports: `MAX_ENVIRONMENT_TASK_FILE_BYTES`, `environmentTaskOperationSchema`, `environmentTaskResultSchema`, `environmentTaskCredentialSchema`, `environmentRunnerLaunchRequirementsSchema`, and `parseEnvironmentTaskResult`, with the types `PluginEnvironmentTaskOperation`, `PluginEnvironmentTaskParams`, `PluginEnvironmentTaskResult`, and `PluginEnvironmentTaskCredential`; plus `workspaceProviderOperationSchema`, `workspaceProviderResultSchema`, `pluginWorkspaceParamsSchema`, `freshWorkspaceSchema`, `parseWorkspaceProviderResult`, `pluginWorkspacePrepareParamsSchema`, and `parseWorkspacePrepareResult`, with the types `PluginWorkspaceOperation`, `PluginWorkspaceResult`, `PluginWorkspaceParams`, `PluginWorkspacePrepareParams`, `PluginWorkspacePrepareResult`, and `PluginFreshWorkspace`. The host-to-worker methods behind them are `environmentTask`, `workspaceOperation`, and `workspacePrepare`.
 
 Environment failure exports: `PluginEnvironmentRunnerIngressError`, `environmentRunnerIngressErrorData`, and `readEnvironmentRunnerIngressFailure`, with the type `PluginEnvironmentRunnerIngressFailure`; `PluginEnvironmentStopError`, `environmentStopErrorData`, and `readEnvironmentStopFailure`, with the types `PluginEnvironmentStopFailure` and `PluginEnvironmentStopFailureReason`; `environmentResumeErrorData` and `readEnvironmentResumeErrorDiagnostic`, with the type `PluginEnvironmentResumeErrorDiagnostic`; `environmentAcquireErrorData` and `readEnvironmentAcquireErrorDiagnostic`, with the type `PluginEnvironmentAcquireErrorDiagnostic`; `ENVIRONMENT_TASK_ERROR_CODES`, `PluginEnvironmentTaskError`, `environmentTaskErrorCodeData`, and `readEnvironmentTaskErrorCode`, with the type `PluginEnvironmentTaskErrorCode`; `environmentTaskErrorData` and `readEnvironmentTaskErrorDiagnostic`, with the type `PluginEnvironmentTaskErrorDiagnostic`; and `WORKSPACE_OPERATION_FAILURE_REASONS`, `PluginWorkspaceOperationError`, `workspaceOperationErrorData`, and `readWorkspaceOperationFailureReason`, with the type `PluginWorkspaceOperationFailureReason`.
 
@@ -1365,7 +1545,7 @@ To test the interaction, approval, and attachment paths, seed them through `harn
 
 To exercise a lifecycle consumer, seed journal entries with `harness.seed({ lifecycleEvents: [...] })` (a `ResourceLifecycleEvent[]`). The harness's `ctx.events.listLifecycle` and `ctx.events.acknowledgeLifecycle` follow the same rules as the host: the `events.subscribe` capability check, the `1`–`100` limit, creation-first and one-event-per-resource delivery, and the error when you acknowledge out of order.
 
-To test [per-project credentials](#private-per-project-credentials), seed them with `harness.seed({ projectInstanceSecrets: [{ companyId, projectId, values }] })`. The harness's `ctx.projects.getInstanceSecrets` applies the same scope as the host: it needs the `projects.instance-secrets` and `events.subscribe` capabilities, `"project"` in `resourceLifecycle`, and a seeded, unarchived project in that company. It then returns a copy of the seeded values (or an empty object). `ctx.projects.resolveGitCredential` checks for `projects.git-credentials` and then always throws "Git credentials require a matching host project operation", since the harness never runs a host project operation; stub it if your tests need a token.
+To test [per-project credentials](#private-per-project-credentials), seed them with `harness.seed({ projectInstanceSecrets: [{ companyId, projectId, values }] })`. The harness's `ctx.projects.getInstanceSecrets` applies the same scope as the host: it needs the `projects.instance-secrets` and `events.subscribe` capabilities, `"project"` in `resourceLifecycle`, and a seeded, unarchived project in that company. It then returns a copy of the seeded values (or an empty object). `ctx.projects.resolveGitCredential` checks for `projects.git-credentials` and then always throws "Git credentials require a matching host project operation", since the harness never runs a host project operation; stub it if your tests need a token. `ctx.projects.readSnapshots` builds each snapshot from the harness's seeded projects, workspaces, entities, and per-project credentials, so it needs the same capabilities and setup as `getInstanceSecrets` plus `projects.read` and `project.workspaces.read`.
 
 `ctx.agents.getRuntime` checks for the `agents.lifecycle.manage` capability in the harness but has no built-in data — it throws "Agent runtime state requires a host service fixture" — so stub it when your tests need runtime inputs. `ctx.agents.getRuntimeIdentity` works the same way and throws "Agent runtime identity requires a host service fixture".
 

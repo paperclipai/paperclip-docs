@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: OpenCode Adapter
 seo_description: Run OpenCode on the Paperclip host when you want provider and model routing in OpenCode's own format, plus session resume across heartbeats.
 ---
@@ -93,7 +93,7 @@ Paperclip wakes an OpenCode agent for a heartbeat when it's given work, and new 
 Between heartbeats, the session carries over like this:
 
 - **On `opencode_local`,** Paperclip resumes the OpenCode session with `--session` when the stored session `cwd` matches the current `cwd`. If the directory moved, a fresh session starts.
-- **On Paperclip Runner,** the Runner records the native session identity and recovers through OpenCode's supported session-load path. Recovery rechecks the saved provider, environment, credential and task authority, and it isn't a guarantee that every interrupted operation resumes. Under the **Automatic** [Runner lifecycle](/reference/adapters/paperclip-runner/#runner-lifecycle), a local OpenCode agent with no managed connection stays warm for 5 minutes after a run.
+- **On Paperclip Runner,** the Runner records the native session identity and recovers through OpenCode's supported session-load path. Recovery isn't a guarantee that every interrupted operation resumes. Under the **Automatic** [Runner lifecycle](/reference/adapters/paperclip-runner/#runner-lifecycle), a local OpenCode agent with no managed connection stays warm for 5 minutes after a run. In a sandbox environment whose provider supports reuse, an OpenCode agent with no managed connection keeps its sandbox warm between runs too, so a follow-up doesn't upload the whole workspace again.
 
 To start clean on the next heartbeat, open **More actions (⋯)** in the agent header and choose **Reset Sessions**, or use **clear session for these tasks** on a run's page.
 
@@ -123,7 +123,7 @@ If the task doesn't move, open the agent's **Runs**, then the latest run. A mode
 
 ## Models and custom providers
 
-`model` must be a full `provider/model` id that your provider serves. Common ids include `openai/gpt-5.2-codex`, `openai/gpt-5.6-sol`, `anthropic/claude-sonnet-5-5`, `anthropic/claude-haiku-5-5`, `google/gemini-4-argon` and `xai/grok-4.7`. Run `opencode models` for the authoritative list on your machine.
+`model` must be a full `provider/model` id that your provider serves. Common ids include `openai/gpt-5.2-codex`, `openai/gpt-5.6-sol`, `openai/gpt-6.2-sol`, `anthropic/claude-sonnet-5-5`, `anthropic/claude-fable-5-2`, `anthropic/claude-haiku-5-5`, `google/gemini-4-argon` and `xai/grok-4.7`. Run `opencode models` for the authoritative list on your machine.
 
 **The model pre-flight.** Before a run, Paperclip checks your configured model against `opencode models`:
 

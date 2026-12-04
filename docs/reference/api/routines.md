@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Routines API
 seo_description: Paperclip's recurring execution layer. Run an agent on a schedule, fire it from a webhook, or kick it off manually, and see what a routine does not do.
 ---
@@ -42,7 +42,21 @@ You cannot have an `active` routine without an assignee agent. If you try to cre
 GET /api/companies/{companyId}/routines
 ```
 
-Returns all routines for the company, newest updates first.
+Returns the company's routines, newest updates first.
+
+You can narrow the list with these optional query parameters:
+
+| Parameter | What it keeps |
+|---|---|
+| `projectId` | Routines in this project. |
+| `q` | Routines whose title or description contains this text, ignoring case. |
+| `status` | Routines with this status, such as `active`. |
+| `assigneeAgentId` | Routines this agent runs. |
+| `responsibleUserId` | Routines this person is responsible for. |
+| `responsibilityId` | Routines linked to this responsibility, or whose project is linked to it. |
+| `unfiled=true` | Routines with no link to a proposed or active responsibility, either on the routine itself or on its project. |
+
+`responsibilityId` and `unfiled` depend on the experimental [Areas & Responsibilities](../../experimental/responsibilities.md) setting. While that setting is off, they return `404` with code `responsibilities_disabled`.
 
 Each list item includes:
 
@@ -137,6 +151,7 @@ Body:
 | `activityGatePolicy` | no | `always` (default) or `require_external_activity`. See [Activity Gate](#activity-gate). |
 | `activityGateScope` | no | `company` (default) or `project`. Only used when the policy is `require_external_activity`. |
 | `variables` | no | Template variables for the routine title, description, and run payloads. |
+| `env` | no | Environment variables for the routine. Secret bindings are normalized before storage. See [Variables a plugin environment sets itself](#variables-a-plugin-environment-sets-itself). |
 
 Agents can only create routines assigned to themselves. Board users can create routines for any agent they can assign.
 
@@ -265,9 +280,8 @@ All create fields are updatable. You can also send `responsibleUserId` to change
 
 Agent access is narrower than board access:
 
-- an agent can only update routines assigned to itself
-- an agent cannot reassign a routine to a different agent
-- if an agent tries to enable a routine for someone else, the API rejects it
+- an agent can update routines assigned to itself, and routines the person its run acts for is responsible for (see [Agent Access Rules](#agent-access-rules))
+- changing who runs it needs that person to have `tasks:assign`, and so, on a routine it doesn't run, do turning it on and changing its schedule; otherwise the API returns `403`
 
 You can use this endpoint to:
 
@@ -277,6 +291,20 @@ You can use this endpoint to:
 - adjust variables or priority
 - turn the activity gate on or off
 - transfer the routine to another person with `responsibleUserId`
+
+### Replace the schedule in the same change
+
+Send `schedule` to change when the routine runs in the same update and revision as its other fields:
+
+```json
+{ "schedule": { "cronExpression": "0 9 * * 1", "timezone": "Europe/Berlin" }, "baseRevisionId": "<latest-revision-id>" }
+```
+
+Paperclip updates one of the routine's schedule triggers (or adds one if it has none) to this time and turns it on, and turns off its other schedule triggers; triggers of other kinds don't change. Send `"schedule": null` to disable all of the routine's schedule triggers. If you leave out `timezone`, Paperclip takes it from the routine's existing schedule trigger; if there is none, from the time zone saved in the responsible person's preferences. If it has neither, the request fails with `422` (`Name a time zone for this schedule: the routine has no schedule yet and its person has no time zone saved`).
+
+### Variables a plugin environment sets itself
+
+Some plugin environments set certain environment variables on their own tasks; their driver lists them as `protectedEnvironmentKeys`. If a routine's `env` contains one of those, create and update still save it. The response then adds a `configurationWarnings` array with one entry per such variable: `code` is `protected_environment_variable`, `field` is the variable's path (such as `env.KEY`), and `message` names the environments that set it. Runs in those environments may see the platform's value instead of yours. In the app, you see the same message when you save changes to an existing routine.
 
 ### Change the responsible user
 
@@ -341,7 +369,7 @@ The gate is only consulted for scheduled ticks. Webhook firings and manual runs 
 
 ## Trigger Types
 
-Routines support three trigger kinds:
+Routines support three trigger kinds you'll use day to day, plus an experimental fourth:
 
 ### Schedule
 
@@ -391,6 +419,16 @@ Supported signing modes in the code are:
 
 When you create a webhook trigger through the API and omit `signingMode`, the default is `bearer`.
 
+#### Agents can only create authenticated webhooks
+
+If an agent creates the trigger, it has to pick a mode that authenticates the sender — anything except `none`. An agent that sends `"signingMode": "none"` gets a `403` with this message:
+
+```text
+Agents can only create authenticated webhook triggers. Use signingMode "bearer" (the default) or a signed mode such as "hmac_sha256". If the sender cannot authenticate its requests, ask a person to choose an unauthenticated webhook on the board.
+```
+
+The same check runs when an agent updates a webhook trigger or restores a routine revision: an agent can't switch an authenticated webhook to `none`. Board users keep every option, including `none`. If a person already set a webhook up with `none`, an agent can still edit that trigger's other fields.
+
 Replay windows are only used for the timestamped `hmac_sha256` mode and must be between 30 and 86,400 seconds. The default is 300 seconds.
 
 The `webhookUrl` is built from the server's public origin. External senders such as GitHub or Fireflies can only deliver to a publicly reachable HTTPS address — see [HTTPS and public access](../deploy/https.md). The UI warns when a URL points at `localhost`, a private network, a Tailscale `.ts.net` host, or plain HTTP.
@@ -404,6 +442,16 @@ The `webhookUrl` is built from the server's public origin. External senders such
 ```
 
 API triggers do not create a public URL. They exist so the routine can be fired explicitly through the routine run endpoint.
+
+### Heartbeat (standing check)
+
+```json
+{
+  "kind": "heartbeat"
+}
+```
+
+A `heartbeat` trigger is a standing check. Paperclip doesn't start a run for it; instead, while the routine is active, the trigger is on, and the `enableResponsibilities` setting is on, whenever the routine's agent wakes on its heartbeat timer without a task, that wake's prompt includes the routine's instructions to carry out. It's part of the experimental [Areas & Responsibilities dashboard](../../experimental/responsibilities.md), so while the `enableResponsibilities` setting is off, creating one fails with `422` (`Standing checks are not enabled`, code `standing_checks_not_enabled`). See [Automation and standing checks](responsibilities.md#automation-and-standing-checks) for how an agent reports what it found.
 
 ---
 
@@ -499,8 +547,24 @@ The `lastWebhookDelivery` object has:
 | `status` | `received`, `rejected` | `received` means the signature and payload passed; `rejected` means authentication failed. |
 | `receivedAt` | ISO timestamp | When the delivery landed. |
 | `test` | boolean | `true` for a setup-pending test delivery. |
+| `previous` | object or `null` | Only on a test delivery: the last real (non-test) delivery from before testing started, or `null` if there wasn't one. |
 
 To finish setup, `PATCH /api/routine-triggers/{triggerId}` with `setupPending: false`. From that point on, real deliveries create runs. The test delivery you sent during setup is **not** replayed — only events received after the trigger is enabled fire the routine.
+
+### Testing a live webhook again
+
+You can put a live webhook back into test mode with `PATCH /api/routine-triggers/{triggerId}` and `{ "setupPending": true }`. While it's testing, no delivery starts the routine, and each authenticated delivery the trigger doesn't ignore, real events from the sender included, is recorded as a test.
+
+Only some triggers can go back into test mode:
+
+| Case | Response |
+|---|---|
+| The trigger isn't a webhook | `422` — *Only webhooks can be tested* |
+| The webhook was removed (`archived`) | `409` — *This webhook was removed* |
+| The webhook is disabled | `409` — *Turn the webhook on before testing it* |
+| The routine is archived | `409` — *This routine is archived* |
+
+Send `{ "setupPending": false }` to go live again. If the last delivery was a test, Paperclip sets `lastWebhookDelivery` to that test delivery's `previous` value (the last real delivery, or `null`). Events received while testing aren't replayed. Starting a test is logged as `routine.trigger_test_started`; finishing it is logged as `routine.trigger_setup_finished`.
 
 ---
 
@@ -516,8 +580,8 @@ You can update:
 - `label`
 - `enabled`
 - `cronExpression` and `timezone` for schedule triggers
-- `signingMode` and `replayWindowSec` for webhook triggers
-- `setupPending` — only the value `false` is accepted, which finishes setup and enables the webhook for real deliveries (see [Webhook setup and test deliveries](#webhook-setup-and-test-deliveries))
+- `signingMode` and `replayWindowSec` for webhook triggers (agents can't change an authenticated webhook to `none` — see [Agents can only create authenticated webhooks](#agents-can-only-create-authenticated-webhooks))
+- `setupPending` — `false` finishes setup (or testing) and enables the webhook for real deliveries; `true` puts a live, enabled webhook back into test mode (see [Webhook setup and test deliveries](#webhook-setup-and-test-deliveries) and [Testing a live webhook again](#testing-a-live-webhook-again))
 - `archived` — `true` archives the trigger (retires it from the active set), `false` restores it
 
 If you enable a schedule trigger, the routine must still have resolvable required variables.
@@ -564,7 +628,7 @@ Body:
 
 | Field | Required | Notes |
 |---|---|---|
-| `source` | no | Defaults to `manual`. The code also accepts `api`. |
+| `source` | no | Defaults to `manual`. Board callers can also send `api`. When an agent starts the run, it's always recorded as `manual`, whatever `source` the agent sends. |
 | `triggerId` | no | If present, it must belong to the routine and be enabled. |
 | `payload` | no | Arbitrary JSON payload stored on the run. |
 | `variables` | no | Explicit variable overrides. |
@@ -843,26 +907,29 @@ A run skipped by the concurrency policy carries no `failureReason` — it record
 
 The list view also shows the current active issue for a routine when one exists.
 
-In the UI, a routine's **Runs** section lists the execution issues the routine created — the same issue list used elsewhere, filtered to this routine's `routine_execution` issues — so you can search them and change status, priority, or assignee in place. Runs that never created an issue, such as skipped ticks, appear only in this endpoint and in the recent runs on the routine's overview.
+In the UI, **History** on the routine page lists the execution issues the routine created, newest first, 20 at a time — the same tasks you get from `GET /api/companies/{companyId}/issues?originKind=routine_execution&originId={routineId}`. Runs that never created an issue, such as skipped ticks, appear in this endpoint. The page just counts, among the routine's 25 most recent runs, those that were folded into a task that was still in progress.
 
 ---
 
 ## Agent Access Rules
 
-Agents can read routines in their company, but they can only manage routines assigned to themselves.
+Agents can read routines in their company. They can create routines assigned to themselves, and manage routines assigned to themselves or routines the person their run acts for is responsible for. An agent acts for a person when that person directed its run: it's their own chat or a task they made, or their message woke it. Managing any other routine gets `403` (`Agents can only manage routines assigned to themselves, or routines the person they work for is responsible for`).
 
 | Operation | Agent | Board |
 |---|---:|---:|
 | List routines | ✅ | ✅ |
 | Get routine details | ✅ | ✅ |
 | Create routine | ✅ own only | ✅ |
-| Update routine | ✅ own only | ✅ |
-| Add trigger | ✅ own only | ✅ |
-| Update trigger | ✅ own only | ✅ |
-| Delete trigger | ✅ own only | ✅ |
-| Rotate trigger secret | ✅ own only | ✅ |
-| Manual run | ✅ own only | ✅ |
+| Update routine | ✅ own, or its person's | ✅ |
+| Add trigger | ✅ own, or its person's | ✅ |
+| Update trigger | ✅ own, or its person's | ✅ |
+| Delete trigger | ✅ own, or its person's | ✅ |
+| Rotate trigger secret | ✅ own, or its person's | ✅ |
+| Restore revision | ✅ own, or its person's | ✅ |
+| Manual run | ✅ own, or its person's | ✅ |
 | Fire public trigger | ✅ if the HTTP signature matches | ✅ |
+
+Changing who runs a routine (taking it over or handing it on) always needs the person the agent acts for to have `tasks:assign`, as it would for a person. On a routine the agent doesn't run, so do turning it on, changing its schedule, adding, changing, or deleting a trigger, restoring a revision, and starting a run. Otherwise the agent gets `403` (`Agents can change who runs a routine, turn it on or change its schedule only on routines they run, unless the person they act for may assign tasks`). An agent can only restore a revision in which it runs the routine itself; any other gets `403` (`Agents can only restore routine revisions assigned to themselves`). An agent's change, other than only moving the routine to another folder, is saved as a new routine revision. When the agent acts for the routine's responsible person, the `routine.updated` activity entry records that person as `onBehalfOfUserId`.
 
 Board operators need `tasks:assign` permission for actions that assign work to agents other than themselves.
 

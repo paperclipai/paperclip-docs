@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Goals and Projects API
 seo_description: Goals form the higher-level intent tree; projects group the concrete deliverables under them. Endpoints for both, and how the two link together.
 ---
@@ -170,12 +170,16 @@ Projects have a few important implementation details:
 - `visibility` is `open` (the default) or `private`. A private project is visible only to its access members — see [Project Access Members](#project-access-members). Only the project's privacy owner or a company owner or admin can change it; the person who makes a project private is added as a member.
 - `status` defaults to `backlog`.
 - `leadAgentId` is optional.
+- `decisionOwnerUserId` is optional: the person who gets this project's inbox cards that nobody else owns, ahead of the company's default decision owner. Only a board user can change it, the person you pick has to be an active company member, and sending `null` removes it. See [Decision owners](attention.md#decision-owners).
 - `targetDate` is optional.
 - `goalIds` is preferred for new code.
 - `workspace` can be supplied during create to seed the first workspace in the same request.
 - `env` is the project environment binding config. Secret bindings are normalized before storage.
-- `executionWorkspacePolicy` is an advanced runtime policy object. Set its `storageProviderPluginId` to an installed plugin's ID to let that plugin own the project's storage and task workspaces (see [Plugins that store your project's code](../../administration/plugins.md#plugins-that-store-your-projects-code)); set it to `null` to keep Paperclip's local behavior. If you leave it unset when you create a project, the installed default applies when one plugin claims it, and more than one claim fails with a conflict. A plugin-backed project can't change its storage later: that request fails with a conflict too.
+  Some plugin environments set certain variables on their own tasks (their driver's `protectedEnvironmentKeys`). If `env` contains one of those, create and update still save it, but the response adds a `configurationWarnings` array with one entry per such variable: `code` is `protected_environment_variable`, `field` is the variable's path (such as `env.KEY`), and `message` names the environments that set it. Agents that run in those environments may see the platform's value instead of yours, so rename the variable or remove it if you need your own value to win.
+- `executionWorkspacePolicy` is an advanced runtime policy object. Set its `storageProviderPluginId` to an installed plugin's ID to let that plugin own the project's storage and task workspaces (see [Plugins that store your project's code](../../administration/plugins.md#plugins-that-store-your-projects-code)); set it to `null` to keep Paperclip's local behavior. If you leave it unset when you create a project, storage comes from an environment (see `environmentId` below). A plugin's project default doesn't attach a project to that plugin by itself. If you set both a storage plugin and an environment, they must agree, or the request fails with `409` and the code `project_environment_incompatible`. Storage is fixed once the project exists: an update that asks for different storage, in either direction, fails with `409` and the code `project_storage_locked` (*"A project stays on the workspace storage chosen when it was created"*). An update that leaves `storageProviderPluginId` out keeps the current storage.
 - Project responses return the saved `executionWorkspacePolicy` as is, plus a separate `workspaceProvider` object showing what applies: `source` (`project` when the policy holds a saved choice, including `null`, or `core` when it holds none), the selected `pluginId` and `displayName`, the available `providers` (each with `id`, `displayName`, and `isDefault`), the resulting `effectivePolicy`, and any `error`.
+- `environmentId` is create-only and picks the project's storage. Send one of the environments from [List Project Environments](#list-project-environments) and the project takes the storage that environment uses. Paperclip doesn't save the environment on the project: the project's runs still go to each agent's default environment, then the instance default. Leave it out (and leave `storageProviderPluginId` unset) and Paperclip uses the caller's default environment: the calling agent's default, or for a person their primary agent's default, then the instance default, then local.
+- `expectedStorageProviderPluginId` is an optional safety check you can send on create. Pass the `storageProviderPluginId` you saw for that environment in [List Project Environments](#list-project-environments) (`null` for Paperclip's own storage). If the environment's storage has changed since then, the request fails with `409` and the code `project_environment_incompatible` instead of quietly picking different storage.
 - `archivedAt` can be set when archiving a project.
 
 Project statuses are:
@@ -211,6 +215,22 @@ GET /api/companies/{companyId}/projects?includeArchived=true
 The value is matched as the exact string `true`, so `includeArchived=1` and `includeArchived=TRUE` do not opt you in.
 
 **Behaviour change:** archived projects used to come back in this list by default. If you have an integration that was reading archived projects from this route, add `includeArchived=true` to keep the results you had before, or filter on `archivedAt` yourself if you only wanted the active ones all along.
+
+### List Project Environments
+
+```
+GET /api/companies/{companyId}/project-environments
+```
+
+Use this before creating a project to see where its working files can live. It returns:
+
+- `groups` — one entry per storage owner. Each has a `storageProviderPluginId` (`null` for Paperclip's own storage) and its `environments`, each with just an `id` and `name`. Environments in the same group can share a project's working files.
+- `defaultEnvironmentId` — the caller's default environment, when it can hold project storage. If it can't and there's only one group, this is the first environment in that group, so a single storage option is used automatically.
+- `error` — a message when the default environment can't be used and no fallback was picked (`defaultEnvironmentId` is `null`), otherwise `null`.
+
+It leaves out environments a project can't use, and it never returns provider configuration.
+
+When `error` is set, creating a project without an `environmentId` (and without a `storageProviderPluginId`) fails with `409` and the code `project_environment_unavailable`. Send one of the listed environments instead. Asking for an environment that isn't listed fails the same way, with *"The selected environment is unavailable for this project. Select an available environment."*
 
 ### Get Project
 
@@ -312,6 +332,8 @@ PATCH /api/projects/{projectId}
 ```
 
 This endpoint also accepts the legacy `goalId` field, but `goalIds` should be preferred.
+
+A project has no environment of its own to change. Update ignores `environmentId` and `expectedStorageProviderPluginId`, and the project's runs follow each agent's environment. Its storage can't change either; see `executionWorkspacePolicy` in the project fields above.
 
 ### Delete Project
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Environments: Remote Execution Targets
 seo_description: Run agents somewhere other than the Paperclip host. Define named targets over SSH or a provider sandbox, and assign them per instance or per agent.
 ---
@@ -19,7 +19,7 @@ One machine doesn't fit every agent. Some work needs isolation from the host, so
 1. Go to **Settings → Experimental**.
 2. Turn on **Enable Environments** — *"Show environment management in company settings and allow project and agent environment assignment controls."*
 
-The **Environments** tab in **Settings** is always visible, but until you flip the flag it only asks you to enable Environments in the experimental settings. The flag also reveals the environment pickers on agent and project configuration.
+The **Environments** tab in **Settings** is always visible, but until you flip the flag it only asks you to enable Environments in the experimental settings. The flag also reveals the environment picker on agent configuration.
 
 ## Set up your first environment
 
@@ -34,7 +34,27 @@ The **Environments** tab in **Settings** is always visible, but until you flip t
 Then route work onto it:
 
 - **Per agent** — the agent configuration form gains an **Environment override** picker (*"Default: …"* plus each environment as `name · driver`).
-- **Per project** — project configuration's execution-workspace settings gain an **Environment** dropdown. This one lives inside the isolated-workspaces controls, so it also needs [Isolated Workspaces](isolated-workspaces.md) enabled and more than one selectable environment. The dropdown doesn't currently pick where runs go: a run uses the agent's override, then the instance default.
+
+Projects don't pick an environment. A run goes to its agent's override, then the instance default. What a project does keep is its storage: when you create one, its working files go wherever your primary agent's environment (or, without an override, the instance default environment) keeps them. If your environments can't all share the same project storage, the **Create project** dialog lets you pick under **Available in**, and the project's configuration later shows which environments can use it. See [Project storage](../guides/projects-workflow/projects.md#project-storage).
+
+### Run on a machine over SSH
+
+An SSH environment runs tasks on a computer you already own. Paperclip doesn't create or replace that machine; it connects to it and uses the harness and workspace you've set up there.
+
+**Reach a machine on your tailnet.** Once an instance administrator has connected a tailnet with the [Tailscale connector](../connectors/tailscale.md), the SSH form gains a **Network** field for instance administrators: **Direct connection** or **Tailscale**. Pick **Tailscale**, choose a **Machine**, and use **Prepare machine pairing** to get a command that installs a fresh key, then run it on the machine. **Host** then fills in by itself, and the machine has to be online when you save. Until a tailnet is connected, the form shows a **Connect Tailscale Network** link in place of the field. **Test** in the form stays off for a Tailscale environment; save it, then test it from the list, where it shows as `ssh via Tailscale`.
+
+**Which AI account the agent uses.** A new SSH environment runs each agent with the AI account you select for that agent in Paperclip, the same way sandbox runs do. That account's subscription or API key is used, and its credentials stay in private directories on the machine. The remote user's own provider login isn't touched. If the agent has no AI account selected, its **Test** and its tasks stop with *"Select an AI account for this agent or enable authentication configured on the remote machine in the SSH environment's advanced settings."*
+
+To use the login that's already on the machine instead, open **Advanced** in the SSH form and turn on **Use authentication configured on the remote machine**. SSH environments created before this setting existed show it turned on, and upgrading doesn't change their saved configuration. The setting works the same for direct and Tailscale connections.
+
+**Task files that outlive the server.** When your instance can keep [remote task workspaces](../reference/deploy/storage.md#remote-task-workspaces) (an external PostgreSQL database, S3 storage, and a stable encryption key), a new task on an SSH machine can keep its files there too. This works for Claude Code, Codex, Cursor, Gemini, Grok, Kimi, OpenCode, Pi, and Paperclip Runner agents. Each task gets its own private folder inside `.paperclip-workspaces`, below the environment's remote path, and the agent works directly in it. Paperclip records that folder and saves copies of it, so a restarted or replaced server reconnects to the same files. This is also how these agents run on a server with no persistent disk of its own. A few things to know:
+
+- **The machine needs Node.js and Git** on the SSH login `PATH`, as well as the agent's harness. Paperclip uses them to prepare the folder and check saved copies.
+- **ACP runs there too.** With an AI account selected for the agent in Paperclip, and **Use authentication configured on the remote machine** off, Claude Code, Codex, Gemini, and Kimi can keep their default ACP engine and run straight in the task folder. The ACP server command, such as `claude-agent-acp`, has to be on the login `PATH`. The CLI engines work in the same folder.
+- **Existing workspaces stay where they are.** A workspace that already lives on the Paperclip server isn't moved to the SSH machine.
+- **The machine is yours.** If a run ends uncertainly or a save fails, the files on the machine are kept and no other run may overwrite them. Paperclip never stops or deletes the SSH computer.
+
+> **Tip:** A passing SSH test proves Paperclip can reach the machine, not that the harness can sign in to its provider. Test the agent too.
 
 ### Custom sandbox images
 
@@ -56,7 +76,7 @@ One kind of kept sandbox deserves a second look: a stopped sandbox kept as a fai
 
 ## When it's off
 
-UI-only gate: the Environments page content, the agent override picker, and the project dropdown are hidden, but existing environments, the default-environment assignment, and captured images are all kept. Flip it back on and everything is where you left it.
+UI-only gate: the Environments page content and the agent override picker are hidden, but existing environments, the default-environment assignment, and captured images are all kept. Flip it back on and everything is where you left it.
 
 ## Caveats
 
@@ -64,6 +84,7 @@ UI-only gate: the Environments page content, the agent override picker, and the 
 - Some provider plugins run Paperclip's Runner inside their own environment instead of giving Paperclip a shell. For those, the **Test** button on an agent's configuration starts a short-lived private session, verifies that Runner starts and answers, and passes only once that session is cleaned up — so you can confirm the setup before real tasks reach it.
 - Those Runner-running plugin environments only run agents through [Paperclip Runner](../reference/adapters/paperclip-runner.md). Pick one for a Codex, Claude Code, OpenCode, or Pi agent and the agent uses Paperclip Runner, since those environments don't offer the Legacy runner. Move a Legacy agent onto one in the agent form and it switches to Paperclip Runner on its own.
 - Those environments also need an AI connection chosen for the agent, in an isolated Runner home, because the account signed in on the provider's machine isn't used. Without one, the agent's **Test** and its tasks stop with a message naming the fix, before anything is started on the provider.
+- A plugin environment can reserve some environment variables because it sets them on its own tasks. If you add one of those to that environment's own environment variables, the save is refused with `protected_environment_variable` and a message naming the variable and the environment: remove it, or choose another environment. An agent whose environment is that one gets the same refusal for its own `env`. Agents on another environment, projects, and routines still save the variable, with a configuration warning that names the environment.
 - On a hosted instance, environments badged **Managed by Paperclip** come from the fleet that runs the instance. You can't edit or delete them; the managed sandbox's environment variables are the one exception. See [Plugin environments](../reference/deploy/environment-variables.md#plugin-environments).
 - Environment management is restricted to board operators regardless of the flag.
 

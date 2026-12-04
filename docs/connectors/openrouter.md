@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1202.0
 seo_title: OpenRouter Connector
 seo_description: Give agents model access through OpenRouter with an API key. Harness and model ID rules, assignment, a bounded test, and fixes.
 ---
@@ -30,7 +30,7 @@ Select the named account in the agent's **Connection** selector and save. Routed
 
 Each run needs a responsible user who may use the credential, and the connection must be installed for that agent or company-wide. The account owner must remain an active company member. Selecting an account does not bypass those checks.
 
-Use the model ID shown by the selected connection. If you leave the connection's model list empty, Paperclip discovers choices from OpenRouter's public catalog and offers a refresh. You can also enter a provider ID yourself. For OpenCode, `anthropic/claude-sonnet-4.5` becomes `openrouter/anthropic/claude-sonnet-4.5`; Claude, Codex, and Hermes retain `anthropic/claude-sonnet-4.5`.
+Use the model ID shown by the selected connection. If you leave the connection's model list empty, Paperclip discovers choices from OpenRouter's public catalog and offers a refresh. You can also enter a provider ID yourself. When you create an agent on a routed connection, the model picker is searchable: type to filter the catalog, or type an ID that isn't listed and choose **Use manual model**. For OpenCode, `anthropic/claude-sonnet-4.5` becomes `openrouter/anthropic/claude-sonnet-4.5`; Claude, Codex, and Hermes retain `anthropic/claude-sonnet-4.5`.
 
 Older OpenRouter accounts without routing metadata retain their OpenCode-only behavior and `openrouter/` model requirement. An existing responsible-user default for that older account can keep working; reconnecting does not silently convert it to a routed connection. Create a new connection when you need the expanded harness support.
 
@@ -88,6 +88,7 @@ If it fails, change only one thing at a time — the model id is the most common
 | The key works but one model is refused | OpenRouter is not routing that model for your account | Choose another model, or check the model's requirements with OpenRouter |
 | Runs fail once usage rises | OpenRouter credit is exhausted or a rate limit applied | Select **Check usage** on the saved account to see the key's credit cap, then top up or raise limits in OpenRouter |
 | Status **needs attention** | The key was revoked or rotated | Reconnect with a current key |
+| *"Could not load models. Retry or enter a model ID manually."* when you create an agent | OpenRouter's public model catalog was slow or unavailable. Paperclip gives it 10 seconds | Refresh the list later, or type the model ID yourself. The connection itself is fine |
 
 Limitations: one connection is one OpenRouter account, and it grants no tool access. A model catalog is a list of choices, not proof of account entitlement or harness compatibility. OpenRouter decides which upstream models your account can reach.
 

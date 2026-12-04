@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1202.0
 seo_title: Company Administration
 seo_description: Set your organization name and logo, manage members and invites, review join requests, and export or import the whole organization in one place.
 ---
@@ -118,9 +118,9 @@ The **Members** page is where you manage human memberships: who belongs to the o
 
 Paperclip uses four human membership roles. The role determines a set of implicit permission grants:
 
-- **Owner** — full company access. Includes creating agents and skills, managing execution environments, inviting humans and agents, managing members and grants, assigning tasks, approving join requests, and managing the tool and MCP setup — connections, runtime slots, gateways, and test calls.
-- **Admin** — an operator with invite and approval powers. Can create agents and skills, manage execution environments, invite users, assign tasks, approve join requests, and manage the tool and MCP setup (connections, runtime, gateways, and test calls) just like an Owner. The one thing an Admin cannot do that an Owner can is manage other members' permissions.
-- **Operator** — a hands-on member who helps run work. Can edit the company's work — create agents and skills, manage execution environments, invite people, assign tasks, use and manage tool connections, and view the agent-action audit feed — but cannot approve join requests or manage member permissions.
+- **Owner** — full company access. Includes creating agents and skills, inviting humans and agents, managing members and grants, assigning tasks, approving join requests, and managing the tool and MCP setup — connections, runtime slots, gateways, and test calls.
+- **Admin** — an operator with invite and approval powers. Can create agents and skills, invite users, assign tasks, approve join requests, and manage the tool and MCP setup (connections, runtime, gateways, and test calls) just like an Owner. The one thing an Admin cannot do that an Owner can is manage other members' permissions.
+- **Operator** — a hands-on member who helps run work. Can edit the company's work — create agents and skills, invite people, assign tasks, use and manage tool connections, and view the agent-action audit feed — but cannot approve join requests or manage member permissions.
 - **Viewer** — read-only access. The only built-in grant is `commentary:view`, so Viewers can read agent commentary in Audit.
 
 The role drop-down in the edit dialog also accepts **Unset**, which leaves the member without any implicit grants.
@@ -133,25 +133,24 @@ For the exact list of what each role grants by default, and what every permissio
 
 The members section shows one row per human member with:
 
-- **User account** — display name and email (or principal id if neither is set).
+- **Name** — the member's avatar and display name, falling back to their email or principal id.
+- **Email** — the member's email, or principal id if there is none.
 - **Role** — the human membership role, or "Unset".
 - **Status** — `active`, `pending`, or `suspended`, rendered as a coloured badge.
-- **Grants** — a comma-separated summary of any explicit permission grants attached to the member. Shows "No explicit grants" when the member only relies on implicit role grants.
-- **Action** — an **Edit** button that opens the member editor.
+- **Action** — an **Edit** button that opens the member editor, and a **Remove** button. **Remove** is greyed out when the member can't be removed, and hovering it shows the reason when Paperclip has one.
 
 If you do not have permission to manage members, Paperclip replaces the page body with a message explaining why. An instance admin who is viewing the page without an active company membership sees a banner noting that the current account has admin-level access but is not a member of this company.
 
 ### Editing a member
 
-Clicking **Edit** opens a dialog with three controls:
+Clicking **Edit** opens the **Edit member** dialog with two controls:
 
-1. **Company role** — the same role list as above, plus "Unset".
+1. **Organization role** — the same role list as above, plus "Unset".
 2. **Membership status** — `Active`, `Pending`, or `Suspended`.
-3. **Grants** — a two-column grid of explicit permission grants. A read-only panel above the grid lists the grants the selected role provides implicitly. Checking a box here stores the grant explicitly on the member, so it persists even if the role later changes.
 
-The keys you will reach for most often are `agents:create`, `skills:create`, `environments:manage`, `users:invite`, `users:manage_permissions`, `tasks:assign`, `tasks:assign_scope`, `tasks:manage_active_checkouts`, `audit:view_agent_actions`, and `joins:approve`. Each box is labelled with a human name and its underlying key for reference. Two of these — `tasks:assign_scope` and `tasks:manage_active_checkouts` — are never part of a role's implicit grants, so the only way a member gets them is by checking the box here. `audit:view_agent_actions` comes with the Operator role only, so check it here to give it to anyone else. For the complete list of keys, what each one gates, and which roles include it by default, see [Roles & Permissions](./roles-and-permissions.md).
+The dialog has no permission grants. To give a member an explicit grant, such as `tasks:assign_scope` or `tasks:manage_active_checkouts`, use `member role-and-grants` on the CLI or `PATCH /api/companies/{companyId}/members/{memberId}/role-and-grants`. For the complete list of keys, what each one gates, and which roles include it by default, see [Roles & Permissions](./roles-and-permissions.md).
 
-Click **Save access** to persist the changes, or **Cancel** to close the dialog without saving.
+Click **Save member** to persist the changes, or **Cancel** to close the dialog without saving.
 
 ### Adding and removing members
 

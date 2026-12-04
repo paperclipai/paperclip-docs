@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Sandbox Providers
 seo_description: Provider plugins that let Paperclip provision external compute as the execution environment for agent runs, instead of running them on the host.
 ---
@@ -9,6 +9,8 @@ seo_description: Provider plugins that let Paperclip provision external compute 
 Sandbox provider plugins let Paperclip provision external compute as the execution environment for agent runs. They live in the parent repo under `packages/plugins/sandbox-providers/` and ship as published npm packages you install from the Plugin Manager (see [Plugins](../../administration/plugins.md)).
 
 A sandbox provider plugin registers an `environmentDriver` of kind `sandbox_provider`. Once installed, the provider is available when you configure a sandbox environment under **Settings → Instance settings → Environments**.
+
+When recovery moves a task to a new sandbox while the old one still holds unsaved files from an interrupted run, Paperclip doesn't destroy the old sandbox yet. It keeps it until those files are recovered or discarded, or for up to 7 days, and the task's activity notes when they're removed.
 
 > **Note:** This overview covers selected configuration fields, not a complete schema reference. The fields below come from each provider's `README.md` in the parent repo at `v2026.512.0`; check your installed provider's documentation for its complete configuration.
 
@@ -42,7 +44,7 @@ Each run's workspace is a `paperclip-workspace` folder in the machine's home dir
 
 ### Reusable leases (opt-in)
 
-Leave `reuseLease` off and every run gets a fresh machine that's deleted when the run releases it. Turn it on and the release suspends the machine instead. The next run resumes the same machine, waking it from whichever state it's in. Paperclip turns off boxd's own auto-suspend on the machines it creates, so the machine is suspended only when a run releases it.
+Leave `reuseLease` off and every run gets a fresh machine that's deleted when the run releases it, unless the agent's **Runner lifecycle** is **Automatic** and its harness is Codex, OpenCode, or Claude: those runs can keep a reusable, warm machine by default (see [Runner lifecycle](paperclip-runner.md#runner-lifecycle) for the exact conditions). Turn it on and the release suspends the machine instead. The next run resumes the same machine, waking it from whichever state it's in. Paperclip turns off boxd's own auto-suspend on the machines it creates, so the machine is suspended only when a run releases it.
 
 A few edge cases:
 
@@ -95,9 +97,11 @@ The current published Daytona SDK dependency is `@daytonaio/sdk`.
 
 ### Reusable leases (opt-in)
 
-Set `reuseLease: true` to keep a warm sandbox around between runs. Instead of deleting the sandbox when the lease is released, the driver stops it, and a later run resumes the same sandbox with Daytona's start call. Because adapter installation and the workspace bootstrap survive between runs, this skips the create-and-bootstrap cost that an ephemeral sandbox pays every time. Leave `reuseLease` at its default of `false` and each run gets a fresh sandbox that's deleted on release, same as before.
+Set `reuseLease: true` to keep a warm sandbox around between runs. Instead of deleting the sandbox when the lease is released, the driver stops it, and a later run resumes the same sandbox with Daytona's start call. Because adapter installation and the workspace bootstrap survive between runs, this skips the create-and-bootstrap cost that an ephemeral sandbox pays every time. Leave `reuseLease` at its default of `false` and each run gets a fresh sandbox that's deleted on release — unless the agent's **Runner lifecycle** is **Automatic** and its harness is Codex, OpenCode, or Claude. Those runs can keep a reusable, warm sandbox by default (see [Runner lifecycle](paperclip-runner.md#runner-lifecycle) for the exact conditions).
 
 Reuse is only considered safe when the run matches the lease that created it. The driver writes a sentinel file (`.paperclip-runtime/reusable-sandbox-lease.json`) into the workspace and gates resume on a fingerprint built from these dimensions: `companyId`, `environmentId`, `agentId`, `executionWorkspaceId`, `adapterType`, and the resource-shaping config (`image`, `snapshot`, `target`, `cpu`, `memory`, `disk`, `gpu`). If any of these change — say you bump the requested CPU or swap the image — the old lease no longer matches, so it's expired and a fresh sandbox is provisioned rather than resuming a mis-sized one. Reuse also needs both `agentId` and `executionWorkspaceId` to be present; runs without them stay ephemeral.
+
+Sometimes a retained sandbox gets stuck on its way down: a process inside ignores the graceful stop, and Daytona keeps reporting the sandbox as `stopping`. You don't have to step in. When the driver is about to start a retained sandbox and has watched it sit in `stopping` for 30 seconds, it forces the stop once and then starts the sandbox, all within the same start deadline. The force stop kills whatever was still running, but a stop keeps the sandbox's disk, so your retained workspace survives. If Daytona refuses the force stop, the driver just keeps waiting for the sandbox to settle, as it did before. No configuration is needed. In traces, the wait shows up as a `lease.wait_transition` span and the forced stop as a `lease.force_stop` span.
 
 ### Quota-safe auto-archive (default)
 
@@ -116,7 +120,7 @@ When Paperclip keeps a sandbox for later inspection or repair instead of deletin
 
 ### Resource overrides need an image
 
-Optional `cpu` (cores, default `4`), `memory` (GiB; one of `1`, `2`, `4`, `8`, default `4`), `disk` (GiB, default `10`), and `gpu` (units) let you request a larger sandbox — but Daytona only honours resource overrides on image-backed creation. Snapshot/default creation rejects them. The driver enforces this up front: if you set any of these fields without an `image`, validation and lease acquisition fail with a clear Paperclip error ("Daytona resource settings require image-backed sandbox creation; snapshot/default sandbox creation cannot override CPU, memory, disk, or GPU") instead of letting Daytona return an opaque one. To run a sized sandbox, configure an `image`; otherwise leave the resource fields unset and Daytona uses its defaults. The default image reference is `daytonaio/sandbox:0.8.0`.
+Optional `cpu` (cores, default `4`), `memory` (GiB; one of `1`, `2`, `4`, `8`, default `4`), `disk` (GiB, default `10`), and `gpu` (units) let you request a larger sandbox — but Daytona only honours resource overrides on image-backed creation. Snapshot/default creation rejects them. The driver enforces this up front: if you set any of these fields without an `image`, validation fails with a clear Paperclip error ("Daytona resource settings require image-backed sandbox creation; snapshot/default sandbox creation cannot override CPU, memory, disk, or GPU.") instead of letting Daytona return an opaque one. When a sandbox is created, a config with a `snapshot` has its resource fields dropped, because the snapshot carries its own sizing. With neither an `image` nor a `snapshot`, creation fails with "Daytona resource settings require image-backed sandbox creation; default sandbox creation cannot override CPU, memory, disk, or GPU." To run a sized sandbox, configure an `image`; otherwise leave the resource fields unset and Daytona uses its defaults. The default image reference is `daytonaio/sandbox:0.8.0`.
 
 ### Warm runner lifecycle (opt-in)
 
@@ -124,14 +128,30 @@ Beyond `reuseLease`, two fields control how the `paperclip_runner` process lives
 
 | Field | Default | Notes |
 |---|---|---|
-| `runnerLifecycleMode` | `"inherit"` | One of `inherit`, `per_turn`, or `warm`. `inherit` uses the agent's own setting. `warm` keeps `runnerd` and the sandbox available between turns instead of tearing them down each turn. `per_turn` reclaims them after every turn. |
+| `runnerLifecycleMode` | `"inherit"` | One of `inherit`, `per_turn`, or `warm`. `inherit` uses the agent's own setting. When nobody chose a lifecycle (the agent's **Runner lifecycle** is **Automatic**), a Codex, OpenCode, or Claude agent defaults to warm on a provider that keeps reusable sandboxes, though with a managed connection only Codex does (see [Runner lifecycle](paperclip-runner.md#runner-lifecycle)). `warm` keeps `runnerd` and the sandbox available between turns instead of tearing them down each turn. `per_turn` reclaims them after every turn. |
 | `runnerIdleTimeoutMs` | `300000` (5 min) | How long an idle warm runner stays alive before it checkpoints and suspends. Validated between `1000` and `86400000` ms. |
 
 `warm` trades a little idle cost for lower per-turn latency, since the runner and sandbox don't have to spin back up between turns. `runnerIdleTimeoutMs` is the backstop that suspends a warm runner nobody is using.
 
+A warm run that succeeds leaves its sandbox running after it finishes, ready for the task's next turn. Paperclip doesn't leave that to the provider's own idle auto-stop. About two minutes after the run's warm window (its runner idle timeout) ends, if no live run or run starting on the task is using the sandbox, Paperclip stops it and keeps it. The next run on the task resumes the same sandbox instead of creating a new one. Auto-stop settings such as Daytona's `autoStopInterval` stay in place as a backstop. Sandboxes held by plugin Runner tasks are left to their plugin.
+
 ### Liveness timeout
 
 `livenessTimeoutMs` (default `30000`) is the per-call timeout for the sandbox liveness read. If a sandbox connection goes silently unresponsive, the read fails fast with an error instead of stalling until the outer operation timeout. Set it to `0` or less to disable the bound. The `timeoutMs` create/start/stop/execute budget is unaffected — start and recovery calls derive their deadline from `timeoutMs`, not this field.
+
+### When a new sandbox is slow to start
+
+Getting a fresh sandbox for a run has its own limit: 180 seconds, or `timeoutMs` if you set it lower. If Daytona still hasn't returned the new sandbox after 90 seconds, the driver looks it up once by its creation name:
+
+- **It's `started`.** The driver uses that sandbox and carries on with setup.
+- **It's still preparing its snapshot** (`pending_build`, `building_snapshot`, or `pulling_snapshot`). The driver keeps waiting, within the 180-second limit.
+- **Anything else.** The attempt ends there, and the half-made sandbox is cleaned up as usual.
+
+A sandbox that ran out of time like this hasn't started any agent work, so Paperclip treats it as a temporary provider problem rather than a setup failure. The run ends with `environment_provider_unavailable` and retries by itself, after about 30 seconds and then after about 60 seconds. If both fail, Paperclip keeps waiting for the provider instead of handing the task to you: it checks again after 1, 2, and then every 5 minutes, and the task reads *Waiting for "<environment name>" to come back. Paperclip continues this task automatically when it does.* Only one waiting task per environment checks the provider; the others carry on by themselves once it hands out sandboxes again. The task offers **Retry** only if the provider is still unavailable after 30 minutes. See [Task can't reach its sandbox provider or remote Runner](../../how-to/debug-stuck-heartbeat.md#19-task-cant-reach-its-sandbox-provider-or-remote-runner).
+
+The same automatic retries apply when the driver can't reach Daytona at all while getting a sandbox, for example after a dropped connection or a connection timeout. The run ends with `environment_provider_unavailable` instead of a setup failure, and the error message is still Daytona's own.
+
+They also apply when Daytona creates the sandbox but can't start it and puts it in its `error` state. The driver deletes that sandbox, and Paperclip tries again with a new one, since no agent work had started. A sandbox that Daytona's create call leaves in `build_failed` is different: its snapshot build failed, and a new sandbox would fail the same way, so that stays a setup failure and isn't retried by itself.
 
 ### When the live log stream drops
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Costs API
 seo_description: Company-scoped endpoints for the four spend questions: what was spent, by whom, against which budget, and how close the company is to its cap.
 ---
@@ -264,7 +264,13 @@ What each one is for:
 
 In `by-agent`, charges that don't belong to an agent — such as background [decision model](./decision-models.md) requests — come back as a row with `agentId: null`. The UI labels it **Paperclip services**.
 
-Rows from `by-agent` and `by-agent-model` include `eventCount` (ledger events in the group, not distinct runs) and `estimatedEventCount`, so you can tell when a total is partly or fully an estimate.
+Rows from `by-agent`, `by-agent-model`, `by-provider`, `by-biller`, and `by-project` include three counts that tell you how much to trust a row's total:
+
+- `eventCount` — ledger events in the group, not distinct runs
+- `estimatedEventCount` — events whose cost is an estimate rather than a reported amount, so you can tell when a total is partly or fully an estimate
+- `unpricedEventCount` — events that have no known price. Usage billed as included in a subscription isn't counted here.
+
+`costCents` only adds up priced usage. Unpriced usage is missing from it, not counted as zero — so when `unpricedEventCount` equals `eventCount` and `costCents` is `0`, treat the cost as unknown rather than `$0.00`. To see which runs are behind it, call [`/costs/data-quality`](#cost-gaps).
 
 ### Spend by user
 
@@ -392,7 +398,7 @@ The request body for both endpoints is the same:
 
 The budget window is calendar-month UTC for company and agent monthly budgets. Sending `0` turns the matching policy off rather than setting a zero-dollar cap.
 
-Both endpoints are board-only. An agent caller gets `403` with code `board_access_required` and a `remediation` that links the matching budget page: the company's budgets page, or that agent's budget tab ([Board-only denials](overview.md#board-only-denials)).
+Both endpoints are board-only, and so is setting a budget anywhere else, such as `budgetMonthlyCents` on an agent update. See [Who can set a budget](agents.md#who-can-set-a-budget). An agent caller gets `403` with code `board_access_required` and a `remediation` that links the matching budget page: the company's budgets page, or that agent's budget tab ([Board-only denials](overview.md#board-only-denials)).
 
 <!-- tabs: cURL, JavaScript, Python -->
 <!-- tab: cURL -->

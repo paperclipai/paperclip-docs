@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Install Paperclip: Local or Self-Hosted
 seo_description: Two supported install paths: a local Node.js 24 setup via pnpm, or a self-hosted server on your own domain. Both finish at the same onboarding flow.
 ---
@@ -316,6 +316,8 @@ sudo journalctl -u paperclip -f
 ```
 
 You should see Paperclip listening on `http://127.0.0.1:3100`.
+
+> **Note:** systemd hands the service a few variables of its own, such as `NOTIFY_SOCKET`. Paperclip strips `NOTIFY_SOCKET`, `LISTEN_FDS`, `LISTEN_PID`, and `LISTEN_FDNAMES` from the environment it hands an agent's process.
 
 ---
 

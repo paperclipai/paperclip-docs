@@ -1,19 +1,19 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: GitHub Connector
 seo_description: Two separate GitHub setups: repository tools for agents, or people working with an agent from issues. Includes the shell Git and gh exception.
 ---
 
 # GitHub
 
-GitHub supports repository tools, GitHub Copilot model access, and an experimental chat/review bot in Paperclip. Repository tools and Copilot share the **GitHub** entry on the **Connectors** page: the row's main button (**Connect** or **Add key**) for repositories, and **Connect Copilot** for Copilot. The bot is its own entry, **GitHub Code Review Bot**. Choose the one for the work you want to do.
+GitHub supports repository tools, GitHub Copilot model access, and an experimental chat/review bot in Paperclip. Each has its own entry on the **Connectors** page: **GitHub** for repositories, issues, and pull requests, **GitHub Copilot** for running agents on your Copilot plan, and, once the **GitHub review bots** experimental setting is on, **GitHub Code Review Bot** for the bot. Choose the one for the work you want to do.
 
 ## Which do you want?
 
 | If you want | Set up | What it gives you |
 | --- | --- | --- |
 | Agents to read and act on repositories as part of their own work | **GitHub** → **Connect** or **Add key** | GitHub actions an agent can call, and for a managed identity the credential the run's shell uses |
-| Agents to run on your GitHub Copilot plan | **GitHub** → **Connect Copilot** | An AI connection holding a Copilot token. It gives model access only, no repository access. See [GitHub Copilot](github-copilot.md) |
+| Agents to run on your GitHub Copilot plan | **GitHub Copilot** → **Connect** | An AI connection holding a Copilot token. It gives model access only, no repository access. See [GitHub Copilot](github-copilot.md) |
 | People to start work from GitHub, or an agent to review PRs | **GitHub Code Review Bot** | A bot App assigned to one agent, with task-bound review tools and PR checks when enabled |
 
 A personal GitHub connection does not create a bot App. Use [GitHub connector setup](github-setup.md) for regular repository tools, or [Set up a GitHub review bot](github-review-bot-setup.md) for the experimental chat journey. Read [Understanding GitHub PR review bots](understanding-github-review-bots.md) to distinguish installation, triggers, and merge requirements.
@@ -132,6 +132,10 @@ Provider channel or repository access determines where a message can reach the i
 > **Note:** Procedure, not a recorded test result. Use a scratch repository or issue.
 
 ---
+
+## Pull request previews in tasks
+
+Your own GitHub connection also helps you read tasks. When you hover or focus a GitHub pull request link in a task, Paperclip shows its title and status, such as **Open**, **Merged**, or **Merge conflicts**. If you've connected your own GitHub account, the lookup uses that connection. It never borrows the agent's identity, and the result is kept for you alone. If the company has no GitHub connection installed, Paperclip uses a company secret named `GITHUB_TOKEN`, `GH_TOKEN`, or `PAPERCLIP_GITHUB_TOKEN`, then the server's own `GITHUB_TOKEN` or `GH_TOKEN`, which only reads public repositories. With no token at all, previews still work for public repositories. If your connection is set up but can't supply access, the card keeps the last status Paperclip saved for that link, or with nothing saved, the card shows only the pull request's reference and address, with no title or status. See [Chat-Style Tasks](../experimental/task-chat.md#bubbles) for what the card shows.
 
 ## Not the same as the workspace git setup
 

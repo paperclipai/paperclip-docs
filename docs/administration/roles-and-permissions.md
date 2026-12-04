@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1202.0
 seo_title: Roles and Permissions Reference
 seo_description: The lookup table behind company access: four roles, every permission key, how grants combine by precedence, and where instance admin sits above it all.
 ---
@@ -54,7 +54,7 @@ There are twenty-two permission keys. Sixteen of them show up as defaults on one
 |---|---|---|
 | `agents:create` | Create (hire) new agents in the company | Owner, Admin, Operator |
 | `agents:read` | Read an agent's redacted configuration, skill settings, instruction content, and configuration and instruction history. It can't change anything, roll back, or run an environment test | — (explicit only) |
-| `agents:configure` | Read and change an existing agent's setup — its adapter config, instructions, role, and budget | Owner, Admin, Operator |
+| `agents:configure` | Read and change an existing agent's setup — its adapter config, instructions, role, and budget. Budget changes need a board user, so an agent holding this key can't change one | Owner, Admin, Operator |
 | `agents:suggest-changes` | Read an agent's setup and propose changes for review, without applying them directly | — (explicit only) |
 | `skills:create` | Create and manage company skills | Owner, Admin, Operator |
 | `skills:suggest-changes` | Propose changes to a company skill for review, without applying them directly | — (explicit only) |
@@ -79,16 +79,16 @@ There are twenty-two permission keys. Sixteen of them show up as defaults on one
 
 Two of the keys come in matched pairs — a *direct* key that applies a change immediately, and a *suggest* key that only proposes one for review:
 
-- **`agents:configure`** lets a member change an existing agent directly. **`agents:suggest-changes`** is the softer counterpart: an agent that holds it (but not `agents:configure`) can *propose* a change to another agent's instructions or profile, which takes effect only once the change is accepted. This is what powers coaching flows like the built-in [Reflection Coach](../reference/api/built-in-agents.md#the-reflection-coach) — it can suggest an improvement to an agent's `AGENTS.md` without hot-swapping it. Both keys also let the holder read the agent's setup, so neither needs `agents:read` as well. Neither key lets an agent terminate another agent. Termination needs a board user on both routes: an agent that calls `POST /api/agents/:id/terminate`, or `PATCH /api/agents/:id` with `status: "terminated"`, gets a `403` with a link to the agent's profile.
+- **`agents:configure`** lets a member change an existing agent directly. **`agents:suggest-changes`** is the softer counterpart: an agent that holds it (but not `agents:configure`) can *propose* a change to another agent's instructions or profile, which takes effect only once the change is accepted. This is what powers coaching flows like the built-in [Reflection Coach](../reference/api/built-in-agents.md#the-reflection-coach) — it can suggest an improvement to an agent's `AGENTS.md` without hot-swapping it. Both keys also let the holder read the agent's setup, so neither needs `agents:read` as well. Neither key lets an agent terminate another agent. Termination needs a board user on both routes: an agent that calls `POST /api/agents/:id/terminate`, or `PATCH /api/agents/:id` with `status: "terminated"`, gets a `403` with a link to the agent's profile. Budgets work the same way: an agent with `agents:configure` that tries to change an agent's budget gets a `403` that points to where a board user can set it. The exception is a company that requires board approval for new agents: there an agent's hire request can include a budget, which takes effect when the board approves the hire. See [Who can set a budget](../reference/api/agents.md#who-can-set-a-budget).
 - **`skills:create`** lets a member author and edit company skills directly. **`skills:suggest-changes`** is meant for proposing a skill edit for review, but neither key decides on its own: the [company skill policy](../reference/api/company-skill-policy.md) governs who can edit company skills.
 
 ### About the explicit-only keys
 
-Six keys never appear in a role's defaults, so a member only receives them through an explicit grant — from the member editor, or `member role-and-grants` on the CLI:
+Six keys never appear in a role's defaults, so a member only receives them through an explicit grant, set with `member role-and-grants` on the CLI. The **Edit member** dialog changes only the role and the membership status:
 
 - **`agents:read`** is the read-only way to look at how an agent is set up. See [Reading agent configuration](#reading-agent-configuration).
 - **`agents:suggest-changes`** and **`skills:suggest-changes`** — the review-gated proposal keys described just above. Grant them to an agent you want proposing improvements without direct write access.
-- **`tasks:assign_scope`** is how you let someone delegate *within their lane* without giving them company-wide assignment power. When a member has `tasks:assign_scope` but not `tasks:assign`, Paperclip evaluates the grant against the scope attached to it and allows the assignment only if the target falls inside that scope. Set the scope in the grant payload (via the member editor's grant, or `member role-and-grants` on the CLI).
+- **`tasks:assign_scope`** lets someone assign work inside a set scope where they can't assign by default: as a viewer, or under an assignment policy that restricts who they may assign to. In those cases, when a member has `tasks:assign_scope` but not `tasks:assign`, Paperclip evaluates the grant against the scope attached to it and allows the assignment only if the target falls inside that scope. Set the scope in the grant payload (with `member role-and-grants` on the CLI).
 - **`tasks:manage_active_checkouts`** is an escape hatch. Normally an issue that an agent has checked out is off-limits to others until it's released; this grant lets the holder reassign or clear that active checkout — handy when an agent has stalled mid-task.
 - **`inbox:manage`** governs *cross-user* inbox access. It matters most for agents: an agent may act on the inbox of the user it is responsible for without holding this key at all, but the moment it needs to touch someone else's inbox, Paperclip looks for an `inbox:manage` grant — and then checks that the grant's scope actually covers the user being acted on. Grant it, scoped, to an agent you want triaging inboxes beyond its own responsible user.
 
@@ -186,6 +186,33 @@ To stop a single runaway agent run from cascading writes across the whole board,
 
 You can review what agents actually did — including these cross-issue writes and the before/after of each field change — from the company **Audit** feed, which requires the `audit:view_agent_actions` grant described above.
 
+### Limiting how one agent works with other agents
+
+Sometimes you want a particular agent to be left alone by its peers (say, a reviewer that should only take direction from people) or to keep to its own lane. **Interaction permissions** let you switch off specific agent-to-agent actions for one agent at a time. They're optional: every setting is allowed until you turn it off, and nothing changes for existing agents until you do.
+
+Each action has an *outgoing* setting (what this agent may do to others) and, where it applies, an *incoming* setting (what other agents may do to this one):
+
+| Action | Outgoing | Incoming |
+|---|---|---|
+| Assign or delegate a task to an agent | `canAssignTasksToAgents` | `canReceiveAssignmentsFromAgents` |
+| Assign a task to a human | `canAssignTasksToHumans` | (normal human rules) |
+| Mention another agent | `canMentionAgents` | `canReceiveMentionsFromAgents` |
+| Comment on a task this agent doesn't own | `canCommentOnOtherTasks` | `canReceiveCommentsFromAgents` |
+| Edit a task this agent doesn't own | `canEditOtherTasks` | `canReceiveTaskEditsFromAgents` |
+| Change another agent's configuration | `canConfigureOtherAgents` | `canReceiveConfigurationChangesFromAgents` |
+
+A few things to know:
+
+- **Both sides have to allow it.** If either the acting agent's outgoing setting or the other agent's incoming setting is off, the action is refused.
+- **Other tasks include people's tasks.** The outgoing comment and edit settings also cover tasks assigned to a person or to no one. The incoming settings only come into play when another agent owns the task.
+- **Off means off.** A switched-off setting isn't overridden by the CEO role, a manager relationship, an assignment grant, or the agent's responsible user. Turning a setting on only lifts this one restriction; every other rule on this page still applies.
+- **People aren't affected.** These settings only limit what agents do. Actions you take yourself follow the normal human rules.
+- **Only people can change them.** You need a board login with `users:manage_permissions`. Agents, including the CEO, can't change them. There's no screen for this yet; use the [`agent interaction-permissions` CLI commands](../reference/cli/agent.md#interaction-permissions) or the [API](../reference/api/agents.md#interaction-permissions).
+- **Changes apply going forward.** Saving doesn't delete comments, undo assignments, or stop running work. Messages that were already queued are checked against the current settings before they're delivered.
+- **They aren't copied in company exports.** Exporting a company leaves these settings out with a warning, so set them again on the imported agent.
+
+When an agent is blocked, it gets a `403` explaining which setting stopped it, for example *"Agent interaction is disabled by canReceiveCommentsFromAgents. A human permission manager can change this setting."*
+
 ---
 
 ## Instance admin — the layer above companies
@@ -208,10 +235,11 @@ On a cloud-managed instance, people don't claim the instance the way a self-host
 
 Owner Instance Admin is the one exception. While it's on, the person holding the `owner` stack role is treated as an instance admin of their own instance. `admin`, `member`, and `support` are not — they stay company-scoped exactly as before.
 
-Two things are worth understanding about how the elevation behaves:
+A few things are worth understanding about how the elevation behaves:
 
-- **Nothing is written down.** Paperclip works the elevation out fresh on every request, at the point where the instance trusts the identity Paperclip Cloud hands it. No instance-admin role row is ever created for it. Turn the feature off and the owner drops back to company scope on the very next request, with nothing to clean up. If the instance can't read its own settings for some reason, it assumes the feature is off: the safe answer wins.
+- **Nothing is written down.** Paperclip works the elevation out fresh on every request, at the point where the instance trusts the identity Paperclip Cloud hands it. No instance-admin role row is ever created for it. Switch the feature off and the next request already treats the owner as company-scoped; there's no stored role to remove. (If the change is written straight to the database or through another server process, a process can take up to 2 seconds to see it.) If the instance can't read its own settings for some reason, it assumes the feature is off: the safe answer wins.
 - **Stale role rows don't ride along — for cloud arrivals.** When someone arrives through the trusted Paperclip Cloud path, the authorization service deliberately skips the `instance_user_roles` lookup, and their own leftover `instance_admin` rows are purged as they authenticate. So a hand-inserted row can't quietly re-elevate a cloud tenant. Be precise about the scope, though: that exclusion follows the *actor*, not the instance. A user who signs in through an ordinary session or a board API key on the same instance is still evaluated against `instance_user_roles` the normal way, so a row left behind for that user does elevate them. Cleaning up stray rows is still worth doing.
+- **The board shows what the owner can actually do.** `GET /api/cli-auth/me` reports `isInstanceAdmin` from the elevation worked out for the current request, so an elevated owner sees the instance-admin controls the backend already lets them use, such as managing Tailscale connections.
 - **The switch is `enableOwnerInstanceAdmin`.** It's on by default for cloud-managed instances and off for self-hosted, and Paperclip Cloud can set it for a whole fleet through the managed configuration document. It is a `managed`-tier flag with no card on the [Experimental](../experimental/overview.md) page, so there is no toggle to look for in the UI — on a cloud-managed instance this is the platform's setting, not yours.
 
 **Running Paperclip yourself?** This feature does nothing. Self-hosted instances have no trusted cloud identity path — that path only exists when the platform sets `PAPERCLIP_CLOUD_TENANT_SERVER_TOKEN` — so the flag is off by default and there is nothing for it to elevate. Instance admin on a self-hosted instance works exactly as described above.
