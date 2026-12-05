@@ -431,7 +431,7 @@ This section only matters on Paperclip Cloud. A self-hosted instance ignores eve
 On a Cloud-managed stack that has a PostHog project token and a stack ID, two things change:
 
 - **Server telemetry goes straight to PostHog** instead of through the collector, as long as `PAPERCLIP_POSTHOG_ENVIRONMENT` is also set. On this path, task IDs are sent unhashed, and each event also carries the stack ID and, when known, the company and the acting person.
-- **Browser analytics can be turned on** for the board UI: page views, clicks, Web Vitals, and session recordings, sent through a same-origin proxy at `/_ph`. Visitors in the EU, the EEA, the UK, and Switzerland see a banner and must choose **Accept** before anything loads. Everyone else has it on by default, except that when the country isn't known, a browser with a European time zone, UTC, GMT, an `Etc/` zone, or no time zone sees the banner too. Anyone can change their choice later with the **Product analytics** switch on their profile settings page. In those consent regions, a browser that sends Do Not Track or Global Privacy Control counts as a decline, and the switch stays off. Recordings hide what you type and customer content such as messages, documents, and connected accounts, but show other page text, such as task titles.
+- **Browser analytics can be turned on** for the board UI: page views, clicks, Web Vitals, and session recordings, sent through a same-origin proxy at `/_ph`.
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -444,7 +444,6 @@ On a Cloud-managed stack that has a PostHog project token and a stack ID, two th
 | `PAPERCLIP_POSTHOG_REPLAY_ENABLED` | on when browser analytics is on | `0` turns session recordings off and keeps the rest of browser analytics. |
 | `PAPERCLIP_POSTHOG_PROXY_MAX_IN_FLIGHT` | `1024` | Most proxy requests in flight for the whole server. |
 | `PAPERCLIP_POSTHOG_PROXY_MAX_IN_FLIGHT_PER_CLIENT` | `128` | Most proxy requests in flight from one public client address. |
-| `PAPERCLIP_POSTHOG_COUNTRY_HEADER` | unset | Name of a request header that the platform edge fills with the visitor's two-letter country code. When it's unset, the browser decides whether to ask for consent from its time zone. |
 
 The two proxy limits take a whole number from 1 to 65536. The server reads them at startup, and an invalid value logs a warning and falls back to the default. A request over a limit gets a `429` with `Retry-After: 1`. The per-client limit is keyed on `req.ip` and only applies when that's a public address, which behind a proxy depends on `TRUST_PROXY` (see [above](#deployment-and-auth)). Behind an untrusted platform hop on a private address, only the server-wide limit applies.
 
@@ -576,6 +575,21 @@ You can define your own environment variables on an agent, project, routine, or 
 - **Every other `PAPERCLIP_*` binding flows through** to the run environment just like a variable with no prefix. Naming a value with the `PAPERCLIP_` prefix no longer causes it to be dropped.
 
 > **Upgrade note (v2026.722.0):** Earlier releases stripped *every* `PAPERCLIP_`-prefixed binding before resolving the run environment, which silently dropped custom secrets you had named with that prefix — those now pass through as expected. In the same change, a static `PAPERCLIP_API_KEY` you set in adapter or config env to override the run token no longer has any effect. If you relied on that override, drop it: the harness-minted run token is now the only source of the run API key.
+
+---
+
+## SDK client (`paperclipai/sdk`)
+
+A script that uses the `paperclip()` client from `paperclipai/sdk` in Node reads these variables when you don't pass the matching option:
+
+| Variable | Meaning |
+|---|---|
+| `PAPERCLIP_API_URL` | Server to talk to, when you don't pass `apiBase`. Without it or a saved context, the client uses `http://127.0.0.1:3100`. |
+| `PAPERCLIP_API_KEY` | Bearer token, when you don't pass `apiKey` and no saved profile supplies one. |
+| `PAPERCLIP_COMPANY_ID` | Company ID or reference, when you don't pass `company`. |
+| `PAPERCLIP_PROFILE` | Name of a saved profile to use, when you don't pass `profile`. |
+| `PAPERCLIP_CONTEXT` | Path to a context file to use instead of `~/.paperclip/context.json`. If that file can't be read, the client falls back to `~/.paperclip/context.json`. A repo-local `.paperclip/context.json` still wins when `PAPERCLIP_HOME` is unset. |
+| `PAPERCLIP_AUTH_STORE` | Path to the stored board sign-in file. Without it, the client reads `auth.json` in `PAPERCLIP_HOME`, or `~/.paperclip/auth.json`. |
 
 ---
 

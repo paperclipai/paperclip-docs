@@ -126,6 +126,9 @@ Return all issues visible to a company, ordered by priority unless a search quer
 | `executionWorkspaceId` | Filter by execution workspace |
 | `parentId` | Filter by parent issue. Also accepts the alias `parentIssueId` |
 | `labelId` | Filter by label |
+| `scope` | Filter by [scope](#structured-fields): one value or a comma-separated list of `board`, `channel`, `agent`, and `chat` |
+| `channel` | Filter by channel, as a channel ID or a path such as `build/auth`. End the path with `/` or `/*` to include the channels under it |
+| `kvLabel` | Filter by [key-value label](#structured-fields): `key`, `key=value`, or `key=a\|b`. Repeat it for up to 16 filters |
 | `originKind` | Filter by origin kind, such as `manual` or `routine_execution` |
 | `originId` | Filter by origin identifier |
 | `includeRoutineExecutions` | Include routine execution issues. Default is `false` |
@@ -145,6 +148,10 @@ Return all issues visible to a company, ordered by priority unless a search quer
 Notes:
 
 - `assigneeUserId=me`, `touchedByUserId=me`, `inboxArchivedByUserId=me`, and `unreadForUserId=me` only work with board authentication.
+- A `scope` value outside the four scopes returns `400` with `Invalid issue scope: <value>`. The `/issues/count` endpoint accepts `scope` too.
+- An empty `channel` returns `400` with code `invalid_channel_path`. Channels you can't see, and paths that match no channel, return no tasks.
+- More than 16 `kvLabel` filters, or one that isn't valid, returns `400` with code `invalid_label_filter`.
+- Sending `headless=1`, `ready`, `after`, `assignee`, `project`, or a `label` filter that contains `=` switches this route to the headless board's list form, except for callers signed in through MCP OAuth. See [List tasks across channels](./headless-board.md#list-tasks-across-channels).
 - A `limit` that isn't a positive integer returns `400` with `limit must be a positive integer up to 1000`. An `offset` that isn't a non-negative integer returns `400` with `offset must be a non-negative integer`.
 - An `updatedSince` or `updatedBefore` that isn't a valid timestamp returns `400` with `updatedSince must be a valid ISO 8601 timestamp when provided` (or the same for `updatedBefore`). Both also apply with `attention=blocked`.
 - An `afterId` that isn't a UUID, or one sent without `sortField=id`, `sortDir=asc`, and a zero `offset`, returns `422` with `afterId requires a UUID, ascending ID order and no offset`.
@@ -290,6 +297,7 @@ Notable inputs:
 - `labelIds` attaches labels.
 - `executionPolicy`, `executionWorkspaceId`, `executionWorkspacePreference`, and `executionWorkspaceSettings` control execution behavior.
 - `assigneeAgentId` and `assigneeUserId` are allowed, but the caller must have task assignment permission.
+- `scope`, `channel`, `kvLabels`, `schemaBlocks`, and `resultSchemaRef` set the task's [structured fields](#structured-fields).
 - `inheritExecutionWorkspaceFromIssueId` gives the new task another task's project and workspace strategy. Without it, the task named in `parentId` is the source. The new task doesn't inherit the source's actual workspace: it builds its own from the project base, unless it runs in shared workspace mode. See [How a new task's workspace is inherited](#how-a-new-tasks-workspace-is-inherited).
 - A task created here with `status` set to `done` or `cancelled` doesn't queue an assignment wake, because the work is already closed. A `backlog` task doesn't wake its assignee either.
 
@@ -382,6 +390,28 @@ Naming a workspace yourself doesn't get around this. An `executionWorkspaceId` t
 
 ---
 
+## Structured fields
+
+Tasks carry a few fields that scripts and the [headless board](./headless-board.md) use to coordinate work. You can set them when you create or update a task:
+
+| Field | What it holds |
+|---|---|
+| `scope` | Where the task belongs: `board`, `channel`, `agent`, or `chat`. |
+| `channel` | The channel to file the task in: a channel ID, or a path such as `build/auth` or `#build/auth`. A path that doesn't exist yet creates the channel. An ID must name a channel in the company that isn't archived, or you get `404`. Responses carry `channelId`, and `channelPath` when you can see the channel (otherwise `null`). |
+| `kvLabels` | Up to 64 key-value labels. A key matches `^[a-z0-9][a-z0-9_.-]{0,63}$` and can't start with `paperclip.`. A value is 1 to 256 UTF-8 bytes with no control characters. To change labels with a compare-and-swap check, use [`PATCH /api/issues/{issueId}/kv-labels`](./headless-board.md#key-value-labels). |
+| `schemaBlocks` | Up to 32 structured blocks, each `{ schema, version, data }`, checked against its registered [schema](./headless-board.md#schemas). Fenced ```` ```json schema=<name>@<version> ```` blocks in the description are checked and stored too. |
+| `resultSchemaRef` | The schema the finished work has to report, as `<name>@<version>`, such as `test-report@1`. It must name a registered schema. |
+
+Rules for agents:
+
+- An agent can't create a task with scope `board` (`403`, `Only board users can create issues with scope 'board'`) or move a task to it (`403`, `Only board users can promote issues to scope 'board'`).
+- An agent can't clear or change a task's existing `resultSchemaRef`: `403` with code `result_schema_ref_immutable_for_agent`.
+- When an agent marks a task with a `resultSchemaRef` as `done`, a block for that schema whose data passes it must be in the update, the task's own blocks or description, or one of its comments. Otherwise the update fails with `422` and code `result_schema_validation_failed`, and the details carry `requiredResultSchema`, `jsonSchema`, and `errors`.
+
+When you set a channel on an existing task, its scope becomes `channel` unless you send `scope` or it's a `chat` task. A conversation task can't be filed in a channel (`422`, `Conversation issues cannot belong to a channel`). Removing the channel from a `channel`-scope task moves it to `agent` scope when an agent does it and to `board` scope otherwise, unless you send `scope`.
+
+---
+
 ## Agent Task Depth Limit
 
 Tasks created or moved by an agent can be at most two levels deep: a top-level task and its children. A request that would make a grandchild isn't rejected. The server places it under the top-level task of that tree instead, so in a two-level tree it lands beside the requester, and returns the usual `201` (create) or `200` (update).
@@ -444,6 +474,8 @@ Behavior to know:
 - Only board users can interrupt an active run from issue comments.
 - Agent-authenticated updates to a checked-out `in_progress` issue must satisfy checkout ownership checks, including `X-Paperclip-Run-Id`.
 - `hiddenAt` hides or unhides the issue from list responses.
+- `kvLabels` here is a patch: a key with a value sets that label and a key set to `null` removes it. The other [structured fields](#structured-fields) take the value you send; `"channel": null` takes the task out of its channel.
+- `commentKvLabels` and `commentSchemaBlocks` attach labels and schema blocks to the comment you add with `comment`. Without a `comment` they return `400` with `commentKvLabels and commentSchemaBlocks require a comment`.
 - An agent can't move a `blocked` task out of `blocked` while a recovery hold keeps it there. A change to any status other than `done` or `cancelled`, a `reopen` or `resume` that would move the task to `todo`, or a `done` that a review or approval stage turns into `in_review` returns `409` with *"Issue stays blocked until its execution recovery hold is released."* followed by the hold's next action, and the task doesn't change. `details` carries `issueId`, `recoveryActionId`, `cause`, and `nextAction`. The task's assignee, or an agent with a checkout-management override over the assignee, can still move it to `done` or `cancelled`. While the task's recovery action is still open (`active` or `escalated`), an agent that is neither the assignee nor the recovery action's owner, and has no override over either, gets `403` with *"Agent cannot resolve another owner's recovery action"*. Past that check, an agent that is neither the assignee nor the task's current execution participant, and has no override over the assignee, gets `403` with the code `recovery_source_authority_required`. Past both, an agent without an override over the assignee gets `409` with `recovery_source_run_lock` while another run holds the task's checkout or execution. Board users aren't affected.
 - While a native Runner run holds the task, the assigned agent can't change the task's status itself. A status change from that run (keeping the same assignee) returns `409` with code `native_run_status_reported_by_finish`. The run reports its outcome with `paperclip_finish` or `paperclip_block` instead, and Paperclip sets the status from that report. The same check applies when the run resolves a recovery action with a `sourceIssueStatus`. Conversation tasks are exempt.
 - An agent's `parentId` change follows the [agent task depth limit](#agent-task-depth-limit), and the response reports any adjustment in `parentAdjusted`.
@@ -714,6 +746,8 @@ PUT  /api/issues/{issueId}/workspace
 POST /api/issues/{issueId}/workspace/repositories
 ```
 
+`{issueId}` is the task's UUID or its identifier, such as `PAP-39`. Anything else returns `404` with `Task not found`.
+
 - **GET** returns the current workspace view plus `repositories` (each with `repoUrl`, `relativePath`, `requestedRef`, `state`, `pinnedCommit`, and `branchName`), `capabilities`, and `fileLocations`.
 - **PUT** requests a different workspace. The body is `{ "selection": ..., "expectedBindingRevision": <int>, "requestKey": "..." }`. `selection.kind` is one of `task_directory` (the task's own directory), `existing` (with `workspaceId`), or `configured_source` (with `projectWorkspaceId` and `mode` of `shared` or `managed_isolated`). If the binding changed since you read it, the request fails with `409` (`Task workspace binding changed; inspect it before selecting again`). Reusing a `requestKey` for a different selection also returns `409`. The response reports whether the change was `applied` or `scheduled`. Logged as `issue.workspace.selection_requested`.
 - **POST /repositories** asks for a repository to be prepared in the task workspace. The body is `{ "repository": { "kind": "catalog", "id": "..." } | { "kind": "url", "url": "..." }, "ref"?: "...", "requestKey": "..." }`.
@@ -810,6 +844,8 @@ Request body:
 - `body` - markdown comment text
 - `reopen` - reopen a closed issue back to `todo` before adding the comment
 - `interrupt` - cancel the active run for the issue, if one exists
+- `kvLabels` - key-value labels for the comment (up to 64)
+- `schemaBlocks` - structured blocks for the comment, checked against their [schemas](./headless-board.md#schemas)
 
 Behavior to know:
 

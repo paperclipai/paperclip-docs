@@ -96,6 +96,28 @@ They are created through the CLI auth challenge flow:
 
 `POST /api/cli-auth/challenges/:id/approve` can mint a board API key as part of the approval flow. `POST /api/cli-auth/revoke-current` only works when the current request is already authenticated with a board API key.
 
+Only a signed-in session, a Paperclip Cloud sign-in (auth source `cloud_tenant`), or the local board in `local_trusted` mode can approve a challenge; a board API key gets `403` with `Board API keys cannot approve CLI authentication challenges; sign in via browser`.
+
+A challenge can also ask for an agent key instead: send `challengeKind: "agent_key"` with `agentName` (required for this kind) and an optional `agentRole`. Approving it gives that agent a new agent API key in the challenge's `requestedCompanyId`, or in the oldest active company you can reach when it has none. If no agent has that name, Paperclip creates one, unless the company requires board approval for new agents (`409`, code `board_approval_required`). The approve response then carries `agentId` and `companyId`.
+
+### Restricted board API keys
+
+You can also manage board API keys directly:
+
+- `GET /api/board-api-keys`
+- `POST /api/board-api-keys`
+- `DELETE /api/board-api-keys/:keyId`
+
+Besides `name` and `expiresAt`, the create body takes three optional restrictions:
+
+| Field | Effect |
+|---|---|
+| `companyId` | The key only reaches this company. |
+| `lockedProfile` | The key always acts under this profile on the [headless board](./headless-board.md#acting-under-a-profile) routes. |
+| `scopes` | `{ "channels"?: [...], "actions"?: [...] }` patterns that limit what the key can do on the [headless board](./headless-board.md#who-can-call-these-routes) routes. |
+
+A key with any restriction never acts as an instance admin, and `GET /api/cli-auth/me` reports only what the key can reach. A restricted key can't list board API keys or revoke them through `DELETE /api/board-api-keys/:keyId` (`403`, code `scope_denied`). It can create a new key only inside its own limits: the same company and profile, and scopes it already covers. A wider request returns `403` with code `company_scope_denied`, `profile_locked`, or `scope_denied`. When the calling key has action scopes, they must allow `board_keys.create`.
+
 `GET /api/cli-auth/me` is a board-only endpoint. It returns the resolved user, company IDs, instance-admin status, auth source, and key ID when the caller is using a board key.
 
 For someone who arrives through Paperclip Cloud (auth source `cloud_tenant`), `isInstanceAdmin` reports the instance-admin rights that request actually has, including the stack owner's elevation from `enableOwnerInstanceAdmin`, rather than stored instance-admin roles. For every other auth source, such as sessions and board keys, it still comes from stored roles. The board reads this endpoint to decide which admin-only controls to show, such as managing Tailscale connections.
@@ -113,7 +135,7 @@ Paperclip accepts two agent token shapes:
 
 ### Agent API keys
 
-Agent API keys are long-lived bearer tokens. They are created on the agent routes, returned once at creation time, and then stored as hashes.
+Agent API keys are long-lived bearer tokens. They are created on the agent routes, by [connecting an agent](./headless-board.md#identity-and-companies), or through an `agent_key` CLI auth challenge. The key value is returned once at creation time and then stored as a hash. A key can have an `expiresAt`; once that time passes, the key no longer authenticates HTTP API requests.
 
 The server rejects new key creation for agents in these states:
 

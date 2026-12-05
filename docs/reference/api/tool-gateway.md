@@ -491,6 +491,8 @@ GET  /api/companies/{companyId}/tools/apps/attention
 
 Send `saveDraft: true` to `connect` to save the connection as a `draft` without contacting the provider yet. It's accepted for remote MCP connectors and for methods whose credentials Paperclip makes per connection, such as the AWS role method; any other method gets a validation error, *"Draft saving requires a remote MCP connector or a method with minted credentials"*. The response has an empty `catalog`. Call `connect` again with `resumeConnectionId` set to the draft's ID to finish it. For an AWS role draft, Paperclip drops any `roleArn` you send with the draft; send it in `configValues` on the resume call instead. `finish` then decides `access` and, from it, builds the profile, its entries, its bindings, and the ask-first policies — the response tells you how many of each it made.
 
+If `connect` saves the connection as a `draft` and then fails to start OAuth sign-in, the error's `details` include the draft's `connectionId`, so you can resume it.
+
 The `attention` route is the one to poll on a dashboard: it lists apps that need a human — a broken health check, an expired credential, newly appeared tools nobody has reviewed.
 
 OAuth has its own two routes:
@@ -558,6 +560,8 @@ GET    /api/tool-connections/{connectionId}/aws-setup
 
 `POST .../tools/connections` creates tool connections only. A `connectionPurpose` other than `tool` returns `422` with `Only tool connections can be created here`, and a `transport` of `chat_sdk` or `voice` returns `422` with `Chat and voice connections cannot be created here`. Neither writes anything. If you leave out `transportConfig`, the connection stores `config` there.
 
+For a board caller, `GET .../tools/connections` also returns `hiddenCount`: how many of the company's connections the list leaves out, such as another person's draft.
+
 `review-counts` returns `pendingActionRequestCount` and `quarantinedCatalogEntryCount` for the connection; both are `0` once the connection is archived. The connector sidebar uses it for the **Review** badge. `profile-configuration` returns `{ profiles }`: the saved profiles behind the connection's Permissions tab, with their `entries` and `bindings`. It lists only the profiles you can see, and it describes saved configuration, not effective access.
 
 Deleting a connection archives it rather than dropping it, and if it was the last connection on its application, that application is archived too.
@@ -565,6 +569,14 @@ Deleting a connection archives it rather than dropping it, and if it was the las
 For a Google connection managed by Paperclip Cloud (Paperclip-managed sign-in), removing it also asks Cloud to end Paperclip's access at Google, and the response reports how that went in `removal.providerAccess`. Revoking one of its identities with `DELETE .../grants/{grantId}` does the same and returns `providerAccess` next to the grant. Both look like `{ "provider": "google", "result": "...", "outcomes": [...] }`, where `result` is `ended`, `ended_unconfirmed`, `other_connections_remain`, `retrying`, or `not_ended`, and `outcomes` holds one diagnostic code per Google sign-in Paperclip tried to end, in order. The field is absent for every other connection, and when every sign-in on it is still used by another Paperclip connection (so there was nothing to end), and a failure at Google never undoes the removal in Paperclip. See [Remove a connection](../../connectors/google-workspace.md#remove-a-connection) for what each result means.
 
 The three `stored-content` routes count and delete what Paperclip saved from the connection's tool calls: result previews, approval previews, app views, and the transcripts of runs that used the connection. They need a signed-in person (not an agent) with permission to configure the connection. `GET .../stored-content` returns the counts, `POST .../stored-content/deletion` starts a background deletion and returns `202` with `{ deletion }`, and `GET .../stored-content/deletion` returns the latest deletion's status (`pending` or `completed`). Add `?deleteStoredContent=true` to `DELETE /api/tool-connections/{connectionId}` to start the same deletion while removing the connection; the response then includes `contentDeletion`. See [Delete data read through a connection](../../connectors/reauthorize-and-disconnect.md#delete-data-read-through-a-connection).
+
+A dedicated account (an identity connected for one agent) can serve other agents too:
+
+```
+PUT /api/tool-connections/{connectionId}/grants/{grantId}/shared-agents
+```
+
+The body is `{ "agentIds": [...] }`, up to 1,000 agent IDs, and it replaces the list of other agents the account serves. It needs `connections:configure` for the connection, and only board users can call it: the person who connected the account, a company `owner` or `admin`, an instance admin, or the local board. Other board users get `403` (`Only the person who connected this account or a company admin can share it with other agents`). Every ID must be an agent in the company that isn't terminated (`422`, code `dedicated_account_agent_invalid`). An account whose grant isn't `active` returns `409` with code `dedicated_account_inactive` (*"Reconnect this dedicated account before you share it"*). The response is `{ grantId, agentIds }`.
 
 A connection can be **installed** onto a `company` or an `agent`, which is how you say who gets to see it at all:
 

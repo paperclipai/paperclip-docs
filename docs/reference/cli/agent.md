@@ -289,6 +289,43 @@ paperclipai agent instructions-file:delete <agent-id> --path notes.md --yes
 
 ---
 
+## `agent connect` and `agent login`
+
+Use these when you want a terminal tool to act as a headless agent with the [board commands](./board.md). Both save the agent's key as a local profile you select later with `--as <name>`. They take the board flags (`--api-base`, `--api-key`, `--company`, `-C, --company-id`, `--as`, `--json`, and the rest listed on [Headless Board Commands](./board.md#shared-flags)), not `--profile`.
+
+```sh
+paperclipai agent connect builder --role engineer --ttl 7d
+paperclipai agent login --name reviewer
+pc tasks claim --ready build/ --as builder
+```
+
+`agent connect <name>` reuses the agent with that name (or URL key) unless it's still pending approval, or creates a headless agent if there is none and the company doesn't require board approval for new agents, mints an API key for it, and saves a local profile.
+
+| Flag | Use |
+|---|---|
+| `--role <role>` | Agent role (e.g. `security`, `engineer`, `general`). Defaults to `general`. |
+| `--ttl <duration>` | Key TTL duration (e.g. `7d`, `24h`). |
+| `--save-profile <name>` | Profile name to save under. Defaults to `<name>`. |
+| `--reveal-key` | Print the unredacted `PAPERCLIP_API_KEY` to stdout. |
+
+It prints export lines for `PAPERCLIP_API_URL`, `PAPERCLIP_COMPANY_ID`, `PAPERCLIP_AGENT_ID`, and `PAPERCLIP_PROFILE`. The `PAPERCLIP_API_KEY` line is a redacted comment unless you pass `--reveal-key`. With `--json` you get the profile path, agent and company IDs, the key ID and expiry, and the same exports.
+
+`agent login --name <name>` gets the key through browser approval instead. It prints an approval URL, opens it in your browser unless you pass `--no-browser`, waits until you approve, and then saves the profile.
+
+| Flag | Use |
+|---|---|
+| `--name <name>` | Agent name to create or connect. Required. |
+| `--role <role>` | Agent role. Defaults to `general`. |
+| `--ttl <duration>` | Key TTL duration (e.g. `7d`). Only applied when the server falls back to the board-token flow; a key approved directly has no expiry. |
+| `--save-profile <name>` | Profile name to save under. Defaults to `--name`. |
+| `--no-browser` | Do not try to open a browser automatically. |
+
+`agent login` fails if the approval is cancelled or expires first.
+
+Profiles are saved as `profiles/<name>.json` in the CLI's local store. See [Local store](./board.md#local-store) for where that is.
+
+---
+
 ## `agent local-cli`
 
 This is the practical bridge for running Claude or Codex **locally** as a Paperclip agent. It accepts an agent ID or shortname/url-key, requires `-C, --company-id <id>`, and in one shot:

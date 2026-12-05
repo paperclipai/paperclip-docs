@@ -262,6 +262,7 @@ Use this page for the rules that apply everywhere. Then jump to the resource-spe
 - [Activity](./activity.md)
 - [Dashboard](./dashboard.md)
 - [Routines](./routines.md)
+- [Headless Board](./headless-board.md)
 
 If you are building against the API from code, the safest mental model is:
 

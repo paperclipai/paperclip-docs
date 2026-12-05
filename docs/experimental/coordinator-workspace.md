@@ -50,6 +50,8 @@ Looking for something? Click the search icon beside the organization menu, at th
 
 Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas & Responsibilities dashboard** experiment is on), **Projects**, **Routines**, **Artifacts**, **Agents**, **Skills**, **Plugins**, **Audit**, and **Settings**, plus **Cases** when that experiment is on. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. To take one back off, hover it and click its unpin icon.
 
+**Plugins** starts out pinned. You can unpin it like any other page.
+
 You can pin agents too, from the chat [contact list](agent-chat.md#opening-a-chat) or the **Agents** list. A pinned agent opens straight into your chat with it. Pages and agents share one list, in the order you pinned them, and you can drag a row by its grip to reorder it (or use the keyboard on the grip). Pins are saved in this browser, for your account, and a pinned agent only shows while its company is selected.
 
 Below **More**, **Recents** mixes your recent tasks, your agent conversations, and projects you've visited in this session, newest first. Opening a task moves it to the top. Chats show the agent's avatar and name. The list scrolls on its own, so a long history doesn't crowd the rest of the sidebar. It only appears once it has something to list. To tuck the whole list away, click the arrow beside the **Recents** heading.
@@ -128,7 +130,7 @@ Outside **Needs attention**, task rows in the list have an archive button too. I
 
 The **Assignee** column shows each agent's avatar or person's profile picture beside the name, and unassigned rows have none. Your columns and their order are remembered per person and company.
 
-Every organization view except **Needs attention** loads in pages, so use **Load more tasks** to pull in more. If a search or filter matches nothing, you'll see *"No tasks match this view"*. **Clear filters** then takes you to **All tasks**, except in **Needs attention**, where it clears the filters and keeps you there.
+Every organization view, **Needs attention** included, loads in pages. Scroll to the bottom or click **Load more tasks** to pull in more. While you're searching or filtering, more tasks load only when you click the button. If loading more fails, you'll see *"Couldn’t load more tasks."* and **Retry loading tasks**. If a search or filter matches nothing, you'll see *"No tasks match this view"*. **Clear filters** then takes you to **All tasks**, except in **Needs attention** and **Archived**, where it clears the filters and keeps you there.
 
 ## Inbox
 
@@ -150,7 +152,7 @@ Use the toolbar above the queue to narrow it down:
 
 - **Search** your cards.
 - Filter by agent (**All agents**) or project (**All projects**).
-- Choose whose cards you see (not in **Waiting**). **Assigned to you** shows your own cards, **No owner yet** shows cards nobody has claimed; after a week without an owner they move to **Company alerts**, which also shows company-wide problems. If you can act in the company, you also get **All assignees** and each person by name, and Inbox opens on **All assignees** until you pick something else. Otherwise it opens on **Assigned to you**.
+- Choose whose cards you see (not in **Waiting**). **Assigned to you** shows your own cards, **No owner yet** shows cards nobody has claimed; after a week without an owner they move to **Company alerts**, which also shows company-wide problems. If you can act in the company, you also get **All assignees** and each person by name. Inbox opens on **Assigned to you** until you pick something else.
 - Group the cards **By type** (the default, which splits them into **Decisions** and **Problems**), **By task**, **By agent**, or **By project**, or pick **No grouping**.
 - The **View** menu opens **Archived**, the cards you hid for yourself, and **Decision history**.
 

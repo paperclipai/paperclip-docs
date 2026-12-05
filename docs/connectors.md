@@ -47,11 +47,13 @@ A plugin's page lives under `/apps/plugin/`. Its header shows the app, what kind
 - **Tool permissions** shows the action settings for one of its tool accounts, with a menu to switch accounts when there are several.
 - **Information** lists the category, sign-in kind, server, and the provider's docs link, when the catalog has them.
 
-Each tool account's row, other than one managed by Composio, Arcade, or Executor, shows its status and who it belongs to, then one button:
+Each tool account's row, other than one managed by Composio, Arcade, or Executor, shows its status and who it belongs to, then at most one button:
 
 - **Settings** opens the account's connection page.
 - **Reconnect** or **Retry access** replaces **Settings** when the account needs attention.
 - **Finish setup** appears instead when setup wasn't finished.
+
+When setup for the connector is turned off on your instance, an account that needs attention shows **Settings** instead, and an account whose setup wasn't finished has no button.
 
 The **⋯** menu on the row has **Permissions** and **Remove connection**. A chat channel's row is different: it shows **Finish setup** only while setup is unfinished, and its **⋯** menu has **Manage** and **Remove connection**.
 

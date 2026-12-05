@@ -41,7 +41,7 @@ The robot account is the stronger boundary: Paperclip checks each call against t
 | **Read only** | Read spreadsheet values and structure | `spreadsheets.readonly` |
 | **Read & edit** | The above, plus update values, formulas, and dimensions | `spreadsheets` |
 
-Neither group asks for Google Drive access. The Sheets scope alone is enough to read and edit spreadsheets the account can open, by spreadsheet ID. If a connection that uses Paperclip's own Google app stops working, select **Reconnect** to sign in again with the scopes above. A connection using your own OAuth app keeps the grant it has until you reconnect it.
+Neither group asks for Google Drive access. The Sheets scope alone is enough to read and edit spreadsheets the account can open, by spreadsheet ID. On Paperclip Cloud, if a connection that uses Paperclip's own Google app stops working, select **Reconnect** to sign in again with the scopes above. A connection using your own OAuth app keeps the grant it has until you reconnect it.
 
 Reviewed operations: `get_spreadsheet` and `get_values` in both groups; `update_spreadsheet`, `update_values`, `update_formulas`, and `insert_dimension` in the editing group only. There is no delete operation on this path.
 

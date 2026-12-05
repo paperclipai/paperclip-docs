@@ -21,6 +21,7 @@ This guide walks through both, shows the approval pages, and explains how to use
 
 - You just installed Paperclip in **authenticated** deployment mode on a server, and the loopback trust is still active → run **Board claim** once.
 - You want to run `paperclipai` commands against that instance from your laptop → run **CLI auth** (`paperclipai auth login`).
+- You want a terminal tool to act as a headless agent rather than as you → run `paperclipai agent connect <name>`, or `paperclipai agent login --name <name>` to approve it in your browser. Both save the agent's key as a local profile that you select with `--as`. See [`agent connect` and `agent login`](../reference/cli/agent.md#agent-connect-and-agent-login).
 - You're using **trusted** deployment mode (loopback-only local dev) → neither flow is required; the CLI and browser already trust the loopback.
 
 ---

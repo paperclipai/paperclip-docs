@@ -66,7 +66,7 @@ Neither **Connected** nor **Healthy** is proof that a particular agent's call wi
 
 The last one appears when Paperclip tried to refresh a sign-in and the provider refused because access had ended, for example because someone removed Paperclip from their Google account. If several people or agents sign in to the connection separately, it shows **Needs attention** with that message once none of their sign-ins still works. A connection with a single sign-in goes back to unfinished setup instead: its row under **Plugins** reads *"Finish setup before agents can use this account."* and offers **Finish setup**. Either way, agents can't use its tools until someone reconnects.
 
-Select **Reconnect** and sign in again. For a connection that went back to unfinished setup, select **Finish setup** on its row under **Plugins** instead, and sign in again from there. The connection, its agent access, and its action settings survive; Paperclip replaces the credential. See [Reauthorize, revoke, or disconnect](reauthorize-and-disconnect.md).
+Select **Reconnect** and sign in again. For a connection that went back to unfinished setup, select **Finish setup** on its row under **Plugins** instead, and sign in again from there. After **Reconnect**, the connection, its agent access, and its action settings survive; Paperclip replaces the credential. See [Reauthorize, revoke, or disconnect](reauthorize-and-disconnect.md).
 
 ### The key stopped working
 

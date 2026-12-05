@@ -131,6 +131,8 @@ The adapter spawns Hermes Agent in single-query mode (`hermes chat -q ...`). Her
 5. Tags sessions as `tool` source.
 6. Reports results back to Paperclip with cost, usage, and session state.
 
+If the cost Hermes prints isn't a usable number (a lone `.`, for example), the run reports no cost rather than an invalid one.
+
 ---
 
 ## Example

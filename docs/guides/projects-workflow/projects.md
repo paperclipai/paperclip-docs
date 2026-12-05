@@ -179,7 +179,7 @@ When a workspace points at a GitHub repository, Paperclip imports that repositor
 
 When a task runs, it reaches GitHub as that task's own identity. But some repository work happens with no task at all — a [storage plugin](../../administration/plugins.md#plugins-that-store-your-projects-code) setting up or cleaning out the project's workspaces, for example. For private repositories, that background work needs your permission to use your GitHub connection. Public repositories never need it.
 
-The **Background GitHub authorization** section, just below **Source repos**, is where you give that permission. Anyone who can edit the project's workspaces can authorize it or revoke the authorization; agents can't.
+The **Background GitHub authorization** section, just below **Source repos**, is where you give that permission. It only appears once one of the project's workspaces points at a GitHub repository Paperclip knows is private. Anyone who can edit the project's workspaces can authorize it or revoke the authorization; agents can't.
 
 1. Open **Select your GitHub account** and pick one of your own GitHub connections. Each is shown as your GitHub login and the connection's name.
 2. Click **Authorize project**.

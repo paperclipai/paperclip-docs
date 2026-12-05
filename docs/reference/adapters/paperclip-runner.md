@@ -139,7 +139,7 @@ Pi also needs its pinned runtime installed on the execution host before it can r
 | **Grok Build** (`acpx`, `grok`) | Qualified Grok Build runtime. See [Grok setup](grok-local.md#grok-build-on-paperclip-runner). |
 | **ACP agents → Cursor** (`acpx`, `cursor`) | Pinned Cursor runtime with an explicit model and Agent, Plan, or Ask mode. See [Cursor setup](cursor-local.md#cursor-on-paperclip-runner). |
 | **GitHub Copilot** (`acpx`, `copilot`) | Qualified Copilot runtime, pinned to Copilot CLI `1.0.88` and installed with Paperclip's packages on macOS and Linux x64. Connect a Copilot token through **Plugins → GitHub Copilot** and pick an explicit model. See [GitHub Copilot](../../connectors/github-copilot.md). |
-| **Google Antigravity** (`acpx`, `antigravity`) | Qualified Google Antigravity runtime, pinned to `1.5.2`, on macOS ARM64, Linux x64, and Linux ARM64 hosts and in Linux x64 cloud environments. Install it on the host with `paperclipai runtime setup antigravity`, connect a Google account or a Gemini API key, and pick an exact model. See [Google Antigravity on Paperclip Runner](#google-antigravity-on-paperclip-runner). |
+| **Google Antigravity** (`acpx`, `antigravity`) | Qualified Google Antigravity CLI, pinned to `1.5.19`. Install it on the host with `paperclipai runtime setup antigravity`, connect a Google account or a Gemini API key, and pick an exact model. See [Google Antigravity on Paperclip Runner](#google-antigravity-on-paperclip-runner). |
 | **ACP agents → Kimi Code** (`acpx`, `kimi`) | Qualified Kimi Code runtime, pinned to `@moonshot-ai/kimi-code` `2.3.3`, on macOS ARM64 and Linux x64. Install it with `paperclipai runtime setup kimi`, bind a company secret as `KIMI_API_KEY`, and type an exact model ID. See [Kimi Code on Paperclip Runner](#kimi-code-on-paperclip-runner). |
 | **ACP agents → Pi** (`acpx`, `pi`) | Qualified Pi 1.0 runtime. Enter an explicit `provider/model` ID; Pi uses the company credentials bound to the agent's environment, such as `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `GEMINI_API_KEY`. See [Pi on Paperclip Runner](#pi-on-paperclip-runner). |
 | **Cursor Cloud (experimental)** (`cursor_cloud`) | Cursor hosts the model and commands in its own cloud environment, so there's no Paperclip computer to choose. Needs an exact model, a `CURSOR_API_KEY`, and a GitHub repository or named Cursor cloud environment. See [Cursor Cloud on Paperclip Runner](#cursor-cloud-on-paperclip-runner-experimental). |
@@ -154,8 +154,8 @@ Managed providers need operator-prepared profiles; they are not configured by pa
 
 ## Configure an agent
 
-1. Create or edit the agent and choose **Paperclip Runner**.
-2. When you pick a harness such as Claude, Pi, GitHub Copilot, or Google Antigravity directly in the agent form, that choice already sets the Runner profile, so there's no separate **ACP agent** selector to fill in.
+1. Edit the agent and set **Harness** to **Paperclip Runner**. It's listed under **Advanced**, and only while the **Paperclip Runner** experimental setting is on. When you switch an existing agent this way, the form converts its settings to the matching Runner profile: ACP Claude, Pi, or Grok for a Claude, Pi, or Grok agent, OpenCode for an OpenCode agent, Cursor Cloud for a Cursor Cloud agent, and Codex for any other.
+2. For a Codex, OpenCode, Claude, Pi, or Grok profile, and for agents whose harness is Google Antigravity or GitHub Copilot, the form hides the Runner's own **Harness** and **ACP agent** lists, because the harness choice already sets the profile. Those lists only appear for a Runner agent whose saved provider isn't one of those profiles, such as Cursor or Kimi Code on ACP.
 3. Select a model. When you edit a saved agent, choose a compatible **Connection** for Codex, OpenCode, Claude, Grok, Pi, GitHub Copilot, or Google Antigravity; Cursor, Cursor Cloud, and Kimi Code use their secret-backed credential environment instead.
 4. Choose the execution environment and review permissions. Cursor Cloud skips this step: Cursor hosts the execution environment, and the form doesn't show an environment picker.
 5. Save and use **Test Environment** before assigning work.
@@ -370,7 +370,7 @@ A passing test proves the key and the connection, not a full run. Your first rea
 
 ### Google Antigravity on Paperclip Runner
 
-Want an agent that runs on Google Antigravity? Antigravity is a qualified Runner provider. It runs through the pinned Google Antigravity ACP runtime (`acpx`, `antigravity`, version `1.5.2`). There's no operator authorization to set up, and you can save and run an Antigravity agent with the **Paperclip Runner** experimental switch off.
+Want an agent that runs on Google Antigravity? Antigravity is a qualified Runner provider. It runs through the pinned Google Antigravity CLI in ACP mode (`agy acp`, version `1.5.19`). There's no operator authorization to set up, and you can save an Antigravity agent with the **Paperclip Runner** experimental switch off.
 
 **Where it runs.** Pick the environment first, because it decides what you need to prepare:
 
@@ -383,7 +383,7 @@ Want an agent that runs on Google Antigravity? Antigravity is a qualified Runner
 
 1. Click **Sign in to Antigravity**.
 2. Finish signing in in the Antigravity browser window, then return to Paperclip.
-3. If setup shows an **Antigravity redirect URL** box and your browser ends on a `127.0.0.1` page that won't load, copy the full URL from the address bar, paste it into **Antigravity redirect URL**, and click **Submit redirect URL**. On some instances this paste step is always required.
+3. If setup shows a box to paste into, copy what it asks for after you sign in: the authorization code shown on the page for **Antigravity authorization code**, or the authorization code or the full URL from your browser's address bar for **Antigravity authorization code or callback URL** (for example when your browser ends on a `127.0.0.1` page that won't load). Paste it and click **Submit**. On some instances this paste step is always required.
 4. When Paperclip shows that Antigravity is signed in, click **Connect**.
 
 If you've already saved a Google account, setup offers to reuse it.
@@ -396,6 +396,8 @@ If you've already saved a Google account, setup offers to reuse it.
 - **In a cloud environment**, it checks that the environment has the verified runtime, and Google checks your sign-in or API key and the model on the agent's first run. If the runtime is missing, Test reports *"This cloud environment does not have the current Google Antigravity runtime. Use the current Paperclip runner image for this environment."*
 
 Antigravity agents run one turn at a time. For how that interacts with warm environments, see [Sessions and task modes](#sessions-and-task-modes).
+
+A saved Antigravity session from an earlier Antigravity release can't be restored. The run fails with `native_provider_state_incompatible`, and the task's recovery card can show the next action *"The current runner cannot restore this task's saved provider session, so retrying this run cannot succeed. Retry the task to continue in a fresh provider session with the same workspace. The earlier provider conversation is not carried over."*
 
 ### Keep working in your own provider home
 
@@ -476,6 +478,14 @@ On Linux, processes inherit the Runner's out-of-memory protection. So if your VM
 When you give the Runner a negative score, the processes it supervises (the provider harness and its tool commands) are set back to `0`. That way the kernel can stop the runaway tool process, and the Runner stays up to report the failure. A value outside the range stops the Runner from starting. A negative score needs the right privilege on the host. If the Runner can't apply the score, it logs a warning and keeps running without the extra protection. The flag only has an effect on Linux.
 
 If your launcher puts a task's processes in a memory cgroup, also pass `--task-memory-cgroup <path>`. The agent is then told its memory limit, and when the kernel kills a process for using too much memory, the agent can see that this is what happened instead of facing an unexplained exit.
+
+### Keep an ACP sign-in in a file on the host
+
+If you launch the Runner yourself and want a Codex, Grok Build, or Google Antigravity ACP session to use a sign-in file you manage, set `PAPERCLIP_ACPX_AUTH_JSON_FILE` in the Runner's launch environment to that file's absolute path. The Runner seeds the session's sign-in from the file. When the provider refreshes the sign-in during the session, the Runner can write the refreshed credential back to the file. Writing back needs a Unix host.
+
+- **Other ACP agents** fail with *"Managed credential files require a supported ACPX profile"*.
+- **Only one source.** Setting the file together with that agent's own key or secret (`OPENAI_API_KEY`, `CODEX_API_KEY` or `PAPERCLIP_ACPX_CODEX_AUTH_JSON_SECRET` for Codex, `XAI_API_KEY` or `PAPERCLIP_ACPX_GROK_AUTH_JSON_SECRET` for Grok, `GEMINI_API_KEY` or `PAPERCLIP_ACPX_ANTIGRAVITY_AUTH_JSON_SECRET` for Antigravity) fails with *"Managed credential file source is ambiguous"*.
+- **Not a task setting.** Paperclip leaves this name out of the environment variables you configure for a run, and removes it before it starts a Runner itself.
 
 ## Local MCP tools on the execution host
 
