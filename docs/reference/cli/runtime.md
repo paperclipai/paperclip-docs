@@ -58,9 +58,9 @@ Installing the runtime doesn't add a Kimi credential. Bind a company secret as `
 
 ## Set up Google Antigravity
 
-`paperclipai runtime setup antigravity` downloads and verifies the pinned Google Antigravity ACP runtime (`1.5.2`) from Google, or verifies an existing installation. Run it before you add a [Google Antigravity agent](../adapters/paperclip-runner.md#google-antigravity-on-paperclip-runner) that runs on the Paperclip host. The supported targets are macOS ARM64, Linux x64, and Linux ARM64. On macOS x64, setup fails with `Antigravity darwin/x64 is inventory-only; its complete runtime closure is not verified`.
+`paperclipai runtime setup antigravity` downloads and verifies the pinned Google Antigravity CLI (`agy` `1.5.19`) from Google, or verifies an existing installation. Run it before you add a [Google Antigravity agent](../adapters/paperclip-runner.md#google-antigravity-on-paperclip-runner) that runs on the Paperclip host. The supported targets are macOS ARM64, macOS x64, Linux x64, and Linux ARM64.
 
-Run it as the OS user that runs Paperclip, from an installed Paperclip distribution. The runtime is cached under `~/.paperclip/runtimes/antigravity`. A successful run prints `Verified Google Antigravity 1.5.2 (<platform>-<architecture>)`, followed by the runtime's patch version. Like Pi setup, it passes your proxy and certificate settings through to the download, but never provider keys or your `HOME`. If it fails, you see `Antigravity setup did not finish. Review its error; an invalid installation is never replaced automatically.`
+Run it as the OS user that runs Paperclip, from an installed Paperclip distribution. The runtime is cached under `~/.paperclip/runtimes/antigravity`. A successful run prints `Verified Google Antigravity 1.5.19 (<platform>-<architecture>), build <build>`. Like Pi setup, it passes your proxy and certificate settings through to the download, but never provider keys or your `HOME`. If it fails, you see `Antigravity setup did not finish. Review its error; an invalid installation is never replaced automatically.`
 
 Installing the runtime doesn't sign you in to Google. You connect a Google account or a Gemini API key when you set up the agent.
 

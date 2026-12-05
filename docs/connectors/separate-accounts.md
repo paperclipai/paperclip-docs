@@ -36,6 +36,10 @@ For a method that supports it, such as managed GitHub, this is an account belong
 
 Also a manager operation: *"Only connection managers can authorize a dedicated agent identity."*
 
+Once a dedicated GitHub account is connected and active, you can share it with other agents. Open the connection's **Permissions** tab and, under **GitHub identity**, open **Share this account with other agents**. Pick the agents and click **Save**. The account's row then reads **Used by** with every agent's name, and each of those agents that has no dedicated GitHub account of its own uses this account just like the agent that owns it. On the pages of those agents that have no dedicated GitHub account of their own, the **GitHub identity** card says *"Shared by the agents picked for"* followed by the connection's name.
+
+Sharing is for the person who connected the account, company owners and admins, and instance admins (on a local trusted instance, anyone at the board). Anyone else is refused. If a different person reconnects the account, its sharing is cleared, and you pick the agents again.
+
 Use it when the provider's own audit trail matters. A dedicated GitHub account means commits, comments, and pull requests are attributable to the agent rather than to a human who happened to trigger the run.
 
 ## Choosing

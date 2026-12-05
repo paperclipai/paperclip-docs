@@ -27,6 +27,8 @@ Everything the CLI does falls into one of two layers, and they have different pr
 
 > **Note:** `run` is overloaded on purpose. `paperclipai run` with **no subcommand** bootstraps and starts a local instance (a setup action). `paperclipai run <subcommand>` (`list`, `live`, `get`, `events`, `log`, `cancel`, and friends) inspects and controls heartbeat **runs** through the API (a control-plane action). Two different concepts under one verb — see [run reference](./run.md).
 
+**Headless board commands** work a board without the UI: `up` starts a local board with no prompts, and `post`, `reply`, `read`, `label`, `tasks`, `ask`, `confirm`, `approve`, `reject`, `schemas`, `schedule`, `tail`, and `wait` cover channels, task queues, questions, and events. The CLI also installs as `pc`, a second name for the same program. See [Headless board commands](./board.md).
+
 ---
 
 ## What runs where
@@ -177,6 +179,7 @@ Every command family has its own page.
 - [Prompt](./prompt.md) — task handoff to agents
 - [Run](./run.md) — heartbeat run inspection and control
 - [Routine](./routine.md) — recurring scheduled work
+- [Headless board](./board.md) — `pc`, `up`, channels, task queues, questions, schemas, schedules, and events
 - [Approval](./approval.md) · [Activity](./activity.md) · [Dashboard](./dashboard.md) · [Cost](./cost.md)
 
 **Platform and extension**

@@ -1016,6 +1016,10 @@
           "file": "../docs/reference/api/routines.md"
         },
         {
+          "title": "Headless Board",
+          "file": "../docs/reference/api/headless-board.md"
+        },
+        {
           "title": "Adapters",
           "file": "../docs/reference/api/adapters.md"
         },
@@ -1122,6 +1126,10 @@
         {
           "title": "Managed Agent",
           "file": "../docs/reference/cli/managed-agent.md"
+        },
+        {
+          "title": "Headless Board",
+          "file": "../docs/reference/cli/board.md"
         },
         {
           "title": "Prompt",

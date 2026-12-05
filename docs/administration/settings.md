@@ -38,12 +38,7 @@ The profile page includes:
 
 Click **Save profile** to persist name or avatar changes. The button is disabled while the name is empty or a save is in flight.
 
-On Paperclip Cloud, when browser analytics are switched on for your instance, the page also shows a **Product analytics** switch below the form. It controls whether this browser shares usage analytics with Paperclip, plus session recordings where those are enabled. Recordings hide what you type and your messages, documents, and connected accounts, but may show page names like task titles. Your choice is saved in this browser only:
-
-- **Where consent is required**, such as the EU and EEA, the UK, and Switzerland, it starts off until you turn it on here or select **Accept** on the analytics banner. There, if your browser sends Do Not Track or Global Privacy Control, analytics stays off and the switch is disabled.
-- **Everywhere else**, it starts on, and you can turn it off here.
-
-Self-hosted instances never show this switch, because they don't send browser analytics at all.
+> **Upgrading from an older release?** On Paperclip Cloud, earlier releases showed a **Product analytics** switch below this form and an analytics banner. Both are gone, so there's no analytics choice to make on this page.
 
 > **Note:** The avatar is stored as an asset under the *selected company*, but the profile itself is a user-level record. If you switch which company is selected in the sidebar later, your avatar keeps working — it's just that new uploads go to whichever company is active when you upload.
 
@@ -236,7 +231,7 @@ Above those sections, and above the warning, sits one personal card. **[Classic 
 - **Beta skills** — lets agents pin beta releases of the Paperclip core skill. Turning it off returns every agent to the default live skill, without removing the pins you saved.
 - **[Built-in Agents](../reference/api/built-in-agents.md)** — shows Paperclip-managed built-in agent surfaces (built-in roster badges and the built-in agent setup controls) and makes the built-in-agent API available. Turn it on before you provision `briefs`, `learning`, or `reflection-coach`; with it off, the built-in-agent routes return `404 Not Found`.
 - **[Cases](../reference/api/cases.md)** — durable work products (blog posts, tweet storms…) that tasks create and iterate on. Adds the **Cases** tab and the agent case API. Turning it off hides the tab and blocks the API; existing case data is kept.
-- **[Chat connectors](../connectors.md#chat-channels-experimental)** — connect agents to Slack, Discord, Microsoft Teams, and Telegram conversations. Turning it off hides chat setup. Existing chat connections are not removed, but Slack tools on a task bound to a Slack thread and Slack search are refused with *"Chat connectors are disabled"*, and a person's board comment is copied to the bound Slack thread only when it wakes the agent. AgentMail and GitHub review bots are unaffected.
+- **[Chat connectors](../connectors.md#chat-channels-experimental)** — connect agents to Slack, Discord, Microsoft Teams, and Telegram conversations. Turning it off hides chat setup. Existing chat connections are not removed, but Slack tools on a task bound to a Slack thread and Slack search are refused with *"Chat connectors are disabled"*, and a person's board comment is copied to the bound Slack thread only when it wakes the agent. [Speko](../connectors/speko.md) voice connections are refused too. AgentMail and GitHub review bots are unaffected.
 - **[Combined Inbox + Task List](../experimental/task-chat.md#an-optional-combined-task-list)** — in the Classic workspace, folds Inbox into **Tasks**: one Tasks row carries the unread badge, and a **Views** menu reaches every personal and organization task view. Coordinator always includes personal views in Tasks.
 - **[Decisions](../guides/day-to-day/decisions.md)** — shows the **Decisions** item in the Classic workspace's main sidebar, the attention home that surfaces the tasks awaiting your input. Coordinator always has **Inbox**.
 - **[Enable Environments](../experimental/environments.md)** — environment management in company settings, plus project and agent environment assignment (including custom sandbox images).
