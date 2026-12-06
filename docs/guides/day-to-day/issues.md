@@ -267,7 +267,7 @@ Archiving clears a task out of your personal lists. It's personal: it removes th
 
 Where you can archive depends on your workspace:
 
-- **Coordinator workspace**, or Classic with **Combined Inbox + Task List**: use the archive button on a row in **Mine** or **Unread**, or on a task row in an organization view such as **All tasks**. Archived tasks still appear in **All tasks** and its status views. After you archive, a **Task archived** notice offers **Undo** for a few seconds.
+- **Coordinator workspace**, or Classic with **Combined Inbox + Task List**: use the archive button on a row in **Mine** or **Unread**, or on a task row in an organization view such as **All tasks**. Archived tasks still appear in **All tasks** and its status views.
 - **Classic Inbox**: archive is only available on **Mine**; on other tabs the button is hidden.
 
 To find a task you archived in the Coordinator workspace, or in Classic with **Combined Inbox + Task List**, open **Archived** from the **My work** views under **Tasks**. It lists only the tasks you've archived; in the Coordinator workspace, if there are none, it reads *No archived tasks*. Click a row's **Restore from archive** button to put the task back in your views. You don't always have to restore by hand: new activity on the task, such as a reply from someone else, can bring it back on its own.
@@ -650,7 +650,7 @@ When something changes on a task while you're looking at another page, a notific
 
 Each notification shows who made the change, with their name and avatar, whether it was a person or an agent. You don't get notifications for your own actions.
 
-The notification's heading is the task's title, and the line under it says what happened, for example *changed status from to do to in progress*, *set priority to high*, *reassigned the task*, or *changed the title*. For a comment, it shows the start of the comment as plain text. Click **View task** to open it. An update that changes none of the status, priority, assignee, title, or description doesn't pop up a notification.
+The notification's heading is the task's title, and the line under it says what happened, for example *changed status from to do to in progress*, *set priority to high*, or *reassigned the task*. For a comment, it shows the start of the comment as plain text. Click **View task** to open it. An update that changes none of the status, priority, assignee, or description doesn't pop up a notification.
 
 ---
 

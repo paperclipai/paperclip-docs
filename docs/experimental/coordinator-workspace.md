@@ -126,7 +126,7 @@ A link can choose the view for you. A link that names a view opens that view, an
 
 In the organization views you can search, filter, and switch between list and board. The list shows the most recently updated tasks first until you choose another sort, and no column header is highlighted until you do. Status, assignee, and label filters and your sort are kept in the page address, so you can reload or share a filtered list. In **All tasks**, a matching subtask also shows its parent tasks for context once they're loaded. **Needs attention** lists only the tasks with a decision waiting.
 
-Outside **Needs attention**, task rows in the list have an archive button too. It archives the task for you only: the task leaves your Mine and Unread views but stays in **All tasks** and its status views. A **Task archived** notice offers **Undo**, and **Archived** lists everything you've archived. See [Archive](../guides/day-to-day/issues.md#archive).
+Outside **Needs attention**, task rows in the list have an archive button too. It archives the task for you only: the task leaves your Mine and Unread views but stays in **All tasks** and its status views. **Archived** lists the tasks you currently have archived. See [Archive](../guides/day-to-day/issues.md#archive).
 
 The **Assignee** column shows each agent's avatar or person's profile picture beside the name, and unassigned rows have none. Your columns and their order are remembered per person and company.
 

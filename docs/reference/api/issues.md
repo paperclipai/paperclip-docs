@@ -1348,6 +1348,7 @@ Request fields:
 
 - `file` - the file payload
 - `issueCommentId` - optional metadata field that links the attachment to a comment
+- `issueLevel` - optional metadata field; send `true` when the file belongs to the task rather than to a comment. It is ignored when `issueCommentId` is set.
 
 Upload rules:
 
