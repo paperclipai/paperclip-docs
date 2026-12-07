@@ -269,6 +269,8 @@ PATCH /api/issues/{issueId}
 
 If the policy is removed (`null`) while a review is in progress, execution state is cleared and the issue is returned to the original executor.
 
+Only board users can drop a stage when they update an issue. When anyone else, such as an agent, sends `executionPolicy` in that update, it has to include every current stage with that stage's `id`. A policy that leaves one out, or sets the policy to `null` while it has stages, returns `403` with code `execution_stage_removal_locked`. To change a policy from an agent, read the issue first and send each existing stage back with its `id`.
+
 ### Advancing a stage (approval)
 
 The active reviewer or approver transitions the issue to `done` with a comment:

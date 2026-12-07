@@ -123,7 +123,7 @@ It loads the config's `.env`, then runs these checks in order, stopping early on
 - agent JWT secret
 - secrets adapter (on Windows, this skips the local key file's permission check, because Windows can't restrict that file with `chmod`)
 - storage
-- database connectivity
+- database connectivity (against `DATABASE_URL` when it is set, otherwise against the database in your config)
 - LLM provider
 - log directory
 - listen port

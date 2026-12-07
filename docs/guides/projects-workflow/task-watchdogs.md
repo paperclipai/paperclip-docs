@@ -48,6 +48,10 @@ The review's outcome lands back in the watched issue's thread, so the record of 
 
 One refinement makes the loop livable: Paperclip fingerprints the stopped state it has already reviewed. If nothing has changed since the last review, no new review task is created. A stalled tree gets looked at once per distinct state, not once per scan, so the watchdog never fills the thread with duplicate reviews of the same silence.
 
+When the tree stops in a new state and the watchdog already has a review task that nothing is running on, Paperclip reuses that task and posts the new state on it. If the task is done, cancelled, or in backlog, Paperclip moves it back to `todo` and assigns it to the watchdog agent, removing any person it was assigned to.
+
+If checking one watchdog fails, the server log reports `task-watchdog reconciliation failed` and Paperclip carries on checking the other watchdogs.
+
 Paperclip reads the watched tree up to 100 levels deep, counting the watched issue as the first. If sub-issues continue below that, it can't prove the whole tree has stopped, so it doesn't open a review — and it rejects any change the watchdog tries to make — until the tree fits again. While a watched tree is over the limit, the server log reports `Delivery reconciliation failed` with an error saying the watchdog has an incomplete subtree, and keeps retrying. In practice this only matters for unusually deep chains of sub-issues.
 
 ---

@@ -39,6 +39,12 @@ How the adapter runs OpenCode:
 - OpenCode runs in the task's prepared workspace, passed as `--dir`. If your `extraArgs` already set `--dir` (before any `--`), your value is kept.
 - A run that hits its timeout fails with `OpenCode execution timed out`.
 
+### Provider API keys
+
+Give OpenCode the key for your model's provider in `env`, as a secret ref like the one in the example below. For a Google model, you can set either `GOOGLE_GENERATIVE_AI_API_KEY` or `GEMINI_API_KEY`. When the agent's environment has a non-empty `GEMINI_API_KEY` and no `GOOGLE_GENERATIVE_AI_API_KEY` (or an empty one), Paperclip copies the Gemini key into `GOOGLE_GENERATIVE_AI_API_KEY` for the run and the environment test. Model discovery does the same.
+
+You can also use an API-key AI connection for OpenAI, Anthropic, Google, or xAI that has no custom routing. It's compatible with an `opencode_local` agent whose `model` starts with that provider's id and a slash, for example `google/` for a Google connection or `xai/` for an xAI one.
+
 ### Example
 
 ```

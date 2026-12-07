@@ -66,6 +66,8 @@ Open **Tasks** to see the work across your company. The API calls these records 
 
    These controls live in the toolbar next to the search input and persist per view.
 
+   In **Board** view, turning on the **Project** column shows each card's project name with its color.
+
    **Your sort order travels with the link.** When you sort a task view, Paperclip writes your choice into the URL as `sortField` and `sortDir` (for example `?sortField=created&sortDir=desc`). Reload the page, come back through a return link, or send the link to a teammate, and the list opens in the same order.
 
 4. **Live run indicators**

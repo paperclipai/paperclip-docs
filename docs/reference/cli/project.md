@@ -68,11 +68,11 @@ paperclipai project get <project-id> --json
 paperclipai project create --company-id <company-id> --name "Launch Site"
 ```
 
-`create` is company-scoped: both `--company-id` and `--name` are required. The remaining options are optional and map directly onto the project record.
+`create` is company-scoped: `--name` is required, and so is a company, from `--company-id`, `PAPERCLIP_COMPANY_ID`, or your context profile. The remaining options are optional and map directly onto the project record.
 
 | Flag | Use |
 |---|---|
-| `-C, --company-id <id>` | Company to create the project in. Required. |
+| `-C, --company-id <id>` | Company to create the project in. Required unless `PAPERCLIP_COMPANY_ID` or your context profile supplies one. |
 | `--name <name>` | Project name. Required. |
 | `--description <text>` | Free-text description. |
 | `--status <status>` | Initial project status. |

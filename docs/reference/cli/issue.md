@@ -46,7 +46,7 @@ paperclipai issue delete <issue-id> --yes
 
 | Flag | Use |
 |---|---|
-| `-C, --company-id <id>` | Company to create the issue in (required). |
+| `-C, --company-id <id>` | Company to create the issue in. Required unless `PAPERCLIP_COMPANY_ID` or your context profile supplies one. |
 | `--title <title>` | Issue title (required). |
 | `--description <text>` | Issue description. |
 | `--status <status>` | Initial status. |

@@ -80,9 +80,9 @@ The `effort` choices in the agent form follow the model you pick:
 
 | Model | Effort levels |
 |---|---|
-| `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-fable-5-2`, `claude-fable-5-1`, `claude-fable-5` | `low`, `medium`, `high`, `xhigh`, `max` |
+| `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-haiku-5-5`, `claude-fable-5-2`, `claude-fable-5-1`, `claude-fable-5` | `low`, `medium`, `high`, `xhigh`, `max` |
 | `claude-opus-4-6`, `claude-sonnet-4-6` | `low`, `medium`, `high`, `max` |
-| `claude-haiku-4-5` | No effort control |
+| `claude-haiku-4-5` and other `claude-haiku-*` models | No effort control |
 | Other models | `low`, `medium`, `high` |
 
 The same levels apply to the Bedrock versions of these models. If you switch to a model that doesn't support the effort you had selected, the form clears the effort so it falls back to Auto.
@@ -157,6 +157,7 @@ Discovered models are cached for about a minute (keyed to the API key and base U
 >
 > - Claude Opus 5.5 (`claude-opus-5-5`, or `us.anthropic.claude-opus-5-5` on Bedrock) needs Claude Code `2.1.280` or newer.
 > - Claude Sonnet 5.5 (`claude-sonnet-5-5`, or `us.anthropic.claude-sonnet-5-5` on Bedrock) needs Claude Code `2.1.284` or newer.
+> - Claude Haiku 5.5 (`claude-haiku-5-5`, or `us.anthropic.claude-haiku-5-5` on Bedrock) needs Claude Code `2.1.293` or newer.
 > - Claude Fable 5.2 (`claude-fable-5-2`, or `global.anthropic.claude-fable-5-2` on Bedrock) needs Claude Code `2.1.321` or newer.
 > - Claude Fable 5.1 (`claude-fable-5-1`, or `us.anthropic.claude-fable-5-1` on Bedrock) needs Claude Code `2.1.251` or newer.
 >

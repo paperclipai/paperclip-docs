@@ -10,7 +10,7 @@ The activity log is the company's audit trail: a chronological record of who did
 
 `activity list` and `activity issue` are read-only. `activity create` is the one mutating command here, and you will rarely need it — the server already writes activity entries automatically as a side effect of normal work (issue updates, document locks, recovery resolutions). Use `activity create` only when you have an external event that genuinely belongs in the company's trail.
 
-All three subcommands accept the [common client options](./common-options.md) (`--api-base`, `--api-key`, `--context`, `--profile`, `--data-dir`, `--json`). `activity list` and `activity create` are company-scoped and require `--company-id`; `activity issue` resolves the company from the issue itself.
+All three subcommands accept the [common client options](./common-options.md) (`--api-base`, `--api-key`, `--context`, `--profile`, `--data-dir`, `--json`). `activity list` and `activity create` are company-scoped and need a company, from `--company-id`, `PAPERCLIP_COMPANY_ID`, or your context profile; `activity issue` takes only the issue ID.
 
 > **Tip:** Add `--json` whenever you are scripting against these commands or piping the output into another tool. Without it, `list` prints one compact inline record per line for fast human scanning.
 
@@ -28,7 +28,7 @@ paperclipai activity list --company-id <company-id> --entity-type issue --entity
 
 | Flag | Use |
 |---|---|
-| `-C, --company-id <id>` | **Required.** The company whose activity log you want. |
+| `-C, --company-id <id>` | The company whose activity log you want. Required unless `PAPERCLIP_COMPANY_ID` or your context profile supplies one. |
 | `--agent-id <id>` | Filter to entries attributed to a single agent. |
 | `--entity-type <type>` | Filter to one entity type, such as `issue`. |
 | `--entity-id <id>` | Filter to one specific entity by id. |
@@ -62,7 +62,7 @@ paperclipai activity create --company-id <company-id> \
 
 | Flag | Use |
 |---|---|
-| `-C, --company-id <id>` | **Required.** The company to record the entry against. |
+| `-C, --company-id <id>` | The company to record the entry against. Required unless `PAPERCLIP_COMPANY_ID` or your context profile supplies one. |
 | `--payload-json <json>` | **Required.** A JSON string describing the activity entry. |
 
 The CLI parses `--payload-json` with `JSON.parse` before sending it, so it must be syntactically valid JSON — wrap it in single quotes in your shell so inner double quotes survive. The server is the authority on which fields a `CreateActivity` payload accepts; an invalid shape comes back as a request error, which the CLI surfaces directly.

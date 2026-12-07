@@ -27,7 +27,7 @@ This is the same Approvals queue you work in the UI — these commands give you 
 | `approval resubmit` | Resubmit a request, optionally with a new payload. |
 | `approval comment` | Add a comment to an approval. |
 
-Every subcommand accepts the [common client options](./common-options.md) (`--data-dir`, `--api-base`, `--api-key`, `--context`, `--profile`, `--json`). The company-scoped subcommands (`list`, `create`) additionally require `-C, --company-id`. Single-approval subcommands operate on an approval ID and do not need a company.
+Every subcommand accepts the [common client options](./common-options.md) (`--data-dir`, `--api-base`, `--api-key`, `--context`, `--profile`, `--json`). The company-scoped subcommands (`list`, `create`) also need a company: pass `-C, --company-id <id>`, or let `PAPERCLIP_COMPANY_ID` or your context profile supply it. Single-approval subcommands operate on an approval ID and do not need a company.
 
 ---
 
@@ -42,7 +42,7 @@ paperclipai approval list --company-id <company-id> --status pending
 
 | Flag | Use |
 |---|---|
-| `-C, --company-id <id>` | **Required.** The company whose approvals you want. |
+| `-C, --company-id <id>` | The company whose approvals you want. Required unless `PAPERCLIP_COMPANY_ID` or your context profile supplies one. |
 | `--status <status>` | Filter the list to a single status (for example `pending`). |
 
 Without `--json`, each row prints as a compact inline record showing the approval `id`, `type`, `status`, and the requesting agent or user. With `--json`, you get the raw array — use that when scripting or piping into another tool.
@@ -83,7 +83,7 @@ paperclipai approval create \
 
 | Flag | Use |
 |---|---|
-| `-C, --company-id <id>` | **Required.** The company the approval belongs to. |
+| `-C, --company-id <id>` | The company the approval belongs to. Required unless `PAPERCLIP_COMPANY_ID` or your context profile supplies one. |
 | `--type <type>` | **Required.** The approval type: `hire_agent` or `approve_ceo_strategy`. |
 | `--payload <json>` | **Required.** The approval payload as a JSON **object** (not an array or scalar). |
 | `--requested-by-agent-id <id>` | The agent making the request. |

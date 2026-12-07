@@ -158,6 +158,8 @@ If automatic retries run out, an edit says *"Automatic saving paused"* with a **
 | `--check` | Check for an available update without applying it. |
 | `--dry-run` | Print the action without changing anything. |
 | `--latest` | Switch to the latest stable channel. |
+| `--beta` | Switch to the beta channel. |
+| `--nightly` | Switch to the nightly channel. |
 | `--canary` | Switch to the canary channel. |
 | `--version <version>` | Install an exact published version. |
 | `--rollback` | Flip back to the retained previous managed payload. |
@@ -165,7 +167,7 @@ If automatic retries run out, an edit says *"Automatic saving paused"* with a **
 | `-y`, `--yes` | Confirm an explicit downgrade without a prompt. |
 | `--json` | Print machine-readable output. |
 
-`--latest`, `--canary`, and `--version` are mutually exclusive — pick at most one.
+`--latest`, `--beta`, `--nightly`, `--canary`, and `--version` are mutually exclusive — pick at most one.
 
 ---
 
@@ -195,9 +197,11 @@ To move onto a new build, use the update command with a channel flag.
 
 ## Switch channels
 
-Without a channel flag, `update` stays wherever you already are: stable stays stable, canary stays canary, and a pinned version stays pinned. Pass a flag to move.
+On a managed install, `update` without a channel flag stays wherever you already are: stable stays stable, beta stays beta, nightly stays nightly, canary stays canary, and a pinned version stays pinned. A global npm install goes to stable unless you pass a flag. Pass a flag to move.
 
 ```bash
+paperclipai update --beta                  # switch to the beta channel
+paperclipai update --nightly               # switch to the nightly channel
 paperclipai update --canary                # try the canary channel
 paperclipai update --latest                # come back to stable
 paperclipai update --version 2026.609.0    # pin to one exact version

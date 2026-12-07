@@ -151,7 +151,7 @@ Skills aren't picked during setup either. Paperclip's own runtime skills are att
 
 A new agent doesn't take work the instant it's created. Paperclip first runs a short setup — it prepares anything the agent needs (including resources a [plugin](../../administration/plugins.md) looks after) and then tests the agent's saved runtime configuration. Tasks you assign during setup aren't lost: they wait in the queue and start as soon as the agent is ready.
 
-While setup runs, a status line under the agent's name in its page header tells you where it's up to — **Preparing agent** or **Verifying agent** — with a short note that work stays queued. The same line appears later when you pause, resume, or terminate the agent: **Pausing agent**, **Resuming agent**, **Terminating agent**, or **Cleaning up agent**.
+While setup runs, a status line under the agent's name in its page header tells you where it's up to — **Preparing agent** or **Verifying agent** — with a short note that work stays queued. The same line appears later when you terminate the agent: **Terminating agent** or **Cleaning up agent**. Pausing and resuming show as a small pill beside the agent's name instead: **Pausing agent**, **Paused**, or **Resuming agent**.
 
 If a step fails, the badge turns red (for example **Agent verification failed**) and Paperclip tells you which step broke and what to do about it — for example, *"The selected model is unavailable. Choose a model supported by the agent's AI connection in Configuration, then retry."* Other messages point you at a failed sign-in, a missing execution command, an unavailable working directory, a test that timed out, or a required plugin that isn't available. Fix the cause, then either wait — Paperclip retries automatically — or click **Retry now** to check again straight away.
 
@@ -736,7 +736,7 @@ Every agent can have its own monthly budget, so one busy agent can't run away wi
 
 ### What's on the Budgets page
 
-- **Budget incidents** — when this agent's budget has crossed its warning or hard-stop threshold, an incident card appears at the top. Resolve a hard stop with **Raise budget & resume**, or click **Keep paused**. For a warning, the buttons are **Raise budget** and **Dismiss warning**. If an action fails, the reason appears right under that incident.
+- **Budget incidents** — when this agent's budget has crossed its warning or hard-stop threshold, an incident card appears at the top. Resolve a hard stop with **Raise budget & resume**, or click **Keep paused**. For a warning, the buttons are **Raise budget** and **Dismiss warning**. If one of these fails, the reason appears right under that incident. A hard stop whose card reads *paused on unpriced or pending usage* has no budget field. Its card offers **Allow unpriced usage**, which switches the agent's budget policy to allow unpriced usage, and **Keep paused**.
 - **The budget card** — what the agent has spent this month against its cap, what's **Remaining**, and a progress bar. Type an amount under **Budget (USD)** and click **Set budget** (or **Update budget** if a cap is already set). Under **Advanced settings** you can choose whether to block new work when usage has no reliable price, and set an amount to **Reserve per run (USD)**.
 
 Budgets are yours to set. Agents can't change their own or anyone else's budget; if one tries, it's told that a board user must do it, with a link to the budget page to use.

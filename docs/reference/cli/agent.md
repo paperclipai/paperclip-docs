@@ -41,7 +41,7 @@ paperclipai agent list --company-id <company-id>
 paperclipai agent get <agent-id>
 ```
 
-`agent list` requires `-C, --company-id <id>` and returns every agent in the company with its role, status, who it reports to, and its monthly budget versus monthly spend (in cents). `agent get <agentId>` returns one full agent record. Use `--json` on either when you are scripting.
+`agent list` needs a company (`-C, --company-id <id>`, or the one from `PAPERCLIP_COMPANY_ID` or your context profile) and lists the company's agents with its role, status, who it reports to, and its monthly budget versus monthly spend (in cents). `agent get <agentId>` returns one agent record. Use `--json` on either when you are scripting.
 
 ---
 
@@ -328,7 +328,7 @@ Profiles are saved as `profiles/<name>.json` in the CLI's local store. See [Loca
 
 ## `agent local-cli`
 
-This is the practical bridge for running Claude or Codex **locally** as a Paperclip agent. It accepts an agent ID or shortname/url-key, requires `-C, --company-id <id>`, and in one shot:
+This is the practical bridge for running Claude or Codex **locally** as a Paperclip agent. It accepts an agent ID or shortname/url-key, needs a company (`-C, --company-id <id>`, or the one from `PAPERCLIP_COMPANY_ID` or your context profile), and in one shot:
 
 1. Mints a long-lived agent API key (label it with `--key-name <name>`; defaults to a timestamped `local-cli` key).
 2. Installs the bundled Paperclip skills into `~/.codex/skills`, `~/.claude/skills`, and `~/.kimi-code/skills` as symlinks (respecting `CODEX_HOME` / `CLAUDE_HOME` / `KIMI_CODE_HOME` if set).
@@ -342,7 +342,7 @@ paperclipai agent local-cli claudecoder --company-id <company-id> --no-install-s
 
 | Flag | Use |
 |---|---|
-| `-C, --company-id <id>` | Required. The company the agent belongs to (also used to resolve a shortname). |
+| `-C, --company-id <id>` | The company the agent belongs to (also used to resolve a shortname). Required unless `PAPERCLIP_COMPANY_ID` or your context profile supplies one. |
 | `--key-name <name>` | Label for the created API key. Defaults to `local-cli`; an empty value falls back to a timestamped name. |
 | `--no-install-skills` | Skip installing skills into `~/.codex/skills`, `~/.claude/skills`, and `~/.kimi-code/skills`. Use this when you only want the key and exports. |
 
