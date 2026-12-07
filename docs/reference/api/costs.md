@@ -165,7 +165,7 @@ The run keeps both numbers. The heartbeat run's `usageJson` carries `costUsd` wh
 - `GET /api/companies/{companyId}/heartbeat-runs`
 - `GET /api/heartbeat-runs/{runId}`
 
-The company list returns 200 runs by default. Pass `limit` to ask for more, up to 1,000; larger values are capped. If your client expected every run in one response, add an explicit `limit`.
+The company list returns 200 runs by default. Pass `limit` to ask for more, up to 1,000; larger values are capped. If your client expected every run in one response, add an explicit `limit`. To page further back, pass `offset` with the number of runs to skip.
 
 > **Note:** `cacheAdjustedCostUsd` and `costUsd` are in dollars, while `costCents` on cost events is in cents. Don't mix the two units when you reconcile a run against its ledger entry.
 

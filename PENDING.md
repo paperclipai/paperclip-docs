@@ -1,17 +1,29 @@
 # Pending — nightly sync
 
-- **Window:** `24e095c1..ca210758`, 30 commits, pinned at `ca210758` (2026-12-04T02:12:34-06:00), 48h quarantine. Base release `v2026.1202.0`.
+- **Window:** `ca210758..0110436a`, 129 commits, pinned at `0110436a` (2026-12-05T02:49:25-08:00), 48h quarantine. Base release `v2026.1202.0`.
 - **Merge of `main`:** nothing to merge.
-- **Review:** round 1 (1 reviewer, 12 verdicts): no findings. Round 2 (1 reviewer, 12 verdicts): 1 OVERSTATED, 1 COPIED, both changed on the page. Round 3 (2 reviewers, 4 verdicts): no findings. Round 4 (2 reviewers, 2 verdicts, the carried Google Chat fix): no findings. 13 of 13 statements confirmed by two reviewers; 0 findings settled from the code; 0 claims cut.
+- **Review:** round 1 (6 reviewers, 283 verdicts): 5 WRONG, 10 OVERSTATED, 3 COPIED. Round 2 (8 reviewers, 309 verdicts): 3 OVERSTATED. Round 3 (2 reviewers, 8 verdicts): no findings. 288 of 288 statements confirmed by two reviewers; 21 findings changed the page; 0 settled from the code; 0 claims cut.
 - **Drift:** 0 (`source: snapshot`).
 
-## Applied this run (`24e095c1..ca210758`)
-- **Title changes no longer pop up a task notification** (#23674): `guides/day-to-day/issues.md` → "Live task notifications" drops *changed the title* from the examples and from the fields that trigger a notification.
-- **No toast after archiving a task** (#23697): the **Task archived** notice with **Undo** is gone from `guides/day-to-day/issues.md` → "Archive" and `experimental/coordinator-workspace.md`.
-- **Task-level attachments** (#23688): `reference/api/issues.md` → "Upload Attachment" documents the optional `issueLevel` metadata field.
-- **Corrections outside the window:** `experimental/coordinator-workspace.md`: **Archived** lists the tasks you currently have archived, not everything you ever archived (`server/src/services/issues.ts:3161-3191`, review round 2). `connectors/google-chat.md`: the **Read only** group requests `chat.spaces.readonly` and `chat.messages.readonly`, not the memberships and read-state scopes (`packages/shared/src/google-workspace-connectors.ts:104`, carried follow-up).
+## Applied this run (`ca210758..0110436a`)
+- **Company flag optional on client commands** (#11601): `reference/cli/*` (activity, agent, approval, company, dashboard, goal, issue, plugin, project, run, secrets, token, authentication, setup-commands) say the company comes from `-C, --company-id`, `PAPERCLIP_COMPANY_ID` or the context profile.
+- **`update` on every release channel** (#11795): `how-to/update-paperclip.md` → "Switch channels" (a managed install keeps its channel; a global npm install goes to stable without a flag).
+- **`doctor` checks the effective database target** (#17847) and **PostgreSQL Unix-socket host parameters** (#14442): `reference/cli/setup-commands.md` (`doctor` checks `DATABASE_URL` when set), `reference/deploy/database.md` → "Connecting over a Unix socket".
+- **`run list` page-cap warning** (#16533) and **`offset` on the company heartbeat-runs list** (#15669): `reference/cli/run.md`, `reference/api/costs.md`.
+- **HTTP adapter sends `X-Paperclip-Run-Id`** (#1199): `reference/adapters/http.md`.
+- **Execution policy stage removal is board-only** (#17503): `guides/power/execution-policy.md`, `reference/api/issues.md`.
+- **Task watchdogs clear user assignees** (#17286): `guides/projects-workflow/task-watchdogs.md`.
+- **Adapters** (#17477, #16708, #23387): Hermes keyless local endpoints (`reference/adapters/hermes.md`); Claude Haiku 5.5 and its effort levels (`reference/adapters/claude-code.md`); OpenCode provider API keys and API-key AI connections (`reference/adapters/opencode.md`, `connectors/anthropic.md`, `connectors/openai.md`).
+- **Plugin SDK** (#23747, #13728): task side panel `closePath`; `issue.child_created` reaches plugins as `issue.created` (`reference/plugins/sdk.md`).
+- **New connectors** (#23388, #23859): `connectors/linkedin.md`, `connectors/spreadjam.md`, `connectors/okara.md`, rows in `connectors.md`, nav entries.
+- **Request a missing plugin** (#23777) and **direct Buffer setup** (#23782): `connectors.md`, `connectors/composio.md`.
+- **Recents on the server** (#23706, #23404, carried #23675): `experimental/coordinator-workspace.md` → Recents is shared across browsers, opening doesn't reorder it, a task from a hand-run routine shows up.
+- **Task composer** (#23698, #23744, #23766): remembered model and effort, recent assignees first, list editing keys (`experimental/task-chat.md`, `guides/day-to-day/issues.md`, `guides/day-to-day/work-modes.md`).
+- **Agent pause status inline** (#23662), **monitor notices hidden during a run** (#23822, #23763), **budget incident cards and paused-agent notice** (#23658), **Kanban project badge** (#16714), **a blocker report that names a person needs a saved request** (#23820, `guides/day-to-day/blocked-inbox.md`): `guides/org/agents.md`, `experimental/task-chat.md`, `guides/day-to-day/issues.md`, `guides/day-to-day/costs.md`, `guides/day-to-day/blocked-inbox.md`, `how-to/set-monthly-budget.md`.
+- **Corrections outside the window:** `reference/cli/dashboard.md` no longer says `dashboard get` requires `--company-id`; `reference/cli/company.md` lists which commands take a positional ID and that `current`, `feedback:list` and `feedback:export` take `-C`; `reference/cli/goal.md` states the `level` (`task`) and `status` (`planned`) defaults (`packages/shared/src/validators/goal.ts:8-9`); `reference/cli/activity.md` (`activity issue` takes only the issue ID); `reference/cli/agent.md` (`agent get` returns one agent record, not always the full one); `reference/cli/run.md` (newest first); `reference/cli/authentication.md` reworded; `experimental/coordinator-workspace.md` (assigned tasks and pending requests don't add a task to Recents); `guides/day-to-day/costs.md` (cards appear only for open incidents; "Budget incident cards" is not a screen label); `connectors/anthropic.md` and `connectors/openai.md` (the Claude/Codex runtime is required for subscriptions only).
 
 ## Applied in earlier runs (unreleased)
+- `24e095c1..ca210758` (#226): no title-change or archive toasts, task-level attachments.
 - `bc98abda..24e095c1` (#225): headless board CLI and API, structured task fields, run startup stage, Coordinator workspace defaults, background GitHub authorization, shared dedicated GitHub accounts, analytics consent banner removed, plugin SDK, adapters, SDK environment variables.
 - `629281b1..bc98abda` (#222): onboarding subscription sign-in card on **Connect a model**; Google connector reconnect wording; **Finish setup** for connections back in unfinished setup; Google Chat/People/Workspace Search unavailable-sign-in step.
 - `9c1fd246..629281b1` (#220): Responsibilities routine filter and avatars, routine description annotations API, audit corrections for #217 and #219.
@@ -26,27 +38,31 @@
 - `70a43513..fe0c4aa9` (#205): guided AWS role setup, GitHub Copilot connector, agents working on responsibilities, personal task archiving, recovery-held Blocked tasks, GitHub merge checks with the run's identity, plugin SDK restart of released tasks.
 
 ## Deferred
-- **Connect account dialog** (#23361, #23474, #23480, #23551, #23576, #23598, #23600, #23602, #23435, #23530, #23350): provider chooser, credential chips, agent profile access chips, Restart sign-in. `fd8ad7d5` (#23836, after the pin) removes the environment selector from AI connection setup, and #23846 reworks the connection setup flow again. Check `ui/src/components/ai-connections/*` and `AdapterLoginChrome.tsx` next run.
-- **Onboarding and Cloud starter trial** (#23401, #23334, #23326, #23563, #23552, #23556, #23555, #23315, #23312, #23383, #23379, #23440, #23308, #23574, #23403, #23427, #23559, #23571; carried: #22966 trial-exhausted modal, the sign-in card after `bc98abda`): `OnboardingWizard.tsx`, `ai-connections` and the cloud-trial services keep changing after the pin (#23836, #23387, #23633, #23616). Check `your-first-company.md` → "Connecting a model in the wizard" next run.
-- **Remote workspace failures and retired remote workspaces** (#23582, #23586, #23655): `dfb3f5ca` (#23912, after the pin) gives the unsaved prior workspace allocation conflict a stable code in `server/src/services/remote-workspaces.ts`, and #23770 reworks `heartbeat/workspace-preparation.ts` again. Check both next run.
+- **Connect account dialog** (#23361, #23474, #23480, #23551, #23576, #23598, #23600, #23602, #23435, #23530, #23350; this window: #23836 environment selector removed, #23846 custom remote MCP OAuth draft setup, #23790): `331ee7ea` (#23664, after the pin) matches the plugin model connect page to Connect account, and #23900, #23970, #18702 rework the connection flow again. Check `ui/src/components/ai-connections/*`, `ConnectionSetupFlow.tsx`, `AppDetail.tsx` next run.
+- **Onboarding and Cloud starter trial** (#23401, #23334, #23326, #23563, #23552, #23556, #23555, #23315, #23312, #23383, #23379, #23440, #23308, #23574, #23403, #23427, #23559, #23571; carried: #22966, the sign-in card after `bc98abda`): onboarding and connection setup still change after the pin. Check `your-first-company.md` → "Connecting a model in the wizard" next run.
+- **Remote workspace failures and retired remote workspaces** (#23582, #23586, #23655; this window: #23764, #23779, #23770): `dfb3f5ca` (#23912) and `c3102656` (#23982, after the pin) change workspace setup failures again. Check `server/src/services/remote-workspaces.ts` and `heartbeat/workspace-preparation.ts` next run.
+- **GitHub bot settings** (#23757 project selector, workspace option removed; #23760 initial repository import and verify states): `server/src/services/chat-github-management.ts` is reworked after the pin. Check `ui/src/pages/apps/chat/ChatExecutionDefaults.tsx` and `GitHubVerifyStatus.tsx` next run.
 - **Google access ending and retention** from earlier windows (#22836, #22842, #22669): carried, not taken up this run.
-- **Tasks from manual routine runs in Recents** (#23675): #23706 (after the pin) moves sidebar Recents to the server, and #23404 changes how Recents sorts; `ui/src/lib/recent-tasks.ts` and `useRecentTasks.ts` are reworked. `experimental/coordinator-workspace.md:59` still says routine work in your name doesn't add a task; check next run.
-- **Agent names linked in the chat sidebar** (#23650): #23882 (after the pin) reworks the same links in `AgentConversationSidebar.tsx` and `AgentConversationsSidebar.tsx`.
+- **Agent names linked in the chat sidebar** (#23650): #23882 (after the pin) reworks the same links.
 
 ## Not documented this run
-- **Reports to picker sorted alphabetically** (#23689): no page describes the picker's order.
-- **Chat side drawer opens on the chat's task list** (#23702) and **task status caret fades unless hovered** (#23402): UI polish no page carries.
-- **Low-trust GitHub checkout during workspace preparation** (#23656): a run-scoped credential path inside workspace preparation; no page describes how low-trust workspaces get their checkout credentials.
-- **Runner and native-runtime internals**: startup timeouts queued again (#23636), stopped-run sessions kept (#23543), saved sessions resumed whatever the task status (#23533), command journal room (#23700), Antigravity MCP schema compaction (#23620, #23645), unused plugin task source recovery removed (#23590), prepared agent setup kept (#23669), environment skills imported at draft creation (#23672), native saved-skill reads attributed (#23611).
-- **Cloud trial internals** (#23616 HMAC proxy tokens, #23633 no OpenRouter repair card on starter-trial auth failures): the Cloud starter trial is deferred (above).
-- **Download filename encoding** (#23683, #22892): headers only; no page covers response filenames.
-- **Telemetry** (#23613 chunk-load reports).
-- **Tests and parent release notes** (#23719, #23685, #23678, #23673, #23580).
+- **Codex models cache** (#13134): `listAdapterModels` returns the curated list for `codex_local` (`server/src/adapters/registry.ts:1249`), so the cache reaches no picker.
+- **Hermes `timeoutSec` 1800** (#15936): `reference/adapters/hermes.md` already says 1800.
+- **Browser tab title carries the task identifier** (#14212) and **Inbox Needs you description removed** (#23781): no page describes either.
+- **`paperclip_block` no longer reassigns** (#23780), **low-trust `sourceTrust` on native comments and documents** (#23621): Runner internals; no page describes the blocker hand-off at this level.
+- **Plugin fixes no page covers**: managed-agent instructions on a pending-approval agent (#16951), worker-to-host invocation stamp (#17797), webhook deliveries with NUL (#16985), closed plugin session rows (#15860), plugin Runner task resume (#23772, #23769, #23758).
+- **Adapter and Runner internals**: provider-quota and auth classification (#18110, #17229, #15832, #15671, #12491), Pi/Hermes run settlement (#17416, #17265), OpenCode stable instruction paths (#17209) and text-first answers (#23806), session rotation (#17199), sandbox summary callbacks (#16535), Windows PATHEXT (#14441), skill mounts (#14340), SSH profile under dash (#14309), nested worktrees (#7957), Pi transcript roles (#11781), Pi 1.7.0 (#23430), lease and retry internals (#23770, #23768, #23696, #23705, #15922).
+- **Recovery and heartbeat internals**: #16199, #15923, #15544, #15383, #13883, #16598, #17769, #16706, #23815, #23799, #23778, #15121, #23693, #23800, #23699, #18116, #17321, #17296, #15032, #17828.
+- **Connector and channel internals**: Slack form backoff (#23819) and pre-pool stacks (#23783), MCP cloud sync backoff (#23821), Composio navigation (#23845), saving agent access timeouts (#23790).
+- **Performance, telemetry, build and ops**: #23811, #23750, #23812, #23817, #23810, #23297, #14674, #14444, #23784, #23756, #17770 (Docker `lsof`), #9926.
+- **Parent docs, tests and dependency bumps**: #17178, #13690, #10849, #4305, #23856, #23853, #23830, #23813, #23776, #10375, #10320, #23827, #19561, #19564, #22594, #23802, #22599, #22600, #22601, #22602, #22603, #23818.
 
 ## Answered this run
-- `api/routines.md` Description Annotations, the `issueCommentId` half: the create-thread and add-comment schemas accept it (`packages/shared/src/validators/document-annotation.ts:53,58`), but routine annotations always store `issueCommentId: null` (`server/src/services/document-annotations.ts:684`), so there is nothing for a routine caller to use. No page change; the remap half stays under Follow-ups.
+- **Tasks from manual routine runs in Recents** (deferred #23675): at the pin a task created by a routine you run by hand is recorded in your Recents (`ui/src/hooks/useRecentTasks.ts:152-158`); `experimental/coordinator-workspace.md` now says so.
 
 ## Open questions
+- **LinkedIn token near expiry** (#23388): what `server/src/services/tool-access/oauth/grant-refresh.ts` does for a LinkedIn connection with no refresh token wasn't traced; `connectors/linkedin.md` only describes the rejected-token message. (2026-12-07)
+- **SpreadJam optional project ID** (#23859): where the setup screen shows the optional project ID field (`ConnectionSetupFlow.tsx` advanced settings) wasn't traced; `connectors/spreadjam.md` says only "during setup". (2026-12-07)
 - **Headless fields on the ordinary issue routes.** `POST /api/issues/{id}/comments` and `PATCH /api/issues/{id}` accept headless body fields (labels, blocks, schema, `after`, `internal`, `idempotencyKey`, `for`, `resultSchema`) and the `X-Paperclip-Actor-Profile` header through interceptors in `server/src/routes/headless-channels-schemas.ts`; their trigger conditions weren't traced, so `api/issues.md` doesn't describe them. (2026-12-05)
 - **Upstream MCP / OAuth failure codes** (#23295): `packages/shared/src/upstream-failure-codes.ts` lists them and `ui/src/features/connections/oauthFailureMessages.ts` maps them to copy, but which routes return each code, and which setup screens render the copy, weren't traced (the setup flow is shared with the deferred Connect account work). (2026-12-05)
 - **Refresh models for Claude Code on Cloud** (#23544): the button hides for static Claude catalogs; the visibility condition in `ui/src/components/AgentConfigForm.tsx` has several parts and no page describes the button yet. (2026-12-05)
@@ -65,6 +81,9 @@
 - `cli/runtime.md`: `paperclipai runtime setup antigravity-cli` (`cli/src/commands/runtime.ts:95-133`) isn't described beyond its mention; how it is enabled wasn't traced. (2026-12-05)
 - `hosted-beta.md:88`: says recordings hide documents; at the pin task descriptions and document bodies show in replays when the company holds no Google or Slack data and `replayWorkContentEnabled` is on (`ui/src/lib/analytics/privacy.ts:31-44`, `ui/src/lib/analytics/replay-work-content.tsx:231-232`). (2026-12-05)
 - `hosted-beta.md:78` says **Connectors**; the sidebar reads **Plugins** (part of the Plugins-label rewrite above). (2026-12-05)
+- `reference/cli/agent.md:333` step 1 of `agent local-cli`: says `--key-name` defaults to a timestamped `local-cli` key; the default is `local-cli`, and a timestamped name is used only when the value is empty (`cli/src/commands/client/agent.ts:857,875`). (2026-12-07)
+- `reference/adapters/opencode.md:58`: the example's `"secretId": "anthropic-key"` is not a UUID, which `envBindingSecretRefSchema` requires (`packages/shared/src/validators/secret.ts:55`). (2026-12-07)
+- `reference/cli/company.md:21`: the list of commands taking a positional `<companyId>` omits `export:api`, `import:preview` and `import:apply`; `delete` takes a positional selector (`cli/src/commands/client/company.ts:2069`). (2026-12-07)
 
 ## Tooling
 - gap: `scripts/verify-static-routes.mjs:321` asserts an exact sitemap URL count, so every new page fails `docs-test:static-routes` (`sitemap URL count should be 317 after the cleanup, found 319`). This run bumped it to 319 for `reference/cli/board.md` and `reference/api/headless-board.md`; derive the expected count from `site/content.json` instead.

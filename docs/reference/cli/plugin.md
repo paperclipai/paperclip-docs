@@ -265,7 +265,7 @@ paperclipai plugin bridge:stream <plugin-id> <channel> --duration-ms 10000
 
 ## Local folder bindings
 
-Some plugins bind to a folder on the operator's machine for a specific company. These commands are company-scoped — they require `-C, --company-id <id>`.
+Some plugins bind to a folder on the operator's machine for a specific company. These commands are company-scoped: pass `-C, --company-id <id>`, or let `PAPERCLIP_COMPANY_ID` or your context profile supply the company.
 
 ```sh
 paperclipai plugin local-folders <plugin-id> -C <company-id>

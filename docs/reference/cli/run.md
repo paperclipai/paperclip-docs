@@ -41,7 +41,7 @@ See [Common Options](./common-options.md) for the full flag reference and the ex
 
 ## Find runs for a company
 
-Use `run list` to page through heartbeat runs for a company, optionally filtered to one agent. Use `run live` when you only care about what is queued or running right now.
+Use `run list` to see the latest heartbeat runs for a company, optionally filtered to one agent. Use `run live` when you only care about what is queued or running right now.
 
 ```sh
 paperclipai run list --company-id <company-id>
@@ -52,8 +52,10 @@ paperclipai run live --company-id <company-id> --limit 50 --min-count 5
 
 | Command | Flags | Behavior |
 |---|---|---|
-| `run list` | `--agent-id <id>`, `--limit <n>` | Lists heartbeat runs for the company, newest activity first. Filter to a single agent with `--agent-id`; cap the result count with `--limit`. |
+| `run list` | `--agent-id <id>`, `--limit <n>` | Lists heartbeat runs for the company, newest first. Filter to a single agent with `--agent-id`; set the result count with `--limit` (200 by default, 1,000 at most). |
 | `run live` | `--limit <n>`, `--min-count <n>` | Lists only queued and running runs. `--min-count <n>` pads the result with recent *completed* runs up to that count, so a quiet company still shows recent history instead of an empty list. |
+
+> **Note:** `run list` returns one page and cannot page further. When the page comes back full, it prints a warning on stderr that more runs may exist; below the 1,000 cap the warning tells you to raise `--limit`. The `--json` output on stdout is left untouched.
 
 Both commands print one inline record per run in text mode, showing the run `id`, `status`, `agentId`, `invocationSource`, `triggerDetail`, `startedAt`, `finishedAt`, and `logBytes`. Pass `--json` for the full run objects.
 

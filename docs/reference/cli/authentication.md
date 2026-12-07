@@ -278,7 +278,7 @@ paperclipai token board revoke <key-id>
 
 ### Agent keys
 
-Agent API keys are scoped to one company and one agent. The agent is resolved by id, shortname, or unambiguous name within the company. Both `--company-id` and `--agent` are required.
+Each agent API key belongs to a single agent in a single company. The agent is resolved by id, shortname, or unambiguous name within the company. `--agent` is required, and so is a company, from `--company-id`, `PAPERCLIP_COMPANY_ID`, or your context profile.
 
 ```sh
 paperclipai token agent create --company-id <company-id> --agent <agent-id-or-name> --name external-worker
@@ -288,7 +288,7 @@ paperclipai token agent revoke --company-id <company-id> --agent <agent-id-or-na
 
 | Flag | Use |
 | --- | --- |
-| `-C, --company-id <id>` | Company id (required). |
+| `-C, --company-id <id>` | Company id. Required unless `PAPERCLIP_COMPANY_ID` or your context profile supplies one. |
 | `--agent <agent>` | Agent id, shortname, or unambiguous name (required). |
 | `--name <name>` | Key label, on `create` only (default `cli-agent`). |
 

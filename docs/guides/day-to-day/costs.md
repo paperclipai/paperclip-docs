@@ -45,6 +45,8 @@ Not every run arrives with a clean price tag. Paperclip tells you when a number 
 - **Unpriced** — the run used tokens but there's no reliable price at all. This happens, for example, when an agent's CLI points at an OpenAI-compatible endpoint other than OpenAI or OpenRouter: Paperclip won't assume OpenAI's prices for someone else's service. The tokens are kept, but the cost counts as unknown — never as `$0`.
 - **Awaiting accounting** — the run has finished, but its cost hasn't been recorded yet. Local CLI agents save their usage as they go, so even a run that crashes or times out part-way still gets its cost recorded once Paperclip catches up.
 
+When Paperclip prices Claude usage billed through the Anthropic API itself, a model it has no exact rate for still gets an estimate if the model belongs to the Fable, Mythos, Opus, Sonnet, or Haiku family. Paperclip uses the highest rate in that family, so the usage counts as **Estimated** rather than **Unpriced**.
+
 When any of these affect the range you're looking at, a short, neutral line appears on the **Overview** just below the metric tiles — for example *3 run costs unavailable*. Treat the totals on the tab as **known** spend until that line goes away. It's information, not an error: most entries need nothing from you.
 
 Click the line to see the affected entries, grouped by agent. Each agent's name links to its configuration, and each entry shows when it happened, a **View run** link, and a label that tells you what's going on:
@@ -167,7 +169,7 @@ To the right of the agent breakdown is the **By project** card. Paperclip attrib
 
 ### Active budget incidents (overview)
 
-If any budget has crossed its warning threshold or hit a hard stop, up to two **Budget incident cards** appear below the breakdowns. A warning card is amber and leaves work running; a hard-stop card is red and means the scope is paused. Each card has a **New budget (USD)** input and the matching actions — see [Active incidents](#active-incidents) for what each one does. If a hard stop happened because spend is uncertain rather than over the limit, the card says *Accounting is incomplete* and points you to the pending or unpriced usage instead. The full incident list lives on the [Budgets tab](#budgets-tab).
+If any budget has an open warning or hard-stop incident, up to two budget incident cards appear below the breakdowns. A warning card is amber and leaves work running; a hard-stop card is red and means the scope is paused. Each card shows what's been spent against the limit, a **New budget (USD)** input, and the matching actions — see [Active incidents](#active-incidents) for what each one does. A hard stop whose card reads *… of … spent · paused on unpriced or pending usage.* has no budget input; see [Active incidents](#active-incidents) for what to do instead. The full incident list lives on the [Budgets tab](#budgets-tab).
 
 ### Finance ledger card
 
@@ -372,7 +374,7 @@ $0 ─────────────────────── 80% ─
                           Warning        Auto-paused
 ```
 
-**At 80%:** Paperclip records a warning so you can intervene before the hard stop. The warning doesn't pause anything — the agent keeps working. Its incident card is amber, titled with the scope and *budget warning* (for example **agent budget warning**), and reads *Spending crossed the warning threshold. This warning does not pause work.* You can raise the budget or dismiss the warning from there.
+**At 80%:** Paperclip records a warning so you can intervene before the hard stop. The warning doesn't pause anything — the agent keeps working. Its incident card is amber, titled with the scope and *budget warning* (for example **agent budget warning**), and reads *… spent · work continues.* You can raise the budget or dismiss the warning from there.
 
 **At 100%:** Paperclip pauses the scope that hit its limit, and only that scope:
 
@@ -381,6 +383,8 @@ $0 ─────────────────────── 80% ─
 - **Organization budget** — the whole company pauses.
 
 New work in the scope is refused as soon as the limit is hit. Work that's already running gets a stop request moments later rather than at the exact same instant, so it can add a little more spend before it stops.
+
+On an open task (not done or cancelled) assigned to an agent that's paused for budget, the conversation shows ***Agent* is paused (budget).** with *Messages won’t get a reply until this is resolved.* and a **Review budget** button that opens the agent's budget page.
 
 Running work counts against the budget while it runs, not only once it finishes — so a long run can hit the hard stop partway through. That depends on the provider reporting usage as it goes, or on Paperclip being able to price it. If a provider only reports usage at the end, the run's spend is counted when it finishes.
 
@@ -455,10 +459,12 @@ A **warning** (amber, *budget warning*) means spend crossed the soft threshold. 
 - **Raise budget** — set a new cap in **New budget (USD)**. The field starts at the current limit plus $10, and the new amount must be higher than what's already been spent.
 - **Dismiss warning** — acknowledge it and move on. Nothing else changes.
 
-A **hard stop** (red, *hard stop*) means the scope is paused — the card says *This scope is paused. New heartbeats will not start until you resolve the budget incident.* (or, for a project, that new work in the project won't start).
+A **hard stop** (red, *hard stop*) means the scope is paused — the card reads *… of … spent · paused.*
 
 - **Keep paused** — acknowledge the breach and leave the scope paused. Useful when you want the agent to stop for the rest of the month and resume naturally at rollover.
 - **Raise budget & resume** — increase the policy's amount (you enter the new cap in **New budget (USD)**; it must be higher than what's already been spent) and immediately un-pause the scope. Paperclip also retries, once each and on your behalf, the task runs the hard stop cancelled, so that work carries on. It skips runs a person stopped and tasks that have moved on since. See [Cancelled work continues after you resume](../../reference/api/costs.md#cancelled-work-continues-after-you-resume).
+
+A hard stop whose card reads *… of … spent · paused on unpriced or pending usage.* has no **New budget (USD)** input. Click **Allow unpriced usage** to switch its budget policy to allow unpriced usage, or **Keep paused**. If the card can't match the incident to a policy, it says *Allow unpriced usage in the budget policy to resume.* instead of offering the button.
 
 Raising the budget won't work while the scope has unpriced usage it's set to block on, or if the new amount isn't above what's already been spent. In that case you'll see *Could not update the budget. Check any pending runs or unpriced usage shown on this page, then try again.* — sort that out first (see [When spend is uncertain](#when-spend-is-uncertain)). Runs that are still awaiting accounting don't stop you raising it, but new work can keep waiting until they settle.
 

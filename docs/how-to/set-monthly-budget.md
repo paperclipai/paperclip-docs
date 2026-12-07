@@ -80,7 +80,7 @@ At 80% (or whatever `warnPercent` you set) Paperclip records a **soft incident**
 
 ![Audit page on the Budgets tab, showing the Budget control plane card, active incidents, and budget policy cards](../user-guides/screenshots/light/costs/budgets.png)
 
-A warning shows as an amber **… budget warning** card that says *Spending crossed the warning threshold. This warning does not pause work.*, with **Raise budget** and **Dismiss warning**. A hard stop shows as a red **… hard stop** card that says the scope is paused, with **Raise budget & resume** and **Keep paused**. Only a hard stop pauses work.
+A warning shows as an amber **… budget warning** card that reads *… of … spent · work continues.*, with **Raise budget** and **Dismiss warning**. A hard stop shows as a red **… hard stop** card that reads *… of … spent · paused.*, with **Raise budget & resume** and **Keep paused**, unless unpriced or pending usage caused it. Only a hard stop pauses work.
 
 Paperclip does not push outbound webhooks today. If you want Slack or Discord pings on incidents, run a routine that diffs `GET /api/companies/{COMPANY_ID}/budgets/overview` against a cursor and posts to a webhook — the same shape as the approval notifier. See [Wire Slack/Discord notifications](./wire-slack-discord-notifications.md).
 

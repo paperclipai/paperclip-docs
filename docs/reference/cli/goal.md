@@ -67,7 +67,7 @@ paperclipai goal create --company-id <company-id> --title "Grow revenue 30% this
 
 | Flag | Use |
 |---|---|
-| `-C, --company-id <id>` | Company to create the goal in. **Required.** |
+| `-C, --company-id <id>` | Company to create the goal in. Required unless `PAPERCLIP_COMPANY_ID` or your context profile supplies one. |
 | `--title <title>` | The goal's title. **Required.** |
 | `--description <text>` | Longer description of the objective. |
 | `--level <level>` | The goal's level in the hierarchy (for example a company-level vs. team-level objective). |
@@ -75,7 +75,7 @@ paperclipai goal create --company-id <company-id> --title "Grow revenue 30% this
 | `--parent-id <id>` | Parent goal, to nest this goal under another. |
 | `--owner-agent-id <id>` | Agent accountable for the goal. |
 
-`--title` and `--company-id` are the only required inputs; everything else is optional and the server applies its own defaults for `level` and `status` when you omit them. The command prints the created goal (pass `--json` for the raw record), so capture the returned `id` to use in `project create --goal-ids` or on an issue's `goalId`.
+`--title` and a company (from `--company-id`, `PAPERCLIP_COMPANY_ID`, or your context profile) are the only required inputs; everything else is optional, and `level` defaults to `task` and `status` to `planned` when you omit them. The command prints the created goal (pass `--json` for the raw record), so capture the returned `id` to use in `project create --goal-ids` or on an issue's `goalId`.
 
 A nested example — a company objective with a team sub-goal owned by an agent:
 

@@ -13,7 +13,7 @@ Two ways to authenticate: a Claude subscription, or an Anthropic API key.
 ## Before you connect
 
 - Either a Claude subscription, or an Anthropic API key from the [Anthropic console](https://console.anthropic.com/settings/keys).
-- An agent that runs on the Claude runtime: **Claude Code**, or **Paperclip Runner → ACP agents → Claude**. A standard Anthropic connection is not compatible with a Codex or OpenCode harness. For other Claude-compatible endpoints, see [Custom model providers](custom-model-providers.md).
+- An agent that can use it. With a Claude subscription: **Claude Code**, or **Paperclip Runner → ACP agents → Claude**. With an API key, also an OpenCode or Pi agent whose model starts with `anthropic/`. A standard Anthropic connection is not compatible with a Codex harness. For other Claude-compatible endpoints, see [Custom model providers](custom-model-providers.md).
 - For subscription sign-in only: a sign-in environment. Paperclip offers three kinds — the Paperclip server host itself, a sandbox environment that supports interactive sign-in, or an agent computer from a plugin environment. Which you get depends on how your instance is configured; see [With a Claude subscription](#with-a-claude-subscription).
 
 ## Choose a sign-in method

@@ -91,6 +91,8 @@ A [Paperclip Runner](../../reference/adapters/paperclip-runner.md) agent that re
 
 If one of these fails when the run finishes, the block goes to the board instead.
 
+When the report names a person, the agent first has to save a request that person can answer and cite it in the report: a request on the task, such as a question or a confirmation, that only a person can resolve and that wakes the agent when answered; a pending approval it requested that's linked to the task; or an open decision it raised on the task that wakes it when decided. A report that names a person without one isn't accepted. Paperclip tells the agent to save the request first.
+
 When you block a task from the board side, you can name anyone, within two sanity checks:
 
 - An agent owner has to belong to the same company as the task, or you'll see *"Unblock owner agent must belong to the issue company"*.

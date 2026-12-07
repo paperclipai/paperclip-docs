@@ -13,7 +13,7 @@ Two ways to authenticate: a subscription sign-in through the Codex CLI, or an Op
 ## Before you connect
 
 - Either a plan that covers Codex CLI sign-in, or an OpenAI API key from the [OpenAI dashboard](https://platform.openai.com/api-keys).
-- An agent that runs on Codex: the **Codex** adapter, or **Paperclip Runner** with the **Codex** provider. A standard OpenAI connection is not compatible with a Claude or OpenCode harness. For a compatible Responses endpoint, see [Custom model providers](custom-model-providers.md).
+- An agent that can use it. With a subscription: the **Codex** adapter, or **Paperclip Runner** with the **Codex** provider. With an API key, also an OpenCode or Pi agent whose model starts with `openai/`. A standard OpenAI connection is not compatible with a Claude harness. For a compatible Responses endpoint, see [Custom model providers](custom-model-providers.md).
 - For subscription sign-in only: a sign-in environment — the Paperclip server host, a sandbox environment that supports interactive sign-in, or an agent computer from a plugin environment. See [With a subscription](#with-a-subscription).
 
 ## Choose a sign-in method

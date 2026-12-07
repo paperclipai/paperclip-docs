@@ -8,7 +8,7 @@ seo_description: Mint, list, and revoke the API keys that let agents, CI jobs, a
 
 Use these commands when you need to mint, list, or revoke the API keys that let agents and board operators talk to a Paperclip instance from outside the browser — CI jobs, scripts, headless agent runners, or your own terminal. The `token` group has two halves: `token agent`, which manages the keys an individual agent uses to act on the instance, and `token board`, which manages the keys your board-operator identity uses to drive companies and the control plane.
 
-Every command here accepts the [common client options](./common-options.md) (`--data-dir`, `--api-base`, `--api-key`, `--context`, `--profile`, `--json`). The `agent` subcommands are company-scoped and require `-C, --company-id <id>`; on the `board` side, `--company-id` is optional and only sets the audit context for the key you create.
+Every command here accepts the [common client options](./common-options.md) (`--data-dir`, `--api-base`, `--api-key`, `--context`, `--profile`, `--json`). The `agent` subcommands are company-scoped and need a company, from `-C, --company-id <id>`, `PAPERCLIP_COMPANY_ID`, or your context profile; on the `board` side, `--company-id` is optional and only sets the audit context for the key you create.
 
 > **Warning:** Creating a token returns the secret `token` value exactly once, at creation time. Paperclip does not store it in a way you can read back — `token agent list` and `token board list` return metadata only (id, name, timestamps), never the token. Capture the value when you create the key, and treat it as a credential: anyone holding it can act as that agent or board user.
 
@@ -43,7 +43,7 @@ paperclipai token agent create --company-id <company-id> --agent <agent> --name 
 
 | Flag | Use |
 |---|---|
-| `-C, --company-id <id>` | Required. Company the agent belongs to. |
+| `-C, --company-id <id>` | Company the agent belongs to. Required unless `PAPERCLIP_COMPANY_ID` or your context profile supplies one. |
 | `--agent <agent>` | Required. Agent ID, shortname, or unambiguous name. |
 | `--name <name>` | API key label. Defaults to `cli-agent`. |
 
@@ -60,7 +60,7 @@ paperclipai token agent list --company-id <company-id> --agent <agent> --json
 
 | Flag | Use |
 |---|---|
-| `-C, --company-id <id>` | Required. Company the agent belongs to. |
+| `-C, --company-id <id>` | Company the agent belongs to. Required unless `PAPERCLIP_COMPANY_ID` or your context profile supplies one. |
 | `--agent <agent>` | Required. Agent ID, shortname, or unambiguous name. |
 
 ### Revoke an agent key
@@ -74,7 +74,7 @@ paperclipai token agent revoke <keyId> --company-id <company-id> --agent <agent>
 | Argument / Flag | Use |
 |---|---|
 | `<keyId>` | Required. The agent API key ID to revoke. |
-| `-C, --company-id <id>` | Required. Company the agent belongs to. |
+| `-C, --company-id <id>` | Company the agent belongs to. Required unless `PAPERCLIP_COMPANY_ID` or your context profile supplies one. |
 | `--agent <agent>` | Required. Agent ID, shortname, or unambiguous name. |
 
 ---

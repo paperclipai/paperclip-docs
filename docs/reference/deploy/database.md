@@ -81,6 +81,16 @@ DATABASE_URL=postgres://paperclip:paperclip@localhost:5432/paperclip \
 
 Use this mode when you want to mirror a normal PostgreSQL deployment more closely while still staying local.
 
+### Connecting over a Unix socket
+
+If your PostgreSQL server accepts connections on a Unix socket, put the socket directory in a `host` query parameter on `DATABASE_URL`:
+
+```sh
+DATABASE_URL=postgresql://paperclip@localhost:5432/paperclip?host=/run/postgresql
+```
+
+Paperclip then connects through the socket directory named in `host` instead of the hostname in the URL. The same form works in `DATABASE_MIGRATION_URL`.
+
 ---
 
 ## Hosted PostgreSQL
