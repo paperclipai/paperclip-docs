@@ -86,5 +86,5 @@
 - `reference/cli/company.md:21`: the list of commands taking a positional `<companyId>` omits `export:api`, `import:preview` and `import:apply`; `delete` takes a positional selector (`cli/src/commands/client/company.ts:2069`). (2026-12-07)
 
 ## Tooling
-- gap: `scripts/verify-static-routes.mjs:321` asserts an exact sitemap URL count, so every new page fails `docs-test:static-routes` (`sitemap URL count should be 317 after the cleanup, found 319`). This run bumped it to 319 for `reference/cli/board.md` and `reference/api/headless-board.md`; derive the expected count from `site/content.json` instead.
+- gap: `scripts/verify-static-routes.mjs:321` asserts an exact sitemap URL count, so every new page fails `docs-test:static-routes` (`sitemap URL count should be 317 after the cleanup, found 319`). The 2026-12-07 run bumped it to 322 for `connectors/linkedin.md`, `connectors/okara.md` and `connectors/spreadjam.md` (`found 322`); derive the expected count from `site/content.json` instead.
 - gap: `check-drift` doesn't compare embedded `skill-source` blocks with the catalog. Worth adding a class.
