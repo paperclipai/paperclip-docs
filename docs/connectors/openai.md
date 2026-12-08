@@ -29,7 +29,7 @@ Confirm current plan entitlements and limits with OpenAI rather than assuming; t
 
 ## Connect OpenAI
 
-1. Open **Plugins** and select **OpenAI**.
+1. Open **Plugins**, select **OpenAI**, then select **Connect**.
 2. Choose the sign-in method.
 
 Setup is a single screen with no separate access step. Once the account is saved, you change which people and agents may use it from the saved connection.
@@ -58,7 +58,7 @@ Sign-in runs in a **sign-in environment**, and there are three kinds. Which ones
 | --- | --- | --- |
 | **The Paperclip server host** | The `codex` CLI and Python 3 on that host (the Docker image includes both), and an active local environment | Paperclip runs the sign-in on the host for you and shows a **Sign in to OpenAI** link and a one-time code in your browser. You don't need a terminal |
 | **A sandbox environment** | A sandbox whose provider supports interactive sign-in, configured by an administrator | Sign-in happens in the environment Paperclip provides; no terminal on the server host is required |
-| **An agent computer** | An environment from a [plugin](../administration/plugins.md) that gives each agent its own computer and supports Codex sign-in, plus a **Paperclip Runner** agent on it that isn't terminated or awaiting approval and whose computer is ready (with the agent not paused) or still being verified | When you sign in from Connections, you don't choose a computer. Paperclip picks one for you, prefers a ready one, and skips any computer already hosting another sign-in. If none qualifies, you'll see *"No agent computer is available for sign-in."* See [Connect, configure, and finish](../guides/org/agents.md#connect-configure-and-finish) |
+| **An agent computer** | An environment from a [plugin](../administration/plugins.md) that gives each agent its own computer and supports Codex sign-in, plus a **Paperclip Runner** agent on it that isn't terminated or awaiting approval and whose computer is ready (with the agent not paused) or still being verified | When you sign in to save a connection, you don't choose a computer. Paperclip picks one for you, prefers a ready one, and skips any computer already hosting another sign-in. If none qualifies, you'll see *"No agent computer is available for sign-in."* See [Connect, configure, and finish](../guides/org/agents.md#connect-configure-and-finish) |
 
 When more than one is available Paperclip shows a **Sign-in environment** selector. You might sign in on one environment and have the agent run on another; the environment you choose here is used only for signing in.
 
@@ -69,7 +69,7 @@ When more than one is available Paperclip shows a **Sign-in environment** select
 3. Select **Sign in to OpenAI**, enter the code on OpenAI's page, and authorize.
 4. When Paperclip says *"Codex CLI is signed in. Click Connect to use this account."*, select **Connect**. The attempt stays open for 30 minutes before it expires.
 
-If you want a different OpenAI account before connecting, select **Use a different account**. If the attempt expires or fails, select **Start sign-in again**. When an attempt can't continue, Paperclip says why: *"This sign-in attempt expired. Start sign-in again."*, *"This sign-in attempt was cancelled or replaced by a newer one. Start sign-in again."*, or *"This sign-in already connected the account."* if that attempt already finished.
+If you want a different OpenAI account before connecting, select **Use a different account**. If the attempt expires or fails, select **Start sign-in again**. When an attempt can't continue, Paperclip says why, for example: *"This sign-in attempt expired. Start sign-in again."*, *"This sign-in attempt was cancelled or replaced by a newer one. Start sign-in again."*, or *"This sign-in already connected the account."* if that attempt already finished.
 
 > **Note:** Behind the scenes Paperclip runs `codex login --device-auth` with its own `CODEX_HOME` and file-based credential storage, so it neither reads nor disturbs your personal `codex` login on that machine.
 

@@ -374,7 +374,7 @@ Want an agent that runs on Google Antigravity? Antigravity is a qualified Runner
 
 **Where it runs.** Pick the environment first, because it decides what you need to prepare:
 
-- **On the Paperclip host.** The host has to be macOS ARM64, Linux x64, or Linux ARM64. Install the runtime there with [`paperclipai runtime setup antigravity`](../cli/runtime.md#set-up-google-antigravity), as the OS user that runs Paperclip.
+- **On the Paperclip host.** The host has to be macOS (ARM64 or x64), Linux x64, or Linux ARM64. Install the runtime there with [`paperclipai runtime setup antigravity`](../cli/runtime.md#set-up-google-antigravity), as the OS user that runs Paperclip.
 - **In a cloud environment.** A sandbox or SSH environment has to be Linux x64, and its image has to carry the current Antigravity runtime. **Test** checks this for you.
 
 **Add the agent.** In the new-agent dialog, choose the **Google Antigravity** tile. To switch an existing agent, open its settings and set **Harness** to **Google Antigravity**. The tile and the **Harness** choice appear when the **Paperclip Runner** adapter is enabled on your instance. On Paperclip Cloud, Antigravity also has to be one of the harnesses your deployment offers.
@@ -383,7 +383,7 @@ Want an agent that runs on Google Antigravity? Antigravity is a qualified Runner
 
 1. Click **Sign in to Antigravity**.
 2. Finish signing in in the Antigravity browser window, then return to Paperclip.
-3. If setup shows a box to paste into, copy what it asks for after you sign in: the authorization code shown on the page for **Antigravity authorization code**, or the authorization code or the full URL from your browser's address bar for **Antigravity authorization code or callback URL** (for example when your browser ends on a `127.0.0.1` page that won't load). Paste it and click **Submit**. On some instances this paste step is always required.
+3. If setup shows a box to paste into, copy what it asks for after you sign in: the authorization code shown on the page for **Antigravity authorization code**, or the authorization code or the full URL from your browser's address bar for **Antigravity authorization code or callback URL** (for example when your browser ends on a `127.0.0.1` page that won't load). Paste it and click **Submit code** (or **Submit redirect URL**). On some instances this paste step is always required.
 4. When Paperclip shows that Antigravity is signed in, click **Connect**.
 
 If you've already saved a Google account, setup offers to reuse it.

@@ -22,7 +22,7 @@ Use the URL for your deployment. Paperclip's connector definition does not suppl
 > **Unverified setup:** This procedure follows the pinned Paperclip definition and Executor's MCP Proxy documentation. It has not been tested with a live Executor connection. Each step below is unverified.
 
 1. **Unverified:** Configure the intended integrations, credentials, and policies in Executor. Obtain the remote endpoint URL for that deployment.
-2. **Unverified:** Open **Plugins** and select **Executor**.
+2. **Unverified:** Open **Plugins**, select **Executor**, then select **Connect**.
 3. **Unverified:** Read the access line above the main button. Select **Change** to choose the identity or narrow the agents that may use it.
 4. **Unverified:** Paste the endpoint URL. Sign in if required, or add a token or headers under **Authentication** after selecting **Change** according to your deployment's instructions.
 5. **Unverified:** Select **Connect Executor** and inspect the exposed action list.

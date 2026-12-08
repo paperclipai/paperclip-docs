@@ -32,7 +32,7 @@ Create a dedicated bot for this connector rather than reusing one that already h
 
 ### 2. Connect it in Paperclip
 
-1. Open **Plugins** and select **Telegram**.
+1. Open **Plugins**, select **Telegram**, then select **Connect**.
 2. On the **Access** step, choose the identity and which agents may use the connection.
 3. Paste the **Bot token**.
 4. Choose the agent that will answer, and finish.

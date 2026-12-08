@@ -45,9 +45,9 @@ The group is fixed for the life of the connection.
 
 ## Connect Google Chat
 
-1. Open **Plugins** and select **Google Chat**.
+1. Start from the connection card an agent posts on its task (**Plugins** lists **Google Chat** only while you have a saved connection to it).
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
-3. If setup opens on *Google Chat sign-in is unavailable*, select **Use your own Google Chat OAuth app**; setup then continues on **Read only**. Otherwise, check the capability group. Setup starts on the group that can make changes; to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Then supply the client ID and secret of your own Google OAuth app, from [Set up your own Google OAuth app](google-setup.md).
+3. If setup opens on **Connect with Paperclip** or *Google Chat sign-in is unavailable*, select **Use your own Google Chat OAuth app**; setup then continues on **Read only**. Otherwise, check the capability group. Setup starts on the group that can make changes; to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Then supply the client ID and secret of your own Google OAuth app, from [Set up your own Google OAuth app](google-setup.md).
 4. Complete Google's consent screen with the registered Workspace account.
 
 ## Choose access
@@ -86,7 +86,7 @@ If you must confirm sending, post to a space created for the purpose that contai
 | --- | --- | --- |
 | Google refuses before the consent screen | Developer Preview registration is incomplete | Finish registration and retry |
 | Authorization fails on a self-managed client | No Google Chat app is configured in the Cloud project | Configure the Chat app, then retry |
-| **Connect with Paperclip** is not offered | Paperclip's Google app no longer covers Chat's permissions | Use your own Google OAuth app |
+| Paperclip-managed sign-in is not offered | Paperclip's Google app no longer covers Chat's permissions | Use your own Google OAuth app |
 | On Paperclip Cloud, reconnecting a saved connection made through Paperclip-managed sign-in is refused with *"Google Chat can no longer be connected through Paperclip with these permissions. Connect Google Workspace, or set up Google Chat with your own Google OAuth app."* | The same limit applies to saved connections when they sign in again | Set Google Chat up with your own Google OAuth app, then remove the old connection |
 | A space is missing from results | The authorizing account is not a member of it | Join the space in Google Chat; no reconnect needed |
 | `send_message` is absent | The connection was made with **Read only** | Make a connection with **Read & send** |

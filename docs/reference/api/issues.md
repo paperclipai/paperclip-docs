@@ -149,14 +149,14 @@ Notes:
 
 - `assigneeUserId=me`, `touchedByUserId=me`, `inboxArchivedByUserId=me`, and `unreadForUserId=me` only work with board authentication.
 - A `scope` value outside the four scopes returns `400` with `Invalid issue scope: <value>`. The `/issues/count` endpoint accepts `scope` too.
-- An empty `channel` returns `400` with code `invalid_channel_path`. Channels you can't see, and paths that match no channel, return no tasks.
+- An empty `channel` returns `400` with code `invalid_channel_path`. Without `attention=blocked`, channels you can't see, and paths that match no channel, return no tasks.
 - More than 16 `kvLabel` filters, or one that isn't valid, returns `400` with code `invalid_label_filter`.
 - Sending `headless=1`, `ready`, `after`, `assignee`, `project`, or a `label` filter that contains `=` switches this route to the headless board's list form, except for callers signed in through MCP OAuth. See [List tasks across channels](./headless-board.md#list-tasks-across-channels).
 - A `limit` that isn't a positive integer returns `400` with `limit must be a positive integer up to 1000`. An `offset` that isn't a non-negative integer returns `400` with `offset must be a non-negative integer`.
 - An `updatedSince` or `updatedBefore` that isn't a valid timestamp returns `400` with `updatedSince must be a valid ISO 8601 timestamp when provided` (or the same for `updatedBefore`). Both also apply with `attention=blocked`.
 - An `afterId` that isn't a UUID, or one sent without `sortField=id`, `sortDir=asc`, and a zero `offset`, returns `422` with `afterId requires a UUID, ascending ID order and no offset`.
 - Routine execution issues are excluded by default unless you opt in with `includeRoutineExecutions=true` or filter by `originKind`/`originId`.
-- Unless you send `scope` or `q`, the list and `/issues/count` leave out `chat` tasks and Agent Chat conversations. They leave out `channel` tasks too unless you also filter by `channel` or `kvLabel`, though with `assigneeUserId`, `touchedByUserId`, or `unreadForUserId` a channel task still appears when it's assigned to that person or has a request waiting on them.
+- Unless you send `scope`, `q`, or `ids`, the list and `/issues/count` leave out `chat` tasks and Agent Chat conversations. They leave out `channel` tasks too unless you also filter by `channel` or `kvLabel`, though on the list without `attention=blocked`, with `assigneeUserId`, `touchedByUserId`, or `unreadForUserId` a channel task still appears when it's assigned to that person or has a request waiting on them.
 - When `q` is present, results are ranked by the best match in title, identifier, description, or comments.
 - ID filters must be UUIDs. A malformed `participantAgentId`, `projectId`, `workspaceId`, `executionWorkspaceId`, `parentId`, `parentIssueId`, `descendantOf`, `createdFromIssueId`, or `labelId` returns `422` with an error naming the parameter, such as `parentId must be a UUID`. The `/issues/count` endpoint checks the same filters.
 - `sortField=updated` orders by latest activity, `sortField=created` by creation time, and `sortField=id` by task ID; ties fall back to the ID so pages stay stable. With `q` set, `updated` still ranks by search match first. `updated` and `created` sort newest first unless you send `sortDir=asc`; `id` sorts ascending unless you send `sortDir=desc`. Any other `sortField` returns `400` with `sortField must be 'updated', 'created', or 'id' when provided`, and any other `sortDir` returns `400` with `sortDir must be 'asc' or 'desc' when provided`. `id` and `created` ordering aren't supported together with `attention=blocked`.
@@ -747,7 +747,7 @@ PUT  /api/issues/{issueId}/workspace
 POST /api/issues/{issueId}/workspace/repositories
 ```
 
-`{issueId}` is the task's UUID or its identifier, such as `PAP-39`. Anything else returns `404` with `Task not found`.
+`{issueId}` is the task's UUID. A UUID that doesn't match a task you can read returns `404` with `Task not found`.
 
 - **GET** returns the current workspace view plus `repositories` (each with `repoUrl`, `relativePath`, `requestedRef`, `state`, `pinnedCommit`, and `branchName`), `capabilities`, and `fileLocations`.
 - **PUT** requests a different workspace. The body is `{ "selection": ..., "expectedBindingRevision": <int>, "requestKey": "..." }`. `selection.kind` is one of `task_directory` (the task's own directory), `existing` (with `workspaceId`), or `configured_source` (with `projectWorkspaceId` and `mode` of `shared` or `managed_isolated`). If the binding changed since you read it, the request fails with `409` (`Task workspace binding changed; inspect it before selecting again`). Reusing a `requestKey` for a different selection also returns `409`. The response reports whether the change was `applied` or `scheduled`. Logged as `issue.workspace.selection_requested`.
@@ -1826,7 +1826,7 @@ Send the usual [Retry](#retry-a-task) body with `"retryAction": "move_forward"`.
 |---|---|
 | `state` | `working`, `retry_scheduled`, `failed`, `waiting_for_user`, or `resolved` |
 | `responsibility` | `system` when Paperclip owns the repair, `user` when a person needs to act |
-| `userAction` | For `waiting_for_user`: `approval`, `question`, `reconnect`, `assign_agent`, `choose_model`, `resume`, `budget`, `project_access`, `confirm_owner_stop`, `confirm_run_stopped` (see [Confirm a run stopped](#confirm-a-run-stopped)), or `unblock` when a blocked task's own blocker needs a person. Otherwise `null`. |
+| `userAction` | For `waiting_for_user`: `approval`, `question`, `reconnect`, `provider_billing`, `assign_agent`, `choose_model`, `resume`, `budget`, `project_access`, `confirm_owner_stop`, `confirm_run_stopped` (see [Confirm a run stopped](#confirm-a-run-stopped)), or `unblock` when a blocked task's own blocker needs a person. Otherwise `null`. |
 | `rejectedModel` | With `userAction: "choose_model"`, the configured model ID the provider rejected. Left out for every other stop. |
 | `nextRetryAt` | When the next automatic attempt is due, for `retry_scheduled`. This includes a Paperclip Runner run that's resuming by itself after a restart. |
 | `retryAction` | `move_forward` when the task is continuing by itself but its next run has waited at least 15 minutes. `canRetry` is then `true` and the UI offers **Move it forward now** instead of **Retry**. Left out otherwise. |

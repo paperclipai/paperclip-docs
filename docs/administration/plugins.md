@@ -186,7 +186,7 @@ A plugin can add its own connector types to the connector catalog, which opens f
 
 While the plugin is disabled, or in `error` or `upgrade_pending`, its connector types and connections disappear from **Plugins** and no agent can reach them. Their settings, credentials, and agent access are kept and come back when you re-enable it. Uninstalling the plugin removes its connections and the credentials they own.
 
-Older plugins that give agents tools directly now offer those tools as a connector named after the plugin. If such a plugin was already installed when your instance picked up this change, Paperclip gave it one connection for the whole company in each company, so your agents keep the tools they had. If you install one later, connect it on the **Plugins** page and install it for the agents that need its tools.
+Older plugins that give agents tools directly now offer those tools as a connector named after the plugin. If such a plugin was already installed when your instance picked up this change, each company got a connection of it that all its agents can use. If you install one later, connect it on the **Plugins** page and install it for the agents that need its tools.
 
 ### Plugins that store your project's code
 

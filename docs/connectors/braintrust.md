@@ -24,7 +24,7 @@ Running a self-hosted Braintrust? Use [Custom MCP servers](custom-mcp-servers.md
 
 ## Connect Braintrust
 
-1. Open **Plugins** and select **Braintrust**.
+1. Open **Plugins**, select **Braintrust**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. Select **Change** to narrow the agents or to pick a different method.
 3. Choose the method that matches your region and how you want to sign in:
 

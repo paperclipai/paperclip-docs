@@ -24,7 +24,7 @@ This connector is read-only. There is no capability group that writes, so an age
 
 ## Connect Google People
 
-1. Open **Plugins** and select **Google People**.
+1. Start from the connection card an agent posts on its task (**Plugins** lists **Google People** only while you have a saved connection to it).
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. If setup opens on *Google People sign-in is unavailable*, select **Use your own Google People OAuth app**. Then supply the client ID and secret of your own Google OAuth app, from [Set up your own Google OAuth app](google-setup.md).
 4. Complete Google's consent screen.
@@ -67,7 +67,7 @@ If more than one person matches anyway, ask which source each result came from: 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
 | Google refuses before the consent screen | Developer Preview registration is incomplete | Finish registration and retry |
-| **Connect with Paperclip** is not offered | Paperclip's Google app no longer covers People's permissions | Use your own Google OAuth app |
+| Paperclip-managed sign-in is not offered | Paperclip's Google app no longer covers People's permissions | Use your own Google OAuth app |
 | On Paperclip Cloud, reconnecting a saved connection made through Paperclip-managed sign-in is refused with *"Google People can no longer be connected through Paperclip with these permissions. Connect Google Workspace, or set up Google People with your own Google OAuth app."* | The same limit applies to saved connections when they sign in again | Set Google People up with your own Google OAuth app, then remove the old connection |
 | Directory searches return nothing, contacts work | The account is not a Workspace account, or an administrator has restricted directory sharing | Ask your Workspace administrator about directory visibility |
 | A colleague is missing from directory results | They are outside the shared directory scope your administrator configured | Nothing to fix in Paperclip |

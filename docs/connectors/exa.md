@@ -16,7 +16,7 @@ Nothing. This connection uses Exa's public search server, so there is no sign-in
 
 ## Connect Exa
 
-1. Open **Plugins** and select **Exa**.
+1. Open **Plugins**, select **Exa**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to narrow the agents.
 3. Select **Connect**.
 

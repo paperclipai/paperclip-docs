@@ -103,7 +103,7 @@ Seven keys never appear in a role's defaults, so a member only receives them thr
 Grant it with `paperclipai agent permission:grant <agent-id> tasks:retry`, or `PATCH /api/agents/{agentId}/permission-grants`. You need `users:manage_permissions`, and the grant is saved under your name. From then on, the agent's Retry runs as you:
 
 - Your access to the task applies, on top of the agent's own. The agent must still be able to read and change the task itself, and you must be able to as well.
-- The grant only counts while the person who saved it is an active member of the company. A grant saved with a scope doesn't count.
+- The grant only counts while the person who saved it is an active member of the company. Paperclip ignores the grant if it carries a scope.
 - The agent has to call from one of its own runs, with standard credentials. Scoped credentials get `403` (*"Scoped credentials cannot use the Retry grant"*).
 - It can't retry a chat conversation.
 - Each agent gets 3 Retries per task in any 24 hours.

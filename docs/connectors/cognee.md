@@ -18,7 +18,7 @@ You do not need to install a local MCP runtime for this connection. The bundled 
 
 ## Connect Cognee
 
-1. Open **Plugins** and select **Cognee**.
+1. Open **Plugins**, select **Cognee**, then select **Connect**.
 2. Read the access line above the main button. Select **Change** to choose a personal credential or narrow the agents that may use it.
 3. Enter **API Base URL** and **Cognee API key**, then complete setup.
 4. Review **Permissions** and **Agent instructions**.

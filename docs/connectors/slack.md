@@ -10,7 +10,7 @@ Slack gives your team a way to work with an agent without leaving the conversati
 
 There are two separate Slack connections in Paperclip, with separate credentials. For most teams, **Chat with an agent** is the one you want.
 
-> **Warning:** Slack is available, but it is not yet fully functional. Follow-up fixes are planned. The chat route is behind an experimental setting, and the separate agent-tool route needs a Slack app you set up for Slack's MCP server. Review both sections before relying on Slack for production work.
+> **Warning:** The chat route is behind an experimental setting, and the separate agent-tool route needs a Slack app you set up for Slack's MCP server. Review both sections before relying on Slack for production work.
 
 ## Which do you want?
 
@@ -19,7 +19,7 @@ There are two separate Slack connections in Paperclip, with separate credentials
 | People to start and continue work by talking to an agent in Slack, and that agent to read and post in Slack while it works | **Chat with an agent** | A Slack bot for one agent: mentions and DMs become Paperclip tasks, and the agent gets governed Slack tools |
 | An agent to use Slack's own hosted MCP server with a personal Slack authorization | **Use this connection as an agent tool** | Slack's MCP actions, governed by action permissions |
 
-Connecting one does not connect the other. When **Chat connectors** is on and you pick **Slack** under **Plugins**, Paperclip asks **Choose how to connect** and offers both options.
+Connecting one does not connect the other. When **Chat connectors** is on and you pick **Slack** under **Plugins** and select **Connect**, Paperclip asks **Choose how to connect** and offers both options.
 
 ---
 
@@ -36,7 +36,7 @@ People mention the agent in a channel or send it a direct message, and Paperclip
 
 ### Connect it
 
-Open **Plugins**, select **Slack**, then **Chat with an agent**. The first screen asks **Which agent do you want to chat with?** Pick the agent people will talk to. This agent is permanent for the connection; to represent a different agent, connect another Slack app.
+Open **Plugins**, select **Slack**, select **Connect**, then **Chat with an agent**. The first screen asks **Which agent do you want to chat with?** Pick the agent people will talk to. This agent is permanent for the connection; to represent a different agent, connect another Slack app.
 
 Every agent gets its own Slack app, so it shows up in Slack with its own name and avatar. How Paperclip creates that app depends on where you run Paperclip:
 

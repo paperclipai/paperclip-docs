@@ -20,7 +20,7 @@ Context7 offers API keys that raise rate limits and unlock private repositories.
 
 ## Connect Context7
 
-1. Open **Plugins** and select **Context7**.
+1. Open **Plugins**, select **Context7**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to narrow the agents.
 3. Select **Connect**.
 

@@ -98,7 +98,7 @@ They are created through the CLI auth challenge flow:
 
 Only a signed-in session, a Paperclip Cloud sign-in (auth source `cloud_tenant`), or the local board in `local_trusted` mode can approve a challenge; a board API key gets `403` with `Board API keys cannot approve CLI authentication challenges; sign in via browser`.
 
-A challenge can also ask for an agent key instead: send `challengeKind: "agent_key"` with `agentName` (required for this kind) and an optional `agentRole`. Approving it gives that agent a new agent API key in the challenge's `requestedCompanyId`, or in the oldest active company you can reach when it has none. If no agent has that name, Paperclip creates one, unless the company requires board approval for new agents (`409`, code `board_approval_required`). The approve response then carries `agentId` and `companyId`.
+A challenge can also ask for an agent key instead: send `challengeKind: "agent_key"` with `agentName` (required for this kind) and an optional `agentRole`. Approving it gives that agent a new agent API key in the challenge's `requestedCompanyId`, or in the oldest active company you can reach when it has none. If no agent has that name, Paperclip creates one, as long as you can create agents in that company and it doesn't require board approval for new agents (`409`, code `board_approval_required`). The approve response then carries `agentId` and `companyId`.
 
 ### Restricted board API keys
 
@@ -116,7 +116,7 @@ Besides `name` and `expiresAt`, the create body takes three optional restriction
 | `lockedProfile` | The key always acts under this profile on the [headless board](./headless-board.md#acting-under-a-profile) routes. |
 | `scopes` | `{ "channels"?: [...], "actions"?: [...] }` patterns that limit what the key can do on the [headless board](./headless-board.md#who-can-call-these-routes) routes. |
 
-A key with any restriction never acts as an instance admin, and `GET /api/cli-auth/me` reports only what the key can reach. A restricted key can't list board API keys or revoke them through `DELETE /api/board-api-keys/:keyId` (`403`, code `scope_denied`). It can create a new key only inside its own limits: the same company and profile, and scopes it already covers. A wider request returns `403` with code `company_scope_denied`, `profile_locked`, or `scope_denied`. When the calling key has action scopes, they must allow `board_keys.create`.
+For a key with any restriction, `GET /api/cli-auth/me` reports `isInstanceAdmin: false` and only what the key can reach. A restricted key can't list board API keys or revoke them through `DELETE /api/board-api-keys/:keyId` (`403`, code `scope_denied`). It can create a new key only inside its own limits: the same company and profile, and scopes it already covers. A wider request returns `403` with code `company_scope_denied`, `profile_locked`, or `scope_denied`. When the calling key has action scopes, they must allow `board_keys.create`.
 
 `GET /api/cli-auth/me` is a board-only endpoint. It returns the resolved user, company IDs, instance-admin status, auth source, and key ID when the caller is using a board key.
 

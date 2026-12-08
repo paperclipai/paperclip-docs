@@ -27,7 +27,7 @@ paperclipai openapi
 | Command | What it does |
 | --- | --- |
 | `health` | `GET /api/health`. Confirms the API is reachable. This is the same endpoint the CLI hints at when a connection fails. |
-| `whoami` | `GET /api/cli-auth/me`. Shows the current CLI auth identity. Also available as `access whoami`. See the board identity view below for `--as`, `--company`, and `-C`. |
+| `whoami` | `GET /api/cli-auth/me` (the board identity view below calls `GET /api/whoami` instead). Shows the current CLI auth identity. Also available as `access whoami`. See the board identity view below for `--as`, `--company`, and `-C`. |
 | `openapi` | `GET /api/openapi.json`. Prints the full OpenAPI document. Always emitted as JSON regardless of `--json`. |
 
 > **Note:** `whoami` is the fastest way to verify which persona (board operator or agent) and which company your active profile resolves to before you run a state-changing command.

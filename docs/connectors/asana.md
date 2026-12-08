@@ -22,7 +22,7 @@ There are two ways to connect:
 
 ## Connect with Paperclip's Asana app
 
-1. Open **Plugins** and select **Asana**.
+1. Open **Plugins**, select **Asana**, then select **Connect**.
 2. Read the access line above the main button. This method connects as you or as a dedicated agent account, never as a shared organization identity. To change that or narrow the agents, select **Change**.
 3. Select **Continue to sign in**. Paperclip shows *"Sign in with Asana to choose your workspace and connect it to Paperclip."*
 4. In Asana, choose the workspace and approve access. Paperclip keeps the connection signed in from then on.
@@ -33,7 +33,7 @@ The callback URI comes from Paperclip and the client credentials come from Asana
 
 ### 1. Read Paperclip's callback URI
 
-1. Open **Plugins** and select **Asana**.
+1. Open **Plugins**, select **Asana**, then select **Connect**.
 2. Read the access line above the main button, and select **Change** if you want a different identity or fewer agents.
 3. Select **Use your own Asana OAuth app**. Paperclip displays the exact callback URI — copy it. It is the `/api/tools/oauth/callback` route on your instance's origin. Leave this screen open.
 

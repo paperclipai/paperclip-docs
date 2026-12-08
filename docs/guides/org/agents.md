@@ -110,7 +110,7 @@ Paperclip saves the agent as soon as you submit its name, so your setup has a pl
 
 ### Step 2: Adapter
 
-The dialog switches to **Choose an adapter** and asks how your agent should work. Pick one of the adapter cards — this decides which AI runtime powers the agent (Claude Code, Codex, OpenCode, a remote gateway, and so on). Paperclip Runner isn't a card of its own: the Claude, Codex, OpenCode, Pi and Grok Build cards start on the Runner on supported hosts.
+The dialog switches to **Choose an adapter** and asks how your agent should work. Pick one of the adapter cards — this decides which AI runtime powers the agent (Claude Code, Codex, OpenCode, a remote gateway, and so on). Paperclip Runner isn't a card of its own: the Claude Code, Codex, OpenCode, Pi and Grok Build cards start on the Runner on supported hosts.
 
 Click **Configure agent** to move on, or **Back** to change the name.
 

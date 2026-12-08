@@ -76,7 +76,7 @@ When you chat with an agent about what you're responsible for, or ask it to map 
 
 | Tool | What it reads |
 | --- | --- |
-| `list_responsibilities` | Your areas, the responsibilities in each, and company work filed under none of your responsibilities. |
+| `list_responsibilities` | Your areas, the responsibilities in each, and company work filed under none of your active or proposed responsibilities. |
 | `get_responsibility` | One responsibility in full: what's filed under it, its skills, and its latest status report. |
 | `find_responsibilities_for` | Where a project, task (such as `PAP-12`), routine, or skill is filed. |
 

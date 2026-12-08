@@ -44,7 +44,7 @@ This is the decision that matters, and it is fixed for the life of the connectio
 | **Read & create drafts** | `gmail.readonly`, `gmail.compose` | An agent should leave a draft for a person to review and send. |
 | **Read & archive** | `gmail.readonly`, `gmail.modify` | An agent should clear processed threads out of the inbox. Archiving removes only the Inbox label; nothing is deleted. |
 
-No group makes sending reachable. Setup starts on **Read & create drafts**. If agents only need to read, switch to **Read only** while you connect (step 4) — it is the safer choice unless you have a concrete reason for drafts. **Read & archive** is opt-in; you only get it by choosing it, and it needs your own OAuth app, because Paperclip's own Google app doesn't cover `gmail.modify`. Your app has to allow `gmail.modify` alongside `gmail.readonly` — see [Set up your own Google OAuth app](google-setup.md).
+No group makes sending reachable. Setup starts on **Read & create drafts**, except after **Use your own Gmail OAuth app**, which starts on **Read only**. If agents only need to read, switch to **Read only** while you connect (step 4) — it is the safer choice unless you have a concrete reason for drafts. **Read & archive** is opt-in; you only get it by choosing it, and it needs your own OAuth app, because Paperclip's own Google app doesn't cover `gmail.modify`. Your app has to allow `gmail.modify` alongside `gmail.readonly` — see [Set up your own Google OAuth app](google-setup.md).
 
 Even though `gmail.modify` allows more at Google's end, an archive connection can only remove the Inbox label. Trashing, marking spam, and other label changes stay unavailable — see [Gmail](gmail.md#how-archiving-stays-narrow).
 

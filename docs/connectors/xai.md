@@ -27,7 +27,7 @@ Do not assume the two are equivalent. The subscription path authenticates the Gr
 
 ## Connect Grok
 
-1. Open **Plugins** and select **Grok**.
+1. Open **Plugins**, select **Grok**, then select **Connect**.
 2. Choose the sign-in method.
 
 Setup is a single screen with no separate access step. Once the account is saved, you change which people and agents may use it from the saved connection.
@@ -67,7 +67,7 @@ When both exist Paperclip shows a **Sign-in environment** selector. The sign-in 
 2. Run it in a terminal on that host and complete xAI's device sign-in.
 3. Paperclip detects the credential and finishes the connection. The attempt stays open for 30 minutes before it expires.
 
-If an attempt can't continue, select **Start sign-in again**. Paperclip says why it ended: *"This sign-in attempt expired. Start sign-in again."*, *"This sign-in attempt was cancelled or replaced by a newer one. Start sign-in again."*, or *"This sign-in already connected the account."* if that attempt already finished.
+If an attempt can't continue, select **Start sign in**. Paperclip says why it ended: *"This sign-in attempt expired. Start sign-in again."*, *"This sign-in attempt was cancelled or replaced by a newer one. Start sign-in again."*, or *"This sign-in already connected the account."* if that attempt already finished.
 
 > **Note:** The sign-in uses its own `GROK_HOME`, so it neither reads nor disturbs your personal `grok` login on that machine.
 

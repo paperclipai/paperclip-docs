@@ -34,7 +34,7 @@ Paperclip recognizes that the address belongs to another Paperclip instance and 
 
 ## 1. Copy their instance's address
 
-On **their** instance, open **Plugins**, select **Assistant Connection (MCP)**, then open **Set up manually** and choose **Other**. Copy the address shown there.
+On **their** instance, open **Plugins**, choose **Add** → **Assistant connection**, then open **Set up manually** and choose **Other**. Copy the address shown there.
 
 If you already know their host, the address is always `https://<their-host>/mcp/paperclip`.
 
@@ -44,7 +44,7 @@ If you already know their host, the address is always `https://<their-host>/mcp/
 
 ## 2. Paste it into your instance
 
-On **your** instance, open **Plugins** and select **Connect your own MCP server**. Paste the address and select **Continue**.
+On **your** instance, open **Plugins** and choose **Add** → **MCP server URL**. Paste the address and select **Continue**.
 
 ![The Connect your own MCP server card on the Robin's Studio instance, with the other instance's address pasted in](../user-guides/screenshots/light/connectors/paperclip-peer-paste-address.png)
 

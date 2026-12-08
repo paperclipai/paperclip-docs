@@ -44,7 +44,7 @@ Then under **Certificates & secrets** → **Client secrets**, select **New clien
 
 ### 2. Open the setup in Paperclip and copy the messaging endpoint
 
-1. Open **Plugins** and select **Microsoft Teams**.
+1. Open **Plugins**, select **Microsoft Teams**, then select **Connect**.
 2. On the **Access** step, choose the identity and which agents may use the connection.
 3. The setup screen shows a **Paperclip messaging endpoint**. Copy it — Azure needs it in the next step. Leave this screen open; you will come back to it to finish.
 

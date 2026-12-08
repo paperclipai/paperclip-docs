@@ -19,7 +19,7 @@ Windsor.ai appears in the catalog on every instance; no experimental setting is 
 
 ## Connect Windsor.ai
 
-1. Open **Plugins** and select **Windsor.ai**.
+1. Open **Plugins**, select **Windsor.ai**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. To pick a different identity, narrow the agents, or switch method, select **Change**.
 3. Choose a method:
    - **Sign in with Windsor.ai** — select **Continue to sign in** and complete browser sign-in. Paperclip registers its client automatically.

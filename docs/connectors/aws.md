@@ -49,7 +49,7 @@ For **Access key**, you also need:
 
 AWS can only trust a connection that already exists, so this method has two parts. First Paperclip saves the connection as a draft. Then you create a role in AWS that trusts that one connection, give Paperclip its ARN, and test it. When your agent creates the role and live progress is available, it hands the ARN back for you.
 
-1. Open **Plugins** and select **AWS**.
+1. Open **Plugins**, select **AWS**, then select **Connect**.
 2. Read the access line above the main button. It says which agents can use the connection. To narrow the agents or pick another method, select **Change**.
 3. Make sure the method is **AWS role (no stored keys)**. The methods are listed under **How do you want to connect?** once you've selected **Change**.
 4. Pick the **AWS MCP endpoint region** and the **Access level**. There's no role ARN to enter yet, because the role doesn't exist until the next step. Leave **Access level** on **Read only** unless agents genuinely need to make changes. See [Choose access](#choose-access).
@@ -63,7 +63,7 @@ AWS can only trust a connection that already exists, so this method has two part
 7. Watch your agent work. A panel under the prompt shows the checklist your agent reports as it goes. See [Follow your agent's progress](#follow-your-agents-progress).
 8. Let the agent hand back the role ARN. When live progress is available, the prompt asks your agent to put the ARN in its finish summary, as `Role ARN: <arn>`. Once the agent reports it's done, Paperclip fills in the **Role ARN** field from that summary and says *"Your agent’s role is ready. Test the connection to finish."* There's nothing to paste.
 
-   Paperclip only picks up an IAM role ARN that names this connection's own role, `paperclip-<connection ID>`, so a summary can't point the connection at a different role. If the agent finishes without one Paperclip can use, the screen says *"Your agent finished without a role ARN Paperclip could use. Paste it under Or do it by hand."* and opens that section for you. Without live progress, the agent tells you the ARN instead, and you paste it into the **Role ARN** field at the end of **Or do it by hand**. If you've already typed in the field yourself, Paperclip leaves your value alone. **Test connection** stays unavailable until the field holds a full role ARN.
+   Paperclip only picks up an IAM role ARN that names this connection's own role, `paperclip-<connection ID>`, so a summary can't point the connection at a different role. If the agent reports it's done without one Paperclip can use, the screen says *"Your agent finished without a role ARN Paperclip could use. Paste it under Or do it by hand."* and opens that section for you. Without live progress, the agent tells you the ARN instead, and you paste it into the **Role ARN** field at the end of **Or do it by hand**. If you've already typed in the field yourself, Paperclip leaves your value alone. **Test connection** stays unavailable until the field holds a full role ARN.
 9. Select **Test connection**. Paperclip saves the role ARN, makes its first AWS token, and lists the tools.
 
 If AWS refuses, the screen shows *"AWS didn’t accept the connection yet"* with the reason in place and opens **Or do it by hand**, so you can check the **Role ARN** field, fix the role, and select **Test connection** again. Select **Back** to change the region or access level, then **Connect** again; Paperclip updates the same draft rather than making a new one. If you leave and come back to an unfinished AWS draft, setup opens on this step again.
@@ -117,7 +117,7 @@ Reconnecting an AWS role connection opens the same step. If the connection alrea
 
 ## Connect AWS with an access key
 
-1. Open **Plugins** and select **AWS**.
+1. Open **Plugins**, select **AWS**, then select **Connect**.
 2. Read the access line above the main button. It says which agents can use the connection. To narrow the agents or pick another method, select **Change**.
 3. Under **How do you want to connect?**, choose **Access key**.
 4. Paste the **Access key ID** and the **Secret access key**.

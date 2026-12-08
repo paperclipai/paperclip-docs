@@ -24,7 +24,7 @@ You don't need a Tailscale OAuth app, an API key, or an auth key. Paperclip sign
 
 ## Connect your tailnet
 
-1. Open **Plugins** and find **Tailscale**. The card reads *"Connect your tailnet to use its machines in SSH environments."* Select **Connect**.
+1. Open **Plugins** and find **Tailscale**. The card reads *"Connect your tailnet to use its machines in SSH environments."* Select it.
 2. Select **Connect Tailscale Network**. Paperclip starts a private Tailscale device for this connection and opens Tailscale's sign-in page in a new tab, so the connector page stays open.
 3. Sign in to Tailscale and approve the new device. If the browser blocked the tab, select **Continue to Tailscale** instead.
 4. Come back to the connector page. It says *"Approve the connection in Tailscale. This page will update when you finish."* and switches to **Connected** on its own.

@@ -328,8 +328,8 @@ When the connected tool itself answers with an error result, the gateway returns
 
 | Field | When it's there |
 |---|---|
-| `toolCode` | The tool gave a stable error code: a `code` field on the result, its `structuredContent`, or its `data`; a `(code: …)` marker or a JSON `"code"` in its text; or a first line that starts with a code containing `_`, `.` or `-`, such as `rate_limited:`. A code starts with a lowercase letter and uses lowercase letters, digits, `_`, `.` and `-` |
-| `retryable` | `true` when the tool marked the error as worth retrying later, through `retryable: true`, `retryability: "later"`, or a `(code: …, retryable)` marker |
+| `toolCode` | The error has a stable code. A code starts with a lowercase letter and uses lowercase letters, digits, `_`, `.` and `-` |
+| `retryable` | `true` when the error is worth retrying later |
 
 Branch on `toolCode` rather than on the message text, and only retry on your own when `retryable` is `true`.
 

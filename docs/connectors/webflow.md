@@ -17,7 +17,7 @@ The practical case is CMS content: an agent drafting, checking, or updating coll
 
 ## Connect Webflow
 
-1. Open **Plugins** and select **Webflow**.
+1. Open **Plugins**, select **Webflow**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Select **Continue to Webflow** and complete browser sign-in, authorizing the sites you want when Webflow asks.
 
