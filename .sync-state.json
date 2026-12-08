@@ -1,7 +1,7 @@
 {
   "branch_mode": "nightly",
-  "base_release_tag": "v2026.1202.0",
-  "base_release_sha": "1ffe1fecb0d2dab06987d89069fe502842f75d9b",
+  "base_release_tag": "v2026.1207.0",
+  "base_release_sha": "89c6e38ad182962d6deb99f58580b822131316f2",
   "last_seen_parent_sha": "0110436ab68a90d1e63ec608d30969143f7f01a8",
   "last_applied_manifest_hash": "e2594665082f52ee075a5e1e8957061f6ad972eacd377ed8169a85c1f8a51580",
   "last_run_at": "2026-12-07T11:00:13.015Z",
