@@ -8,7 +8,7 @@ seo_description: Two ways to connect Google Sheets: a Google sign-in, or sharing
 
 > **Warning:** **Google verification pending.** Paperclip has not yet completed Google app verification. You may see an unverified-app warning during authorization. If Google offers an **Advanced** option to continue to Paperclip, you can choose to proceed after reviewing the requested access. This option is not available for every account; Workspace administrator restrictions and other Google access requirements still apply. Contact [support@paperclip.ing](mailto:support@paperclip.ing) if you cannot connect.
 
-> **Note:** This connector is no longer listed on the **Connectors** page for new setup; it appears there only when you have a saved connection to it, which keeps running unchanged. For a new Google account, use [Google Workspace](google-workspace.md) if your instance has [turned it on](google-workspace.md#turn-on-the-built-in-connector); otherwise connect the Google app through Composio or Arcade. An agent that needs this service can still ask you for it with a connection card on its task.
+> **Note:** This connector is no longer listed on the **Plugins** page for new setup; it appears there only when you have a saved connection to it, which keeps running unchanged. For a new Google account, use [Google Workspace](google-workspace.md) if your instance has [turned it on](google-workspace.md#turn-on-the-built-in-connector); otherwise connect the Google app through Composio or Arcade. An agent that needs this service can still ask you for it with a connection card on its task.
 
 Agents can read spreadsheet values and structure, and on a writing connection update them.
 
@@ -47,7 +47,7 @@ Reviewed operations: `get_spreadsheet` and `get_values` in both groups; `update_
 
 ### Steps
 
-1. Open **Connectors** and select **Google Sheets**.
+1. Open **Plugins** and select **Google Sheets**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Check the capability group. Setup starts on the group that can make changes, unless you picked **Use your own Google Sheets OAuth app**; to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Paperclip uses its managed Google sign-in when your instance offers it. To use your own client instead, select **Use your own Google OAuth app** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md). If setup opens on **Connect with Paperclip** or *Google Sheets sign-in is unavailable*, that link reads **Use your own Google Sheets OAuth app** instead.
 4. Complete Google's consent screen with the registered Workspace account.
@@ -62,7 +62,7 @@ This path requires the instance administrator to have configured a service accou
 
 ### Steps
 
-1. Open **Connectors** and select **Google Sheets**. Select **Change** and, under **What should Paperclip be able to do?**, choose **Share selected sheets** — the **Use the Paperclip robot account** method.
+1. Open **Plugins** and select **Google Sheets**. Select **Change** and, under **What should Paperclip be able to do?**, choose **Share selected sheets** — the **Use the Paperclip robot account** method.
 2. Read the access line above the main button, which says which agents can use the connection. Select **Change** to narrow the agents. This method does not ask for a personal Google identity.
 3. Paperclip shows the robot account's email address. In Google Sheets, share each spreadsheet with that address:
    - **Viewer** is enough for reading.

@@ -52,7 +52,7 @@ Configure it for [Low-trust review](../administration/trust-and-low-trust-review
 with a concrete work boundary and an isolated sandbox. A private PR can still
 contain hostile instructions or code.
 
-Open **Connectors → GitHub Code Review Bot**. Setup has two steps, **Choose
+Open **Plugins → GitHub Code Review Bot**. Setup has two steps, **Choose
 agent** and **Connect GitHub**, and the first one is just that: pick the agent
 and select **Continue**. The assignment is permanent for this bot.
 
@@ -61,7 +61,7 @@ same screen and offers to switch it to the low-trust preset for you. Continuing
 without switching does not reduce the agent's existing access.
 
 You can select **Save & exit** at any point and resume this draft later from
-**Connectors**.
+**Plugins**.
 
 ## 2. Create the bot's GitHub App
 

@@ -32,7 +32,7 @@ Create a dedicated bot for this connector rather than reusing one that already h
 
 ### 2. Connect it in Paperclip
 
-1. Open **Connectors** and select **Telegram**.
+1. Open **Plugins** and select **Telegram**.
 2. On the **Access** step, choose the identity and which agents may use the connection.
 3. Paste the **Bot token**.
 4. Choose the agent that will answer, and finish.
@@ -80,7 +80,7 @@ Message the bot from your own account first. That exercises webhook delivery, ro
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| Telegram does not appear in **Connectors** | **Chat connectors** is off for the instance | Ask an administrator to enable it |
+| Telegram does not appear in **Plugins** | **Chat connectors** is off for the instance | Ask an administrator to enable it |
 | Setup fails mentioning HTTPS and ports | The instance's public webhook URL is missing or on an unsupported port | An administrator must set `PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL` to HTTPS on 443, 80, 88, or 8443 |
 | The bot exists and accepts messages but never replies | Telegram cannot reach the instance, or another system replaced the webhook | Reconnect the connection, which re-registers the webhook |
 | The bot worked and went silent | The token was revoked, or another tool called `setWebhook` on the same bot | Rotate the token if needed and reconnect; use a dedicated bot |

@@ -26,7 +26,7 @@ A read-only token (no **Write Items**) can still connect. Reads work; writes are
 
 ## Connect 1Password
 
-1. Open **Connectors** and select **1Password**. The card says **Add key**.
+1. Open **Plugins** and select **1Password**. The card says **Add key**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to narrow the agents.
 3. Paste your service account token (it starts with `ops_`) and connect.
 

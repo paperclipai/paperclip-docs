@@ -23,7 +23,7 @@ Customer feedback often contains names, accounts, and other personal details. De
 
 ## Connect Enterpret
 
-1. Open **Connectors** and select **Enterpret**.
+1. Open **Plugins** and select **Enterpret**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. Select **Change** to narrow the agents or to switch the method.
 3. Pick how to connect:
    - **Use an auth token** — paste the token into the **Your Enterpret key** field. This is the default method.

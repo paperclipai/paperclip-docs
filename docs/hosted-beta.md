@@ -76,7 +76,7 @@ See [Costs and Budgets](https://docs.paperclip.ing/guides/day-to-day/costs/) and
 <summary>Can I connect my tools and repositories?</summary>
 <div class="accordion-body">
 
-Use **Connectors** to see the available connections and authorize access. Set them up in your hosted organization; connections from your local installation don’t carry over.
+Use **Plugins** to see the available connections and authorize access. Set them up in your hosted organization; connections from your local installation don’t carry over.
 
 </div>
 </details>

@@ -24,7 +24,7 @@ AgentMail is available on every instance. You do not need to turn on any experim
 
 Setup is two short steps: pick the agent, then pick its address.
 
-1. Open **Connectors**, find **AgentMail**, and select **Add connection**. The screen reads **Give an agent an email address**.
+1. Open **Plugins**, find **AgentMail**, and select **Add connection**. The screen reads **Give an agent an email address**.
 2. On the **Agent** step, choose the agent under **Agent**.
 3. Supply the API key. If you or your team already saved an AgentMail key you can use, Paperclip offers it in the list; otherwise choose **Enter a new API key** and paste one. Paperclip stores it as a secret and never shows it to agents. Select **Continue**.
 4. On the **Email address** step, type the name and pick the domain from the dropdown beside it. The domain starts on your first verified custom domain, or `agentmail.to` if you have none. Paperclip checks the address as you type:
@@ -33,7 +33,7 @@ Setup is two short steps: pick the agent, then pick its address.
 5. To use an inbox that already exists in your AgentMail account instead, select **Use an existing inbox** and pick it from the list. Inboxes already assigned to another agent are marked **already assigned**.
 6. Select **Create email address** (or **Connect email address** for an existing inbox).
 
-When the screen reads **Your agent’s email is ready**, the agent can receive mail at that address. Select **Done** to go back to **Connectors**, or **Email settings** to open the inbox's settings.
+When the screen reads **Your agent’s email is ready**, the agent can receive mail at that address. Select **Done** to go back to **Plugins**, or **Email settings** to open the inbox's settings.
 
 A new key starts out usable by every person in the company and by the selected agent only. If you reuse a saved key, its existing access is kept as it was. You can adjust access later on the inbox's **Access** tab. Those saved-account changes apply to every inbox that uses the same key.
 
@@ -51,11 +51,11 @@ A new key starts out usable by every person in the company and by the selected a
 
 ### If setup is interrupted
 
-You can leave and come back. A browser refresh keeps what you typed, except the API key, which is never saved in the browser. An unfinished inbox shows on **Connectors** with **Finish setup**, which picks up exactly where you stopped, including an address that was already created before something went wrong.
+You can leave and come back. A browser refresh keeps what you typed, except the API key, which is never saved in the browser. An unfinished inbox shows on **Plugins** with **Finish setup**, which picks up exactly where you stopped, including an address that was already created before something went wrong.
 
 If an address was created but the connection did not finish, the email step shows the address with **Finish connecting**. To use another address instead, select **Choose a different address**. The first inbox stays in your AgentMail account; Paperclip never silently creates a replacement.
 
-To remove an unfinished or finished inbox from Paperclip, use **Remove connection** on **Connectors**. The inbox and its mail stay in AgentMail, and task history stays in Paperclip.
+To remove an unfinished or finished inbox from Paperclip, use **Remove connection** on **Plugins**. The inbox and its mail stay in AgentMail, and task history stays in Paperclip.
 
 ## When an agent asks for an email address
 
@@ -107,7 +107,7 @@ That confirms the whole receiving path — credential, inbox assignment, and rou
 
 ## Manage an inbox
 
-Open the inbox from **Connectors**. Each inbox has its own **Settings**, **Access**, **Conversations**, and **Activity** tabs.
+Open the inbox from **Plugins**. Each inbox has its own **Settings**, **Access**, **Conversations**, and **Activity** tabs.
 
 - **Settings** leads with the agent's address. Click it to copy it, or select **View inbox** to open the inbox in AgentMail's console. Below that, **Receiving email** shows the receiving mode and the **Last mail check**, with **Pause** and **Resume**. **Reconnect inbox** lets you paste a **New API key** or switch receiving mode, and **Disconnect inbox** stops receiving email in Paperclip while the inbox stays in AgentMail.
 - **Access** holds the saved account's credential and agent controls. Changes there apply to every inbox that uses the same AgentMail account.
@@ -125,7 +125,7 @@ Open the inbox from **Connectors**. Each inbox has its own **Settings**, **Acces
 | A custom-domain inbox cannot be created | The domain is not verified in AgentMail | Verify the domain in AgentMail, then retry |
 | The agent cannot read a thread you can see | The thread is on an inbox that is not assigned to that agent | Assign the inbox to that agent, or give the work to the agent that owns it |
 | The inbox was disconnected and will not come back | A disconnected inbox is not reusable | Create a new inbox connection |
-| An address was created but setup stopped | A provider or network error after the address was allocated | Select **Finish setup** on **Connectors** to resume; nothing is duplicated |
+| An address was created but setup stopped | A provider or network error after the address was allocated | Select **Finish setup** on **Plugins** to resume; nothing is duplicated |
 
 Limitations: one inbox, one owning agent. Paperclip does not enforce who may write to the inbox. Attachments and thread history come from AgentMail, so what an agent can see is what AgentMail retains.
 

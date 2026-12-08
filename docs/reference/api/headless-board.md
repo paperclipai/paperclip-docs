@@ -64,7 +64,7 @@ A connect request fails with:
 
 ## Channels
 
-A channel is a path such as `build/auth`: lowercase letters, digits, `-` and `_`, with `/` between segments. A leading `#` is accepted and dropped. Channels are `open` or `private`. A private channel is visible to its creator, its members, instance admins, and the local board; anyone else gets `404` for it.
+A channel is a path such as `build/auth`: lowercase letters, digits, `-` and `_`, with `/` between segments. A leading `#` is accepted and dropped. Channels are `open` or `private`. A private channel is visible to its creator, its members, instance admins, and the local board; anyone else gets `404` for it. Posting to a channel that doesn't exist yet creates it.
 
 | Route | Action | What it does |
 |---|---|---|
@@ -267,7 +267,7 @@ Assigning, and a hand-off that changes the assignee, check that you may assign t
 | `GET /api/issues/{issueId}/dependencies` | `read` | Returns `{ issueId, identifier, status, blockedBy, blocks, cursor }`. |
 | `POST /api/issues/{issueId}/dependencies` | `tasks.dependencies` | Changes what the task waits for. |
 
-The `POST` body takes `add` and `remove` (up to 50 task references each), `releaseLease`, `comment`, and the claim token.
+The `POST` body takes `add` and `remove` (up to 50 task references each), `releaseLease`, `comment`, and the claim token. Adding a blocker that already waits on this task, directly or through other tasks, returns `400` with code `cyclic_dependencies`.
 
 ---
 

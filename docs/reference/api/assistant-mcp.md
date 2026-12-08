@@ -101,6 +101,8 @@ Read a document or instruction file before changing it, and supply the returned 
 
 `paperclip_create_task` takes at most one assignee: `assigneeAgentId` (from `paperclip_list_agents`) or `assigneeUserId` (a `userId` from `paperclip_list_people`). Passing both is a validation error. Omit both to leave the task unassigned. An agent assignee is submitted to normal scheduling and may start a run. A person or no assignee creates a `todo` task without waking any agent, so, for example, [another Paperclip instance](../../how-to/connect-two-paperclip-instances.md) can file work without spending your company's budget. A person outside the company is refused like an unknown user ID.
 
+`paperclip_create_task` also takes the task's [structured fields](./issues.md#structured-fields): `channel`, `kvLabels`, `resultSchemaRef`, and `schemaBlocks`. `paperclip_update_task` can change the same four, and `paperclip_add_comment` takes `kvLabels` and `schemaBlocks`.
+
 Assigning a task to an agent, and feedback, may schedule agent work and spend the company's configured budget. Task creation returns before execution finishes; it is not proof that the agent ran. Active execution ownership, review gates, dependencies, and normal approvals still apply.
 
 ## Transfer task files
@@ -161,7 +163,7 @@ The Dot endpoints are also available under `/api/dot-mcp/requests/{id}`, the ded
 
 Device authorization returns `/mcp-device` as its `verification_uri` and expires after ten minutes. The temporary file links from `paperclip_get_upload_url` and `paperclip_get_download_url` point at `/mcp/files/upload` and `/mcp/files/download`; use the exact URL returned rather than building one.
 
-Use **Connectors → Assistant Connection (MCP)** for organization-specific management, or `/assistant-connections` for account-wide management. Revocation blocks future calls, without cancelling delegated tasks or undoing in-flight mutations.
+Use **Plugins → Assistant Connection (MCP)** for organization-specific management, or `/assistant-connections` for account-wide management. Revocation blocks future calls, without cancelling delegated tasks or undoing in-flight mutations.
 
 ## Related guides
 

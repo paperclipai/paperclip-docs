@@ -22,7 +22,7 @@ The plugin ships as a published npm package, so any Paperclip install (Docker, s
 paperclipai plugin install @paperclipai/plugin-llm-wiki
 ```
 
-Or from the dashboard: **Settings → Plugins → Install Plugin**, paste `@paperclipai/plugin-llm-wiki`, submit.
+Or from the dashboard: **Settings → System plugins → Install system plugin**, paste `@paperclipai/plugin-llm-wiki`, submit.
 
 The plugin won't appear in `paperclipai plugin examples` — that command only lists the four built-in reference *example* plugins, not the full catalogue of first-party plugins. Install LLM Wiki by full package name.
 

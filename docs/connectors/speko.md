@@ -22,7 +22,7 @@ One connection links one Speko voice persona to one Paperclip agent.
 
 1. In Speko, open your agents (**Open Speko agents** links there). Create a dedicated agent for Paperclip and choose its voice. Keep only Speko's default tools; Paperclip adds its own task tools to the persona.
 2. Copy the agent's ID and create a Speko API key.
-3. In Paperclip, open **Connectors**, find **Speko**, and select **Connect**.
+3. In Paperclip, open **Plugins**, find **Speko**, and select **Connect**.
 4. Choose the Paperclip agent this voice will speak for. It stays fixed for the connection.
 5. Paste the **Speko agent ID** and **Speko API key**, then click **Connect Speko**. Paperclip saves both, plus a generated callback signing secret, in the company vault.
 6. On **Test your Speko voice connection**, start a conversation. Ask the agent to do some work, add a spoken follow-up, and listen for its result. Then click **Verify test conversation**, or click **Skip test & finish** to finish setup without verifying a test conversation.
@@ -79,7 +79,7 @@ The team catalog includes an optional **Speko Company Phone Agent**: a voice rec
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| **Speko** isn't offered under **Connectors** | **Chat connectors** is off | Ask an administrator to enable it |
+| **Speko** isn't offered under **Plugins** | **Chat connectors** is off | Ask an administrator to enable it |
 | Setup asks for a public HTTPS callback origin | Paperclip has no public address | Configure a public HTTPS URL or tunnel, then try again |
 | "Voice is unavailable. Check the Speko connection in Apps." | The task's voice connection is inactive | Open the connection and reconnect it |
 | No phone numbers are listed | The Speko workspace has no verified numbers | Buy or import a number in Speko, add credits, then **Refresh numbers** |

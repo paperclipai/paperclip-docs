@@ -12,7 +12,7 @@ Usage checks and AI connection setup do not require an experimental setting.
 
 ## Check a saved account
 
-1. Open **Connectors** and the saved AI account.
+1. Open **Plugins** and the saved AI account.
 2. Find **Usage** and select **Check usage**.
 3. Read the returned limits and reset times. Select **Refresh** when you need another observation.
 

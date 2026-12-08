@@ -22,7 +22,7 @@ The token's permissions come from your Vercel role. Paperclip cannot increase wh
 
 ## Connect Vercel
 
-1. Open **Connectors** and select **Vercel**.
+1. Open **Plugins** and select **Vercel**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity or narrow the agents, select **Change**.
 3. Fill in **Vercel team ID**.
 4. Paste the access token into the **Your Vercel key** field and continue.

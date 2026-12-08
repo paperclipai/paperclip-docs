@@ -61,7 +61,7 @@ Signing in with a subscription happens on the card. Click **Sign in** to open th
 
 Some environments can't run a browser sign-in. If yours can't and you don't already have a subscription account connected, the card says *"This environment does not support browser sign-in. Go back to use an API key or choose another model."* and setup won't continue from this screen until you do one of those.
 
-Already run your own model gateway? When you pick **Claude** or **OpenAI** and switch to an API key, open **Advanced** below the key card and click **Use a custom gateway**. It opens **Custom gateway connection**, the same form you'd use from **Connectors**, with the **API format** already set to match — **Anthropic Messages · Claude** for Claude, **OpenAI Responses · Codex** for OpenAI. Fill in your gateway's details and click **Save connection**.
+Already run your own model gateway? When you pick **Claude** or **OpenAI** and switch to an API key, open **Advanced** below the key card and click **Use a custom gateway**. It opens **Custom gateway connection**, the same form you'd use from **Plugins**, with the **API format** already set to match — **Anthropic Messages · Claude** for Claude, **OpenAI Responses · Codex** for OpenAI. Fill in your gateway's details and click **Save connection**.
 
 Back on the card, choose a model for your saved connection; you can't click **Connect** until you've picked one. **Connect** then tests the gateway with your agent and finishes setup. Changed your mind? **Use a different API key** takes you back to the plain key field. See [Custom model providers](../../connectors/custom-model-providers.md) for the gateway fields and how to pick the right format.
 
@@ -75,7 +75,7 @@ Want a different account after you've reached the review screen? Go **Back** to 
 
 The review screen announces that your agent is ready to work. Click **Get started**, and the wizard opens your [chat](../../experimental/agent-chat.md) with the new agent. It doesn't create a task or a project for you: no work starts until you've agreed what it is.
 
-Once the chat is on screen, the agent greets you in its own words and asks what you want to achieve. It already knows your organization's name and any company goals, so you don't have to repeat them. If the welcome can't start, the chat says so and offers **Retry welcome**.
+Once the chat is on screen, your agent welcomes you and a card asks *What would you like to do first?* Pick **Interview me about my goals**, **Tell me what Paperclip can do**, or **Help me accomplish a task** (with an optional box to describe the task), then click **Continue**. The agent doesn't start working until you answer the card or write to it. It already knows your organization's name and any company goals, so you don't have to repeat them. If the welcome can't start, the chat says so and offers **Retry welcome**.
 
 From there, talk it through however suits you:
 

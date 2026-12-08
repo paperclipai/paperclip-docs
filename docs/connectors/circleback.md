@@ -19,7 +19,7 @@ There is no API key option. Browser sign-in is the only way to connect.
 
 ## Connect Circleback
 
-1. Open **Connectors** and select **Circleback**.
+1. Open **Plugins** and select **Circleback**.
 2. Read the sign-in screen. It shows what the connection can see and the warning about share and delete actions.
 3. Check the access line above the main button. It says who the connection belongs to and which agents can use it. To pick a different identity or narrow the agents, select **Change**.
 4. Select **Continue to Circleback** and approve access in Circleback.

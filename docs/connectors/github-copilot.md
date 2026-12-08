@@ -8,7 +8,7 @@ seo_description: Run agents on your GitHub Copilot plan. Save a Copilot token on
 
 You can run Paperclip agents on your GitHub Copilot subscription. You save a GitHub token once as an AI connection, pick a Copilot model, and Paperclip runs the agent on **Paperclip Runner** with a packaged Copilot runtime.
 
-A Copilot connection is model access, not a set of tools. It lets an agent think and work with Copilot models. It does **not** give the agent your repositories. Repository and MCP access come from the regular [GitHub connector](github.md), which is a separate card on the **Connectors** page and a separate connection with its own grants.
+A Copilot connection is model access, not a set of tools. It lets an agent think and work with Copilot models. It does **not** give the agent your repositories. Repository and MCP access come from the regular [GitHub connector](github.md), which is a separate card on the **Plugins** page and a separate connection with its own grants.
 
 ## Before you connect
 
@@ -22,9 +22,9 @@ Copilot runs on macOS (Apple Silicon and Intel) and on Linux x64. The runtime is
 
 First-run setup doesn't offer Copilot. The **Model source** tiles there are only **Claude** and **OpenAI**, so you connect Copilot once your company exists. If a setup draft you started earlier had GitHub Copilot selected, onboarding drops that choice, so you pick Claude or OpenAI instead.
 
-### From Connectors
+### From Plugins
 
-1. Open **Connectors** and find **GitHub Copilot**. It's its own card, separate from **GitHub**.
+1. Open **Plugins** and find **GitHub Copilot**. It's its own card, separate from **GitHub**.
 2. Select **Connect**. If you've already saved a Copilot account, the button reads **Add account**.
 3. Paste your token and choose the **Execution environment** Paperclip should use to check it.
 4. Save the connection.

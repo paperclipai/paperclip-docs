@@ -8,7 +8,7 @@ seo_description: Choose an experimental memory provider, enable its setup, and h
 
 You can give agents a place to recall preferences, decisions, and earlier work across tasks. Paperclip connects to **Mem0**, **Zep**, **Supermemory**, **Cognee**, and **Honcho** through the same access and action controls as other tool connectors.
 
-These connectors are experimental and off by default. Open **Settings → Experimental** and enable **Memory connectors**, then find the provider in **Connectors**.
+These connectors are experimental and off by default. Open **Settings → Experimental** and enable **Memory connectors**, then find the provider in **Plugins**.
 
 Turning the setting off hides catalog setup and prevents new curated connections. Connections you already saved keep running, and you can reconnect or rotate their credentials without turning the setting back on. Custom MCP servers keep their usual behavior.
 
