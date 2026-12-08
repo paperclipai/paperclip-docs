@@ -20,7 +20,7 @@ The built-in Google Workspace connector stays switched off until someone turns i
 - **Default:** off, on self-hosted instances and on Paperclip Cloud.
 - **Who can turn it on:** on a self-hosted instance, an instance admin. On Paperclip Cloud, someone with the Admin role on the Cloud stack. If the card shows **Managed by Paperclip Cloud**, Cloud sets the value and the toggle is locked. [Experimental features](../experimental/overview.md#if-a-toggle-is-locked) explains the badge.
 
-**While it's off**, the **Plugins** page does not list Google Workspace. You get the Google apps from Composio and Arcade instead: Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets, and Google Slides appear under the **Composio** or **Arcade** filter, or when you search, as cards that say *Connect through Composio or Arcade.* Google Chat comes through Composio only. Selecting **Connect** starts [the aggregator setup](mcp-aggregators.md), and you sign in to Google inside that provider. Agents can't find or request the built-in connector either.
+**While it's off**, the **Plugins** page does not list Google Workspace for new setup. You get the Google apps from Composio and Arcade instead: Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets, and Google Slides appear under the **Composio** or **Arcade** filter, or when you search, as cards that say *Connect through Composio or Arcade.* Google Chat comes through Composio only. Selecting **Connect** starts [the aggregator setup](mcp-aggregators.md), and you sign in to Google inside that provider. Agents can't find or request the built-in connector either.
 
 **Connections you already have** depend on which connector they use:
 
@@ -134,7 +134,7 @@ When you remove a connection that uses the Paperclip-managed sign-in, or revoke 
 | *"Paperclip's access was ended at Google. If more than one Google account was connected here, check your Google account's third-party connections to be sure."* | Access ended for at least one Google sign-in on the connection, but another is still used by other Paperclip connections, so Google keeps that one. Select **Open Google account connections** to check which accounts still list Paperclip |
 | *"Paperclip removed the connection but couldn't end its access at Google. You can remove Paperclip from your Google account's third-party connections."* | Paperclip couldn't get the access ended at Google. Select **Open Google account connections** and remove Paperclip there yourself |
 
-A connection made with your own Google OAuth app is only removed in Paperclip. To end its access, remove the app from the Google account's third-party connections. Either way, what agents already wrote into tasks stays until you delete it, while Paperclip deletes what it saved from the connection's tool calls and runs for you; see [Delete data read through a connection](reauthorize-and-disconnect.md#delete-data-read-through-a-connection).
+A connection made with your own Google OAuth app is only removed in Paperclip. Either way, what agents already wrote into tasks stays until you delete it, while Paperclip deletes what it saved from the connection's tool calls and runs for you; see [Delete data read through a connection](reauthorize-and-disconnect.md#delete-data-read-through-a-connection).
 
 ## Try it
 

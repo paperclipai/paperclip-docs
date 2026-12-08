@@ -384,7 +384,7 @@ Want an agent that runs on Google Antigravity? Antigravity is a qualified Runner
 
 1. Click **Sign in to Antigravity**.
 2. Finish signing in in the Antigravity browser window, then return to Paperclip.
-3. If setup shows a box to paste into, copy what it asks for after you sign in: the authorization code shown on the page for **Antigravity authorization code**, or the authorization code or the full URL from your browser's address bar for **Antigravity authorization code or callback URL** (for example when your browser ends on a `127.0.0.1` page that won't load). Paste it and click **Submit code** (or **Submit redirect URL**). On some instances this paste step is always required.
+3. If setup shows a box to paste into, copy what it asks for after you sign in: the authorization code shown on the page for **Antigravity authorization code**, or the authorization code or the full URL from your browser's address bar for **Antigravity authorization code or callback URL** (for example when your browser ends on a `127.0.0.1` page that won't load). Paste it and click **Submit**. On some instances this paste step is always required.
 4. When Paperclip shows that Antigravity is signed in, click **Connect**.
 
 If you've already saved a Google account, setup offers to reuse it.

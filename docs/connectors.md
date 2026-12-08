@@ -66,7 +66,7 @@ A saved connection's page, other than a chat channel's, has a back link at the t
 
 ## What you can connect
 
-The **Plugins** page holds three main kinds of connection. They look alike — each one is a credential Paperclip stores for you — but you set them up differently and different people use them.
+The **Plugins** page holds three main kinds of connection. They look alike, but you set them up differently and different people use them.
 
 **App integrations** let agents work with information and actions inside an app you already use: read a Notion page, open a Linear issue, look at a Sentry error, search a Drive folder. Setup ends in a list of individual actions you switch on or off. The agent starts the work.
 

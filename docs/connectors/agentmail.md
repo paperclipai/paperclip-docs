@@ -51,11 +51,11 @@ A new key starts out usable by every person in the company and by the selected a
 
 ### If setup is interrupted
 
-You can leave and come back. A browser refresh keeps what you typed, except the API key, which is never saved in the browser. An unfinished inbox shows on **Plugins** with **Finish setup**, which picks up exactly where you stopped, including an address that was already created before something went wrong.
+A browser refresh keeps what you typed, except the API key, which is never saved in the browser. An unfinished inbox shows on AgentMail's page in **Plugins** with **Finish setup**, which picks up exactly where you stopped, including an address that was already created before something went wrong.
 
 If an address was created but the connection did not finish, the email step shows the address with **Finish connecting**. To use another address instead, select **Choose a different address**. The first inbox stays in your AgentMail account; Paperclip never silently creates a replacement.
 
-To remove an unfinished or finished inbox from Paperclip, use **Remove connection** on **Plugins**. The inbox and its mail stay in AgentMail, and task history stays in Paperclip.
+To remove an unfinished or finished inbox from Paperclip, use **Remove connection** on AgentMail's page in **Plugins**. The inbox and its mail stay in AgentMail, and task history stays in Paperclip.
 
 ## When an agent asks for an email address
 
@@ -125,7 +125,7 @@ Open the inbox from **Plugins**. Each inbox has its own **Settings**, **Access**
 | A custom-domain inbox cannot be created | The domain is not verified in AgentMail | Verify the domain in AgentMail, then retry |
 | The agent cannot read a thread you can see | The thread is on an inbox that is not assigned to that agent | Assign the inbox to that agent, or give the work to the agent that owns it |
 | The inbox was disconnected and will not come back | A disconnected inbox is not reusable | Create a new inbox connection |
-| An address was created but setup stopped | A provider or network error after the address was allocated | Select **Finish setup** on **Plugins** to resume; nothing is duplicated |
+| An address was created but setup stopped | A provider or network error after the address was allocated | Select **Finish setup** on AgentMail's page in **Plugins** to resume; nothing is duplicated |
 
 Limitations: one inbox, one owning agent. Paperclip does not enforce who may write to the inbox. Attachments and thread history come from AgentMail, so what an agent can see is what AgentMail retains.
 

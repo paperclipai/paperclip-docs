@@ -6,7 +6,7 @@ seo_description: The provider definitions present in the Paperclip catalog but w
 
 # Providers Paperclip recognizes but does not list
 
-Reference for the inventory behind the catalog. If you are looking for a connector to set up, start at [Connectors](../connectors.md). Apart from Composio, which is listed again, everything on this page is either withheld from the **Plugins** list or blocked by the provider, so it has no direct connector you can set up from the catalog today.
+Reference for the inventory behind the catalog. If you are looking for a connector to set up, start at [Connectors](../connectors.md). Apart from the providers this page notes as listed again, everything on this page is either withheld from the **Plugins** list or blocked by the provider, so it has no direct connector you can set up from the catalog today.
 
 Two separate things get confused here, so they are listed separately. A **withheld** provider has a complete definition that Paperclip still recognizes, but it is deliberately kept out of the customer-facing list. A **provider-gated** one is not offered because the provider itself will not let an independently registered client connect.
 
