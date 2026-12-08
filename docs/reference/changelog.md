@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Documentation Changelog
 seo_description: What changed in these docs — pages added, rewritten, or expanded — with every documentation update. For product releases, see the Paperclip changelog.
 ---
@@ -13,6 +13,33 @@ The docs track Paperclip's [calendar-versioned](https://github.com/paperclipai/p
 ---
 
 <details class="accordion" open>
+<summary>Docs for v2026.1207.0 <span class="accordion-meta">December 7, 2026</span></summary>
+<div class="accordion-body">
+
+This release is about running a board without the web UI and about the new **Plugins** page. Two new reference pages cover the `pc` command and the headless board API: channels, claimable task queues with leases, labels, result schemas and events. Every connector guide now starts from **Plugins** instead of **Connectors**, the AWS connector and GitHub review bots are no longer experimental, and a starting run names the step it is on.
+
+**New pages**
+
+- [Headless Board Commands](cli/board.md): the `pc` command for a headless board. Start a local server with `pc up`, post to channels, claim and finish tasks under a lease, ask and approve, schedule posts and follow the event stream.
+- [Headless Board](api/headless-board.md): the routes behind those commands, covering identity and companies, channels and posts, task queues and leases, workflows and dependencies, schemas, events, schedules, interactions and scopes.
+
+**Updated pages**
+
+- [Connectors](../connectors.md) and every connector guide: the sidebar entry is now **Plugins**, and setup starts from a plugin's own page with **Connect**. In [Plugins](../administration/plugins.md) and the plugin how-tos, the Plugin Manager is now under **Settings → System plugins**.
+- [Issues API](api/issues.md), [Issue Commands](cli/issue.md), [Issues](../guides/day-to-day/issues.md), [Agent Commands](cli/agent.md), [Authentication](api/authentication.md), [Assistant MCP](api/assistant-mcp.md) and [Environment Variables](deploy/environment-variables.md): channels, key-value labels and result schemas on tasks, headless agent profiles with `agent connect` and `agent login`, restricted board API keys, and the SDK client variables.
+- [AWS](../connectors/aws.md), [Understanding GitHub PR review bots](../connectors/understanding-github-review-bots.md), [Set up a GitHub review bot](../connectors/github-review-bot-setup.md) and [Settings](../administration/settings.md): both are now standard features with no experimental setting, and AWS setup with your agent shows a live checklist.
+- [Chat-Style Tasks](../experimental/task-chat.md) and [Plugin SDK](plugins/sdk.md): a starting run shows the step it is on instead of *Thinking*, and an environment plugin can report that step for its tasks.
+- [Reauthorize, revoke, or disconnect](../connectors/reauthorize-and-disconnect.md), [Google Workspace](../connectors/google-workspace.md) and the single-app Google guides: Paperclip deletes data read from Google when access ends, and Paperclip-managed Google sign-in works only on Paperclip Cloud.
+- [Paperclip Runner](adapters/paperclip-runner.md), [Agent Adapters](../guides/org/agent-adapters.md), [Experimental features](../experimental/overview.md) and [Runtime Commands](cli/runtime.md): Google Antigravity on `agy` 1.5.19, the experimental **Google Antigravity swarm** setting and `/swarm`, and the hosts each harness runs on.
+- [Agents](../guides/org/agents.md), [Attention API](api/attention.md), [Coordinator workspace](../experimental/coordinator-workspace.md) and [Debug a stuck heartbeat](../how-to/debug-stuck-heartbeat.md): usage-limit holds that belong to one account, grouped provider-limit cards with a **Waiting** view, personal archiving, and more recovery cases.
+- [Areas & Responsibilities](../experimental/responsibilities.md) and [Responsibilities API](api/responsibilities.md): every area and responsibility now belongs to one person.
+- [Roles & Permissions](../administration/roles-and-permissions.md): the `tasks:retry` grant that lets one agent press **Retry** for you.
+- Smaller updates: [Create Your First Company](../guides/getting-started/your-first-company.md) (the welcome card in the first chat), [Work modes](../guides/day-to-day/work-modes.md) (`/plan`), [Agent Chat](../experimental/agent-chat.md), [Tool Gateway](api/tool-gateway.md), [Routines API](api/routines.md), [Activity Log](../guides/day-to-day/activity-log.md), [Secret scopes](../administration/secret-scopes.md), [Update Paperclip](../how-to/update-paperclip.md), and fixes across the connector guides and the API and CLI reference.
+
+</div>
+</details>
+
+<details class="accordion">
 <summary>Docs for v2026.1202.0 <span class="accordion-meta">December 2, 2026</span></summary>
 <div class="accordion-body">
 
@@ -175,7 +202,7 @@ This release lets outside assistants join your team. Claude Code, Codex, OpenCod
 - [Claude Code](adapters/claude-code.md), [Codex](adapters/codex.md), [OpenCode](adapters/opencode.md), [Paperclip Runner](adapters/paperclip-runner.md) and [Agent adapters](../guides/org/agent-adapters.md) — Claude Sonnet 5.5, GPT-6.1 Sol, refreshed harness pins, the supported range for remote Codex, and Codex runs that survive server restarts.
 - [Anthropic](../connectors/anthropic.md), [OpenAI](../connectors/openai.md), [xAI](../connectors/xai.md) and [OpenRouter](../connectors/openrouter.md) — reconnect an unavailable account in place from agent settings, and check usage.
 - [Trust & Low-Trust Review](../administration/trust-and-low-trust-review.md) — low-trust agents can take self-assigned work inside their scope, accept work from a person who messages them or assigns them a task directly, and update their own `AGENTS.md` when you ask from their chat.
-- Smaller updates: [Settings](../administration/settings.md), [Experimental overview](../experimental/overview.md), [Task watchdogs](../guides/projects-workflow/task-watchdogs.md) (the new 5- and 15-minute silence thresholds), [Docker](deploy/docker.md), [Sandbox Providers](adapters/sandbox-providers.md) (exe.dev **Source VM**), [Plugin SDK](plugins/sdk.md) (AI connection routers), [Artifacts](../guides/day-to-day/artifacts.md), [Work Modes](../guides/day-to-day/work-modes.md), the memory connector guides, and [Verify and troubleshoot](../connectors/verify-and-troubleshoot.md).
+- Smaller updates: [Settings](../administration/settings.md), [Experimental overview](../experimental/overview.md), [Task watchdogs](../guides/projects-workflow/task-watchdogs.md) (the new 5- and 15-minute silence thresholds), [Docker](deploy/docker.md), [Sandbox Providers](adapters/sandbox-providers.md) (exe.dev **Source VM**), [Plugin SDK](plugins/sdk.md) (AI connection routers), [Artifacts](../guides/day-to-day/artifacts.md), [Work modes](../guides/day-to-day/work-modes.md), the memory connector guides, and [Verify and troubleshoot](../connectors/verify-and-troubleshoot.md).
 
 **Screenshots and interface refresh**
 
@@ -211,7 +238,7 @@ This release lets agents carry more with them: their own files that persist acro
 - [Slack](../connectors/slack.md) and [Wire Slack and Discord notifications](../how-to/wire-slack-discord-notifications.md) — replies you post on the board reach the Slack thread. Agents also get their Slack tools during ordinary tasks and routines.
 - [GitHub](../connectors/github.md), [Linear](../connectors/linear.md), [Hugging Face](../connectors/hugging-face.md), and the Google connector guides — the GitHub Code Review Bot gets its own card, Linear gets browser sign-in, and Hugging Face's scopes are corrected. The Google guides cover the smaller scopes Google connectors now request, and that those connectors are temporarily hidden from the Connections page.
 - [Settings](../administration/settings.md), [Command Palette](../guides/day-to-day/command-palette.md), and [Instance Admin API](api/instance-admin.md) — keyboard shortcuts are always on, and the instance toggle, profile preference, and `/api/auth/preferences` routes are gone. `PAPERCLIP_HIDDEN_SETTINGS` also accepts a wildcard with named exceptions.
-- [Artifacts](../guides/day-to-day/artifacts.md), [Chat-Style Tasks](../experimental/task-chat.md), and [Work Modes](../guides/day-to-day/work-modes.md) — rich artifact cards with previews, the per-message model and effort picker, and Markdown and text attachments that open in task tabs.
+- [Artifacts](../guides/day-to-day/artifacts.md), [Chat-Style Tasks](../experimental/task-chat.md), and [Work modes](../guides/day-to-day/work-modes.md) — rich artifact cards with previews, the per-message model and effort picker, and Markdown and text attachments that open in task tabs.
 - [Grok](adapters/grok-local.md), [Claude Code](adapters/claude-code.md), [Codex](adapters/codex.md), [OpenCode](adapters/opencode.md), and the other adapter pages — Grok Build on Paperclip Runner, refreshed model catalogs and harness pins, and `CODEX_API_KEY` for Codex's ACP engine.
 - [Environment Variables](deploy/environment-variables.md) — Runner API tool and capture limits, workspace snapshot timeouts, and the corrected `PAPERCLIP_CLOUD_CONNECTOR_*` names.
 - Smaller updates: [Trust & Low-Trust Review](../administration/trust-and-low-trust-review.md), [Members & Access](../guides/org/members-and-access.md), [Routines](../guides/projects-workflow/routines.md), [Sandbox Providers](adapters/sandbox-providers.md), [Plugin SDK](plugins/sdk.md), [Connection Intents API](api/connection-intents.md), [Company Skill Policy](api/company-skill-policy.md), and [The connections Command](cli/connections.md).
@@ -452,7 +479,7 @@ A patch release: the task conversation's send button no longer starts out disabl
 **Updated pages**
 
 - [Hermes Adapter](adapters/hermes.md) and [Hermes Gateway](adapters/hermes-gateway.md) — the two built-in Hermes adapters.
-- [Work Modes](../guides/day-to-day/work-modes.md) — the new "ask" work mode.
+- [Work modes](../guides/day-to-day/work-modes.md) — the new "ask" work mode.
 - [Routines](../guides/projects-workflow/routines.md) — routine date variables.
 - [Plugin SDK](plugins/sdk.md) — the plugin target command; also task watchdogs and workspace file downloads.
 
