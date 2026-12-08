@@ -71,7 +71,7 @@ If more than one is available, Paperclip shows a **Sign-in environment** selecto
 3. Anthropic shows you an authorization code. Paste it into the **Authorization code** field in Paperclip and select **Submit code**. Don't paste it into a task or chat.
 4. When Paperclip says *"Claude Code is signed in. Click Connect to use this account."*, select **Connect**. The attempt stays open for 30 minutes before it expires.
 
-If you want to sign in with a different Claude account before connecting, select **Use a different account**. If the attempt expires or fails, select **Start sign-in again**. When an attempt can't continue, Paperclip says why, for example *"This sign-in attempt expired. Start sign-in again."*, *"This sign-in attempt was cancelled or replaced by a newer one. Start sign-in again."*, or *"This sign-in already connected the account."* if that attempt already finished.
+If you want to sign in with a different Claude account before connecting, select **Use a different account**. If the attempt expires or fails, select **Start sign in**. When an attempt can't continue, Paperclip says why, for example *"This sign-in attempt expired. Start sign-in again."*, *"This sign-in attempt was cancelled or replaced by a newer one. Start sign-in again."*, or *"This sign-in already connected the account."* if that attempt already finished.
 
 > **Note:** Behind the scenes Paperclip runs `claude setup-token` with `CLAUDE_CONFIG_DIR` pointing at a directory for this attempt only, so it neither reads nor disturbs your personal `claude` CLI login on that machine.
 
