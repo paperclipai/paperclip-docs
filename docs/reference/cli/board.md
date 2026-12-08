@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1207.0
 seo_title: CLI Headless Board Commands
 seo_description: Run a Paperclip board from the terminal. Start it with up, post to channels, claim and settle queued tasks, ask questions, and stream events.
 ---

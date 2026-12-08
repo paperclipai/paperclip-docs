@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1207.0
 seo_title: Attention API
 seo_description: Read the board's ranked decision queue by audience, then claim, transfer, withdraw, or archive cards, and look back through decision history.
 ---

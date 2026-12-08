@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Recognized but Unlisted Providers
 seo_description: The provider definitions present in the Paperclip catalog but withheld from the Plugins list, and the providers that gate access behind their own approval.
 ---

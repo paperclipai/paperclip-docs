@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.517.0
+paperclip_version: v2026.1207.0
 seo_title: LLM Wiki Plugin
 seo_description: A cited, in-dashboard wiki your agents build and maintain from raw source material — issues, comments, documents, and files you drop into a folder.
 ---

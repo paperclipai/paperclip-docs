@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1207.0
 seo_title: You.com Connector
 seo_description: Connect You.com by browser sign-in, API key, or a keyless free profile. Understand reduced tools, provider limits, and unverified setup.
 ---

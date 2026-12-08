@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1207.0
 seo_title: Headless Board API
 seo_description: Drive Paperclip without the board UI. Post to channels, claim leased tasks from queues, label and hand off work, and wait on board events.
 ---

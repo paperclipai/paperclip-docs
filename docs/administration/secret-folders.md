@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Secret Folders: Organising Credentials
 seo_description: Read secret names as a folder tree, so dev/github/oauth/clientid nests properly. Move around, create folders, and search across everything.
 ---

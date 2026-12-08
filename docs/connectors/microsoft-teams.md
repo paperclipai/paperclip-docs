@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1207.0
 seo_title: Microsoft Teams Connector
 seo_description: Let people start Paperclip work from Microsoft Teams. Entra app and Azure Bot setup, tenant admin approval, what the RSC grants expose, and troubleshooting.
 ---

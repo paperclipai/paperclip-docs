@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Secrets API
 seo_description: Keep sensitive values out of agent configs while agents still use them at runtime. Board-only, company-scoped endpoints for defining and resolving secrets.
 ---

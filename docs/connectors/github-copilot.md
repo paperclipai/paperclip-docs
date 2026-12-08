@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: GitHub Copilot Agents in Paperclip
 seo_description: Run agents on your GitHub Copilot plan. Save a Copilot token on the GitHub Copilot connector, pick a model, and test the runtime before you assign work.
 ---
