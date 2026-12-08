@@ -299,7 +299,7 @@ paperclipai agent login --name reviewer
 pc tasks claim --ready build/ --as builder
 ```
 
-`agent connect <name>` reuses the agent with that name (or URL key) unless it's still pending approval, or creates a headless agent if there is none and the company doesn't require board approval for new agents, mints an API key for it, and saves a local profile.
+`agent connect <name>` reuses the non-terminated agent with that name (or URL key) unless it's still pending approval, or creates a headless agent if there is none and the company doesn't require board approval for new agents, mints an API key for it, and saves a local profile.
 
 | Flag | Use |
 |---|---|

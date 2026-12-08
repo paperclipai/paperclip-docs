@@ -28,7 +28,7 @@ Start from the definition. Creating a secret means declaring its scope up front.
 
 ![A user-scoped secret definition in the secrets UI, with the user scope distinct from company scope](../user-guides/screenshots/light/secrets/user-secret-definition.png)
 
-Under a user scope, each person stores their own value for the definition, in the product under Company Settings → Secrets → **My secrets**. The ones you haven't filled in yet appear at the top. Click **Set value** to add yours, or **Replace** to change one you already added. Your value is yours alone: it is used when you are the responsible user for a run, and once saved it can be replaced but never viewed. While a connection uses a user secret as its saved sign-in, Paperclip won't remove or disable that secret or a value of it: the request fails with `409` and code `secret_used_by_connection`, and the message names the connection. Disconnect that account instead.
+Under a user scope, each person stores their own value for the definition, in the product under Settings → Secrets → **My secrets**. The active ones you haven't filled in yet appear at the top. Click **Set value** to add yours, or **Replace** to change one you already added. Your value is yours alone: it is used when you are the responsible user for a run, and once saved it can be replaced but never viewed. While a connection uses a user secret as its saved sign-in, Paperclip won't remove or disable that secret or a value of it: the request fails with `409` and code `secret_used_by_connection`, and the message names the connection. Disconnect that account instead.
 
 ![The My secrets tab, where the current user supplies their own value for a user-scoped definition](../user-guides/screenshots/light/secrets/per-user-value-entry.png)
 

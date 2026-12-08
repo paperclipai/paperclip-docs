@@ -65,7 +65,7 @@ These are recorded as blocked because of a requirement on the provider's side. T
 | monday.com (`monday`) | monday.com rejects Paperclip's callback address during automatic client registration. monday.com has to allowlist the callback before sign-in can work; an account administrator may also need to approve. It is also withheld from the list above. |
 | Zomato (`zomato`) | Zomato limits third-party clients and requires each redirect URI to be allowlisted. Both steps happen on Zomato's side. |
 
-Vercel is no longer on this list. Its [connector](vercel.md) uses an access token rather than Vercel's approved MCP clients, so it is back in the **Plugins** list.
+Vercel's own MCP server is still recorded as blocked, because Vercel approves MCP clients itself. The Vercel [connector](vercel.md) uses an access token rather than Vercel's approved MCP clients, so it is back in the **Plugins** list.
 
 If you need one of these now, the routes that do not depend on the provider's client approval are in [Can't find your app?](../connectors.md#cant-find-your-app) — a custom server where the provider permits one, an MCP aggregator, or a workspace and a CLI.
 

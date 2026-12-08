@@ -46,7 +46,7 @@ Click **+** on an area (or **Add a responsibility** in an empty one). The **New 
 
 ## Have an agent create it
 
-While your dashboard has no areas and no responsibilities, the page shows a single card: **Create your custom dashboard** — *"Have an agent research and interview you to generate a custom dashboard of areas and responsibilities that matter to you."*
+While your dashboard has no areas, no responsibilities and none proposed, the page shows a single card: **Create your custom dashboard** — *"Have an agent research and interview you to generate a custom dashboard of areas and responsibilities that matter to you."*
 
 1. Click **Start with** *agent name*. Paperclip picks an agent that can take work, preferring a top-level CEO, and opens a conversation titled **Create my dashboard**.
 2. The conversation opens with **A few quick questions**: your role, what you care about at work, where you're most behind, anything the agent should stay out of, and whether it may look you up on the public web. Only the first two are required. The last one offers **No, just use my answers** or **Yes, look me up**, and the question promises public pages only, nothing behind a login and no people-search sites. Click **Send answers**. Prefer to just type? A message works too.
@@ -76,11 +76,11 @@ When you chat with an agent about what you're responsible for, or ask it to map 
 
 | Tool | What it reads |
 | --- | --- |
-| `list_responsibilities` | Your areas, the responsibilities in each, and company work filed under none of your active or proposed responsibilities. |
+| `list_responsibilities` | Your areas, the responsibilities in each, and, unless the call names an area, the company's open tasks, unfinished projects and active routines filed under none of your active or proposed responsibilities. |
 | `get_responsibility` | One responsibility in full: what's filed under it, its skills, and its latest status report. |
 | `find_responsibilities_for` | Where a project, task (such as `PAP-12`), routine, or skill is filed. |
 
-The agent reads the responsibilities of the person who directed its run: your own chat, a task you made, or a run your message woke. In other runs, such as a routine's task or a task someone else made for you, it can't read anyone's dashboard. When you have no responsibilities, active or proposed, `list_responsibilities` tells it to ask you what you're responsible for before proposing any (unless it also asked for the ones you've let go and you have some).
+The agent reads the responsibilities of the person who directed its run: your own chat, a task you made, or a run your message woke. In other runs, such as a scheduled routine run or a task someone else made for you, it can't read anyone's dashboard. When you have no responsibilities, active or proposed, `list_responsibilities` tells it to ask you what you're responsible for before proposing any (unless it also asked for the ones you've let go and you have some).
 
 While this setting is off, the tools are hidden and the agent is told the feature is off. It tells you that rather than saying you have no responsibilities.
 
@@ -88,7 +88,7 @@ While this setting is off, the tools are hidden and the agent is told the featur
 
 You can also just ask: *"add a Hiring area"*, *"move the runway one under Fundraising"*, *"file the weekly report routine under it"*, *"let that one go"*. The agent makes the change with its change tools (`create_area`, `update_area`, `delete_area`, `create_responsibility`, `update_responsibility`, `delete_responsibility`, `file_under_responsibility`, and `remove_from_responsibility`), then tells you what it changed and that you can undo it.
 
-An agent acts for you this way only when you directed its run: it's your own chat or a task you made, or your message woke it. It can then change your areas and responsibilities, and only yours, even if you're a company owner or admin. In other runs, such as a task someone else made for you, a routine, or a subtask an agent made, it can't read or change your dashboard. An agent working under one of your active responsibilities can still record its readings and report its status, as long as its run isn't working for someone else.
+An agent acts for you this way only when you directed its run: it's your own chat or a task you made, or your message woke it. It can then change your areas and responsibilities, and only yours, even if you're a company owner or admin. In other runs, such as a task someone else made for you, a scheduled routine run, or a subtask an agent made, it can't read or change your dashboard. An agent working under one of your active responsibilities can still record its readings and report its status, as long as its run isn't working for someone else.
 
 - **Undo.** Each change is saved as a version in your dashboard history, so **Undo** and **Versions** work as they do for your own edits. Undo puts back titles, sentences, areas, order, status, what's filed, the description, and the agent that runs a responsibility. It puts back a bar's sentence, but not how the bar is measured or its readings; those stay in the metric history. Changes to responsibilities that are still proposed or that you let go aren't on your dashboard, so they can't be undone there.
 - **Deleting needs your yes.** A delete is permanent, so the agent prefers archiving an area or letting a responsibility go. If it does need to delete, it first posts a confirmation card in the conversation and waits. It deletes only after you accept the card.

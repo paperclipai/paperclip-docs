@@ -99,7 +99,7 @@ Do not verify with a push, a pull request, or a merge.
 
 ## Set up chat or a PR review bot from GitHub
 
-The review bot has its own entry on the **Plugins** page, **GitHub Code Review Bot**, separate from the **GitHub** entry for repository tools. Selecting it goes straight to choosing the agent.
+The review bot has its own entry on the **Plugins** page, **GitHub Code Review Bot**, separate from the **GitHub** entry for repository tools. Its **Connect** button goes straight to choosing the agent.
 
 Follow [Set up a GitHub review bot](github-review-bot-setup.md) for the complete
 setup, including an optional Storybook reviewer. It covers choosing the agent,

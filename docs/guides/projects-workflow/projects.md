@@ -205,7 +205,7 @@ Each project can define environment variables that are injected into agent runs 
 
 - Use **Add variable** to add one, and rename or delete variables inline.
 - Secret-valued variables are stored via the secrets store and rendered masked.
-- A token pasted into a variable's name is caught before you can save, and storing a value under the name of an active secret that already exists lets you **Use existing secret** or **Save as new version**. See [Names, not tokens](../org/agents.md#names-not-tokens).
+- A token pasted into a variable's name is caught before you can save, and storing a value under the name of an active secret that already exists lets you **Use existing secret** or, unless that secret is an external reference, **Save as new version**. See [Names, not tokens](../org/agents.md#names-not-tokens).
 - Project variables extend the environment an agent sees when it runs inside this project; they don't change anything at the company level.
 
 ### Project storage

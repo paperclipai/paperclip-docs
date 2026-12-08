@@ -117,7 +117,7 @@ Paperclip doesn't touch a run that is still working. The confirmation tells you 
 
 Deleted data can't be recovered.
 
-For a built-in Google connection, such as Gmail or Google Calendar, Paperclip starts this deletion on its own when access ends: when you remove the connection, when an identity on it is revoked, when Google reports during a token refresh that access has ended, or when the member who connected it leaves the company. This includes connections made with your own Google OAuth app. Paperclip waits for runs still working with that data to finish first. Google's error and health messages on the connection, and its cached tool descriptions, are cleared after 30 days.
+For a built-in Google connection, such as Gmail or Google Calendar, Paperclip starts this deletion on its own when access ends: when you remove the connection, when an identity on it is revoked, when Google reports during a token refresh that access has ended, or when a member whose own sign-in is on it leaves the company. This includes connections made with your own Google OAuth app. Paperclip waits for runs still working with that data to finish first. Google's error and health messages on the connection, and its cached tool descriptions, are cleared once the connection is removed, or after 30 days while it stays connected.
 
 Deleting a task does some of this for you. When you delete a task, Paperclip also starts deleting, in the background, what it saved from tool calls made on that task and the transcripts of the task's runs that used connected apps, along with files attached to the task. Deleting a company removes its saved run transcripts and stored files too.
 

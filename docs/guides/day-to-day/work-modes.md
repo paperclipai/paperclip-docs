@@ -26,7 +26,7 @@ Auto is the default. Plan focuses the agent on clarifying the goal and writing a
 
 ## How it behaves
 
-Use the **+** menu in the new-task or task composer to choose **Plan mode** or **Ask mode**. The selected mode appears beside the plus button. Click the chip to return to Auto, or choose the other mode to replace it. You can also cycle modes with **⌘+.** (**Ctrl+.** on Windows and Linux) or **Shift+Tab** while the text box is focused. Or type `/plan` at the start of your message: `/plan` followed by a request sends it in Plan mode, and `/plan` with nothing after it (and nothing attached) switches the composer to Plan mode without sending.
+Use the **+** menu in the new-task or task composer to choose **Plan mode** or **Ask mode**. The selected mode appears beside the plus button. Click the chip to return to Auto, or choose the other mode to replace it. You can also cycle modes with **⌘+.** (**Ctrl+.** on Windows and Linux) or **Shift+Tab** while the text box is focused. Or, outside a one-to-one chat with an agent, type `/plan` at the start of your message: `/plan` followed by a request sends it in Plan mode, and `/plan` with nothing after it (and nothing attached) switches the composer to Plan mode without sending.
 
 Inside a bulleted or numbered list, Shift+Tab moves the list item back out instead of switching modes.
 

@@ -618,7 +618,7 @@ Otherwise it answers `200` with `{ "available": false, "reason": "..." }`, where
 
 #### Agent setup progress
 
-The AWS setup prompt can carry a checklist for an agent you run yourself, such as Claude Code on your own machine, to fill in as it works. The setup page makes the checklist and polls it with your sign-in; the agent sends its updates with a bearer token from the prompt.
+When you hand AWS setup to a coding agent outside Paperclip, the setup prompt can include a checklist for that agent to update. The page creates the checklist and keeps reading it as you; the agent writes to it with the bearer token in the prompt.
 
 ```
 POST /api/companies/{companyId}/agent-setup-progress

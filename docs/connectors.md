@@ -59,7 +59,7 @@ The **⋯** menu on the row has **Permissions** and **Remove connection**. A cha
 
 ### A connection's page
 
-A saved connection's page has a back link at the top to the plugin it belongs to, or to **Plugins** when it has no plugin page. The breadcrumbs read **Plugins**, then the plugin when it has a page, then the account. Two tabs sit under the header:
+A saved connection's page, other than a chat channel's, has a back link at the top to the plugin it belongs to, or to **Plugins** when it has no plugin page. Its breadcrumbs read **Plugins**, then the plugin when it has a page, then the account. Two tabs sit under its header:
 
 - **Permissions** holds who can use the connection and the [action settings](connectors/action-permissions.md).
 - **Review** holds the connection's own [review requests](connectors/review-requests.md). It shows a count while anything is waiting.
@@ -76,7 +76,7 @@ Some app integrations give you more than an action list. An app can draw its res
 
 **Chat channels — Experimental** let people talk to your agents from a messaging app. An administrator must enable **Chat connectors**, which is off by default. Setup connects a provider app or bot to Paperclip; eligible messages can start or continue agent tasks.
 
-One service can do more than one of these. Slack offers an app integration and an experimental chat channel, configured separately with separate credentials. Google Chat is an app integration: agents read and post in it, but people cannot use it to talk to an agent. GitHub has two entries: **GitHub** for repository tools under Developer tools, and **GitHub Code Review Bot** for the review bot under chat channels. The review bot is not experimental and needs no setting: it's available on every instance, whether **Chat connectors** is on or off.
+One service can do more than one of these. Slack offers an app integration and an experimental chat channel, configured separately with separate credentials. Google Chat is an app integration: agents read and post in it, but people cannot use it to talk to an agent. **GitHub** for repository tools and **GitHub Code Review Bot** for the review bot are separate entries, both under Developer tools. The review bot is not experimental and needs no setting: it's available on every instance, whether **Chat connectors** is on or off.
 
 ## Connection methods
 

@@ -349,7 +349,7 @@ The rest need a change first, because another try fails the same way:
 - *Saved workspace storage no longer matches this workspace; retrying the same workspace will not help*
 - *The selected runtime's saved connection is invalid; reprovision the runtime before retrying*
 
-If automatic recovery gives up after one of these failures, the task's **Task could not continue** notice includes the reason, so you can see why without opening the run. When the reason is *Saved workspace storage no longer matches this workspace; retrying the same workspace will not help*, a fresh continuation of the task doesn't reuse that workspace.
+If Paperclip's sweep of stranded assigned tasks gives up after one of these failures, the task's **Task could not continue** notice includes the reason, so you can see why without opening the run. When the reason is *Saved workspace storage no longer matches this workspace; retrying the same workspace will not help*, a fresh continuation of the task doesn't reuse that workspace.
 
 ---
 
