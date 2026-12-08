@@ -1328,7 +1328,7 @@ Either way, the agent's current session ID and last error are cleared. The respo
 
 `GET /api/companies/{companyId}/assigned-work-invariant`
 
-An open task assigned to an agent is healthy when a live run is queued or running for it (unless the task is blocked with nothing to wait on), when Paperclip already has a run lined up for it, or when it's waiting on someone else, such as an answer to a question or an approval. A task with none of those is stranded, unless its last run ended, it was just created, or its last blocker was resolved moments ago (see `settling` below). Paperclip looks for stranded tasks in the background and starts them again on its own. This report lets you see how that's going, for example right after you upgrade or redeploy, when the count should drop back to zero.
+An open task assigned to an agent is healthy when a live run is queued or running for it (unless the task is blocked with nothing to wait on), when Paperclip already has a run lined up for it, or when it's waiting on someone else, such as an answer to a question or an approval. A task with none of those is stranded unless it is still settling (see `settling` below). Paperclip looks for stranded tasks in the background and starts them again on its own. This report lets you see how that's going, for example right after you upgrade or redeploy, when the count should drop back to zero.
 
 The route is read-only and board-only; agents can't call it. It looks at open tasks (`todo`, `in_progress`, or `blocked`) assigned to an agent, newest-updated first, and only counts tasks you're allowed to read; the sample is drawn from those same tasks.
 
