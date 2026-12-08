@@ -38,7 +38,7 @@ This is the gate worth checking before anything else, because the two paths cost
 
 | Group | What agents can do | Scopes requested |
 | --- | --- | --- |
-| **Read only** | Search conversations, list and search messages | `chat.spaces.readonly`, `chat.memberships.readonly`, `chat.messages.readonly`, `chat.users.readstate.readonly` |
+| **Read only** | Search conversations, list and search messages | `chat.spaces.readonly`, `chat.messages.readonly` |
 | **Read & send** | The above, plus send a message | the read scopes, plus `chat.messages.create` |
 
 The group is fixed for the life of the connection.

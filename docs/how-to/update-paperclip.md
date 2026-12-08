@@ -195,7 +195,7 @@ To move onto a new build, use the update command with a channel flag.
 
 ## Switch channels
 
-Without a channel flag, `update` stays wherever you already are: stable stays stable, canary stays canary, and a pinned version stays pinned. Pass a flag to move.
+On a managed install, `update` without a channel flag stays wherever you already are: stable stays stable, canary stays canary, and a pinned version stays pinned. A global npm install goes to stable unless you pass a flag. Pass a flag to move.
 
 ```bash
 paperclipai update --canary                # try the canary channel

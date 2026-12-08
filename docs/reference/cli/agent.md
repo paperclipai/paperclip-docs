@@ -41,7 +41,7 @@ paperclipai agent list --company-id <company-id>
 paperclipai agent get <agent-id>
 ```
 
-`agent list` requires `-C, --company-id <id>` and returns every agent in the company with its role, status, who it reports to, and its monthly budget versus monthly spend (in cents). `agent get <agentId>` returns one full agent record. Use `--json` on either when you are scripting.
+`agent list` requires `-C, --company-id <id>` and lists the company's agents with its role, status, who it reports to, and its monthly budget versus monthly spend (in cents). `agent get <agentId>` returns one agent record. Use `--json` on either when you are scripting.
 
 ---
 
