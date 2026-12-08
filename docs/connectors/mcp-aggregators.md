@@ -32,7 +32,7 @@ Each provider has its own catalog entry and its own connection. The setup screen
 
 ## Set one up
 
-1. In the left sidebar, select **Plugins**, find the provider, and select it.
+1. In the left sidebar, select **Plugins**, find the provider, select it, then select **Connect**.
 2. Read the access summary above the main button. New gateway setup normally starts with everyone in your organization and all agents; select **Change** to narrow either audience. [Share a connector with people and agents](share-access.md) explains the choices.
 3. Paste the address into **MCP server URL** and select **Connect {provider}**, such as **Connect Arcade**. Composio uses its prefilled URL unless you open **Reuse an existing session**. Paperclip shows *"Connecting and discovering tools…"* while it reaches the server and reads its tool list.
 4. If the provider needs a sign-in, a provider window opens. Finish there and come back; Paperclip waits for confirmation.

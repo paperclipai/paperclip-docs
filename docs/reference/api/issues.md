@@ -747,7 +747,7 @@ PUT  /api/issues/{issueId}/workspace
 POST /api/issues/{issueId}/workspace/repositories
 ```
 
-`{issueId}` is the task's UUID. A UUID that doesn't match a task you can read returns `404` with `Task not found`.
+`{issueId}` is the task's UUID. A UUID for a task that doesn't exist or is hidden from you returns `404` with `Task not found`.
 
 - **GET** returns the current workspace view plus `repositories` (each with `repoUrl`, `relativePath`, `requestedRef`, `state`, `pinnedCommit`, and `branchName`), `capabilities`, and `fileLocations`.
 - **PUT** requests a different workspace. The body is `{ "selection": ..., "expectedBindingRevision": <int>, "requestKey": "..." }`. `selection.kind` is one of `task_directory` (the task's own directory), `existing` (with `workspaceId`), or `configured_source` (with `projectWorkspaceId` and `mode` of `shared` or `managed_isolated`). If the binding changed since you read it, the request fails with `409` (`Task workspace binding changed; inspect it before selecting again`). Reusing a `requestKey` for a different selection also returns `409`. The response reports whether the change was `applied` or `scheduled`. Logged as `issue.workspace.selection_requested`.
@@ -1747,7 +1747,7 @@ Activity is logged as `issue.scheduled_retry_retry_now` with the outcome attache
 
 ### Check now on a waiting task
 
-`POST /api/issues/{issueId}/monitor/check-now` also works on a task with no monitor check scheduled (`monitorNextCheckAt` is empty) that does have a waiting scheduled retry, such as one held for a provider usage limit. In that case the call asks Paperclip to start the waiting retry now, using the same path as `scheduled-retry/retry-now`, so a usage-limit hold is checked again before the agent does any work. The retry can also stay scheduled, for example while an earlier run is still being cleaned up: `outcome` is then `waiting` and `message` says why. This path also needs board access and permission to read and change the task. The response is `{ ok: true, outcome, message }`, and the activity entry is `issue.scheduled_retry_retry_now` with `source: "monitor_check_now"`.
+`POST /api/issues/{issueId}/monitor/check-now` also works on a task with no monitor check scheduled (`monitorNextCheckAt` is empty) that does have a waiting scheduled retry, such as one held for a provider usage limit. In that case the call starts the waiting retry now through the same code path as `scheduled-retry/retry-now`. The retry can also stay scheduled, for example while an earlier run is still being cleaned up: `outcome` is then `waiting` and `message` says why. This path also needs board access and permission to read and change the task. The response is `{ ok: true, outcome, message }`, and the activity entry is `issue.scheduled_retry_retry_now` with `source: "monitor_check_now"`.
 
 If nothing is waiting anymore, or the task changed, you get `409` with `code: "issue_monitor_check_deferred"` and a `details.reason`:
 

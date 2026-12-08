@@ -15,7 +15,7 @@ Two places, same queue:
 - **Reviews**, for everything across the company. Open **Plugins** in the sidebar and select **Reviews** at the top of the page. The page header reads how many requests are waiting, or *Nothing is waiting on you.*
 - A connection's own **Review** tab, scoped to that one connection. Open **Plugins**, open the plugin, select the account's name or **Settings** on its row, then select **Review** next to **Permissions** at the top of the page.
 
-While requests are waiting, the **Reviews** shortcut on the **Plugins** page shows the count instead of its name, such as **2 to review**, next to the logos of the plugins the requests came from. On a connection's **Review** tab, waiting requests are listed under **Waiting for your OK**.
+While requests are waiting, the **Reviews** shortcut on the **Plugins** page shows the count instead of its name, such as **2 to review**, next to the logos of up to four of the plugins the requests came from. On a connection's **Review** tab, waiting requests are listed under **Waiting for your OK**.
 
 The connection's **Review** tab shows a count while anything is waiting. The number is the count of pending action requests, plus one if any of the connection's actions are quarantined. It refreshes every 30 seconds, and an archived connection shows no count.
 

@@ -70,7 +70,7 @@ A couple of things to know:
 
 ### Prompts blocked by a hook
 
-If a `UserPromptSubmit` hook in your Claude setup blocks the prompt Paperclip sends, the run fails with the error code `claude_prompt_blocked_by_hook` and the message "Claude prompt was blocked by a UserPromptSubmit hook:" followed by the hook's reason, or "blocked by hook" when it gave none. The run keeps no summary.
+On the CLI engine (`engine: "cli"`), if a `UserPromptSubmit` hook in your Claude setup blocks the prompt Paperclip sends, the run fails with the error code `claude_prompt_blocked_by_hook` and the message "Claude prompt was blocked by a UserPromptSubmit hook:" followed by the hook's reason, or "blocked by hook" when it gave none. The run keeps no summary.
 
 ---
 
