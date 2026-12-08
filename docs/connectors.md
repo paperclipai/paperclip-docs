@@ -21,11 +21,11 @@ A **connector** is a saved connection to an outside service: a Gmail mailbox, a 
 
 ## Where connectors live in Paperclip
 
-To find, add, or manage a connector, open **Plugins** in the sidebar. Paperclip's screens call each connector a plugin; these guides keep the name connector.
+To find, add, or manage a connector, open **Plugins** in the sidebar.
 
 The top of the page has a **Reviews** shortcut and an **Add** menu. **Reviews** opens the queue of [actions waiting for your OK](connectors/review-requests.md). When requests are waiting, the shortcut shows how many, such as **3 to review**, next to the logos of the plugins they came from. **Add** is for connections that aren't in the catalog: **MCP server URL**, **Paste a config**, and **Assistant connection**.
 
-Below that, use **Search plugins** to find an app by name. The tabs narrow the list. **All** shows everything, **Composio** and **Arcade** show apps offered through those providers, and **Installed** shows apps you have saved accounts for. On **Installed**, the search also matches account names.
+Below that, use **Search plugins** to find an app by name. The tabs narrow the list. **All** shows everything, **Composio** and **Arcade** show the apps you'd connect through those providers (and those you already have accounts for there), and **Installed** shows apps you have saved accounts for. On **Installed**, the search also matches account names.
 
 On **All**, with nothing in the search box, the page is a marketplace:
 
@@ -66,7 +66,7 @@ A saved connection's page has a back link at the top to the plugin it belongs to
 
 ## What you can connect
 
-The **Plugins** page holds three kinds of connection. They look alike — each one is a credential Paperclip stores for you — but you set them up differently and different people use them.
+The **Plugins** page holds three main kinds of connection. They look alike — each one is a credential Paperclip stores for you — but you set them up differently and different people use them.
 
 **App integrations** let agents work with information and actions inside an app you already use: read a Notion page, open a Linear issue, look at a Sentry error, search a Drive folder. Setup ends in a list of individual actions you switch on or off. The agent starts the work.
 

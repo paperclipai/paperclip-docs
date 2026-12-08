@@ -579,7 +579,7 @@ pc reject PAP-14 --reason "Not before the freeze ends"
 | `approve <id> [answer...]` | Approve or answer a pending confirmation or question. `--answer <text>` gives the answer, `--note <text>` adds a note, and `--interaction-id <id>` picks a specific interaction. |
 | `reject <id> [reason...]` | Reject a pending confirmation or question. `--reason <text>` (alias `--note`) and `--interaction-id <id>`. |
 
-If you've claimed the task, `ask` and `confirm` send your claim token along and delete the saved claim record afterwards.
+If you've claimed the task, `ask` and `confirm` send your claim token along; when that token came from the saved claim record, they delete that record afterwards.
 
 ---
 

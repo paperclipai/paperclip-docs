@@ -66,7 +66,7 @@ The `provider-vaults-tab.png` screenshot shipped with this release shows the pan
 1. Tick **Use for new AWS Secrets Manager secrets by default**, just under the region, if new AWS-backed secrets should go to this vault when nobody picks one. Existing secrets stay where they are.
 2. Click **Connect vault**.
 
-Paperclip checks the vault as soon as it's saved, so the list shows a result instead of *Not checked yet*. For AWS this check confirms the vault's settings are complete and reads the server's AWS setup. It doesn't call AWS, so it won't catch wrong credentials; the **Check access** step and your first secret do that. A warning icon beside *· checked …* on the row means the check returned a warning. To run it again, choose **Check connection** from the vault's **…** menu.
+When you add a vault, Paperclip checks it right away, so its row doesn't stay at *Not checked yet*. For AWS this check confirms the vault's settings are complete and reads the server's AWS setup. It doesn't call AWS, so it won't catch wrong credentials; the **Check access** step and your first secret do that. A warning icon beside *· checked …* on the row means the check returned a warning. To run it again, choose **Check connection** from the vault's **…** menu.
 
 To keep a vault's settings without letting Paperclip use it, choose **Disable** from its **…** menu. **Enable** in the same menu turns it back on. GCP Secret Manager and HashiCorp Vault are listed under **Add vault** as **Coming soon** and can't be picked yet.
 

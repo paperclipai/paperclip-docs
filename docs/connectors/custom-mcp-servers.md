@@ -98,7 +98,7 @@ Paperclip has two catalog entries that exist to back the generic paths rather th
 | **OAuth app** | `oauth-generic` | *"Connect a provider using your own OAuth client."* You supply a client ID and client secret; dynamic registration is used when the provider supports it. |
 | **API key app** | `api-key-generic` | *"Connect an API using a key from your provider."* You supply a key, which Paperclip presents on each call. |
 
-Neither appears in the **Plugins** list. They are reached through the generic entry points above.
+Neither appears in the **Plugins** list.
 
 ## Governance is identical
 

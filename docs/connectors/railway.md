@@ -21,7 +21,7 @@ Project tokens are not supported by this hosted connection. Container commands r
 
 > **Unverified setup:** This procedure follows the pinned Paperclip definition and Railway's documentation. It has not been tested with a live Railway connection. Each step below is unverified.
 
-1. **Unverified:** Open **Plugins**, select **Railway**, and choose **Connect Railway**.
+1. **Unverified:** Open **Plugins**, select **Railway**, and choose **Connect**.
 2. **Unverified:** On **Access**, choose the identity and the agents that may use it.
 3. **Unverified:** Sign in through the hosted `https://mcp.railway.com` connection and select the workspaces agents may use at consent.
 4. **Unverified:** Finish authorization and inspect the action list. Confirm API access with a read before relying on direct service or deployment actions.

@@ -1172,7 +1172,7 @@ Important behavior:
 - Agent auth can only invoke the same agent.
 - The endpoint returns `202 Accepted`.
 - If the server skips the wakeup, it still returns `202` with a skipped payload.
-- A `paperclip_runner` agent only runs on a task. A wakeup with no task, such as one without `payload.issueId`, is skipped with `reason: "task_required"` and *"Paperclip Runner requires a task to run. Assign or open a task for this agent instead of starting a standalone heartbeat."* See [Paperclip Runner](../adapters/paperclip-runner.md#before-you-start).
+- A `paperclip_runner` agent only runs on a task. A wakeup with no task is skipped with `reason: "task_required"` and *"Paperclip Runner requires a task to run. Assign or open a task for this agent instead of starting a standalone heartbeat."* See [Paperclip Runner](../adapters/paperclip-runner.md#before-you-start).
 - If an issue already has an active execution run, the wakeup may be deferred or coalesced instead of enqueued.
 - If the agent is paused, terminated, or pending approval, the call fails with a conflict.
 - Timer wakes can be disabled by heartbeat policy.

@@ -36,7 +36,7 @@ Paperclip builds an install link with exactly these permissions during setup, sc
 
 ### 3. Connect it in Paperclip
 
-1. Open **Plugins** and select **Discord**.
+1. Open **Plugins**, select **Discord**, then select **Connect**.
 2. On the **Access** step, choose the identity and which agents may use the connection.
 3. Paste the **Bot token**, **Application ID**, and **Server ID**.
 4. Choose the agent that will answer, and finish.

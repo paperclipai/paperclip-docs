@@ -17,7 +17,7 @@ Tavily appears in the catalog on every instance; no experimental setting is need
 
 ## Connect Tavily
 
-1. Open **Plugins** and select **Tavily**.
+1. Open **Plugins**, select **Tavily**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. To pick a different identity or narrow the agents, select **Change**.
 3. Select **Continue to Tavily** and approve access in Tavily's consent screen.
 

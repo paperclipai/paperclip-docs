@@ -1031,7 +1031,7 @@ Your result is only a proposal. The host rechecks authorization and can't be mad
 
 ### Plugin connectors
 
-A plugin can add its own connector types to the connector catalog on the **Plugins** page. Operators then set them up, sign in, choose which agents get them, and set action permissions exactly as they would for a built-in connector. This is the recommended way for a new plugin to give agents tools.
+A plugin can add its own connector types to the connector catalog on the **Plugins** page. Operators then set them up, sign in, choose which agents get them, and set action permissions exactly as they would for a built-in connector.
 
 Declare each connector in the manifest's `apps` array and add the `connectors.provide` capability:
 
@@ -1072,7 +1072,7 @@ A method can use one of three transports:
 
 The validator rejects a method with any other transport. A definition can also declare `reviewedTools` to say which tool names are reads, writes, and destructive actions, and what risk an unlisted tool gets.
 
-For `plugin` methods, register a handler for every static tool before `setup` returns, or the worker fails to start:
+In a `plugin` method, each static tool needs its `ctx.connectors.register` handler in place by the end of `setup`; if one is missing, the worker won't start:
 
 ```ts
 ctx.connectors.register("records", "lookup_record", async (params, runCtx) => {
@@ -1086,7 +1086,7 @@ ctx.connectors.listTools("records", async (connection) => [
 ]);
 ```
 
-Paperclip keeps every access decision: grants, action permissions, approvals, rate limits, and audit. It validates settings against `settingsSchema`, resolves an `api_key` method's credential for that one call, and passes it in `runCtx.connection.credential`. Your worker never reads the vault and never sees another connection's credential. The run context comes from the gateway session, so tool arguments can't change it. Paperclip caches a dynamic connector's tool list in the connection's catalog and refreshes it on connect, when settings change, and on request. If your worker is stopped, calls fail with the retryable `plugin_connector_unavailable` error.
+Paperclip keeps every access decision: grants, action permissions, approvals, rate limits, and audit. It validates settings against `settingsSchema`, resolves an `api_key` method's credential for that one call, and passes it in `runCtx.connection.credential`. Your worker never reads a connection's credential from the vault itself and never sees another connection's credential. Paperclip builds the run context from the gateway session, and a tool's arguments have no say in it. For a dynamic connector, Paperclip stores the tool list your handler returns with that connection, and asks for it again when the connection is made, when its settings change, or when someone asks for a refresh. If your worker is stopped, calls fail with the retryable `plugin_connector_unavailable` error.
 
 #### Tool timeouts
 
@@ -1098,11 +1098,11 @@ Paperclip waits 30 seconds for a plugin connector tool by default. If your backe
 - Connecting an account grants no tools either.
 - For a `plugin` connection, an agent gets the tools only when the connection is installed for that agent, or for the whole company. Paperclip checks this before it looks at grants, trust rules, or policies, so none of them can stand in for the install. An agent without one is denied with `deny_connection_not_installed`. Other connections are held to their installs too once they have at least one install or their agent access has been saved: tool profiles and trust rules then don't reach an agent the connection isn't installed for, though an explicit `allow` policy, or a `tools:use` grant aimed at that tool, its connection, or its app, still can.
 - A `plugin` method with agent grants (`grantKinds: ["agent"]`) belongs to one agent, whether its `auth` is `none` or `api_key`. The connect form asks *"Which agent uses this connection?"* and requires exactly one agent. An API key is stored on that agent's grant.
-- While your plugin is not `ready`, or after an upgrade removes an app, its connector types and connections are hidden and reach no agent. Settings, credentials, installs, and grants are kept and come back when the plugin is ready again. Uninstalling the plugin archives its connections, revokes their grants, and deletes the credentials they own.
+- While your plugin is not `ready`, or after an upgrade removes an app, its connector types and connections are hidden and reach no agent. Nothing is deleted while they're hidden: once the plugin is ready again, its connections return with the same settings, credentials, installs, and grants. Uninstalling the plugin archives its connections, revokes their grants, and deletes the credentials they own.
 
 #### Legacy top-level tools
 
-Top-level `tools` with `ctx.tools.register` still work in a plugin that declares no `apps`. Paperclip now offers them as one implicit connector named after your plugin, with no sign-in, and the tools keep their names. A plugin that was already installed when this change arrived gets one connection installed for the whole company in each company, so no agent loses a tool it had. A plugin installed after that follows the rules above: an operator connects it on the **Plugins** page and installs it for the agents that should have its tools.
+Top-level `tools` with `ctx.tools.register` still work in a plugin that declares no `apps`. Paperclip now offers them as one implicit connector named after your plugin, with no sign-in, and the tools keep their names. A plugin that was already installed when this change arrived gets, in each company, a connection installed company-wide, so agents that had its tools still have them. A plugin installed after that follows the rules above: an operator connects it on the **Plugins** page and installs it for the agents that should have its tools.
 
 ### JSON-RPC protocol
 
@@ -1390,9 +1390,9 @@ Set `defaultMaxConcurrentRuns` (a whole number from 1 to 50) on the task-capable
 
 ##### Reporting a task's startup stage
 
-While a run is starting, its task conversation shows what it's doing, such as **Waking up** or **Preparing workspace**. If one of your task calls takes a while, for example because a stopped machine has to start during `submit`, you can say so with `ctx.environmentTasks.reportStartupStage({ taskId, stage })`. It needs the `environment.drivers.register` capability. `stage` is one of `getting_ready`, `starting_environment` (shown as **Waking up**), `preparing_workspace`, `restoring_session`, `connecting_tools`, or `starting_agent`.
+While a run is starting, its task conversation shows what it's doing, such as **Waking up** or **Preparing workspace**. If one of your task calls takes a while, for example while your host boots a machine before `submit` can return, you can say so with `ctx.environmentTasks.reportStartupStage({ taskId, stage })`. It needs the `environment.drivers.register` capability. `stage` is one of `getting_ready`, `starting_environment` (shown as **Waking up**), `preparing_workspace`, `restoring_session`, `connecting_tools`, or `starting_agent`.
 
-Paperclip clears your stage as soon as that task call returns and goes back to the stage it tracks itself. Paperclip ignores a report for a task of another plugin, a report sent while no task call for a run is in flight, a report after the agent's turn has started, and an unknown stage. In tests, `createTestHarness` collects each report in `startupStageReports`.
+Paperclip clears your stage as soon as that task call returns and goes back to the stage it tracks itself. A report has no effect unless one of your own task calls for that task is in flight, the run's agent hasn't started its turn yet, and the stage is one of the six above. In tests, `createTestHarness` collects each report in `startupStageReports`.
 
 ##### Reading task output files
 

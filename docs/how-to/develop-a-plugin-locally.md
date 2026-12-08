@@ -119,7 +119,7 @@ paperclipai plugin inspect acme.hello-plugin
 
 `list` prints one line per installed plugin with `key=`, `status=`, `version=`, and the database `id=`. `inspect` adds the full last error if one is recorded. Both accept `--json` for scripting.
 
-Open the Plugin Manager in the browser at **Settings → System plugins** and you'll see the same plugin in the installed list, with whatever capabilities the manifest declared shown in the Permissions sidebar. The detail page's Status tab is where the worker process, recent job runs, and rolling logs surface — leave it open in a tab while you iterate.
+Open the Plugin Manager in the browser at **Settings → System plugins** and you'll see the same plugin in the installed list; the **Permissions** card on its detail page's Status tab shows whatever capabilities the manifest declared. The detail page's Status tab is where the worker process, recent job runs, and rolling logs surface — leave it open in a tab while you iterate.
 
 ---
 

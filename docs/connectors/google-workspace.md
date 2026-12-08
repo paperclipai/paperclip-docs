@@ -25,7 +25,7 @@ The built-in Google Workspace connector stays switched off until someone turns i
 
 | Saved connection | While the toggle is off |
 | --- | --- |
-| Built-in **Google Workspace** | Stays listed on **Plugins**, but stops working. Its actions disappear from agents' tool lists, direct calls are refused with `403` and `connector_unavailable`, and opening setup or **Reconnect** shows *"Google Workspace is not available on this instance."* Nothing is deleted: turn the toggle on and the connection is back |
+| Built-in **Google Workspace** | Stays listed on **Plugins**, but stops working. Its actions disappear from agents' tool lists, direct calls are refused with `403` and `connector_unavailable`, and opening setup shows *"Google Workspace is not available on this instance."* Nothing is deleted: turn the toggle on and the connection is back |
 | Single-service, such as **Gmail** or **Google Drive** | Not affected. It stays listed and keeps working |
 
 > **Warning:** If your agents rely on a saved built-in Google Workspace connection, turn the toggle on after upgrading. The default is off, so those agents lose their Google tools until you do.
@@ -74,13 +74,13 @@ Together, these are the 14 Google permissions this connector can ever ask for. I
 
 ### Read what you're agreeing to
 
-Below the services, a link, **Read our privacy policy, including how we meet Google's Limited Use requirements**, opens Paperclip's privacy policy in a new tab. It's the last thing you see in Paperclip before Google's consent screen.
+Below the services, a link, **Read our privacy policy, including how we meet Google's Limited Use requirements**, opens Paperclip's privacy policy in a new tab.
 
 With every service switched off, the picker shows *"Select at least one service to continue."* instead of the summary.
 
 ## Connect Google Workspace
 
-1. Open **Plugins** and select **Google Workspace**.
+1. Open **Plugins**, select **Google Workspace**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. Google Workspace connects as you or as an organization identity. To change the identity, narrow the agents, or pick another sign-in method, select **Change**.
 3. Choose how to sign in. On Paperclip Cloud, Paperclip uses the Paperclip-managed sign-in when it is offered, and you have nothing to set up in Google Cloud. To use your own Google OAuth app instead, pick it under **Change** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md). On your own Paperclip server, your own OAuth app is the only choice, and setup explains why: *"Connecting Google through Paperclip works only on Paperclip Cloud. On your own Paperclip server, connect Google with your own Google OAuth client."*
 4. Start the connection. The service picker opens; choose services and access, then select **Continue**.

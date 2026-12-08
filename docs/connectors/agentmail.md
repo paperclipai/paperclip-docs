@@ -24,7 +24,7 @@ AgentMail is available on every instance. You do not need to turn on any experim
 
 Setup is two short steps: pick the agent, then pick its address.
 
-1. Open **Plugins**, find **AgentMail**, and select **Add connection**. The screen reads **Give an agent an email address**.
+1. Open **Plugins**, select **AgentMail**, then select **Connect**. The screen reads **Give an agent an email address**.
 2. On the **Agent** step, choose the agent under **Agent**.
 3. Supply the API key. If you or your team already saved an AgentMail key you can use, Paperclip offers it in the list; otherwise choose **Enter a new API key** and paste one. Paperclip stores it as a secret and never shows it to agents. Select **Continue**.
 4. On the **Email address** step, type the name and pick the domain from the dropdown beside it. The domain starts on your first verified custom domain, or `agentmail.to` if you have none. Paperclip checks the address as you type:

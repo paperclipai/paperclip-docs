@@ -52,7 +52,7 @@ Scoping only ever narrows what your own account can do; it never grants more, an
 
 ## Connect Supabase
 
-1. Open **Plugins** and select **Supabase**.
+1. Open **Plugins**, select **Supabase**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Check how you will authenticate. Setup starts on **Sign in with Supabase** (browser sign-in). To use a token instead, select **Change** and choose **Use a personal access token** or **Deploy and configure with an access token**.
 4. For the hosted-server methods, optionally select **Change** to reveal **Pin to project reference**, **Read-only mode**, and **Feature groups**. For **Deploy and configure with an access token**, fill in **Project reference** — it is required there.

@@ -18,7 +18,7 @@ OpenRouter is API key only. There is no subscription sign-in for this provider, 
 
 ## Connect OpenRouter
 
-1. Open **Plugins** and select **OpenRouter**.
+1. Open **Plugins**, select **OpenRouter**, then select **Connect**.
 2. Paste the API key. Paperclip stores it as a secret and it is not readable afterwards.
 3. Optionally enter **Model IDs (comma separated)**, then choose the account audience and agent access before selecting **Connect**.
 

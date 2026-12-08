@@ -17,7 +17,7 @@ PostHog has a large and fast-moving tool catalog, which shapes how Paperclip han
 
 ## Connect PostHog
 
-1. Open **Plugins** and select **PostHog**.
+1. Open **Plugins**, select **PostHog**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Check how you will authenticate. Setup starts on the recommended method; to use the other one, select **Change**:
    - **Sign in with PostHog** — browser sign-in, the quickest path.

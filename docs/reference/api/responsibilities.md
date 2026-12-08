@@ -32,7 +32,7 @@ If you're new to the API, read the [API Overview](./overview.md) first for the b
 
 | Method | Path | What it does |
 |---|---|---|
-| `GET` | `/api/companies/{companyId}/responsibilities` | Your overview: your areas, your responsibilities with rollups, and anything proposed for you. Add `?includeLetGo=true` to include ones you let go. |
+| `GET` | `/api/companies/{companyId}/responsibilities` | Your overview: your active areas (plus any other area your responsibilities use), your responsibilities with rollups, and anything proposed for you. Add `?includeLetGo=true` to include ones you let go. |
 | `POST` | `/api/companies/{companyId}/responsibilities` | Create one. Returns `201`. |
 | `GET` | `/api/responsibilities/{id}` | One responsibility with the projects, tasks, routines, and artifacts under it. |
 | `PATCH` | `/api/responsibilities/{id}` | Update it: title, bar, area, status, health override, and so on. |
@@ -88,7 +88,7 @@ Only you, or an agent acting for you, can list, create, change, or delete your a
 | `PATCH` | `/api/responsibility-areas/{id}` | Rename, describe, reorder, or change `status` (`proposed`, `active`, `archived`). You, or an agent acting for you. A title one of your other live areas already has returns `409` (`Another area is already called "<title>"`). |
 | `DELETE` | `/api/responsibility-areas/{id}` | Delete it permanently. Its responsibilities move to `?moveResponsibilitiesTo=` (another of your areas that isn't archived: `404` `Area to move responsibilities to not found` if it isn't one of yours, `409` if it's archived or the same area), or are left with no area. You, or an agent acting for you with `?confirmationId=`. Returns the area with `movedResponsibilities`. |
 
-When an instance upgrades to per-person areas, Paperclip gives each existing area an owner. An area that several people's responsibilities shared is copied, one copy per person, so each person's responsibilities stay under an area of the same name on their own dashboard. An area Paperclip can't tie to anyone (no responsibilities in it, no record of who created it, and in no saved version) gets no owner and stops showing.
+When an instance upgrades to per-person areas, Paperclip gives each existing area it can tie to a person an owner. An area that several people's responsibilities shared is copied, one copy per person, so each person's responsibilities stay under an area of the same name on their own dashboard. An area Paperclip can't tie to anyone (no responsibilities in it, no record of who created it, and in no saved version) gets no owner and stops showing.
 
 ---
 

@@ -32,7 +32,7 @@ A shared Pro line needs per-sender setup, so it suits a small known set of peopl
 ### 1. Connect the project
 
 1. In Photon, create the project and note its **project ID** and **project secret**.
-2. Open **Plugins** and select **iMessage Photon**.
+2. Open **Plugins**, select **iMessage Photon**, then select **Connect**.
 3. On the **Access** step, choose the identity and which agents may use the connection.
 4. Supply the project ID and paste the **Project secret**, then choose the allocation: **shared** (a Pro project-shared number) or **dedicated** (one line you select).
 5. On a dedicated allocation, choose the **line**. Only eligible lines can be selected; if none is offered, the line is not ready on Photon's side.

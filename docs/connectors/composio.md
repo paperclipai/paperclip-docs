@@ -19,7 +19,7 @@ Composio is available on every instance; no experimental setting is required.
 
 > **Unverified setup:** This procedure follows the pinned Paperclip definition and Composio's documentation. It has not been tested with a live Composio connection. Each step below is unverified.
 
-1. **Unverified:** Open **Plugins** and select **Composio**.
+1. **Unverified:** Open **Plugins**, select **Composio**, then select **Connect**.
 2. **Unverified:** Read the access line above the main button. Select **Change** to choose the identity or narrow the agents that may use it.
 3. **Unverified:** Select **Connect Composio** to use the default `https://connect.composio.dev/mcp` endpoint and complete browser sign-in. For an externally configured session, open **Reuse an existing session** and supply its URL and required headers under **Change**.
 4. **Unverified:** Finish the connection check and inspect the exposed actions in Paperclip.
@@ -47,7 +47,7 @@ An expired or uncertain handoff is not retried silently. **Get a new link** lets
 
 ## See and refresh app accounts
 
-The gateway's **Permissions** page lists **Connected apps** and starts a check on first load. **Refresh Composio** refreshes that saved gateway. The same action is in its menu on **Plugins**; browsing also checks the supported public Composio catalog in the background.
+If you can configure the gateway, its **Permissions** page lists **Connected apps**. **Refresh Composio** refreshes that saved gateway. The same action is in its menu on **Plugins**; browsing also checks the supported public Composio catalog in the background.
 
 Imported accounts appear under their app cards, labelled **Managed by Composio** with the saved gateway name. Failed checks preserve last-known accounts as **Not verified**; expired accounts show **Needs sign-in**. These are observations of Composio authorization, not new Paperclip connections or grants.
 

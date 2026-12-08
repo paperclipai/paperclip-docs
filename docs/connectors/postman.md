@@ -40,7 +40,7 @@ The region and group are fixed on the connection. To change either, make a new c
 
 ## Connect Postman
 
-1. Open **Plugins** and select **Postman**.
+1. Open **Plugins**, select **Postman**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Check that the selected option matches your region and capability group. To pick another, select **Change**.
 4. For US, complete Postman's browser sign-in. For EU, paste your Postman API key.

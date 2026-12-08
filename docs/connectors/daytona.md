@@ -22,7 +22,7 @@ There is no browser sign-in; the key is the only way in. Be aware that any valid
 
 ## Connect Daytona
 
-1. Open **Plugins** and select **Daytona**. The card says **Add key**.
+1. Open **Plugins**, select **Daytona**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to narrow the agents or to reach the advanced setting below.
 3. Paste the key into **Your Daytona key** and select **Connect**.
 

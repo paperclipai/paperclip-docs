@@ -21,7 +21,7 @@ There is no API key option. Calendly's hosted server only accepts browser sign-i
 
 ## Connect Calendly
 
-1. Open **Plugins** and select **Calendly**.
+1. Open **Plugins**, select **Calendly**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. To pick a different identity or narrow the agents, select **Change**.
 3. Select **Continue to Calendly** and approve access in Calendly's own consent screen.
 

@@ -8,7 +8,7 @@ seo_description: Connect Codex, Claude, or another assistant to your organizatio
 
 Use your everyday assistant to review your Paperclip organization, delegate a task, and come back for the result in another conversation. The connection acts as your human account, with access to one organization you approve.
 
-Assistant connections are no longer experimental. They're always on, on self-hosted and Cloud instances alike, so there's nothing to switch on. The old **Assistant connections (MCP)** toggle is gone from **Settings → Experimental**, and a saved or Cloud-managed `enablePublicMcp` value of off is ignored. You'll find the setup under **Plugins → Assistant Connection (MCP)**.
+Assistant connections are no longer experimental. They're always on, on self-hosted and Cloud instances alike, so there's nothing to switch on. The old **Assistant connections (MCP)** toggle is gone from **Settings → Experimental**, and a saved or Cloud-managed `enablePublicMcp` value of off is ignored. You'll find the setup under **Plugins → Add → Assistant connection**.
 
 ## Before you start
 
@@ -17,7 +17,7 @@ Your instance needs authenticated user accounts and a canonical URL reachable by
 ## Invite your assistant
 
 1. Select the organization you want to connect.
-2. Open **Plugins → Assistant Connection (MCP) → Set up** (it reads **Manage** once an assistant is connected).
+2. Open **Plugins → Add → Assistant connection**.
 3. Select **Copy invitation** and paste the message into your assistant.
 4. Follow the approval link the assistant gives you. Sign in to Paperclip, check the client and organization, and select **Connect organization**.
 5. Ask the assistant to call `paperclip_connection` and confirm your account, organization, and permissions.

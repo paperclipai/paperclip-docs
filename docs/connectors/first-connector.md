@@ -20,7 +20,7 @@ The worked example is **Hugging Face**, chosen because it offers a simple setup:
 
 ## 1. Open the catalog
 
-In the left sidebar, select **Plugins**. Paperclip's screens call connectors plugins.
+In the left sidebar, select **Plugins**.
 
 The page opens on **All**, with shelves of apps grouped by category. Use **Search plugins** to find **Hugging Face**, select its tile to open its page, then select **Connect**. Later on, **Installed** shows only the apps you have saved accounts for. See [Where connectors live in Paperclip](../connectors.md#where-connectors-live-in-paperclip) for a tour of the page.
 

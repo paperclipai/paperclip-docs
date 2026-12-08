@@ -18,7 +18,7 @@ The question to settle before connecting is *whose* memory an agent is reading a
 
 ## Connect Mem0
 
-1. Open **Plugins** and select **Mem0**.
+1. Open **Plugins**, select **Mem0**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Paste the **Mem0 API key**. Paperclip stores it as a secret.
 

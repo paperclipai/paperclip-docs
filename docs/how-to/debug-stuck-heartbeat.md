@@ -205,7 +205,7 @@ Two related failures stop at once and point you straight to **Retry**, instead o
 | `native_provider_state_incompatible` | *The current runner cannot restore this task's saved provider session, so retrying this run cannot succeed. Retry the task to continue in a fresh provider session with the same workspace. The earlier provider conversation is not carried over.* You can see this when a run in a new sandbox finds no saved Runner state for the session it was meant to continue. |
 | `native_provider_session_closed` | *The provider session closed after a turn start that may have reached the provider, and this run cannot reopen it. Retry starts a new run with a fresh provider conversation and the saved task context.* |
 
-On a warm Runner session in a [plugin environment](../experimental/environments.md), Paperclip can sometimes confirm that the environment's saved Runner checkpoint is gone for good. If no turn or request from the run was still in progress and the session has no unfinished goal, the run then continues in a fresh provider session by itself instead of stopping with `native_provider_state_incompatible`. The earlier provider conversation isn't carried over.
+On a warm Runner session in a [plugin environment](../experimental/environments.md), Paperclip can sometimes confirm that the environment's saved Runner checkpoint is gone for good. If no turn or request from the run was still in progress and the session has no unfinished goal, the run can then continue in a fresh provider session by itself instead of stopping with `native_provider_state_incompatible`. The earlier provider conversation isn't carried over.
 
 Click **Retry**. It continues in a fresh provider session, so check that the agent still has what it needs from the task.
 
