@@ -68,7 +68,7 @@ When more than one is available Paperclip shows a **Sign-in environment** select
 3. Select **Sign in to OpenAI**, enter the code on OpenAI's page, and authorize.
 4. When Paperclip says *"Codex CLI is signed in. Click Connect to use this account."*, select **Connect**. The attempt stays open for 30 minutes before it expires.
 
-If you want a different OpenAI account before connecting, select **Use a different account**. If the attempt expires or fails, select **Start sign-in again**. When an attempt can't continue, Paperclip says why, for example: *"This sign-in attempt expired. Start sign-in again."*, *"This sign-in attempt was cancelled or replaced by a newer one. Start sign-in again."*, or *"This sign-in already connected the account."* if that attempt already finished.
+If you want a different OpenAI account before connecting, select **Use a different account**. If the attempt expires or fails, select **Start sign in**. When an attempt can't continue, Paperclip says why, for example: *"This sign-in attempt expired. Start sign-in again."*, *"This sign-in attempt was cancelled or replaced by a newer one. Start sign-in again."*, or *"This sign-in already connected the account."* if that attempt already finished.
 
 > **Note:** Behind the scenes Paperclip runs `codex login --device-auth` with its own `CODEX_HOME` and file-based credential storage, so it neither reads nor disturbs your personal `codex` login on that machine.
 
