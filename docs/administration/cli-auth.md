@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: CLI Auth and Board Claim
 seo_description: Two identity flows for the command line, both built so token material never leaves your browser or CLI. Claim a board, log in by device code, rotate tokens.
 ---

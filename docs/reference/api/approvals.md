@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Approvals API
 seo_description: The board-review layer for actions that should not happen automatically — hires, CEO strategy sign-off, budget overrides, and other consequential moves.
 ---

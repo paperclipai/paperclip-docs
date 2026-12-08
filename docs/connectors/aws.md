@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1207.0
 seo_title: AWS Connector
 seo_description: Let agents work in an AWS account through AWS's hosted server, with short-lived credentials made per connection and read-only access by default.
 ---

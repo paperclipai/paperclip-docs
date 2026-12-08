@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Railway Connector
 seo_description: Connect Railway with workspace consent, review deployment permissions, and understand pending live qualification and separate container SSH access.
 ---

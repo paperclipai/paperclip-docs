@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Develop a Plugin Locally
 seo_description: Build a plugin from a folder on your laptop, install it into a running instance straight from disk, and iterate with the worker reloading on every save.
 ---

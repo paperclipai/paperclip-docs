@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Circleback Meeting Notes Connector
 seo_description: Let agents search Circleback meetings, transcripts, and action items, and see meetings as interactive cards in task chat. Setup, access, and fixes.
 ---

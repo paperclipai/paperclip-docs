@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1207.0
 seo_title: Areas & Responsibilities Dashboard
 seo_description: Swap the classic dashboard for one built on the areas you care about and the responsibilities you own, drafted with an agent and undoable.
 ---
