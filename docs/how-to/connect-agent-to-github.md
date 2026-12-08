@@ -145,9 +145,9 @@ Store the App ID, installation ID, and private key as Paperclip secrets, and hav
 
 For a single-developer team running a couple of agents, Option A is enough. For anything that smells like a real team, go straight to Option B — or Option C below, which takes the token out of your hands entirely.
 
-### Option C — managed GitHub connection (Connectors) — durable, nothing to rotate
+### Option C — managed GitHub connection (Plugins) — durable, nothing to rotate
 
-If you connect GitHub through **Connectors** (Paperclip's app gallery, brokered through Paperclip Cloud), Paperclip resolves a GitHub credential for each run on its own — you never mint, store, or rotate a PAT. Each agent (or person) gets a durable GitHub identity that Paperclip exchanges for a short-lived token at run time and projects into the sandbox the agent runs in.
+If you connect GitHub through **Plugins** (Paperclip's app gallery, brokered through Paperclip Cloud), Paperclip resolves a GitHub credential for each run on its own — you never mint, store, or rotate a PAT. Each agent (or person) gets a durable GitHub identity that Paperclip exchanges for a short-lived token at run time and projects into the sandbox the agent runs in.
 
 Two things make this the sturdiest option:
 
@@ -158,7 +158,7 @@ With this connection, the agent creates and forks repositories through the conne
 
 Paperclip also receives GitHub webhooks over this connection — see [Review workflow](#6-review-workflow) for how a merged PR flows back into the issue on its own.
 
-Setup lives on the **Connectors → Connections** page rather than in an `env` block. The exact enrollment steps depend on your Paperclip Cloud setup, so follow the in-product flow there.
+Setup lives on the **Plugins → Connections** page rather than in an `env` block. The exact enrollment steps depend on your Paperclip Cloud setup, so follow the in-product flow there.
 
 > **How the server resolves a credential.** When Paperclip does git work for a project on your behalf — cloning a managed checkout, refreshing a base branch — it resolves a credential in this order: a managed GitHub connection first, then a company secret named `GITHUB_TOKEN`, `GH_TOKEN`, or `PAPERCLIP_GITHUB_TOKEN` (**Settings → Secrets**), then the server process environment. The token is handed to git through a credential helper, never written to disk, a URL, or the command line.
 

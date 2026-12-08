@@ -36,7 +36,7 @@ Paperclip builds an install link with exactly these permissions during setup, sc
 
 ### 3. Connect it in Paperclip
 
-1. Open **Connectors** and select **Discord**.
+1. Open **Plugins** and select **Discord**.
 2. On the **Access** step, choose the identity and which agents may use the connection.
 3. Paste the **Bot token**, **Application ID**, and **Server ID**.
 4. Choose the agent that will answer, and finish.
@@ -73,7 +73,7 @@ That exercises intent, permissions, routing, and task creation in one step, in a
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| Discord does not appear in **Connectors** | **Chat connectors** is off for the instance | Ask an administrator to enable it |
+| Discord does not appear in **Plugins** | **Chat connectors** is off for the instance | Ask an administrator to enable it |
 | The bot shows online but never replies | The **Message Content** intent is not enabled | Enable it in the developer portal, then reconnect |
 | The bot replies in some channels but not others | Its role cannot see those channels, or cannot create threads there | Grant the listed permissions on the channel |
 | Setup is rejected for missing permissions | The bot lacks the required permissions in any text channel | Re-install with Paperclip's generated link |

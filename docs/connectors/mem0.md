@@ -12,13 +12,13 @@ The question to settle before connecting is *whose* memory an agent is reading a
 
 ## Before you connect
 
-- The **Memory connectors** experimental setting turned on. It's off by default, and Mem0 doesn't appear in **Connectors** until it's on — see [Connections and Apps](../experimental/connections-apps.md). Turning it off later prevents new curated setup; a saved Mem0 connection keeps running and can reconnect or rotate its key. See [Memory connectors](memory-connectors.md) for the full provider family.
+- The **Memory connectors** experimental setting turned on. It's off by default, and Mem0 doesn't appear in **Plugins** until it's on — see [Connections and Apps](../experimental/connections-apps.md). Turning it off later prevents new curated setup; a saved Mem0 connection keeps running and can reconnect or rotate its key. See [Memory connectors](memory-connectors.md) for the full provider family.
 - A Mem0 account and an API key from its dashboard.
 - A decision about how you will namespace memories — per agent, per user, per project — and which identifiers agents should use.
 
 ## Connect Mem0
 
-1. Open **Connectors** and select **Mem0**.
+1. Open **Plugins** and select **Mem0**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Paste the **Mem0 API key**. Paperclip stores it as a secret.
 

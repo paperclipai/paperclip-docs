@@ -27,7 +27,7 @@ There are two ways in. Choose the one that matches what agents need to see.
 | **Use public Hugging Face Hub** | Read-only lookup of public models, datasets, repository details, and documentation | Nothing — it is anonymous |
 | **Sign in with Hugging Face** | The authorizing account's reach, including private repositories it can open, plus repository and job tools | A Hugging Face account |
 
-1. Open **Connectors** and select **Hugging Face**.
+1. Open **Plugins** and select **Hugging Face**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. To pick a different identity, narrow the agents, or use another method, select **Change**.
 3. Choose your method:
    - **Use public Hugging Face Hub** connects straight away. There is nothing to sign in to.

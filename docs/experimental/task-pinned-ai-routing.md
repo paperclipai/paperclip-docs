@@ -27,7 +27,7 @@ This feature is experimental and off by default. It needs two things: the **AI c
 
 ## Create a pool
 
-1. Open **Connectors** and find the pool connector your plugin adds (for example **AI connection pool**). Select **Add connection pool**.
+1. Open **Plugins** and find the pool connector your plugin adds (for example **AI connection pool**). Select **Add connection pool**.
 2. On the **Connections** step, tick the accounts you want in the pool. You can search the list, and **Connect a new account** opens the catalog in a new tab so your draft isn't lost. Accounts marked **Needs attention** can't be added until they're repaired. Select **Continue**.
 3. On the **Order** step, arrange the accounts. New tasks rotate through them in this order.
 4. Select **Create pool**. The pool is *"Created paused. Enable it when you’re ready."*
@@ -64,7 +64,7 @@ If a pinned account needs to be reconnected, the task's normal connection card r
 
 ## Remove a pool
 
-On the pool page, open the **⋯** menu and select **Remove connection**, or remove it from **Connectors**. The confirmation reminds you that *"The connections in this pool are kept."* Removing a pool stops new allocations; tasks already running keep the account they were given. Removal still works if routing or the plugin has since been turned off.
+On the pool page, open the **⋯** menu and select **Remove connection**, or remove it from **Plugins**. The confirmation reminds you that *"The connections in this pool are kept."* Removing a pool stops new allocations; tasks already running keep the account they were given. Removal still works if routing or the plugin has since been turned off.
 
 ## API
 

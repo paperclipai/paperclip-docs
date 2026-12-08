@@ -22,7 +22,7 @@ If you plan to use a token instead of browser sign-in, you also need:
 
 ## Connect Make
 
-1. Open **Connectors** and select **Make**.
+1. Open **Plugins** and select **Make**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to pick a different identity, narrow the agents, or choose the token method.
 3. Connect with one of these methods:
    - **Sign in with Make** — select **Continue to sign in** and complete browser sign-in. Paperclip registers its client automatically, so there is nothing to set up in a developer console.

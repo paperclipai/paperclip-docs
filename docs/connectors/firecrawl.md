@@ -24,7 +24,7 @@ For browser sign-in, Paperclip must be reached over HTTPS, or over a local `http
 
 ## Connect Firecrawl
 
-1. Open **Connectors** and select **Firecrawl**.
+1. Open **Plugins** and select **Firecrawl**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to pick a different method, identity, or set of agents.
 3. Finish the method you chose:
    - **Try keyless access** — connect. There is nothing else to enter.

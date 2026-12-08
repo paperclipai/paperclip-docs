@@ -17,7 +17,7 @@ This is a good connector to give a debugging agent, because the useful work is a
 
 ## Connect Sentry
 
-1. Open **Connectors** and select **Sentry**.
+1. Open **Plugins** and select **Sentry**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Complete Sentry's browser sign-in and choose the organization when prompted.
 
@@ -28,7 +28,7 @@ Paperclip registers its client with Sentry automatically, so there is nothing to
 A browser sign-in grant eventually expires, and then the person who signed in has to sign in again. If an agent works unattended — a nightly triage routine, for example — you can connect with a Sentry user auth token instead. It keeps working until you revoke it.
 
 1. In Sentry, create a user auth token in your account settings. Give it these scopes: `org:read`, `project:read`, `project:write`, `team:read`, `team:write`, and `event:write`.
-2. In Paperclip, open **Connectors**, select **Sentry**, and select **Change** on the access line.
+2. In Paperclip, open **Plugins**, select **Sentry**, and select **Change** on the access line.
 3. Under **How do you want to connect?**, choose **Use a user auth token**.
 4. Paste the token into **Your Sentry key**. The **Where do I find this?** link opens Sentry's auth token settings.
 5. Select **Connect**.

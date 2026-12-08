@@ -16,7 +16,7 @@ Nothing. This connection uses Parallel's public search server, so there is no si
 
 ## Connect Parallel Search
 
-1. Open **Connectors** and select **Parallel Search**.
+1. Open **Plugins** and select **Parallel Search**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to narrow the agents.
 3. Select **Connect**.
 

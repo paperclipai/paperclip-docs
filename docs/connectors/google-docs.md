@@ -8,7 +8,7 @@ seo_description: Let agents read Google Docs documents and optionally update the
 
 > **Warning:** **Google verification pending.** Paperclip has not yet completed Google app verification. You may see an unverified-app warning during authorization. If Google offers an **Advanced** option to continue to Paperclip, you can choose to proceed after reviewing the requested access. This option is not available for every account; Workspace administrator restrictions and other Google access requirements still apply. Contact [support@paperclip.ing](mailto:support@paperclip.ing) if you cannot connect.
 
-> **Note:** This connector is no longer listed on the **Connectors** page for new setup; it appears there only when you have a saved connection to it, which keeps running unchanged. For a new Google account, use [Google Workspace](google-workspace.md) if your instance has [turned it on](google-workspace.md#turn-on-the-built-in-connector); otherwise connect the Google app through Composio or Arcade. An agent that needs this service can still ask you for it with a connection card on its task.
+> **Note:** This connector is no longer listed on the **Plugins** page for new setup; it appears there only when you have a saved connection to it, which keeps running unchanged. For a new Google account, use [Google Workspace](google-workspace.md) if your instance has [turned it on](google-workspace.md#turn-on-the-built-in-connector); otherwise connect the Google app through Composio or Arcade. An agent that needs this service can still ask you for it with a connection card on its task.
 
 Agents can read the text and structure of Google Docs documents, and on an editing connection update them.
 
@@ -33,7 +33,7 @@ The group is fixed for the life of the connection.
 
 ## Connect Google Docs
 
-1. Open **Connectors** and select **Google Docs**.
+1. Open **Plugins** and select **Google Docs**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Check the capability group. Setup starts on the group that can make changes (except after **Use your own Google Docs OAuth app** on the cards below, which starts on **Read only**); to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Paperclip uses its managed Google sign-in when your instance offers it. To use your own client instead, select **Use your own Google OAuth app** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md). If setup opens on **Connect with Paperclip** or *Google Docs sign-in is unavailable*, that link reads **Use your own Google Docs OAuth app** instead.
 4. Complete Google's consent screen with the registered Workspace account.

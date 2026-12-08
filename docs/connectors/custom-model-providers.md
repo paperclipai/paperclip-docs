@@ -27,7 +27,7 @@ Paperclip Runner uses the same compatibility rules for its Codex, OpenCode, and 
 
 ## Connect a gateway or local endpoint
 
-1. Open **Connectors** and select **Responses API**, **Messages API**, **Chat Completions API**, or **Local endpoint**.
+1. Open **Plugins** and select **Responses API**, **Messages API**, **Chat Completions API**, or **Local endpoint**.
 2. Enter **Provider URL**, using the base URL expected by that provider.
 3. Review **API format** and **Authentication**.
 4. Enter the credential when authentication is required.

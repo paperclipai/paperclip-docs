@@ -413,7 +413,7 @@ If neither variable is set, feedback submissions are stored locally and never le
 
 ### Turning off telemetry
 
-Paperclip ships anonymized usage telemetry (which adapters you run, and similar coarse signals) that helps the project understand how Paperclip is used. When telemetry is on, the server also sends a `server.started` event at startup that records its operating system as `os_platform`. When a tool connection is created, changes status or is turned on or off, or finishes a call, it sends a `connection.created`, `connection.updated`, or `connection.invoked` event with coarse details such as the connector key, transport, and status.
+Paperclip ships anonymized usage telemetry (which adapters you run, and similar coarse signals) that helps the project understand how Paperclip is used. When telemetry is on, the server also sends a `server.started` event at startup that records its operating system as `os_platform`. When a tool connection is created, changes status or is turned on or off, or finishes a call, it sends a `connection.created`, `connection.updated`, or `connection.invoked` event with coarse details such as the connector key, transport, and status. For a custom connector, these events also carry `server_domain`: the registrable domain of its server address (`mcp.smithery.ai` reports `smithery.ai`), `stdio` for a local command, or `private` for an IP address, a private name such as `.local`, or anything else that isn't a public internet domain. When an app becomes connected through Composio, Arcade, or Executor, or someone asks one of them to add an app, it sends `connection.app_linked` or `connection.app_requested` with the provider and the app's catalog slug.
 
 It also sends a small set of product-path events, once per real change: `model.connected` (a new AI provider connection), `task.created`, `task.completed`, `task.blocked`, `plan.created`, `plan.approved`, and `artifact.created`. These carry only fixed codes, yes/no flags, and counts, such as who made the change (a person, an agent, or the system) or why a task is blocked. They never include a task title, a document body, a plan step, a connection or account name, an email, a URL, or a repository name. When an agent run fails, times out, or is interrupted, its run event also carries a `failure_cause` code from a fixed list, never the error text itself.
 
@@ -461,6 +461,7 @@ To turn it on, set `OTEL_EXPORTER_OTLP_ENDPOINT` and install the OpenTelemetry p
 | `OTEL_EXPORTER_OTLP_PROTOCOL` | `grpc` | Exporter protocol: `grpc`, `http/protobuf`, or `http/json`. An unknown value logs a warning and falls back to `grpc`. |
 | `OTEL_SERVICE_NAME` | `paperclip` | Service name reported on spans. |
 | `OTEL_SERVICE_VERSION` | `unknown` | Service version reported on spans. |
+| `PAPERCLIP_TRACING_INSTANCE_HOST` | unset | Set to `true` to add your instance's hostname, taken from `PAPERCLIP_PUBLIC_URL`, to every span as `paperclip.instance.host`. Nothing is added when `PAPERCLIP_PUBLIC_URL` is unset or isn't an `http` or `https` address. |
 
 A bad endpoint or an unreachable collector never takes the server down — the SDK logs the failure and tracing simply stays off. On shutdown the server flushes buffered spans (with a short timeout) before exiting.
 
@@ -659,6 +660,19 @@ The instance ID, both private keys, and the environment work as a set. Once you 
 | `PAPERCLIP_ID_CONNECTOR_SEAL_PRIVATE_KEY` | retired |
 
 These belonged to the older Paperclip ID broker, which used a different, incompatible protocol. They are not aliases for the `PAPERCLIP_CLOUD_CONNECTOR_*` variables above. If an instance still sets them and has no Paperclip Cloud enrollment, the Google connector reports `CONNECTOR_MIGRATION_REQUIRED`. To fix it, enroll the instance with Paperclip Cloud, remove the old values, and reconnect each Google account that was linked through the old broker.
+
+---
+
+## Connector OAuth Clients
+
+If you registered your own OAuth app with a provider, you can give its client to every connection of that app on your instance, instead of entering the client ID and secret on each connection.
+
+| Variable | Meaning |
+|---|---|
+| `PAPERCLIP_TOOL_OAUTH_<APP>_CLIENT_ID`, `PAPERCLIP_TOOL_OAUTH_<APP>_CLIENT_SECRET` | The client for one app. `<APP>` is the app's catalog slug in upper case, with anything other than letters and digits turned into `_`; for Xero that's `PAPERCLIP_TOOL_OAUTH_XERO_CLIENT_ID`. |
+| `PAPERCLIP_TOOL_OAUTH_CLIENT_ID`, `PAPERCLIP_TOOL_OAUTH_CLIENT_SECRET` | Used when the app's own variable isn't set. |
+
+Paperclip uses these only for apps from the catalog whose sign-in accepts your own OAuth client, and sends them only to that app's fixed token endpoint, or to a token endpoint on the same host as the app's fixed addresses. A custom MCP server you add by URL never gets them. When one of these is set and such a server has no client of its own, sign-in fails with code `oauth_instance_client_endpoint_mismatch` and the message *"The sign-in app set up for this Paperclip server can only be used with the app it was set up for. Add a client ID and secret for this server to the connection, then sign in again."* Add a client ID and secret on that connection instead.
 
 ---
 

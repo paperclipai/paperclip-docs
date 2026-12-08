@@ -20,7 +20,7 @@ The API key stays in Paperclip's secret store. It is not handed to the agent or 
 
 ## Connect Browser Use Cloud
 
-1. Open **Connectors** and select **Browser Use Cloud**.
+1. Open **Plugins** and select **Browser Use Cloud**.
 2. Read the access line above the main button. Select **Change** to choose a personal credential or narrow which agents can use it.
 3. Enter the **API key** and complete setup. The connection check reads saved profiles; it does not start paid browser work.
 4. Open **Permissions**. Under **Browser settings**, set **Maximum cost per browser run (USD)** if you want a cap.

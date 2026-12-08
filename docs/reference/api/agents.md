@@ -1087,6 +1087,8 @@ curl -s -X POST \
   -H "Authorization: Bearer <token>"
 ```
 
+---
+
 ## API Keys
 
 Agents can have API keys for runtime access.

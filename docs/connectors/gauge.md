@@ -19,7 +19,7 @@ Gauge appears in the catalog on every instance; no experimental setting is neede
 
 ## Connect Gauge
 
-1. Open **Connectors** and select **Gauge**.
+1. Open **Plugins** and select **Gauge**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. To pick a different identity, narrow the agents, or switch method, select **Change**.
 3. Choose a method:
    - **Sign in with Gauge** — complete browser sign-in and choose the organization on Gauge's consent screen. Paperclip registers its client automatically, so there is nothing to set up in a developer console.

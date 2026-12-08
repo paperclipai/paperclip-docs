@@ -30,7 +30,7 @@ For anything that pushes code, a dedicated account is the better answer. Its act
 
 ### 2. Start the connection and pick a credential path
 
-1. Select **Connectors** in the sidebar.
+1. Select **Plugins** in the sidebar.
 2. Find **GitHub** and select **Connect**.
 3. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To change either, select **Change**: answer **Connect GitHub as** with the identity from step 1, and choose **Any agent** or **Only agents I choose**. For a dedicated identity the agent question is already settled — Paperclip asks **Which agent owns this GitHub account?** instead.
 4. Check the credential path. When the managed path is offered, setup starts on it; the token path sits under **Change** as the alternative:
@@ -99,7 +99,7 @@ Do not verify with a push, a pull request, or a merge.
 
 ## Set up chat or a PR review bot from GitHub
 
-The review bot has its own entry on the **Connectors** page, **GitHub Code Review Bot**, separate from the **GitHub** entry for repository tools. Selecting it goes straight to choosing the agent.
+The review bot has its own entry on the **Plugins** page, **GitHub Code Review Bot**, separate from the **GitHub** entry for repository tools. Selecting it goes straight to choosing the agent.
 
 Follow [Set up a GitHub review bot](github-review-bot-setup.md) for the complete
 setup, including an optional Storybook reviewer. It covers choosing the agent,

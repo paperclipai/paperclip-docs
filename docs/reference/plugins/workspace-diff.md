@@ -22,7 +22,7 @@ The plugin ships as a published npm package, so any Paperclip install (Docker, s
 paperclipai plugin install @paperclipai/plugin-workspace-diff
 ```
 
-Or from the dashboard: **Settings → Plugins → Install Plugin**, paste `@paperclipai/plugin-workspace-diff`, submit.
+Or from the dashboard: **Settings → System plugins → Install system plugin**, paste `@paperclipai/plugin-workspace-diff`, submit.
 
 The plugin won't appear in `paperclipai plugin examples` — that command only lists the four built-in reference *example* plugins, not the full catalogue of first-party plugins. Install Workspace diff viewer by full package name.
 

@@ -6,7 +6,7 @@ seo_description: Add an MCP server that is not in the Paperclip catalog by URL, 
 
 # Connect a custom MCP server
 
-The catalog covers the providers Paperclip has reviewed. For anything else — a server you run, a provider that is not listed, or a URL a provider generated for you — there are three entry points on the **Connectors** page.
+The catalog covers the providers Paperclip has reviewed. For anything else — a server you run, a provider that is not listed, or a URL a provider generated for you — there are three entry points on the **Plugins** page.
 
 ## Connect your own MCP server
 
@@ -98,7 +98,7 @@ Paperclip has two catalog entries that exist to back the generic paths rather th
 | **OAuth app** | `oauth-generic` | *"Connect a provider using your own OAuth client."* You supply a client ID and client secret; dynamic registration is used when the provider supports it. |
 | **API key app** | `api-key-generic` | *"Connect an API using a key from your provider."* You supply a key, which Paperclip presents on each call. |
 
-Neither appears in the **Connectors** list. They are reached through the generic entry points above.
+Neither appears in the **Plugins** list. They are reached through the generic entry points above.
 
 ## Governance is identical
 

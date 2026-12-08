@@ -18,7 +18,7 @@ A Zep project API key does not authenticate this hosted Memory MCP endpoint.
 
 ## Connect Zep
 
-1. Open **Connectors** and select **Zep**.
+1. Open **Plugins** and select **Zep**.
 2. Read the access summary. This method uses your personal sign-in; select **Change** to narrow which agents may use it.
 3. Complete **Sign in with Zep** using the assigned work identity.
 4. Review **Permissions** and the provider's **Agent instructions**.

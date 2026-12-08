@@ -18,7 +18,7 @@ The hosted MCP connection uses browser sign-in. A developer API key is a separat
 
 ## Connect Supermemory
 
-1. Open **Connectors** and select **Supermemory**.
+1. Open **Plugins** and select **Supermemory**.
 2. Read the access summary. This method uses your personal sign-in; select **Change** to narrow which agents may use it.
 3. Complete **Sign in with Supermemory** and review the workspace, read or write access, and optional tags offered by the provider.
 4. Open **Permissions** and review the actions and **Agent instructions**.

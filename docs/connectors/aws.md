@@ -13,7 +13,7 @@ What an agent can actually do in your account is decided by AWS: the IAM role or
 
 ## Where to find it
 
-The AWS connector is available on every instance, self-hosted and Paperclip Cloud alike: open **Connectors** and select **AWS**. It used to sit behind an **AWS connector** card under **Settings → Experimental**; that card is gone, and an older saved "off" value no longer hides it.
+The AWS connector is available on every instance, self-hosted and Paperclip Cloud alike: open **Plugins** and select **AWS**. It used to sit behind an **AWS connector** card under **Settings → Experimental**; that card is gone, and an older saved "off" value no longer hides it.
 
 ## Choose a method
 
@@ -49,7 +49,7 @@ For **Access key**, you also need:
 
 AWS can only trust a connection that already exists, so this method has two parts. First Paperclip saves the connection as a draft. Then you create a role in AWS that trusts that one connection, give Paperclip its ARN, and test it. When your agent creates the role and live progress is available, it hands the ARN back for you.
 
-1. Open **Connectors** and select **AWS**.
+1. Open **Plugins** and select **AWS**.
 2. Read the access line above the main button. It says which agents can use the connection. To narrow the agents or pick another method, select **Change**.
 3. Make sure the method is **AWS role (no stored keys)**. The methods are listed under **How do you want to connect?** once you've selected **Change**.
 4. Pick the **AWS MCP endpoint region** and the **Access level**. There's no role ARN to enter yet, because the role doesn't exist until the next step. Leave **Access level** on **Read only** unless agents genuinely need to make changes. See [Choose access](#choose-access).
@@ -117,7 +117,7 @@ Reconnecting an AWS role connection opens the same step. If the connection alrea
 
 ## Connect AWS with an access key
 
-1. Open **Connectors** and select **AWS**.
+1. Open **Plugins** and select **AWS**.
 2. Read the access line above the main button. It says which agents can use the connection. To narrow the agents or pick another method, select **Change**.
 3. Under **How do you want to connect?**, choose **Access key**.
 4. Paste the **Access key ID** and the **Secret access key**.

@@ -97,6 +97,8 @@ A few things have to be true for the message to go through. If one isn't, the ag
 
 Inside a chat conversation itself, the agent just replies normally — this is for work happening in other tasks. Agent developers can find the details in the [send-to-chat API](../reference/api/agents.md#send-a-message-to-your-chat).
 
+An agent can also post straight into your chat with a different agent, for example to pass on a decision you asked it to relay. It can do this only from its own running work on a task it's doing for you, and not from a restricted task. The message shows the agent that wrote it.
+
 ## Starting fresh with /new
 
 Long conversations build up a lot of context. Send **/new** on its own — the composer offers it as **New session**, *"Start fresh context here, preserving conversation history."* — and the agent starts its next turn with a clean slate. Everything you've said, every plan, and every linked task stays visible in the conversation; a divider marks where the new session began.

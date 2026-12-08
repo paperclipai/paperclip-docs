@@ -16,7 +16,7 @@ A plugin is a self-contained package that installs into Paperclip, runs its own 
 
 ## The Plugin Manager
 
-The Plugin Manager lives under **Settings → Plugins**. It's the single place where you install, enable, disable, configure, and uninstall plugins.
+The Plugin Manager lives under **Settings → System plugins**. It's the single place where you install, enable, disable, configure, and uninstall plugins.
 
 ![Plugin list](../user-guides/screenshots/light/plugins/list.png)
 
