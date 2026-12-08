@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1023.0
+paperclip_version: v2026.1207.0
 seo_title: Miro Connector
 seo_description: Let agents read and update Miro boards. Team and board reach, what board objects are actually available, a read test, and troubleshooting.
 ---
@@ -15,7 +15,7 @@ Agents can work with your Miro boards — finding them, reading their contents, 
 
 ## Connect Miro
 
-1. Open **Connectors** and select **Miro**.
+1. Open **Plugins**, select **Miro**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Select **Continue to Miro** and complete browser sign-in, choosing the team when Miro asks.
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1023.0
+paperclip_version: v2026.1207.0
 seo_title: Todoist Connector
 seo_description: Let agents read and update Todoist tasks. Account and project reach, shared project behaviour, restricting writes, a read test, and troubleshooting.
 ---
@@ -16,7 +16,7 @@ That is all. This is one of the simplest connectors to set up.
 
 ## Connect Todoist
 
-1. Open **Connectors** and select **Todoist**.
+1. Open **Plugins**, select **Todoist**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Select **Continue to Todoist** and complete browser sign-in.
 

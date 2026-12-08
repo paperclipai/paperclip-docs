@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Plugins: Extending Paperclip
 seo_description: Add dashboard widgets, file browsers, and custom tooling. Covers the Plugin Manager, installing, self-installing plugins, enabling, and handling upgrades.
 ---
@@ -16,7 +16,7 @@ A plugin is a self-contained package that installs into Paperclip, runs its own 
 
 ## The Plugin Manager
 
-The Plugin Manager lives under **Settings → Plugins**. It's the single place where you install, enable, disable, configure, and uninstall plugins.
+The Plugin Manager lives under **Settings → System plugins**. It's the single place where you install, enable, disable, configure, and uninstall plugins.
 
 ![Plugin list](../user-guides/screenshots/light/plugins/list.png)
 
@@ -182,11 +182,11 @@ An environment plugin can also bring skills its agents need, such as instruction
 
 ### Plugins that add connectors
 
-A plugin can add its own connector types to the **Connectors** catalog. Its manifest asks for the `connectors.provide` permission. You set these connectors up the same way as a built-in one: open **Connectors**, add a connection, and choose which agents get it. Enabling the plugin only adds its connector types to the catalog. No agent gets their tools until you connect one and install it for that agent or for the whole company. See [Connectors](../connectors.md).
+A plugin can add its own connector types to the connector catalog, which opens from **Plugins** in the sidebar. Its manifest asks for the `connectors.provide` permission. You set these connectors up the same way as a built-in one: open **Plugins**, add a connection, and choose which agents get it. Enabling the plugin only adds its connector types to the catalog. No agent gets their tools until you connect one and install it for that agent or for the whole company. See [Connectors](../connectors.md).
 
-While the plugin is disabled, or in `error` or `upgrade_pending`, its connector types and connections disappear from **Connectors** and no agent can reach them. Re-enabling the plugin brings them back with their settings, credentials, and agent access as they were. Uninstalling the plugin removes its connections and the credentials they own.
+While the plugin is disabled, or in `error` or `upgrade_pending`, its connector types and connections disappear from **Plugins** and no agent can reach them. Their settings, credentials, and agent access are kept and come back when you re-enable it. Uninstalling the plugin removes its connections and the credentials they own.
 
-Older plugins that give agents tools directly now offer those tools as a connector named after the plugin. If such a plugin was already installed when your instance picked up this change, each company got one connection of it that every agent can use, so your agents still have its tools. If you install one later, connect it on the **Connectors** page and install it for the agents that need its tools.
+Older plugins that give agents tools directly now offer those tools as a connector named after the plugin. If such a plugin was already installed when your instance picked up this change, each company got a connection of it that all its agents can use. If you install one later, connect it on the **Plugins** page and install it for the agents that need its tools.
 
 ### Plugins that store your project's code
 

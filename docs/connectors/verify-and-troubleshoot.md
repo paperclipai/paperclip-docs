@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Verify and Fix a Connector
 seo_description: Confirm a new connector works using a read-only test call, read the status words in the connector list, and fix the common failure modes.
 ---
@@ -62,13 +62,15 @@ Neither **Connected** nor **Healthy** is proof that a particular agent's call wi
 
 ### Sign-in expired or was revoked
 
-*"Your authorization expired or was revoked. Reconnect to continue."*, *"Authorization expired or was revoked. Sign in again to restore access."* under **Reconnect required** on the connection page, or *"Sign in again to restore access."* on the account's row under **Connectors**, when Paperclip recorded no other reason.
+*"Your authorization expired or was revoked. Reconnect to continue."*, *"Authorization expired or was revoked. Sign in again to restore access."* under **Reconnect required** on the connection page, *"Sign in again to restore access."* on the account's row under **Plugins**, when Paperclip recorded no other reason, or *"Access to this app ended. Reconnect to continue."*
 
-Select **Reconnect** and sign in again. The connection, its agent access, and its action settings survive; only the credential is replaced. See [Reauthorize, revoke, or disconnect](reauthorize-and-disconnect.md).
+The last one appears when Paperclip tried to refresh a sign-in and the provider refused because access had ended, for example because someone removed Paperclip from their Google account. If several people or agents sign in to the connection separately, it shows **Needs attention** with that message once none of their sign-ins still works. A connection with one shared sign-in that didn't go through Paperclip Cloud goes back to unfinished setup instead: its row under **Plugins** reads *"Finish setup before agents can use this account."* and offers **Finish setup**. Either way, agents can't use its tools until someone reconnects.
+
+Select **Reconnect** and sign in again. For a connection that went back to unfinished setup, select **Finish setup** on its row under **Plugins** instead, and sign in again from there. After **Reconnect**, the connection, its agent access, and its action settings survive; Paperclip replaces the credential. See [Reauthorize, revoke, or disconnect](reauthorize-and-disconnect.md).
 
 ### The key stopped working
 
-For an API-key connection, the connection page shows **This app needs reconnecting**, with *"The key stopped working. Paste a new one to get it back online."* when Paperclip recorded no other reason. Enter the new key and select **Check & reconnect**. Paperclip checks it with the provider. If the check fails, a **Still not working** notice shows the reason. For the connections that work differently, see [Replace an API key](reauthorize-and-disconnect.md#replace-an-api-key).
+For an API-key connection, the connection page shows **This app needs reconnecting**, with *"The key stopped working. Paste a new one to get it back online."* when Paperclip recorded no other reason. Enter the new key and select **Check & reconnect**. Paperclip saves it and then checks it with the provider. If the check fails, a **That key didn't work** notice shows the error. For the connections that work differently, see [Replace an API key](reauthorize-and-disconnect.md#replace-an-api-key).
 
 ### The credential belongs to someone else
 
@@ -88,7 +90,7 @@ Checking the grant's recorded scopes can help, but read them with care: some pro
 
 *"Authorization did not complete. Finish setup in the sign-in window or try again."* usually means the sign-in was declined or failed at the provider, or the provider is waiting on an administrator. For providers whose authorization needs tenant approval, the warning on the provider page says so.
 
-When you sign in from a connection request an agent made on a task, Paperclip tells you why the sign-in failed when it can:
+When a sign-in fails, the setup screen tells you why when it can. That works whether you signed in from **Plugins** or from a connection request an agent made on a task. When the provider sends back a standard OAuth error code, Paperclip shows its own message for that code rather than the provider's error text.
 
 | Message | What to do |
 | --- | --- |
@@ -97,9 +99,15 @@ When you sign in from a connection request an agent made on a task, Paperclip te
 | *"Sign-in returned to a different Paperclip address than the one you started from. Open Paperclip at its usual address and try again."* | Open Paperclip at the address you normally use, not an alias or another port. |
 | *"The provider accepted your sign-in but didn’t give Paperclip access. Try again; if it keeps happening, check that your account or organization allows this app."* | Check that your account or organization allows the app. |
 | *"The provider didn’t grant the access Paperclip asked for. Try again and approve every requested permission."* | Approve every permission on the provider's screen. |
-| *"You signed in, but the Paperclip for GitHub app isn’t installed on any account you can use. Install it and choose at least one repository, then try again. An organization owner may need to approve the install."* | Select **Install Paperclip on GitHub** or **Manage repositories on GitHub**, then try again. See [Set up GitHub](github-setup.md#3a-managed-path--authorize-and-choose-repositories-in-github). |
+| *"The provider rejected the requested permissions. Check your OAuth app’s configured scopes and try again."* | On your own OAuth app, check the scopes it's set up with. For Slack as an agent tool, they must be **User Token Scopes**, not Bot Token Scopes. |
+| *"The provider rejected Paperclip’s callback URL. Check that the callback URL in your OAuth app matches Paperclip and try again."* | Copy the **Paperclip callback URL** from the setup screen into your OAuth app exactly. |
+| *"The provider rejected this OAuth app’s client credentials. Check your client ID and secret and try again."* | Re-copy the **Client ID** and **Client secret** from your OAuth app. |
+| *"The provider refused to authorize this OAuth app. Check your OAuth app configuration and try again."* | Check the OAuth app's configuration in the provider's console. |
+| *"The provider reported an internal error. Try again shortly."* or *"The provider is temporarily unavailable. Try again shortly."* | Wait a moment and try again. |
+| *"Slack MCP access is disabled for this app. Ask the Slack app owner to enable Model Context Protocol under Features → Agents & AI Apps, then try again."* | Do what it says. See [Slack as an agent tool](slack.md#slack-as-an-agent-tool). |
+| *"You signed in, but the Paperclip for GitHub app isn’t installed on any account you can use. Install it and choose at least one repository, then try again. An organization owner may need to approve the install."* or *"GitHub access is required. Install Paperclip and grant at least one repository, then try again."* | Select **Install Paperclip on GitHub** or **Manage repositories on GitHub** when the screen offers them, then try again. See [Set up GitHub](github-setup.md#3a-managed-path--authorize-and-choose-repositories-in-github). |
 
-Any other failed sign-in that you didn't decline still shows *"Authorization did not complete. Try again when you’re ready."*
+If you declined at the provider, the screen says *"Authorization was cancelled or declined. Your saved connection was not changed."*, or *"Authorization was cancelled. You can try again."* on a connection request. Other failed sign-ins show a message for the reason when Paperclip recognizes it, or else a general one, such as *"Authorization did not complete. Try again when you’re ready."*
 
 Provider sign-in opens in its own tab or window. If you close it early, Paperclip usually tells you the sign-in window closed, and you can try again. If your browser blocks it, Paperclip offers a sign-in link instead, usually **Open sign-in in a new tab**, sometimes with a message such as *"Paperclip couldn’t open the sign-in window. Open sign-in in a new tab to continue."* Click the link, or allow pop-ups for your Paperclip address and try again.
 
@@ -128,7 +136,13 @@ For a custom endpoint, check the API format against the harness, the model ID, a
 
 ### The managed sign-in option is missing
 
-Paperclip-managed sign-in works only when your instance is enrolled with Paperclip Cloud and Cloud advertises that connector profile. If your instance is not enrolled, setup for that connector opens a **Connect with Paperclip** step with a **Connect with Paperclip** button, which reads **Continue** while enrollment is under way. If your instance is enrolled but Cloud isn't offering that connector's sign-in, setup reads **{App} sign-in is unavailable** instead, with a **Try again** button. On either screen, the **Use your own {App} OAuth app** link stays available where the connector offers one.
+Paperclip-managed sign-in works only when your instance is enrolled with Paperclip Cloud and Cloud advertises that connector profile. If your instance is not enrolled, setup for that connector opens a **Connect with Paperclip** step with a **Connect with Paperclip** button, which reads **Continue** while enrollment is under way. Where the connector offers one, the **Use your own {App} OAuth app** link stays available in the meantime.
+
+Google is the exception. Paperclip-managed Google sign-in works only on Paperclip Cloud, so on your own Paperclip server Google connectors don't offer it, and enrolling doesn't change that. Use your own Google OAuth app instead. See [Set up your own Google OAuth app](google-setup.md).
+
+When Paperclip can't reach Paperclip Cloud, or the instance's Paperclip Cloud settings are incomplete, setup says so instead of asking you to enroll.
+
+If you open setup for a connector whose managed sign-in isn't currently offered while in either state, the screen reads **{App} sign-in is unavailable**. Its message is *"Paperclip couldn’t reach Paperclip Cloud to start {App} sign-in. Try again in a moment."* or *"{App} sign-in through Paperclip Cloud isn’t set up on this instance. Ask your instance administrator to finish the Paperclip Cloud settings."* Select **Try again** to check again, or **Use your own {App} OAuth app** where the connector offers one.
 
 ### Nothing in the list looks like the provider you want
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1023.0
+paperclip_version: v2026.1207.0
 seo_title: Hermes Gateway Adapter
 seo_description: Connect to a Hermes API server already running elsewhere — another host or a cloud VM — over HTTP or HTTPS, instead of running it locally.
 ---
@@ -145,6 +145,10 @@ A high reconnect rate usually means the SSE stream drops frequently — often a 
 **Runs complete in Hermes but Paperclip shows no results**
 
 The adapter polls `GET /v1/runs/{run_id}` as a fallback when the SSE stream is lost. If both the stream and the poll fail, verify that `apiBaseUrl` resolves correctly and that the Hermes API server is healthy. Check the Paperclip run log for the last error from the adapter.
+
+**A run fails because Hermes is rate limited or overloaded**
+
+When a Hermes run fails with a temporary provider problem, Paperclip treats it as temporary and retries it with the task's automatic retries. If Hermes says when to try again (`retry_not_before` or `retry_after`), the retry waits until then. A run that Hermes reports as stopped because the gateway shut down or restarted ends as a failed run with the error code `hermes_gateway_run_failed` and is retried the same way.
 
 **Cross-task memory bleed between issues**
 

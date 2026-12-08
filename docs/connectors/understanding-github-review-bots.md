@@ -1,12 +1,12 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Understanding GitHub PR Review Bots
 seo_description: Learn why installing a review bot, choosing when it runs, and requiring its check before merging are three independent decisions.
 ---
 
 # Understanding GitHub PR review bots
 
-> **Experimental feature:** GitHub review bots have their own experimental setting, **GitHub review bots**, which an instance administrator must turn on. It is off by default and independent of **Chat connectors**. Turning it off hides setup and management; existing bots keep running. The setup and behavior may change. Existing GitHub tool connections do not enable it automatically.
+> **Available everywhere:** GitHub review bots are a standard feature on every instance. The experimental **GitHub review bots** setting they used to need is gone, and they don't depend on **Chat connectors**. A bot is still separate from a GitHub tool connection: connecting GitHub for repository tools doesn't create one.
 
 A bot can review your PR, leave comments, and give it a 3/5 without preventing
 anyone from merging it. That can feel surprising: if the review failed, why
@@ -314,14 +314,15 @@ waits, and it starts the next turn instead of an automatic continuation of a
 review that stopped on a blocker. That way the next review is bound to the
 newest commit rather than to the one the stopped review started on.
 
-An automatic review is only allowed to review the commit it was started for. If
-the PR has moved on to a newer commit by the time the agent uses its review
-tools, the review is superseded and the tools refuse it. The refusal names both
-commits, says whether a newer automatic review for the new commit is already
-queued on the task, and tells the agent to stop: *"Stop this review: do not call
-review tools again and do not post the review as an ordinary comment."* When no
-newer review is queued, it adds that an authorized person can request a manual
-review. The refusal is final for that run, so retrying it won't help.
+An automatic review is only allowed to review the commit it was started for,
+while the PR is open. If the PR has moved on to a newer commit, or has been
+merged or closed, by the time the agent uses its review tools, the review is
+superseded and the tools refuse it. The refusal tells the agent not to call
+review tools again, not to post the review as an ordinary comment, and not to
+block the task or ask anyone to request a review. When the PR is still open and
+a newer automatic review for the new commit is already queued on the task, it
+tells the agent to leave the task open for that review; otherwise, to finish
+the task as done. The refusal is final for that run, so retrying it won't help.
 
 A complete assessment has to cover every changed file in the PR that isn't
 excluded, not only the files that changed since the last review. If the agent
@@ -344,7 +345,12 @@ get one editable comment per request.
 If the work stops before the agent posts a result, Paperclip updates the comment
 so it doesn't keep claiming the bot is still working. When the task is blocked,
 the comment reads *"Work is paused. Your request is saved. See the Paperclip
-task for details."* and the request stays open until work resumes. If GitHub is slow or briefly
+task for details."* and the request stays open until work resumes. Otherwise,
+if the agent has published a later response on the same PR or issue since your
+request, the comment links to it as the *latest response*. Without such a
+response, if the run stopped and Paperclip continues it automatically, the
+comment keeps waiting for that continuation, for up to 30 minutes after the run
+last changed. If GitHub is slow or briefly
 unavailable while the result is being published, Paperclip retries it from the
 saved assessment instead of asking the agent to review again, and it does not
 post a duplicate comment or check.

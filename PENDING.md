@@ -1,101 +1,101 @@
 # Pending — nightly sync
 
-_Regenerated from scratch each run by `/sync-docs` (nightly mode). Reflects the current cumulative manifest, not an append log._
+- **Window:** `bc98abda..24e095c1`, 131 commits, pinned at `24e095c1` (2026-12-03T09:35:02+00:00), 48h quarantine. Base release `v2026.1202.0`.
+- **Merge of `main`:** nothing to merge.
+- **Review:** round 1 (8 reviewers, 861 verdicts): 6 WRONG, 29 OVERSTATED, 1 COPIED. Round 2 (10 reviewers, 901 verdicts): 3 WRONG, 8 OVERSTATED. Round 3 (2 reviewers, 19 verdicts): 4 OVERSTATED. Round 4 (2 reviewers, 4 verdicts): 1 OVERSTATED, cut. 862 of 862 statements confirmed by two reviewers; 1 finding settled from the code; 1 claim cut in review, 2 cut at the author claims check.
+- **Drift:** 1 (`source: snapshot`). `PAPERCLIP_POSTHOG_COUNTRY_HEADER` is in no non-test source file at the pin; its row and the consent-banner prose around it were removed from `reference/deploy/environment-variables.md`.
 
-- **Window (cumulative):** base release tag `v2026.1117.0` (`c0f13289`, cut off master; merge-base with master `09e24dd1`) → parent master `fe0c4aa9` (@ 2026-11-20T10:34Z). 24h quarantine applied (cutoff 2026-11-20T11:00Z). Master HEAD at run time was `1b1861c2`.
-- **Increment:** `70a43513..fe0c4aa9`, 32 first-parent commits, 290 files (203 non-test), diffed in the local bare clone.
-- **Already on nightly:** drafts for `d69631b0..70a43513` (through #204), re-anchored on the `v2026.1117.0` release by `eacf02e`.
-- **Merge of `main` into `nightly`:** nothing to merge (`main` has no commits that `nightly` lacks).
-- **Upcoming stable:** `ce8006de` (#22372) adds stable notes for `v2026.1123.0` (from the `2026.1120.0-beta.0` soak). It isn't tagged yet, so this is still a nightly run; the next run after the tag is release mode.
-- **Authoring:** three cluster agents (connectors, Areas & Responsibilities, tasks and GitHub), plus the plugin SDK restart path by hand. All reads at the pin only (`/tmp/pc-fe0c4aa9`, a worktree detached at `fe0c4aa9`).
-- **Verification:** `verify-edit` at the pin: 0 unverified records on added lines (the 10 `adapter-config` records on `paperclip-runner.md` are the known fragments on old lines). Exhaustive review: round 1 (three fresh reviewers, ~300 claims, every added line) fixed 12 defects; round 2 (one fresh reviewer on the responsibility and routine pages, where round 1 found 8 of the 12, ~110 claims) fixed 4 more (bar sentences restored by Undo, the routine 403 wording, agent revision restores limited to revisions that assign the agent itself). Round 3 (three fresh reviewers on reshuffled pages, ~305 claims) fixed 8 more (routine-offer 404s carry no `code`, agent create retries return `200`, Archived only in Coordinator or combined Tasks views, agents can file under proposed or active responsibilities in any run, `onBehalfOfUserId` only when acting for the person). Round 4 (two fresh reviewers, every page, ~270 claims) fixed 4 more (`/unfile` vs link delete, routine undo lives in the routine's own history, a held task's `done` refused when review would send it to review, no archive in **Needs attention**), plus the warm-checkpoint condition on the SDK restart path. Nothing was run against a live instance.
-- **Drift:** `check-drift` against `fe0c4aa9` reports 0 (`source: snapshot`, no warnings).
-- **Auto-merge tier:** empty. No new environment variables, CLI commands or adapters in the increment.
-- **New pages:** none.
+## Applied this run (`bc98abda..24e095c1`)
+- **Headless board CLI and the `pc` binary** (#23330, #23415): new `reference/cli/board.md` covering `pc`/`paperclipai` board commands: `up`, channels (`post`, `reply`, `read`, `label`, channel admin and members), tasks (`list`, `create`, `claim`, `run`, `renew`, `release`, `complete`, `fail`, `block`, `unblock`, `assign`, `handoff`, `cancel`, `reopen`, `deps`), interactions (`ask`, `confirm`, `approve`, `reject`), `schemas`, events (`schedule`, `schedules`, `tail`, `wait`); `agent connect` / `agent login` in `cli/agent.md`; `cli/access.md` and `cli/overview.md` updated; `administration/cli-auth.md` points to the headless agent profiles.
+- **Headless board API** (#23330, #23415): new `reference/api/headless-board.md` (identity and companies, channels and posts, task queues and leases, workflows and dependencies, schemas, events, schedules, interactions, scopes); `api/authentication.md` covers agent-key challenges, restricted board API keys and key expiry; `api/overview.md` links it.
+- **Structured coordination on tasks** (#23410, #23329, #23382): `api/issues.md` documents structured fields (`kvLabels`, `channelPath`, `schemaBlocks`, `resultSchemaRef`) and the headless list form; `cli/issue.md` documents the new `issue` flags; `guides/day-to-day/issues.md` describes the **Channel**, **Key-values**, **Lease**, **Result schema** and **Originating** property rows and schema cards.
+- **Run startup stage** (#22953, #22956, #22970): `experimental/task-chat.md` names the startup step shown instead of *Thinking*; `reference/plugins/sdk.md` covers an environment plugin reporting its task's startup stage.
+- **Coordinator workspace** (#23578, #23564, #23321): **Plugins** pinned by default, Coordinator Tasks pagination, Inbox opens on **Assigned to you** (`experimental/coordinator-workspace.md`).
+- **Background GitHub authorization** (#23421): hidden until a project points at a private GitHub repository (`guides/projects-workflow/projects.md`).
+- **Shared dedicated GitHub accounts** (#23431): **Share this account with other agents** and the **Used by** row (`connectors/separate-accounts.md`, `connectors/share-access.md`, `api/tool-gateway.md`).
+- **Analytics consent banner removed** (#23333): `administration/settings.md` and `hosted-beta.md` no longer describe the banner or the **Product analytics** switch.
+- **Plugin SDK** (#22827, #23425, #23392, #23535): supported adapters per environment driver, `loginDriverPreference`, agentless harness sign-in, `defaultMaxConcurrentRuns` on hire (`reference/plugins/sdk.md`).
+- **Adapters** (#17766, #17136, #14150, #17266, #23168, #23397, #22843, #23339, #23340): Claude Code fails a run whose prompt a `UserPromptSubmit` hook blocked; OpenClaw Gateway transcripts show thinking and tool steps and keep whitespace between deltas; Hermes ignores a non-numeric cost; Antigravity on `agy acp` 1.5.19 with credential write-back; Runner host credential file (`adapters/claude-code.md`, `openclaw-gateway.md`, `hermes.md`, `paperclip-runner.md`, `cli/runtime.md`).
+- **SDK environment variables** (#23330): `PAPERCLIP_API_KEY`, `PAPERCLIP_CONTEXT` and the other client variables in `reference/deploy/environment-variables.md`.
+- **Corrections outside the window:** `connectors/share-access.md`: a dedicated identity's row reads *Dedicated to one agent* until connected, then *Used only by* / *Used by* (`ui/src/pages/apps/app-detail/IdentitiesSection.tsx:214-230`). `connectors.md`: "then one button" → "at most one button" (`ui/src/pages/apps/Browse.tsx:1719-1739`, carried question). `administration/settings.md`, `experimental/connections-apps.md`, `experimental/overview.md`: turning **Chat connectors** off also refuses Speko voice connections (`server/src/services/voice/voice-inbound-service.ts:51`, carried question). `experimental/coordinator-workspace.md`: **Clear filters** keeps you in **Archived** too (`ui/src/pages/CoordinatorTasks.tsx:265`). `reference/plugins/sdk.md`: `auth-file` credentials for Codex, Grok and Antigravity and `onLoginPtyReadCredential` returning `{ kind: "auth-file", content }` (`packages/plugins/sdk/src/protocol.ts:1168-1179`). `adapters/paperclip-runner.md`: "Configure an agent" steps 1–2 rewritten from the form (carried rewrite), Antigravity paste box labels and **Submit** (`ui/src/components/AdapterLoginChrome.tsx:885-908`), and the recovery card's next action for Antigravity sessions saved by an earlier release (carried question). `cli/runtime.md`: Antigravity setup verifies `agy` 1.5.19 and supports macOS x64.
+- **Audit corrections (audit of #222):** 5 findings: 5 corrected, 0 cut, 0 already settled, 0 not applied.
+  - `connectors/google-calendar.md`, `google-docs.md`, `google-sheets.md`, `google-slides.md`: "If a connection that uses Paperclip's own Google app stops working, select **Reconnect**" now starts "On Paperclip Cloud," (`server/src/services/google-sign-in-availability.ts:3-5`, `server/src/services/tool-access/oauth/authorization-start.ts:379`).
+  - `connectors/verify-and-troubleshoot.md`: "The connection, its agent access, and its action settings survive" now starts "After **Reconnect**," (a connection back in setup is finalized with recommended defaults, `server/src/services/tool-access/oauth/direct-callback.ts:110,686-694`).
 
-## Applied this run (`70a43513..fe0c4aa9`)
+## Applied in earlier runs (unreleased)
+- `629281b1..bc98abda` (#222): onboarding subscription sign-in card on **Connect a model**; Google connector reconnect wording; **Finish setup** for connections back in unfinished setup; Google Chat/People/Workspace Search unavailable-sign-in step.
+- `9c1fd246..629281b1` (#220): Responsibilities routine filter and avatars, routine description annotations API, audit corrections for #217 and #219.
+- `635ed5a3..9c1fd246` (#219): superseded GitHub reviews finish, GitHub request comments link the latest response, Speko outbound messages and transcripts; audit corrections for #210-#212.
+- `85ad16b4..635ed5a3` (#217): Copilot and Antigravity Harness choices, Antigravity out of preview, Plugins marketplace and connection page tabs.
+- `10cd186a..85ad16b4` (#216): agent Retry grant, Updated filter, Needs you filters, agent-to-agent chats, Runner blocker hand-off, review bots and AWS out of Experimental, GitHub sign-in failure requests, Slack user OAuth, Google access ends, secret name guardrails, artifact comment reactions, Daytona 20 GiB disk, Hermes gateway recovery.
+- `28aa32e7..10cd186a` (#215): `agent clear-error`, blank `taskKey` rejected, one answer per question up to 64, document update returns the body, plugin SDK resume result, grouped usage-limit cards and Waiting/History views, per-account usage holds, routine `X-Hub-Signature-256`, Coordinator project pins, agent version restore keeps icon and appearance.
+- `cb4129a9..28aa32e7` (#212): API key check reasons, sign-in end messages, harness-incompatible AI accounts, typed auth failures, onboarding without browser sign-in, Cloud-only Google sign-in, managed sign-in when Cloud is unreachable, cancelled first sign-in, live AWS setup progress, gateway session identity, readable connector actions, plan review card, Cloud sidebar Slack button, storage `503`.
+- `7671e0cf..cb4129a9` (#211): Runner public URL, CA bundle and remote Codex variables, `DATABASE_APPLICATION_NAME` scope.
+- `1b1861c2..7671e0cf` (#210): personal Areas & Responsibilities dashboards, activity `agentId` validation, no failure notice when an agent hands its blocker to a person, native OpenCode on Apple Silicon Macs over SSH.
+- `fe0c4aa9..1b1861c2` (#209): Cloud harness choices, task notifications say what changed, plugin Runner credentials, Access Profiles summary route, managed sign-in rate limit.
+- `70a43513..fe0c4aa9` (#205): guided AWS role setup, GitHub Copilot connector, agents working on responsibilities, personal task archiving, recovery-held Blocked tasks, GitHub merge checks with the run's identity, plugin SDK restart of released tasks.
 
-- **AWS role setup is guided** (#22233): the role method can now be finished in the app. **Connect** saves a draft, you hand the generated prompt to your own agent (or follow **Or do it by hand** with the per-connection CloudFormation template or IAM steps), paste back the role ARN, then **Test connection**. New `GET /tool-connections/{id}/aws-setup` route and `saveDraft` for credential-minting methods (`connectors/aws.md`, `api/tool-gateway.md`).
-- **GitHub Copilot is its own connector** (#22238): a separate **GitHub Copilot** card, the GitHub card keeps repository and MCP access only, saved Copilot accounts move to the new card, old setup links redirect (`connectors/github-copilot.md`, `github.md`, `github-setup.md`, `connectors.md`, `adapters/overview.md`, `adapters/paperclip-runner.md`).
-- **Agents work on your responsibilities** (#22253, #22261, #22274, #22275, migration `0499`), experimental `enableResponsibilities`: three read tools and eight change tools for the person a run works for, Undo from the dashboard versions (with its limits), a confirmation card before a permanent delete, `list_routines` / `update_routine` in plain terms, skills filed under a responsibility and `update_skill_details`; new `/file` and `/unfile` routes, `skillId` links, `areaTitle`, `moveResponsibilitiesTo`, the `responsibilities_disabled` code, and routine list filters and agent rules (`experimental/responsibilities.md`, `api/responsibilities.md`, `api/routines.md`, `projects-workflow/routines.md`, `reference/skills.md`).
-- **Tasks:** personal **Archive** / **Undo** on Unread and task rows and a new **Archived** view, `inboxArchive` and `isArchivedForMe` (#22358); agents can't move a recovery-held task out of Blocked (409) (#22245); recovery waits on a pending question, no per-task toast for provider-limit holds, the one-hour fallback no longer called a known reset (#22363) (`day-to-day/issues.md`, `coordinator-workspace.md`, `api/issues.md`, `org/agents.md`).
-- **GitHub:** merge checks for PR deliverables use the run's own GitHub identity, including a managed connection (#22357); a superseded automatic review ends with a clear stop (#22218) (`connect-agent-to-github.md`, `debug-stuck-heartbeat.md`, `understanding-github-review-bots.md`).
-- **Plugin SDK:** with `resumeIdentityVersion: 1`, a restart also relaunches a released task as the claiming run (#22343) (`plugins/sdk.md`).
+## Cut in review
+- **Release v2026.1207.0 review (2026-12-08), checked at the tag `89c6e38a`:**
+  - `connectors.md`: "Paperclip's screens call each connector a plugin; these guides keep the name connector." — the plugin page still labels each one a connector (`ui/src/pages/apps/Browse.tsx:1243`). Same cut on `connectors/first-connector.md`.
+  - `connectors.md`: the **GitHub** row of the catalog table (still wrong in round 4: the review bot is filed under Developer tools, `packages/shared/src/app-definitions`), and `reference/deploy/environment-variables.md`: the `PAPERCLIP_CONTEXT` row (reviewers disagreed on the fallback, `packages/shared/src/sdk/env.ts:191-285`).
+  - `connectors/1password.md`, `daytona.md`, `unikraft.md`: "The card says **Add key**." — only the tooltip of the tile's **+** (`ui/src/pages/apps/PluginMarketplace.tsx`).
+  - `connectors/slack.md`: "Slack is available, but it is not yet fully functional. Follow-up fixes are planned." — no code states it.
+  - `connectors/custom-mcp-servers.md`: "They are reached through the generic entry points above." (`ui/src/pages/apps/generic-mcp-connect.ts`).
+  - `connectors/composio.md`: "and starts a check on first load" (`ui/src/pages/apps/app-detail/ConnectedAggregatorApps.tsx`).
+  - `connectors/google-workspace.md`: "It's the last thing you see in Paperclip before Google's consent screen." and **Reconnect** in the toggle-off row (`ui/src/pages/apps/app-detail/AdvancedPanel.tsx`).
+  - `connectors/google-slides.md`, `google-workspace-search.md`: ", which keeps running unchanged" (`server/src/services/tool-access/oauth/grant-refresh.ts`, `authorization-start.ts:379`).
+  - `connectors/google-sheets.md`: "The Sheets scope alone is enough … by spreadsheet ID." — Google's behaviour, not in the code.
+  - `connectors/openai.md`: the **An agent computer** row and "No agent computer is available for sign-in." (`server/src/services/login-environment.ts`).
+  - `experimental/task-chat.md`: pasted model IDs and provider access (`ui/src/adapters/codex-local/config-fields.tsx`); `hosted-beta.md`: local connections not carrying over (no code path).
+  - `reference/plugins/sdk.md`: "This is the recommended way for a new plugin to give agents tools."
+  - `how-to/debug-stuck-heartbeat.md`: the **Task could not continue** reason sentence (`server/src/services/recovery/service.ts:6121-6136`); `reference/adapters/hermes-gateway.md`: the list of statuses treated as temporary (`packages/adapters/hermes/src/gateway/server/terminal-failure.ts:123-152`).
+- `reference/api/headless-board.md`: "| Board user | Unless you're an instance admin or the local trusted board, you need access to the company and an active membership. A `viewer` membership can only read: any write returns `403` with `Viewer access is read-only`. |" — traced to `server/src/services/headless-common.ts:364-376`; instance admins still need company access on the identity routes (`server/src/services/headless-identity.ts:319,524`). Still OVERSTATED in round 4.
+- `reference/skills.md`: "`paperclip-lite` — coordinate on channels, queues, and tasks through the `pc` CLI, for external coding agents." — traced only to `skills/paperclip-lite/SKILL.md`, which is the parent's own documentation, not code.
+- `reference/skills.md`: "**Structured task fields.** The `paperclip` skill now tells agents that tasks and comments can carry `kvLabels`, `channelPath`, `schemaBlocks`, and `resultSchemaRef` …" — traced only to `skills/paperclip/SKILL.md`.
 
-## Applied in earlier runs (still on nightly, unreleased unless they shipped in `v2026.1117.0`)
-
-- `ca34aca7..70a43513` (#204): Areas & Responsibilities dashboard, onboarding starts in chat, redesigned routine page, sidebar Recents and pins, AWS connector, Google managed sign-in scopes, plugin connectors, assistant connections graduate, merged PR deliverables, usage-limit countdown, Fable 5.2 / GPT-6.2, Cloud analytics.
-
-- `27866014..ca34aca7` (#202): link status loading, DB session names, chat webhook allowlist, person-tier task trees, Coordinator Inbox badge, subtask fold arrow.
-
-- `68f641ba..27866014` (#201): sidebar subtasks, issue summaries API, saved files permanently lost, GitHub review task completion, made-up-host links, first-turn messages, dedicated DB connections kept, instance settings cache, cloud owners' `isInstanceAdmin`, OpenCode control tokens.
-
-- `ff971149..68f641ba` (#189): DB connection cap, prepared-statement recovery, server metrics, work-signal debug logging, `retriedBy`, plugin SDK launch digests, Runner loop guard, Tailscale connector, MCP machine sign-in and app questions, queued and waiting work, Retry and continuations, automatic-work pause.
-
-- `f3000544..ff971149` (#188): Secrets redesign, MCP Apps and Circleback, connected-app skills, gateway token actions, protected environment variables, agents don't share local trust, assigned-work report, Claude Code on ACP version check, systemd variables, debug guide section 25.
-
-- `bc453342..f3000544` (#187): inbox routing and decision owners, chat time zone, Sentry user auth token, Slack at-mention, sign-in computer picked automatically, agent page and org chart refresh, authenticated webhook triggers for agents, unpriced usage, plugin SDK `onWorkspacePrepare`, debug guide section 24, project environment reconcile.
-- `37808f2a..bc453342` (#184): gateway token reveal, project environments (now reconciled, see below), pull request previews, task chat, plugin SDK, warm sandboxes, debug guide, privacy, Cases, fewer subtasks.
-- `3963d385..37808f2a` (#181, #182): agent interaction permissions, agent grants, roster filters, sign-in computers, Retry says why, failure causes, model rejections, workspace storage waits, Codex/OpenCode legacy runner and plugin environments.
-- `2aac7d29..3963d385` (#180): confirm a held resource's server stopped, stalled children and blockers wake the parent, lost-wake backstop, CEO hiring denial, board-only budgets and denials, environment delete, GitHub default owner, skills `update-diff`.
-- `d2efe339..2aac7d29` (#178): subtask workspaces, budget admission, Runner lifecycle Automatic, task chat steering and Compact now, messages saved through holds, run recovery, Codex image generation, personal AI account defaults, Slack DM threads, API reference updates.
-
-- `56517dda..d2efe339` (#175): Coordinator and Agent Chat standard, Inbox, task chat rows, task usage and context, agent task depth, Runner control removed from setup, onboarding, Google Workspace toggle, plugin environments, debug guide sections 15 to 21, budget hold vs hard stop.
-- `84aa989b..56517dda` (#171): Artifacts V1 by default, manager picker, managed plugin config, project storage, failed and waiting runs, file drops.
-- `7b8aa60b..84aa989b` (#170): Cursor Cloud on Runner, `agents:read`, Coordinator task views, provider failure notices, connector reviews, Slack setup recovery.
-- `8ea24021..7b8aa60b` (#169): Monitoring status, task sort URLs, Sentry run-failure repairs, AI account identity, Slack, Connection Review badge, Coordinator **New task**, Runner OOM protection.
-- `1d348bbe..8ea24021` (#168): Refine-v2 agent page, YAML-only reporting line and heartbeat, instructions bundle `requireExistingEntry`.
-- `322fa6b6..1d348bbe` (#167): remote task workspaces, durable agent files, readiness probe.
-- `8035f8b2..322fa6b6` (#166): Kimi Code on Runner, send-to-chat, task document galleries, run logs in S3.
-- `8ac5a128..8035f8b2` (#164): Antigravity preview, compact agent YAML, plugin GitHub broker, skill package storage.
-- `cff331f6..8ac5a128` (#162): Coordinator workspace, agent YAML editor, boxd sandbox provider, durable writes, upgrade readiness.
-- `1fbbef45..cff331f6` (#161): delegated connection management, project Git authorization, plugin task panels, Codex retirements, Grok Runner upgrade.
-- `b7dc594b..1fbbef45` (#159): database pool settings and prepared statements, native evidence retention, subtree resume.
-- `5e26b733..b7dc594b` (#158): agent project access, task-directory retention, Slack question and review cards, Runner upgrade on unverified computers, UUID filter `422`s, plugin operational read scoping.
-- `043f2514..5e26b733` (#157): restore points and shared project clones, Unikraft, 1Password, Vercel, Supabase deploy, Artifacts V1, agent bulk edit, onboarding gateway, plugin SDK.
-- `8b873e01..043f2514` (#155) and earlier: Braintrust, Ditto, Runner defaults for OpenCode and Pi, Cases workflows, plugin WebSockets, scoped budgets, GitHub Copilot qualified, Cases same-task handoffs, and more.
-
-Everything after the `v2026.1106.0` tag is master-only, so release review must keep it off `main` until the matching stable release. Phase 5.7 handles that.
-
-Everything after the `v2026.1117.0` tag is master-only, so release review must keep it off `main` until the matching stable release. Phase 5.7 handles that.
-
-## ↻ Reconcile
-
-- No disappeared entries and no revert commits in the increment.
+## Deferred
+- **Connect account dialog** (#23361, #23474, #23480, #23551, #23576, #23598, #23600, #23602, #23435, #23530, #23350): provider chooser, credential chips, agent profile access chips, Restart sign-in. `fd8ad7d5` (#23836, after the pin) removes the environment selector from AI connection setup, and #23846 reworks the connection setup flow again. Check `ui/src/components/ai-connections/*` and `AdapterLoginChrome.tsx` next run.
+- **Onboarding and Cloud starter trial** (#23401, #23334, #23326, #23563, #23552, #23556, #23555, #23315, #23312, #23383, #23379, #23440, #23308, #23574, #23403, #23427, #23559, #23571; carried: #22966 trial-exhausted modal, the sign-in card after `bc98abda`): `OnboardingWizard.tsx`, `ai-connections` and the cloud-trial services keep changing after the pin (#23836, #23387, #23633, #23616). Check `your-first-company.md` → "Connecting a model in the wizard" next run.
+- **Remote workspace failures** (#23582, #23586): `7e025ae6` (#23655, after the pin) starts a new remote workspace when the task's saved one is retired, reworking the same paths in `server/src/services/remote-workspaces.ts`.
+- **Google access ending and retention** from earlier windows (#22836, #22842, #22669): carried, not taken up this run.
 
 ## Not documented this run
+- **Customer-success `runs.search`** (#22985): no page covers the customer-success routes.
+- **Telemetry and analytics plumbing** (#23558, #23574, #23389, #23403, #23328, #22820 replay opt-in has no user control on any page).
+- **Runner internals**: harness state directory (#22841, only Runner-internal options read it), OpenCode OOM evidence and model-traffic counters (#23372, #23391, #23428: run failure diagnostics no screen renders), no npm inside `opencode serve` (#23512), bounded cooperative abort (#23399), Antigravity runtime identity (#23536), plugin task prepare timeout (#23396), continued-session restarts (#23434, #22512).
+- **Recovery and heartbeat fixes** (#23475, #23446, #22103, #23362, #23449, #23355, #23390, #23292, #18216): internal scheduling and recovery behaviour.
+- **Workspace and server fixes** (#20658 task workspace routes accept identifiers, no API page covers them; #23358, #23347, #23293, #23491, #23568, #23448, #23426, #23532, #23353, #23349, #23357, #23346): internals or a level of detail no page carries.
+- **UI polish** (#23538 mobile scrolling, #23299 startup step labels timing, #23332 routine project links, #23544 Refresh models, see Open questions).
+- **Tests, CI, refactors, parent docs and release notes** (#23360, #23356, #23437, #23432, #23289, #23424, #23423, #23413, #23400, #23108, #23041, #23288, #23371, #23363, #23191, #23142, #23094, #23027, #22391, #22299, #23560, #23572, #23570, #23550, #23433, #23384, #23380).
 
-- **Telemetry `adapter_type`** (#22324): Runner agents now report their underlying harness; the docs don't list telemetry dimensions.
-- **Agent-facing error text:** closest-name hints for a mistyped assigned tool (#22327), a stable code for a failed Git context probe (#22093).
-- **Archive shortcuts** (#22358): the `e` / `u` keys in Tasks; no page lists inbox archive shortcuts.
-- **Internals:** plugin bundle description refresh (#22295), loop-limit continuation scheduling (#22312), Cloud run-evidence migration (#22337), tool-audit deadlock retry (#22329), runtime catalog scoping and cost measurement (#22356, #22347), OpenCode first-turn launch files (#22367), UI abort handling (#22090, #22380), late workspace hold settlement (#22387), wake-queue admission (#22289, #22290, #22292, #22332), plus CI, lockfile, release-notes and parent doc updates.
-- **After the pin:** everything after 2026-11-20T11:00Z.
+## Open questions
+- **Headless fields on the ordinary issue routes.** `POST /api/issues/{id}/comments` and `PATCH /api/issues/{id}` accept headless body fields (labels, blocks, schema, `after`, `internal`, `idempotencyKey`, `for`, `resultSchema`) and the `X-Paperclip-Actor-Profile` header through interceptors in `server/src/routes/headless-channels-schemas.ts`; their trigger conditions weren't traced, so `api/issues.md` doesn't describe them. (2026-12-05)
+- **Upstream MCP / OAuth failure codes** (#23295): `packages/shared/src/upstream-failure-codes.ts` lists them and `ui/src/features/connections/oauthFailureMessages.ts` maps them to copy, but which routes return each code, and which setup screens render the copy, weren't traced (the setup flow is shared with the deferred Connect account work). (2026-12-05)
+- **Refresh models for Claude Code on Cloud** (#23544): the button hides for static Claude catalogs; the visibility condition in `ui/src/components/AgentConfigForm.tsx` has several parts and no page describes the button yet. (2026-12-05)
+- **`paperclipai/sdk` package export** (`cli/package.json` exports `./sdk`): not documented anywhere; decide where SDK usage belongs before writing it. (2026-12-05)
+- needs decision: **Assistant connections page location.** The feature graduated, but the page still lives at `experimental/assistant-connections.md`. Moving it needs a page move and a redirect: decide whether to move it out of Experimental. (2026-11-20)
+- needs decision: **Docs section name "Connectors" vs the product's "Plugins".** The sidebar item, page title and breadcrumbs read **Plugins** at the pin (`ui/src/components/Sidebar.tsx:279`); the docs keep "Connectors" as the section name and describe the UI label. Decide whether to rename the docs section. (2026-11-29)
 
-## Open questions from this run
+## Follow-ups
+- rewrite: `connectors.md`: the **GitHub** row of the catalog table was cut in release review round 4; write it fresh (GitHub, GitHub Copilot and **GitHub Code Review Bot** are separate entries; the bot is under Developer tools). (2026-12-08)
+- rewrite: `connectors/openai.md`: the **An agent computer** sign-in row was cut; signing in from an agent's **Connection** field uses that agent's computer, the automatic pick only applies otherwise (`ui/src/components/ai-connections/AiConnectionCredentialStep.tsx:133`). (2026-12-08)
+- rewrite: `reference/deploy/environment-variables.md`: the `PAPERCLIP_CONTEXT` row was cut; trace `packages/shared/src/sdk/env.ts` and `client.ts:152-162` for the fallback and the repo-local context file. (2026-12-08)
+- `connectors/reauthorize-and-disconnect.md`: Google Workspace connections get a notice instead of the **Also delete data read through this connection** checkbox, and AgentMail connections have no Delete data row. (2026-12-08)
+- `connectors/verify-and-troubleshoot.md:145`: the enrolled-instance case of "{App} sign-in is unavailable" (`ui/src/features/connections/ConnectionSetupFlow.tsx:2831`) is no longer mentioned. (2026-12-08)
+- `connectors/recognized-providers.md`: the "Gated by the provider" table has no Vercel row though `self-serve-mcp-research.json:52` lists Vercel's own MCP server as blocked. (2026-12-08)
+- `experimental/coordinator-workspace.md:152`: the filter buttons read **By agents** / **By projects** when nothing is filtered (`ui/src/pages/CoordinatorNeedsYou.tsx:475-479`). (2026-12-08)
+- `experimental/responsibilities.md:37`: rename and archive for an area are only in the full layout (`?view=full`). (2026-12-08)
+- `guides/org/skills.md:172`: the Skill sources menus are ⋮, not ⋯. (2026-12-08)
+- `connectors/access-model.md:131`: the three answers are named after toast titles; the buttons read **Allow once**, **Always allow** and **Decline**. (2026-12-08)
+- `connectors/google-workspace.md:127`: the removal table has no row for the "Google didn't confirm…" retrying message. (2026-12-08)
+- rewrite: `connectors/verify-and-troubleshoot.md`: "You cancelled a sign-in partway" was cut in review after a finding in every round; which Cancel removes a first-sign-in draft depends on the setup screen (removed only from `ConnectionSetupFlow`'s waiting screens and only for a tracked draft, `ui/src/features/connections/ConnectionSetupFlow.tsx:848-871`; kept from Advanced setup, `ui/src/pages/tools/PasteConfigTab.tsx:289`, and from gateway setups, `ui/src/features/connections/remote-mcp/RemoteMcpProductionSetup.tsx:306`). Write it fresh from the code. (2026-11-30)
+- `api/routines.md` Description Annotations: the optional `issueCommentId` field and the re-anchoring of open threads when the description changes (`routine.document_annotation_remapped`) aren't covered. (2026-12-01)
+- rewrite: `api/headless-board.md` → "Who can call these routes": the **Board user** row was cut in review round 4. Board users other than instance admins and the local trusted board need company access and an active membership (`server/src/services/headless-common.ts:364-376`), but instance admins still need company access on `agents/connect` and `agent-identity-policy` (`server/src/services/headless-identity.ts:319,524`), and company-path routes answer `403` while single-task routes answer `404`. Write the row fresh from the code. (2026-12-05)
+- `adapters/paperclip-runner.md:158` step 2: the first sentence doesn't name Cursor Cloud, whose Runner agents also hide the Runner's own **Harness** list. (2026-12-05)
+- `cli/runtime.md`: `paperclipai runtime setup antigravity-cli` (`cli/src/commands/runtime.ts:95-133`) isn't described beyond its mention; how it is enabled wasn't traced. (2026-12-05)
+- `hosted-beta.md:88`: says recordings hide documents; at the pin task descriptions and document bodies show in replays when the company holds no Google or Slack data and `replayWorkContentEnabled` is on (`ui/src/lib/analytics/privacy.ts:31-44`, `ui/src/lib/analytics/replay-work-content.tsx:231-232`). (2026-12-05)
 
-- **AWS access-key error message.** `mcp-credentials.ts` has *"AWS did not accept this connection's access key…"* (from the original AWS commit), but `connectors/aws.md` says a bad access key "doesn't get a message of its own". Which AWS step raises it wasn't confirmed; sentence left unchanged.
-- **`/file` and `/unfile` route descriptions** in the server's own API metadata list only `project | task | routine`, while the validator also accepts `skill`. The docs follow the validator.
-- **`reopen` on a blocked task.** `api/issues.md` says a `reopen` comment only has an effect on `done` or `cancelled` issues; the new hold check treats `reopen` / `resume` on a blocked task as a move to `todo`. The older line may be stale.
-- **Coordinator My work intro** says every view has inbox triage features; the new **Archived** view is a plain task list.
-- **Assistant connections page location.** The feature graduated, but the page still lives at `experimental/assistant-connections.md` under Experimental. Moving it needs a page move and a redirect; left for a human decision.
-- **Agents still told about old routine buttons.** The parent's agent guidance (`server/src/routes/openapi.ts` ~5610) still says **Generate new key** / **Edit webhook**, which the redesigned page no longer has; `routines.md` warns readers about it.
-- **Codex on remote Runner:** `codex-local/src/index.ts:129` falls back to `gpt-6.1-sol` / `gpt-6-astra` remotely because the Runner's pinned Codex CLI predates `0.169.1`. Not stated on the Codex page.
-- **`sync:check` screenshot gate fails** on six `connectors/paperclip-peer-*` screenshots (added with the release) that have no target in `scripts/screenshots/routes.mjs`. Pre-existing; the docs build and all `docs:test` gates pass.
-
-## Follow-ups (pre-existing, not from this window)
-
-- `deploy/environment-variables.md` has no rows for the remote Runner variables (`PAPERCLIP_RUNNER_PUBLIC_URL`, `PAPERCLIP_RUNNER_CA_BUNDLE_PATH`, `PAPERCLIP_RUNNER_REMOTE_*`).
-- `deploy/environment-variables.md:28`: "`paperclip` otherwise" is loose; the private pools use their own names (explained on the database page).
-- `tool-gateway.md` mint table: `ownerNote` is optional with no minimum. (`allowedActions` now lists all six actions, fixed this run.)
-- `api/agents.md` permission row for `environments:manage` says environment reads need instance admin; the read routes also accept company membership.
-- `check-drift` doesn't compare embedded `skill-source` blocks with the catalog. Worth adding a class.
-- `sync:check` route drift still searches the stale `last_seen_parent_sha`, so it flagged three new attention/approval routes as missing even though they exist at the pin.
-- `changelog.md` still says **Require at-mention** for an earlier release entry. That's historical, so it was left as is.
-- `rotate-provider-api-key.md:145` points at agent-settings labels for fixing an agent's env row; not re-checked against the current agent form.
-- `connect-aws-secrets-vault.md:96` quotes the UI's own stale "…via Update value." string (`Secrets.tsx:381`); accurate as a quote, but the button is now **Replace value**.
-- `guides/org/skills.md` says connected-app skills show on the Installed and Discover tabs; the non-streamlined Skills page names its tabs All/Installed/Catalog/Bundled.
-- `tailscale.md` keeps "Use an absolute path" for the two Tailscale variables as advice; the code doesn't enforce it.
-- `issues.md`: **Retry saved task** is really "Retry saved task: <title>"; **Stop** sends an **In Progress** task to **Todo** only if it's still assigned to that agent with no other live run; the place-in-line text appears for at most 8 full agents per read.
-- `github-review-bot-setup.md`: an instance admin who isn't a member of the company can't save a sponsor either; not stated.
-- `paperclip-runner.md`: says a looping task always continues in a fresh session; if the continuation wake can't be queued, the refusal just reaches the model and is logged (#21734). Edge case, not stated.
-- `circleback.md`: "The card restarts when it switches" to full screen is inferred from the frame remounting.
+## Tooling
+- `scripts/verify-static-routes.mjs:321` asserts an exact sitemap URL count, so every new page fails `docs-test:static-routes` (`sitemap URL count should be 317 after the cleanup, found 319`). This run bumped it to 319 for `reference/cli/board.md` and `reference/api/headless-board.md`; derive the expected count from `site/content.json` instead.
+- gap: `check-drift` doesn't compare embedded `skill-source` blocks with the catalog. Worth adding a class.

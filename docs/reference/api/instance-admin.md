@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Instance Admin API
 seo_description: Instance-scoped endpoints that fit nowhere else: general and experimental settings, on-demand database backups, and the LLM reflection endpoint.
 ---
@@ -140,7 +140,7 @@ Instance-admin only.
 GET /api/instance/server-metrics
 ```
 
-Check how hard one server process is working. Each server process keeps its own numbers, so you see only the one your request reached. The figures cover a rolling window of roughly a minute, whose exact length is `windowMs`: `statementsPerSecond` for database load, `processCpu` and `mainThreadCpu` for CPU, `eventLoopUtilization` and `eventLoopDelayP99Ms` for the event loop, `agentApiPreHandlerP99Ms` for how long agent API requests wait before their handler runs, and `runEventLatenessP99Ms` for how late run events arrive. It also reports `leaseRenewalsMissed`, counted since the process started, and `dedicatedConnections`, the current use of the server's [dedicated database connections](../deploy/database.md#connection-pool-settings). It also names the process (`processId`, `buildRevision`, `uptimeSec`) and when it was sampled (`sampledAt`). Responses are never cached.
+Check how hard one server process is working. Each server process keeps its own numbers, so you see only the one your request reached. The figures cover a rolling window of roughly a minute, whose exact length is `windowMs`: `statementsPerSecond` for database load, `processCpu` and `mainThreadCpu` for CPU, `eventLoopUtilization` and `eventLoopDelayP99Ms` for the event loop, `agentApiPreHandlerP99Ms` for how long agent API requests wait before their handler runs, and `runEventLatenessP99Ms` for how late run events arrive. It also reports `leaseRenewalsMissed`, counted since the process started, and `dedicatedConnections`, the use of the server's [dedicated database connections](../deploy/database.md#connection-pool-settings). It also names the process (`processId`, `buildRevision`, `uptimeSec`) and when it was sampled (`sampledAt`). Responses are never cached.
 
 The endpoint is off by default and returns `404` until you set [`PAPERCLIP_SERVER_METRICS=true`](../deploy/environment-variables.md#load-metrics-and-work-signal-logging) and restart. Agents and board users who aren't instance admins get `403`.
 

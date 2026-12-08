@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Coordinator Workspace
 seo_description: The standard Paperclip workspace, built around Chat, Tasks, and Inbox, so a conversation leads straight to assigned tasks and the decisions they raise.
 ---
@@ -49,7 +49,7 @@ Want to hand off work right away? A **New task** button sits at the top, above *
 
 Looking for something? Click the search icon beside the organization menu, at the very top of the sidebar. It opens the same quick search as ⌘K (Ctrl+K), covering tasks, agents, and projects.
 
-Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas & Responsibilities dashboard** experiment is on), **Projects**, **Routines**, **Artifacts**, **Agents**, **Skills**, **Connectors**, **Audit**, and **Settings**, plus **Cases** when that experiment is on. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. To take one back off, hover it and click its unpin icon.
+Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas & Responsibilities dashboard** experiment is on), **Projects**, **Routines**, **Artifacts**, **Agents**, **Skills**, **Plugins**, **Audit**, and **Settings**, plus **Cases** when that experiment is on. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. To take one back off, hover it and click its unpin icon.
 
 You can pin agents too, from the chat [contact list](agent-chat.md#opening-a-chat) or the **Agents** list. A pinned agent opens straight into your chat with it. Pages and agents share one list, in the order you pinned them, and you can drag a row by its grip to reorder it (or use the keyboard on the grip). Pins are saved in this browser, for your account, and a pinned agent only shows while its company is selected.
 
@@ -61,7 +61,9 @@ Each task, subtask included, has its own row. A task with something new for you 
 
 To keep something from Recents close at hand, pin it. Hover a task, chat, or project row (or move to it with the keyboard) and click its pin button; the button also shows on the row for the page you're on. Pinned items join your pinned links above **More**, in the same draggable order as pinned pages and agents, and stay there even after they drop out of Recents.
 
-A project link, in Recents or pinned, opens the project's **Tasks** tab. Click the arrow at the right of the project's row to see up to 12 of its most recently updated tasks without leaving the page, each with its status and unread marker.
+A project, in Recents or pinned, shows as a folder. Click it to open the folder and see up to 12 of the project's most recently updated tasks without leaving the page, each with its status and unread marker. Click it again to close it. To open the project itself, go through **More → Projects**.
+
+You can pin a project from the **Projects** page too: click the pin button on its row. Click it again to unpin.
 
 On a phone, the bottom bar carries **Chat**, **Tasks**, **Inbox**, and **New task**.
 
@@ -100,13 +102,14 @@ Documents an agent writes or links don't take over the thread. They show up as c
 
 **Tasks** is one place for your own work and the company's. The view menu at the start of the toolbar switches between two groups of views.
 
-**My work** — the same personal triage views described in [The Inbox](../guides/day-to-day/issues.md#the-inbox), with their bold unread titles, keyboard shortcuts, grouping, and saved columns:
+**My work** — your personal views. All but **Archived** are the same triage views described in [The Inbox](../guides/day-to-day/issues.md#the-inbox), with their bold unread titles, keyboard shortcuts, grouping, and saved columns. **Archived** uses the same task list as the organization views instead:
 
 - **Mine** — tasks assigned to you or waiting on you. Archive and undo work here, including swipe-to-archive on a phone.
-- **Unread** — tasks you touched with new activity.
+- **Unread** — tasks you touched with new activity. You can archive and undo here too.
 - **Blocked** — blocked tasks, grouped by blocker. See [Blocked Inbox](../guides/day-to-day/blocked-inbox.md).
 - **Recent** — everything you touched lately.
 - **Everything** — tasks, approvals, failed runs, and join requests.
+- **Archived** — tasks you archived for yourself. Click **Restore from archive** on a row to bring one back.
 
 **Organization** — the company's task list:
 
@@ -122,9 +125,11 @@ A link can choose the view for you. A link that names a view opens that view, an
 
 In the organization views you can search, filter, and switch between list and board. The list shows the most recently updated tasks first until you choose another sort, and no column header is highlighted until you do. Status, assignee, and label filters and your sort are kept in the page address, so you can reload or share a filtered list. In **All tasks**, a matching subtask also shows its parent tasks for context once they're loaded. **Needs attention** lists only the tasks with a decision waiting.
 
+Outside **Needs attention**, task rows in the list have an archive button too. It archives the task for you only: the task leaves your Mine and Unread views but stays in **All tasks** and its status views. A **Task archived** notice offers **Undo**, and **Archived** lists the tasks you currently have archived. See [Archive](../guides/day-to-day/issues.md#archive).
+
 The **Assignee** column shows each agent's avatar or person's profile picture beside the name, and unassigned rows have none. Your columns and their order are remembered per person and company.
 
-Every organization view except **Needs attention** loads in pages, so use **Load more tasks** to pull in more. If a search or filter matches nothing, you'll see *"No tasks match this view"*. **Clear filters** then takes you to **All tasks**, except in **Needs attention**, where it clears the filters and keeps you there.
+Every organization view except **Needs attention** loads in pages, so use **Load more tasks** to pull in more. If a search or filter matches nothing, you'll see *"No tasks match this view"*. **Clear filters** then takes you to **All tasks**, except in **Needs attention** and **Archived**, where it clears the filters and keeps you there.
 
 ## Inbox
 
@@ -136,23 +141,42 @@ Most items can be resolved right on the card. A task stuck in review with no one
 
 If an agent asks for confirmation more than once on a task, even about different things, you only see the newest ask. Once you answer it, or it expires, the older ones stay hidden, so a card you already approved in chat doesn't come back here. If the newest ask is cancelled or fails instead, the earlier one returns, because nothing was settled. Quality-review confirmations are listed separately.
 
+Three buttons under the toolbar switch what Inbox shows:
+
+- **Needs you** (where you start) — open requests that are waiting on you.
+- **Waiting** — cards you snoozed, and tasks Paperclip will retry on its own after a provider usage limit. Its button shows a count when there's something in it. If **Needs you** is empty in the **Assigned to you** view but something is waiting, you'll see *"You're caught up."* with how many items are waiting.
+- **History** — your [decision history](#decision-history), plus a table of recent failed runs.
+
 Use the toolbar above the queue to narrow it down:
 
 - **Search** your cards.
 - Filter by agent (**All agents**) or project (**All projects**).
-- Choose whose cards you see. **Assigned to you** is the default. **No owner yet** shows cards nobody has claimed; after a week without an owner they move to **Company alerts**, which also shows company-wide problems. If you can act in the company, you also get **All assignees** and each person by name.
+- Choose whose cards you see (not in **Waiting**). **Assigned to you** shows your own cards, **No owner yet** shows cards nobody has claimed; after a week without an owner they move to **Company alerts**, which also shows company-wide problems. If you can act in the company, you also get **All assignees** and each person by name. Inbox opens on **Assigned to you** until you pick something else.
 - Group the cards **By type** (the default, which splits them into **Decisions** and **Problems**), **By task**, **By agent**, or **By project**, or pick **No grouping**.
 - The **View** menu opens **Archived**, the cards you hid for yourself, and **Decision history**.
 
-An ownerless request has a **Claim** button, and a card's **Close…** menu (**⋯**) offers whichever of transferring, withdrawing, archiving, or snoozing that card supports. See [Claim, hand off, or withdraw a card](../guides/day-to-day/decisions.md#claim-hand-off-or-withdraw-a-card). On a desktop, when a card points at a document, you can open it beside the queue in a side panel tab.
+Inbox remembers your assignee, agent, project, and grouping choices in this browser, for each company, and opens with them next time. A link that names a view you can open still opens that view. Filters you set in **Waiting** reset when you leave it.
 
-Once you answer a card, a short receipt replaces it for a moment before it drops off the queue. When someone else handles a card that was meant for you, a note about it shows under **Updates**. When your **Assigned to you** queue is empty, with no updates or stale cards, you'll see *"You're caught up."*
+An ownerless request that an agent posted in a task's thread has a **Claim** button, and a card's **Close…** menu (**⋯**) offers whichever of transferring, withdrawing, archiving, or snoozing that card supports. See [Claim, hand off, or withdraw a card](../guides/day-to-day/decisions.md#claim-hand-off-or-withdraw-a-card). On a desktop, when a card points at a document, you can open it beside the queue in a side panel tab.
+
+Once you answer a card, a short receipt replaces it for a moment before it drops off the queue. When someone else handles a card that was meant for you, a note about it shows under **Updates** in **History** while your assignee filter is **Assigned to you**. When your **Assigned to you** queue is empty, with no stale cards, you'll see *"You're caught up."*
+
+### Usage-limit cards
+
+When an agent's provider account hits its usage limit, the repeated attempts don't each get their own card. Paperclip groups them, and the card is labelled **Provider usage limit**:
+
+- Runs on the same account that share a reported reset become one card, such as *"3 tasks paused by the provider usage limit"*. It shows the provider's reset time when one was reported, and when retries are scheduled. Click **View 3 tasks** to see each task, its agent, its retry status, and a **Run log** link.
+- Otherwise each task gets one card for its chain of attempts, with its retry status (**Retry scheduled**, **Retry requested**, or **Needs retry**), the number of attempts, and the provider's reset time or *"Reset time unknown"*. When two or more tasks in the same group of the queue have one of these, they're folded under *"N tasks hit usage limits"*. Click it to expand.
+
+While Paperclip still has a retry coming, the card sits in **Waiting**. Once nobody will retry it automatically, it moves to **Needs you** (a grouped card's title changes to say how many tasks need a retry, such as *"2 tasks need a retry after the usage limit"*). Open the task to retry it; when exactly one task on the card needs a retry, **Open task to retry** takes you there. A usage-limit card clears on its own once its task recovers: a later run for it is running or succeeds, or the task is done or cancelled. Archiving or snoozing the card hides the whole group.
 
 ### Decision history
 
-Choose **Decision history** from the **View** menu to see closed requests, agent decisions, and approvals. It replaces the queue in the main pane, and **Needs You** takes you back. By default it shows **Handled by me or for me**; pick **Everyone** to include other people's decisions too. You can search it, filter by outcome (**Approved**, **Answered**, **Changes requested**, **Decided**, **Withdrawn**, **Expired**, **Closed with task**, **Cancelled**, or **Handled for me**), agent, or project, group it, and sort it. Each entry links back to its task or approval. Scroll down and click **Load more decisions** to go further back.
+Click **History**, or choose **Decision history** from the **View** menu, to see closed requests, agent decisions, and approvals. It replaces the queue in the main pane, and **Needs you** takes you back. By default it shows **Handled by me or for me**; pick **Everyone** to include other people's decisions too. You can search it, filter by outcome (**Approved**, **Answered**, **Changes requested**, **Decided**, **Withdrawn**, **Expired**, **Closed with task**, **Cancelled**, or **Handled for me**), agent, or project, group it, and sort it. Each entry links back to its task or approval. Scroll down and click **Load more decisions** to go further back.
 
 History only includes records you're allowed to read. The [Attention API](../reference/api/attention.md#read-decision-history) serves the same list.
+
+Below it, **Recent run history** lists failed runs on tasks you can see, newest first: the task, its ID, what happened afterwards (such as **Task completed** or **Work resumed**) with the reason (**Provider usage limit** or **Failed run**), the agent's run log, and when it was recorded. Click **Show older runs** to go further back. The [Attention API](../reference/api/attention.md#read-recent-failed-runs) serves this list too.
 
 ## Caveats
 

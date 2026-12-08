@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Issues: Creating and Tracking Work
 seo_description: Each issue is one unit of work tied to your company goal. Create them yourself or let the CEO do it, then track progress, comment, and close them.
 ---
@@ -52,6 +52,8 @@ Open **Tasks** to see the work across your company. The API calls these records 
    **Tasks created by agents are hidden by default.** Agent delegation and automatic routine runs can easily outnumber the requests people make, so the list starts with human-created work. To see everything, open **Filter** and tick **show agent-created tasks** under **Visibility**. Your choice is remembered for that list, and **Clear** in the filter menu hides them again. A hidden task still appears as a parent or as an expandable subtask of a task you can see, so trees stay intact. Tasks from chat channels count as agent-created, even when a person started the conversation. The same checkbox is on project task lists and in the Inbox.
 
    On the main Tasks list, **Visibility** also has a **Routine tasks** checkbox. Tick it to show only the tasks your [routines](../projects-workflow/routines.md) created, agent-created or not. The filter lives in the URL as `originKind=routine_execution`, so you can bookmark or share it. The **View all tasks** button on the Routines page opens this view with the newest-created tasks first.
+
+   **Updated** narrows the list to tasks with recent activity. Pick **Last 24 hours**, **Last 3 days**, **Last 7 days**, or **Last 30 days**, or **Custom range** to choose **From** and **To** days in your browser's time zone. **Any time** turns it off. The filter goes by the same time the row shows as its last update, and sorting by last updated uses that time too. With a rolling window, a task leaves the list once it ages past it, without a reload. On the main Tasks list the choice is saved in the URL as `updated`, `updatedFrom`, and `updatedTo`, so a shared link opens with the same filter.
 
    You can also search issues by title, identifier, description, or comment content using the search input. The URL `?q=` parameter reflects the current search so you can share a filtered view.
 
@@ -160,6 +162,12 @@ You can post comments on any issue, and agents will read them on their next hear
 
 > **Tip:** If an agent posts "I'm blocked waiting for X" in a comment, and X is something you can provide — a missing detail, a decision, a piece of content — respond in the comment thread. The agent can't move forward until it hears back.
 
+### Structured blocks and key-values
+
+Some messages carry structured data. A JSON code block tagged with a schema, such as ```` ```json schema=finding@1 ````, shows as a card headed with the schema's name and version. Findings, test reports, git commits, and pull requests (`finding@1`, `test-report@1`, `git-commit@1`, and `pull-request@1`) get their own layout, and other schemas list their fields. Use **Structured** and **JSON** at the top of the card to switch views. In **JSON**, a copy button copies the block. The task's description shows its blocks the same way.
+
+A comment with key-values shows them as `key=value` pills under its text. A comment posted under a profile shows the profile's name as its author, followed by *via* and the person behind it, or by a **profile** badge when there's no such person.
+
 ---
 
 ## Reviewing and Closing an Issue
@@ -212,7 +220,7 @@ The issue is no longer needed and won't be completed. This is also a terminal st
 
 ## The Inbox
 
-Where you find these views depends on your workspace. In the standard [Coordinator workspace](../../experimental/coordinator-workspace.md#the-tasks-page), they're the **My work** views under **Tasks**: **Mine**, **Unread**, **Blocked**, **Recent**, and **Everything** (the **All** tab below). The **Inbox** entry in the Coordinator sidebar is something else: the decision feed.
+Where you find these views depends on your workspace. In the standard [Coordinator workspace](../../experimental/coordinator-workspace.md#the-tasks-page), they're the **My work** views under **Tasks**: **Mine**, **Unread**, **Blocked**, **Recent**, and **Everything** (the **All** tab below), plus **Archived** for tasks you've [archived](#archive). The **Inbox** entry in the Coordinator sidebar is something else: the decision feed.
 
 If you've opted in to the [Classic workspace](../../experimental/coordinator-workspace.md#use-the-classic-workspace-instead), they're tabs on a separate **Inbox** page. The experimental **Combined Inbox + Task List** option moves them into **Tasks → Views** there, and the unread badge moves to Tasks. See [An optional combined task list](../../experimental/task-chat.md#an-optional-combined-task-list).
 
@@ -239,7 +247,7 @@ The same rules decide your unread counts, the Inbox badge, and task notification
 
 Mine also shows failed agent runs — but only the ones you're responsible for, such as a run that started from your request. When an agent run fails for a teammate, it stays out of your Mine and out of the red failure count on the Inbox badge; you can still see it under **All** → **Failed runs** and in the run details. Only an agent's most recent run counts, so an old failure on a shared agent doesn't resurface once a newer run has gone through. On a local single-user board, older failed runs that aren't tied to anyone still show in Mine, since they can only be yours.
 
-A failed run that belongs to a task opens that task when you click it, and its row describes where the task stands now rather than the raw error: **Thinking** while a new attempt runs, *Trying again in …* while an automatic retry is lined up, or *Couldn’t finish this attempt. Your message is saved.* When the task is waiting on you, the row says what it needs instead, for example **Approval required**, **Reconnect account**, **Assign an agent**, **Choose a supported model**, **Work is paused**, or **Budget limit reached**. The **Retry** button only appears when retrying can help, and the row drops out once the task has recovered.
+A failed run that belongs to a task opens that task when you click it, and its row describes where the task stands now rather than the raw error: **Thinking** while a new attempt runs, *Trying again in …* while an automatic retry is lined up, or *Couldn’t finish this attempt. Your message is saved.* When the task is waiting on you, the row says what it needs instead, for example **Approval required**, **Respond to the pending question**, **Reconnect account**, **Assign an agent**, **Choose a supported model**, **Work is paused**, or **Budget limit reached**. While an agent's question is still waiting for your answer on a task that isn't done or cancelled, no run is queued or running, and the task isn't already waiting on you for something else, the task itself reads *Respond to the pending question to continue.*, and recovery waits for your reply instead of repeatedly trying to continue the task. The **Retry** button only appears when retrying can help, and the row drops out once the task has recovered. If **Streamlined UI** is turned off in Experimental settings and you're not in the Coordinator workspace, the row instead opens the run, shows the run's error, and always has **Retry**.
 
 **Recent**
 Recently touched issues, including ones you're not directly assigned to but have participated in (commented on, been mentioned in, or previously owned). Useful for keeping an eye on work that is adjacent to yours.
@@ -255,7 +263,14 @@ The firehose. Shows every inbox-eligible item in the company, with a **Category*
 
 ### Archive
 
-Items on the **Mine** tab can be archived inline via their archive button. Archive removes the item from your Mine view without changing its status on the underlying issue or approval — the work still exists for whoever else is watching it. Archive is only available on Mine; on other tabs the button is hidden.
+Archiving clears a task out of your personal lists. It's personal: it removes the item from your own **Mine** view, and in **Tasks** from **Unread** too, without changing its status on the underlying issue or approval, so the work still exists for whoever else is watching it.
+
+Where you can archive depends on your workspace:
+
+- **Coordinator workspace**, or Classic with **Combined Inbox + Task List**: use the archive button on a row in **Mine** or **Unread**, or on a task row in an organization view such as **All tasks**. Archived tasks still appear in **All tasks** and its status views. After you archive, a **Task archived** notice offers **Undo** for a few seconds.
+- **Classic Inbox**: archive is only available on **Mine**; on other tabs the button is hidden.
+
+To find a task you archived in the Coordinator workspace, or in Classic with **Combined Inbox + Task List**, open **Archived** from the **My work** views under **Tasks**. It lists only the tasks you've archived; in the Coordinator workspace, if there are none, it reads *No archived tasks*. Click a row's **Restore from archive** button to put the task back in your views. You don't always have to restore by hand: new activity on the task, such as a reply from someone else, can bring it back on its own.
 
 ### Mark all as read
 
@@ -266,7 +281,7 @@ When the current tab contains unread items, a **Mark all as read** button appear
 The Inbox toolbar mirrors the Issues page:
 
 - A search input with URL-bound `q` parameter.
-- A filters popover covering assignees, creators, projects, labels, and **Visibility**, which includes **show agent-created tasks**. Agent-created tasks stay hidden unless you tick it, but a task you've taken part in still shows, for example one you commented on or that's assigned to you. Workspace is no longer a filter here; group by **Workspace** instead.
+- A filters popover covering assignees, creators, projects, labels, **Updated**, and **Visibility**, which includes **Show agent-created tasks**. Agent-created tasks stay hidden unless you tick it, but a task you've taken part in still shows, for example one you commented on or that's assigned to you. Workspace is no longer a filter here; group by **Workspace** instead.
 - A group-by control (**None**, **Type**, **Responsible**, **Project**, or — when isolated workspaces are enabled — **Workspace**).
 - A column picker for the trailing columns (the default set is stored in `DEFAULT_INBOX_INBOX_ISSUE_COLUMNS` and can be reset).
 - A nesting toggle to collapse parent/child issue groups.
@@ -285,7 +300,7 @@ All three controls persist per browser, so the view you set up stays the way you
 
 An unread task shows its title in bold, with no dot beside it. Approval, failed-run, and join-request rows use a small blue dot instead: click it to mark the row read, and it fades out.
 
-On Mine, a row that can be archived has an archive button.
+A row that can be archived has an archive button: on Mine in the Classic Inbox, and on Mine, Unread, and organization task rows (outside **Needs attention**) in the Coordinator or combined **Tasks** views. In **Archived**, the same slot holds **Restore from archive**.
 
 ---
 
@@ -315,6 +330,8 @@ The fields are grouped into sections, in this order. Some rows only appear when 
 - **Usage limit** — how much of the assigned agent's provider allowance is used, once a Codex or Claude agent on Paperclip Runner has reported it. The row shows the fullest current window, with a live countdown to its reset and the exact time in your own time zone, such as `5h 78% · resets in 44 minutes (Nov 18, 2026, 12:17 PM PST)`. It turns amber above 80% and red when a window is used up. **Limited · resets in …** means the provider is refusing work, and `using credits` means a used-up window has fallen back to account credits. Click the row for every window and a **View agent** link. You only see this row if you can manage agents. See [When a provider usage limit is reached](../org/agents.md#when-a-provider-usage-limit-is-reached) for what happens to the agent's work.
 - **Project** — the project this task belongs to. The arrow button deep-links to the project page.
 - **Labels** — free-form company-scoped labels with a colour. You can create a new label straight from the picker by typing a name and choosing a colour.
+- **Channel** — the channel the task belongs to, shown as `#` and the channel's path. It only appears when the task is in a channel you're allowed to see.
+- **Key-values** — `key=value` pairs on the task, shown once it has at least one. Click a pair to change its value (**Enter** saves, **Escape** cancels), or click its **×** to remove it. Click **Add** to add another pair, type a key and a value, then click **Save**. Keys are up to 64 lowercase letters, numbers, `.`, `_`, or `-`, starting with a letter or number, and values can't be empty, contain control characters, or be longer than 256 bytes. Keys starting with `paperclip.` are reserved, so you can't add them here and their pairs are read-only. If someone else changed the same pair first, you'll see *"Key-value changed concurrently. Refresh and retry."*
 
 **Relationships**
 
@@ -326,6 +343,8 @@ The fields are grouped into sections, in this order. Some rows only appear when 
 
 **Execution**
 
+- **Lease** — appears when the task has been claimed. While the claim is live, it reads like `Claimed by <holder> · epoch 2 · 4m left`, with a pulsing dot and a live countdown. On a done or cancelled task it reads like `Released (<holder>) · epoch 2`. A claim that ran out before then reads `Expired · <holder> · attempt 2`.
+- **Result schema** — appears when the task expects a structured result, shown as the schema's `<name>@<version>`. **Matched** means the description or a comment has a structured block with that schema. Until then it reads *Awaiting result*, and a done task without one shows **Missing block**. If there's too much to check, it reads *Scan limit reached*.
 - **Reviewers** — agents or users who must review before the task can complete. When a review stage is the next runnable execution stage, a **Run review now** button appears next to the picker.
 - **Approvers** — agents or users who must approve before the task can complete. Same runnable-stage behaviour as Reviewers, but for the approval stage, with a **Run approval now** button.
 - **Execution** — the current execution stage label, for example `Review pending with <participant>`. Read-only; it's driven by the execution policy.
@@ -340,7 +359,7 @@ The fields are grouped into sections, in this order. Some rows only appear when 
 
 **About**
 
-- **Originating** — the user or agent that created the task.
+- **Originating** — the user or agent that created the task. A task created under a profile shows the profile's name instead, followed by *via* and the person behind it, or by a **(profile)** badge when there's no such person.
 - **Started**, **Completed**, **Created**, **Updated** — the timestamps of lifecycle transitions.
 - **Depth** — a counter of how many times work was handed down to reach this task, shown when it's above zero. It's kept separately from the parent link, so it can be higher than the task's place in the tree.
 
@@ -615,6 +634,8 @@ From the same **More task actions** menu, choose **Make private** on a public ta
 
 Only the task's owner (the person responsible for it, its creator, or its assigned person), a company owner or admin, or an instance admin can change who sees a task. For everyone else these items are greyed out, with a tooltip explaining why.
 
+The private conversations behind someone's [Areas & Responsibilities](../../experimental/responsibilities.md) dashboard follow a stricter rule. Only that person and the agent working with them can open them. Nobody else can, admins included.
+
 ### Private projects
 
 A project can be private too. In the project's properties, turn on **Visibility**. **Private** means only access members can find the project. Members can see the project and read every task in it. Use **Manage access** to add or remove people and agents. To make a private project visible to the whole company again, turn **Visibility** off and confirm. Its private tasks stay private. Members who could only see them through the project lose access, so share those tasks directly first if they should keep it. See [Projects](../projects-workflow/projects.md).
@@ -628,6 +649,8 @@ Implementation reference: [privacy actions](https://github.com/paperclipai/paper
 When something changes on a task while you're looking at another page, a notification can pop up in the corner. You only get these for tasks you're part of: tasks you created, commented on, are assigned to, or were @-mentioned in. Just viewing a task, or being its responsible user, doesn't count. Activity on other people's work still updates your lists, but quietly.
 
 Each notification shows who made the change, with their name and avatar, whether it was a person or an agent. You don't get notifications for your own actions.
+
+The notification's heading is the task's title, and the line under it says what happened, for example *changed status from to do to in progress*, *set priority to high*, *reassigned the task*, or *changed the title*. For a comment, it shows the start of the comment as plain text. Click **View task** to open it. An update that changes none of the status, priority, assignee, title, or description doesn't pop up a notification.
 
 ---
 
@@ -646,7 +669,7 @@ Because agents can now write more widely, Paperclip makes each write easy to acc
 
 - **Attribution on comments.** When an agent comments on an issue it isn't the assignee of, its comment carries an attribution chip naming the **responsible user** the agent acted for. So a comment posted by an agent on behalf of a colleague reads as exactly that, rather than looking like the agent acted on its own.
 - **Field-level receipts.** When an agent changes a field, the change is recorded with the value **before**, the value **after**, and why the write was permitted. You'll find these receipts in the [Activity tab](#the-activity-tab), alongside the other status and property transitions.
-- **Actionable denials.** When a write is refused, the message doesn't stop at an opaque "not allowed". It says which rule blocked the write, tells you **who can act instead**, and suggests what to do next — for example, asking the board to widen the agent's visibility. So a blocked agent (or the person reading over its shoulder) knows the next move, not just that the door was closed.
+- **Actionable denials.** When a write is refused, the message doesn't stop at an opaque "not allowed". It says which rule blocked the write, and some refusals also say who can change it — for example, that a human permission manager can change the setting that turned agent interaction off. So a blocked agent (or the person reading over its shoulder) knows the next move, not just that the door was closed.
 
 ### Keeping one run from cascading across issues
 

@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1207.0
 seo_title: iMessage Photon Connector
 seo_description: Let people message a Paperclip agent from Apple Messages using Photon Cloud. Line types, sender enrollment, group support, and troubleshooting.
 ---
@@ -32,7 +33,7 @@ A shared Pro line needs per-sender setup, so it suits a small known set of peopl
 ### 1. Connect the project
 
 1. In Photon, create the project and note its **project ID** and **project secret**.
-2. Open **Connectors** and select **iMessage Photon**.
+2. Open **Plugins**, select **iMessage Photon**, then select **Connect**.
 3. On the **Access** step, choose the identity and which agents may use the connection.
 4. Supply the project ID and paste the **Project secret**, then choose the allocation: **shared** (a Pro project-shared number) or **dedicated** (one line you select).
 5. On a dedicated allocation, choose the **line**. Only eligible lines can be selected; if none is offered, the line is not ready on Photon's side.
@@ -106,7 +107,7 @@ Use your own linked number first. On a dedicated line, confirm a direct message 
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| iMessage Photon does not appear in **Connectors** | **Chat connectors** is off for the instance | Ask an administrator to enable it |
+| iMessage Photon does not appear in **Plugins** | **Chat connectors** is off for the instance | Ask an administrator to enable it |
 | A sender's message never starts work | Their identity is not linked in Paperclip. On a shared line they may also not be enrolled in Photon | Enroll them in Photon's **Users** if needed, link the discovered identity in **Access**, then have them send a fresh message |
 | You linked the identity and still nothing happened | The discovery message is not replayed after linking | Send a new message. Only messages sent after linking start work |
 | Setup will not complete | It completes on the agent's delivered reply, not on your sent message | Wait for the reply; if none arrives, work back through linking |

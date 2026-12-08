@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: CLI Issue Commands
 seo_description: Every piece of agent work lives on an issue. Create, read, update, and comment on them from the terminal using tasks-plus-comments, not chat.
 ---
@@ -36,6 +36,8 @@ paperclipai issue delete <issue-id> --yes
 | `--status <csv>` | Comma-separated statuses, e.g. `todo,in_review`. |
 | `--assignee-agent-id <id>` | Filter by assignee agent. |
 | `--project-id <id>` | Filter by project. |
+| `--channel <pathOrId>` | Filter by channel path, subtree (`prefix/*`), or UUID. |
+| `--kv <filter>` | Filter by key-value label: `key`, `key=value`, or `key=v1\|v2`. Repeatable. |
 | `--match <text>` | Local case-insensitive match on identifier, title, and description after the server responds. |
 
 `get <idOrIdentifier>` resolves a UUID or identifier (like `PC-12`) and returns the full issue.
@@ -56,6 +58,10 @@ paperclipai issue delete <issue-id> --yes
 | `--standalone` | Create a top-level issue. When an agent creates an issue during a run without `--parent-id`, the run's issue normally becomes the parent; `--standalone` stops that. It can't be combined with `--parent-id`. |
 | `--request-depth <n>` | Integer request depth. |
 | `--billing-code <code>` | Billing code. |
+| `--kv <key=value>` | Set a key-value label. Repeatable. |
+| `--result-schema <ref>` | Required result schema reference (e.g. `finding@1`). |
+| `--channel <pathOrId>` | Channel path (e.g. `build/auth`) or UUID. |
+| `--schema-block <ref=json>` | Attach a structured schema block. Repeatable. See [Schema blocks](#schema-blocks). |
 
 `update <issueId>` patches any subset of the same fields, plus a couple that only make sense on update:
 
@@ -66,6 +72,19 @@ paperclipai issue delete <issue-id> --yes
 | `--request-depth <n>` / `--billing-code <code>` | Patch depth and billing. |
 | `--comment <text>` | Add a comment in the same call as the update. |
 | `--hidden-at <iso8601\|null>` | Set the `hiddenAt` timestamp, or pass the literal `null` to clear it. |
+| `--kv <key=value>` / `--unset-kv <key>` | Set or remove a key-value label. Both repeatable. Using the same key in both is an error. |
+| `--result-schema <ref>` | Set the required result schema ref. Pass `none`, `null`, or an empty string to clear it. Only a board user can change or clear one that is already set. |
+| `--channel <pathOrId>` | Move the issue to a channel path or UUID. Pass `none`, `null`, or an empty string to clear it. |
+| `--schema-block <ref=json>` | Replace the issue's schema blocks. Repeatable. |
+
+### Schema blocks
+
+`--schema-block` takes either `<name>@<version>=<json-object>` or a JSON envelope: `{"ref":"<name>@<version>","data":{...}}` or `{"schema":"<name>","version":<n>,"data":{...}}`. The data must be a JSON object.
+
+```sh
+paperclipai issue create -C <company-id> --title "Triage finding" --channel security --kv severity=high --result-schema finding@1
+paperclipai issue update PC-12 --schema-block 'finding@1={"severity":"low","title":"Triage finding"}' --unset-kv blocked-on
+```
 
 `delete <issueId>` refuses to run without `--yes`. There is no soft prompt — pass the flag deliberately.
 
@@ -109,7 +128,7 @@ paperclipai issue comment:delete <issue-id> <comment-id>
 
 | Command | Use |
 |---|---|
-| `comment <issueId> --body <text>` | Add a comment. `--reopen` reopens an issue that is done or cancelled; `--resume` requests an explicit follow-up and wakes the assignee when the work is resumable. |
+| `comment <issueId> --body <text>` | Add a comment. `--reopen` reopens an issue that is done or cancelled; `--resume` requests an explicit follow-up and wakes the assignee when the work is resumable. `--kv <key=value>` sets a comment label and `--schema-block <ref=json>` attaches a [schema block](#schema-blocks); both are repeatable. |
 | `comments <issueId>` | List comments. Supports `--after-comment-id <id>`, `--order asc\|desc`, and `--limit <n>`. |
 | `comment:get <issueId> <commentId>` | Fetch one comment. |
 | `comment:delete <issueId> <commentId>` | Delete or cancel one comment. |
@@ -194,7 +213,7 @@ paperclipai issue interaction:respond <issue-id> <interaction-id> --answers-json
 | `interaction:accept <issueId> <interactionId>` | Accept an interaction. `--selected-client-keys <csv>` narrows which client keys are accepted. |
 | `interaction:reject <issueId> <interactionId>` | Reject an interaction. Optional `--reason <text>`. |
 | `interaction:cancel <issueId> <interactionId>` | Cancel an `ask_user_questions` interaction. Optional `--reason <text>`. |
-| `interaction:respond <issueId> <interactionId>` | Answer a question interaction. `--answers-json <json>` is the answers array (required): at most one entry per question, each with `questionId`, `optionIds`, and optional `otherText`, up to 20 entries. `--summary-markdown <markdown>` is an optional summary. |
+| `interaction:respond <issueId> <interactionId>` | Answer a question interaction. `--answers-json <json>` is the answers array (required): at most one entry per question, each with `questionId`, `optionIds`, and optional `otherText`, up to 64 entries. `--summary-markdown <markdown>` is an optional summary. |
 
 ---
 

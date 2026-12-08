@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1207.0
 seo_title: Custom AI Endpoints and Bedrock
 seo_description: Connect a Responses, Messages, Chat Completions, local, or Bedrock endpoint. Match its API format to the agent harness and select a model explicitly.
 ---
@@ -27,7 +27,7 @@ Paperclip Runner uses the same compatibility rules for its Codex, OpenCode, and 
 
 ## Connect a gateway or local endpoint
 
-1. Open **Connectors** and select **Responses API**, **Messages API**, **Chat Completions API**, or **Local endpoint**.
+1. Open **Plugins**, select **Responses API**, **Messages API**, **Chat Completions API**, or **Local endpoint**, then select **Connect**.
 2. Enter **Provider URL**, using the base URL expected by that provider.
 3. Review **API format** and **Authentication**.
 4. Enter the credential when authentication is required.

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Google People Connector
 seo_description: Let agents look up contacts and Workspace directory profiles. Read-only, no writes in any group. Account requirements, a lookup test, and troubleshooting.
 ---
@@ -8,7 +8,7 @@ seo_description: Let agents look up contacts and Workspace directory profiles. R
 
 > **Warning:** **Google verification pending.** Paperclip has not yet completed Google app verification. You may see an unverified-app warning during authorization. If Google offers an **Advanced** option to continue to Paperclip, you can choose to proceed after reviewing the requested access. This option is not available for every account; Workspace administrator restrictions and other Google access requirements still apply. Contact [support@paperclip.ing](mailto:support@paperclip.ing) if you cannot connect.
 
-> **Note:** This connector is no longer listed on the **Connectors** page for new setup; it appears there only when you have a saved connection to it, which keeps running unchanged. [Google Workspace](google-workspace.md), the built-in connector for new Google accounts ([off by default](google-workspace.md#turn-on-the-built-in-connector)), does not include contacts or directory lookups. An agent that needs this service can still ask you for it with a connection card on its task.
+> **Note:** This connector is no longer listed on the **Plugins** page for new setup; it appears there only when you have a saved connection to it, which keeps running unchanged. [Google Workspace](google-workspace.md), the built-in connector for new Google accounts ([off by default](google-workspace.md#turn-on-the-built-in-connector)), does not include contacts or directory lookups. An agent that needs this service can still ask you for it with a connection card on its task.
 
 Agents can search your Google contacts, search your organization's Workspace directory, and read your own profile.
 
@@ -24,9 +24,9 @@ This connector is read-only. There is no capability group that writes, so an age
 
 ## Connect Google People
 
-1. Open **Connectors** and select **Google People**.
+1. Start from the connection card an agent posts on its task.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
-3. If setup opens on **Connect with Paperclip** or *Google People sign-in is unavailable*, select **Use your own Google People OAuth app**. Then supply the client ID and secret of your own Google OAuth app, from [Set up your own Google OAuth app](google-setup.md).
+3. If setup opens on *Google People sign-in is unavailable*, select **Use your own Google People OAuth app**. Then supply the client ID and secret of your own Google OAuth app, from [Set up your own Google OAuth app](google-setup.md).
 4. Complete Google's consent screen.
 
 There is one capability group, **Read contacts**, requesting `directory.readonly`, `userinfo.profile`, and `contacts.readonly`.
@@ -67,8 +67,8 @@ If more than one person matches anyway, ask which source each result came from: 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
 | Google refuses before the consent screen | Developer Preview registration is incomplete | Finish registration and retry |
-| Setup opens on **Connect with Paperclip** or *Google People sign-in is unavailable* | Paperclip's Google app no longer covers People's permissions | Select **Use your own Google People OAuth app** |
-| Reconnecting a saved connection made through Paperclip-managed sign-in is refused with *"Google People can no longer be connected through Paperclip with these permissions. Connect Google Workspace, or set up Google People with your own Google OAuth app."* | The same limit applies to saved connections when they sign in again | Set Google People up with your own Google OAuth app, then remove the old connection |
+| Paperclip-managed sign-in is not offered | Paperclip's Google app no longer covers People's permissions | Use your own Google OAuth app |
+| On Paperclip Cloud, reconnecting a saved connection made through Paperclip-managed sign-in is refused with *"Google People can no longer be connected through Paperclip with these permissions. Connect Google Workspace, or set up Google People with your own Google OAuth app."* | The same limit applies to saved connections when they sign in again | Set Google People up with your own Google OAuth app, then remove the old connection |
 | Directory searches return nothing, contacts work | The account is not a Workspace account, or an administrator has restricted directory sharing | Ask your Workspace administrator about directory visibility |
 | A colleague is missing from directory results | They are outside the shared directory scope your administrator configured | Nothing to fix in Paperclip |
 | An agent cannot add or edit a contact | Expected — this connector is read-only | Do it in Google Contacts |

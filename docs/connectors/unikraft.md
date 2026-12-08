@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1207.0
 seo_title: Unikraft Cloud Connector
 seo_description: Let agents manage Unikraft Cloud instances, services, volumes, and certificates, and run sandbox commands, using an API token and per-action permissions.
 ---
@@ -20,7 +20,7 @@ There is no browser sign-in; the token is the only way in. A token acts for its 
 
 ## Connect Unikraft
 
-1. Open **Connectors** and select **Unikraft**. The card says **Add key**.
+1. Open **Plugins**, select **Unikraft**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to narrow the agents or to reach the advanced setting below.
 3. Paste your API token into **Your Unikraft key** and select **Connect**.
 

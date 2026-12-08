@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1005.0
+paperclip_version: v2026.1207.0
 seo_title: Stripe Connector
 seo_description: Let agents read Stripe data and, with approval, act on it. Test mode first, restricted keys, why financial actions need review, and troubleshooting.
 ---
@@ -25,7 +25,7 @@ Restricted keys are the main control on this connector. Stripe lets you grant re
 
 ## Connect Stripe
 
-1. Open **Connectors** and select **Stripe**.
+1. Open **Plugins**, select **Stripe**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Check how you will authenticate. Setup starts on the recommended method; to use the other one, select **Change**:
    - **Sign in with Stripe** — browser sign-in.

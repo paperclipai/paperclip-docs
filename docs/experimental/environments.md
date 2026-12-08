@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Environments: Remote Execution Targets
 seo_description: Run agents somewhere other than the Paperclip host. Define named targets over SSH or a provider sandbox, and assign them per instance or per agent.
 ---
@@ -35,7 +35,7 @@ Then route work onto it:
 
 - **Per agent** — the agent configuration form gains an **Environment override** picker (*"Default: …"* plus each environment as `name · driver`).
 
-Projects don't pick an environment. A run goes to its agent's override, then the instance default. What a project does keep is its storage: when you create one, its working files go wherever your primary agent's environment (or, without an override, the instance default environment) keeps them. If your environments can't all share the same project storage, the **Create project** dialog lets you pick under **Available in**, and the project's configuration later shows which environments can use it. See [Project storage](../guides/projects-workflow/projects.md#project-storage).
+Projects don't pick an environment. What a project does keep is its storage: when you create one, its working files go wherever your primary agent's environment (or, without an override, the instance default environment) keeps them, unless the instance runs everything in Kubernetes, or allows only managed sandboxes and that environment is the local one. If your environments can't all share the same project storage, the **Create project** dialog lets you pick under **Available in**, and the project's configuration later shows which environments can use it. See [Project storage](../guides/projects-workflow/projects.md#project-storage).
 
 ### Run on a machine over SSH
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Decisions: One Queue for Human Calls
 seo_description: Approvals, blocked issues, failed runs, and budget warnings in a single ranked queue, so you work through what needs you instead of hunting for it.
 ---
@@ -36,7 +36,7 @@ Not every card is for you. Paperclip works out who each card belongs to, and a r
 | **Unassigned** | Cards that need a person but have no owner yet. Any board member can answer one, and you can claim a request to make it yours. |
 | **Company** | Company-wide alerts for operators: failed runs, agent errors, budget warnings and stops, join requests, and recoveries owned by the board, plus cards that sat too long with no owner. |
 | **Archived** | Cards you archived or snoozed for yourself. |
-| **Everyone** | Every person's cards, except requests sent directly to someone else. You only see this tab if you can act in the company. Viewers don't get it. |
+| **Everyone** | Cards for other people as well as for you. Not every member gets this tab. |
 
 Each card tells you why it's there. On your own cards a **Why me?** line gives the reason, such as *Sent to you*, *Assigned to you*, *You started this chat*, *You are the reviewer*, or *You created the original task*. A card meant for someone else shows **For @name**. An ownerless card in **Unassigned** starts with *No owner yet.* and then says who can answer it, such as *Any board member can answer it.*
 

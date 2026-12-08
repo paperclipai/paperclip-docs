@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1207.0
 seo_title: Notion Connector
 seo_description: Connect Notion so agents can search, read, and update workspace content. Setup, what the connection can reach, a read-only test, and fixes.
 ---
@@ -18,7 +18,7 @@ Notion's hosted connection lets agents search your workspace, read pages and dat
 
 ## Connect Notion
 
-1. Open **Connectors** and select **Notion**.
+1. Open **Plugins**, select **Notion**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity or narrow the agents, select **Change**. Then select **Continue to Notion**.
 3. Sign in as the Notion account you chose above, and pick the workspace you want to connect. Everything that account can open in that workspace becomes reachable.
 4. Approve the authorization. Notion's sign-in runs in its own tab or window while Paperclip waits on the setup page. When you finish, the connection becomes **Ready**.

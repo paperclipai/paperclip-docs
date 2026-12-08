@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1023.0
+paperclip_version: v2026.1207.0
 seo_title: Linear Connector
 seo_description: Let agents read, create, and update Linear issues. Browser sign-in with no OAuth app to register, what workspace scope means, a read test, and fixes.
 ---
@@ -16,7 +16,7 @@ That is all for browser sign-in. Paperclip registers its own OAuth client with L
 
 ## Connect Linear
 
-1. Open **Connectors** and select **Linear**.
+1. Open **Plugins**, select **Linear**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity or narrow the agents, select **Change**.
 3. Select **Continue to sign in**, sign in as the account whose access the connection should have, and approve access.
 

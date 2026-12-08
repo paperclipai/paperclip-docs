@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Gauge AI Visibility Connector
 seo_description: Let agents read Gauge AI visibility, SEO, and traffic data and run content workflows, with publish actions held behind Ask first before any CMS goes live.
 ---
@@ -19,7 +19,7 @@ Gauge appears in the catalog on every instance; no experimental setting is neede
 
 ## Connect Gauge
 
-1. Open **Connectors** and select **Gauge**.
+1. Open **Plugins**, select **Gauge**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. To pick a different identity, narrow the agents, or switch method, select **Change**.
 3. Choose a method:
    - **Sign in with Gauge** — complete browser sign-in and choose the organization on Gauge's consent screen. Paperclip registers its client automatically, so there is nothing to set up in a developer console.

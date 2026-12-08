@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: GitHub Copilot Agents in Paperclip
 seo_description: Run agents on your GitHub Copilot plan. Save a Copilot token on the GitHub Copilot connector, pick a model, and test the runtime before you assign work.
 ---
@@ -8,7 +8,7 @@ seo_description: Run agents on your GitHub Copilot plan. Save a Copilot token on
 
 You can run Paperclip agents on your GitHub Copilot subscription. You save a GitHub token once as an AI connection, pick a Copilot model, and Paperclip runs the agent on **Paperclip Runner** with a packaged Copilot runtime.
 
-A Copilot connection is model access, not a set of tools. It lets an agent think and work with Copilot models. It does **not** give the agent your repositories. Repository and MCP access come from the regular [GitHub connector](github.md), which is a separate card on the **Connectors** page and a separate connection with its own grants.
+A Copilot connection is model access, not a set of tools. It lets an agent think and work with Copilot models. It does **not** give the agent your repositories. Repository and MCP access come from the regular [GitHub connector](github.md), which is a separate card on the **Plugins** page and a separate connection with its own grants.
 
 ## Before you connect
 
@@ -22,9 +22,9 @@ Copilot runs on macOS (Apple Silicon and Intel) and on Linux x64. The runtime is
 
 First-run setup doesn't offer Copilot. The **Model source** tiles there are only **Claude** and **OpenAI**, so you connect Copilot once your company exists. If a setup draft you started earlier had GitHub Copilot selected, onboarding drops that choice, so you pick Claude or OpenAI instead.
 
-### From Connectors
+### From Plugins
 
-1. Open **Connectors** and find **GitHub Copilot**. It's its own card, separate from **GitHub**.
+1. Open **Plugins** and find **GitHub Copilot**. It's its own card, separate from **GitHub**.
 2. Select **Connect**. If you've already saved a Copilot account, the button reads **Add account**.
 3. Paste your token and choose the **Execution environment** Paperclip should use to check it.
 4. Save the connection.
@@ -39,8 +39,8 @@ A Copilot token represents one person's paid account, so a new connection starts
 
 ## Set up a Copilot agent
 
-1. Create or edit the agent. When you create one, you can pick **GitHub Copilot** directly in the new-agent dialog and skip to step 3. Otherwise choose **Paperclip Runner**.
-2. Set **Harness** to **ACP agents**, then set **ACP agent** to **GitHub Copilot**.
+1. Create or edit the agent. When you create one, pick the **GitHub Copilot** tile in the new-agent dialog and skip to step 3.
+2. In the agent form, set **Harness** to **GitHub Copilot**. Paperclip saves the agent on Paperclip Runner with the Copilot runtime for you, so there's no separate **ACP agent** list to fill in. The model is cleared, so you pick one in step 4.
 3. Choose your Copilot connection.
 4. Pick a **Model**. The list comes from your account, so you only see models you're allowed to use. Select **Refresh models** if you just changed plans.
 5. Save, then select **Test** to check the setup before assigning work.
@@ -112,7 +112,7 @@ Usage is attributed to **GitHub**. Copilot reports AI units and model multiplier
 
 ## Copilot and the Paperclip Runner switch
 
-Like Codex and ACP Claude, Copilot agents run even when the **Paperclip Runner** experimental switch is off. Turning the switch off hides **Paperclip Runner** as a choice in the agent form, but the new-agent dialog still offers **GitHub Copilot**, and your existing Copilot agents keep running. See [Experimental features](../experimental/overview.md).
+Like Codex and ACP Claude, Copilot agents run even when the **Paperclip Runner** experimental switch is off. Turning the switch off hides **Paperclip Runner** as a choice in the agent form, but **GitHub Copilot** stays in both the form's **Harness** list and the new-agent dialog, and your existing Copilot agents keep running. Copilot leaves those lists when the **Paperclip Runner** adapter itself is disabled on your instance, or, on Paperclip Cloud, when your deployment doesn't offer Copilot. See [Experimental features](../experimental/overview.md).
 
 ## Try it
 

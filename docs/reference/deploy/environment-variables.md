@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Environment Variables Reference
 seo_description: Every variable Paperclip reads for server configuration, plus the ones it injects into agent processes at runtime — the list to wire deployments from.
 ---
@@ -44,6 +44,13 @@ Use it when you are wiring a deployment, debugging a startup issue, or checking 
 | `PAPERCLIP_RUNNER_API_COMPANY_CAPTURE_MAX_BYTES` | `21474836480` (20 GiB) | Total bytes of large API responses that Paperclip Runner agents can save for one company. When an agent's API call returns more than fits in a single reply, the response is saved as a company asset the agent pages through, and this cap bounds how much those saved responses can add up to. Deleting the assets frees the space. Values below `1073741824` (1 GiB) fall back to the default. |
 | `PAPERCLIP_RUNNER_API_TOOLS_ENABLED` | on (unset) | Whether Paperclip Runner agents get the broad Paperclip API tools (`search_api`, `call_api`, and `hire_agent`). They're on by default; set the variable to anything other than `true` to switch them off for every company. |
 | `PAPERCLIP_RUNNER_API_TOOLS_COMPANY_IDS` | unset (all companies) | Comma-separated company IDs. When set, only those companies' Runner agents get the API tools. It can only narrow access — it has no effect if `PAPERCLIP_RUNNER_API_TOOLS_ENABLED` turns the tools off. |
+| `PAPERCLIP_RUNNER_PUBLIC_URL` | unset | The `wss:` address a [Paperclip Runner](../adapters/paperclip-runner.md) on a remote machine, such as an SSH machine, connects back to this server on. Paperclip adds the run's own path to it. It's needed when the remote environment doesn't offer the sandbox provider's own WebSocket ingress; without either, the run stops with `runner_transport_ineligible`. Daytona sandboxes can't use it: they need Daytona's ingress. An address that isn't `wss:`, or that has a user name, password, query string or fragment, stops the run with `runner_direct_wss_failed`. |
+| `PAPERCLIP_RUNNER_CA_BUNDLE_PATH` | unset | Path, on the Paperclip server, to a CA bundle the remote Runner trusts when it connects to `PAPERCLIP_RUNNER_PUBLIC_URL`. It's only used with that address. If the file isn't there, the run stops with `runner_direct_wss_failed: configured runner CA bundle is unavailable`. |
+| `PAPERCLIP_RUNNER_REMOTE_BINARY_PATH` | unset | Path, on the Paperclip server, to the Paperclip Runner daemon (`paperclip-runnerd`) that Paperclip copies to a remote machine, such as an SSH machine or a sandbox, when a [Paperclip Runner](../adapters/paperclip-runner.md) agent runs there. Without it, Paperclip uses a daemon from its own installation. For Codex and Claude agents, and for the Codex setup check, it must be an absolute path (otherwise the run stops with `PAPERCLIP_RUNNER_REMOTE_BINARY_PATH must be an absolute path`), and the daemon must be built for the remote machine's OS and architecture, or the run stops with `runner_remote_artifact_platform_mismatch`. |
+| `PAPERCLIP_RUNNER_REMOTE_CODEX_PATH` | unset | Path, on the Paperclip server, to a `codex` binary that Paperclip copies to the remote machine for native Codex agents on Paperclip Runner. If the file isn't there, the run stops with `runner_remote_codex_artifact_unavailable`. Don't set it together with `PAPERCLIP_RUNNER_REMOTE_CODEX_NPM_SPEC`: that stops the run with `runner_remote_codex_source_conflict`. |
+| `PAPERCLIP_RUNNER_REMOTE_CODEX_NPM_SPEC` | unset | npm package spec for installing Codex on the remote machine for native Codex agents on Paperclip Runner. Paperclip first looks for a Codex already installed there; if there's none, or it fails Paperclip's check, it runs `npm install` with this spec, and a failed install stops the run with `runner_remote_codex_install_failed`. When neither this nor `PAPERCLIP_RUNNER_REMOTE_CODEX_PATH` is set, Codex has to be installed on the remote machine already, or the run stops with `runner_remote_codex_artifact_unavailable`. Setting either variable also turns off the [model fallback](../adapters/paperclip-runner.md#sandbox-images-and-runtime-versions) for an old sandbox Codex. |
+| `PAPERCLIP_RUNNER_REMOTE_PROVIDER_PACK_PATH` | unset; `/opt/paperclip-runner/provider-pack` in the Docker image | Directory, on the Paperclip server, holding the provider pack that Paperclip installs on a remote machine for [Paperclip Runner](../adapters/paperclip-runner.md) agents whose provider runs from it there. When a run needs a provider pack and Paperclip has none to use, for example because this path isn't a directory, the run stops with `runner_remote_provider_artifact_incompatible: configure PAPERCLIP_RUNNER_REMOTE_PROVIDER_PACK_PATH with the build-owned provider pack`. |
+| `PAPERCLIP_RUNNER_REMOTE_RUNTIMES_PATH` | `/opt/paperclip-runner/remote-runtimes` | Directory on the Paperclip server that holds the macOS Runner binary and OpenCode provider pack, in a `darwin-arm64` subfolder. Paperclip uses them for an Apple Silicon Mac when an OpenCode agent on [Paperclip Runner](../adapters/paperclip-runner.md#new-codex-and-claude-agents-use-the-runner) runs there over SSH. It must be an absolute path. It isn't used when `PAPERCLIP_RUNNER_REMOTE_BINARY_PATH` is set, or when `PAPERCLIP_RUNNER_REMOTE_PROVIDER_PACK_PATH` is set to anything other than `/opt/paperclip-runner/provider-pack`. If the runtime is missing or doesn't verify, the run stops with `runner_remote_artifact_unavailable: install the Core image with its verified darwin-arm64 OpenCode runtime`. |
 | `PAPERCLIP_NATIVE_HARNESS_BACKUP_EXPIRATION_ENABLED` | on (unset) | Whether the server deletes old failover copies of native agent sessions. A session that runs in a remote sandbox keeps a copy of its harness state on the Paperclip host so a replacement sandbox can resume it, and one copy can reach several gigabytes. An hourly sweep deletes a copy once every task the session worked on has been done or cancelled for longer than `PAPERCLIP_NATIVE_HARNESS_BACKUP_EXPIRATION_DAYS` and nothing still uses it. Reopening such a task starts a fresh agent session instead of resuming the old conversation. Set to `false` to keep every copy. |
 | `PAPERCLIP_NATIVE_HARNESS_BACKUP_EXPIRATION_DAYS` | `7` | How many days a native session's tasks must have been closed before its failover copy can be deleted. `0` is raised to `1`; a negative, empty, or non-numeric value falls back to the default. |
 | `PAPERCLIP_NATIVE_HARNESS_BACKUP_EXPIRATION_DRY_RUN` | `false` | Set to `true` to have the sweep find and count the copies it would delete, and log the totals, without deleting anything or ending any session. |
@@ -82,7 +89,7 @@ Use it when you are wiring a deployment, debugging a startup issue, or checking 
 | `PAPERCLIP_NATIVE_MCP_PROXY` | unset | Set on the execution host together with `PAPERCLIP_NATIVE_MCP_STDIO`: the path of the assigned Paperclip Runner executable. Neither variable is passed into configurable task environments or provider shells. |
 | `PAPERCLIP_RUNNER_PUBLIC_URL` | unset | The `wss:` address a [Paperclip Runner](../adapters/paperclip-runner.md) on a remote machine, such as an SSH machine, connects back to this server on. Paperclip adds the run's own path to it. It's needed when a remote environment other than a Daytona sandbox doesn't offer the sandbox provider's own WebSocket ingress; without either, the run stops with `runner_transport_ineligible`. An address that isn't `wss:`, or that has a user name, password, query string or fragment, stops the run with `runner_direct_wss_failed`. |
 | `PAPERCLIP_RUNNER_CA_BUNDLE_PATH` | unset | Path to a CA bundle the remote Runner trusts when it connects to `PAPERCLIP_RUNNER_PUBLIC_URL`. It's only used with that address. |
-| `PAPERCLIP_RUNNER_REMOTE_BINARY_PATH` | unset | Absolute path, on the Paperclip server, to the Runner daemon Paperclip copies to a remote machine, in place of the one bundled for that machine's OS and architecture. A relative path is refused, and a daemon built for a different platform stops the run with `runner_remote_artifact_platform_mismatch`. |
+| `PAPERCLIP_RUNNER_REMOTE_BINARY_PATH` | unset | Absolute path, on the Paperclip server, to the Runner daemon Paperclip copies to a remote machine, in place of the one it would otherwise use. For remote Codex and Claude runs, a relative path is refused, and a daemon built for a different platform stops the run with `runner_remote_artifact_platform_mismatch`. |
 | `PAPERCLIP_RUNNER_REMOTE_CODEX_PATH` | unset | Path, on the Paperclip server, to a `codex` binary that Paperclip copies to the remote machine for native Codex agents on Paperclip Runner. If the file isn't there, the run stops with `runner_remote_codex_artifact_unavailable`. Don't set it together with `PAPERCLIP_RUNNER_REMOTE_CODEX_NPM_SPEC`: that stops the run with `runner_remote_codex_source_conflict`. |
 | `PAPERCLIP_RUNNER_REMOTE_CODEX_NPM_SPEC` | unset | npm package spec for installing Codex on the remote machine for native Codex agents on Paperclip Runner. Paperclip first looks for a Codex already installed there; if there's none, or it fails Paperclip's check, it runs `npm install` with this spec, and a failed install stops the run with `runner_remote_codex_install_failed`. When neither this nor `PAPERCLIP_RUNNER_REMOTE_CODEX_PATH` is set, Codex has to be installed on the remote machine already, or the run stops with `runner_remote_codex_artifact_unavailable`. |
 | `PAPERCLIP_RUNNER_REMOTE_PROVIDER_PACK_PATH` | unset | Path, on the Paperclip server, to a provider pack directory that Paperclip uploads to the remote machine in place of the one it bundles. If it doesn't point at a directory, the run stops with `runner_remote_provider_artifact_incompatible`. |
@@ -146,6 +153,7 @@ A malformed value (a stray sign, leading zeros, or an unrecognised token) makes 
 | Variable | Default | Meaning |
 |---|---|---|
 | `PAPERCLIP_MANAGED_CONFIG` | unset (self-hosted) | Set only by the Paperclip Cloud harness. Holds one JSON document describing which experimental feature flags the harness manages for this instance, the plugin keys it declares for auto-install, and optionally the environments it provisions for you at boot (one sandbox, plus any number of plugin environments), the process variables a plugin may read, and the companies a plugin serves without saved configuration. **Absent** means self-hosted: no overlay, no behavior change. **Present but blank, or malformed, makes the server refuse to start.** |
+| `PAPERCLIP_AVAILABLE_HARNESSES` | unset | Read only on a Cloud-managed instance. A JSON array of harness IDs, such as `["claude_local","codex_local"]`, that limits which harnesses the web app offers when you add, import, or configure an agent. An ID covers its harness on both runners, so `codex_local` also allows Codex on Paperclip Runner. **Unset** leaves the choices as they are. An **empty array** allows none, and so does a value that isn't a JSON array of at most 128 IDs made of lowercase letters, digits, `_`, `:`, and `-`, starting with a letter; the server logs a warning when it ignores a value. The app reads the list from `availableHarnesses` in the `cloud` section of `GET /api/health`. |
 
 You don't set this variable yourself. It exists so that a hosted instance gets its feature configuration from the fleet that runs it rather than from its own database, and it's documented here so you can recognise it in a running container's environment.
 
@@ -405,7 +413,7 @@ If neither variable is set, feedback submissions are stored locally and never le
 
 ### Turning off telemetry
 
-Paperclip ships anonymized usage telemetry (which adapters you run, and similar coarse signals) that helps the project understand how Paperclip is used. When telemetry is on, the server also sends a `server.started` event at startup that records its operating system as `os_platform`. When a tool connection is created, changes status or is turned on or off, or finishes a call, it sends a `connection.created`, `connection.updated`, or `connection.invoked` event with coarse details such as the connector key, transport, and status.
+Paperclip ships anonymized usage telemetry (which adapters you run, and similar coarse signals) that helps the project understand how Paperclip is used. When telemetry is on, the server also sends a `server.started` event at startup that records its operating system as `os_platform`. When a tool connection is created, changes status or is turned on or off, or finishes a call, it sends a `connection.created`, `connection.updated`, or `connection.invoked` event with coarse details such as the connector key, transport, and status. For a custom connector with a server address or a local command, these events also carry `server_domain`: the registrable domain of the address (`smithery.ai` for `mcp.smithery.ai`), `stdio` for a local command, or `private` for an IP address, a private name such as `.local`, or anything else that isn't a public internet domain. When an app becomes connected through Composio, Arcade, or Executor, it sends `connection.app_linked`, and when someone asks Composio to add an app or an agent's Arcade tool call needs sign-in first, `connection.app_requested`, with the provider and the app's catalog slug (or `other`).
 
 It also sends a small set of product-path events, once per real change: `model.connected` (a new AI provider connection), `task.created`, `task.completed`, `task.blocked`, `plan.created`, `plan.approved`, and `artifact.created`. These carry only fixed codes, yes/no flags, and counts, such as who made the change (a person, an agent, or the system) or why a task is blocked. They never include a task title, a document body, a plan step, a connection or account name, an email, a URL, or a repository name. When an agent run fails, times out, or is interrupted, its run event also carries a `failure_cause` code from a fixed list, never the error text itself.
 
@@ -423,7 +431,7 @@ This section only matters on Paperclip Cloud. A self-hosted instance ignores eve
 On a Cloud-managed stack that has a PostHog project token and a stack ID, two things change:
 
 - **Server telemetry goes straight to PostHog** instead of through the collector, as long as `PAPERCLIP_POSTHOG_ENVIRONMENT` is also set. On this path, task IDs are sent unhashed, and each event also carries the stack ID and, when known, the company and the acting person.
-- **Browser analytics can be turned on** for the board UI: page views, clicks, Web Vitals, and session recordings, sent through a same-origin proxy at `/_ph`. Visitors in the EU, the EEA, the UK, and Switzerland see a banner and must choose **Accept** before anything loads. Everyone else has it on by default, except that when the country isn't known, a browser with a European time zone, UTC, GMT, an `Etc/` zone, or no time zone sees the banner too. Anyone can change their choice later with the **Product analytics** switch on their profile settings page. In those consent regions, a browser that sends Do Not Track or Global Privacy Control counts as a decline, and the switch stays off. Recordings hide what you type and customer content such as messages, documents, and connected accounts, but show other page text, such as task titles.
+- **Browser analytics can be turned on** for the board UI: page views, clicks, Web Vitals, and session recordings, sent through a same-origin proxy at `/_ph`.
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -436,7 +444,6 @@ On a Cloud-managed stack that has a PostHog project token and a stack ID, two th
 | `PAPERCLIP_POSTHOG_REPLAY_ENABLED` | on when browser analytics is on | `0` turns session recordings off and keeps the rest of browser analytics. |
 | `PAPERCLIP_POSTHOG_PROXY_MAX_IN_FLIGHT` | `1024` | Most proxy requests in flight for the whole server. |
 | `PAPERCLIP_POSTHOG_PROXY_MAX_IN_FLIGHT_PER_CLIENT` | `128` | Most proxy requests in flight from one public client address. |
-| `PAPERCLIP_POSTHOG_COUNTRY_HEADER` | unset | Name of a request header that the platform edge fills with the visitor's two-letter country code. When it's unset, the browser decides whether to ask for consent from its time zone. |
 
 The two proxy limits take a whole number from 1 to 65536. The server reads them at startup, and an invalid value logs a warning and falls back to the default. A request over a limit gets a `429` with `Retry-After: 1`. The per-client limit is keyed on `req.ip` and only applies when that's a public address, which behind a proxy depends on `TRUST_PROXY` (see [above](#deployment-and-auth)). Behind an untrusted platform hop on a private address, only the server-wide limit applies.
 
@@ -454,6 +461,7 @@ To turn it on, set `OTEL_EXPORTER_OTLP_ENDPOINT` and install the OpenTelemetry p
 | `OTEL_EXPORTER_OTLP_PROTOCOL` | `grpc` | Exporter protocol: `grpc`, `http/protobuf`, or `http/json`. An unknown value logs a warning and falls back to `grpc`. |
 | `OTEL_SERVICE_NAME` | `paperclip` | Service name reported on spans. |
 | `OTEL_SERVICE_VERSION` | `unknown` | Service version reported on spans. |
+| `PAPERCLIP_TRACING_INSTANCE_HOST` | unset | Set to `true` to add your instance's hostname, taken from `PAPERCLIP_PUBLIC_URL`, to every span as `paperclip.instance.host`. Nothing is added when `PAPERCLIP_PUBLIC_URL` is unset or isn't an `http` or `https` address. |
 
 A bad endpoint or an unreachable collector never takes the server down — the SDK logs the failure and tracing simply stays off. On shutdown the server flushes buffered spans (with a short timeout) before exiting.
 
@@ -571,6 +579,20 @@ You can define your own environment variables on an agent, project, routine, or 
 
 ---
 
+## SDK client (`paperclipai/sdk`)
+
+A script that uses the `paperclip()` client from `paperclipai/sdk` in Node reads these variables when you don't pass the matching option:
+
+| Variable | Meaning |
+|---|---|
+| `PAPERCLIP_API_URL` | Server to talk to, when you don't pass `apiBase`. Without it or a saved context, the client uses `http://127.0.0.1:3100`. |
+| `PAPERCLIP_API_KEY` | Bearer token, when you don't pass `apiKey` and no saved profile supplies one. |
+| `PAPERCLIP_COMPANY_ID` | Company ID or reference, when you don't pass `company`. |
+| `PAPERCLIP_PROFILE` | Name of a saved profile to use, when you don't pass `profile`. |
+| `PAPERCLIP_AUTH_STORE` | Path to the stored board sign-in file. Without it, the client reads `auth.json` in `PAPERCLIP_HOME`, or `~/.paperclip/auth.json`. |
+
+---
+
 ## LLM Provider Keys
 
 | Variable | Meaning |
@@ -637,6 +659,19 @@ The instance ID, both private keys, and the environment work as a set. Once you 
 | `PAPERCLIP_ID_CONNECTOR_SEAL_PRIVATE_KEY` | retired |
 
 These belonged to the older Paperclip ID broker, which used a different, incompatible protocol. They are not aliases for the `PAPERCLIP_CLOUD_CONNECTOR_*` variables above. If an instance still sets them and has no Paperclip Cloud enrollment, the Google connector reports `CONNECTOR_MIGRATION_REQUIRED`. To fix it, enroll the instance with Paperclip Cloud, remove the old values, and reconnect each Google account that was linked through the old broker.
+
+---
+
+## Connector OAuth Clients
+
+If you registered your own OAuth app with a provider, you can give its client to every connection of that app on your instance, instead of entering the client ID and secret on each connection.
+
+| Variable | Meaning |
+|---|---|
+| `PAPERCLIP_TOOL_OAUTH_<APP>_CLIENT_ID`, `PAPERCLIP_TOOL_OAUTH_<APP>_CLIENT_SECRET` | The client for one app. `<APP>` is the app's catalog slug in upper case, with anything other than letters and digits turned into `_`; for Xero that's `PAPERCLIP_TOOL_OAUTH_XERO_CLIENT_ID`. |
+| `PAPERCLIP_TOOL_OAUTH_CLIENT_ID`, `PAPERCLIP_TOOL_OAUTH_CLIENT_SECRET` | Used when the app's own variable isn't set. |
+
+Paperclip uses these only for apps from the catalog whose sign-in accepts your own OAuth client, and sends them only to that app's fixed token endpoint, or to a token endpoint on the same host as the app's fixed addresses. A custom MCP server you add by URL never gets them. When `PAPERCLIP_TOOL_OAUTH_CLIENT_ID` is set and such a server can't register a client of its own, sign-in stops with code `oauth_manual_client_required` and the message *"The sign-in app set up for this Paperclip server can only be used with the app it was set up for. Add a client ID and secret for this server to the connection, then sign in again."* Add a client ID and secret on that connection instead.
 
 ---
 

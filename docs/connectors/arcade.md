@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Arcade Connector
 seo_description: Connect tools selected in an Arcade gateway, choose agent access, and check authentication and action permissions. Setup is unverified.
 ---
@@ -22,7 +22,7 @@ Arcade supports browser sign-in and header-based authentication. Follow your gat
 > **Unverified setup:** This procedure follows the pinned Paperclip definition and Arcade's documentation. It has not been tested with a live Arcade connection. Each step below is unverified.
 
 1. **Unverified:** In Arcade, create or select a gateway and select the tools agents should use. Copy its URL, in the form `https://api.arcade.dev/mcp/YOUR-GATEWAY-SLUG`.
-2. **Unverified:** Open **Connectors** and select **Arcade**.
+2. **Unverified:** Open **Plugins**, select **Arcade**, then select **Connect**.
 3. **Unverified:** Read the access line above the main button. Select **Change** to choose the identity or narrow the agents that may use it.
 4. **Unverified:** Paste the gateway URL. Sign in if requested, or enter the required token and headers under **Authentication** after selecting **Change**. Header-based gateways can require both an authorization token and an end-user identifier; use the values specified by the gateway owner.
 5. **Unverified:** Select **Connect Arcade**, then inspect the connection's action list before allowing agent work.
@@ -39,7 +39,7 @@ Open the saved gateway's **Permissions** page to see **Connected apps** and **Re
 
 If sync needs separate credentials, use **Set up account sync** in the gateway's menu. Enter a **Project API key** for the same Arcade project and its **Arcade user ID**, then select **Save and sync**. That key is stored separately and used only for account sync; your gateway can work without it.
 
-Accounts appear under their app cards in **Connectors**, labelled **Managed by Arcade**. Use **Open in Arcade** to manage them upstream. Paperclip access stays on the saved gateway and covers its exposed apps.
+Accounts appear under **Accounts** on each app's page in **Plugins**, labelled **Managed by Arcade**. Use **Open in Arcade** to manage them upstream. Paperclip access stays on the saved gateway and covers its exposed apps.
 
 A successful gateway setup is not proof that a particular app is authorized. The agent checks app access when it first uses it and may still need your help with provider authorization.
 

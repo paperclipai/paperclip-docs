@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Check AI Account Usage and Limits
 seo_description: Read provider-reported allowances for Claude, OpenAI, Grok, and OpenRouter accounts, understand missing values, and repair sign-in from a task.
 ---
@@ -12,7 +12,7 @@ Usage checks and AI connection setup do not require an experimental setting.
 
 ## Check a saved account
 
-1. Open **Connectors** and the saved AI account.
+1. Open **Plugins** and the saved AI account.
 2. Find **Usage** and select **Check usage**.
 3. Read the returned limits and reset times. Select **Refresh** when you need another observation.
 
@@ -48,7 +48,7 @@ Usage checks tell you how much allowance is left; they don't tell you what the p
 
 ## Repair sign-in from a task
 
-When a task cannot start because its AI credential is missing or expired, it shows an authentication connection card. Open that card and connect your account or reconnect the existing one. After the card finishes successfully, the task resumes automatically through normal admission.
+When a task cannot start because its AI credential is missing, expired, or rejected by the provider, it shows an authentication connection card. Open that card and connect your account or reconnect the existing one. After the card finishes successfully, the task resumes automatically through normal admission.
 
 Only the account owner can reconnect it. If the task uses someone else's account, the card explains who must restore it. If that account is no longer available to you, ask its owner to restore access or choose another available connection in the agent's settings.
 

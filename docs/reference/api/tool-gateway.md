@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Tool Gateway API
 seo_description: Agents decide what to do; the tool gateway decides whether they may. It sits between every agent and every external tool you have connected.
 ---
@@ -93,6 +93,8 @@ A grant's `scope` decides what it covers, and it is enforced exactly as written:
 - A key Paperclip doesn't recognise, a value of the wrong type, or a scope that isn't an object makes the grant cover nothing.
 
 For an agent calling a connection's tool, a broad grant doesn't override that connection's own access settings. When a profile that applies to the call governs the connection — the connection's own access profile, even one with every action turned off, or any entry in those profiles that names this connection or matches this call (conditions included) by action, application, or risk level — only a grant whose `scope` names what it covers still counts: one with an `allow` list, or a `toolName`, `catalogEntryId`, `connectionId`, `applicationId`, or `applicationKey` key (or its plural). A `null` scope, or one with only context keys such as `agentId` or `projectId`, doesn't turn on an action the connection leaves off. This includes the unscoped `tools:use` grant new standard agents receive. The rule applies to agents only, not to grants people hold.
+
+Which agents a connection is installed for counts on every transport, not only for plugin connections. Once a connection has installs, its agent access has been set, or it has its own access profile that isn't assigned to anyone yet, an agent it isn't installed for is denied with `deny_connection_not_installed` (*"This connection is not installed for this agent."*), and an **Ask first** rule doesn't turn that into an approval request. On a plugin connection that isn't installed for the agent, the call is denied before any policy or grant is read. On other transports, an explicit block or allow policy, or a grant whose `scope` names the tool or connection, still decides the call. Effective Access and the policy test use the same rule. An older shared connection with none of these isn't limited this way.
 
 A grant that doesn't cover a call never widens into a broader allow. The call simply carries on to the profile check, and if no profile permits it either, it ends as `deny_default`. The same rules apply to discovery, so a tool outside the grant doesn't show up in the tool list. If an agent loses a tool it used before upgrading, check its grant's `scope` first.
 
@@ -249,7 +251,15 @@ Listing, calling, and the resource and prompt methods each need the matching act
 
 The `initialize` result's `_meta` also carries `"paperclip/mcp-app-ui": "host_rendered"`. Interactive `ui://` views from connected apps are shown in Paperclip's task chat, and the gateway doesn't pass them on to your client.
 
-A failure inside the provider is different: `tools/call` returns a normal result with `isError: true` and the message as text. That covers `tool_error` and `github_access_denied`, which is what you get when GitHub refuses a repository or account this connection can't reach. For GitHub, the text includes steps for repairing the connection's access. Don't retry the same call until that's done.
+A failure inside the provider is different: `tools/call` returns a normal result with `isError: true` and the message as text. That covers `tool_error` and three GitHub access codes:
+
+- `github_access_denied`: GitHub refused a repository or account this connection can't reach.
+- `github_app_installation_suspended`: the Paperclip GitHub App installation for the target account or organization is suspended.
+- `github_repo_outside_app_installations`: on a managed GitHub App connection, the target account or organization isn't one the Paperclip GitHub App is installed on (and isn't the connected user's own account), so refreshing access can't fix it.
+
+For GitHub, the text says how to recover: repair the connection's access, unsuspend the installation, or, for a repository outside the App's installations, post on GitHub directly, use a personal access token connection, or have an administrator of that organization install the App. Don't retry the same call until that's done.
+
+Paperclip checks the last case before asking anyone. When a write on a managed GitHub connection would need approval, and Paperclip already knows which accounts the App is installed on, a target outside them is refused straight away with `github_repo_outside_app_installations`, so nobody approves a call GitHub would reject. The refusal doesn't hold on to the call's idempotency key, so the same call can run once the App is installed there and access is refreshed.
 
 Connectors behind an experimental setting that's off are refused with `403` and `connector_unavailable` (*"This connector is unavailable on this instance."*), and their tools don't appear in `tools/list`.
 
@@ -268,6 +278,8 @@ POST /api/tool-gateway/sessions
 ```
 
 Board or agent callers. An agent's own `companyId`, `agentId`, and `runId` are taken from its token; a board caller supplies them in the body along with optional `issueId`, `projectId`, and `ttlMs`. Missing any of the three required ids gives `400 Bad Request` with `{ "error": "companyId, agentId, and runId are required" }`.
+
+A board caller must also be allowed to wake that agent (the same `agent:wake` check as waking it directly), or the request is refused `403`. A session a signed-in person opens remembers them as its opener (a local implicit board actor isn't recorded). Calls in that session then use the opener's personal connection grants rather than those of the run's responsible user. A call that would use someone else's personal connection is refused `403` with the reason code `personal_grant_owner_required` and *"Only the person who owns this personal connection can use it from a session they open."* Retries and idempotency keys are kept apart per opener, so the same request from a session someone else opened runs as a separate operation. In such a session, if a matching earlier operation can't be tied to a person, the call is refused `409` with `legacy_tool_idempotency_unverifiable` until you reconcile it; use a new explicit `idempotencyKey` only for an intentional new operation.
 
 The `201 Created` response hands back everything the agent needs:
 
@@ -312,6 +324,15 @@ The call body takes:
 
 When a remote MCP server answers a call, or a read of its context, with a JSON-RPC error, the gateway returns `502` with the reason code `remote_mcp_error`. The details keep the server's numeric error `code` and the connection's identifiers. If the server sent a message with the error, the gateway adds it after the generic text as `Upstream message (untrusted): …`, so you can see what actually went wrong. Treat it as the provider's words, not an instruction or a Paperclip decision. Before the message reaches you, Paperclip removes credentials, sensitive header and query values, and sensitive arguments, strips control characters, and cuts it to 1,000 characters. It also runs the same prompt-injection screen used on tool results. A message that fails the screen is dropped, only the generic text comes back, and Paperclip writes a `tool_gateway.call_failed` audit event without the provider's text. The server's `error.data`, stack traces, and raw response body are never returned.
 
+When the connected tool itself answers with an error result, the gateway returns its `tool_error` response, and the body can also carry what the tool said about the error:
+
+| Field | When it's there |
+|---|---|
+| `toolCode` | The error has a stable code. A code starts with a lowercase letter and uses lowercase letters, digits, `_`, `.` and `-` |
+| `retryable` | `true` when the error is worth retrying later |
+
+Branch on `toolCode` rather than on the message text, and only retry on your own when `retryable` is `true`.
+
 #### When an app pauses a call
 
 A connected app can stop a call partway and hand control back. These come back as errors with a `reasonCode`, and each tells you what to do next:
@@ -327,7 +348,7 @@ A connected app can stop a call partway and hand control back. These come back a
 | `409` | `provider_task_cancelled` | The action was cancelled, for example because the run was stopped. | Run it again if it's still needed. |
 | `410` | `provider_task_expired` | The app no longer has the action's result. | Run the action again. |
 
-A call that stopped for a question runs again when repeated, rather than replaying the earlier result. The person's answers never come back to the caller, only the app's own result. Paperclip removes the `execution` entry (request IDs, timings, server-side stack traces) from error bodies; the audit feed still has it.
+A call that stopped for a question runs again when repeated, rather than replaying the earlier result. The person's answers never come back to the caller, only the app's own result. Paperclip strips the `execution` entry out of error bodies; you can still find it in the audit feed.
 
 If the provider rejects a saved OAuth token mid-call, Paperclip refreshes the token but does not replay your call. You get `409 Conflict` with the code `oauth_refreshed_retry_required` and *"The provider rejected the saved OAuth token, which has now been refreshed. Retry the action explicitly; the original call was not replayed."* Send the call again when you are sure repeating it is safe.
 
@@ -340,7 +361,7 @@ POST /api/agents/me/connections/{connectionId}/start-authorization
 POST /api/agents/me/connections/{connectionId}/token
 ```
 
-`start-authorization` prepares a sign-in for the run's responsible user. It's a connection-setup change, so it needs the same delegated authority as the other setup routes (see [Agents calling these routes](#agents-calling-these-routes)). Its body needs a `subjectUserId`, which must be the run's responsible user, and takes optional `scopes` and `returnTo`. The agent never receives a provider sign-in link of its own: `url` is a relative path to the saved setup page in Paperclip, such as `/{prefix}/apps/connect?resume={connectionId}` for a saved draft (`reconnect=` for an existing connection), where the person starts the provider sign-in in their own browser session, and the response's `requiredUserAction` (kind `authenticate`) names that person. For Google Workspace, any services the agent requests are saved and preselected for the person.
+`start-authorization` prepares a sign-in for the run's responsible user. It's a connection-setup change, so it needs the same delegated authority as the other setup routes (see [Agents calling these routes](#agents-calling-these-routes)). Its body needs a `subjectUserId`, which must be the run's responsible user, and takes optional `scopes` and `returnTo`. The agent never receives a provider sign-in link of its own: `url` is a relative path to the saved setup page in Paperclip, such as `/{prefix}/apps/connect?resume={connectionId}` for a saved draft (`reconnect=` for an existing connection), where the person signs in to the provider; the response's `requiredUserAction` (kind `authenticate`) names that person. For Google Workspace, any services the agent requests are saved and preselected for the person.
 
 `token` mints a short-lived token the agent can present to the upstream service. It needs a run id, so a token without one is refused `401` with `{ "error": "Agent run id required", "code": "run_id_required" }`, and if you also send an `X-Paperclip-Run-Id` header it must match the token's run or you get `403` with `run_id_mismatch`. A successful mint returns `200` with `status` `minted` and the `token`, `tokenType`, `expiresAt`, `ttlSeconds`, `scope`, and `grantId`. If the connection is backed by static credentials rather than a broker, minting is refused with `409 Conflict` and `status` `use_env_lease` — the signal to reach the credential through an audited environment lease instead.
 
@@ -357,6 +378,16 @@ POST /api/tool-gateway/action-requests/{id}/decline
 ```
 
 The list route takes a `status` query parameter and defaults to `pending`. Approve and decline both need `companyId`, either in the body or as a query parameter, and both require an active non-viewer membership.
+
+Only a person can decide: a board caller with no user ID is refused `403` with `human_review_required`. When the request is tied to a task's review card, these routes apply the same rules as answering the card on the task:
+
+| Status | Code | When |
+| --- | --- | --- |
+| `404` | `interaction_not_found` | The task is someone else's personal conversation |
+| `403` | `interaction_conversation_owner_required` | The task is a chat with an agent and you aren't the person who owns it (*"Only the conversation owner can respond to chat interactions"*) |
+| `403` | `interaction_addressee_mismatch` | The card is addressed to another person |
+
+The card's other resolver rules apply too, such as a card that asks for someone other than its creator. A request with no task card can be decided by any of those members while it's `pending`. Once it's decided, approving or declining it again answers `404` with `action_request_not_found`, unless you requested or decided it.
 
 Each action request stores a `canonicalArgumentsHash` and a redacted `canonicalArgumentsSummary`, so what a person approves is exactly what later runs — approving one call doesn't quietly bless a different set of arguments. Many requests also carry `previewMarkdown`, a readable summary of what the tool is about to do.
 
@@ -456,9 +487,11 @@ POST /api/companies/{companyId}/tools/apps/{connectionId}/finish
 GET  /api/companies/{companyId}/tools/apps/attention
 ```
 
-`preflight` probes a gallery app's hosted remote MCP endpoint before you commit to it. In the response, `endpointReachable` is `true` when the endpoint replied with a status below `500`, and `oauth` holds `metadataFound`, `registrationAdvertised`, and `clientIdMetadataDocumentSupported`, or is `null` for a method that doesn't use OAuth. Pass an optional `methodKey` query to check one specific auth method. A method without a fixed hosted endpoint gets `422` (`This app method does not use a hosted remote MCP endpoint`). `connect` creates the application and the connection in one step, reads the tool catalog when it can already reach the app, and responds `201 Created`. If the app authenticates with OAuth, `catalog` is empty until the person signs in, and the response's `auth` block comes back with a `startUrl` you send the person to. When the provider's sign-in server can't register Paperclip automatically, `startUrl` is `null` and `auth.manualClientRequired` is `true`: the connection is saved, and it needs an OAuth client you registered yourself.
+`preflight` probes a gallery app's hosted remote MCP endpoint before you commit to it. In the response, `endpointReachable` is `true` when the endpoint replied with a status below `500`, and `oauth` holds `metadataFound`, `registrationAdvertised`, and `clientIdMetadataDocumentSupported`, or is `null` for a method that doesn't use OAuth. Pass an optional `methodKey` query to check one specific auth method. A method without a fixed hosted endpoint gets `422` (`This app method does not use a hosted remote MCP endpoint`). `connect` creates the application and the connection in one step, reads the tool catalog when it can already reach the app, and responds `201 Created`. If the app authenticates with OAuth, the response's `catalog` is empty, and its `auth` block comes back with a `startUrl` you send the person to, or with `startUrl: null` and `manualClientRequired: true` when the authorization server needs an OAuth client you register yourself.
 
 Send `saveDraft: true` to `connect` to save the connection as a `draft` without contacting the provider yet. It's accepted for remote MCP connectors and for methods whose credentials Paperclip makes per connection, such as the AWS role method; any other method gets a validation error, *"Draft saving requires a remote MCP connector or a method with minted credentials"*. The response has an empty `catalog`. Call `connect` again with `resumeConnectionId` set to the draft's ID to finish it. For an AWS role draft, Paperclip drops any `roleArn` you send with the draft; send it in `configValues` on the resume call instead. `finish` then decides `access` and, from it, builds the profile, its entries, its bindings, and the ask-first policies — the response tells you how many of each it made.
+
+If `connect` saves the connection as a `draft` and then fails to start OAuth sign-in, the error's `details` include the draft's `connectionId`, so you can resume it.
 
 The `attention` route is the one to poll on a dashboard: it lists apps that need a human — a broken health check, an expired credential, newly appeared tools nobody has reviewed.
 
@@ -470,6 +503,8 @@ GET  /api/tools/oauth/callback
 ```
 
 These need a public base URL configured; without one you get `422 Unprocessable Entity` with `OAuth connections require PAPERCLIP_PUBLIC_URL or an auth public base URL`.
+
+For a sign-in that runs through Paperclip's hosted sign-in service, `start` returns `429 Too Many Requests` when that service is rate-limiting requests. The message is *"<app> sign-in is busy right now. Try again in a moment."*, the code is `paperclip_cloud_connector_rate_limited`, and `retryAfterSeconds` says how long to wait when the service gave a time.
 
 You can also start from a config file you already have:
 
@@ -525,13 +560,23 @@ GET    /api/tool-connections/{connectionId}/aws-setup
 
 `POST .../tools/connections` creates tool connections only. A `connectionPurpose` other than `tool` returns `422` with `Only tool connections can be created here`, and a `transport` of `chat_sdk` or `voice` returns `422` with `Chat and voice connections cannot be created here`. Neither writes anything. If you leave out `transportConfig`, the connection stores `config` there.
 
+For a board caller, `GET .../tools/connections` also returns `hiddenCount`: how many of the company's connections the list leaves out, such as another person's draft.
+
 `review-counts` returns `pendingActionRequestCount` and `quarantinedCatalogEntryCount` for the connection; both are `0` once the connection is archived. The connector sidebar uses it for the **Review** badge. `profile-configuration` returns `{ profiles }`: the saved profiles behind the connection's Permissions tab, with their `entries` and `bindings`. It lists only the profiles you can see, and it describes saved configuration, not effective access.
 
 Deleting a connection archives it rather than dropping it, and if it was the last connection on its application, that application is archived too.
 
-For a Google connection managed by Paperclip Cloud (Paperclip-managed sign-in), removing it also asks Cloud to end Paperclip's access at Google, and the response reports how that went in `removal.providerAccess`. Revoking one of its identities with `DELETE .../grants/{grantId}` does the same and returns `providerAccess` next to the grant. Both look like `{ "provider": "google", "result": "...", "outcomes": [...] }`, where `result` is `ended`, `ended_unconfirmed`, `other_connections_remain`, or `not_ended`, and `outcomes` holds one diagnostic code per Google sign-in Paperclip tried to end, in order. The field is absent for every other connection, and when every sign-in on it is still used by another Paperclip connection (so there was nothing to end), and a failure at Google never undoes the removal in Paperclip. See [Remove a connection](../../connectors/google-workspace.md#remove-a-connection) for what each result means.
+For a Google connection managed by Paperclip Cloud (Paperclip-managed sign-in), removing it also asks Cloud to end Paperclip's access at Google, and the response reports how that went in `removal.providerAccess`. Revoking one of its identities with `DELETE .../grants/{grantId}` does the same and returns `providerAccess` next to the grant. Both look like `{ "provider": "google", "result": "...", "outcomes": [...] }`, where `result` is `ended`, `ended_unconfirmed`, `other_connections_remain`, `retrying`, or `not_ended`, and `outcomes` holds one diagnostic code per Google sign-in Paperclip tried to end, in order. The field is absent for every other connection, and when every sign-in on it is still used by another Paperclip connection (so there was nothing to end), and a failure at Google never undoes the removal in Paperclip. See [Remove a connection](../../connectors/google-workspace.md#remove-a-connection) for what each result means.
 
 The three `stored-content` routes count and delete what Paperclip saved from the connection's tool calls: result previews, approval previews, app views, and the transcripts of runs that used the connection. They need a signed-in person (not an agent) with permission to configure the connection. `GET .../stored-content` returns the counts, `POST .../stored-content/deletion` starts a background deletion and returns `202` with `{ deletion }`, and `GET .../stored-content/deletion` returns the latest deletion's status (`pending` or `completed`). Add `?deleteStoredContent=true` to `DELETE /api/tool-connections/{connectionId}` to start the same deletion while removing the connection; the response then includes `contentDeletion`. See [Delete data read through a connection](../../connectors/reauthorize-and-disconnect.md#delete-data-read-through-a-connection).
+
+A dedicated account (an identity connected for one agent) can serve other agents too:
+
+```
+PUT /api/tool-connections/{connectionId}/grants/{grantId}/shared-agents
+```
+
+The body is `{ "agentIds": [...] }`, up to 1,000 agent IDs, and it replaces the list of other agents the account serves. It needs `connections:configure` for the connection, and only board users can call it: the person who connected the account, a company `owner` or `admin`, an instance admin, or the local board. Other board users get `403` (`Only the person who connected this account or a company admin can share it with other agents`). Every ID must be an agent in the company that isn't terminated (`422`, code `dedicated_account_agent_invalid`). An account whose grant isn't `active` returns `409` with code `dedicated_account_inactive` (*"Reconnect this dedicated account before you share it"*). The response is `{ grantId, agentIds }`.
 
 A connection can be **installed** onto a `company` or an `agent`, which is how you say who gets to see it at all:
 
@@ -570,6 +615,51 @@ When the instance can serve the role method, the `200` response has `available: 
 | `issuerPublished` | `true` once the company's signing key is published, so AWS can validate the issuer |
 
 Otherwise it answers `200` with `{ "available": false, "reason": "..." }`, where `reason` is `no_public_url`, `not_https`, `has_port`, `loopback`, or `address_changed` (the instance's address changed after the draft was saved; saving the draft again uses the current address). A connection that doesn't use an AWS role returns `422` with code `aws_role_setup_unavailable`. See [AWS](../../connectors/aws.md#connect-aws-with-a-role) for the setup in the app.
+
+#### Agent setup progress
+
+When you hand AWS setup to a coding agent outside Paperclip, the setup prompt can include a checklist for that agent to update. The page creates the checklist and keeps reading it as you; the agent writes to it with the bearer token in the prompt.
+
+```
+POST /api/companies/{companyId}/agent-setup-progress
+GET  /api/agent-setup-progress/{id}
+```
+
+Both are board-only. The create body is `{ "purpose": "aws_connection", "subjectId": "<connectionId>" }`; `aws_connection` is the only `purpose`. For it, `subjectId` is required (`422` with code `agent_setup_progress_subject_required` without it) and must be a connection in this company (otherwise `404`, *"Tool connection not found"*), and the caller needs `connections:configure` for that connection. The `201` response is sent with `Cache-Control: no-store` and holds:
+
+| Field | What it is |
+| --- | --- |
+| `progress` | The checklist: `id`, `companyId`, `purpose`, `subjectId`, `status` (`waiting`, `in_progress`, `done`, or `failed`), `items`, `summary`, `expiresAt`, `createdAt`, `updatedAt` |
+| `token` | The agent's bearer token. This response is the only place you see it, because the server stores just its SHA-256 digest. It stops working six hours after creation, and it can't change anything except this checklist |
+| `urls` | `checklist`, `item` (with a `{key}` placeholder), and `finish`: the three URLs the agent calls, on the instance's public address when it has one |
+
+`GET` returns the same checklist object. Only the person who created it can read it, apart from a local implicit board actor or an instance admin; anyone else, and any other company's checklist, gets `404` with *"Setup progress not found"*. Each change also goes out as an `agent_setup_progress.updated` live event.
+
+The agent's routes don't take a Paperclip session; they authenticate with `Authorization: Bearer <token>` alone:
+
+```
+PUT  /api/agent-setup-progress/{id}/checklist
+POST /api/agent-setup-progress/{id}/items/{key}
+POST /api/agent-setup-progress/{id}/finish
+```
+
+| Route | Body |
+| --- | --- |
+| `checklist` | `{ "items": [{ "key", "title", "status"?, "detail"? }] }`. Replaces the whole checklist: 1 to 20 items, each with its own `key` (lowercase letters, numbers, `-` and `_`, up to 40 characters), a `title` up to 120 characters, and an optional `detail` up to 500. `status` defaults to `pending` |
+| `items/{key}` | `{ "status", "detail"? }`. `status` is `pending`, `in_progress`, `done`, or `failed`. Leave `detail` out to keep it, or send `null` to clear it. A key that isn't on the checklist returns `404` |
+| `finish` | `{ "status": "done" \| "failed", "summary"? }`. `done` marks every item done; `failed` leaves them as they are. Finishing as `done` before setting a checklist returns `422` with `agent_setup_progress_empty` |
+
+The agent's routes can answer:
+
+| Status | Code | When |
+| --- | --- | --- |
+| `401` | `agent_setup_progress_unauthorized` | The token is missing or doesn't open this checklist |
+| `410` | `agent_setup_progress_expired` | The token's six hours are up |
+| `409` | `agent_setup_progress_finished` | The checklist already finished, and it refuses any further change |
+| `409` | `agent_setup_progress_conflict` | Another update changed the checklist at the same time. Send it again |
+| `429` | `agent_setup_progress_update_limit` | The checklist has had 300 updates |
+
+Creating a checklist and each change the agent makes write `agent_setup_progress.*` activity entries (`created`, `started`, `checklist_replaced`, `item_updated`, `finished`); the token is never logged.
 
 #### Machine sign-in
 
@@ -649,6 +739,7 @@ Profiles, entries, and bindings:
 
 ```
 GET    /api/companies/{companyId}/tools/profiles
+GET    /api/companies/{companyId}/tools/profiles/summary
 POST   /api/companies/{companyId}/tools/profiles
 PATCH  /api/tool-profiles/{profileId}
 DELETE /api/tool-profiles/{profileId}
@@ -661,7 +752,9 @@ POST   /api/companies/{companyId}/tools/profiles/{profileId}/unbind
 GET    /api/companies/{companyId}/tools/profiles/effective/agents/{agentId}
 ```
 
-That last one answers the question you'll actually ask most often: *given everything I have configured, what can this agent really use?*
+The `summary` route is the lighter list: it returns `profiles`, each with only its `id`, `name`, `status`, `updatedAt`, `summary`, and `newToolsPendingCount` (how many new tools wait for review), newest change first.
+
+The `effective` route answers the question you'll actually ask most often: *given everything I have configured, what can this agent really use?*
 
 When a connection's catalog refresh turns up tools your profile has never seen, they are held back rather than silently allowed:
 
@@ -735,7 +828,7 @@ GET  /api/issues/{issueId}/tool-call-progress
 ```
 
 - `model-context` stores what a card reports about what the person is looking at. The body takes optional `content` (up to 64 blocks; only text is kept) and `structuredContent`. An empty body clears it, and the stored context is capped at 16 KB (a larger one returns `413`). It returns `{ "updated": <boolean> }`, `false` when nothing changed. A change logs `issue.mcp_app_context_updated`. The task's next run gets the three most recently updated contexts in a section headed `App context (untrusted)`.
-- `messages` marks a comment as sent from a card. The card proposes a message, the person sends it as their own comment, and the chat then posts `{ "clientRequestId": <uuid> }` with that comment's request ID. It only matches the caller's own comment on the same task from the last 10 minutes; anything else returns `404` with `Comment not found`. Success returns `201` with the `commentId` and logs `issue.mcp_app_message_sent`.
+- `messages` records that a comment was sent from a card. The card proposes a message, the person sends it as their own comment, and the chat then posts `{ "clientRequestId": <uuid> }` with that comment's request ID. It only matches the caller's own comment on the same task from the last 10 minutes; anything else returns `404` with `Comment not found`. Success returns `201` with the `commentId` and logs `issue.mcp_app_message_sent`.
 - Both of those are for a signed-in person viewing the task who may comment on it. Board API keys and MCP clients get `403` with `Only a signed-in person viewing the task can do this` (agents are turned away earlier, because these routes are board-only), and someone who can't comment gets `403` with `You can't comment on this task`.
 - `tool-call-progress` gives a reloaded chat what it needs to redraw progress bars: the latest reported progress of up to 50 running app tool calls on the task from the last 24 hours, plus up to 50 calls that finished in the last hour, marked done. It's board-only and follows the task's read access.
 

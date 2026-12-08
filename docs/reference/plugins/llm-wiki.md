@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.517.0
+paperclip_version: v2026.1207.0
 seo_title: LLM Wiki Plugin
 seo_description: A cited, in-dashboard wiki your agents build and maintain from raw source material — issues, comments, documents, and files you drop into a folder.
 ---
@@ -22,7 +22,7 @@ The plugin ships as a published npm package, so any Paperclip install (Docker, s
 paperclipai plugin install @paperclipai/plugin-llm-wiki
 ```
 
-Or from the dashboard: **Settings → Plugins → Install Plugin**, paste `@paperclipai/plugin-llm-wiki`, submit.
+Or from the dashboard: **Settings → System plugins → Install system plugin**, paste `@paperclipai/plugin-llm-wiki`, submit.
 
 The plugin won't appear in `paperclipai plugin examples` — that command only lists the four built-in reference *example* plugins, not the full catalogue of first-party plugins. Install LLM Wiki by full package name.
 

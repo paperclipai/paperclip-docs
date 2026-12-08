@@ -1,12 +1,12 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1207.0
 seo_title: Connect Apps Through an MCP Aggregator
 seo_description: Reach apps that have no native Paperclip connector through Arcade, Composio, Executor, or Zapier, and pick the provider when an agent asks you to.
 ---
 
 # Connect apps through an MCP aggregator
 
-Some apps have no connector of their own in Paperclip. An **MCP aggregator** fills that gap: it is an outside service that connects to many apps on your behalf and hands them to Paperclip through one MCP server. Paperclip lists four of them on the **Connectors** page — **Arcade**, **Composio**, **Executor**, and **Zapier** — and they are available on every instance, with no setting to turn on.
+Some apps have no connector of their own in Paperclip. An **MCP aggregator** fills that gap: it is an outside service that connects to many apps on your behalf and hands them to Paperclip through one MCP server. Paperclip lists four of them on the **Plugins** page — **Arcade**, **Composio**, **Executor**, and **Zapier** — and they are available on every instance, with no setting to turn on.
 
 Keep one thing in mind throughout: the aggregator sits between your agent and the app. It holds the app sign-ins and carries the requests. Paperclip still decides which people and agents can use the connection and which of its tools they may call, but anything the aggregator does inside the app is governed on the aggregator's side.
 
@@ -32,7 +32,7 @@ Each provider has its own catalog entry and its own connection. The setup screen
 
 ## Set one up
 
-1. In the left sidebar, select **Connectors**, find the provider, and select it.
+1. In the left sidebar, select **Plugins**, find the provider, select it, then select **Connect**.
 2. Read the access summary above the main button. New gateway setup normally starts with everyone in your organization and all agents; select **Change** to narrow either audience. [Share a connector with people and agents](share-access.md) explains the choices.
 3. Paste the address into **MCP server URL** and select **Connect {provider}**, such as **Connect Arcade**. Composio uses its prefilled URL unless you open **Reuse an existing session**. Paperclip shows *"Connecting and discovering tools…"* while it reaches the server and reads its tool list.
 4. If the provider needs a sign-in, a provider window opens. Finish there and come back; Paperclip waits for confirmation.
@@ -96,7 +96,7 @@ For provider-specific setup and discovery, see [Composio](composio.md), [Arcade]
 
 ## Old Composio connections
 
-Composio connections made through Paperclip's earlier Composio integration no longer run. Add a new Composio connection from **Connectors**, set it up, then remove the old one. Credentials and permissions do not carry over. [Providers Paperclip recognizes but does not list](recognized-providers.md#composio-listed-again-old-connections-retired) has the details.
+Composio connections made through Paperclip's earlier Composio integration no longer run. Add a new Composio connection from **Plugins**, set it up, then remove the old one. Credentials and permissions do not carry over. [Providers Paperclip recognizes but does not list](recognized-providers.md#composio-listed-again-old-connections-retired) has the details.
 
 ## Related
 

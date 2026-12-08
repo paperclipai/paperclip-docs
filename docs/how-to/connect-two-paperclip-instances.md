@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1207.0
 seo_title: Connect Two Paperclip Instances
 seo_description: Let your agents file and follow up on tasks in a colleague's Paperclip instance by connecting it as an MCP server, with no code and no API keys.
 ---
@@ -34,7 +35,7 @@ Paperclip recognizes that the address belongs to another Paperclip instance and 
 
 ## 1. Copy their instance's address
 
-On **their** instance, open **Connectors**, select **Assistant Connection (MCP)**, then open **Set up manually** and choose **Other**. Copy the address shown there.
+On **their** instance, open **Plugins**, choose **Add** → **Assistant connection**, then open **Set up manually** and choose **Other**. Copy the address shown there.
 
 If you already know their host, the address is always `https://<their-host>/mcp/paperclip`.
 
@@ -44,7 +45,7 @@ If you already know their host, the address is always `https://<their-host>/mcp/
 
 ## 2. Paste it into your instance
 
-On **your** instance, open **Connectors** and select **Connect your own MCP server**. Paste the address and select **Continue**.
+On **your** instance, open **Plugins** and choose **Add** → **MCP server URL**. Paste the address and select **Continue**.
 
 ![The Connect your own MCP server card on the Robin's Studio instance, with the other instance's address pasted in](../user-guides/screenshots/light/connectors/paperclip-peer-paste-address.png)
 
@@ -118,7 +119,7 @@ Your agents can come back to it later — read its comments and status, reply, o
 
 ## Good to know
 
-- **Removing access.** On their instance, open **Assistant Connection (MCP)**; your connection is listed under **Your connected assistants**, where you can revoke it. On your instance, remove the connection from **Connectors**.
+- **Removing access.** On their instance, open **Assistant Connection (MCP)**; your connection is listed under **Your connected assistants**, where you can revoke it. On your instance, remove the connection from **Plugins**.
 - **Staying signed in.** The connection renews its access by itself. If it ever needs a fresh sign-in, it shows **Reconnect** on your instance.
 - **Renaming is safe.** You can rename the connection. Its tool names don't change, so agents, saved rules and pending approvals keep working.
 - **Use Connect your own MCP server.** If you paste a Paperclip address into another connector, such as Executor, Paperclip asks you to use **Connect your own MCP server** instead, so the naming and instructions above are set up.

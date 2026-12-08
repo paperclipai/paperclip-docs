@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1207.0
 seo_title: You.com Connector
 seo_description: Connect You.com by browser sign-in, API key, or a keyless free profile. Understand reduced tools, provider limits, and unverified setup.
 ---
@@ -16,7 +17,7 @@ You.com connects agents to its hosted web intelligence server. Choose browser si
 
 > **Unverified setup:** This procedure follows the pinned Paperclip definition and You.com's documentation. It has not been tested with a live You.com connection. Each step below is unverified.
 
-1. **Unverified:** Open **Connectors** and select **You.com**.
+1. **Unverified:** Open **Plugins**, select **You.com**, then select **Connect**.
 2. **Unverified:** Choose **Sign in with You.com**, **Use an API key**, or **Use the free profile**.
 3. **Unverified:** On **Access**, choose the identity and the agents that may use it.
 4. **Unverified:** Complete browser sign-in, paste the key into **You.com API key**, or continue without credentials for the free profile. Sign-in and key methods use `https://api.you.com/mcp`; the free method uses `https://api.you.com/mcp?profile=free`. Paperclip sends API keys as an `Authorization: Bearer` header.

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Zapier Connector
 seo_description: Reach thousands of apps through a Zapier MCP server. The generated URL is a credential — how to set it up safely, choose exposed actions, and troubleshoot.
 ---
@@ -23,7 +23,7 @@ The actions an agent can call are decided in Zapier, not Paperclip. This is the 
 
 1. In Zapier, create an MCP server and enable only the actions agents should have. Start with the smallest useful set.
 2. Copy the server's complete generated connection URL.
-3. Open **Connectors** and select **Zapier**.
+3. Open **Plugins**, select **Zapier**, then select **Connect**.
 4. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 5. Paste the full **MCP server URL** and select **Connect Zapier**. Paperclip verifies it can reach the server, then stores the URL as a secret.
 

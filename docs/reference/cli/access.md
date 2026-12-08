@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: CLI Access, Profile and Instance Admin
 seo_description: Check who you are on an instance, update profiles, handle invites and join requests, and administer users and instance-wide settings.
 ---
@@ -27,12 +27,23 @@ paperclipai openapi
 | Command | What it does |
 | --- | --- |
 | `health` | `GET /api/health`. Confirms the API is reachable. This is the same endpoint the CLI hints at when a connection fails. |
-| `whoami` | `GET /api/cli-auth/me`. Shows the current CLI auth identity — the persona, user, and scope the resolved credential maps to. Also available as `access whoami`. |
+| `whoami` | `GET /api/cli-auth/me` (the board identity view below calls `GET /api/whoami` instead). Shows the current CLI auth identity. Also available as `access whoami`. See the board identity view below for `--as`, `--company`, and `-C`. |
 | `openapi` | `GET /api/openapi.json`. Prints the full OpenAPI document. Always emitted as JSON regardless of `--json`. |
 
 > **Note:** `whoami` is the fastest way to verify which persona (board operator or agent) and which company your active profile resolves to before you run a state-changing command.
 
 The `access` group exists as a namespace for auth inspection and currently exposes `access whoami` as an alias of the top-level `whoami`.
+
+### Board identity view
+
+`whoami` switches to the board identity view when you pass `--as <profile>`, `--company <id-or-prefix>`, or `-C, --company-id <id>`, when `PAPERCLIP_PROFILE` is set, or when you run the CLI as `pc`. This view uses the same credential and company resolution as the [headless board commands](./board.md#shared-flags).
+
+```sh
+pc whoami
+paperclipai whoami --as builder
+```
+
+It prints the API base, the company name, prefix, and ID, the principal (an agent name, or the principal type with its profile and user), the agent identity policy, and any scopes. `--json` prints the raw response instead.
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Slack Connector
 seo_description: Connect a Slack bot so people can work with an agent from Slack: guided setup, account linking, Slack tools, approvals, scheduled messages, and fixes.
 ---
@@ -10,7 +10,7 @@ Slack gives your team a way to work with an agent without leaving the conversati
 
 There are two separate Slack connections in Paperclip, with separate credentials. For most teams, **Chat with an agent** is the one you want.
 
-> **Warning:** Slack is available, but it is not yet fully functional. Follow-up fixes are planned. The chat route is behind an experimental setting, and the separate agent-tool route has known compatibility limitations. Review both sections before relying on Slack for production work.
+> **Warning:** The chat route is behind an experimental setting, and the separate agent-tool route needs a Slack app you set up for Slack's MCP server. Review both sections before relying on Slack for production work.
 
 ## Which do you want?
 
@@ -19,7 +19,7 @@ There are two separate Slack connections in Paperclip, with separate credentials
 | People to start and continue work by talking to an agent in Slack, and that agent to read and post in Slack while it works | **Chat with an agent** | A Slack bot for one agent: mentions and DMs become Paperclip tasks, and the agent gets governed Slack tools |
 | An agent to use Slack's own hosted MCP server with a personal Slack authorization | **Use this connection as an agent tool** | Slack's MCP actions, governed by action permissions |
 
-Connecting one does not connect the other. When **Chat connectors** is on and you pick **Slack** under **Connectors**, Paperclip asks **Choose how to connect** and offers both options.
+Connecting one does not connect the other. When **Chat connectors** is on and you pick **Slack** under **Plugins** and select **Connect**, Paperclip asks **Choose how to connect** and offers both options.
 
 ---
 
@@ -36,7 +36,7 @@ People mention the agent in a channel or send it a direct message, and Paperclip
 
 ### Connect it
 
-Open **Connectors**, select **Slack**, then **Chat with an agent**. The first screen asks **Which agent do you want to chat with?** Pick the agent people will talk to. This agent is permanent for the connection; to represent a different agent, connect another Slack app.
+Open **Plugins**, select **Slack**, select **Connect**, then **Chat with an agent**. The first screen asks **Which agent do you want to chat with?** Pick the agent people will talk to. This agent is permanent for the connection; to represent a different agent, connect another Slack app.
 
 Every agent gets its own Slack app, so it shows up in Slack with its own name and avatar. How Paperclip creates that app depends on where you run Paperclip:
 
@@ -214,17 +214,21 @@ On the **Access** tab, **Personal Slack search** → **Your Slack search access*
 
 This route connects an agent to Slack's own hosted MCP server, using a personal Slack authorization instead of a bot.
 
-On Paperclip Cloud, this route needs a Slack OAuth app you create yourself, so new setup skips it when **Chat connectors** is off. Under the **Composio** or **Arcade** filter on the **Connectors** page, or in search, Slack appears as a card that says *Connect through Composio or Arcade.*, and **Connect** opens the provider choice. An agent that needs Slack asks you which provider to use. See [Connect apps through an MCP aggregator](mcp-aggregators.md). You keep the native route if you run Paperclip yourself, if **Chat connectors** is on, or if you already have a saved Slack connection.
+On Paperclip Cloud, this route needs a Slack OAuth app you create yourself, so new setup skips it when **Chat connectors** is off. Use the **Composio** or **Arcade** tab on the **Plugins** page to connect Slack through one of those providers instead. An agent that needs Slack asks you which provider to use. See [Connect apps through an MCP aggregator](mcp-aggregators.md). You keep the native route if you run Paperclip yourself, if **Chat connectors** is on, or if you already have a saved Slack connection.
 
 If what you want is an agent that reads and posts in Slack, the chat connection above already gives its agent governed Slack tools. You don't need this route as well for that.
 
-### Agent-tool compatibility notice
+### Set up your Slack app for the tool route
 
-**The Slack agent-tool route is available but has known compatibility limitations in v2026.1001.0.** That release still configures OAuth endpoints and scopes that differ from Slack's current hosted MCP requirements. A successful bot installation does not verify an MCP connection.
+Slack's hosted MCP server signs in a person, not a bot, so this route uses Slack's user-token OAuth endpoints (`https://slack.com/oauth/v2_user/authorize` and `https://slack.com/api/oauth.v2.user.access`). Earlier releases sent this route through Slack's bot install endpoints instead. You need an OAuth app of your own, created in [Slack app settings](https://api.slack.com/apps).
 
-See [Slack's MCP authentication requirements](https://docs.slack.dev/ai/slack-mcp-server/).
+Before you sign in, set up the app in Slack:
 
-Wait for a release with verified Slack MCP compatibility, or contact [support@paperclip.ing](mailto:support@paperclip.ing) before attempting this route. The access notes below explain the intended tool behavior; they are not a record of successful setup on this release.
+1. Under **OAuth & Permissions**, add the **Paperclip callback URL** that the setup screen shows. It must match exactly.
+2. Add the scopes Paperclip requests under **User Token Scopes**, not Bot Token Scopes.
+3. Under **Features → Agents & AI Apps**, turn on **Model Context Protocol**.
+
+The setup screen repeats these steps next to the **Client ID** and **Client secret** fields. If Slack refuses the sign-in, the screen says why, for example *"The provider rejected the requested permissions. Check your OAuth app’s configured scopes and try again."* when Slack rejects the requested scopes. If MCP access is off for the app, you see *"Slack MCP access is disabled for this app. Ask the Slack app owner to enable Model Context Protocol under Features → Agents & AI Apps, then try again."* See [Authorization never completes](verify-and-troubleshoot.md#authorization-never-completes) for the other messages.
 
 ### Access and actions
 
@@ -263,7 +267,8 @@ A read confirms the credential without putting a message in front of colleagues.
 | A question card only offers **Open in Paperclip** | The request needs Paperclip's full review screen, such as a rejection reason, an approval with side effects, or a very long request | Click **Open in Paperclip** and answer there. The Slack card updates and the result still arrives in the thread |
 | A scheduled or requested DM doesn't arrive | The responsible person has no linked Slack account, or the app lacks `im:write` | Link the account from **Access**, or reinstall with the updated manifest |
 | Signature verification failures | The signing secret does not match the installed app | Copy the current signing secret and reconnect |
-| Agent-tool route: "Slack MCP access is disabled for this app" | MCP access is switched off in the Slack app's settings; signing in doesn't turn it on | Ask the Slack app owner to enable MCP access, then refresh the connection |
+| Agent-tool route: "Slack MCP access is disabled for this app" | **Model Context Protocol** is switched off in the Slack app's settings; signing in doesn't turn it on | Ask the Slack app owner to enable it under **Features → Agents & AI Apps**, then try again |
+| Agent-tool route: *"The provider rejected the requested permissions."* | Slack rejected the scopes your OAuth app requests | Check that the scopes are listed under **User Token Scopes** in Slack, then sign in again |
 | The tool route asks for a client ID and secret | Expected — Slack requires your own OAuth app on this route | Register the app in Slack's console |
 
 ## Limitations

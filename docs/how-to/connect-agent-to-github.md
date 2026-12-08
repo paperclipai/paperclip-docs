@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Connect an Agent to GitHub and Open PRs
 seo_description: Wire a coding agent to a real repo so every issue you assign produces a branch, a working commit, and a pull request visible from both sides.
 ---
@@ -145,9 +145,9 @@ Store the App ID, installation ID, and private key as Paperclip secrets, and hav
 
 For a single-developer team running a couple of agents, Option A is enough. For anything that smells like a real team, go straight to Option B — or Option C below, which takes the token out of your hands entirely.
 
-### Option C — managed GitHub connection (Connectors) — durable, nothing to rotate
+### Option C — managed GitHub connection (Plugins) — durable, nothing to rotate
 
-If you connect GitHub through **Connectors** (Paperclip's app gallery, brokered through Paperclip Cloud), Paperclip resolves a GitHub credential for each run on its own — you never mint, store, or rotate a PAT. Each agent (or person) gets a durable GitHub identity that Paperclip exchanges for a short-lived token at run time and projects into the sandbox the agent runs in.
+If you connect GitHub through **Plugins** (Paperclip's app gallery, brokered through Paperclip Cloud), Paperclip resolves a GitHub credential for each run on its own — you never mint, store, or rotate a PAT. Each agent (or person) gets a durable GitHub identity that Paperclip exchanges for a short-lived token at run time and projects into the sandbox the agent runs in.
 
 Two things make this the sturdiest option:
 
@@ -158,7 +158,7 @@ With this connection, the agent creates and forks repositories through the conne
 
 Paperclip also receives GitHub webhooks over this connection — see [Review workflow](#6-review-workflow) for how a merged PR flows back into the issue on its own.
 
-Setup lives on the **Connectors → Connections** page rather than in an `env` block. The exact enrollment steps depend on your Paperclip Cloud setup, so follow the in-product flow there.
+Setup lives on the **Plugins** page rather than in an `env` block. The exact enrollment steps depend on your Paperclip Cloud setup, so follow the in-product flow there.
 
 > **How the server resolves a credential.** When Paperclip does git work for a project on your behalf — cloning a managed checkout, refreshing a base branch — it resolves a credential in this order: a managed GitHub connection first, then a company secret named `GITHUB_TOKEN`, `GH_TOKEN`, or `PAPERCLIP_GITHUB_TOKEN` (**Settings → Secrets**), then the server process environment. The token is handed to git through a credential helper, never written to disk, a URL, or the command line.
 
@@ -262,7 +262,7 @@ When the PR merges:
 - If the repo is wired through a **managed GitHub connection** (Section 3, Option C), Paperclip receives the `pull_request` webhook and keeps the linked PR's status in sync on its own — open flips to merged or closed, and a merged PR is confirmed back in the issue thread. A reviewer still owns the final `done` transition, but you no longer have to poll GitHub to notice the merge.
 - With PAT or GitHub App auth there's no webhook, so a reviewer agent — the CTO, a senior engineer, or you — moves the Paperclip issue to `done` with a comment including the merge SHA. If you want that automated without a managed connection, set up a [GitHub → Paperclip routine webhook](./wire-slack-discord-notifications.md#testing-the-loop) that listens to `pull_request.closed` with `merged: true` and PATCHes the linked issue. That's a 20-line script.
 
-On a [Paperclip Runner](../reference/adapters/paperclip-runner.md) agent, the merge is part of finishing. When the agent registers its PR as the task's deliverable, Paperclip won't accept `done` until GitHub confirms the PR merged. Paperclip asks GitHub with a company secret named `GITHUB_TOKEN`, `GH_TOKEN`, or `PAPERCLIP_GITHUB_TOKEN`, or else, for a public repository only, the server's own `GITHUB_TOKEN` or `GH_TOKEN`. An open, draft, or closed-without-merge PR keeps the task open, and the agent is told to carry it through CI, review, and merge. See [Run succeeds, task stays in progress](./debug-stuck-heartbeat.md#7-run-succeeds-task-stays-in-progress-then-the-agent-wakes-itself-again).
+On a [Paperclip Runner](../reference/adapters/paperclip-runner.md) agent, the merge is part of finishing. Except in a one-to-one chat with an agent or a review assignment, when the agent registers its PR as the task's deliverable, Paperclip won't accept `done` until GitHub confirms the PR merged. Paperclip asks GitHub with the run's own GitHub identity: if the run works through a managed GitHub connection, that connection is used, so a private PR the agent merged can be verified. If the run can't get a credential for that identity, because the connection is revoked or unavailable, no single account on it matches the run, or the run is low-trust, Paperclip doesn't fall back to another identity, and the task stays open. Otherwise, when no managed GitHub connection is set up for the agent or its company, the PR is checked with a company secret named `GITHUB_TOKEN`, `GH_TOKEN`, or `PAPERCLIP_GITHUB_TOKEN`, then the server's own token, which only reads public repositories. An open, draft, or closed-without-merge PR keeps the task open, and the agent is told to carry it through CI, review, and merge. See [Run succeeds, task stays in progress](./debug-stuck-heartbeat.md#7-run-succeeds-task-stays-in-progress-then-the-agent-wakes-itself-again).
 
 If the PR is rejected, change the issue back to `in_progress` with a comment naming what to fix. The agent picks it up on its next heartbeat, pushes a follow-up commit to the same branch, and the PR re-runs CI.
 
@@ -277,6 +277,9 @@ The worktree's remote is HTTPS, but the agent's environment doesn't have `GITHUB
 
 **The run never started — it's blocked with `push_write_credential_missing`.**
 The preflight decided this run needs push credentials and couldn't find `GH_TOKEN` or `GITHUB_TOKEN` bound at agent or project scope. Bind one (Step 3) and the run dispatches. If the task genuinely doesn't need to push, check whether its title or description reads like a PR deliverable — that's the second trigger.
+
+**A GitHub connection card appeared in the task after a clone, push, or `gh` call failed.**
+The run hit a GitHub sign-in error, and the agent had no usable GitHub connection, so Paperclip asked the task's responsible person to connect GitHub. The run is marked **Waiting for GitHub connection**. Connect GitHub from the card (Option C), or decline it and bind a token instead (Option A). See [Connection Intents](../reference/api/connection-intents.md#a-github-request-paperclip-opens-itself).
 
 **`gh: command not found`.**
 The agent host doesn't have the GitHub CLI installed. `brew install gh` or pull it from the [official releases](https://github.com/cli/cli/releases). The Claude Code adapter does not bundle `gh` — it has to be on `PATH` for the heartbeat process.

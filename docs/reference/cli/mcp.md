@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: MCP Device Login and Proxy Commands
 seo_description: Authorize an assistant through browser device consent, then expose Paperclip tools over local stdio with the CLI's private credential store.
 ---
@@ -58,7 +58,7 @@ Your client's surrounding configuration format may differ. Call `paperclip_conne
 
 Credentials stay under `$PAPERCLIP_HOME/mcp`, or `~/.paperclip/mcp` by default. The CLI uses private directories and files, replaces credentials atomically, and serializes refresh across processes. Access is bound to the exact resource URL; redirects are rejected.
 
-When login replaces an existing credential for the same instance, the CLI attempts to revoke the old connection. If that fails, it tells you to revoke it in Paperclip. You can always revoke from **Connectors → Assistant Connection (MCP)** or `/assistant-connections`.
+When login replaces an existing credential for the same instance, the CLI attempts to revoke the old connection. If that fails, it tells you to revoke it in Paperclip. You can always revoke from **Plugins → Assistant Connection (MCP)** or `/assistant-connections`.
 
 Keep tokens and private device codes out of chat and project configuration. The displayed verification code is for the human to compare during consent.
 

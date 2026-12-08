@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Execution Workspaces
 seo_description: Give agents a real folder with your code checked out. Covers workspace modes, keeping reused workspaces consistent, runtime services, and HTTPS previews.
 ---
@@ -291,7 +291,7 @@ The **Workspace settings** card holds the editable fields for the workspace. Mos
 - **Provider path / ref** — the path or reference used by the workspace provider. For git worktrees this is the worktree path; for other providers it's whatever reference that provider needs.
 - **Repo URL** — the remote URL the working directory was cloned from. Used for linking out to GitHub/GitLab in the UI.
 - **Base ref** — the ref the workspace branched off from, for example `origin/main`.
-- **Provision command** — runs when Paperclip prepares this execution workspace (for example, a script that clones a worktree and installs dependencies). If you leave it empty on a git worktree and your repository has a `scripts/provision-worktree.sh` file, Paperclip runs `bash ./scripts/provision-worktree.sh` instead. A command you set always wins. Keep that script quick, because it can run each time Paperclip prepares the worktree for an agent, including when it reuses an existing one. The Paperclip repository itself deliberately ships no file at that path, so agents working on Paperclip don't wait on a dependency install every turn. Its setup script is `scripts/setup-paperclip-worktree.sh`; set `bash ./scripts/setup-paperclip-worktree.sh` as the provision command if you want it, and update any project that still points at `bash ./scripts/provision-worktree.sh`, because that file no longer exists there.
+- **Provision command** — runs when Paperclip prepares this execution workspace (for example, a script that clones a worktree and installs dependencies). If you leave it empty on a git worktree and your repository has a `scripts/provision-worktree.sh` file, Paperclip runs `bash ./scripts/provision-worktree.sh` instead. A command you set always wins. Keep that script quick, because it can run each time Paperclip prepares the worktree for an agent, including when it reuses an existing one. Paperclip's own repository has no file at that path, so its worktrees get no default provision step. To run Paperclip's own setup, enter `bash ./scripts/setup-paperclip-worktree.sh` as the provision command. A project on the Paperclip repository that still has `bash ./scripts/provision-worktree.sh` set needs changing, since that repository doesn't have that file.
 - **Teardown command** — runs when the execution workspace is archived or cleaned up.
 - **Cleanup command** — an optional workspace-specific cleanup step that runs before teardown (for example, killing a stuck `vite` process).
 
@@ -505,6 +505,8 @@ A task in a project with no repository doesn't get a Git worktree. Its agent wor
 3. **Orphans cleared after a grace period.** Some task directories have no live workspace attached, for example because a shared workspace was archived by hand and the task no longer points at it. Paperclip deletes one once two things are true for `PAPERCLIP_TASK_DIRECTORY_ORPHAN_GRACE_DAYS` (seven days by default): its task tree has been closed that long, and none of its files has changed in that time. If the task no longer exists, only the file check applies. No restore point is made for these, and an active run, service, lease, or recovery action always keeps the directory.
 
 Turn it on with `PAPERCLIP_TASK_DIRECTORY_RETENTION_ENABLED=true`. It doesn't need Git expiration, but saving and removing finished directories needs restore points (`PAPERCLIP_GIT_RESTORE_POINTS_ENABLED=true`, plus `PAPERCLIP_SECRETS_MASTER_KEY` on S3 storage). It starts in dry-run mode, where it only logs each directory it inspects (look for `Isolated task directory retention inspected` and `Isolated task directory inspected`, with an outcome of `dry_run` and the bytes it would free). Set `PAPERCLIP_TASK_DIRECTORY_RETENTION_DRY_RUN=false` when you're happy with what it reports.
+
+**Tasks with no project.** A task with no project at all can also run in an isolated workspace without a repository, as long as neither the agent nor the task sets its own workspace strategy. On the Paperclip host, in a sandbox, or in a plugin environment, its agent gets its own task directory instead of the task being stopped for having no project. A [low-trust](../../administration/trust-and-low-trust-review.md) task gets one only in a sandbox. On an SSH environment, an isolated task still needs a project.
 
 ---
 

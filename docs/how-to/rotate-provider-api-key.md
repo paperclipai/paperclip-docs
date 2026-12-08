@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Update or Rotate a Provider API Key
 seo_description: Swap the credential a running agent uses — after a provider rotation, an expiry, or a move from subscription login to a console-issued key.
 ---
@@ -38,6 +38,8 @@ Use this when the key was pasted directly into the agent's environment variables
 Your agent's next run picks up the new value. No restart needed.
 
 > **Tip:** When a value looks like a credential, the row offers **Store as secret**. Click it, name the secret, click **Store & bind** to move the key into the secret store and point the row at it, and then click **Save changes**, so your next rotation can use Path B.
+>
+> If a secret with that name already exists, the popover tells you so and offers choices. **Use existing secret** binds the row to that secret as it is. **Save as new version** saves your new key as the secret's next version and binds the row to it, which rotates the secret in the same step. It only appears when the existing secret is active and isn't a reference to an external store. Or type a different name and click **Store & bind**.
 
 ![The Environment variables card on an agent's Harness / Runtime page, with a GITHUB_TOKEN row bound to a secret and an Add variable link](../user-guides/screenshots/light/agents/test-environment-fail.png)
 
@@ -62,7 +64,7 @@ Use this when the key's row on the agent's **Secrets & variables** page shows a 
 ```
 
 1. Open **Settings → Secrets**.
-2. Find the secret the agent is referencing — if Paperclip suggested the name, it's the env var name in lowercase (`anthropic_api_key`, `openai_api_key`, etc.). Type part of the name into **Search all secrets** if the list is long. A key Paperclip saved for you when you connected a company-shared model account sits under **Managed by Paperclip** at the bottom of the list, in the **Model sign-ins** group, where it's shown as **Model provider key**.
+2. Find the secret the agent is referencing — if you created it with **Store as secret**, Paperclip suggested the env var name in lowercase (`anthropic_api_key`, `openai_api_key`, etc.). Type part of the name into **Search all secrets** if the list is long. A key Paperclip saved for you when you connected a company-shared model account sits under **Managed by Paperclip** at the bottom of the list, in the **Model sign-ins** group, where it's shown as **Model provider key**.
 3. Click the secret to open its detail panel. The **Agents that can use it** section shows which agents receive it.
 4. Click **Replace value**, paste the new key into **New value**, and click **Save new value**. Paperclip stores it as a new version and bumps `latestVersion`; the old value is kept as an earlier version.
 5. Open the agent, choose **Harness / Runtime**, and click **Run test** in the **Test your agent** card to confirm the new value works.

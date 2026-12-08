@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Google Workspace Connector
 seo_description: Connect Gmail, Drive, and Calendar with one Google account, choose read-only or read and write per service, and see what agents can do with each.
 ---
@@ -20,20 +20,20 @@ The built-in Google Workspace connector stays switched off until someone turns i
 - **Default:** off, on self-hosted instances and on Paperclip Cloud.
 - **Who can turn it on:** on a self-hosted instance, an instance admin. On Paperclip Cloud, someone with the Admin role on the Cloud stack. If the card shows **Managed by Paperclip Cloud**, Cloud sets the value and the toggle is locked. [Experimental features](../experimental/overview.md#if-a-toggle-is-locked) explains the badge.
 
-**While it's off**, the **Connectors** page does not list Google Workspace. You get the Google apps from Composio and Arcade instead: Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets, and Google Slides appear under the **Composio** or **Arcade** filter, or when you search, as cards that say *Connect through Composio or Arcade.* Google Chat comes through Composio only. Selecting **Connect** starts [the aggregator setup](mcp-aggregators.md), and you sign in to Google inside that provider. Agents can't find or request the built-in connector either.
+**While it's off**, the **Plugins** page does not list Google Workspace. You get the Google apps from Composio and Arcade instead: Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets, and Google Slides appear under the **Composio** or **Arcade** filter, or when you search, as cards that say *Connect through Composio or Arcade.* Google Chat comes through Composio only. Selecting **Connect** starts [the aggregator setup](mcp-aggregators.md), and you sign in to Google inside that provider. Agents can't find or request the built-in connector either.
 
 **Connections you already have** depend on which connector they use:
 
 | Saved connection | While the toggle is off |
 | --- | --- |
-| Built-in **Google Workspace** | Stays listed on **Connectors**, but stops working. Its actions disappear from agents' tool lists, direct calls are refused with `403` and `connector_unavailable`, and opening setup or **Reconnect** shows *"Google Workspace is not available on this instance."* Nothing is deleted: turn the toggle on and the connection is back |
+| Built-in **Google Workspace** | Stays listed on **Plugins**, but stops working. Its actions disappear from agents' tool lists, direct calls are refused with `403` and `connector_unavailable`, and opening setup shows *"Google Workspace is not available on this instance."* Nothing is deleted: turn the toggle on and the connection is back |
 | Single-service, such as **Gmail** or **Google Drive** | Not affected. It stays listed and keeps working |
 
 > **Warning:** If your agents rely on a saved built-in Google Workspace connection, turn the toggle on after upgrading. The default is off, so those agents lose their Google tools until you do.
 
 ## When to pick this over the single-service connectors
 
-With the toggle on, Google Workspace is the connector the **Connectors** page offers for new Google accounts. The nine single-service connectors (Gmail, Google Calendar, Google Chat, Google Docs, Google Drive, Google People, Google Sheets, Google Slides, and Google Workspace Search) are no longer listed for new setup. They still appear on the page if you already have a saved connection to one of them, and those connections keep working as before.
+With the toggle on, Google Workspace is the connector the **Plugins** page offers for new Google accounts. The nine single-service connectors (Gmail, Google Calendar, Google Chat, Google Docs, Google Drive, Google People, Google Sheets, Google Slides, and Google Workspace Search) are no longer listed for new setup. They still appear on the page if you already have a saved connection to one of them, and those connections keep working as before.
 
 Pick Google Workspace when you want:
 
@@ -47,7 +47,7 @@ Some things are only on the older connectors. Google Workspace does not offer Go
 - The [Google Workspace connector (Paperclip) toggle](#turn-on-the-built-in-connector) switched on for your instance.
 - A Google Workspace account that can already open the mail, files, and calendars you want agents to use.
 - Developer Preview registration for that account, confirmed by Google.
-- For the Paperclip-managed sign-in, an instance connected to Paperclip. If it isn't yet, setup opens on **Connect with Paperclip**, where you connect it once. Otherwise, your own Google OAuth client: [Set up your own Google OAuth app](google-setup.md) is the complete procedure; enable the APIs listed there for each service you plan to select.
+- On your own Paperclip server, your own Google OAuth client. Paperclip-managed Google sign-in is offered only on Paperclip Cloud. [Set up your own Google OAuth app](google-setup.md) is the complete procedure; enable the APIs listed there for each service you plan to select.
 
 ## Choose services and access
 
@@ -59,7 +59,7 @@ When you start the connection, Paperclip opens a **Connect Google Workspace** pi
 | **Drive** | Drive files, plus Docs, Sheets, and Slides | **Read only** or **Read & write** |
 | **Calendar** | Your calendars and events | **Read only** or **Read & write** |
 
-All three start switched on with **Read & write**. Switch a service off to leave it out entirely, or set it to **Read only**. You need at least one service on to continue. If you select **Cancel**, Paperclip creates nothing and remembers your choices for the next try.
+All three start switched on with **Read & write**. Switch a service off to leave it out entirely, or set it to **Read only**. You need at least one service on to continue. If you select **Cancel** in the picker, you go back to the previous step and Paperclip remembers your choices for the next try. To back out of setup completely, select **Cancel** at the top of the screen.
 
 Your picks decide what Paperclip asks Google for:
 
@@ -75,19 +75,15 @@ Together, these are the 14 Google permissions this connector can ever ask for. I
 
 ### Read what you're agreeing to
 
-Below the services, the picker shows a short data-use summary that follows your current choices. It's the last thing you see in Paperclip before Google's consent screen.
-
-- **What agents can do** has one line for each service you switched on, worded for the access level you picked. Services you switched off aren't mentioned. For Gmail on **Read & write**, it points out that Google's permission screen mentions sending email, and that Paperclip does not send email.
-- **How your data is used** explains that agents read the content only to do the tasks you give them, that the content is sent to the AI model provider configured for your workspace, that it isn't used to train general AI models, and that results are saved in the task and its run history until you delete them, even after you disconnect.
-- A link, **Read our privacy policy, including how we meet Google's Limited Use requirements**, opens Paperclip's privacy policy in a new tab.
+Below the services, a link, **Read our privacy policy, including how we meet Google's Limited Use requirements**, opens Paperclip's privacy policy in a new tab.
 
 With every service switched off, the picker shows *"Select at least one service to continue."* instead of the summary.
 
 ## Connect Google Workspace
 
-1. Open **Connectors** and select **Google Workspace**.
+1. Open **Plugins**, select **Google Workspace**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. Google Workspace connects as you or as an organization identity. To change the identity, narrow the agents, or pick another sign-in method, select **Change**.
-3. Choose how to sign in. Paperclip uses the Paperclip-managed sign-in when your instance offers it, and you have nothing to set up in Google Cloud. To use your own Google OAuth app instead, pick it under **Change** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md).
+3. Choose how to sign in. On Paperclip Cloud, Paperclip uses the Paperclip-managed sign-in when it is offered, and you have nothing to set up in Google Cloud. To use your own Google OAuth app instead, pick it under **Change** and supply the client ID and secret from [Set up your own Google OAuth app](google-setup.md). On your own Paperclip server, your own OAuth app is the only choice, and setup explains why: *"Connecting Google through Paperclip works only on Paperclip Cloud. On your own Paperclip server, connect Google with your own Google OAuth client."*
 4. Start the connection. The service picker opens; choose services and access, then select **Continue**.
 5. Complete Google's consent screen with the registered Workspace account.
 
@@ -123,13 +119,13 @@ An agent that calls an action you have not granted gets *"This Google action nee
 
 The same limit applies the other way. If your Google account already granted Paperclip broader access in the past, the connection still stops at what you picked this time.
 
-When a connection shows **Reconnect required**, selecting **Reconnect** on its page opens the picker again, filled in with the access you saved, along with the data-use summary. Select **Continue** to sign in with the same access, or change a service first and Google is asked for the new set instead. Connecting another identity from the connection's page, such as **Connect as me**, goes through the same picker. If Paperclip can't load your saved access, the picker says so and leaves the connection unchanged, so a reconnect never quietly falls back to the defaults.
+When a connection shows **Reconnect required**, selecting **Reconnect** on its page opens the picker again, filled in with the access you saved. Select **Continue** to sign in with the same access, or change a service first and Google is asked for the new set instead. Connecting another identity from the connection's page, such as **Connect as me**, goes through the same picker. If Paperclip can't load your saved access, the picker says so and leaves the connection unchanged, so a reconnect never quietly falls back to the defaults.
 
-To change access on a connection that's working, select **Add account** on the **Google Workspace** row in **Connectors**, make your choices in the picker, and complete Google's consent. That creates a new connection, so set its actions on the **Permissions** tab, then remove the old connection.
+To change access on a connection that's working, select **Add account** on the **Google Workspace** row in **Plugins**, make your choices in the picker, and complete Google's consent. That creates a new connection, so set its actions on the **Permissions** tab, then remove the old connection.
 
 ## Remove a connection
 
-When you remove a connection that uses the Paperclip-managed sign-in, or revoke an identity on it whose sign-in nothing else in Paperclip still uses, Paperclip also asks Paperclip Cloud to end Paperclip's access at Google. The removal in Paperclip always goes ahead, even when Google can't be reached, and the confirmation tells you how it went:
+When you remove a connection that uses the Paperclip-managed sign-in, or revoke an identity on it, Paperclip also asks Paperclip Cloud to end Paperclip's access at Google for each sign-in that nothing else in Paperclip still uses. The removal in Paperclip always goes ahead, even when Google can't be reached, and the confirmation tells you how it went:
 
 | You see | What it means |
 | --- | --- |
@@ -138,7 +134,7 @@ When you remove a connection that uses the Paperclip-managed sign-in, or revoke 
 | *"Paperclip's access was ended at Google. If more than one Google account was connected here, check your Google account's third-party connections to be sure."* | Access ended for at least one Google sign-in on the connection, but another is still used by other Paperclip connections, so Google keeps that one. Select **Open Google account connections** to check which accounts still list Paperclip |
 | *"Paperclip removed the connection but couldn't end its access at Google. You can remove Paperclip from your Google account's third-party connections."* | Paperclip couldn't get the access ended at Google. Select **Open Google account connections** and remove Paperclip there yourself |
 
-A connection made with your own Google OAuth app is only removed in Paperclip. To end its access, remove the app from the Google account's third-party connections. Either way, results agents already saved in tasks and run history stay until you delete them; see [Reauthorize, revoke, or disconnect](reauthorize-and-disconnect.md).
+A connection made with your own Google OAuth app is only removed in Paperclip. To end its access, remove the app from the Google account's third-party connections. Either way, what agents already wrote into tasks stays until you delete it, while Paperclip deletes what it saved from the connection's tool calls and runs for you; see [Delete data read through a connection](reauthorize-and-disconnect.md#delete-data-read-through-a-connection).
 
 ## Try it
 
@@ -154,17 +150,16 @@ Expect your next event, which you can confirm in Google Calendar. This checks th
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| **Google Workspace** is not on the **Connectors** page | The [toggle](#turn-on-the-built-in-connector) is off | Turn it on, or use the Google apps offered through Composio or Arcade |
+| **Google Workspace** is not on the **Plugins** page | The [toggle](#turn-on-the-built-in-connector) is off | Turn it on, or use the Google apps offered through Composio or Arcade |
 | A saved connection stopped working, and **Reconnect** says *"Google Workspace is not available on this instance."* | The [toggle](#turn-on-the-built-in-connector) is off | Turn it on. The connection was not deleted |
 | Google refuses before the consent screen | Developer Preview registration is incomplete for the account or Cloud project | Finish registration and retry |
-| Setup opens on **Connect with Paperclip** | The instance isn't connected to Paperclip yet | Select **Connect with Paperclip** to connect it (you only do this once), or select **Use your own Google Workspace OAuth app** |
-| Setup opens on *Google Workspace sign-in is unavailable* | The instance is connected, but Cloud is not offering the Google Workspace profile right now | Select **Try again**, or select **Use your own Google Workspace OAuth app** |
+| The Paperclip-managed sign-in is not offered | The instance is self-hosted, where Paperclip-managed Google sign-in isn't available, or Cloud is not offering the Google Workspace profile | Use your own Google OAuth app |
 | A new Paperclip-managed Google Workspace sign-in is rejected | New Google Workspace requests rely on an updated Paperclip-hosted OAuth broker, and an older broker may reject them | Try again later, or use your own Google OAuth app. Existing single-service Google connections keep working |
 | **Continue** is greyed out in the picker | Every service is switched off | Switch on at least one service |
 | A whole service's actions are missing | The service was switched off in the picker, or you declined its permissions at Google | Select **Add account** on the **Google Workspace** row, switch the service on, approve it at Google, then remove the old connection |
 | Read actions work but write actions are missing | The service is on **Read only** | Select **Add account** on the **Google Workspace** row, choose **Read & write**, approve the new permissions at Google, then remove the old connection |
 | You need Google Chat, contacts, or cross-service search | Not offered by Google Workspace | Use an existing [Google Chat](google-chat.md), [Google People](google-people.md), or [Google Workspace Search](google-workspace-search.md) connection |
-| **Needs attention** | The Google token expired or was revoked | Select **Reconnect** |
+| **Needs attention** | The Google token expired or was revoked. If someone removed Paperclip from their Google account, the message reads *"Access to this app ended. Reconnect to continue."*, and agents aren't offered the connection's tools until it's reconnected | Select **Reconnect** |
 
 Limitations: one connection covers one Google account. No sending mail, no deleting or re-sharing Drive files, and no editing of arbitrary existing Drive files outside Docs, Sheets, and Slides. Google's Workspace MCP servers remain in Developer Preview, so treat the surface as subject to change.
 

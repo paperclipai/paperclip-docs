@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Sandbox Providers
 seo_description: Provider plugins that let Paperclip provision external compute as the execution environment for agent runs, instead of running them on the host.
 ---
@@ -120,7 +120,7 @@ When Paperclip keeps a sandbox for later inspection or repair instead of deletin
 
 ### Resource overrides need an image
 
-Optional `cpu` (cores, default `4`), `memory` (GiB; one of `1`, `2`, `4`, `8`, default `4`), `disk` (GiB, default `10`), and `gpu` (units) let you request a larger sandbox — but Daytona only honours resource overrides on image-backed creation. Snapshot/default creation rejects them. The driver enforces this up front: if you set any of these fields without an `image`, validation fails with a clear Paperclip error ("Daytona resource settings require image-backed sandbox creation; snapshot/default sandbox creation cannot override CPU, memory, disk, or GPU.") instead of letting Daytona return an opaque one. When a sandbox is created, a config with a `snapshot` has its resource fields dropped, because the snapshot carries its own sizing. With neither an `image` nor a `snapshot`, creation fails with "Daytona resource settings require image-backed sandbox creation; default sandbox creation cannot override CPU, memory, disk, or GPU." To run a sized sandbox, configure an `image`; otherwise leave the resource fields unset and Daytona uses its defaults. The default image reference is `daytonaio/sandbox:0.8.0`.
+Optional `cpu` (cores, default `4`), `memory` (GiB; one of `1`, `2`, `4`, `8`, default `4`), `disk` (GiB, default `20`), and `gpu` (units) let you request a larger sandbox — but Daytona only honours resource overrides on image-backed creation. Snapshot/default creation rejects them. The driver enforces this up front: if you set any of these fields without an `image`, validation fails with a clear Paperclip error ("Daytona resource settings require image-backed sandbox creation; snapshot/default sandbox creation cannot override CPU, memory, disk, or GPU.") instead of letting Daytona return an opaque one. When a sandbox is created, a config with a `snapshot` has its resource fields dropped, because the snapshot carries its own sizing. With neither an `image` nor a `snapshot`, creation fails with "Daytona resource settings require image-backed sandbox creation; default sandbox creation cannot override CPU, memory, disk, or GPU." To run a sized sandbox, configure an `image`; otherwise leave the resource fields unset and Daytona uses its defaults. The default image reference is `daytonaio/sandbox:0.8.0`. These defaults are what the environment form fills in for you, so a new Daytona environment saved with them gets a 20 GiB disk (it was 10 GiB before Daytona plugin version 0.1.11).
 
 ### Warm runner lifecycle (opt-in)
 

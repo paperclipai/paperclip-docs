@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: CLI Agent Commands
 seo_description: Hire, inspect, configure, and steer the AI workers doing your company's work, including adapters, budgets, and lifecycle changes.
 ---
@@ -41,7 +41,7 @@ paperclipai agent list --company-id <company-id>
 paperclipai agent get <agent-id>
 ```
 
-`agent list` requires `-C, --company-id <id>` and returns every agent in the company with its role, status, who it reports to, and its monthly budget versus monthly spend (in cents). `agent get <agentId>` returns one full agent record. Use `--json` on either when you are scripting.
+`agent list` requires `-C, --company-id <id>` and lists the company's agents with its role, status, who it reports to, and its monthly budget versus monthly spend (in cents). `agent get <agentId>` returns one agent record. Use `--json` on either when you are scripting.
 
 ---
 
@@ -95,6 +95,7 @@ paperclipai agent pause <agent-id>
 paperclipai agent resume <agent-id>
 paperclipai agent approve <agent-id>
 paperclipai agent terminate <agent-id>
+paperclipai agent clear-error <agent-id>
 ```
 
 | Command | Use |
@@ -103,6 +104,7 @@ paperclipai agent terminate <agent-id>
 | `agent resume` | Resume a paused agent. |
 | `agent approve` | Approve a pending agent — for example one created by a hire request awaiting board sign-off. |
 | `agent terminate` | Terminate an agent. Use this to retire a worker rather than deleting its record. |
+| `agent clear-error` | Clear an agent's error status so it goes back to `idle`. It only works on an agent in `error` status; the server answers `409` for any other status, including a terminated or pending-approval agent, and for an agent whose reporting chain needs repair. Clearing the status doesn't fix whatever caused the error. |
 
 ---
 
@@ -233,7 +235,7 @@ paperclipai agent task-sessions <agent-id>
 | Command | Use |
 |---|---|
 | `agent runtime-state` | Get the agent's current runtime state. |
-| `agent runtime-state:reset-session` | Reset the agent's runtime session. Pass `--task-key <key>` to reset one specific task session; omit it to reset the agent's session broadly. Use this when an agent is wedged on stale session state. |
+| `agent runtime-state:reset-session` | Reset the agent's runtime session. Pass `--task-key <key>` to reset one specific task session; omit it to reset the agent's session broadly. The key is trimmed, and a blank key (such as `--task-key " "`) is rejected instead of being treated as a full reset. Use this when an agent is wedged on stale session state. |
 | `agent task-sessions` | List the agent's task sessions. |
 
 ---
@@ -284,6 +286,43 @@ paperclipai agent instructions-file:delete <agent-id> --path notes.md --yes
 > **Warning:** `instructions-file:put` and `instructions-file:delete` can't send the base hash the server asks for, so they only work on supporting files in an external bundle. In a managed bundle, which is what a new agent gets by default, they return `422`. Saving the entry file (`AGENTS.md` by default) returns `422` in every mode, and you can't delete it. For those cases, use the [instructions file API](../api/agents.md#saving-files).
 
 > **Tip:** Prefer `--content-file` over `--content` for anything multi-line. It keeps shell quoting out of the way and lets you version the instructions file in your own repo.
+
+---
+
+## `agent connect` and `agent login`
+
+Use these when you want a terminal tool to act as a headless agent with the [board commands](./board.md). Both save the agent's key as a local profile you select later with `--as <name>`. They take the board flags (`--api-base`, `--api-key`, `--company`, `-C, --company-id`, `--as`, `--json`, and the rest listed on [Headless Board Commands](./board.md#shared-flags)), not `--profile`.
+
+```sh
+paperclipai agent connect builder --role engineer --ttl 7d
+paperclipai agent login --name reviewer
+pc tasks claim --ready build/ --as builder
+```
+
+`agent connect <name>` reuses the non-terminated agent with that name (or URL key) unless it's still pending approval, or creates a headless agent if there is none and the company doesn't require board approval for new agents, mints an API key for it, and saves a local profile.
+
+| Flag | Use |
+|---|---|
+| `--role <role>` | Agent role (e.g. `security`, `engineer`, `general`). Defaults to `general`. |
+| `--ttl <duration>` | Key TTL duration (e.g. `7d`, `24h`). |
+| `--save-profile <name>` | Profile name to save under. Defaults to `<name>`. |
+| `--reveal-key` | Print the unredacted `PAPERCLIP_API_KEY` to stdout. |
+
+It prints export lines for `PAPERCLIP_API_URL`, `PAPERCLIP_COMPANY_ID`, `PAPERCLIP_AGENT_ID`, and `PAPERCLIP_PROFILE`. The `PAPERCLIP_API_KEY` line is a redacted comment unless you pass `--reveal-key`. With `--json` you get the profile path, agent and company IDs, the key ID and expiry, and the same exports.
+
+`agent login --name <name>` gets the key through browser approval instead. It prints an approval URL, opens it in your browser unless you pass `--no-browser`, waits until you approve, and then saves the profile.
+
+| Flag | Use |
+|---|---|
+| `--name <name>` | Agent name to create or connect. Required. |
+| `--role <role>` | Agent role. Defaults to `general`. |
+| `--ttl <duration>` | Key TTL duration (e.g. `7d`). Only applied when the server falls back to the board-token flow; a key approved directly has no expiry. |
+| `--save-profile <name>` | Profile name to save under. Defaults to `--name`. |
+| `--no-browser` | Do not try to open a browser automatically. |
+
+`agent login` fails if the approval is cancelled or expires first.
+
+Profiles are saved as `profiles/<name>.json` in the CLI's local store. See [Local store](./board.md#local-store) for where that is.
 
 ---
 

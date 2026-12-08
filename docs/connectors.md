@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Paperclip Connectors
 seo_description: Every service Paperclip can connect, grouped by what it is for, with the access model, action permissions, and a setup guide behind each one.
 ---
@@ -8,20 +8,65 @@ seo_description: Every service Paperclip can connect, grouped by what it is for,
 
 A **connector** is a saved connection to an outside service: a Gmail mailbox, a GitHub organization, a Notion workspace, a PostHog project. You set one up once, decide who and what it is for, and Paperclip carries that decision into every run.
 
-> **Note:** These guides cover the connector model in Paperclip **v2026.1202.0**. Available methods depend on your installed version, instance configuration, and provider approval. A catalog listing does not by itself establish that provider sign-in is available.
+> **Note:** Available methods depend on your installed version, instance configuration, and provider approval. A catalog listing does not by itself establish that provider sign-in is available.
 
 > **Warning:** **Google verification pending.** Paperclip has not yet completed Google app verification. You may see an unverified-app warning during authorization. If Google offers an **Advanced** option to continue to Paperclip, you can choose to proceed after reviewing the requested access. This option is not available for every account; Workspace administrator restrictions and other Google access requirements still apply. Contact [support@paperclip.ing](mailto:support@paperclip.ing) if you cannot connect.
 
-> **Note:** The built-in Google Workspace connector is [off by default](connectors/google-workspace.md#turn-on-the-built-in-connector). While it's off, Google apps are offered through Composio and Arcade instead. With it on, new Google accounts connect through the single [Google Workspace](connectors/google-workspace.md) connector, where you choose Gmail, Drive, and Calendar access in one setup. The nine single-service Google connectors are no longer listed for new setup. Each one still appears on the **Connectors** page when you have a saved connection to it, and those connections keep running with their access and permissions. An agent that needs one of those services can still ask you for it with a connection card on its task.
+> **Note:** The built-in Google Workspace connector is [off by default](connectors/google-workspace.md#turn-on-the-built-in-connector). While it's off, Google apps are offered through Composio and Arcade instead. With it on, new Google accounts connect through the single [Google Workspace](connectors/google-workspace.md) connector, where you choose Gmail, Drive, and Calendar access in one setup. The nine single-service Google connectors are no longer listed for new setup. Each one still appears on the **Plugins** page when you have a saved connection to it, and those connections keep running with their access and permissions. An agent that needs one of those services can still ask you for it with a connection card on its task.
 
 ## Start here
 
 - [Connect your first connector](connectors/first-connector.md) — a worked setup, end to end, finishing with one read-only task an agent actually runs.
 - [How connector access works](connectors/access-model.md) — identities, grants, agent selection, and what "effective policy" means.
 
+## Where connectors live in Paperclip
+
+To find, add, or manage a connector, open **Plugins** in the sidebar.
+
+The top of the page has a **Reviews** shortcut and an **Add** menu. **Reviews** opens the queue of [actions waiting for your OK](connectors/review-requests.md). When requests are waiting, the shortcut shows how many, such as **3 to review**, next to the logos of the plugins they came from. **Add** is for connections that aren't in the catalog: **MCP server URL**, **Paste a config**, and **Assistant connection**.
+
+Below that, use **Search plugins** to find an app by name. The tabs narrow the list. **All** shows everything, **Composio** and **Arcade** show the apps you'd connect through those providers (and those you already have accounts for there), and **Installed** shows apps you have saved accounts for. On **Installed**, the search also matches account names.
+
+On **All**, with nothing in the search box, the page is a marketplace:
+
+- **Most used** and **New and noteworthy** shelves come first.
+- After them comes one shelf per category, with its plugin count. When a category has more plugins than its shelf shows, **See all** opens that category's own page.
+- A **Categories** list at the bottom opens each category's page. The categories are **Productivity**, **Developer tools**, **Communication**, **AI models & agents**, **Data**, **Analytics**, **Content**, **Commerce**, and **Other**. A category with no plugins isn't listed.
+
+The marketplace's categories don't always match the headings in [the catalog](#the-catalog) below, which groups connectors the way these guides do.
+
+Each tile shows the app's name and a short description. A check mark means it's connected, and a warning sign means one of its accounts needs you. Select the tile to open the plugin's own page.
+
+### A plugin's page
+
+A plugin's page lives under `/apps/plugin/`. Its header shows the app, what kind of plugin it is (for example *Connector · Developer tools*), and **Connect** if you haven't connected it yet. Below the header:
+
+- **Accounts** lists every saved account for the app. When you can add another, a button at the bottom of the list does it.
+- **Connector** shows the server the app talks to and how it signs in.
+- **Skills** lists skills that come with the app, when it has any.
+- **Tool permissions** shows the action settings for one of its tool accounts, with a menu to switch accounts when there are several.
+- **Information** lists the category, sign-in kind, server, and the provider's docs link, when the catalog has them.
+
+Each tool account's row, other than one managed by Composio, Arcade, or Executor, shows its status and who it belongs to, then at most one button:
+
+- **Settings** opens the account's connection page.
+- **Reconnect** or **Retry access** replaces **Settings** when the account needs attention.
+- **Finish setup** appears instead when setup wasn't finished.
+
+When setup for the connector is turned off on your instance, an account that needs attention shows **Settings** instead, and an account whose setup wasn't finished has no button.
+
+The **⋯** menu on the row has **Permissions** and **Remove connection**. A chat channel's row is different: it shows **Finish setup** only while setup is unfinished, and its **⋯** menu has **Manage** and **Remove connection**.
+
+### A connection's page
+
+A saved connection's page, other than a chat channel's, has a back link at the top to the plugin it belongs to, or to **Plugins** when it has no plugin page. Its breadcrumbs read **Plugins**, then the plugin when it has a page, then the account. Two tabs sit under its header:
+
+- **Permissions** holds who can use the connection and the [action settings](connectors/action-permissions.md).
+- **Review** holds the connection's own [review requests](connectors/review-requests.md). It shows a count while anything is waiting.
+
 ## What you can connect
 
-The **Connectors** list holds three kinds of connection. They look alike — each one is a credential Paperclip stores for you — but you set them up differently and different people use them.
+The **Plugins** page holds three main kinds of connection. They look alike — each one is a credential Paperclip stores for you — but you set them up differently and different people use them.
 
 **App integrations** let agents work with information and actions inside an app you already use: read a Notion page, open a Linear issue, look at a Sentry error, search a Drive folder. Setup ends in a list of individual actions you switch on or off. The agent starts the work.
 
@@ -31,7 +76,7 @@ Some app integrations give you more than an action list. An app can draw its res
 
 **Chat channels — Experimental** let people talk to your agents from a messaging app. An administrator must enable **Chat connectors**, which is off by default. Setup connects a provider app or bot to Paperclip; eligible messages can start or continue agent tasks.
 
-One service can do more than one of these. Slack offers an app integration and an experimental chat channel, configured separately with separate credentials. Google Chat is an app integration: agents read and post in it, but people cannot use it to talk to an agent. GitHub has two entries: **GitHub** for repository tools under Developer tools, and **GitHub Code Review Bot** for the experimental review bot under chat channels. The review bot has its own experimental setting, **GitHub review bots**, separate from **Chat connectors**.
+One service can do more than one of these. Slack offers an app integration and an experimental chat channel, configured separately with separate credentials. Google Chat is an app integration: agents read and post in it, but people cannot use it to talk to an agent. **GitHub** for repository tools and **GitHub Code Review Bot** for the review bot are separate entries, both under Developer tools. The review bot is not experimental and needs no setting: it's available on every instance, whether **Chat connectors** is on or off.
 
 ## Connection methods
 
@@ -39,18 +84,20 @@ Every row in the catalog lists the methods that connector supports. The names me
 
 | Method | What it means |
 | --- | --- |
-| Paperclip-managed sign-in | Paperclip holds the OAuth client and you approve access in the provider's own consent screen. Works only on instances enrolled with Paperclip Cloud. |
+| Connect with Paperclip (Paperclip-managed sign-in for Google) | Paperclip holds the OAuth client and you approve access in the provider's own consent screen. Works only on instances enrolled with Paperclip Cloud; for Google, only on Paperclip Cloud itself. |
 | Sign in with the provider | Paperclip registers itself with the provider's authorization server at connect time, then you approve access there. Nothing to create first. |
 | Your own OAuth app | You register an OAuth client with the provider and add Paperclip's callback URI before connecting. Use this when the provider does not support automatic registration, or when you want the client to be yours. |
 | API key | You generate a key or token in the provider's console and paste it into Paperclip. |
 | Provider app registration | You create an app or bot in the provider's developer console, give it the documented permissions and events, and connect its credentials. Provider-specific channel guides describe exceptions, such as managed inboxes. |
 | No credential | Nothing to sign in to. You identify the target — a store domain, a generated URL, a shared file — and that is the whole setup. |
 
-Which methods you actually see depends on your instance. Paperclip-managed sign-in works only when your instance is enrolled with Paperclip Cloud and Cloud advertises a profile for that connector. Every chat channel is behind the **Chat connectors** instance setting, which is off by default, except the GitHub Code Review Bot, which has its own **GitHub review bots** setting, also off by default. AgentMail is not: its email inboxes are available on every instance. The [memory providers](#memory-experimental) are behind a separate **Memory connectors** setting, also off by default. Each connector page lists its own prerequisites.
+Which methods you actually see depends on your instance. **Connect with Paperclip** works only when your instance is enrolled with Paperclip Cloud and Cloud advertises a profile for that connector. Google connectors offer it only on Paperclip Cloud: on your own Paperclip server, you connect Google with your own Google OAuth app. Every chat channel is behind the **Chat connectors** instance setting, which is off by default, except two that are available on every instance: the GitHub Code Review Bot and AgentMail's email inboxes. The [memory providers](#memory-experimental) are behind a separate **Memory connectors** setting, also off by default. Each connector page lists its own prerequisites.
 
 ### What setup looks like
 
-Connecting a catalog app is one screen. Paperclip picks the recommended method for you and asks for what proves who you are: a provider sign-in, a key, or an address. On a connector you haven't set up yet, the catalog card's button usually reads **Connect**, or **Add key** when you will paste a key. Once you have an account there, it reads **Add account**, or **Add connection** for a chat channel. **Unavailable** means your instance can't offer that connector.
+Connecting a catalog app is one screen. Paperclip picks the recommended method for you and asks for what proves who you are: a provider sign-in, a key, or an address. Start from the plugin's page and select **Connect**, or select the **+** on its tile. Hover over the **+** to see what comes next: on a connector you haven't set up yet, it usually reads *Connect*, or *Add key* when you will paste a key. Once you have an account there, it usually reads *Add account*, or *Add connection* for a chat channel.
+
+When an app you haven't connected yet offers only one way to connect, and that way is a provider sign-in with no fields to fill in, the tile's **+** can open the provider's sign-in right away and skip the setup screen. This doesn't apply to Google Workspace, or to GitHub, Railway, and Circleback, whose sign-in screen carries warnings you should read first.
 
 A provider sign-in opens in its own tab or window, and your setup page stays open behind it, so you keep your place. Finish signing in there and Paperclip carries on. If your browser blocks the new window, use the sign-in link on the setup page, usually **Open sign-in in a new tab**, and carry on in the tab it opens. See [Authorization never completes](connectors/verify-and-troubleshoot.md#authorization-never-completes) if it doesn't finish.
 
@@ -62,7 +109,7 @@ Find an app and open its setup guide.
 
 ### Google Workspace
 
-Start with **Google Workspace** for a new Google account if [your instance has turned it on](connectors/google-workspace.md#turn-on-the-built-in-connector); otherwise connect the Google app you need through Composio or Arcade. The single-service connectors below it are listed for connections you already have; they no longer appear on the **Connectors** page for new setup.
+Start with **Google Workspace** for a new Google account if [your instance has turned it on](connectors/google-workspace.md#turn-on-the-built-in-connector); otherwise connect the Google app you need through Composio or Arcade. The single-service connectors below it are listed for connections you already have; they no longer appear on the **Plugins** page for new setup.
 
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
@@ -84,7 +131,7 @@ Start with **Google Workspace** for a new Google account if [your instance has t
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
 | [Arcade](connectors/arcade.md) | Tool gateway combining the tools you select from several servers behind one URL. Agents use the exposed tools; authentication follows your gateway settings. Setup is unverified. | Gateway URL · Browser sign-in or token/headers |
-| [Asana](connectors/asana.md) | Work management for team projects, tasks, and goals. Agents work with the projects and tasks the authorizing Asana account can reach. | Paperclip-managed sign-in · Your own OAuth app |
+| [Asana](connectors/asana.md) | Work management for team projects, tasks, and goals. Agents work with the projects and tasks the authorizing Asana account can reach. | Connect with Paperclip · Your own OAuth app |
 | [Calendly](connectors/calendly.md) | Scheduling links and bookings. Agents review event types and availability, and where you allow it, use Calendly's scheduling actions. The sign-in grants read and write together, so set booking actions to **Ask first**. | Sign in with Calendly |
 | [Circleback](connectors/circleback.md) | Meeting notes, transcripts, action items, calendar events, and connected email the signed-in user can see. Agents can show meetings as cards in the task chat. Set share and delete actions to **Ask first**. | Sign in with Circleback |
 | [Composio](connectors/composio.md) | App discovery and execution through Composio Connect or a configured session. Upstream app authorization happens in Composio; broad execution actions need separate review. Setup is unverified. | Composio Connect sign-in · Configured session URL and headers |
@@ -122,13 +169,12 @@ Services that connect to many apps for you and hand them to Paperclip through on
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
 | [1Password](connectors/1password.md) | Read and manage items and secrets in the vaults a service account can reach. Item reads return secret values to the agent; archive and delete are destructive. | API key |
-| [AWS](connectors/aws.md) | Work in an AWS account through AWS's hosted server, with short-lived credentials made for each connection. **Read only** by default. Experimental: hidden until an administrator turns on **AWS connector**, which is off by default. | Access key · AWS role (no stored keys) |
+| [AWS](connectors/aws.md) | Work in an AWS account through AWS's hosted server, with short-lived credentials made for each connection. **Read only** by default. | Access key · AWS role (no stored keys) |
 | [Braintrust](connectors/braintrust.md) | AI evaluation and observability. Agents query traces, manage datasets and scorers, and run evaluations, in the US or EU region. Dataset row edits and automation activation are destructive, and evaluations can use credits. | Sign in with Braintrust · API key |
 | [Browser Use Cloud](connectors/browser-use-cloud.md) | Run browser tasks in Browser Use Cloud, open a live browser session from the task, and reuse a browser profile. | API key |
 | [Cloudflare](connectors/cloudflare.md) | DNS, CDN, and edge compute. Agents work with the account your Cloudflare sign-in can reach. | Sign in with Cloudflare · API key |
 | [Context7](connectors/context7.md) | Up-to-date public library documentation and code examples. Read-only and keyless; anonymous rate limits apply, and private repositories are out of reach. | No credential |
 | [Daytona](connectors/daytona.md) | Manage your own Daytona account: sandboxes, files, commands, Git, snapshots, and volumes, across 274 actions. Separate from the Daytona sandbox provider that runs agents. Gate deletions and commands. | API key |
-| [GitHub](connectors/github.md) | Code hosting and review. Agents use repository tools with the connected credential's permissions. See the guide for setup and shell-access boundaries. The pull-request review bot is its own entry, **GitHub Code Review Bot**, under [Chat channels](#chat-channels). | Paperclip-managed sign-in · API key |
 | [Netlify](connectors/netlify.md) | Hosting and deploys for web front ends. Agents work with the teams and sites your Netlify account can reach. | Sign in with Netlify |
 | [PagerDuty](connectors/pagerduty.md) | On-call scheduling and incident response. Agents work with the incidents, services, and schedules your token can reach. Choose the US or EU service region when you connect. | API key |
 | [Postman](connectors/postman.md) | API development and testing workspace. Agents work with the collections and APIs your Postman account can reach. Choose a toolset: Minimal, Code, or Full. Minimal is not read-only; set action permissions separately. | Sign in with Postman · API key |
@@ -223,11 +269,11 @@ These hold the credential Paperclip uses to run models. They publish no actions 
 
 ### Chat channels — Experimental
 
-These give people a place to talk to an agent. They require an administrator to enable **Chat connectors** in the instance's experimental settings; the setting is off by default. The GitHub Code Review Bot is the exception: it has its own **GitHub review bots** setting, also off by default. Setup registers an app or bot with the provider and points it at a Paperclip webhook; one connection carries one agent.
+These give people a place to talk to an agent. They require an administrator to enable **Chat connectors** in the instance's experimental settings; the setting is off by default. The GitHub Code Review Bot is the exception: it's no longer experimental, so it's listed on every instance with no setting to turn on. Setup registers an app or bot with the provider and points it at a Paperclip webhook; one connection carries one agent.
 
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
-| [GitHub Code Review Bot](connectors/github-review-bot-setup.md) | Have an agent review pull requests and answer mentions in GitHub under its own App identity. Choose the agent, then GitHub creates and installs the App for you. Needs the separate **GitHub review bots** setting. | Provider app registration |
+| [GitHub Code Review Bot](connectors/github-review-bot-setup.md) | Have an agent review pull requests and answer mentions in GitHub under its own App identity. Choose the agent, then GitHub creates and installs the App for you. Available on every instance, without **Chat connectors**. | Provider app registration |
 | [Discord](connectors/discord.md) | Mention the agent in a server channel and Paperclip opens a thread, keeping it tied to one task. | Provider app registration |
 | [iMessage Photon](connectors/imessage-photon.md) | Message the agent from Apple Messages through a Photon Cloud project. Shared Pro lines carry direct messages; a dedicated line also carries groups you enable. | Provider app registration |
 | [Microsoft Teams](connectors/microsoft-teams.md) | Message the agent in a chat, a team channel, or a group chat. Needs a work or school Microsoft 365 organization; personal Teams accounts cannot complete the setup. | Provider app registration |
@@ -239,11 +285,11 @@ These give people a place to talk to an agent. They require an administrator to 
 
 The catalog above describes the documented connectors for this release. If the service you want is not in it, these are the paths that exist.
 
-**Check your own instance first.** Your installed version may offer a different catalog, and the methods it offers you depend on whether the instance is enrolled with Paperclip Cloud and whether chat channels are switched on. What **Connectors** shows you is authoritative; this page is not.
+**Check your own instance first.** Your installed version may offer a different catalog, and the methods it offers you depend on whether the instance is enrolled with Paperclip Cloud and whether chat channels are switched on. What the **Plugins** page shows you is authoritative; this page is not.
 
 **Connect it as a custom server.** If the service publishes its own remote MCP server, you can connect it directly without waiting for a catalog entry. It gets the same identity, grant, agent-selection, and per-action controls as a catalog connector. See [Connect a custom MCP server](connectors/custom-mcp-servers.md) for the compatibility requirements and the two ways to supply a URL.
 
-**Add it with a plugin.** A plugin can add its own connector types to the catalog. Once the plugin is installed and enabled, its connectors appear on **Connectors** and you set them up like any other, with the same agent access and action permissions. See [Plugins that add connectors](administration/plugins.md#plugins-that-add-connectors), and [Plugin connectors](reference/plugins/sdk.md#plugin-connectors) if you are building one.
+**Add it with a plugin.** Paperclip's [plugin system](administration/plugins.md) is a separate thing from the **Plugins** page in the sidebar. An administrator installs plugins on the instance, and a plugin can add its own connector types to the catalog. Once the plugin is installed and ready, its connectors appear on the **Plugins** page next to the built-in ones. You set them up like any other connector, with the same agent access and action permissions. Each one is filed under the first category it declares; tools from an older plugin that registers them directly go under **Other**. See [Plugins that add connectors](administration/plugins.md#plugins-that-add-connectors), and [Plugin connectors](reference/plugins/sdk.md#plugin-connectors) if you are building one.
 
 **Reach it through an MCP aggregator.** [Arcade, Composio, Executor, and Zapier](connectors/mcp-aggregators.md) each connect to many apps on your behalf. You do not always have to go looking: when an agent needs an app with no native connector, it asks you which of these providers to use, or **None for now**. With Zapier you pick the actions on Zapier's side, which also means the agent cannot exceed them.
 

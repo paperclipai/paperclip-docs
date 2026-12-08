@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1023.0
+paperclip_version: v2026.1207.0
 seo_title: Neon Connector
 seo_description: Let agents manage Neon Postgres projects, branches, and SQL. Sign in or use an API key, pin one project, turn on read-only mode, and test safely.
 ---
@@ -41,7 +41,7 @@ Prefer a project-scoped key for one development project. Paperclip can't increas
 
 ## Connect Neon
 
-1. Open **Connectors** and select **Neon**.
+1. Open **Plugins**, select **Neon**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Check how you'll authenticate. Setup starts on **Sign in with Neon**. To paste an API key instead, select **Change** and choose **Use an API key**.
 4. Optionally select **Change** to reveal **Pin to project ID** and **Read-only mode**, then fill in either one. Neither is required — you can continue straight away with Neon's defaults.

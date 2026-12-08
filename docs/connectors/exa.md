@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Exa Web Search Connector
 seo_description: Give agents public web search and page reading through Exa's free, keyless server. No account or key needed, what the connection covers, and a quick test.
 ---
@@ -16,7 +16,7 @@ Nothing. This connection uses Exa's public search server, so there is no sign-in
 
 ## Connect Exa
 
-1. Open **Connectors** and select **Exa**.
+1. Open **Plugins**, select **Exa**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to narrow the agents.
 3. Select **Connect**.
 

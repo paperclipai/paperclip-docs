@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Company Administration
 seo_description: Set your organization name and logo, manage members and invites, review join requests, and export or import the whole organization in one place.
 ---
@@ -148,7 +148,7 @@ Clicking **Edit** opens the **Edit member** dialog with two controls:
 1. **Organization role** — the same role list as above, plus "Unset".
 2. **Membership status** — `Active`, `Pending`, or `Suspended`.
 
-The dialog has no permission grants. To give a member an explicit grant, such as `tasks:assign_scope` or `tasks:manage_active_checkouts`, use `member role-and-grants` on the CLI or `PATCH /api/companies/{companyId}/members/{memberId}/role-and-grants`. For the complete list of keys, what each one gates, and which roles include it by default, see [Roles & Permissions](./roles-and-permissions.md).
+The dialog has no permission grants. To give a member an explicit grant, such as `tasks:assign_scope` or `tasks:manage_active_checkouts`, use `member role-and-grants` on the CLI or `PATCH /api/companies/{companyId}/members/{memberId}/role-and-grants`. Give `tasks:retry` to an agent rather than a member: the agent's retries then run with your task access (see [Letting an agent press Retry](./roles-and-permissions.md#letting-an-agent-press-retry)). For the complete list of keys, what each one gates, and which roles include it by default, see [Roles & Permissions](./roles-and-permissions.md).
 
 Click **Save member** to persist the changes, or **Cancel** to close the dialog without saving.
 

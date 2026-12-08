@@ -110,7 +110,7 @@ Paperclip saves the agent as soon as you submit its name, so your setup has a pl
 
 ### Step 2: Adapter
 
-The dialog switches to **Choose an adapter** and asks how your agent should work. Pick one of the adapter cards — this decides which AI runtime powers the agent (Claude Code, Codex, OpenCode, a remote gateway, and so on). Paperclip Runner isn't a card of its own: the Claude, Codex, OpenCode and Pi cards start on the Runner on supported hosts. When the **Paperclip Runner** experimental setting is on, **Advanced** adds an **Experimental harness** picker with Grok Build and OpenCode on the Runner.
+The dialog switches to **Choose an adapter** and asks how your agent should work. Pick one of the adapter cards — this decides which AI runtime powers the agent (Claude Code, Codex, OpenCode, a remote gateway, and so on). Paperclip Runner isn't a card of its own: the Claude Code, Codex, OpenCode, Pi and Grok Build cards start on the Runner on supported hosts.
 
 Click **Configure agent** to move on, or **Back** to change the name.
 
@@ -381,7 +381,7 @@ With a managed bundle, the folder on this page is the agent's single, current ho
 A few things are worth knowing:
 
 - **Task work stays separate.** The agent's folder lives outside the task's working directory. Deliverables still belong in the task workspace; the agent folder is for the agent's own working material, and it isn't part of the task's Git changes.
-- **There's no revision history.** Paperclip keeps the current files only. If two runs — or a run and your own edit in the browser — change the same file, the last completed synchronization wins, and the overwritten version can't be recovered from Paperclip. Files nobody touched are left alone, and new unrelated files survive. Paperclip does keep a record of each save of the entry file: who wrote it, from which run, and when. The [instruction history API](../../reference/api/agents.md#instruction-history) lists those saves, but a save's content can only be read back while it's still the current version. Temporary run copies are removed when the owning session stops; they aren't archives.
+- **Earlier file contents aren't kept.** Paperclip keeps the current files only, apart from instruction revisions saved by an earlier version of Paperclip. If two runs — or a run and your own edit in the browser — change the same file, the last completed synchronization wins, and the overwritten version can't be recovered from Paperclip. Files nobody touched are left alone, and new unrelated files survive. Paperclip does keep a record of each save of the entry file: who wrote it, from which run, and when. The [instruction history API](../../reference/api/agents.md#instruction-history) lists those saves, but a save's content can only be read back while it's still the current version. Temporary run copies are removed when the owning session stops; they aren't archives.
 - **Your edits are protected from stale saves.** If a file changed since you opened it, saving is refused and your unsaved draft is kept, so you can reload and reapply your change.
 - **Regular files persist.** Text and binary files are supported; symlinks and special files are not. The instruction entry must remain valid UTF-8 and no larger than 1 MiB.
 - **Storage has limits.** A folder holds up to 100,000 files and folders, 256 MiB per file, and 2 GiB in total. Going over never pauses the agent or fails its run. Instead, the run shows an **Agent storage warning**, none of that run's folder changes are saved, and the next run starts from the last saved folder. Remove or shrink files and the warning clears. If saving fails for another reason, the run shows **Agent file sync failed for this run**.
@@ -472,7 +472,7 @@ Existing agents keep whatever files they already have — Paperclip doesn't rewr
 
 ### Editing files
 
-The **Files** panel lists the agent's files and folders; the entry file is tagged **ROOT**, and other files show their size. Click a file to open it on the right. To add a file, click the **+** button (**Add agent file**) at the top of the list. A new, empty file called `Untitled.md` opens on the right, with its name ready to edit at the top of the preview — type a name such as `TOOLS` and press Enter. Paperclip adds `.md` for you, and the name can use letters, numbers, hyphens, and underscores, so you can't create a file inside a folder from here. If the name is taken or not allowed, a message under the title tells you (*"A file with this name already exists."* or *"Use letters, numbers, hyphens or underscores."*). The new file is written when you click **Save changes** in the bar at the bottom.
+The **Files** panel lists the agent's files and folders; the entry file is tagged **ROOT**, and other files show their size. Click a file to open it on the right. To add a file, click the **+** button (**Add agent file**) at the top of the list. A new, empty file called `Untitled.md` (or `Untitled-2.md` and so on, if that name is taken) opens on the right, with its name ready to edit at the top of the preview — type a name such as `TOOLS` and press Enter. Paperclip adds `.md` for you, and the name can use letters, numbers, hyphens, and underscores, so you can't create a file inside a folder from here. If the name is taken or not allowed, a message under the title tells you (*"A file with this name already exists."* or *"Use letters, numbers, hyphens or underscores."*). The new file is written when you click **Save changes** in the bar at the bottom.
 
 To rename a Markdown file, click its name at the top of the preview and type a new one. Press Escape to put the old name back. The rename is saved with **Save changes**, like any other edit.
 
@@ -595,6 +595,23 @@ These pages cover what the agent can reach:
 - **Tools** — the connected apps and tools this agent can use, and its effective access. It isn't in the side menu; open it by ending the agent's address with `/tools`. For a quick look at which connectors the agent may use, see **Allowed connectors** on [Permissions / Trust](#permissions-trust).
 - **Channels** — the chat channels this agent takes part in. It isn't in the side menu either; end the agent's address with `/channels`.
 
+### Names, not tokens
+
+A common slip is pasting the token itself into a variable's **Name**. When a name looks like a credential (for example one starting with `ghp_`, `github_pat_` or `sk-`), the field masks it and shows *"Looks like a secret value — put the variable name here (e.g. GH_TOKEN) and store the token in Value"*. Paperclip won't save the variables until you fix it. Put `GH_TOKEN` in **Name** and the token in **Value**, then store it as a secret. An alias under **Secret access** gets the same check: *"Looks like a secret value — enter an alias name (e.g. GH_TOKEN), not the token itself"*.
+
+### When the secret name is already taken
+
+When you store a value as a secret, or create one from a row, and a secret with that name already exists (Paperclip ignores capitalisation here), the popover doesn't stop you. It says *"`<name>` already exists (v`<n>`)."* and offers:
+
+- **Use existing secret** — binds the row to the secret you already have.
+- **Save as new version** — saves the value you typed as the secret's next version and binds the row to it. It isn't offered for a secret that points at an external vault value.
+
+If several secrets match with different capitalisation, pick the one you mean first. If the existing secret is disabled or archived, re-enable it in Secrets before you reuse it, or choose another name.
+
+### API access is not an environment variable
+
+A secret under **API access (no env var)** is fetched by the agent through Paperclip's API while it runs. Its processes and shell scripts don't see it as `$NAME`. To have both, click **Also bind as env var** on that secret's summary under **Secret access**. Paperclip adds the matching variable under **Environment variables**, named after the alias. If a variable with that name already exists, you choose: **Bind as `<NAME>_2`** (or the next free number) keeps the existing variable, **Replace `<NAME>`** overwrites it, or **Cancel**.
+
 ---
 
 ## Permissions / Trust
@@ -628,7 +645,7 @@ Open the actions menu (`⋯`) in the header and choose **Agent history**. A dial
 - **Date configured** — when the change was saved.
 - **Restore** — puts the agent back to that version.
 
-When you click **Restore**, Paperclip asks **Restore this version?** and shows the date, who made it, and what it changed. Click **Restore version** to go ahead, or **Cancel**. The settings that version recorded replace the current ones, except the agent's icon and appearance, which stay as they are, as do permission changes made since then. The current version stays in Agent history, so you can always undo an undo. If the restore fails, the reason shows inside the confirmation.
+When you click **Restore**, Paperclip asks **Restore this version?** and shows the date, who made it, and what it changed. Click **Restore version** to go ahead, or **Cancel**. The settings that version recorded replace the current ones, including the agent's icon and appearance (permission changes made since then stay as they are), but the current version stays in Agent history, so you can always undo an undo. If the restore fails, the reason shows inside the confirmation. If the version you restore didn't record an icon or appearance, the agent keeps its current ones.
 
 > **Tip:** Use restore when a change breaks an agent and you don't have time to debug. Pause the agent, restore the last known-good version, resume, and investigate the bad change later.
 
@@ -844,13 +861,24 @@ The status badge on every row and on the agent header reflects one of these valu
 
 ### When a provider usage limit is reached
 
-Claude and Codex accounts come with usage allowances. When an agent's provider says its allowance has run out, Paperclip holds the agent's new work until the limit resets, so you don't get a string of runs that all fail the same way.
+Claude and Codex accounts come with usage allowances. When an agent's provider says its allowance has run out, Paperclip holds the agent's new work and checks the limit again later, so you don't get a string of runs that all fail the same way.
 
-- **The work waits.** Before any workspace or provider work starts, the queued run is cancelled with the code `provider_limit_wait` and a retry of the same wake is scheduled for the reset time, or 24 hours from now if the reset is further away. The run's record says when the limit is expected to reset. If the provider didn't report a reset time, Paperclip waits until one hour after the limit was recorded. Wherever the wait message appears, such as on the task, the run, or its log, the reset reads as a countdown with the exact time in your own time zone, for example *in 44 minutes (Nov 18, 2026, 12:17 PM PST)*. The countdown keeps ticking while the tab is in view.
-- **It tries again at the reset.** A wake that's still limited at its retry waits again.
+- **The work waits.** Before any workspace or provider work starts, the run is cancelled with the code `provider_limit_wait` and a retry of the same wake is scheduled (if the retry can't be scheduled, the task is released instead of held). Since no provider work started, you don't get a cancelled-run notice for every task that's held. When the provider reported a reset time, the run's record says so: *This agent's provider usage limit has a reported reset at …. Work is held; a retry must recheck availability before starting work.* When it didn't, Paperclip doesn't treat its fallback as a known reset. It holds the work until one hour after the limit was recorded and says *This agent's provider usage limit has no reported reset time. Work is held; a retry can recheck availability after …; the limit may still apply then.* On the run, the time in this message reads as a countdown with the exact time in your own time zone, for example *in 44 minutes (Nov 18, 2026, 12:17 PM PST)*, and the run's log and the task's run list show the time of the recheck the same way. The countdown keeps ticking while the tab is in view.
+- **The hold belongs to the account that hit the limit.** Paperclip checks the account the agent's next run would use. A limit stops counting once that account is revoked or removed.
+- **The retry is a recheck, not a promised start.** When the retry comes due, Paperclip checks the limit again before starting work, and the provider may still refuse it. A wake that's still limited waits again.
+- **A used-up allowance with no reset isn't held.** When the provider says the usage allowance is exhausted and doesn't report when it resets, waiting won't help, so Paperclip doesn't hold the agent's work for it. Add credit or raise the allowance with the provider, or change the agent's AI connection. See [Run fails with a red provider notice](../../how-to/debug-stuck-heartbeat.md#8-run-fails-with-a-red-provider-notice).
 - **Some runs still start.** Manual runs, runs that are recovering, chat turns, and agents on a connection pool aren't held, so you can test a fix straight away.
 
-To continue sooner, restore the provider allowance or change the agent's AI connection, then start a manual run. The [**Usage limit** row](../day-to-day/issues.md#the-issue-detail-sidebar) on a task shows how close the assigned agent is to its limit.
+While work waits, the task shows a **Pool exhausted** banner with the time of the next usage recheck and *Tasks with a selected account keep it while waiting. Work resumes when usage permits or the agent uses a different account.*
+
+To continue sooner, you don't have to wait for the scheduled recheck. Each of these rechecks the waiting work right away:
+
+- Change the agent's AI connection.
+- Revoke or remove the account that hit the limit, or make a different account the default in place of it.
+- Reply on the task. The note shown with the reply box tells you: *Sending a reply checks usage again now. The agent starts as soon as usage is available.*
+- Click **Check now** on the banner.
+
+Paperclip doesn't ask the provider during a recheck; it looks at the limits it has on record, so work on the same still-limited account is held again. You can also restore the provider allowance and start a manual run. The [**Usage limit** row](../day-to-day/issues.md#the-issue-detail-sidebar) on a task shows how close the assigned agent is to its limit.
 
 ### Why this matters day-to-day
 

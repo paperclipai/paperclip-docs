@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Tailscale Connector for SSH Environments
 seo_description: Connect your tailnet to Paperclip with device sign-in, then pick its machines when you create SSH environments so agents can run tasks on them.
 ---
@@ -24,7 +24,7 @@ You don't need a Tailscale OAuth app, an API key, or an auth key. Paperclip sign
 
 ## Connect your tailnet
 
-1. Open **Connectors** and find **Tailscale**. The card reads *"Connect your tailnet to use its machines in SSH environments."* Select **Connect**.
+1. Open **Plugins** and find **Tailscale**. The card reads *"Connect your tailnet to use its machines in SSH environments."* Select it.
 2. Select **Connect Tailscale Network**. Paperclip starts a private Tailscale device for this connection and opens Tailscale's sign-in page in a new tab, so the connector page stays open.
 3. Sign in to Tailscale and approve the new device. If the browser blocked the tab, select **Continue to Tailscale** instead.
 4. Come back to the connector page. It says *"Approve the connection in Tailscale. This page will update when you finish."* and switches to **Connected** on its own.
@@ -58,7 +58,7 @@ To move an environment off Tailscale, set **Network** back to **Direct connectio
 
 ## How it behaves at run time
 
-Paperclip saves the tailnet connection and Tailscale's stable ID for the machine. At the start of each task, Paperclip asks that tailnet connection for the machine's address rather than using the one saved in the form. Tasks reach the machine only through Paperclip's own tailnet device, never through a Tailscale install on the server.
+Paperclip saves the tailnet connection and Tailscale's stable ID for the machine. At the start of each task, Paperclip asks that tailnet connection for the machine's address rather than using the one saved in the form. Tasks reach the machine only through Paperclip's own tailnet device, never through a Tailscale connection the server itself has.
 
 If the machine can't be reached, the task stops with a clear message instead of trying somewhere else:
 
@@ -82,7 +82,7 @@ To connect a disconnected or expired tailnet again, select **Reconnect** followe
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| No Tailscale card in **Connectors** | You're not an instance administrator | Ask an instance administrator |
+| No Tailscale card in **Plugins** | You're not an instance administrator | Ask an instance administrator |
 | *Tailscale sign-in could not start. Check that Tailscale is installed, then try again.* | `tailscale` or `tailscaled` isn't installed on the server | Install them, or set `PAPERCLIP_TAILSCALE_CLI` and `PAPERCLIP_TAILSCALED` |
 | *Reconnect Tailscale to view your machines.* | Paperclip's device is no longer signed in to the tailnet | Disconnect the tailnet on the connector page, then reconnect it |
 | The connector stays on **Waiting for sign-in** | The tailnet needs device approval | Approve the `paperclip-` device in Tailscale |

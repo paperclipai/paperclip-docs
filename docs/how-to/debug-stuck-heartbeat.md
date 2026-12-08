@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Debug a Stuck Heartbeat
 seo_description: The handful of symptoms behind almost every agent-not-working report, each diagnosed from the Run history on the agent's detail page.
 ---
@@ -100,7 +100,7 @@ If you would rather not pay for these wakes at all, the cure is upstream: have y
 
 A [Paperclip Runner](../reference/adapters/paperclip-runner.md) task can also stay open for a different reason: it asked for a document or file, and the agent called it done without publishing one. Paperclip checks for the published output before it marks the task `done`. If it's missing, the task stays open and the agent gets another turn with instructions to publish it, so a final message about a local file doesn't close the task.
 
-Pull requests work the same way. When a Runner agent registers a pull request as the task's deliverable, opening the PR doesn't finish the task. Paperclip asks GitHub whether each declared PR has merged, and only a confirmed merge counts. It asks with a company `GITHUB_TOKEN`, `GH_TOKEN`, or `PAPERCLIP_GITHUB_TOKEN` secret, or else the server's own `GITHUB_TOKEN` or `GH_TOKEN`. While a PR is open, a draft, closed without merging, or can't be read, the task stays open and the agent is told to see it through CI, review, and merge, to use the task's monitor if it's waiting on someone else, or to report a concrete blocker. Paperclip verifies up to 20 PRs per task; with more than that it won't check any, and the task stays open until the agent narrows what it delivers. A PR link that's only mentioned in the text, as something to review or as background, doesn't count as a deliverable. Moving into a configured review stage doesn't need the merge first, and chat conversations and review runs Paperclip assigns to a reviewing agent keep their own finishing rules.
+Pull requests work the same way. When a Runner agent registers a pull request as the task's deliverable, opening the PR doesn't finish the task. Paperclip asks GitHub whether each declared PR has merged, and only a confirmed merge counts. It asks with the run's own GitHub identity, such as the managed GitHub connection the agent used to merge, and never falls back to another identity when that connection is unavailable. Runs without a managed identity use a company `GITHUB_TOKEN`, `GH_TOKEN`, or `PAPERCLIP_GITHUB_TOKEN` secret, or the server's token for public repositories. While a PR is open, a draft, closed without merging, or can't be read, the task stays open and the agent is told to see it through CI, review, and merge, to use the task's monitor if it's waiting on someone else, or to report a concrete blocker. Paperclip verifies up to 20 PRs per task; with more than that it won't check any, and the task stays open until the agent narrows what it delivers. A PR link that's only mentioned in the text, as something to review or as background, doesn't count as a deliverable. Moving into a configured review stage doesn't need the merge first, and chat conversations and review runs Paperclip assigns to a reviewing agent keep their own finishing rules.
 
 ---
 
@@ -110,7 +110,9 @@ Pull requests work the same way. When a Runner agent registers a pull request as
 
 **Cause.** The model provider reported a problem. The title gives the provider and one of these reasons: *Rate limit reached*, *Usage allowance exhausted*, *Authentication failed*, *Access denied*, *Model unavailable*, *Request rejected*, *Provider at capacity*, *Provider timed out*, or *Provider error*. Below that you get the provider's own message, *Failed before work started* or *Failed during work*, and the HTTP status, provider code, and request ID when they're available.
 
-**Fix.** Act on the message: wait out a rate limit, add allowance, reconnect the account, or pick another model. The notice itself only explains the failure. Separately, when a run fails during startup and the provider reported a rate limit or usage limit, Paperclip waits that out, for at most 24 hours, before its next attempt. If it says *Paperclip will retry automatically.*, you can leave it alone. If **Retry** is there, click it once you've fixed the cause.
+**Fix.** Act on the message: wait out a rate limit, add allowance, reconnect the account, or pick another model. Separately, when a run fails during startup and the provider reported a rate limit, or a usage limit with a reset time, Paperclip waits that out, for at most 24 hours, before its next attempt. If it says *Paperclip will retry automatically.*, you can leave it alone. If **Retry** is there, click it once you've fixed the cause.
+
+**When the allowance is used up and won't come back by itself.** If the notice reads *Usage allowance exhausted* and the provider didn't say when the allowance resets, there's nothing to wait for, so Paperclip doesn't count down to a retry. The task waits for you instead: the notice adds *Check your provider account’s billing and usage allowance, then retry.* with a **Review AI account** button that opens **Plugins**, and the task's Inbox row reads **Review provider billing and usage**. Add credit or raise the allowance with the provider, or switch the agent to another account, then click **Retry**.
 
 **When the model is unavailable.** A run that fails because the provider rejected the model shows **Model unavailable** in the task's chat, with a **Retry** button. Before it starts again, Paperclip checks which model the agent would use now. If that's still the rejected model, nothing starts and you get a **Model still unavailable** notice telling you to choose a supported model in the agent's settings, or to change or clear the task's model override if that's where the model comes from. When it's the agent's setting, the notice links straight to the agent's model settings. Change the model, then click **Retry** again.
 
@@ -202,6 +204,8 @@ Two related failures stop at once and point you straight to **Retry**, instead o
 |---|---|
 | `native_provider_state_incompatible` | *The current runner cannot restore this task's saved provider session, so retrying this run cannot succeed. Retry the task to continue in a fresh provider session with the same workspace. The earlier provider conversation is not carried over.* You can see this when a run in a new sandbox finds no saved Runner state for the session it was meant to continue. |
 | `native_provider_session_closed` | *The provider session closed after a turn start that may have reached the provider, and this run cannot reopen it. Retry starts a new run with a fresh provider conversation and the saved task context.* |
+
+On a warm Runner session in a [plugin environment](../experimental/environments.md), Paperclip can sometimes confirm that the environment's saved Runner checkpoint is gone for good. If no turn or request from the run was still in progress and the session has no unfinished goal, the run can then continue in a fresh provider session by itself instead of stopping with `native_provider_state_incompatible`. The earlier provider conversation isn't carried over.
 
 Click **Retry**. It continues in a fresh provider session, so check that the agent still has what it needs from the task.
 
@@ -345,6 +349,8 @@ The rest need a change first, because another try fails the same way:
 - *Saved workspace storage no longer matches this workspace; retrying the same workspace will not help*
 - *The selected runtime's saved connection is invalid; reprovision the runtime before retrying*
 
+When the reason is *Saved workspace storage no longer matches this workspace; retrying the same workspace will not help*, a fresh continuation of the task doesn't reuse that workspace.
+
 ---
 
 ## 22. Messages sent during a pause
@@ -380,7 +386,7 @@ Paperclip only promises an automatic retry when one is actually scheduled. If no
 - *File storage was unavailable, so this attempt stopped before it could save its work. Paperclip is not retrying it automatically. Retry or send a message to continue.*
 - *File storage rejected Paperclip's storage credentials (they may have expired or been rotated), so this attempt stopped before it could save its work. Paperclip is not retrying it automatically. Retry or send a message to continue.*
 
-Once storage is back, click **Retry** or send a message. A run from an earlier release that promised a retry under a different failure code also shows these messages now.
+Once storage is back, click **Retry** or send a message. Older runs whose message said Paperclip would retry automatically, but that were recorded under another failure code, now show these messages too.
 
 If storage still isn't back after every automatic try, the run's message changes to *File storage stayed unavailable or kept rejecting Paperclip's storage credentials through every automatic retry, so Paperclip stopped retrying this task. Check the storage service and its credentials, then Retry.* Fix the storage service or the credentials, then click **Retry**.
 
@@ -422,7 +428,7 @@ When Paperclip can't continue these two by itself, the last sentence reads *Pres
 | **Workspace base ref unavailable** | *Set a starting branch that exists in the repository, then press Retry.* |
 | **Shared workspace still held** | *Stop the other run on this task, or choose a separate workspace for this task, then press Retry.* |
 
-Other notices put the advice in the message itself. **Workspace validation failed** reads *The task's workspace could not be used, so the agent did not start. Press Retry to start it again.* A **Configuration incomplete** notice about a missing secret reads *The agent did not start because a secret it needs is not set. Add the secret in the agent's settings, then press Retry.* When a reviewer doesn't finish, **Review recovery stalled** asks you to choose a reviewer or press **Retry** to ask the same one again. When there's no more specific advice and no agent owns the recovery, the **Recovery owner** row says **Waiting for you** and the **Next action** row reads *This attempt could not be finished. Press Retry to start it again from the saved work.* When an agent owns the recovery, the **Next action** row says *The assigned agent continues the task from the saved work* instead.
+Other notices put the advice in the message itself. **Workspace validation failed** reads *The task's workspace could not be used, so the agent did not start. Press Retry to start it again.* **Workspace storage unavailable** means the project that stores the task's files uses [workspace storage](../guides/projects-workflow/workspaces.md#when-a-plugin-stores-the-project) that the agent's environment can't use. Its **Next action** reads *Assign the task to an agent whose environment can use this project's workspace storage, or choose a workspace from a project for this agent's environment, then press Retry.* A **Configuration incomplete** notice about a missing secret reads *The agent did not start because a secret it needs is not set. Add the secret in the agent's settings, then press Retry.* When a reviewer doesn't finish, **Review recovery stalled** asks you to choose a reviewer or press **Retry** to ask the same one again. When there's no more specific advice and no agent owns the recovery, the **Recovery owner** row says **Waiting for you** and the **Next action** row reads *This attempt could not be finished. Press Retry to start it again from the saved work.* When an agent owns the recovery, the **Next action** row says *The assigned agent continues the task from the saved work* instead.
 
 ---
 
@@ -448,7 +454,7 @@ Other notices put the advice in the message itself. **Workspace validation faile
 
 **Symptom.** During an outage, for example while a sandbox provider refuses new sandboxes, tasks stop getting new automatic attempts. Queued recovery runs stay queued, while a **Retry** you click isn't held back.
 
-**Cause.** When most of a company's recent automatic runs fail before the agent starts, Paperclip pauses its own automatic work for that company so the outage doesn't multiply itself. Separately, most of Paperclip's own recovery continues a task at most six times an hour.
+**Cause.** When most of a company's recent automatic runs fail before the agent starts, Paperclip pauses its own automatic work for that company so the outage doesn't multiply itself. Separately, Paperclip continues one run after server restarts at most six times an hour.
 
 **Fix.** Fix the underlying problem if it's yours, or wait for the provider. Paperclip tries one run now and then and resumes by itself once runs start normally again, so you don't need to retry every task. To see what's happening, read `automaticWork` in [Check for Stranded Assigned Work](../reference/api/agents.md#when-automatic-work-is-paused).
 
@@ -456,11 +462,21 @@ Other notices put the advice in the message itself. **Workspace validation faile
 
 ## 28. Run stops because the sandbox disk is full
 
-**Symptom.** A [Paperclip Runner](../reference/adapters/paperclip-runner.md) run in a sandbox fails while the agent is working, and the task's chat shows **Disk full**: *The agent filled the disk of its computer, so the run stopped. Ask the agent to use less disk space, then retry.* The run's failure code is `sandbox_disk_full`.
+**Symptom.** A [Paperclip Runner](../reference/adapters/paperclip-runner.md) run in a sandbox fails while the agent is working, and the task's chat shows **Disk full**: *The agent filled the disk of its computer, so the run stopped. Ask the agent to use less disk space, then retry.* The run's failure code is `sandbox_disk_full`. On the agent's page, the run's details read *The agent's computer ran out of disk space, so its runner stopped. Ask the agent to use less disk space, then select Retry. Saved task updates remain available.*
 
 **Cause.** The agent's work, such as installing dependencies or building, filled the sandbox's disk, and its runner stopped with an error like *No space left on device*. A fresh sandbox has the same disk size, so the same work would fill it again. Paperclip doesn't retry this by itself. The task is blocked and handed to the board with the recovery action *The agent filled the disk of its computer, so its runner stopped. Paperclip does not repeat this automatically: a new computer has the same disk size, and the same work would fill it again. Ask the agent to use less disk space, for example by deleting build output, caches or dependencies it no longer needs, then press Retry.*
 
-**Fix.** Leave a comment telling the agent how to use less space, for example to clean up build output, caches, or dependencies it no longer needs, then click **Retry**. Retry starts a new run. If the disk filled while Paperclip was saving the workspace after the agent finished, that's a different case: see [Run fails after the agent finished](#13-run-fails-after-the-agent-finished).
+**Fix.** Leave a comment telling the agent how to use less space, for example to clean up build output, caches, or dependencies it no longer needs, then click **Retry**. Retry starts a new run. If the work genuinely needs more room, give the environment a bigger disk where its provider allows it; for Daytona, see [Resource overrides need an image](../reference/adapters/sandbox-providers.md#resource-overrides-need-an-image). If the disk filled while Paperclip was saving the workspace after the agent finished, that's a different case: see [Run fails after the agent finished](#13-run-fails-after-the-agent-finished).
+
+---
+
+## 29. Run stops because its setup is too large to start
+
+**Symptom.** A [Paperclip Runner](../reference/adapters/paperclip-runner.md) run fails, Paperclip doesn't try it again by itself, and the run's failure code is `native_run_payload_too_large`.
+
+**Cause.** Everything the run has to carry, such as the agent's connected tools, its instructions, and its skills and context, adds up to more than one run can take. The same setup would fail the same way, so automatic retries stop. The recovery action reads *This agent's run setup is too large to start. Its connected tools, its instructions or its skills and context together exceed what one run can carry. Paperclip does not repeat this automatically, because the same setup would fail again. Turn off connectors or skills this agent does not need, or shorten its instructions, then press Retry.*
+
+**Fix.** Make the agent's setup smaller: turn off connectors or skills it doesn't need for this work, or shorten its instructions. Then click **Retry**.
 
 ---
 

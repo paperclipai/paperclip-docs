@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Braintrust Connector
 seo_description: Let agents explore Braintrust traces, datasets, and evaluations. Pick the US or EU region, sign in or paste a key, and gate dataset edits and automations.
 ---
@@ -24,7 +24,7 @@ Running a self-hosted Braintrust? Use [Custom MCP servers](custom-mcp-servers.md
 
 ## Connect Braintrust
 
-1. Open **Connectors** and select **Braintrust**.
+1. Open **Plugins**, select **Braintrust**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. Select **Change** to narrow the agents or to pick a different method.
 3. Choose the method that matches your region and how you want to sign in:
 

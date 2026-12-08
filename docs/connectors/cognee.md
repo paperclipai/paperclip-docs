@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Cognee Cloud Memory Connector
 seo_description: Connect an active Cognee Cloud workspace with its tenant URL and API key, then choose how agents recall, save, or forget memory through Paperclip.
 ---
@@ -18,7 +18,7 @@ You do not need to install a local MCP runtime for this connection. The bundled 
 
 ## Connect Cognee
 
-1. Open **Connectors** and select **Cognee**.
+1. Open **Plugins**, select **Cognee**, then select **Connect**.
 2. Read the access line above the main button. Select **Change** to choose a personal credential or narrow the agents that may use it.
 3. Enter **API Base URL** and **Cognee API key**, then complete setup.
 4. Review **Permissions** and **Agent instructions**.

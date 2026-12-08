@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1207.0
 seo_title: Fireflies Connector
 seo_description: Connect Fireflies by browser sign-in or API key to read meeting data. Includes access limits, separate routine webhooks, and unverified setup.
 ---
@@ -16,7 +17,7 @@ Fireflies gives agents access to meeting transcripts, summaries, and action item
 
 > **Unverified setup:** This procedure follows the pinned Paperclip definition and Fireflies' documentation. It has not been tested with a live Fireflies connection. Each step below is unverified.
 
-1. **Unverified:** Open **Connectors** and select **Fireflies**.
+1. **Unverified:** Open **Plugins**, select **Fireflies**, then select **Connect**.
 2. **Unverified:** Choose **Sign in with Fireflies** for browser authorization, or **Use an API key** for a key you control.
 3. **Unverified:** On **Access**, choose the identity and the agents that may use it.
 4. **Unverified:** Complete browser sign-in, or paste the key in **Fireflies API key**. Both methods use `https://api.fireflies.ai/mcp`; Paperclip sends the key as an `Authorization: Bearer` header.

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1023.0
+paperclip_version: v2026.1207.0
 seo_title: Share a Connector
 seo_description: Choose which people a connector credential covers and which agents may use it, and understand why the two lists are governed separately in Paperclip.
 ---
@@ -31,7 +31,7 @@ Save. The change applies to the next run; there is no reconnect.
 
 Creating or changing an organization identity requires the connection-manager permission. Without it Paperclip refuses the change server-side rather than hiding the control and hoping.
 
-**For a dedicated agent identity**, the human audience is not a list — the identity belongs to one agent. The card reads *"Dedicated to one agent"* and links to that agent. See [Use separate accounts for people and agents](separate-accounts.md).
+**For a dedicated agent identity**, the human audience is not a list — the identity belongs to one agent. Its row reads *Dedicated to one agent* until the agent's account is connected, then *Used only by* and links to that agent, or *Used by* with every agent's name once you [share the account](separate-accounts.md#dedicated-agent-identity) with other agents. See [Use separate accounts for people and agents](separate-accounts.md).
 
 ## Choose which agents may use it
 

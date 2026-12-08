@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Superagent Connector
 seo_description: Let agents review Superagent security findings, start red-team reports, and score content. Use a dedicated API key and gate billable or deleting tools.
 ---
@@ -18,7 +18,7 @@ A separate key matters here. Superagent keys are not scoped: one key reaches eve
 
 ## Connect Superagent
 
-1. Open **Connectors** and select **Superagent**.
+1. Open **Plugins**, select **Superagent**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to narrow the agents.
 3. Paste the key into the **Your Superagent key** field and select **Connect**.
 4. Open **Permissions** and review the action list before any agent runs unattended.

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1207.0
 seo_title: OpenClaw Gateway Adapter
 seo_description: Connect to an OpenClaw instance over the Gateway WebSocket protocol when OpenClaw runs on another machine, in Docker, or behind a network boundary.
 ---
@@ -136,6 +136,10 @@ Structured gateway events are emitted as:
 - `[openclaw-gateway:event] run=<id> stream=<stream> data=<json>` — `event agent` frames.
 
 UI and CLI parsers consume these lines to render the transcript.
+
+In the board's run transcript, `stream=assistant` frames show as the agent's reply and `stream=thinking` frames as its thinking. A `stream=item` frame with `kind: "tool"` shows as a tool call when its `phase` is `start` and as the tool's result when its `phase` is `end`; the result is marked as an error unless its `status` is `completed`.
+
+The run's summary joins the streamed assistant `delta` chunks exactly as they arrive, so spaces and line breaks between chunks are kept.
 
 ---
 

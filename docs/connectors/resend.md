@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1023.0
+paperclip_version: v2026.1207.0
 seo_title: Resend Connector
 seo_description: Let agents work with Resend email delivery — domains, audiences, and delivery status. Why sending is not a setup test, domain scope, and troubleshooting.
 ---
@@ -19,7 +19,7 @@ Resend is for programmatic email from your own domains. If you want an agent to 
 
 ## Connect Resend
 
-1. Open **Connectors** and select **Resend**.
+1. Open **Plugins**, select **Resend**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Select **Continue to Resend** and complete browser sign-in.
 

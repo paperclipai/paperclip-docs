@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1207.0
 seo_title: Microsoft Teams Connector
 seo_description: Let people start Paperclip work from Microsoft Teams. Entra app and Azure Bot setup, tenant admin approval, what the RSC grants expose, and troubleshooting.
 ---
@@ -44,7 +45,7 @@ Then under **Certificates & secrets** → **Client secrets**, select **New clien
 
 ### 2. Open the setup in Paperclip and copy the messaging endpoint
 
-1. Open **Connectors** and select **Microsoft Teams**.
+1. Open **Plugins**, select **Microsoft Teams**, then select **Connect**.
 2. On the **Access** step, choose the identity and which agents may use the connection.
 3. The setup screen shows a **Paperclip messaging endpoint**. Copy it — Azure needs it in the next step. Leave this screen open; you will come back to it to finish.
 
@@ -112,7 +113,7 @@ Only after that works, install into a team — and tell its members what the app
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| Microsoft Teams does not appear in **Connectors** | **Chat connectors** is off for the instance | Ask an administrator to enable it |
+| Microsoft Teams does not appear in **Plugins** | **Chat connectors** is off for the instance | Ask an administrator to enable it |
 | The app cannot be registered or installed | The account is a personal or free Teams account | Use a Microsoft 365 work or school tenant |
 | Consent cannot be completed | The permissions need tenant administrator approval | Ask a tenant administrator to grant consent |
 | Authentication fails after setup | The client secret was copied from the ID field, or has expired | Create a new secret, copy its value, and reconnect |

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Claude Code Adapter
 seo_description: Run Anthropic's Claude Code CLI on the Paperclip host, with session persistence, skills injection, and configuration managed from your agent.
 ---
@@ -68,6 +68,10 @@ A couple of things to know:
 
 > **Tip:** Want Claude to stop and refuse anything it would normally ask about? Set `dangerouslySkipPermissions` to `false`. Keep in mind that in a headless run, a tool that needs approval simply won't run.
 
+### Prompts blocked by a hook
+
+On the CLI engine (`engine: "cli"`), if a `UserPromptSubmit` hook in your Claude setup blocks the prompt Paperclip sends, the run fails with the error code `claude_prompt_blocked_by_hook` and the message "Claude prompt was blocked by a UserPromptSubmit hook:" followed by the hook's reason, or "blocked by hook" when it gave none. The run keeps no summary.
+
 ---
 
 ## Reasoning Effort
@@ -78,7 +82,7 @@ The `effort` choices in the agent form follow the model you pick:
 |---|---|
 | `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-fable-5-2`, `claude-fable-5-1`, `claude-fable-5` | `low`, `medium`, `high`, `xhigh`, `max` |
 | `claude-opus-4-6`, `claude-sonnet-4-6` | `low`, `medium`, `high`, `max` |
-| `claude-haiku-4-5` | No effort control |
+| `claude-haiku-4-5` and other `claude-haiku-*` models | No effort control |
 | Other models | `low`, `medium`, `high` |
 
 The same levels apply to the Bedrock versions of these models. If you switch to a model that doesn't support the effort you had selected, the form clears the effort so it falls back to Auto.

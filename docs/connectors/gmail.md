@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Gmail Connector
 seo_description: Let agents search and read Gmail, and optionally draft replies or archive threads. Sending is not reachable. Setup choices, scope, a test, and fixes.
 ---
@@ -8,7 +8,7 @@ seo_description: Let agents search and read Gmail, and optionally draft replies 
 
 > **Warning:** **Google verification pending.** Paperclip has not yet completed Google app verification. You may see an unverified-app warning during authorization. If Google offers an **Advanced** option to continue to Paperclip, you can choose to proceed after reviewing the requested access. This option is not available for every account; Workspace administrator restrictions and other Google access requirements still apply. Contact [support@paperclip.ing](mailto:support@paperclip.ing) if you cannot connect.
 
-> **Note:** This connector is no longer listed on the **Connectors** page for new setup; it appears there only when you have a saved connection to it, which keeps running unchanged. For a new Google account, use [Google Workspace](google-workspace.md) if your instance has [turned it on](google-workspace.md#turn-on-the-built-in-connector); otherwise connect the Google app through Composio or Arcade. An agent that needs this service can still ask you for it with a connection card on its task.
+> **Note:** This connector is no longer listed on the **Plugins** page for new setup; it appears there only when you have a saved connection to it, which keeps running unchanged. For a new Google account, use [Google Workspace](google-workspace.md) if your instance has [turned it on](google-workspace.md#turn-on-the-built-in-connector); otherwise connect the Google app through Composio or Arcade. An agent that needs this service can still ask you for it with a connection card on its task.
 
 Agents can search and read your Gmail. On a draft connection they leave drafts in your drafts folder for you to review, and on an archive connection they can archive threads you are done with. Sending is not reachable through this connector.
 
@@ -26,7 +26,7 @@ One decision matters more than the rest, and it is fixed for the life of the con
 | **Read & create drafts** | The above, plus create a draft for a person to review and send | `gmail.readonly`, `gmail.compose` |
 | **Read & archive** | Read as above, plus archive a thread by removing only its Inbox label | `gmail.readonly`, `gmail.modify` |
 
-Pick **Read only** under **Change** when you connect unless you have a concrete reason for drafts. **Read & archive** is opt-in: you only get it by choosing it under **Change**, and only with your own Google OAuth app. Paperclip-managed sign-in no longer offers it, because `gmail.modify` is outside the 14 permissions Paperclip's Google app covers. A saved archive connection made through Paperclip keeps working, but signing it in again through Paperclip is refused with *"Gmail can no longer be connected through Paperclip with these permissions. Connect Google Workspace, or set up Gmail with your own Google OAuth app."*
+Pick **Read only** under **Change** when you connect unless you have a concrete reason for drafts. **Read & archive** is opt-in: you only get it by choosing it under **Change**, and only with your own Google OAuth app. Paperclip-managed sign-in no longer offers it, because `gmail.modify` is outside the 14 permissions Paperclip's Google app covers. A saved archive connection made through Paperclip keeps working, but on Paperclip Cloud signing it in again through Paperclip is refused with *"Gmail can no longer be connected through Paperclip with these permissions. Connect Google Workspace, or set up Gmail with your own Google OAuth app."*
 
 ## Why sending is not reachable
 
@@ -93,8 +93,8 @@ Do not verify with a draft. A draft is a write and it puts something in a real m
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
 | Google refuses before the consent screen | The signing-in Workspace account, or the Cloud project on a self-managed client, is not registered for Developer Preview | Complete registration, including every additional tester email, then retry |
-| Setup opens on **Connect with Paperclip** | The instance is not connected to Paperclip Cloud yet | Select **Connect with Paperclip** to connect it (you only do this once), or select **Use your own Gmail OAuth app** |
-| Setup opens on *Gmail sign-in is unavailable* | The instance is connected to Paperclip Cloud, but Cloud isn't offering Gmail sign-in right now | Select **Try again** after a while, select **Use your own Gmail OAuth app**, or ask your instance administrator |
+| Setup opens on **Connect with Paperclip** | This Paperclip Cloud instance isn't connected to Paperclip yet | Have an instance administrator select **Connect with Paperclip** to connect it (you only do this once), or select **Use your own Gmail OAuth app** |
+| Setup opens on *Gmail sign-in is unavailable* | Paperclip Cloud isn't offering Gmail sign-in right now, can't be reached, or isn't fully set up on this instance | Select **Try again** after a while, select **Use your own Gmail OAuth app**, or ask your instance administrator |
 | `create_draft` is absent | The connection was made with **Read only** or **Read & archive** | Create a connection with the draft group |
 | Archiving is refused with *"requires an explicit Read & archive connection"* | The connection is a read or draft connection | Create a separate **Read & archive** connection |
 | Archiving is refused with *"accepts only threadId and labelIds"* | The agent tried to remove a label other than Inbox, or passed extra arguments | Expected — only Inbox removal is allowed. Other label changes are not available |

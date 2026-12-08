@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Blocked Inbox: Triaging Stalled Work
 seo_description: The Blocked tab surfaces issues waiting on a decision, a recovery run, an external person, or a paused owner — and shows who owns each unblock.
 ---
@@ -80,7 +80,16 @@ An unblock owner also only makes sense on a blocked task. Try to attach one to a
 
 ### What agents are allowed to name
 
-An agent can only name **itself** as the unblock owner. It can't hand a block to you, to another person, or to the board — that would give any agent a way to drop items into your attention feed at will. If an agent tries, Paperclip refuses with *"Agents may only name themselves as an unblock owner"*.
+When an agent blocks a task by updating it through the API (`PATCH /api/issues/{id}`), it can only name **itself** as the unblock owner. It can't hand a block to you, to another person, or to the board that way — that would give any agent a way to drop items into your attention feed at will. If an agent tries, Paperclip refuses with *"Agents may only name themselves as an unblock owner"*.
+
+A [Paperclip Runner](../../reference/adapters/paperclip-runner.md) agent that reports a blocker at the end of its run is handled differently. Its report can name a person, the board, or another agent. When it names another agent, Paperclip hands the task to that agent and wakes it, so the agent who can clear the block gets the task. If the task is also waiting on other tasks, that agent is woken once they finish instead. The handoff happens only when all of these hold:
+
+- the reporting agent is the task's current assignee,
+- the task isn't a chat conversation or bound to an external chat channel,
+- the named agent is available and can be assigned the task,
+- the reporting agent's run is allowed to assign the task to that agent, and the agents' interaction settings allow it.
+
+If one of these fails when the run finishes, the block goes to the board instead.
 
 When you block a task from the board side, you can name anyone, within two sanity checks:
 
@@ -97,9 +106,9 @@ If a task bounces out of Blocked and later goes back in, that's a fresh block: a
 
 A [Paperclip Runner](../../reference/adapters/paperclip-runner.md) agent can end its run by reporting a blocker on the whole task, naming the system or itself as the owner rather than a person. Waking the same agent over and over wouldn't help, so Paperclip makes sure each such blocker has a next step:
 
-- **A blocker owned by the system**, such as a broken tool or an unavailable environment, is continued automatically in a fresh session, at most twice, as long as the task isn't paused and isn't a chat. So is one the agent owns with the reason `environment_unavailable` or `tool_unavailable`. If the agent still reports the blocker after that, the task goes to the board with its saved work kept. Blockers that only a person can clear (`permission_denied`, `credential_missing`, `policy_restricted`, and `budget_exhausted`) aren't continued this way.
-- **Any other blocker the agent says it owns itself** gets one fresh-session continuation, about 30 seconds later, as long as no other automatic retry has already run for it and the task isn't paused or a chat.
-- **Anything else, or that blocker again,** goes to the board with the agent's recorded unblock action, except in a chat, where the agent stays the owner. The task reads *The agent stopped and needs your help to continue. Read its last comment, do what it asks, then Retry.* with a **Retry** button. Do what the agent's last comment asks, then click **Retry**. If the agent asked you a question on the task, answering it still wakes the agent.
+- **A blocker owned by the system**, such as a broken tool or an unavailable environment, is continued automatically in a fresh session, at most twice, as long as the task isn't paused, isn't a chat, and the run isn't a review run. So is one the agent owns with the reason `environment_unavailable` or `tool_unavailable`. If the agent still reports the blocker after that, the task goes to the board with its saved work kept. Blockers that only a person can clear (`permission_denied`, `credential_missing`, `policy_restricted`, and `budget_exhausted`) aren't continued this way.
+- **Any other blocker the agent says it owns itself** gets one fresh-session continuation, about 30 seconds later, as long as no other automatic retry has already run for it, the task isn't paused or a chat, and the run isn't a review run.
+- **Anything else, or that blocker again,** outside a review run or a chat conversation, goes to the board with the agent's recorded unblock action, and the task moves to **Blocked**. Nothing failed here: the agent finished its run and is waiting for a person, so the task page shows no error notice and no **Retry** button, just like a task blocked on a person. To carry on, read the agent's last comment, do what it asks, and reply on the task. A comment from you on a Blocked task that has an agent assignee moves it back to **Todo** and wakes the agent, unless the task is still waiting on another task it's blocked by or on a workspace repair.
 
 If a new chat message for the same agent is already queued on the task when the blocker is reported, such as a fresh GitHub review request after a push, that message takes the next turn instead of the continuation. This doesn't apply while the task is paused or when the blocker is owned by the board.
 
@@ -116,7 +125,7 @@ So if you have long-stalled rows in the Blocked tab with no owner to show, that'
 The Blocked tab reuses the same filter and search machinery as the rest of the Issues UI, so anything you've learned about the [Issues page](./issues.md) carries over.
 
 - **Search** — the toolbar search input matches against issue title, identifier, owner label, action label and detail, reason label, and any linked leaf or recovery issue. If nothing matches, you'll see *"No stopped items match your search."*
-- **Filters popover** — narrow by assignee, creator, project, and labels. Agent-created tasks stay out of this tab until you tick **Show agent-created tasks**.
+- **Filters popover** — narrow by assignee, creator, project, labels, and when the task was last **Updated**. Agent-created tasks stay out of this tab until you tick **Show agent-created tasks**.
 - **Column picker** — the trailing columns (status, identifier, updated time) can be toggled the same way as elsewhere.
 
 ---

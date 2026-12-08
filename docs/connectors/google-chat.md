@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Google Chat Connector
 seo_description: Let agents search and read Google Chat conversations, and optionally send messages. This is a tool connector, not a way for people to chat with an agent.
 ---
@@ -8,7 +8,7 @@ seo_description: Let agents search and read Google Chat conversations, and optio
 
 > **Warning:** **Google verification pending.** Paperclip has not yet completed Google app verification. You may see an unverified-app warning during authorization. If Google offers an **Advanced** option to continue to Paperclip, you can choose to proceed after reviewing the requested access. This option is not available for every account; Workspace administrator restrictions and other Google access requirements still apply. Contact [support@paperclip.ing](mailto:support@paperclip.ing) if you cannot connect.
 
-> **Note:** This connector is no longer listed on the **Connectors** page for new setup; it appears there only when you have a saved connection to it, which keeps running unchanged. [Google Workspace](google-workspace.md), the built-in connector for new Google accounts ([off by default](google-workspace.md#turn-on-the-built-in-connector)), does not include Google Chat. An agent that needs this service can still ask you for it with a connection card on its task.
+> **Note:** This connector is no longer listed on the **Plugins** page for new setup; it appears there only when you have a saved connection to it, which keeps running unchanged. [Google Workspace](google-workspace.md), the built-in connector for new Google accounts ([off by default](google-workspace.md#turn-on-the-built-in-connector)), does not include Google Chat. An agent that needs this service can still ask you for it with a connection card on its task.
 
 Agents can search Google Chat conversations and read messages, and on a sending connection post messages to spaces the authorizing account belongs to.
 
@@ -38,16 +38,16 @@ This is the gate worth checking before anything else, because the two paths cost
 
 | Group | What agents can do | Scopes requested |
 | --- | --- | --- |
-| **Read only** | Search conversations, list and search messages | `chat.spaces.readonly`, `chat.memberships.readonly`, `chat.messages.readonly`, `chat.users.readstate.readonly` |
+| **Read only** | Search conversations, list and search messages | `chat.spaces.readonly`, `chat.messages.readonly` |
 | **Read & send** | The above, plus send a message | the read scopes, plus `chat.messages.create` |
 
 The group is fixed for the life of the connection.
 
 ## Connect Google Chat
 
-1. Open **Connectors** and select **Google Chat**.
+1. Start from the connection card an agent posts on its task.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
-3. If setup opens on **Connect with Paperclip** or *Google Chat sign-in is unavailable*, select **Use your own Google Chat OAuth app**; setup then continues on **Read only**. To let agents send messages, select **Change** and pick **Read & send** under **What should Paperclip be able to do?**. Then supply the client ID and secret of your own Google OAuth app, from [Set up your own Google OAuth app](google-setup.md).
+3. If setup opens on **Connect with Paperclip** or *Google Chat sign-in is unavailable*, select **Use your own Google Chat OAuth app**; setup then continues on **Read only**. Otherwise, check the capability group. Setup starts on the group that can make changes; to connect read-only, select **Change** and pick it under **What should Paperclip be able to do?**. Then supply the client ID and secret of your own Google OAuth app, from [Set up your own Google OAuth app](google-setup.md).
 4. Complete Google's consent screen with the registered Workspace account.
 
 ## Choose access
@@ -86,8 +86,8 @@ If you must confirm sending, post to a space created for the purpose that contai
 | --- | --- | --- |
 | Google refuses before the consent screen | Developer Preview registration is incomplete | Finish registration and retry |
 | Authorization fails on a self-managed client | No Google Chat app is configured in the Cloud project | Configure the Chat app, then retry |
-| Setup opens on **Connect with Paperclip** or *Google Chat sign-in is unavailable* | Paperclip's Google app no longer covers Chat's permissions | Select **Use your own Google Chat OAuth app** |
-| Reconnecting a saved connection made through Paperclip-managed sign-in is refused with *"Google Chat can no longer be connected through Paperclip with these permissions. Connect Google Workspace, or set up Google Chat with your own Google OAuth app."* | The same limit applies to saved connections when they sign in again | Set Google Chat up with your own Google OAuth app, then remove the old connection |
+| Paperclip-managed sign-in is not offered | Paperclip's Google app no longer covers Chat's permissions | Use your own Google OAuth app |
+| On Paperclip Cloud, reconnecting a saved connection made through Paperclip-managed sign-in is refused with *"Google Chat can no longer be connected through Paperclip with these permissions. Connect Google Workspace, or set up Google Chat with your own Google OAuth app."* | The same limit applies to saved connections when they sign in again | Set Google Chat up with your own Google OAuth app, then remove the old connection |
 | A space is missing from results | The authorizing account is not a member of it | Join the space in Google Chat; no reconnect needed |
 | `send_message` is absent | The connection was made with **Read only** | Make a connection with **Read & send** |
 | People expect to message an agent and get no reply | Google Chat is not a Paperclip conversation channel | Use a supported channel instead |

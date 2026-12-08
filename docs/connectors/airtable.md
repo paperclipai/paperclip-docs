@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1023.0
+paperclip_version: v2026.1207.0
 seo_title: Airtable Connector
 seo_description: Let agents read and update Airtable records. Base and table reach, enterprise allowlisting, a read test that changes nothing, and troubleshooting.
 ---
@@ -15,7 +15,7 @@ Agents can work with your Airtable bases — finding records, reading fields, an
 
 ## Connect Airtable
 
-1. Open **Connectors** and select **Airtable**.
+1. Open **Plugins**, select **Airtable**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Select **Continue to sign in** and complete browser sign-in, choosing what to share when Airtable asks.
 

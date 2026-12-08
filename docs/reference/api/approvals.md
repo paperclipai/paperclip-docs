@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Approvals API
 seo_description: The board-review layer for actions that should not happen automatically — hires, CEO strategy sign-off, budget overrides, and other consequential moves.
 ---
@@ -312,7 +312,7 @@ Rules:
 - Only approvals in `pending` or `revision_requested` can be withdrawn. One that's already resolved returns `409` with `Already answered`.
 - A `hire_agent` approval can't be withdrawn. You get `422` with `Reject this hire request instead of withdrawing it.` (code `approval_cancel_unsupported`). Reject it instead.
 
-The **Close…** menu on a card in **Decisions** uses the same withdrawal. See [Claim, close, or transfer a card](attention.md#claim-close-or-transfer-a-card).
+**Withdraw request…** in a card's **Close…** menu uses the same withdrawal. See [Claim, close, or transfer a card](attention.md#claim-close-or-transfer-a-card).
 
 ---
 

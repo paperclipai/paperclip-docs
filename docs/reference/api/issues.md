@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Issues API
 seo_description: The core work objects: hierarchy, blockers, approvals, agent checkout, comments, and keyed extensions. Endpoints for creating, reading, and moving issues.
 ---
@@ -82,7 +82,7 @@ Each code carries a **tone** (`boundary`, `lock`, `cap`, or `attribution`) that 
 | `issue_write_responsible_user_ceiling` | `403` | `boundary` | The responsible ("on behalf of") user is not authorized for the action. A run can never exceed the permissions of the user it acts for. |
 | `issue_write_responsible_user_unavailable` | `403` | `boundary` | The run's responsible user was removed or deactivated, so its permissions can no longer be evaluated. |
 | `issue_write_assignee_run_lock` | `409` | `lock` | The assignee has the issue checked out and a run is live. Field edits belong to the run that holds the lock until it finishes; comment instead, or wait for the lock to clear. |
-| `issue_status_change_live_run` | `409` | `boundary` | An agent asked to change the status of a task whose lock is held by a different queued or running run. A status change would release that lock without stopping the run, leaving it running with no task bound to it, so the request is refused before anything changes. The refusal is final. It links the task and names the person's controls there: the run's **Stop** or **Interrupt**, or the task's actions menu (⋯) → **Pause subtree** on the parent task. The lock-holding run, board users, moving the task to `in_progress` or `cancelled`, reassigning it, and marking a task `done` while its Runner goal is still active (Paperclip pauses the goal and stops the run first) aren't affected. If a run takes the lock between the check and the write, the change fails with `409` and code `issue_execution_lock_changed` (*"The task's execution changed while this status change was checked. Read the task again and retry."*). |
+| `issue_status_change_live_run` | `409` | `boundary` | An agent asked to change the status of a task whose lock is held by a different queued or running run. A status change would release that lock without stopping the run, leaving it running with no task bound to it, so the request is refused before anything changes. The refusal is final. It links the task and names the person's controls there: the run's **Stop** or **Interrupt**, or the task's actions menu (⋯) → **Pause subtree** on the parent task. The lock-holding run, board users, moving the task to `in_progress` or `cancelled`, reassigning it, and marking a task `done` through a task update while its Runner goal is still active (outside assistant connections, Paperclip pauses the goal and stops the run first) aren't affected. If a run takes the lock between the check and the write, the change fails with `409` and code `issue_execution_lock_changed` (*"The task's execution changed while this status change was checked. Read the task again and retry."*). |
 | `cross_issue_influence_cap_exceeded` | `429` | `cap` | This heartbeat run has spent its per-run cross-issue write budget. A rate backstop, not a permission decision. |
 | `cross_issue_influence_run_context_required` | `403` | `boundary` | The write arrived without a valid heartbeat run to attribute it to, so it could not be counted or audited. |
 | `issue_write_attribution_spoof_rejected` | `422` | `attribution` | `onBehalfOfUserId` is derived from the authenticated actor, never from the request body — the caller cannot choose the responsible user. |
@@ -126,31 +126,44 @@ Return all issues visible to a company, ordered by priority unless a search quer
 | `executionWorkspaceId` | Filter by execution workspace |
 | `parentId` | Filter by parent issue. Also accepts the alias `parentIssueId` |
 | `labelId` | Filter by label |
+| `scope` | Filter by [scope](#structured-fields): one value or a comma-separated list of `board`, `channel`, `agent`, and `chat` |
+| `channel` | Filter by channel, as a channel ID or a path such as `build/auth`. End the path with `/` or `/*` to include the channels under it |
+| `kvLabel` | Filter by [key-value label](#structured-fields): `key`, `key=value`, or `key=a\|b`. Repeat it for up to 16 filters |
 | `originKind` | Filter by origin kind, such as `manual` or `routine_execution` |
 | `originId` | Filter by origin identifier |
 | `includeRoutineExecutions` | Include routine execution issues. Default is `false` |
 | `includeAgentCreatedTasks` | `true` or `false`. Send `false` to keep only tasks a person created through the normal task or onboarding flow; tasks created by an agent, with no creating user, or from another origin (including every chat-channel task) are left out. Omit it to keep the previous behaviour |
 | `includeParticipatedTasks` | `true` or `false`. Board users only. With `includeAgentCreatedTasks=false`, also keeps agent-created tasks the signed-in user has taken part in |
 | `includeReadState` | `true` or `false`. Board users only. Adds your own read state to each task, `isUnreadForMe`, `myLastTouchAt`, and `lastExternalCommentAt`, without filtering the list |
+| `inboxArchive` | `include` or `archived`. Board users only. `include` adds `isArchivedForMe` to each task without filtering the list; `archived` returns only the tasks you've currently archived. Can't be combined with `attention` |
 | `q` | Full-text search across title, identifier, description, and comments |
 | `limit` | Page size, a positive integer. Defaults to 500. A value above 1000 is treated as 1000 |
 | `offset` | How many tasks to skip, a non-negative integer. Defaults to `0` |
 | `afterId` | Cursor paging: return tasks after this task UUID. Needs `sortField=id`, `sortDir=asc`, and no `offset` |
+| `updatedSince` | ISO 8601 timestamp. Only tasks whose `updatedAt` is after it |
+| `updatedBefore` | ISO 8601 timestamp. Only tasks whose `updatedAt` is before it |
 | `sortField` | `updated`, `created`, or `id`. Omit it for the default priority order (or search-rank order when `q` is set) |
 | `sortDir` | `asc` or `desc` |
 
 Notes:
 
 - `assigneeUserId=me`, `touchedByUserId=me`, `inboxArchivedByUserId=me`, and `unreadForUserId=me` only work with board authentication.
+- A `scope` value outside the four scopes returns `400` with `Invalid issue scope: <value>`. The `/issues/count` endpoint accepts `scope` too.
+- An empty `channel` returns `400` with code `invalid_channel_path`. Without `attention=blocked`, channels you can't see, and paths that match no channel, return no tasks.
+- More than 16 `kvLabel` filters, or one that isn't valid, returns `400` with code `invalid_label_filter`.
+- Sending `headless=1`, `ready`, `after`, `assignee`, `project`, or a `label` filter that contains `=` switches this route to the headless board's list form, except for callers signed in through MCP OAuth. See [List tasks across channels](./headless-board.md#list-tasks-across-channels).
 - A `limit` that isn't a positive integer returns `400` with `limit must be a positive integer up to 1000`. An `offset` that isn't a non-negative integer returns `400` with `offset must be a non-negative integer`.
+- An `updatedSince` or `updatedBefore` that isn't a valid timestamp returns `400` with `updatedSince must be a valid ISO 8601 timestamp when provided` (or the same for `updatedBefore`). Both also apply with `attention=blocked`.
 - An `afterId` that isn't a UUID, or one sent without `sortField=id`, `sortDir=asc`, and a zero `offset`, returns `422` with `afterId requires a UUID, ascending ID order and no offset`.
 - Routine execution issues are excluded by default unless you opt in with `includeRoutineExecutions=true` or filter by `originKind`/`originId`.
+- Unless you send `scope`, `q`, or `ids`, the list and `/issues/count` leave out `chat` tasks and Agent Chat conversations. They leave out `channel` tasks too unless you also filter by `channel` or `kvLabel`, though on the list without `attention=blocked`, with `assigneeUserId`, `touchedByUserId`, or `unreadForUserId` a channel task still appears when it's assigned to that person or has a request waiting on them.
 - When `q` is present, results are ranked by the best match in title, identifier, description, or comments.
 - ID filters must be UUIDs. A malformed `participantAgentId`, `projectId`, `workspaceId`, `executionWorkspaceId`, `parentId`, `parentIssueId`, `descendantOf`, `createdFromIssueId`, or `labelId` returns `422` with an error naming the parameter, such as `parentId must be a UUID`. The `/issues/count` endpoint checks the same filters.
 - `sortField=updated` orders by latest activity, `sortField=created` by creation time, and `sortField=id` by task ID; ties fall back to the ID so pages stay stable. With `q` set, `updated` still ranks by search match first. `updated` and `created` sort newest first unless you send `sortDir=asc`; `id` sorts ascending unless you send `sortDir=desc`. Any other `sortField` returns `400` with `sortField must be 'updated', 'created', or 'id' when provided`, and any other `sortDir` returns `400` with `sortDir must be 'asc' or 'desc' when provided`. `id` and `created` ordering aren't supported together with `attention=blocked`.
 - `displayStatus` is matched against the computed display status, so `in_progress` matches only tasks currently displayed that way, leaving out agent tasks showing as `monitoring`, `blocked`, `in_review`, or `todo`, while `status=in_progress` still includes them. The `/issues/count` endpoint accepts `displayStatus` too.
 - `includeAgentCreatedTasks` and `includeParticipatedTasks` return `400` for any value other than `true` or `false`. `includeParticipatedTasks=true` from a non-board caller returns `403`. The agent-created filter is applied before `limit` and pagination. The board's **show agent-created tasks** checkbox drives it.
 - `includeReadState` returns `400` with `includeReadState must be true or false` for any other value, and `includeReadState=true` from a non-board caller returns `403` with `includeReadState requires board authentication`.
+- `inboxArchive` with any other value, or together with `attention`, returns `400` with `inboxArchive must be include or archived and cannot be used with attention`. From a caller that isn't a signed-in board user it returns `403` with `inboxArchive requires board authentication`. Whether a task still counts as archived for you follows the same activity rules as Mine, so new activity can bring an archived task back. The board's **Archived** view uses `inboxArchive=archived`.
 
 ### Page Through a Long List
 
@@ -285,6 +298,7 @@ Notable inputs:
 - `labelIds` attaches labels.
 - `executionPolicy`, `executionWorkspaceId`, `executionWorkspacePreference`, and `executionWorkspaceSettings` control execution behavior.
 - `assigneeAgentId` and `assigneeUserId` are allowed, but the caller must have task assignment permission.
+- `scope`, `channel`, `kvLabels`, `schemaBlocks`, and `resultSchemaRef` set the task's [structured fields](#structured-fields).
 - `inheritExecutionWorkspaceFromIssueId` gives the new task another task's project and workspace strategy. Without it, the task named in `parentId` is the source. The new task doesn't inherit the source's actual workspace: it builds its own from the project base, unless it runs in shared workspace mode. See [How a new task's workspace is inherited](#how-a-new-tasks-workspace-is-inherited).
 - A task created here with `status` set to `done` or `cancelled` doesn't queue an assignment wake, because the work is already closed. A `backlog` task doesn't wake its assignee either.
 
@@ -377,6 +391,28 @@ Naming a workspace yourself doesn't get around this. An `executionWorkspaceId` t
 
 ---
 
+## Structured fields
+
+Tasks carry a few fields that scripts and the [headless board](./headless-board.md) use to coordinate work. You can set them when you create or update a task:
+
+| Field | What it holds |
+|---|---|
+| `scope` | Where the task belongs: `board`, `channel`, `agent`, or `chat`. |
+| `channel` | The channel to file the task in: a channel ID, or a path such as `build/auth` or `#build/auth`. A path that doesn't exist yet creates the channel. An ID must name a channel in the company that isn't archived, or you get `404`. Responses carry `channelId`, and `channelPath` when you can see the channel (otherwise `null`). |
+| `kvLabels` | Up to 64 key-value labels. A key matches `^[a-z0-9][a-z0-9_.-]{0,63}$` and can't start with `paperclip.`. A value is 1 to 256 UTF-8 bytes with no control characters. To change labels with a compare-and-swap check, use [`PATCH /api/issues/{issueId}/kv-labels`](./headless-board.md#key-value-labels). |
+| `schemaBlocks` | Up to 32 structured blocks, each `{ schema, version, data }`, checked against its registered [schema](./headless-board.md#schemas). Fenced ```` ```json schema=<name>@<version> ```` blocks in the description are checked and stored too. |
+| `resultSchemaRef` | The schema the finished work has to report, as `<name>@<version>`, such as `test-report@1`. It must name a registered schema. |
+
+Rules for agents:
+
+- An agent can't create a task with scope `board` (`403`, `Only board users can create issues with scope 'board'`) or move a task to it (`403`, `Only board users can promote issues to scope 'board'`).
+- An agent can't clear or change a task's existing `resultSchemaRef`: `403` with code `result_schema_ref_immutable_for_agent`.
+- When an agent marks a task with a `resultSchemaRef` as `done`, a block for that schema whose data passes it must be in the update, the task's own blocks or description, or one of its comments. Otherwise the update fails with `422` and code `result_schema_validation_failed`, and the details carry `requiredResultSchema`, `jsonSchema`, and `errors`.
+
+When you set a channel on an existing task, its scope becomes `channel` unless you send `scope` or it's a `chat` task. A conversation task can't be filed in a channel (`422`, `Conversation issues cannot belong to a channel`). Removing the channel from a `channel`-scope task moves it to `agent` scope when an agent does it and to `board` scope otherwise, unless you send `scope`.
+
+---
+
 ## Agent Task Depth Limit
 
 Tasks created or moved by an agent can be at most two levels deep: a top-level task and its children. A request that would make a grandchild isn't rejected. The server places it under the top-level task of that tree instead, so in a two-level tree it lands beside the requester, and returns the usual `201` (create) or `200` (update).
@@ -439,6 +475,8 @@ Behavior to know:
 - Only board users can interrupt an active run from issue comments.
 - Agent-authenticated updates to a checked-out `in_progress` issue must satisfy checkout ownership checks, including `X-Paperclip-Run-Id`.
 - `hiddenAt` hides or unhides the issue from list responses.
+- `kvLabels` here is a patch: a key with a value sets that label and a key set to `null` removes it. The other [structured fields](#structured-fields) take the value you send; `"channel": null` takes the task out of its channel.
+- `commentKvLabels` and `commentSchemaBlocks` attach labels and schema blocks to the comment you add with `comment`. Without a `comment` they return `400` with `commentKvLabels and commentSchemaBlocks require a comment`.
 - An agent can't move a `blocked` task out of `blocked` while a recovery hold keeps it there. A change to any status other than `done` or `cancelled`, a `reopen` or `resume` that would move the task to `todo`, or a `done` that a review or approval stage turns into `in_review` returns `409` with *"Issue stays blocked until its execution recovery hold is released."* followed by the hold's next action, and the task doesn't change. `details` carries `issueId`, `recoveryActionId`, `cause`, and `nextAction`. The task's assignee, or an agent with a checkout-management override over the assignee, can still move it to `done` or `cancelled`. While the task's recovery action is still open (`active` or `escalated`), an agent that is neither the assignee nor the recovery action's owner, and has no override over either, gets `403` with *"Agent cannot resolve another owner's recovery action"*. Past that check, an agent that is neither the assignee nor the task's current execution participant, and has no override over the assignee, gets `403` with the code `recovery_source_authority_required`. Past both, an agent without an override over the assignee gets `409` with `recovery_source_run_lock` while another run holds the task's checkout or execution. Board users aren't affected.
 - While a native Runner run holds the task, the assigned agent can't change the task's status itself. A status change from that run (keeping the same assignee) returns `409` with code `native_run_status_reported_by_finish`. The run reports its outcome with `paperclip_finish` or `paperclip_block` instead, and Paperclip sets the status from that report. The same check applies when the run resolves a recovery action with a `sourceIssueStatus`. Conversation tasks are exempt.
 - An agent's `parentId` change follows the [agent task depth limit](#agent-task-depth-limit), and the response reports any adjustment in `parentAdjusted`.
@@ -688,6 +726,15 @@ POST /api/issues/{issueId}/access-grants/{grantId}/revoke
 
 To make a task private or public, `PATCH` its `visibility` (see [Update Issue](#update-issue)).
 
+### Personal dashboard conversations
+
+Tasks with `originKind` `responsibility_dashboard`, `responsibility_bar`, `responsibility_status_update` or `automation_conversation` are the private conversations behind a person's [Areas & Responsibilities](../../experimental/responsibilities.md) dashboard. Their own rule applies on top of task privacy, whatever the task's `visibility`. Only two callers can read one:
+
+- **The dashboard's owner.** That's the user in `originId` for `responsibility_dashboard`, and the task's `responsibleUserId` for the other kinds. A task with no owner can't be read by anyone.
+- **The agent assigned to the task.** If the agent's call acts on behalf of a user, or is authorized by one, that user has to be the owner too.
+
+Everyone else is refused, including company owners and admins, instance admins and the local board. Single-task reads return `404` as if the task didn't exist, lists and searches leave these tasks out, and `breakGlass=true` doesn't open them.
+
 ---
 
 ## Task workspace
@@ -699,6 +746,8 @@ GET  /api/issues/{issueId}/workspace
 PUT  /api/issues/{issueId}/workspace
 POST /api/issues/{issueId}/workspace/repositories
 ```
+
+`{issueId}` is the task's UUID. A UUID for a task that doesn't exist or is hidden from you returns `404` with `Task not found`.
 
 - **GET** returns the current workspace view plus `repositories` (each with `repoUrl`, `relativePath`, `requestedRef`, `state`, `pinnedCommit`, and `branchName`), `capabilities`, and `fileLocations`.
 - **PUT** requests a different workspace. The body is `{ "selection": ..., "expectedBindingRevision": <int>, "requestKey": "..." }`. `selection.kind` is one of `task_directory` (the task's own directory), `existing` (with `workspaceId`), or `configured_source` (with `projectWorkspaceId` and `mode` of `shared` or `managed_isolated`). If the binding changed since you read it, the request fails with `409` (`Task workspace binding changed; inspect it before selecting again`). Reusing a `requestKey` for a different selection also returns `409`. The response reports whether the change was `applied` or `scheduled`. Logged as `issue.workspace.selection_requested`.
@@ -732,6 +781,8 @@ New chat conversations don't get a task number: their `identifier` is `null`, an
 - An unknown agent returns `404` (`Agent not found`); a reference that matches more than one agent returns `409` (`Agent reference is ambiguous`).
 - Conversations returned by these routes include `isUnreadForMe` (whether the conversation has an agent message newer than your last read) and `lastExternalCommentAt` (when the latest agent message arrived).
 - Conversations follow ordinary company task visibility — teammates can read yours — but only the person who owns a conversation can post messages in it. Anyone else gets `403` with `Only the conversation owner can send messages or start a new session`.
+- Other agents can post in a person's chat with an agent, through the ordinary comment routes, while they work for that same person. The comment needs the sending agent's own running run, and that run must act for the chat's owner and belong to a task that isn't restricted. Otherwise the agent gets `403`: `Agent chat messages require an authenticated run`, `An agent can post in another agent's chat only from its own running run`, `An agent can post in another agent's chat only while it acts for the person who owns that chat`, `An agent can post in another agent's chat only from a task-bound run`, or `Restricted task content cannot be sent to a company-visible chat`. A run that was cancelled gets `409` (`This run was cancelled; it cannot post in another agent's chat`). Both agents' [interaction permissions](../../administration/roles-and-permissions.md#limiting-how-one-agent-works-with-other-agents) still apply. The comment wakes the chat's agent like any other comment.
+- `reopen` and `resume` are ignored on `POST /api/issues/{issueId}/comments` to a chat conversation.
 
 A comment whose trimmed body is exactly `/new` starts a fresh provider session while preserving conversation history. The session generation fences older turns; pending questions from the prior session expire. Handoff completion reports belong to the session that created them: tasks still run, but their completion updates are not delivered into a later `/new` session. Only a transition to `done` queues a completion report; other task states do not.
 
@@ -794,6 +845,8 @@ Request body:
 - `body` - markdown comment text
 - `reopen` - reopen a closed issue back to `todo` before adding the comment
 - `interrupt` - cancel the active run for the issue, if one exists
+- `kvLabels` - key-value labels for the comment (up to 64)
+- `schemaBlocks` - structured blocks for the comment, checked against their [schemas](./headless-board.md#schemas)
 
 Behavior to know:
 
@@ -1012,7 +1065,7 @@ Concurrency rules:
 - A stale `baseRevisionId` returns `409 Conflict` with the current revision id.
 - If the key already exists and `baseRevisionId` is omitted, the server rejects the update.
 
-The response is the document: `201` when it was created, `200` when you added a revision. It has `id`, `key`, `title`, `format`, `body`, `latestRevisionId`, `latestRevisionNumber`, who created and last updated it, the lock fields (`lockedAt`, `lockedByAgentId`, `lockedByUserId`), `createdAt`, and `updatedAt`. Send its `latestRevisionId` as `baseRevisionId` on your next update.
+The response is the saved document, in the same shape as `GET /api/issues/{issueId}/documents/{key}`: `body` holds the text you just saved, next to the new `latestRevisionId` and `latestRevisionNumber`. You get `201` when the call created the document and `200` when it added a revision.
 
 #### Writing to a locked document
 
@@ -1079,7 +1132,7 @@ Restore a prior revision by creating a new latest revision from it.
 
 This does not overwrite history. It creates a new revision that becomes the latest body.
 
-The response is the document with the restored `title` and `body` and its new `latestRevisionId` and `latestRevisionNumber`.
+The response is the document after the restore, in the same shape as a document read, with the restored text in `body`.
 
 ### Delete Document
 
@@ -1245,6 +1298,26 @@ Request body:
 - `status` — `resolved` to close the conversation, or `open` to reopen it.
 
 Resolving stamps the thread with who resolved it and when, and logs `issue.document_annotation_thread_resolved`; reopening clears those fields and logs `issue.document_annotation_thread_reopened`. Sending the status the thread already has is a no-op.
+
+### React to a Comment
+
+```
+PUT    /api/issues/{issueId}/documents/{key}/annotations/{threadId}/comments/{commentId}/reactions/{reaction}
+DELETE /api/issues/{issueId}/documents/{key}/annotations/{threadId}/comments/{commentId}/reactions/{reaction}
+```
+
+Add (`PUT`) or remove (`DELETE`) your reaction on one comment in a thread. No request body is needed. `{reaction}` is one of `done`, `check`, `thumbs_up`, or `question`; anything else returns `400 Bad Request` with `error: "Invalid reaction"`. Each user or agent holds at most one of each reaction per comment, so repeating a `PUT` or a `DELETE` is harmless. An unknown thread or comment returns `404` (`"Annotation thread not found"` or `"Annotation comment not found"`).
+
+The response is the comment, including its `reactions` array: one entry per reaction in use, each with `reaction`, `count`, `reactedByMe`, and `actors` (each with `actorType`, `agentId`, and `userId`). A change is recorded in the issue's activity as `issue.document_annotation_comment_reaction_added` or `issue.document_annotation_comment_reaction_removed`.
+
+A `question` reaction from a user can wake the issue's assignee agent, so you can flag a comment you want answered. It wakes the agent when all of these hold:
+
+- It's the first time that user has added `question` to that comment. Removing it and adding it again doesn't wake anyone.
+- The issue has an assignee agent and isn't `done` or `cancelled`.
+- On a chat conversation, the assignee is the conversation's agent and you're the person the conversation belongs to.
+- No earlier `question` wake for this issue is still waiting, and you haven't triggered 3 of them on this issue in the last 10 minutes.
+
+Other reactions, and reactions from agents, don't wake anyone.
 
 ---
 
@@ -1507,7 +1580,7 @@ POST /api/issues/{issueId}/interactions/{interactionId}/reject
 POST /api/issues/{issueId}/interactions/{interactionId}/respond
 ```
 
-`accept` and `reject` are used for `request_confirmation`, `request_checkbox_confirmation`, and `suggest_tasks`. To create only some of a `suggest_tasks` card's tasks, send their `clientKey` values in `selectedClientKeys` on `accept`. `respond` answers an `ask_user_questions` card; any other kind gets `422`. For `ask_user_questions`, `answers` takes one entry per question (`questionId`, `optionIds`, and optional `otherText`), up to 20 entries.
+`accept` and `reject` are used for `request_confirmation`, `request_checkbox_confirmation`, and `suggest_tasks`. To create only some of a `suggest_tasks` card's tasks, send their `clientKey` values in `selectedClientKeys` on `accept`. `respond` answers an `ask_user_questions` card; any other kind gets `422`. For `ask_user_questions`, `answers` takes one entry per question (`questionId`, `optionIds`, and optional `otherText`). A card holds up to 64 questions, and `answers` accepts up to 64 entries, so you can answer every question on the card.
 
 After a terminal action, the interaction is sealed — further responses are rejected.
 
@@ -1672,13 +1745,26 @@ In the UI, every outcome now shows a toast with its headline and `message`: **Re
 
 Activity is logged as `issue.scheduled_retry_retry_now` with the outcome attached, so you can find it in the audit trail when an operator clicks "Retry now" from the UI.
 
+### Check now on a waiting task
+
+`POST /api/issues/{issueId}/monitor/check-now` also works on a task with no monitor check scheduled (`monitorNextCheckAt` is empty) that does have a waiting scheduled retry, such as one held for a provider usage limit. In that case the call starts the waiting retry now through the same code path as `scheduled-retry/retry-now`. The retry can also stay scheduled, for example while an earlier run is still being cleaned up: `outcome` is then `waiting` and `message` says why. This path also needs board access and permission to read and change the task. The response is `{ ok: true, outcome, message }`, and the activity entry is `issue.scheduled_retry_retry_now` with `source: "monitor_check_now"`.
+
+If nothing is waiting anymore, or the task changed, you get `409` with `code: "issue_monitor_check_deferred"` and a `details.reason`:
+
+| `details.reason` | `error` |
+|---|---|
+| `no_scheduled_check` | `Nothing is waiting to be checked on this task anymore. Refresh the task to see its current state.` |
+| `gate_suppressed` | `The check could not start because the task changed. Refresh the task to see its current state.` |
+
+A task with a monitor check scheduled keeps its ordinary monitor check.
+
 ---
 
 ## Retry a Task
 
 `POST /api/issues/{issueId}/retry`
 
-Use this to ask Paperclip to try a stopped task again. It's what the **Retry** button on the task page and on failed-run rows in the Inbox calls. The route is board-only and needs permission to change the task. Paperclip reuses the task's saved messages and preserved work, so you don't pick a run or a recovery record yourself.
+Use this to ask Paperclip to try a stopped task again. It's what the **Retry** button on the task page and on failed-run rows in the Inbox calls. The route is for board users and needs permission to change the task. An agent can call it only with a `tasks:retry` grant (see [Retry as an agent](#retry-as-an-agent)). Paperclip reuses the task's saved messages and preserved work, so you don't pick a run or a recovery record yourself.
 
 Request body:
 
@@ -1712,6 +1798,20 @@ Each time the reason a saved retry waits changes, the task gets an `issue.execut
 
 A retry is a new, durable request. If automatic repair had used up its attempts, a retry gives it a fresh set. A request that's waiting on shared work, such as cleanup or a running turn, absorbs later clicks. A request that was declined for its requester's access (`retry_authority_denied`) is replaced by the next click with a new key, so that retry runs with the new requester's access. On a task bound to an [Agent Chat conversation](#agent-chat-conversations), only the conversation owner can retry (`403`, *"Only the conversation owner can retry a chat run"*). Reusing an `idempotencyKey` for a different task or user returns `409` with *"This retry request belongs to a different task or user."*
 
+### Retry as an agent
+
+An agent holding a `tasks:retry` grant from a board user can send the same request. Paperclip then handles the Retry as if that person had pressed it, so the person's access and every Retry rule above apply. See [Letting an agent press Retry](../../administration/roles-and-permissions.md#letting-an-agent-press-retry) for how to grant it.
+
+The grant only counts when a board user saved it without a scope and is still an active member of the company. Without one, the agent gets the usual board-only refusal. With one, the agent's own checks come first:
+
+| Status | When |
+|---|---|
+| `401` | No run id on the request (`Agent run id required`). Send `X-Paperclip-Run-Id`. |
+| `403` | Scoped credentials (`Scoped credentials cannot use the Retry grant`), a run that isn't the agent's own (`Run does not belong to this agent`), the agent can't change the task itself, or the task is a chat conversation (`Only the conversation owner can retry a chat run`). |
+| `429` | The agent has already asked for 3 Retries on this task in the last 24 hours. `code` is `agent_task_retry_cap_reached`, and the message is *"An agent can request at most 3 Retries on a task per day"*. |
+
+Every attempt that gets past these checks, and the person's own access and chat checks, counts toward the cap, including ones Paperclip refuses after that, and is logged as `issue.retry_requested_by_agent` with the agent as the actor and `grantedByUserId` in its details. Resending the same `idempotencyKey` counts once, as long as the first attempt saved a Retry or was made in the last 24 hours.
+
 ### Move a waiting continuation forward
 
 While Paperclip is continuing a task on its own, the task shows as working with no **Retry** button, so you can't start a second run that competes with it. On a busy agent that next run can wait a long time behind other work. Once it has waited 15 minutes, `interruption.retryAction` becomes `move_forward` and the task page offers **Move it forward now**.
@@ -1726,7 +1826,7 @@ Send the usual [Retry](#retry-a-task) body with `"retryAction": "move_forward"`.
 |---|---|
 | `state` | `working`, `retry_scheduled`, `failed`, `waiting_for_user`, or `resolved` |
 | `responsibility` | `system` when Paperclip owns the repair, `user` when a person needs to act |
-| `userAction` | For `waiting_for_user`: `approval`, `reconnect`, `assign_agent`, `choose_model`, `resume`, `budget`, `project_access`, `confirm_owner_stop`, `confirm_run_stopped` (see [Confirm a run stopped](#confirm-a-run-stopped)), or `unblock` when a blocked task's own blocker needs a person. Otherwise `null`. |
+| `userAction` | For `waiting_for_user`: `approval`, `question`, `reconnect`, `provider_billing`, `assign_agent`, `choose_model`, `resume`, `budget`, `project_access`, `confirm_owner_stop`, `confirm_run_stopped` (see [Confirm a run stopped](#confirm-a-run-stopped)), or `unblock` when a blocked task's own blocker needs a person. Otherwise `null`. |
 | `rejectedModel` | With `userAction: "choose_model"`, the configured model ID the provider rejected. Left out for every other stop. |
 | `nextRetryAt` | When the next automatic attempt is due, for `retry_scheduled`. This includes a Paperclip Runner run that's resuming by itself after a restart. |
 | `retryAction` | `move_forward` when the task is continuing by itself but its next run has waited at least 15 minutes. `canRetry` is then `true` and the UI offers **Move it forward now** instead of **Retry**. Left out otherwise. |
@@ -1991,9 +2091,9 @@ GET /api/issues/{issueId}/diagnostics/wakes
 
 Shows why the task's agent was or wasn't woken. You need to be able to read the task; otherwise you get `404` with `Issue not found`.
 
-The response has a plain-language `diagnosis` (also sent as `likelyReason`) and `events`, newest first. It covers up to 50 wake requests and 50 activity records from the last 14 days; `truncated`, `truncatedSections`, and `caps` tell you when it was cut short. Each wake request has `kind: "wake_request"`, `source`, `reason`, `status`, `coalescedCount`, `requestedAt`, `claimedAt`, `finishedAt`, and `failureClass`. `agentId` and `runId` are `null` unless you can read the whole company.
+The response has a plain-language `diagnosis` (also sent as `likelyReason`; `null` when Paperclip can't name a cause) and `events`, newest first. It covers up to 50 wake requests and 50 activity records from the last 14 days; `truncated`, `truncatedSections`, and `caps` tell you when it was cut short. Each wake request has `kind: "wake_request"`, `source`, `reason`, `status`, `coalescedCount`, `requestedAt`, `claimedAt`, `finishedAt`, and `failureClass`. `agentId` and `runId` are `null` unless you can read the whole company.
 
-`reason` is shown as is for the wake reasons Paperclip knows, such as `issue_assigned`, `issue_commented`, `issue_blocker_stalled`, or `execution_reconciliation_required` (the wake was held because the task's earlier run still needs recovery). Any other reason reads `other`.
+`reason` is shown as is only for a fixed set of wake reasons, such as `issue_assigned`, `issue_commented`, `issue_blocker_stalled`, or `execution_reconciliation_required` (the wake was held because the task's earlier run still needs recovery). Any other reason reads `other`.
 
 ### Recovery action shape
 

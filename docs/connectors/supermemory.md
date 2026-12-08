@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Supermemory Connector
 seo_description: Connect Supermemory through browser sign-in, select the workspace and tags it may reach, and review memory actions and saved agent guidance in Paperclip.
 ---
@@ -18,7 +18,7 @@ The hosted MCP connection uses browser sign-in. A developer API key is a separat
 
 ## Connect Supermemory
 
-1. Open **Connectors** and select **Supermemory**.
+1. Open **Plugins**, select **Supermemory**, then select **Connect**.
 2. Read the access summary. This method uses your personal sign-in; select **Change** to narrow which agents may use it.
 3. Complete **Sign in with Supermemory** and review the workspace, read or write access, and optional tags offered by the provider.
 4. Open **Permissions** and review the actions and **Agent instructions**.

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Calendly Scheduling Connector
 seo_description: Let agents review Calendly event types and availability, and decide which booking actions they may take. Browser sign-in, scopes, a safe test, and fixes.
 ---
@@ -21,7 +21,7 @@ There is no API key option. Calendly's hosted server only accepts browser sign-i
 
 ## Connect Calendly
 
-1. Open **Connectors** and select **Calendly**.
+1. Open **Plugins**, select **Calendly**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. To pick a different identity or narrow the agents, select **Change**.
 3. Select **Continue to Calendly** and approve access in Calendly's own consent screen.
 

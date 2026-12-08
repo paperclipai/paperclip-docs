@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Answer a Connector Review
 seo_description: An agent hit an Ask-first action and is waiting. Allow the call once, allow future calls for the same action, or decline, and see what each choice does.
 ---
@@ -12,12 +12,12 @@ When an agent calls an action set to **Ask first**, the call stops and waits for
 
 Two places, same queue:
 
-- **Connectors → Review**, for everything across the company.
-- A connector's own **Review** tab, scoped to that one connection.
+- **Reviews**, for everything across the company. Open **Plugins** in the sidebar and select **Reviews** at the top of the page. The page header reads how many requests are waiting, or *Nothing is waiting on you.*
+- A connection's own **Review** tab, scoped to that one connection. Open **Plugins**, open the plugin, select the account's name or **Settings** on its row, then select **Review** next to **Permissions** at the top of the page.
 
-Pending items are labelled **Waiting for your OK**.
+While requests are waiting, the **Reviews** shortcut on the **Plugins** page shows the count instead of its name, such as **2 to review**, next to the logos of up to four of the plugins the requests came from. On a connection's **Review** tab, waiting requests are listed under **Waiting for your OK**.
 
-Inside a connector, the **Review** tab in its sidebar carries a badge so you can see at a glance how much is waiting. The number is the count of pending action requests, plus one if any of the connection's actions are quarantined. It refreshes every 30 seconds, and an archived connection shows no badge.
+The connection's **Review** tab shows a count while anything is waiting. The number is the count of pending action requests, plus one if any of the connection's actions are quarantined. It refreshes every 30 seconds, and an archived connection shows no count.
 
 The API equivalent is:
 
@@ -26,6 +26,8 @@ GET /api/companies/{companyId}/tools/action-requests?status=pending
 ```
 
 ## What a request shows you
+
+On the **Reviews** page, a request tied to a question on a task shows that question as a card with **Deny** and **Allow once**. Every other request is a card that names the action, plus the app it runs in and the agent that asked when Paperclip knows them. It has **Decline** and **Allow once**. When **Always allow** is offered, it's in the card's **⋯** menu. When the request came from a task, a link at the bottom of the card opens that task.
 
 Review the action, connection, and request details shown in the card. The available details depend on the request type. If the preview does not establish what will change, inspect the task and ask the agent to clarify before approving.
 
@@ -42,6 +44,16 @@ The buttons on that task card are worded a little differently from the review qu
 | **Decline** | Rejects this request without running its action. The agent must change approach. |
 
 Choose **Allow once** when you only intend to approve the specific request in front of you. **Always allow** is broader than remembering an identical set of arguments.
+
+### Who can answer
+
+Only a person can answer a review; an agent can't approve or decline one. When the request came from a task, the same rules apply whether you answer on the task card or from the review queue:
+
+- If the request is addressed to one person, only that person can answer it.
+- If it came from a chat with an agent, only the person who owns that conversation can answer: anyone else is told *"Only the conversation owner can respond to chat interactions"*.
+- If it came from someone's personal conversation, other people can't open it at all.
+
+A request with no review card on a task can be answered by any member who can make changes in the company, as long as it's still waiting.
 
 ## Trust rules
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Routines API
 seo_description: Paperclip's recurring execution layer. Run an agent on a schedule, fire it from a webhook, or kick it off manually, and see what a routine does not do.
 ---
@@ -53,10 +53,10 @@ You can narrow the list with these optional query parameters:
 | `status` | Routines with this status, such as `active`. |
 | `assigneeAgentId` | Routines this agent runs. |
 | `responsibleUserId` | Routines this person is responsible for. |
-| `responsibilityId` | Routines linked to this responsibility, or whose project is linked to it. |
-| `unfiled=true` | Routines with no link to a proposed or active responsibility, either on the routine itself or on its project. |
+| `responsibilityId` | Routines linked to this responsibility of yours, or whose project is linked to it. |
+| `unfiled=true` | Routines with no link to any of your proposed or active responsibilities, either on the routine itself or on its project. |
 
-`responsibilityId` and `unfiled` depend on the experimental [Areas & Responsibilities](../../experimental/responsibilities.md) setting. While that setting is off, they return `404` with code `responsibilities_disabled`.
+`responsibilityId` and `unfiled` depend on the experimental [Areas & Responsibilities](../../experimental/responsibilities.md) setting. While that setting is off, they return `404` with code `responsibilities_disabled`. They only look at your own responsibilities: a board user's, or for an agent, those of the person who directed its run. A `responsibilityId` that belongs to someone else matches no routines. An agent whose run no person directed gets `403` (`A personal dashboard requires a user or a run directed by that user`).
 
 Each list item includes:
 
@@ -304,7 +304,7 @@ Paperclip updates one of the routine's schedule triggers (or adds one if it has 
 
 ### Variables a plugin environment sets itself
 
-Some plugin environments set certain environment variables on their own tasks; their driver lists them as `protectedEnvironmentKeys`. If a routine's `env` contains one of those, create and update still save it. The response then adds a `configurationWarnings` array with one entry per such variable: `code` is `protected_environment_variable`, `field` is the variable's path (such as `env.KEY`), and `message` names the environments that set it. Runs in those environments may see the platform's value instead of yours. In the app, you see the same message when you save changes to an existing routine.
+Some plugin environments set certain environment variables on their own tasks; their driver lists them as `protectedEnvironmentKeys`. If a routine's `env` contains one of those, create and update still save it. The response then adds a `configurationWarnings` array with one entry per such variable: `code` is `protected_environment_variable`, `field` is the variable's path (such as `env.KEY`), and `message` names the environments that set it. Runs in those environments may see the platform's value instead of yours. In the app, you see the same message when you save changes to an existing routine's details.
 
 ### Change the responsible user
 
@@ -734,7 +734,7 @@ What the code checks:
 
 Accepted headers depend on signing mode:
 
-- `app_webhook` uses either `Authorization: Bearer <secret>`, or `X-Hub-Signature` / `X-Hub-Signature-256` carrying `sha256=<hex>` — HMAC-SHA256 of the exact request body. If a signature header is present it must be valid; the server does not fall back to the bearer check.
+- `app_webhook` uses either `Authorization: Bearer <secret>`, or `X-Hub-Signature` / `X-Hub-Signature-256` carrying `sha256=<hex>` — HMAC-SHA256 of the exact request body. When a request carries both headers, the server checks `X-Hub-Signature-256` and ignores `X-Hub-Signature`, so a sender like GitHub that adds a SHA-1 `X-Hub-Signature` alongside it still verifies. A `sha1=` value is never accepted. If a signature header is present it must be valid; the server does not fall back to the bearer check.
 - `bearer` uses `Authorization: Bearer <secret>`
 - `hmac_sha256` uses `X-Paperclip-Signature` plus `X-Paperclip-Timestamp`, signing the timestamp, a dot, and the exact body
 - `github_hmac` uses `X-Hub-Signature-256`, falling back to `X-Paperclip-Signature`, over the exact body with no timestamp
@@ -908,6 +908,58 @@ A run skipped by the concurrency policy carries no `failureReason` — it record
 The list view also shows the current active issue for a routine when one exists.
 
 In the UI, **History** on the routine page lists the execution issues the routine created, newest first, 20 at a time — the same tasks you get from `GET /api/companies/{companyId}/issues?originKind=routine_execution&originId={routineId}`. Runs that never created an issue, such as skipped ticks, appear in this endpoint. The page just counts, among the routine's 25 most recent runs, those that were folded into a task that was still in progress.
+
+---
+
+## Description Annotations
+
+Want to leave a note on one passage of a routine's description, the way you'd comment in the margin of a shared doc? Annotation threads let you do that. Each thread is anchored to a piece of the description text, holds one or more comments, and can be resolved when the conversation is done.
+
+These routes use the same access check as [Update Routine](#update-routine). Agents can call them on routines they run, or routines the person their run acts for is responsible for. Any other agent gets `403` (`Agents can only manage routines assigned to themselves, or routines the person they work for is responsible for`). An unknown routine, or one outside your company, returns `404` (`Routine not found`).
+
+| Method | Route | What it does |
+|---|---|---|
+| `GET` | `/api/routines/{routineId}/description/annotations` | List threads |
+| `GET` | `/api/routines/{routineId}/description/annotations/{threadId}` | Get one thread with its comments |
+| `POST` | `/api/routines/{routineId}/description/annotations` | Create a thread |
+| `POST` | `/api/routines/{routineId}/description/annotations/{threadId}/comments` | Add a comment |
+| `PATCH` | `/api/routines/{routineId}/description/annotations/{threadId}` | Resolve or reopen a thread |
+| `PUT` | `/api/routines/{routineId}/description/annotations/{threadId}/comments/{commentId}/reactions/{reaction}` | Add your reaction to a comment |
+| `DELETE` | `/api/routines/{routineId}/description/annotations/{threadId}/comments/{commentId}/reactions/{reaction}` | Remove your reaction |
+
+### List and get threads
+
+The list returns threads with the most recently updated first. Query parameters:
+
+- `status` — `open`, `resolved`, or `all`. Any other value, or none, means `open`.
+- `includeComments` — `true` or `1` embeds each thread's comments.
+
+Listing returns `404` (`Document not found`) when the routine has no description document. Getting a thread that isn't on this routine's description returns `404` (`Annotation thread not found`).
+
+### Create a thread
+
+Send the anchor and the first comment in one request:
+
+| Field | Type | Notes |
+|---|---|---|
+| `baseRevisionId` | uuid, required | The description revision you anchored against. |
+| `baseRevisionNumber` | integer, required | Its revision number. |
+| `selector` | object, required | `quote` (`exact`, optional `prefix` and `suffix`) and `position` (`normalizedStart`, `normalizedEnd`, `markdownStart`, `markdownEnd`). Each end must be greater than its start. |
+| `body` | string, required | The first comment, 1–20,000 characters. |
+
+If the revision isn't the description's latest, you get `409` (`Annotation anchor requires the current document revision`) with `currentRevisionId` and `currentRevisionNumber`, so you can re-anchor and retry. If the selector doesn't match the current text, you get `422` (`Annotation anchor does not match the current document revision`). A new thread comes back `201` with `status: "open"` and its first comment in `comments`, and the routine's activity records `routine.document_annotation_thread_created`.
+
+### Add a comment
+
+Send `body` (1–20,000 characters). The new comment comes back `201`, and the activity records `routine.document_annotation_comment_added`. An unknown thread returns `404` (`Annotation thread not found`).
+
+### Resolve or reopen a thread
+
+Send `status`: `resolved` or `open`. Resolving an open thread records who resolved it and when; reopening a resolved thread clears that. Sending the status the thread already has leaves it unchanged. The response is the thread, and the activity records `routine.document_annotation_thread_resolved` or `routine.document_annotation_thread_reopened`.
+
+### React to a comment
+
+No request body is needed. `{reaction}` is one of `done`, `check`, `thumbs_up`, or `question`; anything else returns `400` (`Invalid reaction`). An unknown thread or comment returns `404` (`Annotation thread not found` or `Annotation comment not found`). The response is the comment with its `reactions`: one entry per reaction in use, each with `reaction`, `count`, `reactedByMe`, and `actors`. When your call changes something, the activity records `routine.document_annotation_comment_reaction_added` or `routine.document_annotation_comment_reaction_removed`.
 
 ---
 

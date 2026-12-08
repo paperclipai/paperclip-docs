@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Make Automation Connector
 seo_description: Let agents run the Make scenarios you expose to MCP. Connect with browser sign-in or a scoped MCP token, choose a zone, and gate the actions that change data.
 ---
@@ -22,7 +22,7 @@ If you plan to use a token instead of browser sign-in, you also need:
 
 ## Connect Make
 
-1. Open **Connectors** and select **Make**.
+1. Open **Plugins**, select **Make**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to pick a different identity, narrow the agents, or choose the token method.
 3. Connect with one of these methods:
    - **Sign in with Make** — select **Continue to sign in** and complete browser sign-in. Paperclip registers its client automatically, so there is nothing to set up in a developer console.

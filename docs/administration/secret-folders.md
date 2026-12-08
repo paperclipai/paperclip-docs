@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Secret Folders: Organising Credentials
 seo_description: Read secret names as a folder tree, so dev/github/oauth/clientid nests properly. Move around, create folders, and search across everything.
 ---
@@ -71,7 +71,7 @@ Paths are rendered the same way everywhere they appear, including in search resu
 
 ## Giving an agent access to a secret
 
-Open any secret and the first section of its detail panel is **Agents that can use it**, listing the agents that receive it when a run starts. For a user-scoped secret, what each agent receives is the value belonging to the [responsible user](./secret-scopes.md) for that run.
+Open any secret and its detail panel has **Agents that can use it**, listing the agents set up to receive it when a run starts. For a user-scoped secret, what each agent receives is the value belonging to the [responsible user](./secret-scopes.md) for that run.
 
 Click **Add agent** to give one access. It takes two fields. The **Agent** control opens a searchable list with a **Filter agents** box at the top — type a few letters of an agent's name or title to narrow it down, which beats scrolling once a company has grown a real roster. The **Environment variable** field is the name the agent will see the value under; Paperclip suggests one from the secret and uppercases what you type. Click **Give access** to grant it. Each granted agent gets a row showing the environment variable it receives (or `API · <alias>` for API access) and an × to take the access away again.
 

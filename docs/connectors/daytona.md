@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1207.0
 seo_title: Daytona Sandbox Connector
 seo_description: Let agents manage your Daytona account's sandboxes, files, commands, Git, snapshots, and volumes with an organization API key and per-action controls.
 ---
@@ -22,7 +22,7 @@ There is no browser sign-in; the key is the only way in. Be aware that any valid
 
 ## Connect Daytona
 
-1. Open **Connectors** and select **Daytona**. The card says **Add key**.
+1. Open **Plugins**, select **Daytona**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to narrow the agents or to reach the advanced setting below.
 3. Paste the key into **Your Daytona key** and select **Connect**.
 

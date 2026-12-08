@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1023.0
+paperclip_version: v2026.1207.0
 seo_title: Cloudinary Connector
 seo_description: Let agents search and manage Cloudinary assets. What the asset-management connection covers, role-based limits, billing-relevant actions, and troubleshooting.
 ---
@@ -17,7 +17,7 @@ This connection is Cloudinary's asset-management surface. It is about finding an
 
 ## Connect Cloudinary
 
-1. Open **Connectors** and select **Cloudinary**.
+1. Open **Plugins**, select **Cloudinary**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Select **Continue to Cloudinary** and complete browser sign-in.
 

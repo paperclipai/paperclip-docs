@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: GSC Wizard Search Console Connector
 seo_description: Let agents read Google Search Console, Bing Webmaster, and analytics data through GSC Wizard, and keep URL submission actions behind your review.
 ---
@@ -17,7 +17,7 @@ GSC Wizard appears in the catalog on every instance; no experimental setting is 
 
 ## Connect GSC Wizard
 
-1. Open **Connectors** and select **GSC Wizard**.
+1. Open **Plugins**, select **GSC Wizard**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. To pick a different identity, narrow the agents, or switch method, select **Change**.
 3. Choose a method:
    - **Sign in with GSC Wizard** — complete browser sign-in. Paperclip registers its client automatically.

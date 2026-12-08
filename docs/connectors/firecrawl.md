@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Firecrawl Web Scraping Connector
 seo_description: Let agents search, scrape, and parse public web pages with Firecrawl. Keyless, sign-in, and API key methods compared, credit-using jobs, a test, and fixes.
 ---
@@ -24,7 +24,7 @@ For browser sign-in, Paperclip must be reached over HTTPS, or over a local `http
 
 ## Connect Firecrawl
 
-1. Open **Connectors** and select **Firecrawl**.
+1. Open **Plugins**, select **Firecrawl**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to pick a different method, identity, or set of agents.
 3. Finish the method you chose:
    - **Try keyless access** — connect. There is nothing else to enter.

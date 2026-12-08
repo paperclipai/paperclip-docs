@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Telem.AI Web Search Connector
 seo_description: Give agents web search and page reading across many search providers with one Telem.AI API key. Optional routing, tier, and provider include lists.
 ---
@@ -18,7 +18,7 @@ There is no browser sign-in and no free profile; the key is the only way in. Usa
 
 ## Connect Telem.AI
 
-1. Open **Connectors** and select **Telem.AI**.
+1. Open **Plugins**, select **Telem.AI**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to narrow the agents or to reach the optional settings below.
 3. Paste the key into the **Your Telem.AI key** field and select **Connect**.
 

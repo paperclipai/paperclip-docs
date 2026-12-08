@@ -1,7 +1,7 @@
 ---
 seo_title: Create Your First Company
 seo_description: A company holds your goal, your agents, your task board, and your budget. Set one up before hiring, and learn when running more than one makes sense.
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 ---
 
 # Create Your First Company
@@ -57,9 +57,11 @@ After **Create your first agent**, the wizard's next screen is **Connect a model
 
 First-run setup keeps the choice short: the only tiles are **Claude** and **OpenAI** (Codex). Want GitHub Copilot or another provider? Finish setup with one of these two, then add more agents from the **Agents** page, where every supported provider is available. If an administrator has turned off both Claude and Codex, the wizard says *"Claude and Codex are unavailable on this instance."* Ask them to enable one, or exit setup and choose **New Agent** on the **Agents** page.
 
-Signing in with a subscription opens the provider in a new tab, from the link on the card or, except when you sign in on the machine running Paperclip, the **Sign in to Claude** / **Sign in to OpenAI** button at the bottom. Except on the machine running Paperclip, either one switches the button to **Waiting for code…** for Claude or **Waiting for auth…** for OpenAI. With Claude, paste the code you get back into the field. Pasting submits it for you, and Paperclip checks the code before going on: the button reads **Connecting** while it does. When you sign in on the machine running Paperclip, the card shows *Finishing sign-in…* instead, and **Connect** stays unavailable until the sign-in is confirmed. If you type the code instead, press Enter or click **Submit code**. Except on the machine running Paperclip, if a sign-in fails or expires, the card says so and the button becomes **Retry sign-in**, which starts fresh with a new sign-in and keeps the rest of your setup.
+Signing in with a subscription happens on the card. Click **Sign in** to open the provider in a new tab. The button then reads **Waiting for code…** for Claude or **Waiting…** for OpenAI, so you can't open a second sign-in by accident. With Claude, copy the authorization code you get back and paste it into the field on the card. Pasting submits it for you; if you type the code instead, press Enter. With OpenAI, enter the code the card shows in the sign-in window. If a sign-in fails or expires, the card says so, adds *Your setup is saved.*, and offers **Retry sign in**.
 
-Already run your own model gateway? When you pick **Claude** or **OpenAI** and switch to an API key, open **Advanced** below the key card and click **Use a custom gateway**. It opens **Custom gateway connection**, the same form you'd use from **Connectors**, with the **API format** already set to match — **Anthropic Messages · Claude** for Claude, **OpenAI Responses · Codex** for OpenAI. Fill in your gateway's details and click **Save connection**.
+Some environments can't run a browser sign-in. If yours can't and you don't already have a subscription account connected, the card says *"This environment does not support browser sign-in. Go back to use an API key or choose another model."* and setup won't continue from this screen until you do one of those.
+
+Already run your own model gateway? When you pick **Claude** or **OpenAI** and switch to an API key, open **Advanced** below the key card and click **Use a custom gateway**. It opens **Custom gateway connection**, the same form you'd use from **Plugins**, with the **API format** already set to match — **Anthropic Messages · Claude** for Claude, **OpenAI Responses · Codex** for OpenAI. Fill in your gateway's details and click **Save connection**.
 
 Back on the card, choose a model for your saved connection; you can't click **Connect** until you've picked one. **Connect** then tests the gateway with your agent and finishes setup. Changed your mind? **Use a different API key** takes you back to the plain key field. See [Custom model providers](../../connectors/custom-model-providers.md) for the gateway fields and how to pick the right format.
 
@@ -73,7 +75,7 @@ Want a different account after you've reached the review screen? Go **Back** to 
 
 The review screen announces that your agent is ready to work. Click **Get started**, and the wizard opens your [chat](../../experimental/agent-chat.md) with the new agent. It doesn't create a task or a project for you: no work starts until you've agreed what it is.
 
-Once the chat is on screen, the agent greets you in its own words and asks what you want to achieve. It already knows your organization's name and any company goals, so you don't have to repeat them. If the welcome can't start, the chat says so and offers **Retry welcome**.
+Once the chat is on screen, your agent welcomes you and a card asks *What would you like to do first?* Pick **Interview me about my goals**, **Tell me what Paperclip can do**, or **Help me accomplish a task** (with an optional box to describe the task), then click **Continue**. The agent doesn't start working until you answer the card or write to it. It already knows your organization's name and any company goals, so you don't have to repeat them. If the welcome can't start, the chat says so and offers **Retry welcome**.
 
 From there, talk it through however suits you:
 

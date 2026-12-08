@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1207.0
 seo_title: Hermes Adapter
 seo_description: Run Hermes Agent by Nous Research on the Paperclip host, with persistent memory and a 30-plus tool suite available to the agent on every run.
 ---
@@ -130,6 +130,8 @@ The adapter spawns Hermes Agent in single-query mode (`hermes chat -q ...`). Her
 4. Reclassifies benign stderr (MCP init messages, structured logs) so they don't appear as errors.
 5. Tags sessions as `tool` source.
 6. Reports results back to Paperclip with cost, usage, and session state.
+
+If the cost Hermes prints isn't a usable number (a lone `.`, for example), the run reports no cost rather than an invalid one.
 
 ---
 

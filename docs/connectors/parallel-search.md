@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Parallel Search Connector
 seo_description: Give agents keyless public web search and page reading through Parallel Search. No account needed, what the two actions do, and a quick test to run first.
 ---
@@ -16,7 +16,7 @@ Nothing. This connection uses Parallel's public search server, so there is no si
 
 ## Connect Parallel Search
 
-1. Open **Connectors** and select **Parallel Search**.
+1. Open **Plugins**, select **Parallel Search**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection belongs to and which agents can use it. Select **Change** to narrow the agents.
 3. Select **Connect**.
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Zep Memory Connector
 seo_description: Connect Zep Memory MCP with your work identity, choose agent access, and use personal memory or shared graphs authorized by your Zep administrator.
 ---
@@ -18,7 +18,7 @@ A Zep project API key does not authenticate this hosted Memory MCP endpoint.
 
 ## Connect Zep
 
-1. Open **Connectors** and select **Zep**.
+1. Open **Plugins**, select **Zep**, then select **Connect**.
 2. Read the access summary. This method uses your personal sign-in; select **Change** to narrow which agents may use it.
 3. Complete **Sign in with Zep** using the assigned work identity.
 4. Review **Permissions** and the provider's **Agent instructions**.

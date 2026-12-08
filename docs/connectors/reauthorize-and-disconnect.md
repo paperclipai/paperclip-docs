@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Reauthorize or Disconnect
 seo_description: Reconnect an expired credential, replace an API key, pause a connector, revoke one identity, or delete the connection entirely, and know what survives.
 ---
@@ -7,6 +7,8 @@ seo_description: Reconnect an expired credential, replace an API key, pause a co
 # Reauthorize, revoke, or disconnect
 
 Four different things, often confused. They differ in what survives.
+
+Reconnecting, replacing a key, and deleting all start from the connector's account. Open **Plugins** in the sidebar and open the plugin. **Settings** on a tool or AI account's row opens the account's connection page, and the **⋯** menu holds **Permissions** and **Remove connection**.
 
 | Action | Credential | Action settings | Agent access | Connection record |
 | --- | --- | --- | --- | --- |
@@ -20,8 +22,8 @@ Four different things, often confused. They differ in what survives.
 
 For an OAuth connection whose token expired or was revoked at the provider.
 
-1. Find the account's row on the **Connectors** page. It shows the reason and a **Reconnect** button. Some connections show **Retry access** instead, when Paperclip can restore access without a new sign-in.
-2. Select **Reconnect** on the row. It opens the connection's page, which shows **Reconnect required** with its own **Reconnect** button. Select that one.
+1. Find the account's row on the plugin's page. It shows the reason and a **Reconnect** button where **Settings** usually is. Some connections show **Retry access** instead, when Paperclip can restore access without a new sign-in.
+2. Select **Reconnect** on the row. It opens the connection's page, which shows **Reconnect required** below the tabs with its own **Reconnect** button. Select that one.
 3. Complete the provider sign-in in the tab or window that opens.
 
 The connection keeps its identity, its agent access, and every action setting. Only the stored token changes.
@@ -38,9 +40,9 @@ For a key-based connection where the key was rotated at the provider.
 
 When the stored key stops working, the connection needs attention and its page offers a way to paste a new one. The exceptions: a key managed in Vercel Connect shows **Manage in Vercel** instead, and an AI connection or a Zapier, Arcade, Composio, or Executor connection shows a **Reconnect** button that takes you back through setup.
 
-1. Open the connection's page: select the account's name, or **Reconnect** on its row.
-2. Below the page header, a card reads **This app needs reconnecting**, with the reason Paperclip recorded, or *The key stopped working. Paste a new one to get it back online.* when there is none.
-3. Enter the new key and select **Check & reconnect**. Paperclip checks the key with the provider.
+1. Open the connection's page: **Settings** or **Reconnect** on the account's row.
+2. Below the tabs, a card reads **This app needs reconnecting**, with the reason Paperclip recorded, or *The key stopped working. Paste a new one to get it back online.* when there is none.
+3. Enter the new key and select **Check & reconnect**. Paperclip saves the key, then checks it with the provider.
 
 If the check fails, a **That key didn't work** notice shows the error. *"You don't have permission to reconnect this identity."* in place of the form means your access doesn't let you reconnect this credential: for a shared connection, you need permission to configure it. If the connection is someone else's personal one, the card reads *"The person this connection belongs to must reconnect it."* instead.
 
@@ -80,16 +82,18 @@ DELETE /api/tool-connections/{connectionId}/grants/{grantId}/delegations/{delega
 DELETE /api/tool-connections/{connectionId}
 ```
 
+To remove one, open the **⋯** menu on the account's row and select **Remove connection**. Paperclip asks *Remove … connection?*, naming the account, and you confirm with **Remove connection**.
+
 Removing a connection does not, by itself, delete what Paperclip saved from that connection's tool calls. To remove that too, tick **Also delete data read through this connection** in the remove dialog before you select **Remove connection**. Paperclip removes the connection and starts deleting its saved data in the background. The option isn't offered for connection pools or chat connections. See [Delete data read through a connection](#delete-data-read-through-a-connection) for what is and isn't deleted.
 
-Removing a Google connection that uses Paperclip-managed sign-in also asks Paperclip Cloud to end Paperclip's access at Google. See [Remove a connection](google-workspace.md#remove-a-connection) for how that works and what the confirmation means. If the service keeps a record of the authorization — an OAuth app authorization, a bot installation, an API key — remove it there too. Start from the provider console links on the connector's own page.
+Removing a Google connection that uses Paperclip-managed sign-in also asks Paperclip Cloud to end Paperclip's access at Google, for each sign-in nothing else in Paperclip still uses. See [Remove a connection](google-workspace.md#remove-a-connection) for how that works and what the confirmation means. If the service keeps a record of the authorization — an OAuth app authorization, a bot installation, an API key — remove it there too. Start from the provider console links on the connector's own page.
 
 ## Delete data read through a connection
 
 When an agent uses a connected app, Paperclip keeps part of what the app returned so you can review the work later: short previews of each tool call's request and result, approval previews and results, interactive app views, and the transcripts of the runs that used the connection. That data stays until you delete it. You can delete it for any tool connection without removing the connection.
 
-1. Open the connector's page in **Connectors**.
-2. Near the bottom, next to **Delete data read through this app**, select **Delete data**.
+1. Open the connection's page: in **Plugins**, open the plugin and select **Settings** on the account's row.
+2. Near the bottom of the **Permissions** tab, next to **Delete data read through this app**, select **Delete data**.
 3. Check the counts in the confirmation, such as *"Paperclip will delete what it saved from 12 tool calls and the full transcripts of 3 runs that used Gmail or received its results."*, then select **Delete data**.
 
 You need permission to configure the connection, and you have to be signed in as a person. Agents can't start a deletion.
@@ -102,6 +106,7 @@ What gets deleted:
 - Approval previews, arguments, and results for those calls.
 - Interactive app views from those calls.
 - The whole transcript of every run that called the connection or received an approved action's result. That includes the run's other steps.
+- The copies of those runs' final answers and the evidence references they reported. Their text is replaced with *"Removed because the connection data was deleted."*, except for a few structural values such as statuses, kinds and reason codes, which are kept, and a few IDs and keys, which are swapped for a fingerprint. Numbers and yes/no values aren't touched, and the run record itself isn't removed. The task description the run was given isn't touched either.
 
 What stays:
 
@@ -111,6 +116,10 @@ What stays:
 Paperclip doesn't touch a run that is still working. The confirmation tells you how many runs it will skip. Select **Delete data** again after they finish.
 
 Deleted data can't be recovered.
+
+For a built-in Google connection, such as Gmail or Google Calendar, Paperclip starts this deletion on its own when access ends: when you remove the connection, when an identity on it is revoked, when Google reports during a token refresh that access has ended, or when a member whose own sign-in is on it leaves the company. This includes connections made with your own Google OAuth app. Paperclip waits for runs still working with that data to finish first. Google's error and health messages on the connection, and its cached tool descriptions, are cleared once the connection is removed.
+
+Deleting a task does some of this for you. When you delete a task, Paperclip also starts deleting, in the background, what it saved from tool calls made on that task and the transcripts of the task's runs that used connected apps, along with files attached to the task. Deleting a company removes its saved run transcripts and stored files too.
 
 The routes behind the dialog:
 

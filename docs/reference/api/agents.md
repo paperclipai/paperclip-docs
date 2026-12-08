@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1207.0
 seo_title: Agents API
 seo_description: Create agents, inspect and update configuration, manage lifecycle, rotate keys, sync skills, trigger runs, and register managed and remote agent profiles.
 ---
@@ -37,7 +37,7 @@ The agent payload is a normal JSON object. These are the fields you will see mos
 | `adapterType` | Runtime type such as `process`, `http`, `paperclip_runner`, `claude_local`, `codex_local`, `gemini_local`, `opencode_local`, `pi_local`, `hermes_local`, `cursor`, or `openclaw_gateway`. External adapters can also be registered. |
 | `adapterConfig` | Adapter-specific config. Secret references are allowed inside `env`. |
 | `runtimeConfig` | Runtime settings. `heartbeat.enabled` defaults to `false` when you create an agent. |
-| `budgetMonthlyCents` | Monthly budget in cents. Budgets are board-only: see [Who can set a budget](#who-can-set-a-budget). When a board user creates an agent with a value above `0`, the server creates a matching budget policy automatically, except for a `setupId` draft. |
+| `budgetMonthlyCents` | Monthly budget in cents. Budgets are board-only: see [Who can set a budget](#who-can-set-a-budget). When a board user creates an agent with a value above `0`, the server creates a matching budget policy automatically, except for a `setupId` draft or a hire still pending approval. |
 | `status` | Lifecycle state. The shared enum includes `active`, `paused`, `idle`, `running`, `error`, `pending_approval`, and `terminated`. While setup, pause, or resume is in progress the agent reports `paused`; while termination or cleanup is in progress it reports `terminated`. Read `lifecycleState` for the precise step. |
 | `lifecycleState` | Read-only. Where the agent is in its hire-to-termination lifecycle: `pending_approval`, `preparing`, `verifying`, `ready`, `pausing`, `paused`, `resuming`, `terminating`, `cleaning_up`, `terminated`, or `rejected`. Only `ready` admits work; work assigned earlier stays queued. See [Lifecycle Steps and Retry](#lifecycle-steps-and-retry). |
 | `lifecycleError` | Read-only. A fixed, credential-free message naming the step that failed and what to fix, or `null`. |
@@ -941,6 +941,7 @@ The `permissionKey` field on a grant is one of:
 | `tasks:assign` | Assign any issue in the company to any active agent or human member. |
 | `tasks:assign_scope` | Assign issues only when the scope matches the grant (see below). Requires a structured scope on the grant. |
 | `tasks:manage_active_checkouts` | Force-release or otherwise manage a checkout owned by another agent. |
+| `tasks:retry` | Let an agent request `POST /api/issues/{id}/retry` as the board user who saved the grant. Only an unscoped grant counts, and only while that person is an active member of the company. Each agent gets 3 Retries per task in any 24 hours. New agents don't receive it by default. See [Letting an agent press Retry](../../administration/roles-and-permissions.md#letting-an-agent-press-retry). |
 | `environments:manage` | Reserved for managing execution environments. Roles carry it, but the environment routes don't check it yet. Reading the environment list or one environment needs a board user with company membership or instance admin access; full details and changes need instance admin access. |
 | `users:invite` | Invite new humans to the company. |
 | `users:manage_permissions` | Edit roles and grants for other members. |
@@ -1057,9 +1058,9 @@ Important edge cases:
 
 `POST /api/agents/{agentId}/clear-error`
 
-Returns an agent in `error` status to `idle` so it takes work again. This is what **Clear error** on the agent's page does. It needs board access, there's no request body, and the response is the updated agent. The change is logged as `agent.error_cleared`.
+Returns an agent in `error` status to `idle` so it takes work again. This is what **Clear error** on the agent's page does. It needs a board user with the `agents:create` permission in the agent's company, there's no request body, and the response is the updated agent. The change is logged as `agent.error_cleared`.
 
-The call returns `409 Conflict` when the agent isn't in `error` (`Only agents in error status can have their error cleared`), is terminated, or is still pending approval. It also returns `409` when the agent's reporting chain is broken; repair the chain first.
+The call returns `409 Conflict` when the agent isn't in `error` or its `lifecycleState` isn't `ready` (`Only agents in error status can have their error cleared`), is terminated, or is still pending approval. It also returns `409` when the agent's reporting chain is broken; repair the chain first.
 
 ### Lifecycle Steps and Retry
 
@@ -1171,6 +1172,7 @@ Important behavior:
 - Agent auth can only invoke the same agent.
 - The endpoint returns `202 Accepted`.
 - If the server skips the wakeup, it still returns `202` with a skipped payload.
+- A `paperclip_runner` agent only runs on a task. A wakeup with no task is skipped with `reason: "task_required"` and *"Paperclip Runner requires a task to run. Assign or open a task for this agent instead of starting a standalone heartbeat."* See [Paperclip Runner](../adapters/paperclip-runner.md#before-you-start).
 - If an issue already has an active execution run, the wakeup may be deferred or coalesced instead of enqueued.
 - If the agent is paused, terminated, or pending approval, the call fails with a conflict.
 - Timer wakes can be disabled by heartbeat policy.
@@ -1252,6 +1254,7 @@ result = res.json()
 The exact skip reason depends on why the wakeup could not be queued. Common examples include:
 
 - `wakeup_skipped`
+- `task_required` (Paperclip Runner agents, when the wakeup has no task)
 - `issue_execution_deferred`
 - `heartbeat.disabled`
 - `heartbeat.wakeOnDemand.disabled`
@@ -1292,7 +1295,32 @@ Once a Codex or Claude agent on Paperclip Runner has reported its provider's lim
 | `limitReached` | `windowId`, `reason`, and `resetsAt` while the provider is refusing work, or `null`. |
 | `observedAt` | When this snapshot was reported. |
 
-While the provider's limit is active, a queued automatic run for the agent is cancelled with `errorCode: "provider_limit_wait"` and retried at the reset. See [When a provider usage limit is reached](../../guides/org/agents.md#when-a-provider-usage-limit-is-reached). To compact an agent's context from a task, see [Context Window and Compaction](./issues.md#context-window-and-compaction).
+While the provider's limit is active, a queued automatic run for the agent is cancelled with `errorCode: "provider_limit_wait"` and retried at the reset. The hold counts limits recorded on the account this run would use: a run set to use a different account starts normally, and a limit recorded on an account that is no longer active is ignored. When Paperclip can't tell which connected account the run would use, a limit recorded on any connected account that's still active holds it. A limit on the host's own account doesn't count in that case. The cancelled run's `resultJson.providerLimitWait.grantId` names the limited connection grant, or is `null` when no single grant is recorded, as with the host's own account.
+
+Waiting work rechecks right away, instead of at the reset, when:
+
+- the agent's AI connection (`runtimeConfig.aiConnection`) changes,
+- the limited account is revoked or removed,
+- you change your default personal connection away from the limited account, or
+- a person wakes the agent on the waiting task, for example by replying on it.
+
+Each recheck is logged as `issue.scheduled_retry_retry_now` with `source: "provider_limit_recheck"`. The recheck looks only at the limit Paperclip already recorded, before any work begins, so if the same account is still limited the run goes straight back to waiting. See [When a provider usage limit is reached](../../guides/org/agents.md#when-a-provider-usage-limit-is-reached). To compact an agent's context from a task, see [Context Window and Compaction](./issues.md#context-window-and-compaction).
+
+---
+
+## Reset a Runtime Session
+
+When an agent is stuck on stale session state, reset it:
+
+`POST /api/agents/{agentId}/runtime-state/reset-session`
+
+It's board-only and needs permission to manage agents in the company. The body takes one optional field:
+
+| Field | Meaning |
+|---|---|
+| `taskKey` | Reset only the task sessions for this key. Leave it out or send `null` to clear all of the agent's task sessions. The key is trimmed, and a blank or whitespace-only key returns `400` (`Validation error`) instead of resetting everything. |
+
+Either way, the agent's current session ID and last error are cleared. The response is the updated runtime state plus `clearedTaskSessions`, and the reset is recorded as an `agent.runtime_session_reset` activity entry with the `taskKey` it used. From the CLI, use [`agent runtime-state:reset-session`](../cli/agent.md#runtime-state-and-task-sessions).
 
 ---
 
@@ -1300,9 +1328,9 @@ While the provider's limit is active, a queued automatic run for the agent is ca
 
 `GET /api/companies/{companyId}/assigned-work-invariant`
 
-An open task assigned to an agent is healthy when a live run is queued or running for it (unless the task is blocked with nothing to wait on), when something will start a run without anyone acting, or when it's waiting on someone else, such as an answer to a question or an approval. A task with none of those is stranded. Paperclip looks for stranded tasks in the background and starts them again on its own. This report lets you see how that's going, for example right after you upgrade or redeploy, when the count should drop back to zero.
+An open task assigned to an agent is healthy when a live run is queued or running for it (unless the task is blocked with nothing to wait on), when Paperclip already has a run lined up for it, or when it's waiting on someone else, such as an answer to a question or an approval. A task with none of those is stranded unless it is still settling (see `settling` below). Paperclip looks for stranded tasks in the background and starts them again on its own. This report lets you see how that's going, for example right after you upgrade or redeploy, when the count should drop back to zero.
 
-The route is read-only and board-only; agents can't call it. It looks at open tasks (`todo`, `in_progress`, or `blocked`) assigned to an agent, newest-updated first, and leaves any task you don't have permission to read out of both the counts and the sample.
+The route is read-only and board-only; agents can't call it. It looks at open tasks (`todo`, `in_progress`, or `blocked`) assigned to an agent, newest-updated first, and only counts tasks you're allowed to read; the sample is drawn from those same tasks.
 
 The response contains:
 

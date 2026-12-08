@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Executor Connector
 seo_description: Connect a hosted Executor endpoint and govern its exposed actions. Includes upstream policy boundaries and explicitly unverified setup.
 ---
@@ -22,7 +22,7 @@ Use the URL for your deployment. Paperclip's connector definition does not suppl
 > **Unverified setup:** This procedure follows the pinned Paperclip definition and Executor's MCP Proxy documentation. It has not been tested with a live Executor connection. Each step below is unverified.
 
 1. **Unverified:** Configure the intended integrations, credentials, and policies in Executor. Obtain the remote endpoint URL for that deployment.
-2. **Unverified:** Open **Connectors** and select **Executor**.
+2. **Unverified:** Open **Plugins**, select **Executor**, then select **Connect**.
 3. **Unverified:** Read the access line above the main button. Select **Change** to choose the identity or narrow the agents that may use it.
 4. **Unverified:** Paste the endpoint URL. Sign in if required, or add a token or headers under **Authentication** after selecting **Change** according to your deployment's instructions.
 5. **Unverified:** Select **Connect Executor** and inspect the exposed action list.
@@ -43,7 +43,7 @@ Accounts appear under their app cards, labelled **Managed by Executor**. Unknown
 
 An optional **Console URL** tells Paperclip where **Open in Executor** should send you. Use your trusted HTTPS integrations page, including its workspace or self-hosted path. You can set it during setup or from the saved gateway's **Console URL** menu item.
 
-Executor remains available in **Connectors** even though its catalog filter is temporarily hidden. Gateway permissions still govern calls across its integrations, and account management stays in Executor.
+Executor remains available in **Plugins** even though its catalog filter is temporarily hidden. Gateway permissions still govern calls across its integrations, and account management stays in Executor.
 
 ## Try it
 

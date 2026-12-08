@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1207.0
 seo_title: Install Paperclip Runner Runtimes
 seo_description: Install and verify Paperclip's pinned Cursor, Pi, Kimi Code, and Antigravity runtimes on a supported host, import a Linux Pi companion, and more.
 ---
@@ -23,7 +23,7 @@ Run the command as the same OS user that runs Paperclip, on the machine where th
 | --- | --- |
 | `paperclipai runtime setup cursor` | Download, materialize, and verify the pinned Cursor distribution for this host, or verify an existing installation. |
 
-The supported provider arguments are `cursor`, `pi`, `kimi`, and `antigravity`. There are no provider-specific flags for this command. Any other argument fails with `Supported runtime setup: paperclipai runtime setup pi, cursor, kimi, or antigravity`.
+The supported provider arguments are `cursor`, `pi`, `kimi`, `antigravity`, and `antigravity-cli` (the experimental Antigravity CLI runtime). There are no provider-specific flags for this command. Any other argument fails with `Supported runtime setup: paperclipai runtime setup pi, cursor, kimi, antigravity, or antigravity-cli`.
 
 The installation uses the OS account's cache under `~/.paperclip/runtimes/cursor`. Runtime identity includes the platform, architecture, and verified content hash. An existing invalid installation is rejected rather than replaced automatically. A packaged runtime supplied by the execution image remains authoritative.
 
@@ -58,11 +58,11 @@ Installing the runtime doesn't add a Kimi credential. Bind a company secret as `
 
 ## Set up Google Antigravity
 
-`paperclipai runtime setup antigravity` downloads and verifies the pinned Google Antigravity ACP runtime (`1.4.3`) from Google, or verifies an existing installation. Antigravity is an operator-gated [preview](../adapters/paperclip-runner.md#google-antigravity-on-paperclip-runner-preview), and macOS ARM64 is the only supported target. On macOS x64, Linux x64, or Linux ARM64 setup fails with `Antigravity <platform>/<architecture> is inventory-only; its complete runtime closure is not verified`.
+`paperclipai runtime setup antigravity` downloads and verifies the pinned Google Antigravity CLI (`agy` `1.5.19`) from Google, or verifies an existing installation. Run it before you add a [Google Antigravity agent](../adapters/paperclip-runner.md#google-antigravity-on-paperclip-runner) that runs on the Paperclip host. The supported targets are macOS ARM64, macOS x64, Linux x64, and Linux ARM64.
 
-Run it as the OS user that runs Paperclip, from an installed Paperclip distribution. The runtime is cached under `~/.paperclip/runtimes/antigravity`. Like Pi setup, it passes your proxy and certificate settings through to the download, but never provider keys or your `HOME`. If it fails, you see `Antigravity setup did not finish. Review its error; an invalid installation is never replaced automatically.`
+Run it as the OS user that runs Paperclip, from an installed Paperclip distribution. The runtime is cached under `~/.paperclip/runtimes/antigravity`. A successful run prints `Verified Google Antigravity 1.5.19 (<platform>-<architecture>), build <build>`. Like Pi setup, it passes your proxy and certificate settings through to the download, but never provider keys or your `HOME`. If it fails, you see `Antigravity setup did not finish. Review its error; an invalid installation is never replaced automatically.`
 
-Installing the runtime doesn't sign you in to Google or enable the preview. The instance operator still has to authorize the company.
+Installing the runtime doesn't sign you in to Google. You connect a Google account or a Gemini API key when you set up the agent.
 
 ## Configure the agent
 

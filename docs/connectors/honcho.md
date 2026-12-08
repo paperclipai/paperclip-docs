@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Honcho Memory Connector
 seo_description: Connect Honcho with an API key and workspace, give selected agents access, and keep peer and session context clear when they recall or save memory.
 ---
@@ -16,7 +16,7 @@ You can let agents recall and save conversation context in Honcho. Choose the wo
 
 ## Connect Honcho
 
-1. Open **Connectors** and select **Honcho**.
+1. Open **Plugins**, select **Honcho**, then select **Connect**.
 2. Read the access line above the main button. Select **Change** to choose a personal credential or narrow which agents can use it.
 3. Enter the **Honcho API key** and required **Honcho workspace**, then complete setup.
 4. Open **Permissions** and review the exposed actions and **Agent instructions**.

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1207.0
 seo_title: Speko Voice Connector
 seo_description: Talk to a Paperclip agent out loud with Speko. Connect a voice persona, start calls from a task, and set up callbacks and incoming phone calls.
 ---
@@ -10,7 +10,7 @@ Sometimes it's quicker to say what you need than to type it. Speko lets you talk
 
 One connection links one Speko voice persona to one Paperclip agent.
 
-> **Warning:** Speko is experimental. Browser voice is the main path. Outgoing and incoming phone calls are also experimental and haven't been fully tested against live phone lines yet.
+> **Warning:** Speko is experimental.
 
 ## Before you connect
 
@@ -22,10 +22,10 @@ One connection links one Speko voice persona to one Paperclip agent.
 
 1. In Speko, open your agents (**Open Speko agents** links there). Create a dedicated agent for Paperclip and choose its voice. Keep only Speko's default tools; Paperclip adds its own task tools to the persona.
 2. Copy the agent's ID and create a Speko API key.
-3. In Paperclip, open **Connectors**, find **Speko**, and select **Connect**.
+3. In Paperclip, open **Plugins**, find **Speko**, and select **Connect**.
 4. Choose the Paperclip agent this voice will speak for. It stays fixed for the connection.
 5. Paste the **Speko agent ID** and **Speko API key**, then click **Connect Speko**. Paperclip saves both, plus a generated callback signing secret, in the company vault.
-6. On **Test your Speko voice connection**, start a conversation. Ask the agent to do some work, add a spoken follow-up, and listen for its result. Then click **Verify test conversation**.
+6. On **Test your Speko voice connection**, start a conversation. Ask the agent to do some work, add a spoken follow-up, and listen for its result. Then click **Verify test conversation**, or click **Skip test & finish** to finish setup without verifying a test conversation.
 
 Before testing, check the recording and retention settings in your Speko workspace. Speko may keep recordings according to those settings; Paperclip keeps the task history.
 
@@ -42,6 +42,8 @@ The connection's **Settings** tab has the phone options.
 ### Let the agent call you
 
 Under **Call my phone**, enter **Your callback number** in international format (starting with `+` and the country code). Tick **Allow this agent to call me about my tasks**, then click **Save phone setting**.
+
+When the agent calls you, it can pass a short message, such as an update or a question, that you hear as soon as you pick up.
 
 ### Incoming calls
 
@@ -67,6 +69,8 @@ The **Access** tab explains who can use voice:
 
 The **Activity** tab lists your calls under **Recent activity**: browser conversations, incoming calls, and outgoing calls, with their status, duration, Speko charge, and transcript once Speko finishes its call report. Agent costs are tracked separately, and recordings stay in Speko.
 
+For phone calls, Paperclip also saves the transcript as a document on the call's task: **Outbound phone call transcript** for a call the agent made, and **Phone conversation transcript** for an incoming call.
+
 ## Company Phone Agent
 
 The team catalog includes an optional **Speko Company Phone Agent**: a voice receptionist for greeting callers, taking requests, and handing work to the right agent. It isn't installed by default. Add it from the catalog if you want a dedicated phone agent, then connect it to Speko as above.
@@ -75,7 +79,7 @@ The team catalog includes an optional **Speko Company Phone Agent**: a voice rec
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| **Speko** isn't offered under **Connectors** | **Chat connectors** is off | Ask an administrator to enable it |
+| **Speko** isn't offered under **Plugins** | **Chat connectors** is off | Ask an administrator to enable it |
 | Setup asks for a public HTTPS callback origin | Paperclip has no public address | Configure a public HTTPS URL or tunnel, then try again |
 | "Voice is unavailable. Check the Speko connection in Apps." | The task's voice connection is inactive | Open the connection and reconnect it |
 | No phone numbers are listed | The Speko workspace has no verified numbers | Buy or import a number in Speko, add credits, then **Refresh numbers** |
