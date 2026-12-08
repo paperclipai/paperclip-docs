@@ -589,7 +589,6 @@ A script that uses the `paperclip()` client from `paperclipai/sdk` in Node reads
 | `PAPERCLIP_API_KEY` | Bearer token, when you don't pass `apiKey` and no saved profile supplies one. |
 | `PAPERCLIP_COMPANY_ID` | Company ID or reference, when you don't pass `company`. |
 | `PAPERCLIP_PROFILE` | Name of a saved profile to use, when you don't pass `profile`. |
-| `PAPERCLIP_CONTEXT` | Path to a context file to use instead of `~/.paperclip/context.json`. If that file can't be read, the client falls back to `~/.paperclip/context.json`. |
 | `PAPERCLIP_AUTH_STORE` | Path to the stored board sign-in file. Without it, the client reads `auth.json` in `PAPERCLIP_HOME`, or `~/.paperclip/auth.json`. |
 
 ---
