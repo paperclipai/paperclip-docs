@@ -60,8 +60,8 @@ If the agent is not configured for low-trust review, Paperclip warns you on the
 same screen and offers to switch it to the low-trust preset for you. Continuing
 without switching does not reduce the agent's existing access.
 
-You can select **Save & exit** at any point and resume this draft later from
-**Plugins**.
+Once you've selected **Continue**, you can select **Save & exit** and resume
+this draft later from **Plugins**.
 
 ## 2. Create the bot's GitHub App
 

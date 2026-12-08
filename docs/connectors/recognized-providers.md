@@ -12,7 +12,7 @@ Two separate things get confused here, so they are listed separately. A **withhe
 
 > **Note:** Catalog visibility can change between releases; recognition is not a promise of availability. Existing connections still need to be verified independently.
 
-## Withheld from the Connectors list
+## Withheld from the Plugins list
 
 Paperclip keeps recognition and visibility as separate things: a definition can stay in the catalog while being hidden from the store. The comment on the hidden set in the App source gives the reason — separating the two means pulling a provider out of the list does not have to break connections somebody already saved.
 
