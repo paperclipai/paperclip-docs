@@ -152,7 +152,7 @@ The UI parser is optional, but it is the difference between raw log text and a r
 
 ## Runtime Lifecycle
 
-1. Paperclip loads the adapter package at startup.
+1. Paperclip loads the adapter package at startup. A package that hasn't finished loading within 10 seconds is skipped, and the server log records a warning naming it.
 2. The plugin store records the package name, local path, and installed version.
 3. The adapter becomes available to the board UI and the server registry.
 4. The Adapter Manager can disable, reload, reinstall, or remove the adapter later.
