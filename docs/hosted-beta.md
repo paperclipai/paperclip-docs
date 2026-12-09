@@ -26,7 +26,7 @@ See the guides to [managing tasks](https://docs.paperclip.ing/guides/day-to-day/
 
 Tell us what’s working—and especially what isn’t. When something gets stuck, tell us what you expected and what happened. Your feedback will help us decide what to improve next.
 
-Ask questions, share feedback, and get support in the [private beta Discord](https://discord.gg/zTXFu6UR7) or through in-product chat. If you can’t sign in, email [support@paperclip.ing](mailto:support@paperclip.ing).
+Report bugs, ask questions, and share feedback with the Support button in Paperclip, or email [support@paperclip.ing](mailto:support@paperclip.ing). Email works even if you can’t sign in.
 
 Thanks for helping us build Paperclip.
 
