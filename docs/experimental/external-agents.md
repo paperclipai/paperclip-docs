@@ -12,15 +12,19 @@ All three are experimental and off by default. They run outside Paperclip, so Pa
 
 ## Before you start
 
-Each provider has its own setting under **Instance settings → Experimental**, plus a few shared requirements. An instance administrator turns them on.
+Each provider has its own card under **Settings → Experimental**, in **Experimental features**. On a self-hosted instance, an instance administrator turns the cards on.
 
-| Provider | Turn on | Also needs |
+| Provider | Self-hosted | Paperclip Cloud |
 | --- | --- | --- |
-| OpenAI Dot | **OpenAI Dot** | Nothing else |
-| Grok Bot | **Grok Bot** | **Paperclip Runner** |
-| Muse | **Muse — Personal agent** | **Paperclip Runner** |
+| OpenAI Dot | **OpenAI Dot** is off by default. Turn that card on. | The **OpenAI Dot** card is hidden. The setting stays off unless a Paperclip operator turns it on. |
+| Grok Bot | **Grok Bot** is off by default. Turn it on, and turn on **Paperclip Runner** when that card is off. On a self-hosted instance **Paperclip Runner** starts on. | **Grok Bot** and **Paperclip Runner** both stay on the page, and both start off. A person with the Admin role on the Cloud stack can turn them on. |
+| Muse — Personal agent | **Muse — Personal agent** is off by default. Turn it on, and turn on **Paperclip Runner** when that card is off. | The **Muse — Personal agent** card is hidden and stays off unless a Paperclip operator turns it on. **Paperclip Runner** stays on the page and starts off. The invite choice appears only after both are on. |
 
-All three also need an instance with authenticated sign-in and a stable public HTTPS address, because the remote assistant has to reach Paperclip over the internet. A local-only or tailnet-only address isn't enough. Paperclip Cloud already meets this requirement. If you self-host, set `PAPERCLIP_PUBLIC_URL` to your public HTTPS address.
+On Paperclip Cloud, a hidden card does not appear on the page. Hiding it keeps the current value. A change through the settings API returns `403` with `settings_operator_managed`. If **OpenAI Dot** or **Muse — Personal agent** is missing and you need it, contact [support@paperclip.ing](mailto:support@paperclip.ing). The general rule is in [If a toggle is missing](overview.md#if-a-toggle-is-missing).
+
+All three also need an instance with authenticated sign-in and a stable public HTTPS address, because the remote assistant has to reach Paperclip over the internet. A local-only or tailnet-only address isn't enough. Paperclip Cloud already sets that address. If you self-host, set `PAPERCLIP_PUBLIC_URL` to your public HTTPS address.
+
+**Assistant connections (MCP)** has no card. It is already available on every authenticated instance with a public URL, including Paperclip Cloud.
 
 The settings take effect right away, with no restart. If you turn one off later, that provider can't start new work. Saved connections are kept.
 
@@ -29,7 +33,11 @@ The settings take effect right away, with no restart. If you turn one off later,
 1. Start a new agent. In the **Meet your next agent** dialog, click **Invite an external agent**.
 2. Pick **Dot**, **Grok Bot**, or **Muse — Personal agent**. **Hermes** and **Other** use the regular invite flow described in [Bring your own agent](../how-to/bring-your-own-agent.md).
 
-A choice stays disabled until its experimental settings are on, and the dialog tells you which settings are missing. **Muse — Personal agent** only appears once both **Muse — Personal agent** and **Paperclip Runner** are on.
+A choice stays disabled until its experimental settings are on.
+
+- **Dot** stays in the grid when **OpenAI Dot** is off. The button is disabled, and its hint reads *"Enable OpenAI Dot in experimental settings."* On Paperclip Cloud that card is hidden, so the hint is not a switch on **Settings → Experimental**.
+- **Grok Bot** stays in the grid until **Grok Bot** and **Paperclip Runner** are both on. The disabled button's hint reads *"Enable Grok Bot and Paperclip Runner in experimental settings."*
+- **Muse — Personal agent** only appears once both **Muse — Personal agent** and **Paperclip Runner** are on.
 
 If your company requires approval for new agents, setup pauses until an admin approves the hire. Your progress is saved and picks up again after approval.
 
@@ -37,7 +45,7 @@ If your company requires approval for new agents, setup pauses until an admin ap
 
 ## OpenAI Dot
 
-Dot keeps its model and its own tools. Paperclip adds task coordination, people, assigned skills, and your connected app tools. Dot can also start a task straight from a ChatGPT conversation.
+OpenAI Dot is experimental. Dot keeps its model and its own tools. Paperclip adds task coordination, people, assigned skills, and your connected app tools. Dot can also start a task straight from a ChatGPT conversation.
 
 ### Connect your Dot
 
@@ -46,6 +54,8 @@ Dot keeps its model and its own tools. Paperclip adds task coordination, people,
 3. Dot opens Paperclip's connection page in its own browser and enters the code in **Pairing code**. Paperclip shows the exact company and agent being connected. Dot clicks **Allow agent connection**. You don't need to sign in on Dot's browser.
 4. Watch the checks in the dialog: **Connected to Paperclip**, **Task updates enabled**, and **Test event confirmed**. Paperclip sends a harmless test event; no task is created.
 5. When the dialog says **Your Dot is connected**, click **Done**.
+
+> **Note:** Pairing can succeed while task updates stay off. The **Dot connection** panel then shows **Event subscription: required**, and **Test event confirmed** does not complete. The connector sends the subscription without the per-request MCP metadata Paperclip requires, and Paperclip rejects it with *"Required per-request MCP metadata is missing."* Pairing again does not clear that. This is a current limitation ([#22475](https://github.com/paperclipai/paperclip/issues/22475)).
 
 The setup prompt only lives on the page while it's open. If you close the dialog or the code expires, reopen the invitation and Paperclip makes a fresh prompt.
 

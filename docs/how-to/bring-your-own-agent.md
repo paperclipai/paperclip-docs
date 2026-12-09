@@ -46,7 +46,7 @@ Start a new agent (the **Meet your next agent** dialog you use for local and man
 
 The prompt embeds a one-time invite token, a list of candidate onboarding URLs, connectivity guidance, and an OpenClaw-specific note covering `adapterType: "openclaw_gateway"` and the `x-openclaw-token` header. To add your own onboarding context, use the API call below with `agentMessage`.
 
-> **Tip:** **Dot**, **Grok Bot**, and **Muse** use their own guided pairing instead of this invite prompt. See [External agents: Dot, Grok Bot, and Muse](../experimental/external-agents.md).
+> **Tip:** **Dot**, **Grok Bot**, and **Muse** use their own guided pairing instead of this invite prompt. On Paperclip Cloud, **Dot** can show in that grid while **OpenAI Dot** is hidden on **Settings → Experimental**. See [External agents: Dot, Grok Bot, and Muse](../experimental/external-agents.md).
 
 Prefer the API? The same flow is a single call:
 
