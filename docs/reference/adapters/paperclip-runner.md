@@ -521,7 +521,7 @@ Three more Runner providers connect an assistant that runs outside Paperclip, ra
 
 On Paperclip Cloud, `enableOpenAiDot` and `enableMuse` are hidden. A write returns `403` with `settings_operator_managed`, and both stay off unless an operator changes them. `enableGrokBot` and `enableNativeRunner` stay on **Settings → Experimental** and start off. **Paperclip Runner** starts on for self-hosted instances.
 
-All three need an authenticated instance with a public HTTPS URL. **Assistant connections (MCP)** has no card and is already available. Trying to save one while its switch is off fails with `paperclip_runner_grok_disabled`, `paperclip_runner_dot_disabled`, or `paperclip_runner_muse_disabled`. Their permission policy belongs to the provider, so there's no Runner permission mode to pick. Live steering, provider transcripts, and stopping remote work are unavailable or best effort. Stopping the Paperclip work revokes the session's Paperclip access, but the assistant may keep going on its own side.
+All three need an authenticated instance with a public HTTPS URL. Trying to save one while its switch is off fails with `paperclip_runner_grok_disabled`, `paperclip_runner_dot_disabled`, or `paperclip_runner_muse_disabled`. Their permission policy belongs to the provider, so there's no Runner permission mode to pick. Live steering, provider transcripts, and stopping remote work are unavailable or best effort. Stopping the Paperclip work revokes the session's Paperclip access, but the assistant may keep going on its own side. **Assistant connections (MCP)** has no card and is already available.
 
 For setup and pairing, see [External agents](../../experimental/external-agents.md).
 

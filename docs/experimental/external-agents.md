@@ -17,7 +17,7 @@ Each provider has its own card under **Settings → Experimental**, in **Experim
 | Provider | Self-hosted | Paperclip Cloud |
 | --- | --- | --- |
 | OpenAI Dot | **OpenAI Dot** is off by default. Turn that card on. | The **OpenAI Dot** card is hidden. The setting stays off unless a Paperclip operator turns it on. |
-| Grok Bot | **Grok Bot** is off by default. Turn it on, and turn on **Paperclip Runner** when that card is off. On a self-hosted instance **Paperclip Runner** starts on. | **Grok Bot** and **Paperclip Runner** both stay on the page, and both start off. A person with the Admin role on the Cloud stack can turn them on. |
+| Grok Bot | **Grok Bot** is off by default. Turn it on, and turn on **Paperclip Runner** when that card is off. On a self-hosted instance **Paperclip Runner** starts on. | **Grok Bot** and **Paperclip Runner** both stay on the page, and both start off. A person with the Admin role on your Cloud instance can turn them on. |
 | Muse — Personal agent | **Muse — Personal agent** is off by default. Turn it on, and turn on **Paperclip Runner** when that card is off. | The **Muse — Personal agent** card is hidden and stays off unless a Paperclip operator turns it on. **Paperclip Runner** stays on the page and starts off. The invite choice appears only after both are on. |
 
 On Paperclip Cloud, a hidden card does not appear on the page. Hiding it keeps the current value. A change through the settings API returns `403` with `settings_operator_managed`. If **OpenAI Dot** or **Muse — Personal agent** is missing and you need it, contact [support@paperclip.ing](mailto:support@paperclip.ing). The general rule is in [If a toggle is missing](overview.md#if-a-toggle-is-missing).
@@ -35,8 +35,8 @@ The settings take effect right away, with no restart. If you turn one off later,
 
 A choice stays disabled until its experimental settings are on.
 
-- **Dot** stays in the grid when **OpenAI Dot** is off. The button is disabled, and its hint reads *"Enable OpenAI Dot in experimental settings."* On Paperclip Cloud that card is hidden, so the hint is not a switch on **Settings → Experimental**.
-- **Grok Bot** stays in the grid until **Grok Bot** and **Paperclip Runner** are both on. The disabled button's hint reads *"Enable Grok Bot and Paperclip Runner in experimental settings."*
+- **Dot** stays in the grid when **OpenAI Dot** is off. The button is disabled, and its hint reads *"Enable OpenAI Dot in experimental settings."* On Paperclip Cloud that card is hidden, so you won't find the switch the hint names.
+- **Grok Bot** stays disabled until **Grok Bot** and **Paperclip Runner** are both on. The disabled button's hint reads *"Enable Grok Bot and Paperclip Runner in experimental settings."*
 - **Muse — Personal agent** only appears once both **Muse — Personal agent** and **Paperclip Runner** are on.
 
 If your company requires approval for new agents, setup pauses until an admin approves the hire. Your progress is saved and picks up again after approval.
