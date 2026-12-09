@@ -957,6 +957,10 @@ Send `body` (1–20,000 characters). The new comment comes back `201`, and the a
 
 Send `status`: `resolved` or `open`. Resolving an open thread records who resolved it and when; reopening a resolved thread clears that. Sending the status the thread already has leaves it unchanged. The response is the thread, and the activity records `routine.document_annotation_thread_resolved` or `routine.document_annotation_thread_reopened`.
 
+### When the description changes
+
+When [Update Routine](#update-routine) or a revision restore puts the description on a new revision, Paperclip moves each open thread to that revision and looks for its passage in the new text. The thread's `anchorState` and `anchorConfidence` say how well the passage was found, and the routine's activity records `routine.document_annotation_remapped` once for each thread it moved. Resolved threads stay on the revision they were anchored to.
+
 ### React to a comment
 
 No request body is needed. `{reaction}` is one of `done`, `check`, `thumbs_up`, or `question`; anything else returns `400` (`Invalid reaction`). An unknown thread or comment returns `404` (`Annotation thread not found` or `Annotation comment not found`). The response is the comment with its `reactions`: one entry per reaction in use, each with `reaction`, `count`, `reactedByMe`, and `actors`. When your call changes something, the activity records `routine.document_annotation_comment_reaction_added` or `routine.document_annotation_comment_reaction_removed`.

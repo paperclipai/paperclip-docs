@@ -116,7 +116,7 @@ All five are on until you change them, and **Reset columns** brings them all bac
 At the end of each row are two buttons:
 
 - **Run now** — a play button that fires the routine straight away (see below). It turns into a spinner while the run starts.
-- **More menu** — the `⋯` button exposes **Edit**, **Run now**, **Move to...**, **Pause**/**Enable**, and **Archive**/**Restore**.
+- **More menu** — the `⋯` button exposes **Edit**, **Run now**, **Move to...**, **Pause**/**Enable**, and **Archive**/**Restore**. **Edit** opens the routine page with the **Edit routine** dialog already open, unless the routine is archived.
 
 Clicking the row opens the routine page. The **Run now** button and the switch don't navigate — they keep you on the list.
 
