@@ -507,10 +507,14 @@ This is a hard delete at the API layer:
 
 - the secret row is removed
 - the version rows cascade away with it
-- future runtime resolution will fail for any configs still pointing at that secret
+- environment variables that use the secret are removed from the agent, project, routine and environment settings that set them, and an agent adapter setting that holds the secret is cleared, so new runs start without it
 - any `binding` proposals that point at the secret through `secretId` are removed with it
 
 Before those proposals go, Paperclip rejects the ones still `pending`, with the reason *"The referenced secret was deleted."* The proposing agent hears back the same way it does for any rejection — see [When a proposal resolves](#when-a-proposal-resolves). Once the delete has started, a new binding proposal for that secret is refused with `404` `Secret not found`.
+
+Unless you are an instance admin or a `local_implicit` board actor, the delete is refused with `403` *"You need permission to edit the settings that use this secret. Ask an administrator to review its bindings and delete it."* in some cases, for example when an environment uses the secret, or when an agent whose configuration you can't update uses it.
+
+If a connection signs in with the secret, the delete is refused with `409` and code `secret_used_by_connection`, and the message names the connection. Disconnect that account instead.
 
 Delete only when you are sure nothing should resolve that secret anymore.
 

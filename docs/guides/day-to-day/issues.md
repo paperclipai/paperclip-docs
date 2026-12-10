@@ -322,6 +322,8 @@ Opening any task lands you on the detail view. On the default chat-style page, t
 
 ![A task's Properties tab in the side panel, beside the conversation](../../user-guides/screenshots/light/issues/detail-sidebar.png)
 
+To change a task's status without opening the panel, click the status icon in front of the task's name in the breadcrumb at the top of the page and pick a status from the list.
+
 The fields are grouped into sections, in this order. Some rows only appear when they have something to show.
 
 **Work**

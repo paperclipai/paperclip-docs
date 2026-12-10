@@ -178,6 +178,8 @@ Discovered models are cached for about a minute (keyed to the API key and base U
 > - Add `CLAUDE_CODE_EXECUTABLE` to the agent's `env`, pointing at a newer Claude Code you've installed.
 > - Set `engine` to `cli` so the run uses the Claude CLI on the host instead.
 >
+> Until you do, the task page shows the bundled version and the minimum the model needs, with no **Retry** button, and a retry request is refused with `409` and the code `claude_cli_version_incompatible`. A comment on the blocked task doesn't wake the agent either. Paperclip checks the agent's settings again each time, so once they no longer point the run at the bundled copy for that model, you can retry.
+>
 > Paperclip skips this check when the bundled copy isn't the one that runs: on a remote target, when you set a custom `agentCommand`, or when `CLAUDE_CODE_EXECUTABLE` is already in the agent's `env`.
 
 ---
