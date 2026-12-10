@@ -157,7 +157,7 @@ paperclipai secrets usage <secret-id>
 paperclipai secrets access-events <secret-id> --json
 ```
 
-> **Tip:** Run `secrets usage` first whenever you plan to delete a secret. Deleting a secret that an agent's env still references will break that agent's runs.
+> **Tip:** Run `secrets usage` first whenever you plan to delete a secret. Deleting a secret removes the environment variables that use it from the agents, projects, routines and environments that set them, so their next runs start without it.
 
 ---
 
