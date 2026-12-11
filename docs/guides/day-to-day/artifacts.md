@@ -54,13 +54,19 @@ A single task can produce several artifacts, and a big piece of work can fan out
 
 A task with several artifacts shows as a paper stack with its newest artifact on top. Under it you see the task's title, its identifier, how many artifacts it holds (for example "3 Artifacts"), and when it was last updated. Click the stack to see just that task's artifacts; an **All stacks** link takes you back to the overview. A task with just one artifact is a single tile that opens that artifact directly.
 
-Use the grouping control (the layered-squares button next to the search box) to choose how artifacts are bundled:
+Picking a type view always shows the flat list, and picking any view closes an open stack. Your search stays applied as you move in and out of a stack.
 
-- **Task** — group everything by the individual task that produced it. This is the default.
-- **Parent task** — roll sub-task artifacts up under their top-level parent, so all the outputs from one larger initiative land in a single stack.
-- **None** — turn grouping off and see a flat grid of every artifact.
+---
 
-Picking a type view always shows the flat list, and picking any view closes an open stack. Choosing **Task** or **Parent task** from the grouping control switches the page back to **Tasks**. Your search stays applied as you move in and out of a stack, and the grouping you choose is preserved in the URL so the view is shareable.
+## Choosing a layout
+
+Three buttons next to the search box decide how the shelf is laid out:
+
+- **Grid view** — large tiles. This is the default.
+- **Compact grid view** — smaller tiles, so more fit on the screen.
+- **List view** — one row per artifact, with its task identifier and how long ago it was updated. In **Tasks**, a task with several artifacts is a folder row that shows how many it holds; click it to expand its artifacts in place underneath.
+
+The layout you pick is remembered in this browser.
 
 ---
 
@@ -72,7 +78,9 @@ Tiles let you tell artifacts apart at a glance, without downloading anything:
 - **Images and videos** appear as bordered prints of the picture or clip, and videos carry a play button.
 - **Other files** appear as a sheet with the file type's icon and its type in capitals, such as PDF or CSV.
 
-Under each one you see its name, the task's identifier, and when it was last updated. Click a tile to jump to that artifact on its originating issue, where you have the full context: the conversation, the run that produced it, and any related work.
+Under each one you see its name, the task's identifier, and when it was last updated. Click the identifier to open the task.
+
+Click an image, a video, a document, or a text file attached to a task to preview it right on the page. Any other artifact takes you to its spot on the originating issue, where you have the full context: the conversation, the run that produced it, and any related work.
 
 ---
 
@@ -252,7 +260,7 @@ Every instance gets the tiles and rows described above, and there's no setting f
 
 It changes how artifacts look, not what they are. Your artifacts, search, and links stay the same. Here's what differs.
 
-**On the Artifacts page**, a row of type filters (**All**, **Images**, **Videos**, **Documents**, **Text**, **Files**) stands in for the views, and the grouping control alone decides between stacks and a flat grid. Each stack is a card showing its task, how many artifacts it holds, and a small preview of the first few. Your type filter stays applied as you move in and out of a stack. Cards preview their contents: documents as readable plain text, text files as a short excerpt, images and videos visually, and other files by type. A card from a real file also lets you open it inline or download it.
+**On the Artifacts page**, a row of type filters (**All**, **Images**, **Videos**, **Documents**, **Text**, **Files**) stands in for the views, and a **Group artifacts** button next to the search box (**None**, **Task**, or **Parent task**) alone decides between stacks and a flat grid. Each stack is a card showing its task, how many artifacts it holds, and a preview of its first artifact. Your type filter stays applied as you move in and out of a stack. Cards preview their contents: documents as readable plain text, text files as a short excerpt, images and videos visually, and other files as a generic File placeholder. A card from a real file also lets you open it in a new tab or download it.
 
 **In a task's Artifacts tab**, outputs are grouped by the run that produced them, newest run first, under the name of the agent that ran it. Each output gets its own full-width card:
 

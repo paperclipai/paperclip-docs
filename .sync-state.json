@@ -2,9 +2,9 @@
   "branch_mode": "nightly",
   "base_release_tag": "v2026.1207.0",
   "base_release_sha": "89c6e38ad182962d6deb99f58580b822131316f2",
-  "last_seen_parent_sha": "e77fbbeeb99898c5501137e6ad23e65d3a0e9189",
-  "last_applied_manifest_hash": "8bd492f72fd09496ef9deccd4235f71c8e0bd9cc7ad5bba56acb6274d0d91b34",
-  "last_run_at": "2026-12-10T11:00:11.891Z",
+  "last_seen_parent_sha": "d3d362864e979eafc6921b4a6a177e4e8ecd3f16",
+  "last_applied_manifest_hash": "08f9ea682eca948ffd26fb7f4296368d82ddbaf703d723aeca87683b25bd6b81",
+  "last_run_at": "2026-12-11T11:00:10.533Z",
   "last_run_outcome": "applied",
   "audits_applied": [
     "1f30573db561f177b947351eba061bd09d4eb4e9",
