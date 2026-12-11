@@ -73,5 +73,5 @@
 - `PAPERCLIP_ALLOWED_ATTACHMENT_TYPES` and the default upload allowlist (`server/src/attachment-types.ts:18-53,157-163`) apply to company asset uploads (`server/src/routes/assets.ts:153`) and inbound channel attachments, and no page says so; the list now includes OpenDocument types (#23089) and the variable replaces the defaults. (2026-12-09)
 
 ## Tooling
-- gap: `scripts/verify-static-routes.mjs:321` asserts an exact sitemap URL count, so every new page fails `docs-test:static-routes` (`sitemap URL count should be 317 after the cleanup, found 319`). The 2026-12-07 run bumped it to 322 for `connectors/linkedin.md`, `connectors/okara.md` and `connectors/spreadjam.md` (`found 322`); derive the expected count from `site/content.json` instead.
+- gap: `scripts/verify-static-routes.mjs:321` asserts an exact sitemap URL count, so every new page fails `docs-test:static-routes` (`sitemap URL count should be 317 after the cleanup, found 319`). The 2026-12-07 run bumped it to 322 for `connectors/linkedin.md`, `connectors/okara.md` and `connectors/spreadjam.md` (`found 322`), and the 2026-12-11 run to 323 for `connectors/kitful.md`; derive the expected count from `site/content.json` instead.
 - gap: `check-drift` doesn't compare embedded `skill-source` blocks with the catalog. Worth adding a class.
