@@ -436,6 +436,10 @@
               "file": "../docs/connectors/jira.md"
             },
             {
+              "title": "Kitful",
+              "file": "../docs/connectors/kitful.md"
+            },
+            {
               "title": "Linear",
               "file": "../docs/connectors/linear.md"
             },
