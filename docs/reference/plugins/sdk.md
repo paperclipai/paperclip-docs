@@ -455,6 +455,23 @@ Which identity Paperclip uses depends on why you're asking:
 
 Public repositories return `null` and need no connection. For background work, every call re-checks the consenting person's company membership and project access, the connection's status, and whether the repository is one that connection can reach, and projects with a low-trust or unverified trust policy can't receive a token. After a project is archived, the existing consent still covers inspecting and removing its workspaces, but not preparing new ones.
 
+When a background call is refused because the project has no authorization, the authorizing person's grant or its credential can't be used, or that grant's repositories don't include this one, the error carries the refusal reason `git_authorization_required`. Read it with `readHostCallRefusalReason` instead of matching the message text:
+
+```ts
+import { readHostCallRefusalReason } from "@paperclipai/plugin-sdk";
+
+try {
+  const token = await ctx.projects.resolveGitCredential(projectId, workspaceId, companyId);
+} catch (error) {
+  if (readHostCallRefusalReason(error) === "git_authorization_required") {
+    // Retrying won't help until someone fixes the project's GitHub authorization.
+  }
+  throw error;
+}
+```
+
+`readHostCallRefusalReason(error)` returns the reason, or `null` when the error carries none. It checks the error itself and up to four nested `cause` errors, so it still works when your code wraps the refusal. A temporary credential lookup failure (*"Project GitHub credential is temporarily unavailable; retry shortly"*) carries no reason.
+
 The token carries the GitHub connection's existing permissions; it isn't narrowed to one repository or made read-only. Send it only to your trusted execution infrastructure over HTTPS, and never save it in plugin entities, state, configuration, receipts, or logs. Revoking the authorization stops new tokens, but it can't recall one already handed to an operation in progress.
 
 #### Reading an agent's runtime inputs
@@ -1521,7 +1538,9 @@ The four worker-to-host notification method names are exported as constants: `LO
 
 Runner task and storage-provider exports: `MAX_ENVIRONMENT_TASK_FILE_BYTES`, `environmentTaskOperationSchema`, `environmentTaskResultSchema`, `environmentTaskCredentialSchema`, `environmentRunnerLaunchRequirementsSchema`, and `parseEnvironmentTaskResult`, with the types `PluginEnvironmentTaskOperation`, `PluginEnvironmentTaskParams`, `PluginEnvironmentTaskResult`, and `PluginEnvironmentTaskCredential`; plus `workspaceProviderOperationSchema`, `workspaceProviderResultSchema`, `pluginWorkspaceParamsSchema`, `freshWorkspaceSchema`, `parseWorkspaceProviderResult`, `pluginWorkspacePrepareParamsSchema`, and `parseWorkspacePrepareResult`, with the types `PluginWorkspaceOperation`, `PluginWorkspaceResult`, `PluginWorkspaceParams`, `PluginWorkspacePrepareParams`, `PluginWorkspacePrepareResult`, and `PluginFreshWorkspace`. The host-to-worker methods behind them are `environmentTask`, `workspaceOperation`, and `workspacePrepare`.
 
-Environment failure exports: `PluginEnvironmentRunnerIngressError`, `environmentRunnerIngressErrorData`, and `readEnvironmentRunnerIngressFailure`, with the type `PluginEnvironmentRunnerIngressFailure`; `PluginEnvironmentStopError`, `environmentStopErrorData`, and `readEnvironmentStopFailure`, with the types `PluginEnvironmentStopFailure` and `PluginEnvironmentStopFailureReason`; `environmentResumeErrorData` and `readEnvironmentResumeErrorDiagnostic`, with the type `PluginEnvironmentResumeErrorDiagnostic`; `environmentAcquireErrorData` and `readEnvironmentAcquireErrorDiagnostic`, with the type `PluginEnvironmentAcquireErrorDiagnostic`; `ENVIRONMENT_TASK_ERROR_CODES`, `PluginEnvironmentTaskError`, `environmentTaskErrorCodeData`, and `readEnvironmentTaskErrorCode`, with the type `PluginEnvironmentTaskErrorCode`; `environmentTaskErrorData` and `readEnvironmentTaskErrorDiagnostic`, with the type `PluginEnvironmentTaskErrorDiagnostic`; and `WORKSPACE_OPERATION_FAILURE_REASONS`, `PluginWorkspaceOperationError`, `workspaceOperationErrorData`, and `readWorkspaceOperationFailureReason`, with the type `PluginWorkspaceOperationFailureReason`.
+Environment failure exports: `PluginEnvironmentRunnerIngressError`, `environmentRunnerIngressErrorData`, and `readEnvironmentRunnerIngressFailure`, with the type `PluginEnvironmentRunnerIngressFailure`; `PluginEnvironmentStopError`, `environmentStopErrorData`, and `readEnvironmentStopFailure`, with the types `PluginEnvironmentStopFailure` and `PluginEnvironmentStopFailureReason`; `environmentResumeErrorData` and `readEnvironmentResumeErrorDiagnostic`, with the type `PluginEnvironmentResumeErrorDiagnostic`; `environmentAcquireErrorData` and `readEnvironmentAcquireErrorDiagnostic`, with the type `PluginEnvironmentAcquireErrorDiagnostic`; `ENVIRONMENT_TASK_ERROR_CODES`, `PluginEnvironmentTaskError`, `environmentTaskErrorCodeData`, and `readEnvironmentTaskErrorCode`, with the type `PluginEnvironmentTaskErrorCode`; `environmentTaskErrorData` and `readEnvironmentTaskErrorDiagnostic`, with the type `PluginEnvironmentTaskErrorDiagnostic`; `WORKSPACE_OPERATION_FAILURE_REASONS`, `PluginWorkspaceOperationError`, `workspaceOperationErrorData`, and `readWorkspaceOperationFailureReason`, with the type `PluginWorkspaceOperationFailureReason`; and `HOST_CALL_REFUSAL_REASONS`, `hostCallRefusalErrorData`, and `readHostCallRefusalReason`, with the type `PluginHostCallRefusalReason`.
+
+Host call refusal exports tell a worker why Paperclip refused one of its calls to the host. `HOST_CALL_REFUSAL_REASONS` is the closed list of reasons, currently just `git_authorization_required` (see [Git credentials for a project's repositories](#git-credentials-for-a-projects-repositories)). `readHostCallRefusalReason(error)` is the worker side: it returns the reason from a refused call, or `null`. `hostCallRefusalErrorData(error)` is the host side: it builds the JSON-RPC error data `{ schema: "paperclip/host-call-refusal/v1", reason }` for an error whose own `hostCallRefusalReason` property is one of those reasons, and returns `undefined` otherwise.
 
 Launcher render shapes: `PluginModalBoundsRequest`, `PluginRenderCloseEvent`, `PluginLauncherRenderContextSnapshot`.
 

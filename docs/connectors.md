@@ -21,7 +21,7 @@ A **connector** is a saved connection to an outside service: a Gmail mailbox, a 
 
 ## Where connectors live in Paperclip
 
-To find, add, or manage a connector, open **Plugins** in the sidebar.
+To find, add, or manage a connector, open **Plugins** in the sidebar (in the Coordinator workspace, it's under **More**). **Connect apps**, just above your account menu at the bottom of the sidebar, opens the same page.
 
 The top of the page has a **Reviews** shortcut and an **Add** menu. **Reviews** opens the queue of [actions waiting for your OK](connectors/review-requests.md). When requests are waiting, the shortcut shows how many, such as **3 to review**, next to the logos of the plugins they came from. **Add** is for connections that aren't in the catalog: **MCP server URL**, **Paste a config**, and **Assistant connection**.
 

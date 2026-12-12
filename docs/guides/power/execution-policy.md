@@ -194,13 +194,16 @@ interface IssueExecutionStageParticipant {
 interface IssueExecutionState {
   status: "idle" | "pending" | "changes_requested" | "completed";
   currentStageId: string | null;
+  currentStageAttemptId?: string | null; // identifies this pending attempt at the stage
   currentStageIndex: number | null;
   currentStageType: "review" | "approval" | null;
   currentParticipant: IssueExecutionStagePrincipal | null;
   returnAssignee: IssueExecutionStagePrincipal | null;
+  reviewRequest: { instructions: string } | null;
   completedStageIds: string[];
   lastDecisionId: string | null;
   lastDecisionOutcome: "approved" | "changes_requested" | null;
+  monitor?: IssueExecutionMonitorState | null;
   changesRequestedCount?: number;  // consecutive agent-initiated rounds on this stage
 }
 ```
@@ -301,6 +304,22 @@ PATCH /api/issues/{issueId}
 
 The runtime reassigns to the original executor automatically.
 
+### Guarding a decision against a stale stage
+
+If you read the issue first and decide later, the stage can move on in between. Add `expectedExecutionStageId` (the `currentStageId` you read) and, optionally, `expectedExecutionStageAttemptId` (the `currentStageAttemptId` you read) to either request:
+
+```sh
+PATCH /api/issues/{issueId}
+{
+  "status": "done",
+  "comment": "Reviewed — implementation looks correct, tests pass.",
+  "expectedExecutionStageId": "stage-id-you-read",
+  "expectedExecutionStageAttemptId": "attempt-id-you-read"
+}
+```
+
+If the task's pending stage isn't that stage any more, or it's a different attempt, the request returns `409` with code `execution_stage_changed`. If you're no longer its active reviewer or approver, it returns `409` with code `execution_stage_participant_mismatch`. The [Issues API reference](../../reference/api/issues.md) lists the full rules.
+
 ---
 
 ## UI
@@ -318,6 +337,17 @@ Selections build the `executionPolicy.stages` array automatically.
 ### Issue properties panel
 
 For existing issues, the properties panel shows editable **Reviewer** and **Approver** fields. Multiple participants can be added per stage. Changes persist to the issue's `executionPolicy` via the API.
+
+### Recording your decision
+
+When a review or approval stage is waiting on you, the task's chat shows a **Review required** or **Approval required** card above the message box. To record your decision:
+
+1. Write a decision note in the card. The buttons stay disabled until you do.
+2. Click **Approve**, or **Request changes** to send the work back. **Request changes** only appears when the stage has someone to return the work to.
+
+Your note is saved as the decision comment, and the card sends the stage it was showing along with your decision. If the stage changed in the meantime, the decision is refused rather than applied to the new stage.
+
+While a stage waits on you, the properties panel shows a **Record decision** button that takes you to the card. Setting the status to `done` in the properties panel takes you to the card too, and so does `in_progress` when the stage can request changes.
 
 ---
 
