@@ -244,6 +244,8 @@ You can pass either a UUID or a unique project shortname in `:projectId`. If the
 
 If you provide `workspace`, the project is created and the workspace is created in the same request. If the workspace payload is invalid, the project creation is rolled back and the API returns `422`.
 
+To give the project its [background GitHub authorization](#project-git-authorization) in the same request, add `gitAuthorizationGrantId` (optional) with one of your grant IDs from `GET /api/companies/{companyId}/project-git-authorizations`. Only a signed-in board user can send it, and the grant is checked the same way as on `PUT /api/projects/{projectId}/git-authorization`. If the check fails, the project isn't created.
+
 <!-- tabs: cURL, JavaScript, Python -->
 
 <!-- tab: cURL -->
@@ -370,24 +372,37 @@ Adding and removing members are board-only, and only the project's privacy owner
 Some work on a project's repositories happens with no task attached, such as a storage plugin provisioning or cleaning up workspaces in the background. For private GitHub repositories, that work needs someone's explicit permission to use their GitHub connection. These routes read and set that permission. In the app, it's the **Background GitHub authorization** section of the project's configuration — see [Background GitHub authorization](../../guides/projects-workflow/projects.md#background-github-authorization).
 
 ```
+GET /api/companies/{companyId}/project-git-authorizations
 GET /api/projects/{projectId}/git-authorization
 PUT /api/projects/{projectId}/git-authorization
 ```
 
-Both routes are board-only and need a signed-in user (`403 A signed-in user is required` otherwise). `GET` needs read access to the project; `PUT` also needs permission to edit the project's workspaces. Both return the same shape:
+All three routes are board-only and need a signed-in user (`403 A signed-in user is required` otherwise). The company route needs access to the company, `GET` on a project needs read access to it, and `PUT` also needs permission to edit the project's workspaces.
+
+The company route isn't tied to a project, so you can use it before you create one. It returns an array of your eligible grants, each with the IDs of the repositories it can reach:
+
+```json
+[
+  { "grantId": "<grant-id>", "connectionName": "GitHub", "login": "octocat", "repositoryIds": ["123456"] }
+]
+```
+
+The project routes return:
 
 ```json
 {
   "grantId": "<grant-id or null>",
   "authorizedByUserId": "<user-id or null>",
+  "authorizedRepositoryIds": ["123456"],
   "options": [
-    { "grantId": "<grant-id>", "connectionName": "GitHub", "login": "octocat" }
+    { "grantId": "<grant-id>", "connectionName": "GitHub", "login": "octocat", "repositoryIds": ["123456"] }
   ]
 }
 ```
 
 - `grantId` and `authorizedByUserId` describe the current authorization, or are `null` when there isn't one.
-- `options` lists only *your own* GitHub connection grants that you could choose: active, personal, and on a GitHub connection that's enabled and installed for the company. Members with the `viewer` role get an empty list.
+- `authorizedRepositoryIds` lists the GitHub repository IDs the current authorization's connection can reach, limited to repositories on the project or reachable by your own connections. It's empty when there's no authorization or it's no longer usable.
+- `options` lists only *your own* GitHub connection grants that you could choose: active, personal, and on a GitHub connection that's enabled and installed for the company. On a project, it also leaves out grants that can't reach every private GitHub repository on the project. Members with the `viewer` role get an empty list. Each option's `repositoryIds` lists the repositories that grant can reach.
 
 To authorize the project, send one of your `options`:
 
@@ -395,7 +410,9 @@ To authorize the project, send one of your `options`:
 { "grantId": "<grant-id>" }
 ```
 
-Send `{ "grantId": null }` to revoke it. Choosing a grant that isn't one of your own eligible options returns `403 Select your own active company-installed GitHub authorization`, and you can't authorize an archived project (`404 Active project not found`). Paperclip stores only the grant ID and who consented, never a credential. Changes are logged as `project.git_authorized` and `project.git_authorization_revoked`. Agents can't call these routes.
+Send `{ "grantId": null }` to revoke it. Choosing a grant that isn't one of your own eligible options returns `403 Select your own active company-installed GitHub authorization`, a grant that can't reach one of the project's private GitHub repositories returns `403 Project GitHub authorization does not include this repository; refresh Connector access`, and you can't authorize an archived project (`404 Active project not found`). Paperclip stores only the grant ID and who consented, never a credential. Changes are logged as `project.git_authorized` and `project.git_authorization_revoked`. Agents can't call these routes.
+
+You can also authorize while changing a project's repositories. `PUT /api/projects/{projectId}/repositories` takes `repositoryIds` and an optional `gitAuthorizationGrantId`. With a grant ID, Paperclip saves the repositories and the authorization together and checks the grant against the new repositories; if the grant is refused, the repository change isn't saved either.
 
 ---
 
