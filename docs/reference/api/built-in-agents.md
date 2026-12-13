@@ -30,7 +30,7 @@ Three built-in agents ship with Paperclip today. Each row below comes straight f
 
 | Key | Display name | What it does | Default role | Allowed adapter types |
 |---|---|---|---|---|
-| `briefs` | Briefs Agent | Prepares concise operational briefs for the board and agent company. | `general` | `codex_local`, `claude_local`, `gemini_local`, `opencode_local`, `process` |
+| `briefs` | Briefs Agent | Prepares concise operational briefs for users and agents in the organization. | `general` | `codex_local`, `claude_local`, `gemini_local`, `opencode_local`, `process` |
 | `learning` | Learning Agent | Maintains reusable company learning from completed work and recurring patterns. | `general` | `codex_local`, `claude_local`, `gemini_local`, `opencode_local`, `process` |
 | `reflection-coach` | Reflection Coach | Runs evidence-backed reflection loops on recent agent work, proposes small instruction and skill improvements, and requests approval before changes are applied. | `general` | `claude_local`, `codex_local`, `gemini_local`, `opencode_local`, `process` |
 
@@ -64,7 +64,7 @@ There is one wrinkle worth knowing: if your company has "require board approval 
 
 Some built-ins arrive before you have configured them. An approved hire can leave you with an agent row that exists but whose `adapterConfig` is still empty — that is exactly the `needs_setup` state. The natural next step is to open the agent's setup dialog, pick an adapter type, fill in a model or command, and save.
 
-If you tried that while "require board approval for new agents" was on, you used to hit a wall: the request came back `409 Conflict` with `code: "built_in_agent_reconfiguration_requires_approval"` and the message "Built-in agent adapter changes require board approval before they can be applied." Since you were the board, there was nobody left to grant an approval you already held, and setup could never be completed.
+If you tried that while **Require approval for new hires** was on, you used to hit a wall: the request came back `409 Conflict` with `code: "built_in_agent_reconfiguration_requires_approval"`.
 
 That now works. Sending adapter details for a built-in that has never finished its adapter setup is treated as the first-time configuration it is, and applies straight away — the same path you get when board approval is off. Call the usual endpoint:
 
@@ -75,7 +75,7 @@ You get `200 OK`, no approval is created, and the built-in moves from `needs_set
 Two nearby cases behave differently, and both are deliberate:
 
 - **Changing the adapter of a built-in that is already configured** — one in `ready` or `paused` — is a genuine reconfiguration, and still returns `409 Conflict` with `code: "built_in_agent_reconfiguration_requires_approval"`.
-- **Sending adapter details while the built-in is still in `pending_approval`** returns `409 Conflict` with `code: "built_in_agent_pending_approval"` and the message "Built-in agent setup is already pending board approval." Wait for the board decision, then configure the agent.
+- **Sending adapter details while the built-in is still in `pending_approval`** returns `409 Conflict` with `code: "built_in_agent_pending_approval"` and the message "Built-in agent setup is already pending approval." Wait for the board decision, then configure the agent.
 
 What counts as "finished" depends on the adapter type. For the `process` and `command` adapters, Paperclip looks for a `command` or a `script`. For `http`, it looks for a `url`, `endpoint`, or `webhookUrl`. For the `openclaw_gateway` and `hermes_gateway` adapters, it looks for a `baseUrl` or `url`. For everything else — including the local adapters the shipped built-ins default to — it looks for a `model`.
 
@@ -144,7 +144,7 @@ The body is optional — provision with an empty body to accept the registry def
 |---|---|---|
 | `adapterType` | string | Must be one of the built-in's allowed adapter types. Defaults to the first allowed type. |
 | `adapterConfig` | object | Adapter-specific config, such as a `model`, `command`, or `url` depending on the adapter type. |
-| `budgetMonthlyCents` | integer | Monthly budget in cents. Defaults to the registry default (currently `0` for all shipped built-ins). Board-only: an agent caller that includes this field, with any value, gets `403` with `Board access required`. |
+| `budgetMonthlyCents` | integer | Monthly budget in cents. Defaults to the registry default (currently `0` for all shipped built-ins). Board-only: an agent caller that includes this field, with any value, gets `403` with `User access required`. |
 
 Returns `200 OK` when the built-in is provisioned directly, or `202 Accepted` when the company requires board approval and the request created a pending approval instead.
 

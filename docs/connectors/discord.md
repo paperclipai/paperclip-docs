@@ -12,7 +12,7 @@ One connection serves one Discord server and one agent.
 
 ## Before you connect
 
-- **Chat connectors** must be switched on for the instance. It is an experimental setting, off by default, and an instance administrator enables it under experimental settings. Without it, chat setup is hidden entirely.
+- **Chat connectors** must be switched on for the instance. It is an experimental setting that an instance administrator turns on under experimental settings. It's on by default on Paperclip Cloud and off by default on self-hosted instances. Without it, chat setup is hidden.
 - **Manage Server** permission on the Discord server where the bot will live, so you can install it.
 - A dedicated Discord application. Use a new one for this connector rather than reusing a bot that already does something else.
 - The agent that will answer.

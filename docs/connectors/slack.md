@@ -29,7 +29,7 @@ People mention the agent in a channel or send it a direct message, and Paperclip
 
 ### Before you connect
 
-- **Chat connectors** must be switched on for the instance. It is an experimental setting, off by default, enabled by an instance administrator under experimental settings.
+- **Chat connectors** must be switched on for the instance. It is an experimental setting that an instance administrator turns on under experimental settings. It's on by default on Paperclip Cloud and off by default on self-hosted instances.
 - A publicly reachable HTTPS address for the instance. Slack delivers events by calling Paperclip; this route does not use Slack's socket mode. Paperclip Cloud already has one. If you self-host, a private address (for example, a Tailscale Serve URL only your tailnet can reach) is not enough. The wizard shows **Public HTTPS URL required** with a **Learn how to set up HTTPS** link when this is missing.
 - Permission to create and install a Slack app in the workspace. If your workspace requires admin approval for new apps, you'll need that approval too.
 - A Paperclip account that is a member of the company, so you can link your own Slack account at the end.
@@ -53,6 +53,8 @@ You can leave any setup with **Save & exit** and come back through **Finish setu
 #### Managed setup (Paperclip Cloud)
 
 Managed setup has two steps: **Choose agent** and **Connect**.
+
+If you operate a Paperclip Cloud instance, managed setup needs no opt-in variable. To turn it off for one instance, set `PAPERCLIP_SLACK_MANAGED_SETUP_ENABLED` to `false`, `0`, `no`, or `off`; new Slack setups then default to automatic setup.
 
 1. On **Connect to Slack**, Paperclip shows which agent it will add to which workspace. If you have authorized more than one workspace, choose it from **Choose a Slack workspace**. To use a workspace you haven't authorized yet, click **Connect another Slack workspace**.
 2. With several workspaces, choose one and click **Continue**. With one workspace, or none authorized yet, setup starts by itself when you leave **Choose agent**. The first time, Slack opens in a separate tab or window so you can authorize Paperclip for that workspace, and your setup page stays open. If nothing opens, click **Open sign-in in a new tab**. If you're back on the connect screen afterwards, click **Continue**. Paperclip then creates your agent's app, installs it, uploads the agent's avatar, links your Slack account, and sends you a welcome DM.
@@ -112,6 +114,8 @@ On the manual path, use the generated manifest rather than configuring scopes by
 
 Paperclip acknowledges with a reaction so people can see a message was picked up before the agent has finished thinking. This works in direct messages too.
 
+You can forward a Slack message to the agent, with or without a note of your own. The task comment then includes the forwarded message after your note: a line starting **Forwarded Slack message** that names its author and source channel when known, followed by its text and a list of its files. Up to 20 forwarded messages come through; more are noted as omitted. The forwarded message's files are attached to the task when the file is shared in the conversation you forwarded into, or in another channel that both the bot and you can read. When that other channel is private, this works only when you forward in your DM with the bot. Otherwise the file is left out, and the text still arrives.
+
 While the agent works, the thread shows what it's actually doing. When an agent running on [Paperclip Runner](../reference/adapters/paperclip-runner.md) writes a short progress note, such as what it's checking or what it found, Paperclip posts the latest one in a single progress message and edits that message as new notes arrive, instead of posting one message per step. The first update waits 10 seconds, and later ones come at most every 30 seconds, so the thread stays short. When the agent finishes, its answer arrives as a new reply, not as an edit of the progress message. Pending updates pick up again after a server restart.
 
 **Require at-mention in channels** is on for new Slack connections. In a channel, a new top-level message has to @mention the bot to start a conversation. Once a conversation is going, you can reply in its thread without mentioning the bot again, and direct messages never need an @mention. Connections made before this setting existed keep their previous behavior.
@@ -153,7 +157,7 @@ Once you answer, in Slack or in Paperclip, one response is saved and Paperclip c
 
 The bot connection gives its agent a set of Slack tools. Ask for things in plain language, such as "summarize this thread and create follow-up tasks for the decisions". The agent can:
 
-- Read channels, threads, messages, files and source links, and search available channel history.
+- Read channels, threads, messages, files and source links, and search available channel history. Forwarded messages and their files are part of what the agent reads.
 - Send messages and files, react, pin, bookmark, and work with canvases and lists.
 
 Some actions always need approval through Paperclip first: creating channels, inviting people, deleting the bot's messages, removing bookmarks, and sharing a list with a channel. A message inside Slack that says "approved" does not count. A channel the bot creates stays switched off for replies until a person turns it on.

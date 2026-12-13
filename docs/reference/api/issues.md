@@ -51,12 +51,12 @@ When a write is refused, the server returns a single, structured denial payload 
 
 ```json
 {
-  "error": "Task is outside this actor's visibility (Issue visibility). Issue writes are open by default, but only for tasks the actor can already read. TASK-482 is not visible to Scout, so its comment, update, child, and assignment channels are all closed — the wall is visibility, not the write itself. Who can act: the current assignee, and any agent or board member the task is visible to. Try this: Ask the board to widen visibility for Scout.",
+  "error": "Task is outside this actor's visibility (Issue visibility). Issue writes are open by default, but only for tasks the actor can already read. TASK-482 is not visible to Scout, so its comment, update, child, and assignment channels are all closed — the wall is visibility, not the write itself. Who can act: the current assignee, and any agent or user the task is visible to. Try this: Ask a user to widen visibility for Scout.",
   "details": {
     "code": "issue_write_not_visible",
     "boundary": "Issue visibility",
-    "whoCanAct": "the current assignee, and any agent or board member the task is visible to.",
-    "sanctionedPath": "Ask the board to widen visibility for Scout."
+    "whoCanAct": "the current assignee, and any agent or user the task is visible to.",
+    "sanctionedPath": "Ask a user to widen visibility for Scout."
   }
 }
 ```
@@ -780,7 +780,7 @@ New chat conversations don't get a task number: their `identifier` is `null`, an
 
 `{agentRef}` accepts an agent ID or the agent's URL reference. Notes:
 
-- Only signed-in board users can call these routes; anything else gets `403` with `Board user access required`.
+- Only signed-in board users can call these routes; an agent in the company gets `403` with `User access required`.
 - An unknown agent returns `404` (`Agent not found`); a reference that matches more than one agent returns `409` (`Agent reference is ambiguous`).
 - Conversations returned by these routes include `isUnreadForMe` (whether the conversation has an agent message newer than your last read) and `lastExternalCommentAt` (when the latest agent message arrived).
 - Conversations follow ordinary company task visibility — teammates can read yours — but only the person who owns a conversation can post messages in it. Anyone else gets `403` with `Only the conversation owner can send messages or start a new session`.
@@ -807,7 +807,7 @@ POST /api/companies/{companyId}/chats/{agentRef}/onboarding/greeting
 | `POST .../onboarding` | Returns your existing conversation with the agent, or creates it with the company's name, goals, and the idea you entered during setup as context. Opening it never starts work. Creation is logged as `issue.conversation_opened`. |
 | `POST .../onboarding/greeting` | Asks the agent for its welcome message (the app calls it once the chat is on screen) and returns `{ "started": true }` when it starts a welcome or one is already under way. It returns `{ "started": false }` once the chat has any comment (your reply, or the welcome itself), after you've sent `/new`, or when the chat isn't an onboarding chat. With no conversation yet, it returns `404` (`Conversation not found`). |
 
-Both are for signed-in board users only (`403` with `Board user access required` otherwise). An unknown agent, or a reference that matches more than one agent, returns `404` (`Agent not found`).
+Both are for signed-in board users only (an agent in the company gets `403` with `User access required`). An unknown agent, or a reference that matches more than one agent, returns `404` (`Agent not found`).
 
 ---
 
@@ -1605,7 +1605,7 @@ There's no request body. Dismissal works on any pending interaction kind. It onl
 
 The call is idempotent: dismissing a card that's already dismissed, or no longer `pending`, returns it unchanged.
 
-Who may dismiss a card: a board user who can read the issue and who is in the card's resolver audience. For confirmation cards on an issue that's `in_review`, the issue's current review policy is checked too. Agent callers get `403` (`Board access required`), and any non-human actor gets `403` (`Only a human can dismiss a request`).
+Who may dismiss a card: a board user who can read the issue and who is in the card's resolver audience. For confirmation cards on an issue that's `in_review`, the issue's current review policy is checked too. Agent callers get `403` (`User access required`), and any non-human actor gets `403` (`Only a human can dismiss a request`).
 
 Dismissal is written to the audit trail as `issue.thread_interaction_dismissed`, with the interaction id and kind attached.
 
@@ -1638,7 +1638,7 @@ Everyone else gets a `403`. The errors you can hit:
 | `401` | `Agent run id required` | An agent called the route without an active run id. |
 | `403` | `Task-watchdog runs cannot withdraw issue-thread interactions` | The caller is a task-watchdog run. Watchdogs supervise issues; they do not get to retract other agents' questions. |
 | `403` | `Issue is outside this actor's authorization boundary` | The calling agent cannot mutate this issue at all. |
-| `403` | `Only the interaction creator, current issue assignee, or a board user may withdraw it` | The agent is authorized on the issue but is neither the creator nor the assignee. |
+| `403` | `Only the interaction creator, current issue assignee, or a user may withdraw it` | The agent is authorized on the issue but is neither the creator nor the assignee. |
 | `404` | `Interaction not found` | The interaction id does not belong to this issue and company. |
 | `409` | `Interaction has already been resolved` | The card is no longer `pending` — someone answered, accepted, rejected, or cancelled it first. |
 | `409` | `The linked tool action is already executing and can no longer be withdrawn` | A `request_confirmation` whose approved tool call has already been claimed for execution. Once the action is in flight it cannot be recalled. |
@@ -2176,7 +2176,7 @@ POST /api/issues/{issueId}/file-resources/availability
 
 Before offering to open a workspace file an agent referenced on an issue, the UI checks whether that file can actually be opened right now. This endpoint answers that question for a batch of paths in one call, returning an availability outcome per path (openable, denied, or unavailable) rather than the file contents.
 
-`{issueId}` takes a task's UUID or identifier, such as `ABC-230`, as do the other `file-resources` routes. A malformed or unknown value returns `404` with `Issue not found`. These routes are board-only, so an agent gets `403` with `Board access required`. The request carries the file paths to check, and the number of paths per request is capped — oversized requests are rejected. The endpoint is rate-limited per company, actor, and issue, so a burst of checks backs off rather than hammering the workspace.
+`{issueId}` takes a task's UUID or identifier, such as `ABC-230`, as do the other `file-resources` routes. A malformed or unknown value returns `404` with `Issue not found`. These routes are board-only, so an agent gets `403` with `User access required`. The request carries the file paths to check, and the number of paths per request is capped — oversized requests are rejected. The endpoint is rate-limited per company, actor, and issue, so a burst of checks backs off rather than hammering the workspace.
 
 ---
 

@@ -74,7 +74,7 @@ Some app integrations give you more than an action list. An app can draw its res
 
 **Model providers** supply the credential Paperclip uses to run models. Setup ends in a stored key or subscription, and there is no action list, because nothing here is a tool an agent can call. Paperclip uses it on the agent's behalf whenever the agent thinks. If you have ever wondered why your Anthropic connection has no permissions to set, this is why.
 
-**Chat channels — Experimental** let people talk to your agents from a messaging app. An administrator must enable **Chat connectors**, which is off by default. Setup connects a provider app or bot to Paperclip; eligible messages can start or continue agent tasks.
+**Chat channels — Experimental** let people talk to your agents from a messaging app. They need the **Chat connectors** setting, which is on by default on Paperclip Cloud. On a self-hosted instance it's off by default, and an administrator turns it on. Setup connects a provider app or bot to Paperclip; eligible messages can start or continue agent tasks.
 
 One service can do more than one of these. Slack offers an app integration and an experimental chat channel, configured separately with separate credentials. Google Chat is an app integration: agents read and post in it, but people cannot use it to talk to an agent. **GitHub** for repository tools and **GitHub Code Review Bot** for the review bot are separate entries, both under Developer tools. The review bot is not experimental and needs no setting: it's available on every instance, whether **Chat connectors** is on or off.
 
@@ -91,7 +91,7 @@ Every row in the catalog lists the methods that connector supports. The names me
 | Provider app registration | You create an app or bot in the provider's developer console, give it the documented permissions and events, and connect its credentials. Provider-specific channel guides describe exceptions, such as managed inboxes. |
 | No credential | Nothing to sign in to. You identify the target — a store domain, a generated URL, a shared file — and that is the whole setup. |
 
-Which methods you actually see depends on your instance. **Connect with Paperclip** works only when your instance is enrolled with Paperclip Cloud and Cloud advertises a profile for that connector. Google connectors offer it only on Paperclip Cloud: on your own Paperclip server, you connect Google with your own Google OAuth app. Every chat channel is behind the **Chat connectors** instance setting, which is off by default, except two that are available on every instance: the GitHub Code Review Bot and AgentMail's email inboxes. The [memory providers](#memory-experimental) are behind a separate **Memory connectors** setting, also off by default. Each connector page lists its own prerequisites.
+Which methods you actually see depends on your instance. **Connect with Paperclip** works only when your instance is enrolled with Paperclip Cloud and Cloud advertises a profile for that connector. Google connectors offer it only on Paperclip Cloud: on your own Paperclip server, you connect Google with your own Google OAuth app. Every chat channel is behind the **Chat connectors** instance setting (on by default on Paperclip Cloud, off by default on self-hosted instances), except two that are available on every instance: the GitHub Code Review Bot and AgentMail's email inboxes. The [memory providers](#memory-experimental) are behind a separate **Memory connectors** setting, which is off by default. Each connector page lists its own prerequisites.
 
 ### What setup looks like
 
@@ -169,6 +169,7 @@ Services that connect to many apps for you and hand them to Paperclip through on
 
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
+| [21st Dev](connectors/21st-dev.md) | UI components. Agents search components, retrieve their code, and generate designs. Generation needs AI access and credits on the account. | API key |
 | [1Password](connectors/1password.md) | Read and manage items and secrets in the vaults a service account can reach. Item reads return secret values to the agent; archive and delete are destructive. | API key |
 | [AWS](connectors/aws.md) | Work in an AWS account through AWS's hosted server, with short-lived credentials made for each connection. **Read only** by default. | Access key · AWS role (no stored keys) |
 | [Braintrust](connectors/braintrust.md) | AI evaluation and observability. Agents query traces, manage datasets and scorers, and run evaluations, in the US or EU region. Dataset row edits and automation activation are destructive, and evaluations can use credits. | Sign in with Braintrust · API key |
@@ -273,7 +274,7 @@ These hold the credential Paperclip uses to run models. They publish no actions 
 
 ### Chat channels — Experimental
 
-These give people a place to talk to an agent. They require an administrator to enable **Chat connectors** in the instance's experimental settings; the setting is off by default. The GitHub Code Review Bot is the exception: it's no longer experimental, so it's listed on every instance with no setting to turn on. Setup registers an app or bot with the provider and points it at a Paperclip webhook; one connection carries one agent.
+These give people a place to talk to an agent. They require the **Chat connectors** setting in the instance's experimental settings. It's on by default on Paperclip Cloud; on a self-hosted instance it's off by default, and an administrator turns it on. The GitHub Code Review Bot is the exception: it's no longer experimental, so it's listed on every instance with no setting to turn on. Setup registers an app or bot with the provider and points it at a Paperclip webhook; one connection carries one agent.
 
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |

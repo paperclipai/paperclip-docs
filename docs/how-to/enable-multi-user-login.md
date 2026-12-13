@@ -63,7 +63,7 @@ When the instance restarts in authenticated mode, the loopback "local board" pla
 http://localhost:3000/board-claim/<token>?code=<code>
 ```
 
-Open that URL in your browser. Sign in or create your account if prompted (the page bounces you back afterward), then click **Claim ownership** on the **Claim Board ownership** panel. In one transaction Paperclip promotes you to instance admin, retires the placeholder, and makes you an `owner` on every existing company. The page confirms with **Board ownership claimed** and a link into the board.
+Open that URL in your browser. Sign in or create your account if prompted (the page bounces you back afterward), then click **Claim ownership** on the **Claim Instance ownership** panel. In one transaction Paperclip promotes you to instance admin, retires the placeholder, and makes you an `owner` on every existing company where you aren't already an active member. The page confirms with **Instance ownership claimed** and an **Open Paperclip** link.
 
 > **Warning:** Treat the claim URL as sensitive — it's a one-time ownership transfer, not something to share. If it expires before you use it, restart the server to mint a fresh one.
 

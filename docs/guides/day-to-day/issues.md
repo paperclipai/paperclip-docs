@@ -797,7 +797,7 @@ Sometimes Paperclip can't verify where the saved files came from, for example wh
 
 Often you won't need to. When file recovery has run out of attempts because the files' source can never be verified or read, for example because the sandbox that held them no longer exists, the only way forward is a fresh workspace. If the run stopped for a reason on Paperclip's side, rather than something only you can sort out (such as a pause, a budget stop, or a missing credential), Paperclip doesn't wait for your **Retry**: it continues the task in a fresh workspace on its own. This covers runs that stopped in the last 24 hours.
 
-You need board access to this task to request recovery. Company members with the viewer role can't, and they see *A board member with task access can request file recovery.* You can do the same thing from the failed run's page: click **Inspect recovery** and the recovery controls appear with the run's recorded failure.
+You need board access to this task to request recovery. Company members with the viewer role can't, and they see *A user with task access can request file recovery.* You can do the same thing from the failed run's page: click **Inspect recovery** and the recovery controls appear with the run's recorded failure.
 
 ### When a subtask or blocker needs the board
 
@@ -805,7 +805,7 @@ A parent task normally hears about its subtasks only when they finish, and a dep
 
 Each waiting task that's assigned to an agent and is `todo`, `in_progress`, `in_review`, or `blocked` wakes its agent once for that stop. An agent that's paused or doesn't take on-demand wakes is tried again later. If the agent can't read the stopped task, it only learns that a task it can't read is stalled and that the board needs to act. A new stop later on, such as after another failed Retry, wakes it again.
 
-On the waiting task's page, a notice reads **A dependency needs the board** (or **2 dependencies need the board**, and so on). Each row says whether it's a **Child** or a **Blocker**, links to the task, and shows the next step recovery recorded. When that task can be retried, the row has its own **Retry**, so you can restart it without opening it. Tasks you can't read aren't listed, and a row disappears once the stopped task moves on.
+On the waiting task's page, a notice reads **A dependency needs user input** (or **2 dependencies need user input**, and so on). Each row says whether it's a **Child** or a **Blocker**, links to the task, and shows the next step recovery recorded. When that task can be retried, the row has its own **Retry**, so you can restart it without opening it. Tasks you can't read aren't listed, and a row disappears once the stopped task moves on.
 
 ### Resolution outcomes
 

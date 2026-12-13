@@ -23,7 +23,7 @@ Every command here accepts the [common client options](./common-options.md) (`--
 | `token agent revoke` | Revoke one of an agent's API keys by ID. |
 | `token board create` | Mint a named API key for your board-operator identity. |
 | `token board list` | List the board API keys for the current board user. |
-| `token board revoke` | Revoke a board API key by ID. |
+| `token board revoke` | Revoke a user API key by ID. |
 
 ---
 

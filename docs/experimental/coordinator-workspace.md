@@ -30,7 +30,7 @@ A few things to know about it:
 
 - **It's off by default.** Nobody gets Classic until they turn it on.
 - **It's yours alone.** The setting is stored for your account and follows you across every company on this instance. As the card puts it, *"Your work and your teammates’ settings stay the same."* You don't need to be an instance admin to change it.
-- **Local instances share one identity.** On a local, single-user instance the card notes *"This local instance uses the shared Local Board identity."* — everyone using that local board shares the one preference.
+- **Local instances share one identity.** On a local, single-user instance the card notes *"This local instance uses the shared Local user identity."* — everyone using that local board shares the one preference.
 - **Coming back is the same switch.** The card says *"Off by default. Turn it off to return to Coordinator."* Your sidebar, Tasks page, and decision queue change back, and nothing you created in either workspace is lost.
 
 Chat is still there in Classic; see [Opening a chat](agent-chat.md#opening-a-chat) for where it sits.

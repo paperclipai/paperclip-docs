@@ -25,12 +25,14 @@ paperclipai connect
 Under the hood it walks through these steps:
 
 1. **Confirm the API base.** It pre-fills the API base it would otherwise resolve (see [Common Options](./common-options.md) for that resolution order) and lets you accept or change it. The placeholder is `http://localhost:3100`.
-2. **Health-check the server.** It calls `GET /api/health` against the base you chose and stops early if the instance is not reachable — so you find connection problems now, not three commands later.
+2. **Health-check the server.** It calls `GET /api/health` against the base you chose and stops early if the server can't be reached or answers with an error, so you find connection problems now, not three commands later. A `401` is the exception: the wizard prints `Authentication required; proceeding to browser login ...`, goes on to the login, and repeats the health check with the credential it gets there.
 3. **Log you in as a board operator.** It runs the interactive board login to obtain a board credential, which it uses to discover the companies you can see.
-4. **Pick a persona.** You choose whether this profile connects as a **board operator** or as an **agent in a company**.
+4. **Pick a persona.** At the **Connect as** prompt, you choose **User** or **Agent in a company**.
 5. **Name the profile.** It suggests the current profile name (or `default`) and lets you keep or rename it.
 6. **Choose company (and agent).** A board profile can optionally pin a default company; an agent profile must pick a company and then an agent within it.
 7. **Mint a token, save the profile, print exports.** It creates the right kind of token, writes a persona-aware profile into your context file, makes that profile current, and prints the shell exports you can paste to use the new credential immediately.
+
+> **Note:** If the server turns down the browser login with `tenant_session_required` or `tenant_session_invalid`, the error says the server `rejected anonymous CLI login`. Open the API base in your browser and run `connect` again, or skip the browser login and pass `--api-key` to your CLI commands instead.
 
 ---
 

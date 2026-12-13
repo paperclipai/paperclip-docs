@@ -14,7 +14,7 @@ One connection serves one bot and one agent.
 
 ## Before you connect
 
-- **Chat connectors** must be switched on for the instance. It is an experimental setting, off by default, enabled by an instance administrator under experimental settings.
+- **Chat connectors** must be switched on for the instance. It is an experimental setting that an instance administrator turns on under experimental settings. It's on by default on Paperclip Cloud and off by default on self-hosted instances.
 - A publicly reachable HTTPS URL for the instance, configured by an administrator as `PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL`, on one of Telegram's permitted ports.
 - A Telegram account, to talk to BotFather.
 - The agent that will answer.

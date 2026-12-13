@@ -121,7 +121,7 @@ Auto-provisioning is deliberately careful about decisions you've already made:
 
 - **Already installed?** Skipped. Any state other than uninstalled counts — including `disabled`. Turning a provisioned provider off and restarting the server does not quietly turn it back on.
 - **Uninstalled it on purpose?** On a self-hosted instance that sticks: restarts won't bring it back, so uninstalling is a real decision rather than a temporary one. On a cloud-managed instance the fleet owns provisioning, so an uninstalled bundled plugin comes back on the next boot — disable it instead if you want it out of the way for good.
-- **Nothing is ever auto-uninstalled.** Dropping a key from an instance's provisioning list stops future installs; it never removes a plugin that's already there. Removal is always something a person does from the Plugin Manager.
+- **Dropping a key doesn't uninstall.** Removing a key from an instance's provisioning list stops future installs; it doesn't remove a plugin that's already there. On a self-hosted instance, an instance admin removes it by uninstalling it. On a cloud-managed instance, the fleet can name the plugin to remove instead: see [Removing a bundled plugin from a managed instance](#removing-a-bundled-plugin-from-a-managed-instance).
 
 ### If you self-host
 
@@ -143,6 +143,25 @@ Paperclip checks the catalog before it runs any plugin code. The folder's conten
 Upgrading the image upgrades these plugins in place, but with one safeguard: if the new version asks for capabilities the installed one didn't have, the plugin lands in `upgrade_pending` and stays offline until an operator approves it on the plugin's detail page — exactly like any other upgrade. Disabled plugins stay disabled, and a plugin someone deliberately uninstalled stays uninstalled on a self-hosted instance.
 
 On a managed instance, the fleet's document can also give any plugin on its auto-install list, whether it's one of these or a built-in key from the table above, named process variables and let it serve specific companies without saved configuration. See [Plugin variables and company access](../reference/deploy/environment-variables.md#plugin-variables-and-company-access) for the keys and the variable names the server refuses. It can provision an environment served by an auto-installed plugin too, and make it the instance default when no default is set yet. See [Plugin environments](../reference/deploy/environment-variables.md#plugin-environments).
+
+### Removing a bundled plugin from a managed instance
+
+To take a bundled plugin off a managed instance, list its catalog key under `plugins.uninstall` in the managed configuration document:
+
+```json
+"plugins": { "autoInstall": ["kubernetes"], "uninstall": ["daytona"] }
+```
+
+The keys are the same catalog keys `plugins.autoInstall` uses, from the table above or the image's distribution catalog. A key can't be in both lists. A key listed twice, an entry that isn't a non-empty string without surrounding whitespace, or a `plugins.uninstall` that isn't an array makes the instance refuse to start. A key that isn't in either catalog is logged and skipped.
+
+On each boot, before bundled plugins are provisioned, Paperclip uninstalls each listed plugin that is installed. Its data is not deleted, so moving the key back to `plugins.autoInstall` installs it again on the next boot.
+
+After plugins load, Paperclip archives the active environments an uninstalled plugin served: plugin environments that use it, and sandbox environments for its sandbox providers unless another installed plugin still provides them. Agents then move off those environments:
+
+- An agent whose own default environment was archived goes back to following the instance default.
+- If the instance default was archived, agents that follow it move to the plugin environment the document marks `instanceDefault`, and the instance default switches to that environment once all of them have moved. If the instance default was archived and there's no such environment, no agent is moved.
+
+Each move appears in the activity log as `agent.environment_moved`.
 
 ---
 

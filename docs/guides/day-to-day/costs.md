@@ -358,7 +358,7 @@ All budgets are displayed in dollars in the Paperclip UI.
 At the top of the Budgets tab is a **Budget control plane** card with four headline metrics:
 
 - **Active incidents** — open soft or hard threshold crossings.
-- **Pending approvals** — budget override approvals awaiting board action.
+- **Pending approvals** — budget overrides awaiting review.
 - **Paused agents** — count of agents currently blocked from running because of a budget breach.
 - **Paused projects** — count of projects currently blocked from execution because of a budget breach.
 

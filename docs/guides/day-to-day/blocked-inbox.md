@@ -155,7 +155,7 @@ Both controls persist while you're on the tab.
 
 The chip is a triage hint, not a verdict. Here's how to clear each variant:
 
-- **Needs decision.** Open the issue. If it's a *Pending board decision* or *Pending user decision*, post the decision in the chat or via the linked approval. If it's *Pick disposition*, choose how the successful run should be handled.
+- **Needs decision.** Open the issue and make the decision it is waiting on.
 - **Blocked chain stalled.** Follow the `blocked by` links from the Issue Properties sidebar to the leaf issue. Unblock or cancel that one — the chain will clear on the next heartbeat.
 - **Needs attention.** Read the row: an *Unassigned blocker* needs an agent or human owner; a *Parked blocker* needs its status moved out of backlog; a *Cancelled blocker* needs to be replaced or the dependency removed; a *Review without action path* or *Invalid review participant* needs the Reviewers / Approvers fixed on the parent issue.
 - **Recovery required.** A *Recovery in progress* row points at an open recovery issue. Resolve that one and the parent will become runnable again.
