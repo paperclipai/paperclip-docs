@@ -124,7 +124,7 @@ Related deployment variables:
 |---|---|
 | `PAPERCLIP_DEPLOYMENT_EXPOSURE` | Exposure policy override, typically `private` or `public` in authenticated mode. |
 | `PAPERCLIP_AUTH_BASE_URL_MODE` | Base URL handling mode, such as `auto` or `explicit`. |
-| `PAPERCLIP_ALLOWED_HOSTNAMES` | Comma-separated allowlist for authenticated/private host validation. |
+| `PAPERCLIP_ALLOWED_HOSTNAMES` | Comma-separated hostnames the server accepts when exposure is `private`, which every `local_trusted` instance is. With `public` exposure the hostname check is off. |
 | `TRUST_PROXY` | How much to trust the `X-Forwarded-For` header when the server sits behind a reverse proxy or load balancer. Defaults to unset (trust nothing). See below. |
 
 > **Tip:** If `paperclipai doctor` is failing on hostnames, redirects, or auth origins, inspect this group first.
@@ -339,6 +339,22 @@ Each entry must be a lowercase company UUID. A few limits are worth knowing:
 
 Self-hosted instances have no managed document, so neither setting applies there.
 
+### Uninstalling a plugin from the fleet
+
+To take a plugin off your instances, list its catalog key in the optional `plugins.uninstall` array:
+
+```json
+"plugins": {
+  "autoInstall": ["daytona"],
+  "uninstall": ["example-extension"]
+}
+```
+
+- **Check the release first.** Only a build whose `server/src/services/managed-config-capabilities.json` lists the `pluginUninstall` capability accepts the key. An older build refuses to start, because `plugins` rejects unknown keys.
+- **Keys follow `autoInstall`.** Use the same catalog keys. The server refuses to start if a key is in both lists, or if an entry is blank, has surrounding whitespace, or repeats. A key the catalog doesn't know is logged and skipped.
+- **It runs at startup.** Each listed plugin that's installed is uninstalled before the auto-install pass, and its connector connections are archived. Its data isn't removed. A plugin that isn't installed is skipped.
+- **Its environments are archived.** Active environments that only the uninstalled plugin served are archived. Agents set to one of them go back to following the instance default. If the instance default was archived too, agents following it, and the default itself, move to the plugin environment marked `instanceDefault`; when there isn't one, no agent is moved.
+
 ### When the provider isn't ready
 
 Provisioning waits for the bundled-plugin startup pass to finish, then checks that the entry's provider plugin is installed, `ready`, **and** running a live worker. A plugin whose record says `ready` but whose activation failed has no worker and can't serve a lease, so that check matters.
@@ -385,6 +401,7 @@ These values are covered in more detail in [Secrets](./secrets.md).
 | `PAPERCLIP_STORAGE_S3_PREFIX` | Optional object key prefix. |
 | `PAPERCLIP_STORAGE_S3_FORCE_PATH_STYLE` | Enable path-style S3 requests when the provider needs them. |
 | `PAPERCLIP_DURABLE_AGENT_FILES` | Set to `true` to keep agents' personal files in S3, with the current version recorded in Postgres. Needs `s3` storage and a one-time import of existing files. Removing it later doesn't move files back to disk. See [Storage → Opt-in: keep agent files in S3](storage.md#opt-in-keep-agent-files-in-s3). |
+| `PAPERCLIP_COMPUTER_UPLOAD_MAX_BYTES` | Maximum size, in bytes, of one file you send to an agent's Paperclip Computer. Defaults to `10737418240` (10 GiB), which also applies when the value isn't a positive whole number. A larger file is refused with `413` and code `file_too_large`. See [Computer Transfers](../api/computer-transfers.md#create-an-upload-session). |
 | `PAPERCLIP_IMPORT_ZIP_MAX_BYTES` | Maximum size, in bytes, of a company-import `.zip` upload. Defaults to `1073741824` (1 GB). Set it higher to accept larger packages, or lower to tighten the cap. Values are clamped to the range 1 byte – 64 GiB; anything non-numeric, fractional-to-zero, or out of range falls back to the 1 GB default. |
 
 ---

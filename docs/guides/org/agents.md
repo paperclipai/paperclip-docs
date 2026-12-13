@@ -290,7 +290,7 @@ Choosing a primary also makes sure you're a member of that agent, the same as jo
 
 ### Banners at the top of the page
 
-When the agent is in `pending_approval` status, a banner at the top of the page says **This agent is pending board approval and cannot be invoked yet.**, with an **Approve agent** button beside it.
+When the agent is in `pending_approval` status, a banner at the top of the page says **This agent is awaiting approval. It can run once approved.**, with an **Approve agent** button beside it.
 
 Two amber banners can also appear near the top of the page, and they mean different things:
 
@@ -641,7 +641,7 @@ Every time someone saves a change to this agent's configuration — a rename, a 
 Open the actions menu (`⋯`) in the header and choose **Agent history**. A dialog lists every saved change, newest first, in four columns:
 
 - **Configuration** — a plain-language summary of what changed, such as *Changed name and title* or *Restored an earlier version*, with the exact setting names underneath.
-- **Team member** — who made the change: a person, an agent, or **Board**.
+- **Team member** — who made the change: a person, an agent, or **Local user**.
 - **Date configured** — when the change was saved.
 - **Restore** — puts the agent back to that version.
 
@@ -857,7 +857,7 @@ While an agent is going through setup, or is mid-pause or mid-resume, its status
 
 The status badge on every row and on the agent header reflects one of these values directly. `active`, `running`, and `idle` all mean "this agent is healthy and doing (or ready to do) work"; `paused` and `error` are the ones to watch for when you triage.
 
-**One thing to know about `paused`:** you can still assign work to a paused agent — staging a task for an agent you plan to resume later is a legitimate workflow, and the pause state is right there on screen so you know what you're doing. Other **agents** can't. When an agent tries to assign a task to a paused agent, Paperclip refuses it with `Cannot assign work to a paused agent. Assign an invokable agent, leave the issue unassigned, or escalate to a board operator instead.` Without that refusal, agent escalations to a paused manager would be accepted and then never run. See [Delegation → Guardrails on agent-to-agent delegation](./delegation.md#guardrails-on-agent-to-agent-delegation).
+**One thing to know about `paused`:** you can still assign work to a paused agent yourself, for example to stage a task for an agent you plan to resume later. Other **agents** can't. When an agent tries to assign a task to a paused agent, Paperclip refuses it with `Cannot assign work to a paused agent. Assign an invokable agent, leave the issue unassigned, or escalate to a user instead.` See [Delegation → Guardrails on agent-to-agent delegation](./delegation.md#guardrails-on-agent-to-agent-delegation).
 
 ### When a provider usage limit is reached
 

@@ -235,6 +235,10 @@
               "file": "../docs/connectors/1password.md"
             },
             {
+              "title": "21st Dev",
+              "file": "../docs/connectors/21st-dev.md"
+            },
+            {
               "title": "AgentMail",
               "file": "../docs/connectors/agentmail.md"
             },
@@ -984,6 +988,10 @@
           "file": "../docs/reference/api/folders.md"
         },
         {
+          "title": "Computer Transfers",
+          "file": "../docs/reference/api/computer-transfers.md"
+        },
+        {
           "title": "Company Skill Policy",
           "file": "../docs/reference/api/company-skill-policy.md"
         },
@@ -1214,6 +1222,10 @@
         {
           "title": "Asset",
           "file": "../docs/reference/cli/asset.md"
+        },
+        {
+          "title": "Computer",
+          "file": "../docs/reference/cli/computer.md"
         },
         {
           "title": "Feedback",

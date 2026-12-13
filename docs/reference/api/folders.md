@@ -160,7 +160,7 @@ The folder is keyed by `systemKey: "my:{userId}"`, so it stays yours across rena
 This is the one route on this page that needs a real person behind it. Agent tokens and other non-board actors get `403 Forbidden`:
 
 ```json
-{ "error": "A signed-in board user is required to create a personal skill folder" }
+{ "error": "A signed-in user is required to create a personal skill folder" }
 ```
 
 ---

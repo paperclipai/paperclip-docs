@@ -14,7 +14,7 @@ One connection links one Speko voice persona to one Paperclip agent.
 
 ## Before you connect
 
-- **Chat connectors** must be on for the instance. It is an experimental setting, off by default, under **Instance settings → Experimental**.
+- **Chat connectors** must be on for the instance. It is an experimental setting under **Settings → Experimental**. It's on by default on Paperclip Cloud and off by default on self-hosted instances.
 - A public HTTPS address for Paperclip. Speko calls back into Paperclip during a conversation. A local instance needs a tunnel or reverse proxy you've set up yourself.
 - A Speko account. Speko bills voice usage separately from your agents' costs.
 

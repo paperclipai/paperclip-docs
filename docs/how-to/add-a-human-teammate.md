@@ -51,7 +51,7 @@ Paperclip keeps the secret part of the link out of its own logs. In the server's
 
 ## 4. Your teammate opens the link and joins
 
-When they open the URL they land on a Paperclip join page branded with your company's name and logo. If they don't have an account yet, the page walks them through sign-up first, then returns them to the invite. Once they're signed in and accept, they join **right away** with the invite's role — there's no approval step for human invites. They see **You joined the organization** and an **Open board** button.
+When they open the URL they land on a Paperclip join page branded with your company's name and logo. If they don't have an account yet, the page walks them through sign-up first, then returns them to the invite. Once they're signed in and accept, they join **right away** with the invite's role — there's no approval step for human invites. They see **You joined the organization** and an **Open Paperclip** button.
 
 Paperclip still records a join request behind the scenes, already approved, so the invite's **Join request** column and the audit trail stay complete.
 

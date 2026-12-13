@@ -41,7 +41,7 @@ When no logo is set, Paperclip draws an auto-generated pattern icon whose hue is
 
 The **Hiring** section contains one switch:
 
-- **Require board approval for new hires** — when on, every agent the CEO or a manager tries to hire stays pending until a board member approves it from the approvals queue. When off, hires go through immediately. This ties directly into the flow described in the [Approvals guide](../guides/day-to-day/approvals.md).
+- **Require approval for new hires** — when on, every agent the CEO or a manager tries to hire stays pending until a board member approves it from the approvals queue. When off, hires go through immediately. This ties directly into the flow described in the [Approvals guide](../guides/day-to-day/approvals.md).
 
 The toggle saves immediately; there is no separate save button for this setting.
 

@@ -44,7 +44,7 @@ The `token` is 48 hex characters; the `code` is 24 hex characters. Together they
 
 Open the URL in your browser. If you aren't signed in yet, the page will ask you to sign in or create an account first and bounce you back to the same URL after authentication.
 
-Once you're signed in, the page shows a panel titled **Claim Board ownership** with a short explanation ("This will promote your user to instance admin and migrate company ownership access from local trusted mode.") and a single **Claim ownership** button.
+Once you're signed in, the page shows a panel titled **Claim Instance ownership** with a short explanation ("This will promote your user to instance admin and migrate organization ownership access from local trusted mode.") and a single **Claim ownership** button.
 
 Click it and the server does three things in a single transaction:
 
@@ -52,7 +52,7 @@ Click it and the server does three things in a single transaction:
 2. Deletes the `local-board` placeholder admin.
 3. Walks every company in the database and, for each one, either creates an `active`, `owner`-role membership for you or reactivates your existing membership and sets the role to `owner`.
 
-The button swaps to **Claiming…** during the request. When it returns successfully the page switches to **Board ownership claimed** with a link to open the board. The in-memory challenge is marked claimed and cannot be reused.
+The button swaps to **Claiming…** during the request. When it returns successfully the page switches to **Instance ownership claimed** with an **Open Paperclip** link. The in-memory challenge is marked claimed and cannot be reused.
 
 If the challenge expired, or the URL is malformed, the page shows **Claim challenge unavailable** instead. Restart the server (or wait for the next refresh) to mint a new challenge.
 

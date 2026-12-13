@@ -12,7 +12,7 @@ People message your agent from Apple Messages, and Paperclip starts work. Delive
 
 ## Before you connect
 
-- **Chat connectors** must be switched on for the instance. It is an experimental setting, off by default, enabled by an instance administrator under experimental settings.
+- **Chat connectors** must be switched on for the instance. It is an experimental setting that an instance administrator turns on under experimental settings. It's on by default on Paperclip Cloud and off by default on self-hosted instances.
 - A Photon Cloud account and project, and the project's **project secret**.
 - A decision about which kind of line you need — see below. It determines whether groups work at all.
 - The agent that will answer.

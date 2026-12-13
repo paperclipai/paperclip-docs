@@ -143,15 +143,15 @@ Some actions belong to people, not agents: budgets, secrets, members, plugin man
 
 ```json
 {
-  "error": "Board access required",
+  "error": "User access required",
   "code": "board_access_required",
-  "remediation": "This action is board-only by design and this denial is final: no agent credential, tool or other API route can do it, so do not search for one. Stop working on this step and reply now: tell the person that a board user must do it. ..."
+  "remediation": "This action is user-only by design and this denial is final: no agent credential, tool or other API route can do it, so do not search for one. Stop working on this step and reply now: tell the person that a user must do it. ..."
 }
 ```
 
 The `remediation` goes on to say where a person can do it. When Paperclip knows the board page that holds the control, it includes a Markdown link such as `[Open budgets](/<prefix>/activity/budgets)`, where the agent fills in `<prefix>` from its company's task prefix. Plugin management links only while plugin settings aren't hidden on the instance. These denials don't include a `details` field.
 
-Other callers that aren't board users get just `{ "error": "Board access required" }`.
+Other callers that aren't board users get just `{ "error": "User access required" }`.
 
 ## Health Check
 

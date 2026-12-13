@@ -184,7 +184,7 @@ Every command family has its own page.
 
 **Platform and extension**
 
-- [Workspace](./workspace.md) · [Adapter](./adapter.md) · [Asset](./asset.md) · [Skills](./skills.md) · [Secrets](./secrets.md) · [Cloud](./cloud.md) · [Plugin](./plugin.md) · [Feedback](./feedback.md)
+- [Workspace](./workspace.md) · [Adapter](./adapter.md) · [Asset](./asset.md) · [Computer](./computer.md) · [Skills](./skills.md) · [Secrets](./secrets.md) · [Cloud](./cloud.md) · [Plugin](./plugin.md) · [Feedback](./feedback.md)
 
 ---
 
