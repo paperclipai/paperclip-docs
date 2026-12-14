@@ -91,7 +91,7 @@ Every row in the catalog lists the methods that connector supports. The names me
 | Provider app registration | You create an app or bot in the provider's developer console, give it the documented permissions and events, and connect its credentials. Provider-specific channel guides describe exceptions, such as managed inboxes. |
 | No credential | Nothing to sign in to. You identify the target — a store domain, a generated URL, a shared file — and that is the whole setup. |
 
-Which methods you actually see depends on your instance. **Connect with Paperclip** works only when your instance is enrolled with Paperclip Cloud and Cloud advertises a profile for that connector. Google connectors offer it only on Paperclip Cloud: on your own Paperclip server, you connect Google with your own Google OAuth app. Every chat channel is behind the **Chat connectors** instance setting (on by default on Paperclip Cloud, off by default on self-hosted instances), except two that are available on every instance: the GitHub Code Review Bot and AgentMail's email inboxes. The [memory providers](#memory-experimental) are behind a separate **Memory connectors** setting, which is off by default. Each connector page lists its own prerequisites.
+Which methods you actually see depends on your instance. **Connect with Paperclip** works only when your instance is enrolled with Paperclip Cloud and Cloud advertises a profile for that connector. Google connectors offer it only on Paperclip Cloud: on your own Paperclip server, you connect Google with your own Google OAuth app. Every chat channel is behind the **Chat connectors** instance setting (on by default on Paperclip Cloud, off by default on self-hosted instances), except three that are available on every instance: the GitHub Code Review Bot, AgentMail's email inboxes, and Speko voice. The [memory providers](#memory-experimental) are behind a separate **Memory connectors** setting, which is off by default. Each connector page lists its own prerequisites.
 
 ### What setup looks like
 
@@ -274,7 +274,7 @@ These hold the credential Paperclip uses to run models. They publish no actions 
 
 ### Chat channels — Experimental
 
-These give people a place to talk to an agent. They require the **Chat connectors** setting in the instance's experimental settings. It's on by default on Paperclip Cloud; on a self-hosted instance it's off by default, and an administrator turns it on. The GitHub Code Review Bot is the exception: it's no longer experimental, so it's listed on every instance with no setting to turn on. Setup registers an app or bot with the provider and points it at a Paperclip webhook; one connection carries one agent.
+These give people a place to talk to an agent. They require the **Chat connectors** setting in the instance's experimental settings. It's on by default on Paperclip Cloud; on a self-hosted instance it's off by default, and an administrator turns it on. The GitHub Code Review Bot and Speko are the exceptions: they're available on every instance, with no setting to turn on. Setup connects the provider's app, bot, or voice agent to Paperclip; one connection carries one agent.
 
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
@@ -283,7 +283,7 @@ These give people a place to talk to an agent. They require the **Chat connector
 | [iMessage Photon](connectors/imessage-photon.md) | Message the agent from Apple Messages through a Photon Cloud project. Shared Pro lines carry direct messages; a dedicated line also carries groups you enable. | Provider app registration |
 | [Microsoft Teams](connectors/microsoft-teams.md) | Message the agent in a chat, a team channel, or a group chat. Needs a work or school Microsoft 365 organization; personal Teams accounts cannot complete the setup. | Provider app registration |
 | [Slack](connectors/slack.md) | Message the agent directly, or mention it in a channel to start a task from that thread. Set up separately from the Slack agent tool on the same page. | Provider app registration |
-| [Speko](connectors/speko.md) | Talk to an agent by voice from a task, and optionally by phone. | Provider API key |
+| [Speko](connectors/speko.md) | Talk to an agent by voice from a task, and optionally by phone. Available on every instance, without **Chat connectors**. | Provider API key |
 | [Telegram](connectors/telegram.md) | Message the agent through a bot you create with BotFather. | Provider app registration |
 
 ## Can't find your app?

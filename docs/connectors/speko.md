@@ -10,11 +10,8 @@ Sometimes it's quicker to say what you need than to type it. Speko lets you talk
 
 One connection links one Speko voice persona to one Paperclip agent.
 
-> **Warning:** Speko is experimental.
-
 ## Before you connect
 
-- **Chat connectors** must be on for the instance. It is an experimental setting under **Settings → Experimental**. It's on by default on Paperclip Cloud and off by default on self-hosted instances.
 - A public HTTPS address for Paperclip. Speko calls back into Paperclip during a conversation. A local instance needs a tunnel or reverse proxy you've set up yourself.
 - A Speko account. Speko bills voice usage separately from your agents' costs.
 
@@ -79,7 +76,6 @@ The team catalog includes an optional **Speko Company Phone Agent**: a voice rec
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| **Speko** isn't offered under **Plugins** | **Chat connectors** is off | Ask an administrator to enable it |
 | Setup asks for a public HTTPS callback origin | Paperclip has no public address | Configure a public HTTPS URL or tunnel, then try again |
 | "Voice is unavailable. Check the Speko connection in Apps." | The task's voice connection is inactive | Open the connection and reconnect it |
 | No phone numbers are listed | The Speko workspace has no verified numbers | Buy or import a number in Speko, add credits, then **Refresh numbers** |

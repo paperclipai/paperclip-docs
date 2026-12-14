@@ -1278,6 +1278,20 @@ Behavior is similar to wakeup, but the response is simpler:
 
 ---
 
+## List Runs
+
+`GET /api/companies/{companyId}/heartbeat-runs`
+
+Returns the company's runs, newest first. Pass `agentId` to list one agent's runs. The list returns 200 runs by default; `limit` asks for up to 1,000, and `offset` skips that many runs. Add `summary=true` for lighter rows.
+
+The caller needs access to the company and `company_scope:read` on it. A caller with company access but without `company_scope:read` gets `403` with `"Run telemetry is outside this actor's authorization boundary"`.
+
+A run you aren't allowed to read comes back as a reduced row with `redacted: true`.
+
+A run that a routine dispatched includes `triggeredByRoutine: true`, even when its `invocationSource` is `assignment`. Other runs and redacted rows don't include the field.
+
+---
+
 ## Provider Usage Limits
 
 `GET /api/agents/{agentId}/runtime-state`

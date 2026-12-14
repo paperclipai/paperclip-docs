@@ -164,7 +164,7 @@ The value is a single JSON document:
   "v": 1,
   "mode": "cloud",
   "catalogVersion": "2026.720.0",
-  "features": { "enableApps": false, "enableCases": true },
+  "features": { "enableApps": false, "enableChatConnectors": true },
   "plugins": { "autoInstall": ["daytona", "remote-host"] },
   "environments": [
     { "name": "Daytona", "provider": "daytona", "config": { "target": "us" } },
@@ -194,7 +194,7 @@ Only an **absent** variable means self-hosted. Everything else is treated as a h
 - not valid JSON, or not a JSON object
 - carrying an unknown top-level key, or a `v` other than `1`, or a `mode` other than `"cloud"`
 - missing `features` or `plugins.autoInstall`
-- naming a feature key this build doesn't have, or one whose feature-catalog tier isn't `managed`
+- naming a feature key this build doesn't have, or one whose feature-catalog tier isn't `managed` (the retired `enableCases` and `enablePipelines` keys are skipped when their value is a boolean)
 - giving a non-boolean value for a feature, or a blank/duplicate plugin key
 - carrying a malformed `plugins.workerEnv` or `plugins.enabledCompanies` section — see [Plugin variables and company access](#plugin-variables-and-company-access)
 - carrying a malformed `environments` section — more than one sandbox entry, a `driver` other than `"sandbox"` or `"plugin"` (an explicit `null` counts), an unknown key inside an entry, a blank or repeated `name`, a blank `provider`, a `provider` that isn't also listed in `plugins.autoInstall`, a `config` that sets `provider` itself, a `config` or `driverConfig` key that looks like a credential, or a plugin entry that breaks the rules in [Plugin environments](#plugin-environments)
