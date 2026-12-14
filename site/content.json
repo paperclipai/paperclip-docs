@@ -722,6 +722,10 @@
           "file": "../docs/experimental/task-chat.md"
         },
         {
+          "title": "Cases",
+          "file": "../docs/experimental/cases.md"
+        },
+        {
           "title": "Status Cards",
           "file": "../docs/experimental/status-cards.md"
         },
@@ -950,6 +954,10 @@
         {
           "title": "Issues",
           "file": "../docs/reference/api/issues.md"
+        },
+        {
+          "title": "Cases",
+          "file": "../docs/reference/api/cases.md"
         },
         {
           "title": "Attention",
