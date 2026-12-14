@@ -381,7 +381,7 @@ Two other cases also protect a person's message. If a server restart loses the w
 
 **Fix.** Usually nothing. The task shows as working, without a **Retry** button, and Paperclip tries again about once a minute, up to 10 times. After a credential rejection, the server asks its usual credential source for fresh credentials before the next try. A plain *access denied*, or a server that can't load any credentials at all, isn't treated as a temporary outage and fails the run.
 
-Paperclip only promises an automatic retry when one is actually scheduled. If no storage retry gets scheduled, for example because the run is held for recovery under another failure code, or the retry was refused or replaced by a case handoff, nothing retries it, and the message says so instead:
+Paperclip only promises an automatic retry when one is actually scheduled. If no retry gets scheduled, for example because the run is held for recovery under another failure code, or the retry was refused, nothing retries it, and the message says so instead:
 
 - *File storage was unavailable, so this attempt stopped before it could save its work. Paperclip is not retrying it automatically. Retry or send a message to continue.*
 - *File storage rejected Paperclip's storage credentials (they may have expired or been rotated), so this attempt stopped before it could save its work. Paperclip is not retrying it automatically. Retry or send a message to continue.*

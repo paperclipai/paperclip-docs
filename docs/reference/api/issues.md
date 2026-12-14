@@ -125,7 +125,7 @@ Return all issues visible to a company, ordered by priority unless a search quer
 | `projectId` | Filter by project |
 | `executionWorkspaceId` | Filter by execution workspace |
 | `parentId` | Filter by parent issue. Also accepts the alias `parentIssueId` |
-| `labelId` | Filter by label |
+| `labelId` | Filter by a label from the company's [label list](#labels). A tag matches tasks that have its key; a `key=value` label matches tasks whose key has that value |
 | `scope` | Filter by [scope](#structured-fields): one value or a comma-separated list of `board`, `channel`, `agent`, and `chat` |
 | `channel` | Filter by channel, as a channel ID or a path such as `build/auth`. End the path with `/` or `/*` to include the channels under it |
 | `kvLabel` | Filter by [key-value label](#structured-fields): `key`, `key=value`, or `key=a\|b`. Repeat it for up to 16 filters |
@@ -399,7 +399,7 @@ Tasks carry a few fields that scripts and the [headless board](./headless-board.
 |---|---|
 | `scope` | Where the task belongs: `board`, `channel`, `agent`, or `chat`. |
 | `channel` | The channel to file the task in: a channel ID, or a path such as `build/auth` or `#build/auth`. A path that doesn't exist yet creates the channel. An ID must name a channel in the company that isn't archived, or you get `404`. Responses carry `channelId`, and `channelPath` when you can see the channel (otherwise `null`). |
-| `kvLabels` | Up to 64 key-value labels. A key matches `^[a-z0-9][a-z0-9_.-]{0,63}$` and can't start with `paperclip.`. A value is 1 to 256 UTF-8 bytes with no control characters. To change labels with a compare-and-swap check, use [`PATCH /api/issues/{issueId}/kv-labels`](./headless-board.md#key-value-labels). |
+| `kvLabels` | Up to 64 key-value labels. A key matches `^[a-z0-9][a-z0-9_.-]{0,63}$` and can't start with `paperclip.`. A value is up to 256 UTF-8 bytes with no control characters, and an empty value (`""`) makes the label a tag. To change labels with a compare-and-swap check, use [`PATCH /api/issues/{issueId}/kv-labels`](./headless-board.md#key-value-labels). |
 | `schemaBlocks` | Up to 32 structured blocks, each `{ schema, version, data }`, checked against its registered [schema](./headless-board.md#schemas). Fenced ```` ```json schema=<name>@<version> ```` blocks in the description are checked and stored too. |
 | `resultSchemaRef` | The schema the finished work has to report, as `<name>@<version>`, such as `test-report@1`. It must name a registered schema. |
 
@@ -410,6 +410,51 @@ Rules for agents:
 - When an agent marks a task with a `resultSchemaRef` as `done`, a block for that schema whose data passes it must be in the update, the task's own blocks or description, or one of its comments. Otherwise the update fails with `422` and code `result_schema_validation_failed`, and the details carry `requiredResultSchema`, `jsonSchema`, and `errors`.
 
 When you set a channel on an existing task, its scope becomes `channel` unless you send `scope` or it's a `chat` task. A conversation task can't be filed in a channel (`422`, `Conversation issues cannot belong to a channel`). Removing the channel from a `channel`-scope task moves it to `agent` scope when an agent does it and to `board` scope otherwise, unless you send `scope`.
+
+---
+
+## Labels
+
+Labels live in a company-wide list. Each entry is a tag (a key with no value) or one value of a key, such as `stage=verified`, and carries the colour the task page shows for it. Any caller with access to the company can list labels. When a viewer tries to create, change or delete one, the route returns `403` with `Viewer access is read-only`. A label in another company, or one that doesn't exist, returns `404` with `Label not found`.
+
+### List Labels
+
+```
+GET /api/companies/{companyId}/labels
+```
+
+Returns the company's labels, sorted by name.
+
+### Create Label
+
+```
+POST /api/companies/{companyId}/labels
+```
+
+Request body:
+
+- `color` — required. A 6-digit hex colour such as `#4f46e5`, a swatch ID (`coral`, `orange`, `amber`, `yellow`, `lime`, `emerald`, `teal`, `cyan`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `brown`, or `slate`), or `none` for no colour. A swatch ID is saved as its hex value. Anything else fails validation (`400`) with `Color must be a 6-digit hex value or valid swatch id`.
+- `name` — optional, 1 to 128 characters.
+- `labelKey` — optional. Follows the same rules as a [`kvLabels`](#structured-fields) key.
+- `labelValue` — optional, or `null`. Leave it out for a tag.
+
+Send `name` or `labelKey`, or the request fails validation. Without a `labelKey`, the key is made from the name. Without a `name`, the name is the key, or `key=value`. If the company already has a label with the same key and value, that label's name and colour are updated instead of adding a second one. Either way you get `201` with the label. If a different label already has the name, you get `409` with `A label named "<name>" already exists for a different key or value`.
+
+### Update Label
+
+```
+PATCH /api/labels/{labelId}
+```
+
+Request body: `name` (1 to 128 characters), `color` (same values as on create), or both. Send at least one, or the request fails validation. Returns the updated label.
+
+### Delete Label
+
+```
+DELETE /api/labels/{labelId}
+```
+
+Removes the label from the company's list and returns it. Deleting a tag also removes that tag from the company's tasks.
 
 ---
 
@@ -1583,6 +1628,8 @@ POST /api/issues/{issueId}/interactions/{interactionId}/respond
 ```
 
 `accept` and `reject` are used for `request_confirmation`, `request_checkbox_confirmation`, and `suggest_tasks`. To create only some of a `suggest_tasks` card's tasks, send their `clientKey` values in `selectedClientKeys` on `accept`. `respond` answers an `ask_user_questions` card; any other kind gets `422`. For `ask_user_questions`, `answers` takes one entry per question (`questionId`, `optionIds`, and optional `otherText`). A card holds up to 64 questions, and `answers` accepts up to 64 entries, so you can answer every question on the card.
+
+Sending `otherText` for a question that only takes its listed options returns `422` with `Question <questionId> only allows listed options`.
 
 After a terminal action, the interaction is sealed — further responses are rejected.
 

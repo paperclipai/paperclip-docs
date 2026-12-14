@@ -135,7 +135,7 @@ Results come newest first.
 
 ## Key-value labels
 
-Tasks and comments can carry key-value labels. A key matches `^[a-z0-9][a-z0-9_.-]{0,63}$`, and keys starting with `paperclip.` are reserved (`400`, code `reserved_label`). A value is 1 to 256 UTF-8 bytes with no control characters.
+Tasks and comments can carry key-value labels. A key matches `^[a-z0-9][a-z0-9_.-]{0,63}$`, and keys starting with `paperclip.` are reserved (`400`, code `reserved_label`). A value is at most 256 UTF-8 bytes with no control characters. An empty value (`""`) makes the label a tag.
 
 ```http
 PATCH /api/issues/{issueId}/kv-labels
