@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Chat-Style Tasks
 seo_description: Read what an agent said and what it actually did in one stream — thinking, commands, and diffs inline, instead of a comment thread beside a transcript.
 ---
@@ -212,11 +212,11 @@ The five seconds run from the last change to the message, and never start before
 
 **Press Enter to send**, and **Shift+Enter** for a new line. ⌘+Enter (Ctrl+Enter on Windows and Linux) also sends. When an autocomplete menu is open, Enter can pick an item from it rather than sending. If your instance would rather keep plain Enter for new lines, an admin can turn on **Command/Ctrl+Enter to Submit** in **Settings → Experimental**. Enter then adds a new line, and only ⌘+Enter or Ctrl+Enter sends, in task replies and new tasks alike.
 
-**Lists keep going.** In a bulleted or numbered list, **Shift+Enter** starts the next item (plain **Enter** when **Command/Ctrl+Enter to Submit** is on), **Tab** indents the item, and **Shift+Tab** moves it back out. Outside a list, Shift+Tab still switches modes.
+**Lists keep going.** In a bulleted or numbered list, **Shift+Enter** starts the next item (plain **Enter** when **Command/Ctrl+Enter to Submit** is on), **Tab** indents the item, and **Shift+Tab** moves it back out. Press the same new-line key on an empty item to move it out a level, or to end the list when it's already at the top level. Outside a list, Shift+Tab still switches modes.
 
 ### Stop, pause, and resume
 
-While the task has a live run, an empty composer shows **Stop** to people who can manage task controls. Click it to pause the task's work; on a parent task this pauses the subtree too. The same action is available as **Pause work** or **Pause subtree** in the task menu. Typing text or adding an attachment changes the button back to Send. The keyboard send shortcut never invokes Stop.
+While the task has a live run, an empty composer shows **Stop** to people who can manage task controls. You don't have to wait for the agent to start: **Stop** appears as soon as you send, while the run is still getting ready. Click it to stop the agent's current run. To pause the task's work instead, use **Pause work** (**Pause subtree** on a parent task) in the task menu. When you type text or add an attachment, the main button changes back to Send and a smaller **Stop** button stays beside it, so you can stop the run without losing your draft. The keyboard send shortcut never invokes Stop.
 
 **Stop** also shows while the task's run is queued and hasn't started yet. Stopping then cancels that queued run, sets an **In Progress** task back to **Todo**, and the agent moves on to its next task. See [Tasks waiting in an agent's line](../guides/day-to-day/issues.md#tasks-waiting-in-an-agents-line).
 

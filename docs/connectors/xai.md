@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Grok Connector
 seo_description: Give agents xAI Grok model access with a subscription or an API key. Which agents can use it, credential assignment, a test run, and fixes.
 ---
@@ -59,7 +59,7 @@ Sign-in runs in a **sign-in environment**, and there are two kinds. Which ones y
 | **The Paperclip server host** | The `grok` CLI installed on that host, shell access to it, and an active local environment | Paperclip shows a command to paste into a terminal on that host (**Copy sign-in command**) |
 | **A sandbox environment** | A sandbox whose provider supports interactive sign-in, configured by an administrator | Sign-in happens in the environment Paperclip provides |
 
-When both exist Paperclip shows a **Sign-in environment** selector. The sign-in environment may differ from where the agent later runs.
+You don't choose the sign-in environment during setup; Paperclip picks it for you. The sign-in environment may differ from where the agent later runs.
 
 **On the Paperclip server host:**
 
@@ -77,7 +77,7 @@ If server-host sign-in is unavailable you will see *"Server-host subscription si
 
 **In a supported sandbox:**
 
-1. Select the sandbox in **Sign-in environment**, if a selector is shown, and choose subscription authentication.
+1. Choose subscription authentication.
 2. Wait for Paperclip to prepare the sign-in link, then use **Sign in to Grok** to open it.
 3. If Paperclip displays a device code, enter it on the provider's sign-in page. Complete authorization and return to Paperclip.
 4. Wait for Paperclip to finish the connection. If the attempt expires or fails, start a new attempt; an open provider page alone does not establish that the credential was saved.

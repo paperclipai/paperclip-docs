@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Connect a Custom MCP Server
 seo_description: Add an MCP server that is not in the Paperclip catalog by URL, by pasting a config, or with a provider-generated URL, and govern it like any connector.
 ---
@@ -12,7 +12,18 @@ The catalog covers the providers Paperclip has reviewed. For anything else — a
 
 *"Enter the URL for a custom or self-hosted MCP server."*
 
-Select **Add** > **MCP server URL**, paste the full `http` or `https` address, select **Continue**, and then select **Check link**. By default Paperclip works out what the server needs on its own. The sign-in line under the address reads *"Paperclip asks the server how to sign in."*
+Select **Add** > **MCP server URL**, paste the full `http` or `https` address, select **Continue**, and then select **Check link**. By default Paperclip works out what the server needs on its own.
+
+When the screen with **Check link** opens, Paperclip checks the server in the background. This check doesn't save anything. While it runs, the sign-in line under the address reads *"Checking how this server signs in…"*, and then it tells you what it found:
+
+| Sign-in line | What Paperclip found |
+| --- | --- |
+| *"Browser sign-in detected at <host>."* | The server uses browser sign-in, and Paperclip can register itself with the provider |
+| *"Browser sign-in at <host> needs a client ID."* | The server uses browser sign-in, but you have to register Paperclip with the provider first |
+| *"Detected key or token authentication."* | The server wants a key or token |
+| *"No sign-in needed · 3 tools found."* | The server answered without sign-in, with that many tools |
+
+If the check can't tell, the line reads *"Paperclip asks the server how to sign in."* When the server reports a name, Paperclip fills it in as the connection name, unless you've already changed the name yourself.
 
 What happens next depends on the server:
 
@@ -40,6 +51,16 @@ Many OAuth servers hand out short-lived access tokens. To keep a custom server c
 The provider still decides whether to issue one. If it does not, the connection needs a fresh sign-in each time the access token expires. An older custom connection made before this change picks up refresh support the next time you select **Reconnect**.
 
 To connect another Paperclip instance — for example a colleague's, so your agents can file tasks there — paste its `https://<host>/mcp/paperclip` address here. See [Connect two Paperclip instances](../how-to/connect-two-paperclip-instances.md).
+
+### Finish a setup you didn't complete
+
+A connection that's still waiting for its first browser sign-in shows the status **Setup incomplete**. Open it, and the **Permissions** tab shows a **Finish connecting** card for the app instead:
+
+- **Sign in to** the app (the button names it) opens the provider's sign-in. While you sign in in the new tab, the card reads *"Waiting for sign-in to finish in the new tab…"*.
+- **Change sign-in method** takes you back to the setup screen for your server, so you can pick a different way to sign in.
+- **Remove** deletes the unfinished connection after you confirm with **Yes, remove it**. You need permission to configure the connection to see it.
+
+If Paperclip needs to renew access for a connection nobody has signed in to yet, it reports `oauth_challenge` with *"This app needs you to sign in."* instead of saying the credentials expired.
 
 A server outside the reviewed catalog is labelled **Unverified server**. That label is a statement about review, not about whether the connection works.
 

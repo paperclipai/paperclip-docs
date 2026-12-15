@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.609.0
+paperclip_version: v2026.1214.0
 seo_title: CLI Project Commands
 seo_description: Manage the projects that group work: status, lead agent, linked goals, and the execution defaults every issue underneath them inherits.
 ---
@@ -35,7 +35,7 @@ paperclipai project list --company-id <company-id>
 paperclipai project list --company-id <company-id> --json
 ```
 
-`list` is company-scoped and requires `--company-id`. The default output prints one line per project with the fields most useful for triage:
+`list` is company-scoped and needs a company (`-C, --company-id <id>`, or the one from `PAPERCLIP_COMPANY_ID` or your context profile). The default output prints one line per project with the fields most useful for triage:
 
 | Field | Meaning |
 |---|---|

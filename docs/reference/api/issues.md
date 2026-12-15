@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Issues API
 seo_description: The core work objects: hierarchy, blockers, approvals, agent checkout, comments, and keyed extensions. Endpoints for creating, reading, and moving issues.
 ---
@@ -218,6 +218,26 @@ Notes:
 - `navigation=true` is the only optional parameter. Anything else, or an `ids` value that isn't one to 50 UUIDs, returns `400` with `ids must contain one to 50 comma-separated UUIDs; navigation=true is the only optional parameter`.
 - `navigation=true` from a non-board caller returns `403` with `Navigation summaries require board authentication`.
 - Task bridge keys can't use this route; they get `403` with `Task bridge keys cannot use company-wide issue list APIs`.
+
+---
+
+## Your Recents
+
+```
+GET    /api/companies/{companyId}/recent-tasks/me
+POST   /api/companies/{companyId}/recent-tasks/me
+POST   /api/companies/{companyId}/recent-tasks/me/import
+DELETE /api/companies/{companyId}/recent-tasks/me/{issueId}
+```
+
+These routes read and change your own list of recent tasks in a company, the list behind **Recents** in the [Coordinator workspace](../../experimental/coordinator-workspace.md) sidebar. The list belongs to the board user making the call. An agent gets `403` with `Board access required`, and a board caller that isn't tied to a user gets `403` with `Board user context required`.
+
+- **GET** returns `{ "entries": [{ "issueId", "recordedAt" }] }`, newest first, at most 200 entries. Tasks you can't read are left out. Responses are sent with `Cache-Control: private, no-store`.
+- **POST** records one task. The body is `{ "issueId": "<uuid>", "touch": true }`. `touch` is optional and defaults to `true`, which moves the task to the top. With `"touch": false` the task is added only if it isn't listed yet, and a task that's already listed keeps its place. The response is `{ "entry" }`, where `entry` is `null` when nothing changed. A task that doesn't exist, belongs to another company, or that you can't read returns `404` with `Issue not found`.
+- **POST /import** adds several tasks at once. The body is `{ "entries": [{ "issueId": "<uuid>", "recordedAt": "<ISO 8601 time>" }] }`, at most 200 entries. Tasks you can't read are skipped. A task that's already listed keeps the later of its two times. The response is your list, in the same shape as **GET**.
+- **DELETE** removes one task from your list and returns `204`. An `{issueId}` that isn't a UUID returns `400` with `issueId must be a UUID`.
+
+Your list keeps the 200 most recent tasks; older ones drop off as new ones are recorded.
 
 ---
 
@@ -524,6 +544,7 @@ Behavior to know:
 - `commentKvLabels` and `commentSchemaBlocks` attach labels and schema blocks to the comment you add with `comment`. Without a `comment` they return `400` with `commentKvLabels and commentSchemaBlocks require a comment`.
 - An agent can't move a `blocked` task out of `blocked` while a recovery hold keeps it there. A change to any status other than `done` or `cancelled`, a `reopen` or `resume` that would move the task to `todo`, or a `done` that a review or approval stage turns into `in_review` returns `409` with *"Issue stays blocked until its execution recovery hold is released."* followed by the hold's next action, and the task doesn't change. `details` carries `issueId`, `recoveryActionId`, `cause`, and `nextAction`. The task's assignee, or an agent with a checkout-management override over the assignee, can still move it to `done` or `cancelled`. While the task's recovery action is still open (`active` or `escalated`), an agent that is neither the assignee nor the recovery action's owner, and has no override over either, gets `403` with *"Agent cannot resolve another owner's recovery action"*. Past that check, an agent that is neither the assignee nor the task's current execution participant, and has no override over the assignee, gets `403` with the code `recovery_source_authority_required`. Past both, an agent without an override over the assignee gets `409` with `recovery_source_run_lock` while another run holds the task's checkout or execution. Board users aren't affected.
 - While a native Runner run holds the task, the assigned agent can't change the task's status itself. A status change from that run (keeping the same assignee) returns `409` with code `native_run_status_reported_by_finish`. The run reports its outcome with `paperclip_finish` or `paperclip_block` instead, and Paperclip sets the status from that report. The same check applies when the run resolves a recovery action with a `sourceIssueStatus`. Conversation tasks are exempt.
+- A task has one assignee at most. An update that would leave both `assigneeAgentId` and `assigneeUserId` set returns `422` with `Issue can only have one assignee`. To hand a task from an agent to a person (or back), set the other field to `null` in the same request.
 - An agent's `parentId` change follows the [agent task depth limit](#agent-task-depth-limit), and the response reports any adjustment in `parentAdjusted`.
 - `visibility` switches the issue between `open` and `private`. An agent that can update the task may make it `private`; any other change needs someone who can manage the task's privacy (see [Privacy and access grants](#privacy-and-access-grants)). Making a task public fails with `422` while it inherits privacy from a parent or a shared private project (`A task cannot be made public while it inherits private access`, `Move this task out of its private project before making it public`). In a personal private project, making the task public moves it out of that project instead. Existing private children stay private.
 - `expectedExecutionPolicy` is an optional snapshot of the `executionPolicy` you last read. When you send it, the update must change only `executionPolicy` (otherwise `422`, `expectedExecutionPolicy requires a policy-only update`), and the server rejects it with `409` and code `execution_policy_changed` if the stored policy changed since. The board uses this when you cancel a monitor from its card.
@@ -795,7 +816,7 @@ PUT  /api/issues/{issueId}/workspace
 POST /api/issues/{issueId}/workspace/repositories
 ```
 
-`{issueId}` is the task's UUID or its identifier, such as `PAP-39`. Anything else returns `404` with `Task not found`.
+`{issueId}` is the task's UUID or its identifier, such as `PAP-39`. Anything else, or a task that doesn't exist or is hidden from you, returns `404` with `Task not found`.
 
 - **GET** returns the current workspace view plus `repositories` (each with `repoUrl`, `relativePath`, `requestedRef`, `state`, `pinnedCommit`, and `branchName`), `capabilities`, and `fileLocations`.
 - **PUT** requests a different workspace. The body is `{ "selection": ..., "expectedBindingRevision": <int>, "requestKey": "..." }`. `selection.kind` is one of `task_directory` (the task's own directory), `existing` (with `workspaceId`), or `configured_source` (with `projectWorkspaceId` and `mode` of `shared` or `managed_isolated`). If the binding changed since you read it, the request fails with `409` (`Task workspace binding changed; inspect it before selecting again`). Reusing a `requestKey` for a different selection also returns `409`. The response reports whether the change was `applied` or `scheduled`. Logged as `issue.workspace.selection_requested`.
@@ -1405,7 +1426,6 @@ Upload rules:
 - Empty files are rejected.
 - Files larger than the server limit are rejected.
 - `issueCommentId` must belong to the same company and issue.
-- The content type must be in the allowed-uploads set.
 - The stored response includes `contentPath`, `openPath`, and `downloadPath`.
 
 When a file is uploaded with a generic content type (`application/octet-stream`, `binary/octet-stream`, or `application/x-binary`), the server infers a video content type from the filename extension when streaming it back: `.mp4`/`.m4v` → `video/mp4`, `.webm` → `video/webm`, and `.mov`/`.qt`/`.quicktime` → `video/quicktime`.

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: OpenCode Adapter
 seo_description: Run OpenCode on the Paperclip host when you want provider and model routing in OpenCode's own format, plus session resume across heartbeats.
 ---
@@ -44,6 +44,8 @@ How the adapter runs OpenCode:
 Give OpenCode the key for your model's provider in `env`, as a secret ref like the one in the example below. For a Google model, you can set either `GOOGLE_GENERATIVE_AI_API_KEY` or `GEMINI_API_KEY`. When the agent's environment has a non-empty `GEMINI_API_KEY` and no `GOOGLE_GENERATIVE_AI_API_KEY` (or an empty one), Paperclip copies the Gemini key into `GOOGLE_GENERATIVE_AI_API_KEY` for the run and the environment test. Model discovery does the same.
 
 You can also use an API-key AI connection for OpenAI, Anthropic, Google, or xAI that has no custom routing. It's compatible with an `opencode_local` agent whose `model` starts with that provider's id and a slash, for example `google/` for a Google connection or `xai/` for an xAI one.
+
+On Paperclip Runner, a key you put in `env` for a Google, Anthropic, OpenAI, xAI, Groq, or OpenCode (`opencode/`) model doesn't reach OpenCode itself. Instead, the Runner runs a small proxy on `127.0.0.1` that adds the real key to OpenCode's requests to that provider, and gives OpenCode a random token for the proxy in place of the key. The key stays out of OpenCode's processes and out of the `opencode.json` the Runner writes for it.
 
 ### Example
 

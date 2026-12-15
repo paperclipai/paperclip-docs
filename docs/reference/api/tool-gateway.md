@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Tool Gateway API
 seo_description: Agents decide what to do; the tool gateway decides whether they may. It sits between every agent and every external tool you have connected.
 ---
@@ -482,6 +482,7 @@ The Apps surface is the friendly path to all of the above — pick something fro
 ```
 GET  /api/companies/{companyId}/tools/gallery
 GET  /api/companies/{companyId}/tools/apps/{galleryKey}/preflight
+POST /api/companies/{companyId}/tools/apps/probe-mcp
 POST /api/companies/{companyId}/tools/apps/connect
 POST /api/companies/{companyId}/tools/apps/{connectionId}/finish
 GET  /api/companies/{companyId}/tools/apps/attention
@@ -490,6 +491,8 @@ GET  /api/companies/{companyId}/tools/apps/attention
 `preflight` probes a gallery app's hosted remote MCP endpoint before you commit to it. In the response, `endpointReachable` is `true` when the endpoint replied with a status below `500`, and `oauth` holds `metadataFound`, `registrationAdvertised`, and `clientIdMetadataDocumentSupported`, or is `null` for a method that doesn't use OAuth. Pass an optional `methodKey` query to check one specific auth method. A method without a fixed hosted endpoint gets `422` (`This app method does not use a hosted remote MCP endpoint`). `connect` creates the application and the connection in one step, reads the tool catalog when it can already reach the app, and responds `201 Created`. If the app authenticates with OAuth, the response's `catalog` is empty, and its `auth` block comes back with a `startUrl` you send the person to, or with `startUrl: null` and `manualClientRequired: true` when the authorization server needs an OAuth client you register yourself.
 
 Send `saveDraft: true` to `connect` to save the connection as a `draft` without contacting the provider yet. It's accepted for remote MCP connectors and for methods whose credentials Paperclip makes per connection, such as the AWS role method; any other method gets a validation error, *"Draft saving requires a remote MCP connector or a method with minted credentials"*. The response has an empty `catalog`. Call `connect` again with `resumeConnectionId` set to the draft's ID to finish it. For an AWS role draft, Paperclip drops any `roleArn` you send with the draft; send it in `configValues` on the resume call instead. `finish` then decides `access` and, from it, builds the profile, its entries, its bindings, and the ask-first policies — the response tells you how many of each it made.
+
+`probe-mcp` checks a custom remote MCP server before you connect it, and saves nothing. It needs `connections:configure`. The body is `{ "link": "<url>" }`, a URL of up to 2,000 characters. The response holds `endpointUrl`, `detectedAuth` (`none`, `oauth_auto`, `oauth_manual`, or `bearer`), `registrationMethod` (`cimd`, `dcr`, or `null`), `authorizationHost`, `issuer`, `suggestedName`, `toolCount`, and `oauthCallbackUrl`. A link that points at this Paperclip instance returns `422` with code `paperclip_self_connection`, and a server whose reply isn't a valid MCP response returns `422` with code `mcp_endpoint_invalid`.
 
 If `connect` saves the connection as a `draft` and then fails to start OAuth sign-in, the error's `details` include the draft's `connectionId`, so you can resume it.
 
@@ -559,6 +562,8 @@ GET    /api/tool-connections/{connectionId}/aws-setup
 ```
 
 `POST .../tools/connections` creates tool connections only. A `connectionPurpose` other than `tool` returns `422` with `Only tool connections can be created here`, and a `transport` of `chat_sdk` or `voice` returns `422` with `Chat and voice connections cannot be created here`. Neither writes anything. If you leave out `transportConfig`, the connection stores `config` there.
+
+When `health-check` or `catalog/refresh` fails, the error's `details` carry a `code`. A connection with no usable OAuth client (`oauth_client_not_configured`, `oauth_client_registration_unavailable`, `oauth_manual_client_required`, or `oauth_instance_client_endpoint_mismatch`) or a rejected 1Password credential (`onepassword_credential_invalid`, `onepassword_auth_expired`, or `onepassword_access_denied`) returns `422`, and the connection's `healthStatus` becomes `error`.
 
 For a board caller, `GET .../tools/connections` also returns `hiddenCount`: how many of the company's connections the list leaves out, such as another person's draft.
 

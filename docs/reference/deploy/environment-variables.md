@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Environment Variables Reference
 seo_description: Every variable Paperclip reads for server configuration, plus the ones it injects into agent processes at runtime — the list to wire deployments from.
 ---
@@ -403,6 +403,7 @@ These values are covered in more detail in [Secrets](./secrets.md).
 | `PAPERCLIP_DURABLE_AGENT_FILES` | Set to `true` to keep agents' personal files in S3, with the current version recorded in Postgres. Needs `s3` storage and a one-time import of existing files. Removing it later doesn't move files back to disk. See [Storage → Opt-in: keep agent files in S3](storage.md#opt-in-keep-agent-files-in-s3). |
 | `PAPERCLIP_COMPUTER_UPLOAD_MAX_BYTES` | Maximum size, in bytes, of one file you send to an agent's Paperclip Computer. Defaults to `10737418240` (10 GiB), which also applies when the value isn't a positive whole number. A larger file is refused with `413` and code `file_too_large`. See [Computer Transfers](../api/computer-transfers.md#create-an-upload-session). |
 | `PAPERCLIP_IMPORT_ZIP_MAX_BYTES` | Maximum size, in bytes, of a company-import `.zip` upload. Defaults to `1073741824` (1 GB). Set it higher to accept larger packages, or lower to tighten the cap. Values are clamped to the range 1 byte – 64 GiB; anything non-numeric, fractional-to-zero, or out of range falls back to the 1 GB default. |
+| `PAPERCLIP_ALLOWED_ATTACHMENT_TYPES` | Comma-separated list of the file types Paperclip accepts on asset uploads (`POST /api/companies/{companyId}/assets/images`) and on files that arrive or go out through chat and email channels. Each entry is an exact MIME type (`application/pdf`), a pattern ending in `/*` or `.*` (`image/*`), or `*` for any type, for example `image/*,application/pdf`. Your list replaces the default instead of adding to it, so include every type you still need. Unset or empty keeps the default: PNG, JPEG, WebP, GIF, HEIC, and HEIF images; MPEG, MP4, Ogg, WAV, and WebM audio; MP4, M4V, WebM, and QuickTime video; PDF, plain text, Markdown, CSV, JSON, HTML, and zip; and Word, Excel, PowerPoint, and OpenDocument (`.odt`, `.ods`, `.odp`) files. SVG images are accepted on the asset upload either way. Task attachments aren't checked against this list. The server reads it at startup. |
 
 ---
 
@@ -648,6 +649,22 @@ If an adapter's model dropdown is missing a model you can actually run — for e
 ```
 
 Each entry needs a non-empty `id`; `label` is optional and defaults to the `id`. When an adapter has a list here, the dropdown — and its refresh control — shows exactly that list instead of the adapter's built-in or discovered models. Malformed JSON is logged and ignored, so the pickers fall back to their normal lists.
+
+### Choosing the first agent's model in onboarding
+
+`PAPERCLIP_ONBOARDING_MODELS` is optional. Set it on the Paperclip host when you want onboarding to try specific models for a new Claude Code or Codex agent that signs in with a subscription. Its value is a JSON object that maps an adapter type to one, two, or three model IDs, in the order to try them:
+
+```json
+{ "claude_local": ["claude-opus-5-5", "claude-sonnet-5-5"], "codex_local": ["gpt-6.1-sol", "gpt-6-luna"] }
+```
+
+Onboarding tests the first model. If the test reports that the model isn't available, it tries the next one, and it keeps the first model the test doesn't refuse (or the last one in the list). Only `claude_local` and `codex_local` entries are used.
+
+The whole value is ignored, and onboarding tests the agent with the model it would use without this variable, when any of these is true:
+
+- It's longer than 8,192 characters or isn't valid JSON for an object.
+- It has more than 16 keys, or a key that isn't lowercase letters, digits, and underscores starting with a letter.
+- An entry isn't a list of one to three model IDs. A model ID starts with a letter or digit and can contain letters, digits, `.`, `_`, `/`, `[`, `]`, and `-`, up to 160 characters.
 
 ---
 
