@@ -45,7 +45,7 @@ Not every run arrives with a clean price tag. Paperclip tells you when a number 
 - **Unpriced** — the run used tokens but there's no reliable price at all. This happens, for example, when an agent's CLI points at an OpenAI-compatible endpoint other than OpenAI or OpenRouter: Paperclip won't assume OpenAI's prices for someone else's service. The tokens are kept, but the cost counts as unknown — never as `$0`.
 - **Awaiting accounting** — the run has finished, but its cost hasn't been recorded yet. Local CLI agents save their usage as they go, so even a run that crashes or times out part-way still gets its cost recorded once Paperclip catches up.
 
-When Paperclip prices Claude usage billed through the Anthropic API itself, a model it has no exact rate for still gets an estimate if the model belongs to the Fable, Mythos, Opus, Sonnet, or Haiku family. Paperclip uses the highest rate in that family, so the usage counts as **Estimated** rather than **Unpriced**.
+When Paperclip prices Claude usage billed through the Anthropic API itself, a model it has no exact rate for still gets an estimate if its model ID starts with `claude-fable`, `claude-mythos`, `claude-opus`, `claude-sonnet`, or `claude-haiku`. Paperclip uses the highest rate in that family, so the usage counts as **Estimated** rather than **Unpriced**.
 
 When any of these affect the range you're looking at, a short, neutral line appears on the **Overview** just below the metric tiles — for example *3 run costs unavailable*. Treat the totals on the tab as **known** spend until that line goes away. It's information, not an error: most entries need nothing from you.
 

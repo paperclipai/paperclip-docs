@@ -73,7 +73,7 @@ To pin a different model for one agent, set the optional `model` field in the ad
 If Hermes talks to a model server on your own machine, you don't need a provider API key. The environment test still looks for one, and when it finds none it warns *"No LLM API keys found in environment"*. It reports an info check (`hermes_local_endpoint_no_api_key`) instead of that warning when that file doesn't set `model.api_key` and both of these hold:
 
 - `model.base_url` in `~/.hermes/config.yaml` is an `http` or `https` address on `localhost`, `127.0.0.1`, or `[::1]`.
-- `model.default` in that file matches the agent's `model` field, or the agent's `model` field is empty.
+- `model.default` is set in that file and matches the agent's `model` field, or `model.default` is set and the agent's `model` field is empty.
 
 ---
 
