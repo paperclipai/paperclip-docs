@@ -6,6 +6,8 @@ seo_description: Compare Google Antigravity sign-in versus Gemini API keys, pick
 
 # Choose Google sign-in vs. Gemini API key and thinking levels for Antigravity
 
+![Auth & Thinking Levels — Cliptoon agents comparing Google Sign-In, Gemini API Key, and Gemini thinking levels](../user-guides/screenshots/light/heroes/antigravity-auth-models-hero.png)
+
 When you configure a **Google Antigravity** agent in Paperclip, two choices shape both model access and run cost: **how you authenticate** (**Antigravity sign-in** vs. **Gemini API key**) and **which model family and thinking level** you select. This guide walks through both decisions, plus the boundaries of the optional experimental local-only `/swarm` mode.
 
 ---
@@ -52,6 +54,10 @@ Use a **Gemini API key** when you prefer API-key billing or do not want to link 
    - **Default suggestion:** `gemini-3.8-flash-high`
    - **Gemini 3 suggestions (14 variants):** **Gemini 3.8 / 3.7 / 3.6 / 3.5 Flash** at `High`, `Medium`, and `Low`, plus **Gemini 3.1 Pro** at `High` and `Low`.
    - **Gemini 4 suggestions (14 variants):** Labeled **`needs a paid Gemini API plan`**.
+
+![Google Antigravity /apps/connect?source=antigravity API key tab showing the static 1.5.2 model catalog with gemini-3.8-flash-high default, paid-plan Gemini 4 labels, and hosted redirect URL paste](../user-guides/screenshots/light/adapters/antigravity-api-key-models.png)
+
+*Configuring `GEMINI_API_KEY` at `/apps/connect?source=antigravity` with the static `1.5.2` model catalog and hosted redirect-URL paste fallback.*
 
 > **Paid Gemini API plan required for Gemini 4:** Paperclip's exact-model admission patch (`1.5.2-paperclip.2`) admits Gemini 4 model IDs directly, but Gemini 4 inference over `GEMINI_API_KEY` requires a **paid Gemini API plan with Gemini 4 quota**. Free-tier API keys have zero Gemini 4 Neon quota and fail with a zero-quota `429` refusal (`<Model> is not available with this Gemini API key. Use a key on a paid Gemini API plan that includes Gemini 4, or choose a Gemini 3 model.`). Free-tier API-key prompt execution is also unverified in the current qualification — keys can pass setup admission and still be refused at prompt time. Use a paid Gemini API key or switch to **Antigravity sign-in**.
 

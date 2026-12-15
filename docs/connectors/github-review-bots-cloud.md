@@ -6,6 +6,8 @@ seo_description: Run managed, sandbox-isolated GitHub PR review bots on Papercli
 
 # Own your agentic code reviews on Paperclip Cloud
 
+![Own Your Code Reviews on Paperclip Cloud — Cliptoon agent above managed HTTPS webhooks, isolated sandboxes, and full traces](../user-guides/screenshots/light/heroes/github-review-bots-cloud-hero.png)
+
 Paperclip Cloud lets you run managed GitHub PR review bots without handing your prompts, model choice, or review history to a black-box SaaS vendor. Your Cloud stack handles verified HTTPS webhook ingress, durable retry queues, and isolated execution automatically, while you own the agent, the model or harness, the repository skills, the dedicated GitHub App, and every execution trace and per-PR cost receipt.
 
 This guide covers four parts: what "owning" your agentic code reviews means in practice, how to launch a Cloud-hosted review bot in two minutes, how Cloud compares with self-hosted and `localhost` deployments (including exact webhook and tunnel requirements), and how to harden untrusted PR reviews.
@@ -39,6 +41,10 @@ Paperclip Cloud splits infrastructure from ownership cleanly:
 
 For the complete end-to-end onboarding checklist, see [Set up a GitHub review bot](github-review-bot-setup.md).
 
+![Paperclip Cloud GitHub Review Bot overview showing verified HTTPS webhook ingress, durable publication outbox, low_trust_review containment, and managed sandbox isolation](../user-guides/screenshots/light/github-review/cloud-overview.png)
+
+*A connected Paperclip Cloud review bot with verified HTTPS webhook ingress, `low_trust_review` containment, and managed sandbox execution.*
+
 ## 3. Paperclip Cloud vs. self-hosted and `localhost` (webhook & tunnel reality)
 
 If you prefer to run Paperclip yourself, webhook delivery depends on whether you enroll your local or self-hosted instance with Paperclip Cloud:
@@ -54,6 +60,10 @@ If you prefer to run Paperclip yourself, webhook delivery depends on whether you
 ## 4. Keep untrusted PRs contained
 
 Pull request diffs and comments are untrusted input. Use the `low_trust_review` preset on every review bot to enforce Paperclip API containment (task-scoped reads and mutations, blocked edits to privileged agent config or company skills, and disabled free-prose child-to-parent reporting; see [Trust and low-trust review](../administration/trust-and-low-trust-review.md)). On self-hosted deployments, remember that saving the `low_trust_review` preset is separate from runtime sandboxing—configure a `sandbox` driver and `isolated_workspace` mode before reviewing untrusted external pull requests.
+
+![Paperclip Agent Run Trace showing every tool call, token count, and exact dollar cost for a GitHub PR review](../user-guides/screenshots/light/github-review/run-trace.png)
+
+*Full execution trace and per-PR cost receipt inside Paperclip—every Cloud review remains an ordinary inspectable task.*
 
 ## Related guides
 

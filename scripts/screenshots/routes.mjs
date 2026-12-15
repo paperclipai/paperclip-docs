@@ -1193,6 +1193,14 @@ export const CAPTURE_TARGETS = [
 // auto-recaptured (compare the index.css note: intentionally untracked).
 export const STATIC_DIAGRAMS = new Set([
   "secrets/secret-scope-dispatch-flow",
+  "heroes/antigravity-reference-hero",
+  "heroes/antigravity-plan-mode-hero",
+  "heroes/antigravity-auth-models-hero",
+  "heroes/github-review-bot-setup-hero",
+  "heroes/understanding-github-review-bots-hero",
+  "heroes/github-review-bots-open-models-hero",
+  "heroes/github-review-bots-required-checks-hero",
+  "heroes/github-review-bots-cloud-hero",
 ]);
 
 // Screenshots captured by hand because the pipeline cannot stage them: the
@@ -1211,4 +1219,14 @@ export const MANUAL_CAPTURES = new Set([
   "adapters/antigravity-setup-connect",
   "adapters/antigravity-plan-approval",
   "adapters/antigravity-runtime-team",
+  "adapters/antigravity-plan-composer",
+  "adapters/antigravity-plan-run-inspector",
+  "adapters/antigravity-api-key-models",
+  "github-review/pr-review-check",
+  "github-review/reviews-tab",
+  "github-review/run-trace",
+  "github-review/bot-settings-triggers",
+  "github-review/openrouter-models",
+  "github-review/github-ruleset",
+  "github-review/cloud-overview",
 ]);

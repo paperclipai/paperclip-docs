@@ -6,6 +6,8 @@ seo_description: Prefix a Paperclip task comment with /plan so a Google Antigrav
 
 # Review code changes before edits with Antigravity `/plan` mode
 
+![Antigravity /plan Mode — Cliptoon agent inspecting a read-only Plan document before human approval](../user-guides/screenshots/light/heroes/antigravity-plan-mode-hero.png)
+
 When you want a Google Antigravity agent to inspect a repository and propose an implementation approach before touching any file, start your task comment with `/plan`. Paperclip routes the turn in read-only **Plan mode**, saves the agent's proposal as a structured Paperclip Plan document, and waits for your explicit approval before the agent modifies the workspace.
 
 This workflow keeps high-impact refactors, migrations, and cross-file changes reviewable up front without creating a separate planning issue.
@@ -36,6 +38,10 @@ Try a concrete prompt that names the scope and constraints you want checked:
 ```
 
 Paperclip wakes the Antigravity agent in `planning` mode. During this turn, the agent reads files, searches the codebase, and checks git history without writing to the repository.
+
+![Paperclip task composer with /plan mode active for a Google Antigravity agent before starting a read-only repository audit](../user-guides/screenshots/light/adapters/antigravity-plan-composer.png)
+
+*Starting a read-only `/plan` turn in the task composer with `gemini-4-neon-high` and an isolated worktree.*
 
 ---
 
@@ -77,6 +83,10 @@ After the implementation turn completes, verify both the code output and the run
 1. **Inspect changed files and verification results** in the task thread summary, linked PR, or workspace diff.
 2. **Open the run inspector** on the task to review the exact model receipt (for example, `gemini-4-neon-high` or `gemini-3.8-flash-high`), tool call timeline, and per-turn token usage.
 3. **Follow up in Auto or Plan mode** as needed — you can run another `/plan` turn on the same task before starting a second phase of edits.
+
+![Paperclip run inspector showing the completed Antigravity execution turn with gemini-4-neon-high model receipt, token usage, tool calls, and test results](../user-guides/screenshots/light/adapters/antigravity-plan-run-inspector.png)
+
+*Verifying the exact `gemini-4-neon-high` model receipt, token counts, changed files, and test output in the run inspector after approving the plan.*
 
 ---
 

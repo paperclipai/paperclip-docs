@@ -6,6 +6,8 @@ seo_description: Set up and run Google Antigravity agents in Paperclip with Gemi
 
 # Google Antigravity
 
+![Google Antigravity Harness Reference — Cliptoon agents running Gemini 4 and Gemini 3.8 Flash on Paperclip ACP 1.5.2](../../user-guides/screenshots/light/heroes/antigravity-reference-hero.png)
+
 Google Antigravity runs as a qualified harness (`antigravity_runtime`, revision `2`) under [Paperclip Runner](./paperclip-runner.md). Paperclip executes Google's pinned official Antigravity ACP server (`1.5.2`) with exact-model admission, so you can assign real repository tasks to Gemini 4 and Gemini 3.8 Flash agents alongside Claude Code and Codex in one Paperclip company.
 
 Every run executes one turn at a time in the task's configured workspace (an isolated local worktree when enabled, your project checkout, or a Cloud sandbox) with company skills, Paperclip MCP tools, plain-language task threads, token usage tracking, instant **Stop**, and automatic recovery from process crashes or transient Google `503` overload responses.
