@@ -133,7 +133,7 @@ Outside **Needs attention**, task rows in the list have an archive button too. I
 
 The **Assignee** column shows each agent's avatar or person's profile picture beside the name, and unassigned rows have none. Your columns and their order are remembered per person and company.
 
-Every organization view, **Needs attention** included, loads in pages, and so does **Archived**. Click **Load more tasks** to pull in more. The other **My work** views except **Blocked** page the same way; see [The Inbox](../guides/day-to-day/issues.md#the-inbox). While you're searching or filtering, more tasks load only when you click the button. If loading more fails, you'll see *"Couldn’t load more tasks."* and **Retry loading tasks**. If a search or filter matches nothing, you'll see *"No tasks match this view"*. **Clear filters** then takes you to **All tasks**, except in **Needs attention** and **Archived**, where it clears the filters and keeps you there.
+Every organization view, **Needs attention** included, loads in pages, and so does **Archived**. Click **Load more tasks** to pull in more. The other **My work** views page the same way; see [The Inbox](../guides/day-to-day/issues.md#the-inbox). While you're searching or filtering, more tasks load only when you click the button. If loading more fails, you'll see *"Couldn’t load more tasks."* and **Retry loading tasks**. If a search or filter matches nothing, you'll see *"No tasks match this view"*. **Clear filters** then takes you to **All tasks**, except in **Needs attention** and **Archived**, where it clears the filters and keeps you there.
 
 ## Inbox
 
