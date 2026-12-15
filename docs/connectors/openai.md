@@ -180,7 +180,7 @@ Watch the run itself — a connection can look healthy and still fail at run tim
 | *"This connection is not permitted for this agent"* | The connection is not installed for that agent or company-wide | Install it for the agent on the connection's access settings |
 | A subscription connection made during the preview stops working | Preview-era subscription credentials are not reusable and must be re-established | Reconnect the account |
 | **Sign in** is unavailable | No sign-in environment is offered on this deployment | Ask an administrator whether a sandbox sign-in environment can be enabled; otherwise use an API key |
-| Server-host sign-in never shows a code, or says *"The server restarted during sign-in. Start sign-in again."* | Python 3 is missing on the Paperclip server host, or the server restarted mid-attempt | Install Python 3 on the host (the Docker image already has it), then start sign-in again |
+| Server-host sign-in never shows a code, or says *"The server restarted during sign-in. Start sign-in again."* | Python 3 or the Codex CLI is missing on the Paperclip server host, or the server restarted mid-attempt | Install the missing tool on the host, then start sign-in again |
 | Status **expired** or **needs attention** | The credential rotated or the key was revoked | Reconnect the account |
 | Runs fail with a quota error | OpenAI's plan or key limits, not a Paperclip limit | On a subscription, select **Check usage** on the saved account to see which window is exhausted and when it resets. Otherwise check usage with OpenAI |
 

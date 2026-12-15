@@ -230,7 +230,7 @@ POST   /api/companies/{companyId}/recent-tasks/me/import
 DELETE /api/companies/{companyId}/recent-tasks/me/{issueId}
 ```
 
-These routes read and change your own list of recent tasks in a company, the list behind **Recents** in the [Coordinator workspace](../../experimental/coordinator-workspace.md) sidebar. The list belongs to the board user making the call. An agent gets `403` with `Board access required`, and a board caller that isn't tied to a user gets `403` with `Board user context required`.
+These routes read and change your own list of recent tasks in a company, the list behind **Recents** in the [Coordinator workspace](../../experimental/coordinator-workspace.md) sidebar. The list belongs to the board user making the call. An agent gets `403` with `User access required`, and a board caller that isn't tied to a user gets `403` with `User context required`.
 
 - **GET** returns `{ "entries": [{ "issueId", "recordedAt" }] }`, newest first, at most 200 entries. Tasks you can't read are left out. Responses are sent with `Cache-Control: private, no-store`.
 - **POST** records one task. The body is `{ "issueId": "<uuid>", "touch": true }`. `touch` is optional and defaults to `true`, which moves the task to the top. With `"touch": false` the task is added only if it isn't listed yet, and a task that's already listed keeps its place. The response is `{ "entry" }`, where `entry` is `null` when nothing changed. A task that doesn't exist, belongs to another company, or that you can't read returns `404` with `Issue not found`.
