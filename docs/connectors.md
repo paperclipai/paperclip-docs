@@ -290,7 +290,7 @@ The catalog above describes the documented connectors for this release. If the s
 
 **Check your own instance first.** Your installed version may offer a different catalog, and the methods it offers you depend on whether the instance is enrolled with Paperclip Cloud and whether chat channels are switched on. What the **Plugins** page shows you is authoritative; this page is not.
 
-**Ask for it.** When a search on **Plugins** matches nothing, select **Request plugin/tool** next to **Clear search**. The name you searched for is filled in, and you can add the website. To hear back, tick **Email me when this integration is available** and enter a notification email. Select **Submit request**, and Paperclip saves the request as a backlog task in your company, titled *Request plugin/tool:* followed by the name, and shows you the task's identifier.
+**Ask for it.** When a search on **Plugins** matches nothing, select **Request plugin/tool** next to **Clear search**. The name you searched for is filled in, and you can add the website. You can also tick **Email me when this integration is available** and enter a notification email, which is added to the request's description. Select **Submit request**, and Paperclip saves the request as a backlog task in your company, titled *Request plugin/tool:* followed by the name, and shows you the task's identifier.
 
 **Connect it as a custom server.** If the service publishes its own remote MCP server, you can connect it directly without waiting for a catalog entry. It gets the same identity, grant, agent-selection, and per-action controls as a catalog connector. See [Connect a custom MCP server](connectors/custom-mcp-servers.md) for the compatibility requirements and the two ways to supply a URL.
 

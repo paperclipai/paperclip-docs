@@ -1386,7 +1386,7 @@ Creating or saving a Paperclip Runner agent with a harness that isn't available 
 
 ##### Setting how many runs a new agent takes at once
 
-Set `defaultMaxConcurrentRuns` (a whole number from 1 to 50) on the task-capable entry in `environmentDrivers` to choose the concurrency limit a new Paperclip Runner agent gets when its environment uses your driver. It applies only when the hire doesn't set `runtimeConfig.heartbeat.maxConcurrentRuns` itself. Muse, OpenAI Dot, and Grok Bot agents don't get it. Without it, the default is `20`.
+Set `defaultMaxConcurrentRuns` (a whole number from 1 to 50) on the task-capable entry in `environmentDrivers` to choose the concurrency limit a new Paperclip Runner agent gets when its environment uses your driver. It applies only when the hire doesn't set `runtimeConfig.heartbeat.maxConcurrentRuns` itself. Muse, OpenAI Dot, Grok Bot, and Cursor Cloud agents don't get it. Without it, the default is `20`.
 
 ##### Reporting a task's startup stage
 
