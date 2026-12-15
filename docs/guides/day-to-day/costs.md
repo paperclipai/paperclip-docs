@@ -169,7 +169,7 @@ To the right of the agent breakdown is the **By project** card. Paperclip attrib
 
 ### Active budget incidents (overview)
 
-If any budget has an open warning or hard-stop incident, up to two budget incident cards appear below the breakdowns. A warning card is amber and leaves work running; a hard-stop card is red and means the scope is paused. Each card shows what's been spent against the limit, a **New budget (USD)** input, and the matching actions — see [Active incidents](#active-incidents) for what each one does. A hard stop whose card reads *… of … spent · paused on unpriced or pending usage.* has no budget input; see [Active incidents](#active-incidents) for what to do instead. The full incident list lives on the [Budgets tab](#budgets-tab).
+If any budget has an open warning or hard-stop incident, up to two budget incident cards appear below the breakdowns. A warning card is amber and leaves work running; a hard-stop card is red and means the scope is paused. Each card shows what's been spent against the limit and the matching actions — see [Active incidents](#active-incidents) for what each one does. A hard stop whose card reads *… of … spent · paused on unpriced or pending usage.* has no budget input; see [Active incidents](#active-incidents) for what to do instead. The full incident list lives on the [Budgets tab](#budgets-tab).
 
 ### Finance ledger card
 

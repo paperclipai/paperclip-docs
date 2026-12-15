@@ -724,7 +724,7 @@ While your response is waiting, the agent can't hand the task back to you for re
 
 ## Stopping and resuming work
 
-An empty composer shows **Stop** while the task has a live run and you can manage task controls. It also shows as soon as you send, while the run is still getting ready. Click it to stop the agent's current run. To pause the task instead, use **Pause work** (**Pause subtree** on a parent task) in the task menu. Once you type a message or add an attachment, the main button switches back to Send and a smaller **Stop** stays beside it. Stop waits for affected runs to stop, and an unconfirmed stop reports an inline error.
+An empty composer shows **Stop** while the task has a live run and you can manage task controls. It also shows as soon as you send, while the run is still getting ready. Click it to stop the agent's current run. To pause the task instead, use **Pause work** (**Pause subtree** on a parent task) in the task menu. Once you type a message or add an attachment, the main button switches back to Send and a **Stop** button stays beside it. Stop waits for affected runs to stop, and an unconfirmed stop reports an inline error.
 
 ### Tasks waiting in an agent's line
 

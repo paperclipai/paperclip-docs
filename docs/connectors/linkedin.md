@@ -5,7 +5,7 @@ seo_description: Let agents publish and delete posts on your personal LinkedIn p
 
 # LinkedIn
 
-Agents can publish posts on your personal LinkedIn profile, and delete them again. Use it when you want an agent to draft and share an update under your name, with you approving each post.
+Agents can publish posts on your personal LinkedIn profile, and delete them again. Use it when you want an agent to draft and share an update under your name.
 
 > **Warning:** A post goes out under your own LinkedIn profile, and it is public unless the agent asks for connections only.
 
