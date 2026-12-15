@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1214.0
 seo_title: Okara AI CMO Connector
 seo_description: Let agents run SEO and AI visibility audits, find Reddit threads, and draft posts and campaigns in Okara, with publishing and ad spend left out of sign-in.
 ---

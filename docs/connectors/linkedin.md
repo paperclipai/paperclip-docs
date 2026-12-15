@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1214.0
 seo_title: LinkedIn Connector
 seo_description: Let agents publish and delete posts on your personal LinkedIn profile, connect with Paperclip's app or your own, and keep each post behind your approval.
 ---
