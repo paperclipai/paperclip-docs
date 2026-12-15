@@ -74,6 +74,7 @@
 - needs decision: **Docs section name "Connectors" vs the product's "Plugins".** The sidebar item, page title and breadcrumbs read **Plugins** at the pin (`ui/src/components/Sidebar.tsx:279`); the docs keep "Connectors" as the section name and describe the UI label. Decide whether to rename the docs section. (2026-11-29)
 
 ## Follow-ups
+- `administration/cli-auth.md` (~line 49): says the claim's three steps run "in a single transaction", but the owner role's default permission grants that step 3 mentions are added after the transaction commits (`server/src/board-claim.ts:151-159`). (2026-12-15)
 - `deploy/environment-variables.md` → `PAPERCLIP_ALLOWED_ATTACHMENT_TYPES`: at nightly's pin record attachment uploads (`POST /api/companies/{companyId}/records/{recordId}/attachments`) are also checked against the list (`server/src/routes/records.ts:606-611`); add them to the row. Records are post-tag. (2026-12-15)
 - `deploy/environment-variables.md` → `PAPERCLIP_ONBOARDING_MODELS` intro (~line 657): says it applies to a new Claude Code or Codex agent; at nightly's pin onboarding also reads `grok_local` and `antigravity_runtime` entries, the latter in API-key mode too (`ui/src/components/OnboardingWizard.tsx:239,2536,2815`). (2026-12-15)
 - `connectors/openai.md:55`: says there are "three kinds" of sign-in environment, but the table under it lists two. (2026-12-15)
