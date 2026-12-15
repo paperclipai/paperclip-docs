@@ -6,6 +6,8 @@ seo_description: Build an agent-powered Storybook reviewer, connect its GitHub A
 
 # Set up a GitHub review bot
 
+![Set Up a Review Bot — Cliptoon agent celebrating a passing 5/5 Paperclip Review check on GitHub](../user-guides/screenshots/light/heroes/github-review-bot-setup-hero.png)
+
 > **No setting to turn on:** GitHub review bots used to sit behind an experimental **GitHub review bots** setting. They're now a standard feature on every instance, self-hosted and Paperclip Cloud alike, and work whether **Chat connectors** is on or off. An older saved "off" value is ignored.
 
 Let's build a bot that does something easy to verify: for each eligible pull
@@ -77,6 +79,10 @@ On **Connect GitHub**, tell Paperclip who should own the App:
 Select **Continue to GitHub**. Paperclip hands GitHub a ready-made App
 definition with the permissions, events, and return addresses the bot needs.
 GitHub asks you to confirm the App's owner and name, then to install it.
+
+![Connect GitHub step in Paperclip showing the GitHub account selector and App name field before continuing to GitHub](../user-guides/screenshots/light/github-review/connect.png)
+
+*Choosing the GitHub account owner and dedicated App name before registering the bot on GitHub.*
 
 During installation, grant access to only the disposable repository for this
 walkthrough. This is GitHub's permission boundary: which repositories may the
@@ -216,6 +222,10 @@ neutral checks for merging. The
 [explanation of scores and checks](understanding-github-review-bots.md#3-the-agents-score-becomes-a-github-check-result)
 covers that distinction.
 
+![Paperclip GitHub review bot Settings showing When to run automatic PR triggers, 5/5 passing score threshold, and review instructions](../user-guides/screenshots/light/github-review/bot-settings-triggers.png)
+
+*Configuring automatic PR triggers, a `5/5` passing score threshold, and concrete review instructions on the bot's **Settings** page.*
+
 ## 7. Give the Storybook bot a concrete review instruction
 
 Paste this into **Instructions** on the bot's **Settings**, adjusting the build
@@ -347,6 +357,14 @@ Check the commit SHA as well as the color. A result from an older head does not
 prove the newly pushed code was reviewed. A manually posted comment does not
 prove that the agent executed the review either.
 
+![GitHub PR showing a 3/5 Paperclip Review summary comment, Must-fix inline finding, coverage footer, and failing required Paperclip Review check run](../user-guides/screenshots/light/github-review/pr-review-check.png)
+
+*A structured `3/5` Paperclip Review comment on GitHub with a Must-fix finding, coverage footer, linked Paperclip task, and failing `Paperclip Review` check run.*
+
+![Paperclip Connectors Reviews tab showing commit-bound PR review history transitioning from 3/5 Below threshold to 5/5 Passed](../user-guides/screenshots/light/github-review/reviews-tab.png)
+
+*Inspecting commit-bound review history in the connection's **Reviews** tab as a PR moves from `3/5 · Below threshold` to `5/5 · Passed`.*
+
 Then try these variations:
 
 | Action | Expected result |
@@ -379,6 +397,10 @@ GitHub repository rule:
 6. Verify that the failing test PR is blocked for a user subject to the rule,
    then verify that a fresh passing assessment satisfies this requirement.
    Other required checks or human approvals may still prevent merging.
+
+![GitHub Branch Ruleset requiring Paperclip Review pinned to the dedicated bot GitHub App source on main](../user-guides/screenshots/light/github-review/github-ruleset.png)
+
+*Requiring `Paperclip Review` in a GitHub Branch Ruleset targeting `main`, pinned to the bot's dedicated GitHub App source.*
 
 If your GitHub plan or repository permissions do not offer the rule, the bot
 can still publish checks. That is not verified merge blocking. Do not change

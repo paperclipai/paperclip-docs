@@ -6,6 +6,8 @@ seo_description: Connect Paperclip GitHub Review Bots backed by DeepSeek and GLM
 
 # Review your PRs with open models on OpenRouter
 
+![OpenRouter Review Bots — DeepSeek and GLM Cliptoon specialist agents reviewing PRs side by side via OpenRouter](../user-guides/screenshots/light/heroes/github-review-bots-open-models-hero.png)
+
 You can review GitHub pull requests with open models—including **DeepSeek** and **GLM** routed through **OpenRouter**—using the exact same dedicated GitHub App, structured `1–5` scoring, and run-trace visibility as any frontier-model bot. Because Paperclip separates the GitHub Review Bot connector from the underlying model and harness, you can point a review agent at an OpenRouter model in minutes, run it standalone or alongside your existing review tools, and swap models whenever a stronger or cheaper open checkpoint ships.
 
 This tutorial covers four steps: why open models on OpenRouter are a natural fit for PR reviews, how to configure an OpenRouter connection in Paperclip, how to run specialized DeepSeek and GLM bots on the same repository, and how to compare their findings, traces, and per-PR costs in Paperclip.
@@ -37,6 +39,10 @@ Black-box AI review vendors choose the model for you and bundle opaque per-seat 
 
 Keep each agent's instructions concise and attach your repository's `/` skills directly in the bot's **Settings → Instructions**.
 
+![Paperclip OpenRouter connection with DeepSeek Bug & Security and GLM Architecture GitHub review bots comparing per-PR findings and exact costs](../user-guides/screenshots/light/github-review/openrouter-models.png)
+
+*Running DeepSeek and GLM review bots side by side through OpenRouter with live model discovery, finding categories, and per-PR cost receipts.*
+
 ## 3. Connect each bot as its own dedicated GitHub App
 
 1. Open **Plugins → GitHub Code Review Bot** and choose your DeepSeek agent.
@@ -52,6 +58,10 @@ Open a pull request on your enabled repository:
 - **On GitHub:** Each open-model bot posts its own working summary comment, inline findings keyed to prevent duplicates, and commit-bound **Paperclip Review** check run.
 - **In Paperclip:** Click **Details** on either check to open the backing Paperclip task and inspect every file read, tool call, score rationale, and exact dollar cost side by side.
 - **Swap models anytime:** When the next DeepSeek, GLM, or Qwen checkpoint lands on OpenRouter, update the model on your Paperclip agent—GitHub keeps sending webhooks to the same App with zero re-installation and zero Actions YAML.
+
+![Paperclip Agent Run Trace showing exact input, output, and cached token counts, dollar cost receipt, tool calls, and final review summary](../user-guides/screenshots/light/github-review/run-trace.png)
+
+*Clicking **Details** on any check opens the Paperclip run trace with every tool call, token count, and exact dollar cost.*
 
 ## Related guides
 

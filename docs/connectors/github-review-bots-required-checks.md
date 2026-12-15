@@ -6,6 +6,8 @@ seo_description: Turn structured 1-5 Paperclip agent assessments into a commit-b
 
 # Gate merges on 5/5 Paperclip reviews with GitHub Rulesets
 
+![5/5 Required Checks — Cliptoon agents showing a PR moving from 3/5 Blocked to 5/5 Ready to merge with GitHub Rulesets](../user-guides/screenshots/light/heroes/github-review-bots-required-checks-hero.png)
+
 A Paperclip review bot can score a pull request `3/5` and still let anyone click **Merge**—by design. Installing a GitHub Review Bot never modifies your GitHub branch protection or rulesets, because granting repository access, choosing review triggers, and blocking merges are three separate decisions. When you are ready to enforce review quality on `main`, add the **Paperclip Review** check to a GitHub Branch Ruleset so GitHub waits for a validated passing score on the exact commit being merged.
 
 This tutorial covers four steps: why reviews stay advisory by default, how Paperclip validates structured `1–5` assessments into commit-bound checks, how to require **Paperclip Review** in GitHub Rulesets, and how repeat pushes and formal GitHub approvals interact with that gate.
@@ -63,12 +65,24 @@ Configure merge enforcement explicitly inside GitHub—Paperclip never changes r
 
 In Paperclip **Settings → When to run**, verify **New pull request** and **Updated commits** are enabled so new pushes automatically trigger a fresh check without waiting for a manual `@mention`.
 
+![GitHub Branch Ruleset requiring Paperclip Review pinned to the dedicated bot GitHub App source on main](../user-guides/screenshots/light/github-review/github-ruleset.png)
+
+*Requiring `Paperclip Review` in **Settings → Rules → Rulesets** on `main` and pinning the expected source to your bot's dedicated GitHub App.*
+
 ## 4. What happens when a PR gets `3/5` and you push a fix
 
 1. **Blocked at `3/5`:** The bot finds a real defect, posts inline findings and a `3/5` summary, and Paperclip publishes a red `Failure` check on commit `A`. GitHub blocks the **Merge pull request** button.
 2. **Push fix commit `B`:** Every check is strictly bound to its commit SHA—an older passing result never carries forward, and stale runs cannot overwrite newer heads. Pushing commit `B` wakes the same Paperclip task automatically (when **Updated commits** is enabled) or on `@app-slug`.
 3. **Validated `5/5` unlocks merge:** The bot reviews commit `B`, submits a complete `5/5` assessment, updates its single main PR comment in place, and Paperclip flips `Paperclip Review` to green `Success` on commit `B`. GitHub unlocks the merge button.
 4. **If automatic runs are filtered out on a gated branch:** Paperclip publishes an `Action required` check prompting an authorized linked member or sponsored external contributor to trigger the review with `@app-slug`.
+
+![GitHub PR blocked by a failing required 3/5 Paperclip Review check with Must-fix finding at src/webhooks/stripe.ts:84](../user-guides/screenshots/light/github-review/pr-review-check.png)
+
+*Commit `a4f91c2` blocked at `3/5` by the required `Paperclip Review` check run with an inline Must-fix finding.*
+
+![Paperclip Reviews tab showing commit-bound history moving from 3/5 Below threshold on a4f91c2 to 5/5 Passed on b82e4d1](../user-guides/screenshots/light/github-review/reviews-tab.png)
+
+*After pushing the fix commit `b82e4d1`, Paperclip validates a fresh `5/5 · Passed` assessment and flips `Paperclip Review` green to unlock merge.*
 
 ## Keep formal GitHub approvals separate
 
