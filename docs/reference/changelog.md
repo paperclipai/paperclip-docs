@@ -16,7 +16,7 @@ The docs track Paperclip's [calendar-versioned](https://github.com/paperclipai/p
 <summary>Docs for v2026.1214.0 <span class="accordion-meta">December 14, 2026</span></summary>
 <div class="accordion-body">
 
-This release is a quality pass. Task lists page through everything, Recents is kept on the server so it follows you between browsers, the composer gets list editing and lets you stop a run while it is still starting, and three connectors join the catalog. Most CLI commands no longer insist on `--company-id`, and the reference pages catch up with a long list of adapter, API and deployment changes.
+This release is a quality pass. Recents is kept on the server so it follows you between browsers, the composer gets list editing and lets you stop a run while it is still starting, and three connectors join the catalog. Most CLI commands no longer insist on `--company-id`, and the reference pages catch up with a long list of adapter, API and deployment changes.
 
 **New pages**
 
