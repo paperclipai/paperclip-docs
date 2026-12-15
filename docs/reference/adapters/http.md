@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1214.0
 seo_title: HTTP Webhook Adapter
 seo_description: Send a JSON webhook to a service you control. Use it when the runtime is remote, long-lived, or already exposed as an API rather than a local CLI.
 ---
@@ -32,7 +32,7 @@ The `http` adapter sends a JSON webhook request to a service you control. Use it
 |---|---:|---|
 | `url` | yes | Absolute `http://` or `https://` endpoint. |
 | `method` | no | HTTP method to use. Defaults to `POST`. |
-| `headers` | no | Extra request headers. |
+| `headers` | no | Extra request headers. An `X-Paperclip-Run-Id` entry is ignored (see [Request Body](#request-body)). |
 | `payloadTemplate` | no | JSON object merged into the request body before the standard Paperclip fields are added. |
 | `timeoutMs` | no | Request timeout in milliseconds. `0` means no timeout. |
 
@@ -65,6 +65,8 @@ Example body shape:
   "customField": "value"
 }
 ```
+
+Every request also carries an `X-Paperclip-Run-Id` header set to the same `runId`. Paperclip sets this header itself, so if your `headers` field includes `X-Paperclip-Run-Id` in any letter case, that entry is dropped. When your service calls back into the Paperclip API for this run, send the same header so the server knows which run the call belongs to.
 
 Your service can use `PAPERCLIP_API_URL` and a Paperclip API key to call back into the control plane after it finishes.
 

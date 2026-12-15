@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: OpenAI Connector
 seo_description: Give agents OpenAI model access with a Codex subscription sign-in or an API key. Runtime requirements, assignment, a test run, and fixes.
 ---
@@ -13,7 +13,7 @@ Two ways to authenticate: a subscription sign-in through the Codex CLI, or an Op
 ## Before you connect
 
 - Either a plan that covers Codex CLI sign-in, or an OpenAI API key from the [OpenAI dashboard](https://platform.openai.com/api-keys).
-- An agent that runs on Codex: the **Codex** adapter, or **Paperclip Runner** with the **Codex** provider. A standard OpenAI connection is not compatible with a Claude or OpenCode harness. For a compatible Responses endpoint, see [Custom model providers](custom-model-providers.md).
+- An agent that can use it. With a subscription: the **Codex** adapter, or **Paperclip Runner** with the **Codex** provider. With an API key, also an OpenCode or Pi agent whose model starts with `openai/`. A standard OpenAI connection is not compatible with a Claude harness. For a compatible Responses endpoint, see [Custom model providers](custom-model-providers.md).
 - For subscription sign-in only: a sign-in environment — the Paperclip server host, a sandbox environment that supports interactive sign-in, or an agent computer from a plugin environment. See [With a subscription](#with-a-subscription).
 
 ## Choose a sign-in method
@@ -59,7 +59,7 @@ Sign-in runs in a **sign-in environment**, and there are three kinds. Which ones
 | **The Paperclip server host** | The `codex` CLI and Python 3 on that host (the Docker image includes both), and an active local environment | Paperclip runs the sign-in on the host for you and shows a **Sign in to OpenAI** link and a one-time code in your browser. You don't need a terminal |
 | **A sandbox environment** | A sandbox whose provider supports interactive sign-in, configured by an administrator | Sign-in happens in the environment Paperclip provides; no terminal on the server host is required |
 
-When more than one is available Paperclip shows a **Sign-in environment** selector. You might sign in on one environment and have the agent run on another; the environment you choose here is used only for signing in.
+You don't choose the sign-in environment during setup; Paperclip picks it for you. You might sign in on one environment and have the agent run on another.
 
 **On the Paperclip server host:**
 
@@ -67,6 +67,8 @@ When more than one is available Paperclip shows a **Sign-in environment** select
 2. Paperclip displays a one-time code. Copy it with **Copy the code**.
 3. Select **Sign in to OpenAI**, enter the code on OpenAI's page, and authorize.
 4. When Paperclip says *"Codex CLI is signed in. Click Connect to use this account."*, select **Connect**. The attempt stays open for 30 minutes before it expires.
+
+Server-host sign-in doesn't work when the Paperclip server runs on native Windows. The attempt fails right away with *"Subscription browser sign-in is not supported on native Windows because it requires a Unix terminal. Run Paperclip in WSL, Docker, or on a Linux or macOS host, then start sign-in again."*
 
 If you want a different OpenAI account before connecting, select **Use a different account**. If the attempt expires or fails, select **Start sign in**. When an attempt can't continue, Paperclip says why, for example: *"This sign-in attempt expired. Start sign-in again."*, *"This sign-in attempt was cancelled or replaced by a newer one. Start sign-in again."*, or *"This sign-in already connected the account."* if that attempt already finished.
 
@@ -78,7 +80,7 @@ If server-host sign-in is unavailable you will see *"Server-host subscription si
 
 **In a supported sandbox:**
 
-1. Select the sandbox in **Sign-in environment**, if a selector is shown, and choose subscription authentication.
+1. Choose subscription authentication.
 2. Wait for Paperclip to prepare the sign-in link, then use **Sign in to OpenAI** to open it.
 3. If Paperclip displays a device code, enter it on the provider's sign-in page. Complete authorization and return to Paperclip.
 4. Wait for Paperclip to finish the connection. If the attempt expires or fails, start a new attempt; an open provider page alone does not establish that the credential was saved.
@@ -178,7 +180,7 @@ Watch the run itself — a connection can look healthy and still fail at run tim
 | *"This connection is not permitted for this agent"* | The connection is not installed for that agent or company-wide | Install it for the agent on the connection's access settings |
 | A subscription connection made during the preview stops working | Preview-era subscription credentials are not reusable and must be re-established | Reconnect the account |
 | **Sign in** is unavailable | No sign-in environment is offered on this deployment | Ask an administrator whether a sandbox sign-in environment can be enabled; otherwise use an API key |
-| Server-host sign-in never shows a code, or says *"The server restarted during sign-in. Start sign-in again."* | The `codex` CLI or Python 3 is missing on the Paperclip server host, or the server restarted mid-attempt | Install the missing tool on the host (the Docker image already has both), then select **Start sign-in again** |
+| Server-host sign-in never shows a code, or says *"The server restarted during sign-in. Start sign-in again."* | Python 3 is missing on the Paperclip server host, or the server restarted mid-attempt | Install Python 3 on the host (the Docker image already has it), then start sign-in again |
 | Status **expired** or **needs attention** | The credential rotated or the key was revoked | Reconnect the account |
 | Runs fail with a quota error | OpenAI's plan or key limits, not a Paperclip limit | On a subscription, select **Check usage** on the saved account to see which window is exhausted and when it resets. Otherwise check usage with OpenAI |
 

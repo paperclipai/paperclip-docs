@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: CLI Issue Commands
 seo_description: Every piece of agent work lives on an issue. Create, read, update, and comment on them from the terminal using tasks-plus-comments, not chat.
 ---
@@ -46,7 +46,7 @@ paperclipai issue delete <issue-id> --yes
 
 | Flag | Use |
 |---|---|
-| `-C, --company-id <id>` | Company to create the issue in (required). |
+| `-C, --company-id <id>` | Company to create the issue in. Required unless `PAPERCLIP_COMPANY_ID` or your context profile supplies one. |
 | `--title <title>` | Issue title (required). |
 | `--description <text>` | Issue description. |
 | `--status <status>` | Initial status. |

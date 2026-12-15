@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Coordinator Workspace
 seo_description: The standard Paperclip workspace, built around Chat, Tasks, and Inbox, so a conversation leads straight to assigned tasks and the decisions they raise.
 ---
@@ -51,11 +51,15 @@ Looking for something? Click the search icon beside the organization menu, at th
 
 Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas & Responsibilities dashboard** experiment is on), **Projects**, **Routines**, **Artifacts**, **Agents**, **Skills**, **Plugins**, **Audit**, and **Settings**, plus **Cases** when that experiment is on. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. To take one back off, hover it and click its unpin icon.
 
+**Plugins** starts out pinned. You can unpin it like any other page.
+
 You can pin agents too, from the chat [contact list](agent-chat.md#opening-a-chat) or the **Agents** list. A pinned agent opens straight into your chat with it. Pages and agents share one list, in the order you pinned them, and you can drag a row by its grip to reorder it (or use the keyboard on the grip). Pins are saved in this browser, for your account, and a pinned agent only shows while its company is selected.
 
-Below **More**, **Recents** mixes your recent tasks, your agent conversations, and projects you've visited in this session, newest first. Opening a task moves it to the top. Chats show the agent's avatar and name. The list scrolls on its own, so a long history doesn't crowd the rest of the sidebar. It only appears once it has something to list. To tuck the whole list away, click the arrow beside the **Recents** heading.
+Below **More**, **Recents** mixes your recent tasks, your agent conversations, and projects you've visited in this session, newest first. Opening something doesn't reorder the list. A task or project you open for the first time is placed by when it was last updated, and one that's already listed keeps its place. What you do on a task's page yourself, such as commenting on it or changing it, moves it to the top. Chats show the agent's avatar and name. The list scrolls on its own, so a long history doesn't crowd the rest of the sidebar. It only appears once it has something to list. To tuck the whole list away, click the arrow beside the **Recents** heading.
 
-Recents only lists tasks you've taken part in yourself: ones you created, are assigned, have commented on or changed, or that are waiting on a request to you. Opening a task you haven't been involved in doesn't add it, and neither does work that agents or routines did in your name. A task you archive from your inbox leaves Recents. Done and cancelled tasks stay. A task whose title or status changes is kept up to date without jumping up the list; only what you do yourself moves it.
+Recents lists tasks you've opened or created yourself, and ones you commented on or changed from their page. A task created by a routine you ran by hand shows up too, before you open it. Your Recents tasks are stored on the server for each company, so you see the same list, in the same order, wherever you sign in. A task you archive from your inbox leaves Recents. Done and cancelled tasks stay. When someone else changes a task's title or status, Recents shows the change without moving the task up the list.
+
+If this browser kept your Recents itself before they moved to the server, Paperclip copies up to 200 of the newest to the server the first time it loads your Recents for that company, then removes the copy from the browser. If that copy fails, the browser keeps its list and Paperclip tries again the next time it loads your Recents.
 
 Each task, subtask included, has its own row. A task with something new for you shows its title in bold with a small unread dot.
 
@@ -96,7 +100,7 @@ Cards that settle or get accepted animate briefly. If your system asks for reduc
 
 ## Document panels
 
-Documents an agent writes or links don't take over the thread. They show up as compact chips. A saved plan reads **Open** followed by its title and *in the sidebar*, and clicking it opens the document in the task's side panel. While the agent is still writing it, the chip reads **Writing** instead. Saved plans stay in the conversation in the order they were written.
+Documents an agent writes don't take over the thread. A saved plan shows as a compact row with the plan's title, like the [file rows](../guides/day-to-day/artifacts.md#files-in-the-task-thread) in the thread, and clicking it opens the plan in the task's side panel. While the agent is still writing it, a chip reads **Writing** followed by the plan's title instead. Saved plans stay in the conversation in the order they were written. If whoever runs your instance [holds the older cards in place](../guides/day-to-day/artifacts.md#if-your-instance-shows-the-older-cards), a saved plan reads **Open** followed by its title and *in the sidebar* instead.
 
 ## The Tasks page
 
@@ -123,13 +127,13 @@ The first time you open **Tasks**, you start on **All tasks**. After that, Paper
 
 A link can choose the view for you. A link that names a view opens that view, and a link that filters the company's tasks opens **All tasks** unless it names an organization view. Either way, that view becomes the one Paperclip remembers. An older link to the Inbox, such as `/inbox/mine` or `/inbox/blocked`, opens the matching view on Tasks and keeps the rest of its address.
 
-In the organization views you can search, filter, and switch between list and board. The list shows the most recently updated tasks first until you choose another sort, and no column header is highlighted until you do. Status, assignee, and label filters and your sort are kept in the page address, so you can reload or share a filtered list. In **All tasks**, a matching subtask also shows its parent tasks for context once they're loaded. **Needs attention** lists only the tasks with a decision waiting.
+In the organization views you can search, filter, and switch between list and board. Paperclip remembers whether you last used list or board, in this browser, for each company and account. The list shows the most recently updated tasks first until you choose another sort, and no column header is highlighted until you do. Status, assignee, and label filters and your sort are kept in the page address, so you can reload or share a filtered list. In **All tasks**, a matching subtask also shows its parent tasks for context once they're loaded. **Needs attention** lists only the tasks with a decision waiting.
 
-Outside **Needs attention**, task rows in the list have an archive button too. It archives the task for you only: the task leaves your Mine and Unread views but stays in **All tasks** and its status views. A **Task archived** notice offers **Undo**, and **Archived** lists the tasks you currently have archived. See [Archive](../guides/day-to-day/issues.md#archive).
+Outside **Needs attention**, task rows in the list have an archive button too. It archives the task for you only: the task leaves your Mine and Unread views but stays in **All tasks** and its status views. **Archived** lists the tasks you currently have archived. See [Archive](../guides/day-to-day/issues.md#archive).
 
 The **Assignee** column shows each agent's avatar or person's profile picture beside the name, and unassigned rows have none. Your columns and their order are remembered per person and company.
 
-Every organization view except **Needs attention** loads in pages, so use **Load more tasks** to pull in more. If a search or filter matches nothing, you'll see *"No tasks match this view"*. **Clear filters** then takes you to **All tasks**, except in **Needs attention** and **Archived**, where it clears the filters and keeps you there.
+Every organization view, **Needs attention** included, loads in pages, and so does **Archived**. Click **Load more tasks** to pull in more. The other **My work** views page the same way; see [The Inbox](../guides/day-to-day/issues.md#the-inbox). While you're searching or filtering, more tasks load only when you click the button. If loading more fails, you'll see *"Couldn’t load more tasks."* and **Retry loading tasks**. If a search or filter matches nothing, you'll see *"No tasks match this view"*. **Clear filters** then takes you to **All tasks**, except in **Needs attention** and **Archived**, where it clears the filters and keeps you there.
 
 ## Inbox
 

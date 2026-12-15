@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: CLI Run and Heartbeat Commands
 seo_description: A heartbeat run is one server-side execution of an agent. Trigger runs, follow them, and inspect what the adapter actually did.
 ---
@@ -54,6 +54,8 @@ paperclipai run live --company-id <company-id> --limit 50 --min-count 5
 |---|---|---|
 | `run list` | `--agent-id <id>`, `--limit <n>` | Lists heartbeat runs for the company, newest first. Filter to a single agent with `--agent-id`; set the result count with `--limit` (200 by default, 1,000 at most). |
 | `run live` | `--limit <n>`, `--min-count <n>` | Lists only queued and running runs. `--min-count <n>` pads the result with recent *completed* runs up to that count, so a quiet company still shows recent history instead of an empty list. |
+
+> **Note:** `run list` returns one page and cannot page further. When the page comes back full, it prints a warning on stderr that more runs may exist; below the 1,000 cap the warning tells you to raise `--limit`. The `--json` output on stdout is left untouched.
 
 Both commands print one inline record per run in text mode, showing the run `id`, `status`, `agentId`, `invocationSource`, `triggerDetail`, `startedAt`, `finishedAt`, and `logBytes`. Pass `--json` for the full run objects.
 

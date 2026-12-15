@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1214.0
 seo_title: CLI Setup Commands
 seo_description: Stand up a Paperclip instance, repair a broken one, or change the settings the server runs on — the commands that touch install and launch.
 ---
@@ -21,7 +21,7 @@ Reach for setup commands when you need to:
 - print the environment block a remote deployment will need ([`env`](#paperclipai-env))
 - change deployment mode, database, storage, secrets, or logging ([`configure`](#paperclipai-configure))
 - take a one-off database snapshot ([`db:backup`](#paperclipai-dbbackup))
-- trust a private hostname in authenticated mode ([`allowed-hostname`](#paperclipai-allowed-hostname))
+- let a hostname reach a private instance ([`allowed-hostname`](#paperclipai-allowed-hostname))
 - bootstrap and launch a local server in one step ([`run`](#paperclipai-run-local-bootstrap))
 - keep an instance running in the background across logins ([`service`](./service.md))
 - install, update, roll back, or remove the CLI itself ([Installing the CLI](./installation.md) and [Update Paperclip](../../how-to/update-paperclip.md))
@@ -123,7 +123,7 @@ It loads the config's `.env`, then runs these checks in order, stopping early on
 - agent JWT secret
 - secrets adapter (on Windows, this skips the local key file's permission check, because Windows can't restrict that file with `chmod`)
 - storage
-- database connectivity
+- database (connects to `DATABASE_URL` when it is set, otherwise to the PostgreSQL connection string in your config; for embedded PostgreSQL it checks the data directory)
 - LLM provider
 - log directory
 - listen port
@@ -234,7 +234,7 @@ paperclipai db:backup --json
 
 ## `paperclipai allowed-hostname`
 
-Add a hostname to the instance's allowlist so it is accepted in authenticated/private mode. Use it when Paperclip rejects a host that should be trusted on a private network (for example a Tailscale machine name).
+Allow a hostname to reach a private Paperclip instance. Use it when Paperclip answers a request with `This hostname is not allowed for this Paperclip instance.` for a host you trust (for example a Tailscale machine name).
 
 ```sh
 paperclipai allowed-hostname dotta-macbook-pro
@@ -247,7 +247,9 @@ paperclipai allowed-hostname my-host.ts.net
 | `-c, --config <path>` | Path to the config file. |
 | `-d, --data-dir <path>` | Isolate all local state from `~/.paperclip`. |
 
-The command updates the local config in place. A new entry takes effect only after you **restart the server**. Allowed hostnames are enforced only in `authenticated` + `private` mode; in any other mode the command notes that the setting is inert.
+The command adds the hostname to `server.allowedHostnames` in the local config. When the entry is new, it reminds you to restart the Paperclip server for the change to take effect.
+
+Paperclip checks the list whenever the instance's exposure is `private`: in `local_trusted` mode and in `authenticated` + `private` mode. In `authenticated` + `public` mode it does not check the list.
 
 ---
 

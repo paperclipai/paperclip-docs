@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Chat-Style Tasks
 seo_description: Read what an agent said and what it actually did in one stream — thinking, commands, and diffs inline, instead of a comment thread beside a transcript.
 ---
@@ -161,9 +161,11 @@ The placeholder text follows your choice, so you can tell at a glance what will 
 - **Model.** Choose the exact model for this message from the list, or type in **Search or paste a model ID** to use one that isn't listed. Leave it on the harness default if you don't mind which.
 - **Effort.** A slider sets how much effort the model puts in — from **Off** or **Minimal** up to **Extra High**, **Max**, or **Ultra**, depending on the model. It only offers the levels that model and its engine actually support, so you won't see a control the agent would quietly ignore. Supported Codex configurations also offer a **Fast mode** toggle.
 
+Up to five assignees you've picked recently in this company come first in the assignee list. Paperclip remembers them in this browser.
+
 While the picker is open, its button reads **Select model** so it doesn't jump around as you drag the slider. It shows your choice again once you close it. The effort slider includes **Default** as well as the supported levels. **Reset to agent default** puts the model, effort, and Fast mode back to how the agent is configured. Agents that don't let Paperclip pick a model — ones that run a command, call an HTTP endpoint, or route through a gateway — say so in the picker instead of showing a model list. On a phone, the picker opens full-screen.
 
-**Questions wait above the composer.** When an agent asks a question, wants a confirmation, or has something for you to review, its card appears above the text box. If several need a response, the **pending** control lets you move between them. The composer stays usable underneath. When a confirmation asks you to review one of this task's documents, the document's name on the card is a link to that document. A plan review doesn't get that link.
+**Questions wait above the composer.** When an agent asks a question, wants a confirmation, or has something for you to review, its card appears above the text box. If several need a response, the **pending** control lets you move between them. To get a card out of the way without dismissing it, use the arrow button beside its **×** to collapse it to its title bar, and the same button to expand it again. The composer stays usable underneath. When a confirmation asks you to review one of this task's documents, the document's name on the card is a link to that document. A plan review doesn't get that link.
 
 Questions and other cards behave a little differently when you'd rather not deal with them right now:
 
@@ -200,15 +202,19 @@ A message counts down only when all of these are true:
 
 The five seconds run from the last change to the message, and never start before the row first offers the countdown. So a message that waited while steering was unavailable still gets the full window. Clicking **Edit** pauses the countdown until you save, and saving starts a fresh five seconds. **Cancel** keeps the message in the queue and brings back the normal **Steer** button, for as long as this page stays open. If you reload, the countdown returns. Paperclip tries each version of a message once per page load. If that attempt fails, you see *Couldn’t steer. Message is still queued.* and the message waits in the queue as usual.
 
-**A monitor that comes due mid-run waits its turn.** If a [monitor](../guides/day-to-day/issues.md#the-issue-detail-sidebar) check falls due while a run is still active, the strip above the composer reads **Monitor waits for current run**, with *"The check can start after the current run finishes saving its work."* and the time it was scheduled for. It goes back to the normal display when the run clears.
+**Monitor notices step aside during a run.** While a run is active on the task, the [monitor](../guides/day-to-day/issues.md#the-issue-detail-sidebar) banner under the task title and the monitor strip above the composer are hidden. They come back after the run, if the monitor is still waiting for its next check.
 
 **Choose a project when you create the task.** **New Task** uses the same composer, with a **Project** picker above the text box. Search by project name, choose a recent project, or select **No project**. Model and effort are part of the task's initial run settings; the project is a property of the task, not a per-message override.
 
+**New tasks start with your last model and effort.** When you pick a model or effort for a new task, Paperclip remembers your choice in this browser for that agent. Your next new task for the same agent starts with it.
+
 **Press Enter to send**, and **Shift+Enter** for a new line. ⌘+Enter (Ctrl+Enter on Windows and Linux) also sends. When an autocomplete menu is open, Enter can pick an item from it rather than sending. If your instance would rather keep plain Enter for new lines, an admin can turn on **Command/Ctrl+Enter to Submit** in **Settings → Experimental**. Enter then adds a new line, and only ⌘+Enter or Ctrl+Enter sends, in task replies and new tasks alike.
+
+**Lists keep going.** In a bulleted or numbered list, **Shift+Enter** starts the next item (plain **Enter** when **Command/Ctrl+Enter to Submit** is on), **Tab** indents the item, and **Shift+Tab** moves it back out. Press the same new-line key on an empty item to move it out a level, or to end the list when it's already at the top level. Outside a list, Shift+Tab still switches modes.
 
 ### Stop, pause, and resume
 
-While the task has a live run, an empty composer shows **Stop** to people who can manage task controls. Click it to pause the task's work; on a parent task this pauses the subtree too. The same action is available as **Pause work** or **Pause subtree** in the task menu. Typing text or adding an attachment changes the button back to Send. The keyboard send shortcut never invokes Stop.
+While the task has a live run, an empty composer shows **Stop** to people who can manage task controls. You don't have to wait for the agent to start: **Stop** appears as soon as you send, while the run is still getting ready. Click it to stop the agent's current run. To pause the task's work instead, use **Pause work** (**Pause subtree** on a parent task) in the task menu. When you type text or add an attachment, the main button changes back to Send and a **Stop** button stays beside it, so you can stop the run without losing your draft. The keyboard send shortcut never invokes Stop.
 
 **Stop** also shows while the task's run is queued and hasn't started yet. Stopping then cancels that queued run, sets an **In Progress** task back to **Todo**, and the agent moves on to its next task. See [Tasks waiting in an agent's line](../guides/day-to-day/issues.md#tasks-waiting-in-an-agents-line).
 

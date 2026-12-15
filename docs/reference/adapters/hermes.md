@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Hermes Adapter
 seo_description: Run Hermes Agent by Nous Research on the Paperclip host, with persistent memory and a 30-plus tool suite available to the agent on every run.
 ---
@@ -67,6 +67,13 @@ seo_description: Run Hermes Agent by Nous Research on the Paperclip host, with p
 Hermes manages its own model. Set it in `~/.hermes/config.yaml` or through Hermes's own configuration, and leave the adapter's `model` field empty. This keeps the "add a Hermes agent" flow one-click: if Hermes is already configured on your machine, you're done.
 
 To pin a different model for one agent, set the optional `model` field in the adapter config, for example `anthropic/claude-sonnet-4`. Paperclip passes it to Hermes with `-m`.
+
+### Local models without an API key
+
+If Hermes talks to a model server on your own machine, you don't need a provider API key. The environment test still looks for one, and when it finds none it warns *"No LLM API keys found in environment"*. It reports an info check (`hermes_local_endpoint_no_api_key`) instead of that warning when that file doesn't set `model.api_key` and both of these hold:
+
+- `model.base_url` in `~/.hermes/config.yaml` is an `http` or `https` address on `localhost`, `127.0.0.1`, or `[::1]`.
+- `model.default` is set in that file and matches the agent's `model` field, or `model.default` is set and the agent's `model` field is empty.
 
 ---
 

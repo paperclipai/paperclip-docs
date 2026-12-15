@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Claude Code Adapter
 seo_description: Run Anthropic's Claude Code CLI on the Paperclip host, with session persistence, skills injection, and configuration managed from your agent.
 ---
@@ -80,7 +80,7 @@ The `effort` choices in the agent form follow the model you pick:
 
 | Model | Effort levels |
 |---|---|
-| `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-fable-5-2`, `claude-fable-5-1`, `claude-fable-5` | `low`, `medium`, `high`, `xhigh`, `max` |
+| `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-haiku-5-5`, `claude-fable-5-2`, `claude-fable-5-1`, `claude-fable-5` | `low`, `medium`, `high`, `xhigh`, `max` |
 | `claude-opus-4-6`, `claude-sonnet-4-6` | `low`, `medium`, `high`, `max` |
 | `claude-haiku-4-5` and other `claude-haiku-*` models | No effort control |
 | Other models | `low`, `medium`, `high` |
@@ -157,6 +157,7 @@ Discovered models are cached for about a minute (keyed to the API key and base U
 >
 > - Claude Opus 5.5 (`claude-opus-5-5`, or `us.anthropic.claude-opus-5-5` on Bedrock) needs Claude Code `2.1.280` or newer.
 > - Claude Sonnet 5.5 (`claude-sonnet-5-5`, or `us.anthropic.claude-sonnet-5-5` on Bedrock) needs Claude Code `2.1.284` or newer.
+> - Claude Haiku 5.5 (`claude-haiku-5-5`, or `us.anthropic.claude-haiku-5-5` on Bedrock) needs Claude Code `2.1.293` or newer.
 > - Claude Fable 5.2 (`claude-fable-5-2`, or `global.anthropic.claude-fable-5-2` on Bedrock) needs Claude Code `2.1.321` or newer.
 > - Claude Fable 5.1 (`claude-fable-5-1`, or `us.anthropic.claude-fable-5-1` on Bedrock) needs Claude Code `2.1.251` or newer.
 >
@@ -176,6 +177,8 @@ Discovered models are cached for about a minute (keyed to the API key and base U
 >
 > - Add `CLAUDE_CODE_EXECUTABLE` to the agent's `env`, pointing at a newer Claude Code you've installed.
 > - Set `engine` to `cli` so the run uses the Claude CLI on the host instead.
+>
+> Until you do, the task page shows the bundled version and the minimum the model needs, with no **Retry** button, and a retry request is refused with `409` and the code `claude_cli_version_incompatible`. A comment on the blocked task doesn't wake the agent either. Paperclip checks the agent's settings again each time, so once they no longer point the run at the bundled copy for that model, you can retry.
 >
 > Paperclip skips this check when the bundled copy isn't the one that runs: on a remote target, when you set a custom `agentCommand`, or when `CLAUDE_CODE_EXECUTABLE` is already in the agent's `env`.
 

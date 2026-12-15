@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: CLI Agent Commands
 seo_description: Hire, inspect, configure, and steer the AI workers doing your company's work, including adapters, budgets, and lifecycle changes.
 ---
@@ -41,7 +41,7 @@ paperclipai agent list --company-id <company-id>
 paperclipai agent get <agent-id>
 ```
 
-`agent list` requires `-C, --company-id <id>` and lists the company's agents with its role, status, who it reports to, and its monthly budget versus monthly spend (in cents). `agent get <agentId>` returns one agent record. Use `--json` on either when you are scripting.
+`agent list` needs a company (`-C, --company-id <id>`, or the one from `PAPERCLIP_COMPANY_ID` or your context profile) and lists the company's agents with its role, status, who it reports to, and its monthly budget versus monthly spend (in cents). `agent get <agentId>` returns one agent record. Use `--json` on either when you are scripting.
 
 ---
 
@@ -62,7 +62,7 @@ paperclipai agent hire --company-id <company-id> \
 | `agent create` | Create an agent directly from a `CreateAgent` JSON payload (`POST /api/companies/{id}/agents`). Use this when you have board authority and want the agent to exist immediately. |
 | `agent hire` | Create an agent *hire request* (`POST /api/companies/{id}/agent-hires`). Use this when hiring is governed and must pass through the board approval flow rather than landing as a live agent. |
 
-Both require `-C, --company-id <id>` and `--payload-json <json>`. The JSON is validated before it is sent, so a malformed payload fails locally with a clear error instead of a server round-trip.
+Both require `--payload-json <json>` and a company (`-C, --company-id <id>`, or the one from `PAPERCLIP_COMPANY_ID` or your context profile). `agent create` validates the JSON against the agent schema before it is sent, so a malformed payload fails locally with a clear error instead of a server round-trip.
 
 Both also accept `--runner <runner>`, which picks how the new agent executes: `auto` (the default), `paperclip`, or `legacy`. With `auto`, the server decides. A new Codex or Claude Code agent, for example, uses Paperclip Runner on supported macOS and Linux hosts. Pass `legacy` to keep the classic adapter. The flag overrides any `runner` field in your payload.
 
@@ -280,10 +280,10 @@ paperclipai agent instructions-file:delete <agent-id> --path notes.md --yes
 | `agent instructions-bundle` | Get the agent's managed instructions bundle. |
 | `agent instructions-bundle:update` | Update the bundle from an `UpdateAgentInstructionsBundle` JSON payload — for example switching `mode` to `managed`. |
 | `agent instructions-file:get` | Read one bundle-relative file. `--path <path>` is required. |
-| `agent instructions-file:put` | Create or update one bundle-relative file. Provide content inline with `--content <text>` or from disk with `--content-file <path>`; add `--clear-legacy-prompt-template` to drop an old prompt template in the same write. |
+| `agent instructions-file:put` | Create or update one bundle-relative file. Provide content inline with `--content <text>` or from disk with `--content-file <path>`; add `--clear-legacy-prompt-template` to drop an old prompt template in the same write. To save the entry file, pass `--base-revision-id <id>`; to save any other file in a managed bundle, pass `--base-hash <hash>`. Use `null` for a file that doesn't exist yet. You can't pass both flags. |
 | `agent instructions-file:delete` | Delete one bundle-relative file by `--path`. Because deleting an instructions file changes how the agent behaves from then on, the command refuses to run without `--yes`. |
 
-> **Warning:** `instructions-file:put` and `instructions-file:delete` can't send the base hash the server asks for, so they only work on supporting files in an external bundle. In a managed bundle, which is what a new agent gets by default, they return `422`. Saving the entry file (`AGENTS.md` by default) returns `422` in every mode, and you can't delete it. For those cases, use the [instructions file API](../api/agents.md#saving-files).
+> **Warning:** `instructions-file:delete` can't send the base hash the server asks for, so it only works on supporting files in an external bundle. In a managed bundle, which is what a new agent gets by default, it returns `422`. You can't delete the entry file (`AGENTS.md` by default) in any mode. For those cases, use the [instructions file API](../api/agents.md#saving-files).
 
 > **Tip:** Prefer `--content-file` over `--content` for anything multi-line. It keeps shell quoting out of the way and lets you version the instructions file in your own repo.
 
@@ -328,7 +328,7 @@ Profiles are saved as `profiles/<name>.json` in the CLI's local store. See [Loca
 
 ## `agent local-cli`
 
-This is the practical bridge for running Claude or Codex **locally** as a Paperclip agent. It accepts an agent ID or shortname/url-key, requires `-C, --company-id <id>`, and in one shot:
+This is the practical bridge for running Claude or Codex **locally** as a Paperclip agent. It accepts an agent ID or shortname/url-key, needs a company (`-C, --company-id <id>`, or the one from `PAPERCLIP_COMPANY_ID` or your context profile), and in one shot:
 
 1. Mints a long-lived agent API key (label it with `--key-name <name>`; defaults to a timestamped `local-cli` key).
 2. Installs the bundled Paperclip skills into `~/.codex/skills`, `~/.claude/skills`, and `~/.kimi-code/skills` as symlinks (respecting `CODEX_HOME` / `CLAUDE_HOME` / `KIMI_CODE_HOME` if set).
@@ -342,7 +342,7 @@ paperclipai agent local-cli claudecoder --company-id <company-id> --no-install-s
 
 | Flag | Use |
 |---|---|
-| `-C, --company-id <id>` | Required. The company the agent belongs to (also used to resolve a shortname). |
+| `-C, --company-id <id>` | The company the agent belongs to (also used to resolve a shortname). Required unless `PAPERCLIP_COMPANY_ID` or your context profile supplies one. |
 | `--key-name <name>` | Label for the created API key. Defaults to `local-cli`; an empty value falls back to a timestamped name. |
 | `--no-install-skills` | Skip installing skills into `~/.codex/skills`, `~/.claude/skills`, and `~/.kimi-code/skills`. Use this when you only want the key and exports. |
 

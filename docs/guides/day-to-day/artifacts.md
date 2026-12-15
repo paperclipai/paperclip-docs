@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Artifacts: Files Your Agents Produce
 seo_description: Documents, images, video, and exports from every task in one place. Filter by type, browse stacks by task, and read files in the in-app viewer.
 ---
@@ -252,7 +252,7 @@ Every instance gets the tiles and rows described above, and there's no setting f
 
 It changes how artifacts look, not what they are. Your artifacts, search, and links stay the same. Here's what differs.
 
-**On the Artifacts page**, a row of type filters (**All**, **Images**, **Videos**, **Documents**, **Text**, **Files**) stands in for the views, and the grouping control alone decides between stacks and a flat grid. Each stack is a card showing its task, how many artifacts it holds, and a small preview of the first few. Your type filter stays applied as you move in and out of a stack. Cards preview their contents: documents as readable plain text, text files as a short excerpt, images and videos visually, and other files by type. A card from a real file also lets you open it inline or download it.
+**On the Artifacts page**, a row of type filters (**All**, **Images**, **Videos**, **Documents**, **Text**, **Files**) stands in for the views, and a **Group artifacts** button next to the search box (**None**, **Task**, or **Parent task**) alone decides between stacks and a flat grid. Each stack is a card showing its task, how many artifacts it holds, and a preview of its first artifact. Your type filter stays applied as you move in and out of a stack. Cards preview their contents: documents as readable plain text, text files as a short excerpt, images and videos visually, and other files as a generic File placeholder. A card from a real file also lets you open it in a new tab or download it.
 
 **In a task's Artifacts tab**, outputs are grouped by the run that produced them, newest run first, under the name of the agent that ran it. Each output gets its own full-width card:
 

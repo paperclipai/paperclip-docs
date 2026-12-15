@@ -440,6 +440,10 @@
               "file": "../docs/connectors/linear.md"
             },
             {
+              "title": "LinkedIn",
+              "file": "../docs/connectors/linkedin.md"
+            },
+            {
               "title": "Make",
               "file": "../docs/connectors/make.md"
             },
@@ -470,6 +474,10 @@
             {
               "title": "Notion",
               "file": "../docs/connectors/notion.md"
+            },
+            {
+              "title": "Okara",
+              "file": "../docs/connectors/okara.md"
             },
             {
               "title": "OpenAI",
@@ -518,6 +526,10 @@
             {
               "title": "Speko",
               "file": "../docs/connectors/speko.md"
+            },
+            {
+              "title": "SpreadJam",
+              "file": "../docs/connectors/spreadjam.md"
             },
             {
               "title": "Stripe",

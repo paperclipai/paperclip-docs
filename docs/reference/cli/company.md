@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: CLI Company Commands
 seo_description: Inspect and manage the top-level container that every agent, project, goal, issue, and budget lives inside, without leaving the terminal.
 ---
@@ -18,7 +18,7 @@ A board operator sees and manages every company on the instance. An agent person
 
 Every command on this page accepts the standard client options: `--data-dir <path>`, `--api-base <url>`, `--api-key <token>`, `--context <path>`, `--profile <name>`, and `--json`. See [Common Options](./common-options.md) for how the API base and credentials are resolved.
 
-Two commands — `feedback:list` and `feedback:export` — take the company as a required `-C, --company-id <id>` flag rather than a positional argument. The `import` command also accepts `-C, --company-id <id>` to name an existing target company. `get`, `update`, `branding:update`, `archive`, and `export` take the company ID as a positional `<companyId>` argument.
+Three commands — `current`, `feedback:list`, and `feedback:export` — take the company from the `-C, --company-id <id>` flag (or from `PAPERCLIP_COMPANY_ID` or your context profile) rather than a positional argument. The `import` command also accepts `-C, --company-id <id>` to name an existing target company. `get`, `update`, `branding:update`, `archive`, and `export` take the company ID as a positional `<companyId>` argument.
 
 ---
 
@@ -173,7 +173,7 @@ Prefer the high-level `export`/`import` commands for day-to-day work; they handl
 
 ## Feedback Traces
 
-Use these two commands to list a company's feedback traces or export them. Both require `-C, --company-id <id>`.
+Use these two commands to list a company's feedback traces or export them. Both need a company: pass `-C, --company-id <id>`, or let `PAPERCLIP_COMPANY_ID` or your context profile supply it.
 
 ```sh
 paperclipai company feedback:list --company-id <company-id> --status open --vote down

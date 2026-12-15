@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: CLI Auth and Board Claim
 seo_description: Two identity flows for the command line, both built so token material never leaves your browser or CLI. Claim a board, log in by device code, rotate tokens.
 ---
@@ -50,7 +50,7 @@ Click it and the server does three things in a single transaction:
 
 1. Inserts an `instance_admin` role for your user (if you weren't one already).
 2. Deletes the `local-board` placeholder admin.
-3. Walks every company in the database and, for each one, either creates an `active`, `owner`-role membership for you or reactivates your existing membership and sets the role to `owner`.
+3. Walks every company in the database. Where you have no membership, it creates an `active`, `owner`-role membership for you. Where your membership isn't active, it reactivates it and sets the role to `owner`. A company where you're already an active member keeps your existing role.
 
 The button swaps to **Claiming…** during the request. When it returns successfully the page switches to **Board ownership claimed** with a link to open the board. The in-memory challenge is marked claimed and cannot be reused.
 

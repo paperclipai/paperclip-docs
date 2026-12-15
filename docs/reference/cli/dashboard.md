@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.609.0
+paperclip_version: v2026.1214.0
 seo_title: CLI Dashboard Commands
 seo_description: The at-a-glance company read from your shell — the same top-level numbers the board dashboard shows, fetched in a single call.
 ---
@@ -47,7 +47,7 @@ paperclipai dashboard get --company-id <company-id>
 
 These are the standard client flags shared by every company-scoped CLI command. For the full explanation of how authentication, context, and the API base are resolved, see [Common options](./common-options.md).
 
-> **Note:** `dashboard get` is one of the few commands where `--company-id` is genuinely required by the command definition itself. Even with a default company in your profile, it is worth passing `-C` explicitly in scripts so the target is unambiguous.
+> **Note:** Even with a default company in your profile, it is worth passing `-C` explicitly in scripts so the target is unambiguous.
 
 ---
 

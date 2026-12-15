@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Composio Connector
 seo_description: Connect Composio Connect or a configured session URL. Understand app authorization, aggregator permissions, and unverified setup steps.
 ---
@@ -38,6 +38,10 @@ Every tool starts as **Allowed**. Review broad execution and connection-manageme
 For an app without native setup, select **Connect** on its catalog card and choose Composio if more than one provider is offered. Pick a saved **Composio account** and select **Continue**. To save another gateway, choose **Connect a new account…** and select **Connect new account**.
 
 Paperclip checks whether that app is already active. If it needs authorization, use **Connect {app} in Composio**, finish the hosted sign-in, return, and select **I’ve connected it**. Paperclip checks the account again before reporting it connected. This flow creates no task and starts no agent run.
+
+Sometimes Composio doesn't return a sign-in link for the app. Paperclip then shows an error with a **Manage apps in Composio** button, which opens Composio's app management in a new tab so you can check what the app needs there.
+
+Buffer gets a direct route instead. Paperclip explains that Buffer needs a custom OAuth app in Composio, and offers **Connect directly to Buffer**. Create a key in Buffer under **Settings → API**, then select **Connect directly to Buffer**. It opens the [custom MCP server](custom-mcp-servers.md) setup with Buffer's name and `https://mcp.buffer.com/mcp` filled in. Choose **Key or token** there and paste the key.
 
 An expired or uncertain handoff is not retried silently. **Get a new link** lets you explicitly request another. Reusing a saved gateway keeps its access and action settings; it does not add new agent grants or create isolated permissions for this one app.
 

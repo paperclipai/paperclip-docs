@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Routines API
 seo_description: Paperclip's recurring execution layer. Run an agent on a schedule, fire it from a webhook, or kick it off manually, and see what a routine does not do.
 ---
@@ -956,6 +956,10 @@ Send `body` (1–20,000 characters). The new comment comes back `201`, and the a
 ### Resolve or reopen a thread
 
 Send `status`: `resolved` or `open`. Resolving an open thread records who resolved it and when; reopening a resolved thread clears that. Sending the status the thread already has leaves it unchanged. The response is the thread, and the activity records `routine.document_annotation_thread_resolved` or `routine.document_annotation_thread_reopened`.
+
+### When the description changes
+
+When [Update Routine](#update-routine) or a revision restore puts the description on a new revision, Paperclip moves each open thread to that revision and looks for its passage in the new text. The thread's `anchorState` and `anchorConfidence` say how well the passage was found, and the routine's activity records `routine.document_annotation_remapped` once for each thread it moved. Resolved threads stay on the revision they were anchored to.
 
 ### React to a comment
 

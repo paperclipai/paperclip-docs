@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Database Configuration
 seo_description: Paperclip runs PostgreSQL through Drizzle ORM. One schema across every supported mode — what differs is where Postgres runs and how it is reached.
 ---
@@ -80,6 +80,16 @@ DATABASE_URL=postgres://paperclip:paperclip@localhost:5432/paperclip \
 ```
 
 Use this mode when you want to mirror a normal PostgreSQL deployment more closely while still staying local.
+
+### Connecting over a Unix socket
+
+If your PostgreSQL server accepts connections on a Unix socket, put the socket directory in a `host` query parameter on `DATABASE_URL`:
+
+```sh
+DATABASE_URL=postgresql://paperclip@localhost:5432/paperclip?host=/run/postgresql
+```
+
+Paperclip then connects through the socket directory named in `host` instead of the hostname in the URL. The same form works in `DATABASE_MIGRATION_URL`.
 
 ---
 
@@ -172,6 +182,8 @@ The Drizzle schema under `packages/db/src/schema/` stays the same in every case.
 ## Upgrading
 
 Upgrading to v2026.1106.0 can take longer on instances with large run histories, because migration `0343` backfills who created each agent from the activity log, and `0345` and `0369` build indexes on large tables. Those index builds run `CONCURRENTLY`, outside a transaction, and are safe to rerun if interrupted.
+
+Upgrading to v2026.1214.0 can also take longer on instances with a lot of history, because migrations `0516`, `0517`, `0519`, and `0520` build new indexes on tables such as `heartbeat_runs`, `issues`, `issue_comments`, `activity_log`, `agent_wakeup_requests`, and `chat_actions`. Those index builds run `CONCURRENTLY`.
 
 ## What a database backup preserves
 

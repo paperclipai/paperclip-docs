@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1214.0
 seo_title: CLI Secrets Commands
 seo_description: Manage the API keys, tokens, and credentials agents consume at runtime without ever pasting a raw value into an agent's configuration.
 ---
@@ -8,7 +8,7 @@ seo_description: Manage the API keys, tokens, and credentials agents consume at 
 
 Use these commands when you need to manage API keys, tokens, and other credentials that agents and projects consume at runtime — without ever pasting the raw value into your shell history or leaking it into logs. The `secrets` group declares Paperclip-managed secrets, links to external provider vaults (AWS Secrets Manager and friends), audits where credentials are referenced, and migrates inline env values into proper secret references.
 
-Every command here is company-scoped or operates on a specific secret/provider-config ID, and every command accepts the [common client options](./common-options.md) (`--data-dir`, `--api-base`, `--api-key`, `--context`, `--profile`, `--json`). Company-scoped subcommands require `-C, --company-id <id>`.
+Every command here is company-scoped or operates on a specific secret/provider-config ID, and every command accepts the [common client options](./common-options.md) (`--data-dir`, `--api-base`, `--api-key`, `--context`, `--profile`, `--json`). Company-scoped subcommands need a company: pass `-C, --company-id <id>`, or let `PAPERCLIP_COMPANY_ID` or your context profile supply it.
 
 > **Warning:** Paperclip never prints secret values. `secrets list`, `declarations`, `usage`, and `access-events` return metadata only — names, keys, providers, status, and references — never the plaintext. The value is shown only at the moment you set it (and even then, prefer `--value-env` so it never lands in your shell history). Treat that as a hard guarantee and design your scripts around it.
 
@@ -157,7 +157,7 @@ paperclipai secrets usage <secret-id>
 paperclipai secrets access-events <secret-id> --json
 ```
 
-> **Tip:** Run `secrets usage` first whenever you plan to delete a secret. Deleting a secret that an agent's env still references will break that agent's runs.
+> **Tip:** Run `secrets usage` first whenever you plan to delete a secret. Deleting a secret removes the environment variables that use it from the agents, projects, routines and environments that set them, so their next runs start without it.
 
 ---
 

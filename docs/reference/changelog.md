@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Documentation Changelog
 seo_description: What changed in these docs — pages added, rewritten, or expanded — with every documentation update. For product releases, see the Paperclip changelog.
 ---
@@ -13,6 +13,35 @@ The docs track Paperclip's [calendar-versioned](https://github.com/paperclipai/p
 ---
 
 <details class="accordion" open>
+<summary>Docs for v2026.1214.0 <span class="accordion-meta">December 14, 2026</span></summary>
+<div class="accordion-body">
+
+This release is a quality pass. Task lists page through everything, Recents is kept on the server so it follows you between browsers, the composer gets list editing and lets you stop a run while it is still starting, and three connectors join the catalog. Most CLI commands no longer insist on `--company-id`, and the reference pages catch up with a long list of adapter, API and deployment changes.
+
+**New pages**
+
+- [LinkedIn](../connectors/linkedin.md): connect your LinkedIn profile so agents can read it and publish or delete posts under your name.
+- [SpreadJam](../connectors/spreadjam.md): the SpreadJam remote MCP connector, with reads allowed and writes asking first.
+- [Okara](../connectors/okara.md): the Okara remote MCP connector, set up the same way.
+
+**Updated pages**
+
+- [Coordinator workspace](../experimental/coordinator-workspace.md), [Issues](../guides/day-to-day/issues.md) and [Chat-Style Tasks](../experimental/task-chat.md): **Load more tasks** on every task list, Recents stored on the server (and imported from your browser the first time), list editing in the composer, a **Stop** button while a run is getting ready, collapsible question cards, saved plans shown as artifact rows, and changing status from the breadcrumb.
+- [Connect a custom MCP server](../connectors/custom-mcp-servers.md) and [Tool Gateway](api/tool-gateway.md): the background check when you add a server, **Setup incomplete** with a **Finish connecting** card, and the `probe-mcp` route.
+- [Issues API](api/issues.md): the new `recent-tasks/me` routes, the one-assignee rule and task-level attachments.
+- [Agent Commands](cli/agent.md) and the other CLI reference pages: the company can come from `-C, --company-id`, `PAPERCLIP_COMPANY_ID` or your context profile, and `instructions-file:put` works in managed bundles.
+- [Update Paperclip](../how-to/update-paperclip.md): `--beta` and `--nightly`, and `update` keeps the channel you are on.
+- [Agents](../guides/org/agents.md), [Routines](../guides/projects-workflow/routines.md), [Costs](../guides/day-to-day/costs.md) and [Set a monthly budget](../how-to/set-monthly-budget.md): **Terminate** asks first, the routine list's **Edit** opens the editor, and budget incident cards and paused-agent notices match the screen.
+- [Secrets API](api/secrets.md) and [Secrets Commands](cli/secrets.md): deleting a secret detaches it from the settings that used it.
+- [Claude Code](adapters/claude-code.md), [Codex](adapters/codex.md), [OpenCode](adapters/opencode.md), [Hermes](adapters/hermes.md), [Pi](adapters/pi.md), [Paperclip Runner](adapters/paperclip-runner.md) and [HTTP](adapters/http.md): Claude Haiku 5.5, tasks held while the bundled Claude Code is too old, the Codex prerelease rule, OpenCode provider keys, Hermes keyless local models, Pi 1.7.0 on the Runner, and the `X-Paperclip-Run-Id` header.
+- [Environment Variables](deploy/environment-variables.md) and [Database](deploy/database.md): `PAPERCLIP_ONBOARDING_MODELS`, `PAPERCLIP_ALLOWED_ATTACHMENT_TYPES`, PostgreSQL socket hosts, and a note on the index migrations that can make this upgrade slower on large instances.
+- [Plugin SDK](plugins/sdk.md): the task side panel's `closePath` and child tasks delivered as `issue.created`.
+- Smaller corrections on 32 more pages, among them [Connectors](../connectors.md) (request a missing plugin), [AWS](../connectors/aws.md), [Composio](../connectors/composio.md), [Artifacts](../guides/day-to-day/artifacts.md), [Execution Policy](../guides/power/execution-policy.md), [Task Watchdogs](../guides/projects-workflow/task-watchdogs.md) and [Setup Commands](cli/setup-commands.md).
+
+</div>
+</details>
+
+<details class="accordion">
 <summary>Docs for v2026.1207.0 <span class="accordion-meta">December 7, 2026</span></summary>
 <div class="accordion-body">
 

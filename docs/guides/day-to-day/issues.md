@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Issues: Creating and Tracking Work
 seo_description: Each issue is one unit of work tied to your company goal. Create them yourself or let the CEO do it, then track progress, comment, and close them.
 ---
@@ -65,6 +65,10 @@ Open **Tasks** to see the work across your company. The API calls these records 
    - **Column picker** — choose which trailing columns are visible: **Responsible**, **Kicked off by**, **Project**, **Workspace**, **Parent task**, **Tags**, and **Last updated**.
 
    These controls live in the toolbar next to the search input and persist per view.
+
+   In **Board** view, turning on the **Project** column shows each card's project name with its color.
+
+   **Long lists load in pages.** In list view, more tasks load as you scroll toward the bottom, or click **Load more tasks**. If loading more fails, you'll see *Couldn’t load more tasks.* and a **Retry loading tasks** button.
 
    **Your sort order travels with the link.** When you sort a task view, Paperclip writes your choice into the URL as `sortField` and `sortDir` (for example `?sortField=created&sortDir=desc`). Reload the page, come back through a return link, or send the link to a teammate, and the list opens in the same order.
 
@@ -261,13 +265,15 @@ Stopped work that needs triage — issues waiting on a decision, recovery, exter
 **All**
 The firehose. Shows every inbox-eligible item in the company, with a **Category** selector that lets you narrow to `All categories`, `My recent issues`, `Join requests`, `Approvals`, `Failed runs`, or `Alerts`. When Approvals are visible, a second `Approval status` selector filters by `All approval statuses`, `Needs action`, or `Resolved`.
 
+**Long lists load in pages.** **Mine**, **Recent**, **Unread**, **Blocked**, and the tasks under **All** load more as you scroll to the bottom, or when you click **Load more tasks**. While you're searching or filtering, more load only when you click the button. If loading more fails, you'll see *Couldn’t load more tasks.* and a **Retry loading tasks** button.
+
 ### Archive
 
 Archiving clears a task out of your personal lists. It's personal: it removes the item from your own **Mine** view, and in **Tasks** from **Unread** too, without changing its status on the underlying issue or approval, so the work still exists for whoever else is watching it.
 
 Where you can archive depends on your workspace:
 
-- **Coordinator workspace**, or Classic with **Combined Inbox + Task List**: use the archive button on a row in **Mine** or **Unread**, or on a task row in an organization view such as **All tasks**. Archived tasks still appear in **All tasks** and its status views. After you archive, a **Task archived** notice offers **Undo** for a few seconds.
+- **Coordinator workspace**, or Classic with **Combined Inbox + Task List**: use the archive button on a row in **Mine** or **Unread**, or on a task row in an organization view such as **All tasks**. Archived tasks still appear in **All tasks** and its status views.
 - **Classic Inbox**: archive is only available on **Mine**; on other tabs the button is hidden.
 
 To find a task you archived in the Coordinator workspace, or in Classic with **Combined Inbox + Task List**, open **Archived** from the **My work** views under **Tasks**. It lists only the tasks you've archived; in the Coordinator workspace, if there are none, it reads *No archived tasks*. Click a row's **Restore from archive** button to put the task back in your views. You don't always have to restore by hand: new activity on the task, such as a reply from someone else, can bring it back on its own.
@@ -320,6 +326,8 @@ Opening any task lands you on the detail view. On the default chat-style page, t
 
 ![A task's Properties tab in the side panel, beside the conversation](../../user-guides/screenshots/light/issues/detail-sidebar.png)
 
+To change a task's status without opening the panel, click the status icon in front of the task's name in the breadcrumb at the top of the page and pick a status from the list.
+
 The fields are grouped into sections, in this order. Some rows only appear when they have something to show.
 
 **Work**
@@ -370,7 +378,7 @@ The older **Classic Task Interface** shows the same fields in a stacked sidebar,
 In **Classic Task Interface**, the detail view also renders these sections outside Properties:
 
 - An **Issue Workspace card** that summarises the issue's project and its execution workspace binding — the same underlying concept the Workspace / Branch / Folder rows describe, but surfaced as a single card so it is visible even when the sidebar is collapsed.
-- An **Attachments** section. Images appear as thumbnails that open in a gallery modal; video attachments play back inline in a built-in player; non-image attachments render as file rows with their content type and size. Each attachment offers two actions: **open** previews it inline (images in the gallery, video in the player), while **download** saves the file to disk. Supported media includes images, PDF, text, CSV, JSON, video (mp4, webm, mov/quicktime), and zip archives. You can upload from the detail view when no attachments exist yet, and from an inline button otherwise.
+- An **Attachments** section, once the task has attachments. Images appear as thumbnails; click one to open it in a gallery. Videos play in a built-in player, Markdown files show a preview, and other files appear as rows with their content type and size. Everything except images has buttons to open and to download the file, and a video can also be browsed in the gallery. You can attach any type of file up to the instance's size limit, which is 10 MB unless the operator sets `PAPERCLIP_ATTACHMENT_MAX_BYTES`. Word, Excel, PowerPoint, and OpenDocument files (.odt, .ods, .odp) keep their file type even when your browser doesn't report one. A Markdown file you upload with **Upload attachment** becomes one of the task's documents instead. That button sits beside the documents until the task has an attachment, and in the **Attachments** header after that.
 
 <a id="tabs-in-the-properties-panel-experimental"></a>
 
@@ -650,7 +658,7 @@ When something changes on a task while you're looking at another page, a notific
 
 Each notification shows who made the change, with their name and avatar, whether it was a person or an agent. You don't get notifications for your own actions.
 
-The notification's heading is the task's title, and the line under it says what happened, for example *changed status from to do to in progress*, *set priority to high*, *reassigned the task*, or *changed the title*. For a comment, it shows the start of the comment as plain text. Click **View task** to open it. An update that changes none of the status, priority, assignee, title, or description doesn't pop up a notification.
+For a change to the task, the notification's heading is the task's title, and the line under it says what happened, for example *changed status from to do to in progress*, *set priority to high*, or *reassigned the task*. For a comment, the heading is who wrote it, and the line under it shows the start of the comment as plain text. Click **View task** to open it. An update that changes none of the status, priority, assignee, or description doesn't pop up a notification.
 
 ---
 
@@ -712,7 +720,7 @@ While your response is waiting, the agent can't hand the task back to you for re
 
 ## Stopping and resuming work
 
-An empty composer shows **Stop** while the task is running and you can manage task controls. Click it to create a manual pause; on a parent task it applies to descendants too. Typing a message or adding an attachment switches the button back to Send. Stop waits for affected runs to stop, and an unconfirmed stop reports an inline error.
+An empty composer shows **Stop** while the task has a live run and you can manage task controls. It also shows as soon as you send, while the run is still getting ready. Click it to stop the agent's current run. To pause the task instead, use **Pause work** (**Pause subtree** on a parent task) in the task menu. Once you type a message or add an attachment, the main button switches back to Send and a **Stop** button stays beside it. Stop waits for affected runs to stop, and an unconfirmed stop reports an inline error.
 
 ### Tasks waiting in an agent's line
 

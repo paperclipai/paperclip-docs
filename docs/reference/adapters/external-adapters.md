@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.609.0
+paperclip_version: v2026.1214.0
 seo_title: External Adapters
 seo_description: Ship an adapter as its own npm package or local directory when you want independent versioning, separate distribution, or private runtime code.
 ---
@@ -152,7 +152,7 @@ The UI parser is optional, but it is the difference between raw log text and a r
 
 ## Runtime Lifecycle
 
-1. Paperclip loads the adapter package at startup.
+1. Paperclip loads the adapter package at startup. A package that hasn't finished loading within 10 seconds is skipped, and the server log records a warning naming it.
 2. The plugin store records the package name, local path, and installed version.
 3. The adapter becomes available to the board UI and the server registry.
 4. The Adapter Manager can disable, reload, reinstall, or remove the adapter later.
