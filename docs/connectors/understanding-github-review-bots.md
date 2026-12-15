@@ -410,3 +410,9 @@ has its own job, and you choose each one deliberately.
 Storybook example: choose an agent, connect and install its App, link your
 account, configure the prompts, and watch a failing check turn green. It also
 shows the optional GitHub rule that makes the result a merge requirement.
+
+For focused next steps, see:
+
+- [Review your PRs with open models on OpenRouter](github-review-bots-open-models.md)
+- [Gate merges on 5/5 Paperclip reviews with GitHub Rulesets](github-review-bots-required-checks.md)
+- [Own your agentic code reviews on Paperclip Cloud](github-review-bots-cloud.md)

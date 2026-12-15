@@ -429,3 +429,9 @@ Select **Use saved credentials instead** to go back to step 2.
 For the general connector paths, see [GitHub](github.md) and
 [Set up the GitHub connector](github-setup.md). For the model behind every step,
 see [Understanding GitHub PR review bots](understanding-github-review-bots.md).
+
+### Further tutorials
+
+- [Review your PRs with open models on OpenRouter](github-review-bots-open-models.md) — run DeepSeek and GLM review bots side by side with full traces and per-PR cost receipts.
+- [Gate merges on 5/5 Paperclip reviews with GitHub Rulesets](github-review-bots-required-checks.md) — turn structured 1–5 assessments into a commit-bound required check on `main`.
+- [Own your agentic code reviews on Paperclip Cloud](github-review-bots-cloud.md) — compare managed Paperclip Cloud webhook ingress and sandboxes with self-hosted and `localhost` setups.

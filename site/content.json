@@ -362,6 +362,18 @@
                   "file": "../docs/connectors/github-review-bot-setup.md"
                 },
                 {
+                  "title": "Review PRs With Open Models",
+                  "file": "../docs/connectors/github-review-bots-open-models.md"
+                },
+                {
+                  "title": "Gate Merges With GitHub Rulesets",
+                  "file": "../docs/connectors/github-review-bots-required-checks.md"
+                },
+                {
+                  "title": "Review Bots on Paperclip Cloud",
+                  "file": "../docs/connectors/github-review-bots-cloud.md"
+                },
+                {
                   "title": "GitHub Copilot",
                   "file": "../docs/connectors/github-copilot.md"
                 }
