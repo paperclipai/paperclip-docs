@@ -3306,6 +3306,80 @@
         "ui/src/pages/IssueDetail.tsx"
       ],
       "_note": "Captured by hand with two local instances (sender local_trusted, receiver authenticated) and a real OAuth approval; the single-instance pipeline cannot produce it. Recapture by connecting two instances as in docs/how-to/connect-two-paperclip-instances.md."
+    },
+    {
+      "file": "light/adapters/antigravity-setup-connect.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/apps/connect?source=antigravity",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/McpConnect.tsx"
+      ],
+      "_note": "Approved campaign asset A4 synced from paperclipai/paperclip PR #23331. Requires live Google Antigravity runtime and OAuth/API key; recapture manually when Antigravity setup UI changes."
+    },
+    {
+      "file": "dark/adapters/antigravity-setup-connect.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/apps/connect?source=antigravity",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/McpConnect.tsx"
+      ],
+      "_note": "Approved campaign asset A4 synced from paperclipai/paperclip PR #23331. Requires live Google Antigravity runtime and OAuth/API key; recapture manually when Antigravity setup UI changes."
+    },
+    {
+      "file": "light/adapters/antigravity-plan-approval.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/issues/:id",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/components/task-chat/TaskChatComposer.tsx",
+        "ui/src/pages/IssueDetail.tsx"
+      ],
+      "_note": "Approved campaign asset A4 synced from paperclipai/paperclip PR #23331. Requires live Google Antigravity /plan turn; recapture manually when Plan approval card UI changes."
+    },
+    {
+      "file": "dark/adapters/antigravity-plan-approval.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/issues/:id",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/components/task-chat/TaskChatComposer.tsx",
+        "ui/src/pages/IssueDetail.tsx"
+      ],
+      "_note": "Approved campaign asset A4 synced from paperclipai/paperclip PR #23331. Requires live Google Antigravity /plan turn; recapture manually when Plan approval card UI changes."
+    },
+    {
+      "file": "light/adapters/antigravity-runtime-team.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/agents/:id/runtime",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/AgentDetail.tsx"
+      ],
+      "_note": "Approved campaign asset A4 synced from paperclipai/paperclip PR #23331. Requires live Google Antigravity runtime; recapture manually when Agent runtime settings UI changes."
+    },
+    {
+      "file": "dark/adapters/antigravity-runtime-team.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/agents/:id/runtime",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/AgentDetail.tsx"
+      ],
+      "_note": "Approved campaign asset A4 synced from paperclipai/paperclip PR #23331. Requires live Google Antigravity runtime; recapture manually when Agent runtime settings UI changes."
     }
   ]
 }
