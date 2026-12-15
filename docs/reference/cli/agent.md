@@ -62,7 +62,7 @@ paperclipai agent hire --company-id <company-id> \
 | `agent create` | Create an agent directly from a `CreateAgent` JSON payload (`POST /api/companies/{id}/agents`). Use this when you have board authority and want the agent to exist immediately. |
 | `agent hire` | Create an agent *hire request* (`POST /api/companies/{id}/agent-hires`). Use this when hiring is governed and must pass through the board approval flow rather than landing as a live agent. |
 
-Both require `--payload-json <json>` and a company (`-C, --company-id <id>`, or the one from `PAPERCLIP_COMPANY_ID` or your context profile). The JSON is validated before it is sent, so a malformed payload fails locally with a clear error instead of a server round-trip.
+Both require `--payload-json <json>` and a company (`-C, --company-id <id>`, or the one from `PAPERCLIP_COMPANY_ID` or your context profile). `agent create` validates the JSON against the agent schema before it is sent, so a malformed payload fails locally with a clear error instead of a server round-trip.
 
 Both also accept `--runner <runner>`, which picks how the new agent executes: `auto` (the default), `paperclip`, or `legacy`. With `auto`, the server decides. A new Codex or Claude Code agent, for example, uses Paperclip Runner on supported macOS and Linux hosts. Pass `legacy` to keep the classic adapter. The flag overrides any `runner` field in your payload.
 

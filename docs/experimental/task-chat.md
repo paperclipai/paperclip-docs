@@ -214,7 +214,7 @@ The five seconds run from the last change to the message, and never start before
 
 ### Stop, pause, and resume
 
-While the task has a live run, an empty composer shows **Stop** to people who can manage task controls. You don't have to wait for the agent to start: **Stop** appears as soon as you send, while the run is still getting ready. Click it to stop the agent's current run. To pause the task's work instead, use **Pause work** (**Pause subtree** on a parent task) in the task menu. When you type text or add an attachment, the main button changes back to Send and a smaller **Stop** button stays beside it, so you can stop the run without losing your draft. The keyboard send shortcut never invokes Stop.
+While the task has a live run, an empty composer shows **Stop** to people who can manage task controls. You don't have to wait for the agent to start: **Stop** appears as soon as you send, while the run is still getting ready. Click it to stop the agent's current run. To pause the task's work instead, use **Pause work** (**Pause subtree** on a parent task) in the task menu. When you type text or add an attachment, the main button changes back to Send and a **Stop** button stays beside it, so you can stop the run without losing your draft. The keyboard send shortcut never invokes Stop.
 
 **Stop** also shows while the task's run is queued and hasn't started yet. Stopping then cancels that queued run, sets an **In Progress** task back to **Todo**, and the agent moves on to its next task. See [Tasks waiting in an agent's line](../guides/day-to-day/issues.md#tasks-waiting-in-an-agents-line).
 
