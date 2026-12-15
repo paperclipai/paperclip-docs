@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1214.0
 seo_title: The managed-agent Command
 seo_description: Provision and qualify a locked-down Anthropic managed agent and environment, then save the company profile Paperclip uses to run it.
 ---
@@ -65,7 +65,7 @@ paperclipai managed-agent setup --company-id <company-id> \
 | `--probe` | `false` | Read-only qualification. Verifies (or discovers) resources and prints the profile it *would* store, without creating or persisting anything. |
 | `--acknowledge-retention` | `false` | **Required to actually provision.** Acknowledges the beta's data-retention terms and its non-ZDR, non-HIPAA status. |
 
-`setup` also accepts the standard client options and is company-scoped: `-C, --company-id <id>` is required (from the flag or your context profile), because the finished profile is stored against that company. See [Common Options](./common-options.md).
+`setup` also accepts the standard client options and is company-scoped: it needs a company (`-C, --company-id <id>`, or the one from `PAPERCLIP_COMPANY_ID` or your context profile), because the finished profile is stored against that company. See [Common Options](./common-options.md).
 
 > **Tip:** Run with `--probe` first. It exercises the whole discovery-and-verification path and shows you the exact profile that would be saved, so you can confirm the model, ceiling, and adopted resources before you commit them with a real run.
 

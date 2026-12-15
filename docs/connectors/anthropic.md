@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Anthropic Connector
 seo_description: Give agents Claude model access with a subscription or an Anthropic API key. Runtime requirements, credential assignment, a test run, and fixes.
 ---
@@ -62,7 +62,7 @@ Sign-in runs in a **sign-in environment**, and there are three kinds. Which ones
 | **A sandbox environment** | A sandbox whose provider supports interactive sign-in, configured by an administrator | Sign-in happens in the environment Paperclip provides; no terminal on the server host is required |
 | **An agent computer** | An environment from a [plugin](../administration/plugins.md) that gives each agent its own computer and supports Claude sign-in, plus a **Paperclip Runner** agent on it whose computer is ready or still being verified and that isn't terminated, awaiting approval, or (when ready) paused | Unless you sign in from an agent's own settings, which uses that agent's computer, you don't choose a computer. Paperclip picks one for you, prefers a ready one, and skips any computer already hosting another sign-in. If none qualifies, you'll see *"No agent computer is available for sign-in."* See [Connect, configure, and finish](../guides/org/agents.md#connect-configure-and-finish) |
 
-If more than one is available, Paperclip shows a **Sign-in environment** selector. Note that the environment used to sign in may differ from the environment the agent later runs in; choosing it here does not change agent routing.
+You don't choose the sign-in environment during setup; Paperclip picks it for you. The environment used to sign in may differ from the environment the agent later runs in.
 
 **On the Paperclip server host:**
 
@@ -70,6 +70,8 @@ If more than one is available, Paperclip shows a **Sign-in environment** selecto
 2. Select **Sign in to Claude**. Anthropic's sign-in page opens in a new tab; authorize there.
 3. Anthropic shows you an authorization code. Paste it into the **Authorization code** field in Paperclip and select **Submit code**. Don't paste it into a task or chat.
 4. When Paperclip says *"Claude Code is signed in. Click Connect to use this account."*, select **Connect**. The attempt stays open for 30 minutes before it expires.
+
+Server-host sign-in doesn't work when the Paperclip server runs on native Windows. The attempt fails right away with *"Subscription browser sign-in is not supported on native Windows because it requires a Unix terminal. Run Paperclip in WSL, Docker, or on a Linux or macOS host, then start sign-in again."*
 
 If you want to sign in with a different Claude account before connecting, select **Use a different account**. If the attempt expires or fails, select **Start sign in**. When an attempt can't continue, Paperclip says why, for example *"This sign-in attempt expired. Start sign-in again."*, *"This sign-in attempt was cancelled or replaced by a newer one. Start sign-in again."*, or *"This sign-in already connected the account."* if that attempt already finished.
 
@@ -81,7 +83,7 @@ If server-host sign-in is unavailable you will see *"Server-host subscription si
 
 **In a supported sandbox:**
 
-1. Select the sandbox in **Sign-in environment**, if a selector is shown, and choose subscription authentication.
+1. Choose subscription authentication.
 2. Wait for Paperclip to prepare the sign-in link, then use **Sign in to Claude** to open it.
 3. Complete the provider sign-in, then return the authorization code to the code field shown in Paperclip. Do not paste it into a task or chat.
 4. Wait for Paperclip to finish the connection. If the attempt expires or fails, start a new attempt; an open provider page alone does not establish that the credential was saved.
@@ -195,7 +197,7 @@ Watch the run rather than a status badge: a connection can show as connected and
 | *"This credential is not shared with the responsible user"* | The connection is shared with named people and the responsible user is not among them | Add that person to the connection's audience, or have someone in the audience take responsibility for the work |
 | *"This connection is not permitted for this agent"* | The connection is not installed for that agent or company-wide | Install it for the agent on the connection's access settings |
 | **Sign in** is unavailable | No sign-in environment is offered on this deployment | Ask an administrator whether a sandbox sign-in environment can be enabled; otherwise use an API key |
-| Server-host sign-in never shows **Sign in to Claude**, or says *"The server restarted during sign-in. Start sign-in again."* | The `claude` CLI or Python 3 is missing on the Paperclip server host, or the server restarted mid-attempt | Install the missing tool on the host (the Docker image already has both), then select **Start sign-in again** |
+| Server-host sign-in never shows **Sign in to Claude**, or says *"The server restarted during sign-in. Start sign-in again."* | The `claude` CLI or Python 3 is missing on the Paperclip server host, or the server restarted mid-attempt | Install the missing tool on the host (the Docker image already has both), then select **Start sign in**, or **Restart sign-in** where the setup shows that link instead |
 | *"Another sign-in is still open"* | A previous attempt has not expired | Finish or wait out the open attempt, then retry |
 | Status **expired** or **needs attention** | A subscription credential rotated, or the API key was revoked | Reconnect the account |
 | Runs fail with a provider quota error | Anthropic's plan or key limits, not a Paperclip limit | On a subscription, select **Check usage** on the saved account to see which window is exhausted and when it resets. Otherwise check usage with Anthropic |

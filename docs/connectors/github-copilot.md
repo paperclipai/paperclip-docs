@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: GitHub Copilot Agents in Paperclip
 seo_description: Run agents on your GitHub Copilot plan. Save a Copilot token on the GitHub Copilot connector, pick a model, and test the runtime before you assign work.
 ---
@@ -26,7 +26,7 @@ First-run setup doesn't offer Copilot. The **Model source** tiles there are only
 
 1. Open **Plugins** and find **GitHub Copilot**. It's its own card, separate from **GitHub**.
 2. Select **Connect**. If you've already saved a Copilot account, the button reads **Add account**.
-3. Paste your token and choose the **Execution environment** Paperclip should use to check it.
+3. Paste your token. You don't choose an environment here; Paperclip picks the one it checks the token in.
 4. Save the connection.
 
 Paperclip stores the token in its encrypted credential store. It's never readable afterwards.
@@ -94,7 +94,7 @@ A remote check never falls back to the Paperclip server host. If it passes local
 
 ## Run Copilot in a Daytona sandbox
 
-Copilot also runs in [Daytona](daytona.md) sandboxes. Turn on **Enable Environments** under **Settings → Experimental**, install the Daytona provider, and set up an execution environment with your saved Daytona API key and the image that matches your Paperclip release. Then choose that environment for both the connection check and the agent. A successful local check doesn't prove the sandbox is ready. See [Environments](../experimental/environments.md).
+Copilot also runs in [Daytona](daytona.md) sandboxes. Turn on **Enable Environments** under **Settings → Experimental**, install the Daytona provider, and set up an execution environment with your saved Daytona API key and the image that matches your Paperclip release. Then choose that environment for the agent. A successful local check doesn't prove the sandbox is ready. See [Environments](../experimental/environments.md).
 
 ## How Copilot runs work
 

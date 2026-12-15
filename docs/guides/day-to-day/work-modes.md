@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1214.0
 seo_title: Task Work Modes: Auto, Plan, and Ask
 seo_description: Choose Auto to do the work, Plan to review an approach first, or Ask for an answer. Pick a mode in the task composer before you send each message.
 ---
@@ -28,7 +28,7 @@ Auto is the default. Plan focuses the agent on clarifying the goal and writing a
 
 Use the **+** menu in the new-task or task composer to choose **Plan mode** or **Ask mode**. The selected mode appears beside the plus button. Click the chip to return to Auto, or choose the other mode to replace it. You can also cycle modes with **⌘+.** (**Ctrl+.** on Windows and Linux) or **Shift+Tab** while the text box is focused. Or, outside a one-to-one chat with an agent, type `/plan` at the start of your message: `/plan` followed by a request sends it in Plan mode, and `/plan` with nothing after it (and nothing attached) switches the composer to Plan mode without sending.
 
-Inside a bulleted or numbered list, Shift+Tab moves the list item back out instead of switching modes.
+Inside a bulleted or numbered list, Shift+Tab moves the list item back out instead of switching modes, and Tab indents it under the item above. See [The composer](../../experimental/task-chat.md#the-composer) for the other list keys.
 
 Replies in the thread don't show which mode they ran under. The chip beside the plus button only tells you the mode your next message will use.
 
