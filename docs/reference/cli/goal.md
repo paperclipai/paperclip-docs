@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.609.0
+paperclip_version: v2026.1214.0
 seo_title: CLI Goal Commands
 seo_description: Set, inspect, and restructure the strategic objectives that issues and projects ultimately serve — the why behind the work.
 ---
