@@ -1208,4 +1208,7 @@ export const MANUAL_CAPTURES = new Set([
   "connectors/paperclip-peer-approve",
   "connectors/paperclip-peer-connection",
   "connectors/paperclip-peer-task-arrived",
+  "adapters/antigravity-setup-connect",
+  "adapters/antigravity-plan-approval",
+  "adapters/antigravity-runtime-team",
 ]);

@@ -65,6 +65,7 @@
   "adapters/claude-local": "reference/adapters/claude-code",
   "adapters/codex-local": "reference/adapters/codex",
   "adapters/gemini-local": "reference/adapters/gemini-cli",
+  "adapters/antigravity": "reference/adapters/antigravity",
   "adapters/cursor-local": "reference/adapters/cursor-local",
   "adapters/opencode-local": "reference/adapters/opencode",
   "adapters/pi-local": "reference/adapters/pi",
