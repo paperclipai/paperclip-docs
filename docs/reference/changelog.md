@@ -28,7 +28,6 @@ This release is a quality pass. Task lists page through everything, Recents is k
 
 - [Coordinator workspace](../experimental/coordinator-workspace.md), [Issues](../guides/day-to-day/issues.md) and [Chat-Style Tasks](../experimental/task-chat.md): **Load more tasks** on every task list, Recents stored on the server (and imported from your browser the first time), list editing in the composer, a **Stop** button while a run is getting ready, collapsible question cards, saved plans shown as artifact rows, and changing status from the breadcrumb.
 - [Connect a custom MCP server](../connectors/custom-mcp-servers.md) and [Tool Gateway](api/tool-gateway.md): the background check when you add a server, **Setup incomplete** with a **Finish connecting** card, and the `probe-mcp` route.
-- [Anthropic](../connectors/anthropic.md), [OpenAI](../connectors/openai.md), [xAI](../connectors/xai.md) and [GitHub Copilot](../connectors/github-copilot.md): sign-in no longer asks you to pick an environment, and server-host sign-in on native Windows is explained.
 - [Issues API](api/issues.md): the new `recent-tasks/me` routes, the one-assignee rule and task-level attachments.
 - [Agent Commands](cli/agent.md) and the other CLI reference pages: the company can come from `-C, --company-id`, `PAPERCLIP_COMPANY_ID` or your context profile, and `instructions-file:put` works in managed bundles.
 - [Update Paperclip](../how-to/update-paperclip.md): `--beta` and `--nightly`, and `update` keeps the channel you are on.
@@ -37,7 +36,7 @@ This release is a quality pass. Task lists page through everything, Recents is k
 - [Claude Code](adapters/claude-code.md), [Codex](adapters/codex.md), [OpenCode](adapters/opencode.md), [Hermes](adapters/hermes.md), [Pi](adapters/pi.md), [Paperclip Runner](adapters/paperclip-runner.md) and [HTTP](adapters/http.md): Claude Haiku 5.5, tasks held while the bundled Claude Code is too old, the Codex prerelease rule, OpenCode provider keys, Hermes keyless local models, Pi 1.7.0 on the Runner, and the `X-Paperclip-Run-Id` header.
 - [Environment Variables](deploy/environment-variables.md) and [Database](deploy/database.md): `PAPERCLIP_ONBOARDING_MODELS`, `PAPERCLIP_ALLOWED_ATTACHMENT_TYPES`, PostgreSQL socket hosts, and a note on the index migrations that can make this upgrade slower on large instances.
 - [Plugin SDK](plugins/sdk.md): the task side panel's `closePath` and child tasks delivered as `issue.created`.
-- Smaller corrections on 28 more pages, among them [Connectors](../connectors.md) (request a missing plugin), [AWS](../connectors/aws.md), [Composio](../connectors/composio.md), [Artifacts](../guides/day-to-day/artifacts.md), [Execution Policy](../guides/power/execution-policy.md), [Task Watchdogs](../guides/projects-workflow/task-watchdogs.md) and [Setup Commands](cli/setup-commands.md).
+- Smaller corrections on 32 more pages, among them [Connectors](../connectors.md) (request a missing plugin), [AWS](../connectors/aws.md), [Composio](../connectors/composio.md), [Artifacts](../guides/day-to-day/artifacts.md), [Execution Policy](../guides/power/execution-policy.md), [Task Watchdogs](../guides/projects-workflow/task-watchdogs.md) and [Setup Commands](cli/setup-commands.md).
 
 </div>
 </details>
