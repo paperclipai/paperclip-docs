@@ -124,7 +124,7 @@ Related deployment variables:
 |---|---|
 | `PAPERCLIP_DEPLOYMENT_EXPOSURE` | Exposure policy override, typically `private` or `public` in authenticated mode. |
 | `PAPERCLIP_AUTH_BASE_URL_MODE` | Base URL handling mode, such as `auto` or `explicit`. |
-| `PAPERCLIP_ALLOWED_HOSTNAMES` | Comma-separated allowlist for authenticated/private host validation. |
+| `PAPERCLIP_ALLOWED_HOSTNAMES` | Comma-separated hostnames the server accepts when exposure is `private`, which every `local_trusted` instance is. With `public` exposure the hostname check is off. |
 | `TRUST_PROXY` | How much to trust the `X-Forwarded-For` header when the server sits behind a reverse proxy or load balancer. Defaults to unset (trust nothing). See below. |
 
 > **Tip:** If `paperclipai doctor` is failing on hostnames, redirects, or auth origins, inspect this group first.

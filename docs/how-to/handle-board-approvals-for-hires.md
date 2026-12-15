@@ -14,7 +14,7 @@ This is the round-trip. Five minutes end-to-end with a throwaway agent.
 
 ## 1. Turn the policy on
 
-Open **Settings → Company → Hiring** and toggle **Require board approval for new hires** on.
+In your company settings, open **General** and, under **Hiring**, toggle **Require board approval for new hires** on.
 
 With it off, agent-initiated hires go through immediately and never hit the queue. With it on, every `POST /api/companies/{companyId}/agent-hires` from a manager creates a `pending_approval` agent record plus a `hire_agent` approval. The new agent stays inert — no heartbeats, no API keys, no skills synced — until you decide.
 
