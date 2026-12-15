@@ -50,7 +50,7 @@ Click it and the server does three things in a single transaction:
 
 1. Inserts an `instance_admin` role for your user (if you weren't one already).
 2. Deletes the `local-board` placeholder admin.
-3. Walks every company in the database. Where you have no membership, it creates an `active`, `owner`-role membership for you. Where your membership isn't active, it reactivates it and sets the role to `owner`. A company where you're already an active member keeps your existing role.
+3. Walks every company in the database. Where you have no membership, it creates an `active`, `owner`-role membership for you. Where your membership isn't active, it reactivates it and sets the role to `owner`. A company where you're already an active member keeps your existing role, and in every company you also get the owner role's default permissions.
 
 The button swaps to **Claiming…** during the request. When it returns successfully the page switches to **Board ownership claimed** with a link to open the board. The in-memory challenge is marked claimed and cannot be reused.
 
