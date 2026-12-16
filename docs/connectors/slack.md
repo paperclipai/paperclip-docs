@@ -1,16 +1,18 @@
 ---
 paperclip_version: v2026.1207.0
-seo_title: Slack Connector
-seo_description: Connect a Slack bot so people can work with an agent from Slack: guided setup, account linking, Slack tools, approvals, scheduled messages, and fixes.
+seo_title: Connect Any Paperclip Agent to Slack
+seo_description: Connect Paperclip agents across Claude Code, Codex, OpenCode, and Antigravity as dedicated Slack bots with threads, interactive buttons, and governance.
 ---
 
 # Slack
 
-Slack gives your team a way to work with an agent without leaving the conversation. Someone mentions the agent in a channel, Paperclip turns that into a task, and the reply lands back in the thread. The same Slack bot also lets that agent read the discussion, post updates, and send you messages from its ordinary tasks and routines.
+![Paperclip agents connected as dedicated Slack bots with welcome DM and account linking](../user-guides/screenshots/light/heroes/slack-hero.png)
+
+Connect any Paperclip agent—running on Claude Code, Codex, OpenCode, Antigravity, or any other Paperclip-supported harness—to Slack as its own dedicated bot teammate. Someone mentions the agent in a channel or sends it a DM, Paperclip turns that into a task, and the reply lands back in the thread with full approvals, per-person permissions, and run traces underneath.
 
 There are two separate Slack connections in Paperclip, with separate credentials. For most teams, **Chat with an agent** is the one you want.
 
-> **Warning:** The chat route is behind an experimental setting, and the separate agent-tool route needs a Slack app you set up for Slack's MCP server. Review both sections before relying on Slack for production work.
+> **Note:** On qualified Paperclip Cloud deployments, **Chat connectors** is enabled by default. On self-hosted instances, enable **Settings → Experimental → Chat connectors** first (and configure a public HTTPS address). The separate agent-tool route needs a Slack app you set up for Slack's MCP server.
 
 ## Which do you want?
 
@@ -29,7 +31,7 @@ People mention the agent in a channel or send it a direct message, and Paperclip
 
 ### Before you connect
 
-- **Chat connectors** must be switched on for the instance. It is an experimental setting, off by default, enabled by an instance administrator under experimental settings.
+- **Chat connectors** must be switched on for the instance. On qualified Paperclip Cloud deployments, it is enabled by default. On self-hosted instances, it is an experimental setting (off by default) enabled by an instance administrator under **Settings → Experimental → Chat connectors**.
 - A publicly reachable HTTPS address for the instance. Slack delivers events by calling Paperclip; this route does not use Slack's socket mode. Paperclip Cloud already has one. If you self-host, a private address (for example, a Tailscale Serve URL only your tailnet can reach) is not enough. The wizard shows **Public HTTPS URL required** with a **Learn how to set up HTTPS** link when this is missing.
 - Permission to create and install a Slack app in the workspace. If your workspace requires admin approval for new apps, you'll need that approval too.
 - A Paperclip account that is a member of the company, so you can link your own Slack account at the end.
@@ -38,7 +40,9 @@ People mention the agent in a channel or send it a direct message, and Paperclip
 
 Open **Plugins**, select **Slack**, select **Connect**, then **Chat with an agent**. The first screen asks **Which agent do you want to chat with?** Pick the agent people will talk to. This agent is permanent for the connection; to represent a different agent, connect another Slack app.
 
-Every agent gets its own Slack app, so it shows up in Slack with its own name and avatar. How Paperclip creates that app depends on where you run Paperclip:
+Every agent gets its own Slack app, so it shows up in Slack with its own name and avatar. Because the harness lives on the Paperclip side, you can switch an agent's model or harness in Paperclip anytime without touching Slack. How Paperclip creates that app depends on where you run Paperclip:
+
+![Connecting a Paperclip agent to Slack via the guided setup flow](../user-guides/screenshots/light/slack/05-slack-connect-in-paperclip.png)
 
 | Setup | Where you see it | What you do |
 | --- | --- | --- |
@@ -103,6 +107,8 @@ On the manual path, use the generated manifest rather than configuring scopes by
 
 ### How a conversation becomes work
 
+![Mentioning @claude-eng in #engineering to start a linked Paperclip task](../user-guides/screenshots/light/slack/01-slack-mention-kickoff.png)
+
 | In Slack | In Paperclip |
 | --- | --- |
 | A linked person mentions the agent in a channel | One task per new mentioned thread |
@@ -125,6 +131,8 @@ If you stop the agent's run from the Slack thread, the current response ends. Yo
 A Slack-linked task shows a **Connected to Slack** banner with an **Open Slack** link. Messages you send on the task, and the agent's replies, are also posted to the Slack thread, labelled with your name. You can also write in the banner's composer and click **Send to channel**: your message is posted to Slack with your name and starts the agent. Your Slack account must be linked to this connection for your messages to go through.
 
 ### Answer questions and reviews in Slack
+
+![Clicking an interactive question button in a Slack thread to unblock an agent](../user-guides/screenshots/light/slack/02-slack-interactive-buttons.png)
 
 When the agent needs something from you on a Slack-started task, such as an answer, a decision, or a review, it posts a card in the same thread. The card shows the actual question with its context, help text, and any recommended option marked **(recommended)**, so you can decide without leaving Slack.
 
@@ -151,6 +159,8 @@ Once you answer, in Slack or in Paperclip, one response is saved and Paperclip c
 
 ### What the agent can do from Slack
 
+![Multiple agents on Claude Code, Codex, and Antigravity collaborating in the same Slack channel](../user-guides/screenshots/light/slack/03-slack-multi-agent-team.png)
+
 The bot connection gives its agent a set of Slack tools. Ask for things in plain language, such as "summarize this thread and create follow-up tasks for the decisions". The agent can:
 
 - Read channels, threads, messages, files and source links, and search available channel history.
@@ -167,6 +177,8 @@ If you connected Slack before these tools existed, **Slack tools** shows **Add p
 The same tools are available to the agent in its ordinary Paperclip tasks and routines, using the bot assigned to that agent and the Slack account linked to the person responsible for the work.
 
 ### Send messages later, or on a schedule
+
+![Receiving a direct message engineering summary from @antigravity-ops in Slack](../user-guides/screenshots/light/slack/04-slack-agent-dm.png)
 
 You can ask the agent for a Slack message from any of its tasks: "send me a Slack message when the report is ready". It opens its DM with you (the task's responsible person) and posts there. You need a linked Slack account for this to work.
 
