@@ -1,7 +1,7 @@
 ---
 paperclip_version: v2026.1216.0
-seo_title: Make a Visual Diff Code Review Bot With Paperclip
-seo_description: Build a Paperclip GitHub Review Bot that captures before-and-after UI screenshots, generates a static HTML visual diff report, and publishes it to GitHub PR Artifacts.
+seo_title: Make a Visual Diff Review Bot
+seo_description: Build a Paperclip GitHub Review Bot that captures before/after UI screenshots and publishes static HTML visual diff reports to GitHub PR Artifacts.
 ---
 
 # Make a visual diff code review bot with Paperclip
