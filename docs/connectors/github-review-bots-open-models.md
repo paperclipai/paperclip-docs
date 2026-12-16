@@ -50,12 +50,13 @@ Keep each agent's instructions concise and attach your repository's `/` skills d
 3. Name the App (for example, `acme-deepseek-review`), click **Continue to GitHub**, and install it on your target repositories.
 4. Repeat steps 1–3 for your GLM agent (`acme-glm-review`) on the same repository if you want two specialists running in parallel.
 5. In each bot's **Settings → When to run**, enable **Run automatically** on **New pull request** and **Updated commits** (or keep mentions-only with `@app-slug`).
+6. On each bot's **Settings** tab, under **Review results**, give it its own **Check name** (for example, `DeepSeek Review` and `GLM Review`). Left blank, both bots publish their checks as **Paperclip Review**.
 
 ## 4. Inspect findings, traces, and per-PR costs in Paperclip
 
 Open a pull request on your enabled repository:
 
-- **On GitHub:** Each open-model bot posts its own working summary comment, inline findings keyed to prevent duplicates, and commit-bound **Paperclip Review** check run.
+- **On GitHub:** Each open-model bot publishes through its own App: a summary comment and inline findings when **Post a review summary** and **Post inline findings** are on (inline findings are keyed to prevent duplicates), and a commit-bound check run under its **Check name**.
 - **In Paperclip:** Click **Details** on either check to open the backing Paperclip task and inspect every file read, tool call, score rationale, and exact dollar cost side by side.
 - **Swap models anytime:** When the next DeepSeek, GLM, or Qwen checkpoint lands on OpenRouter, update the model on your Paperclip agent—GitHub keeps sending webhooks to the same App with zero re-installation and zero Actions YAML.
 

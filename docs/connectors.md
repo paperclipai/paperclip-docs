@@ -135,6 +135,7 @@ Start with **Google Workspace** for a new Google account if [your instance has t
 | [Calendly](connectors/calendly.md) | Scheduling links and bookings. Agents review event types and availability, and where you allow it, use Calendly's scheduling actions. The sign-in grants read and write together, so set booking actions to **Ask first**. | Sign in with Calendly |
 | [Circleback](connectors/circleback.md) | Meeting notes, transcripts, action items, calendar events, and connected email the signed-in user can see. Agents can show meetings as cards in the task chat. Set share and delete actions to **Ask first**. | Sign in with Circleback |
 | [Composio](connectors/composio.md) | App discovery and execution through Composio Connect or a configured session. Upstream app authorization happens in Composio; broad execution actions need separate review. Setup is unverified. | Composio Connect sign-in · Configured session URL and headers |
+| [Dropbox](connectors/dropbox.md) | File storage and sharing. Agents browse, search, move, and rename files and folders and create shared links. | Access token |
 | [Executor](connectors/executor.md) | One remote endpoint for configured integrations. Agents use its exposed actions within Executor's upstream policies. Setup is unverified. | Deployment URL · Browser sign-in or token/headers |
 | [Fireflies](connectors/fireflies.md) — **Live exception; not yet stable** | Meeting transcripts, summaries, and action items the connected account can access. Setup is unverified. | Sign in with Fireflies · API key |
 | [Jira](connectors/jira.md) | Atlassian's issue tracker for software teams. Agents work with the issues on the Jira site you connect. | Sign in with Jira |
@@ -142,7 +143,9 @@ Start with **Google Workspace** for a new Google account if [your instance has t
 | [Make](connectors/make.md) | Automation scenarios you expose to MCP in Make. Agents look up organizations and teams and run scenarios; set scenario runs to **Ask first**. | Sign in with Make · MCP token |
 | [Miro](connectors/miro.md) | Shared online whiteboards for diagrams, planning, and workshops. Agents work with the boards your Miro account can reach. | Sign in with Miro |
 | [Notion](connectors/notion.md) | Workspace for notes, documents, and databases. Agents read and update content accessible to the Notion account you authorize. Paperclip does not add a page-level filter. | Sign in with Notion |
+| [Otter.ai](connectors/otter-ai.md) | Meeting notes. Agents search and read conversations, transcripts, summaries, and action items. | Sign in with Otter.ai |
 | [Todoist](connectors/todoist.md) | Task lists for individuals and small teams. Agents work with the tasks and projects in your Todoist account. | Sign in with Todoist |
+| [Trello](connectors/trello.md) | Boards, lists, and cards. Agents read boards and create, update, move, and comment on cards. | Power-Up API key and token |
 | [Zapier](connectors/zapier.md) | Automation service that wires thousands of apps together. You choose the actions in Zapier and paste one generated URL, so the agent gets the actions you put in it. Treat that URL as a secret — its token is part of the address. | Generated MCP URL |
 
 ### MCP aggregators
@@ -161,6 +164,7 @@ Services that connect to many apps for you and hand them to Paperclip through on
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
 | [AgentMail](connectors/agentmail.md) | Email inboxes built for software agents. Gives an agent its own inbox and turns each email conversation into a Paperclip task. Available on every instance; no experimental setting needed. | API key |
+| [Customer.io](connectors/customer-io.md) | Customer messaging. Agents inspect and manage people, segments, campaigns, and broadcasts; set changes to **Ask first**. | Sign in with Customer.io |
 | [LinkedIn](connectors/linkedin.md) | Publish and delete posts on your personal LinkedIn profile. Posts are public by default. | Connect with Paperclip · Your own OAuth app |
 | [Resend](connectors/resend.md) | Transactional email delivery for developers. Agents work with the sending domains and delivery records of the Resend team you sign in to. The grant is full access, including sending and deletion, so set actions deliberately. | Sign in with Resend |
 | [Slack](connectors/slack.md) | Team messaging. As an app integration, agents read and post within the authorizing account's access. Its separate **experimental** chat channel lets people work with one agent from Slack. | Agent-tool setup: see compatibility notice · Provider app registration for chat |
@@ -192,11 +196,14 @@ Services that connect to many apps for you and hand them to Paperclip through on
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
 | [Airtable](connectors/airtable.md) | Spreadsheet-database hybrid for structured team data. Agents work with the bases your Airtable sign-in or personal access token can reach. | Sign in with Airtable · Personal access token |
+| [Apollo](connectors/apollo.md) | B2B contact and company data. Agents search and enrich contacts and companies, manage accounts and lists, and inspect sequences. | API key · Sign in with Apollo |
+| [Attio](connectors/attio.md) | CRM. Agents search and manage records, companies, people, deals, lists, and notes. | Sign in with Attio |
 | [Bitly](connectors/bitly.md) | Link shortening and click analytics. Agents read links, QR codes, and click data. The grant covers Bitly's full tool list, including permanent link deletion and Sites publishing, so keep writes and deletes Off. | Sign in with Bitly · API key |
 | [ClickHouse](connectors/clickhouse.md) | Columnar database built for analytical queries over very large datasets. Agents query the ClickHouse Cloud service you name. | Sign in with ClickHouse |
 | [Enterpret](connectors/enterpret.md) | Customer feedback analysis. Agents ask about feedback themes and pull verbatim quotes with citations, through Enterpret's read-only server. Graph queries start on **Ask first**. | API key (auth token) · Sign in with Enterpret |
 | [Gauge](connectors/gauge.md) | AI-answer visibility and content workflows. Agents read brand mentions, SEO, and traffic data for one Gauge organization. Content tools can publish live to your CMS; set publish actions to **Ask first**. | Sign in with Gauge · API key |
 | [GSC Wizard](connectors/gsc-wizard.md) | Search performance from Google Search Console, Bing Webmaster, and analytics for the properties you connected in GSC Wizard. Some tools submit URLs for indexing; review those separately. | Sign in with GSC Wizard · MCP key |
+| [HubSpot](connectors/hubspot.md) | CRM. Agents search and list contacts, list companies and deals, and create contacts, companies, deals, and notes. | Service Key or private app token |
 | [Mixpanel](connectors/mixpanel.md) | Product analytics for user and event behaviour. Agents work with the events and reports your Mixpanel account can reach. | Sign in with Mixpanel |
 | [Neon](connectors/neon.md) | Serverless Postgres with branching. Agents manage projects and branches, run SQL, and inspect schemas, optionally pinned to one project. Use a development project. | Sign in with Neon · API key |
 | [Okara](connectors/okara.md) | SEO and AI visibility audits, Reddit threads, and drafted posts and campaigns across your Okara projects. Sign-in leaves out publishing and ad spend, and write and destructive actions start on **Ask first**. | Sign in with Okara |
@@ -212,8 +219,10 @@ Google Sheets is the other common home for tabular data; it sits under [Google W
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
 | [Box](connectors/box.md) | Enterprise file storage and sharing. Agents work with the files and folders your Box integration can reach. | Your own OAuth app |
+| [Canva](connectors/canva.md) | Designs, folders, and assets. Agents search, create, export, and comment on designs. | Sign in with Canva |
 | [Cloudinary](connectors/cloudinary.md) | Image and video hosting with on-the-fly transformation. Agents work with the assets your Cloudinary roles allow. | Sign in with Cloudinary |
 | [Ditto](connectors/ditto.md) | Product copy and style guides. Agents search approved text, check wording against your style guide, and create, edit, and translate text. Deletes are permanent, so set them to **Ask first**. | Sign in with Ditto · API key |
+| [Figma](connectors/figma.md) | Design files. Agents inspect files, nodes, versions, rendered images, and comments, and post comments. | Personal access token |
 | [Kitful](connectors/kitful.md) | SEO articles for your sites. Agents read sites, articles, and Google Search Console data and save drafts. Writing an article spends credits and publishing puts it live; both start on **Ask first**. | Sign in with Kitful |
 | [Webflow](connectors/webflow.md) | Visual website builder with a CMS behind it. Agents work with the sites and collections your Webflow roles allow. | Sign in with Webflow |
 | [Wix](connectors/wix.md) | Website builder and hosting. Agents work with the sites your Wix account can reach. | Sign in with Wix |

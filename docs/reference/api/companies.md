@@ -22,6 +22,10 @@ The company API returns a compact company object with the fields you will use mo
 | `name` | Display name |
 | `description` | Optional plain-text description |
 | `status` | `active`, `paused`, or `archived` |
+| `pauseReason` | Why a paused company is paused, or `null`. An [emergency stop](#emergency-stop) sets `emergency_stop` |
+| `stopReason` | The reason given for the emergency stop, or `null` |
+| `stoppedAt` | When the emergency stop started, or `null` |
+| `aiBillingPolicy` | `allow_paid` or `subscription_only`. See [AI billing policy](#ai-billing-policy) |
 | `issuePrefix` | Auto-generated issue prefix, based on the company name |
 | `issueCounter` | Next issue number for the company |
 | `budgetMonthlyCents` | Company budget ceiling in cents |
@@ -154,6 +158,8 @@ POST /api/companies
 
 Creates a new company and assigns it an automatic issue prefix. If `budgetMonthlyCents` is greater than `0`, Paperclip also creates the matching monthly budget policy in UTC calendar-month mode.
 
+You can also send `aiBillingPolicy` (`allow_paid` or `subscription_only`). It defaults to `allow_paid`.
+
 This route is board-facing. In local trusted mode, the implicit board session satisfies that requirement.
 
 <!-- tabs: cURL, JavaScript, Python -->
@@ -218,6 +224,13 @@ PATCH /api/companies/{companyId}
 ```
 
 Board callers can update the full company record here. CEO agents can also call this route, but only with branding fields. Board users can also set `defaultDecisionOwnerUserId` and `budgetOwnerUserId` here; each must be an active member of the company, and `null` clears it (see [Decision owners](attention.md#decision-owners)). If you only want to change branding, the dedicated `/branding` route below is the clearer option.
+
+### AI billing policy
+
+Board callers can set `aiBillingPolicy` on this route:
+
+- `allow_paid` (the default) — paid API keys, hosted credits, and subscriptions are all allowed.
+- `subscription_only` — paid AI billing is blocked. Creating or saving a paid AI connection (an API key, OpenRouter, or a routed connection), or turning on paid credits for a Google Antigravity sign-in, returns `422` with code `ai_billing_policy_subscription_only` and the message `Company AI billing policy is set to Subscription-only. Paid API keys, paid Google credits, and Cloud hosted / OpenRouter credits are blocked with zero paid fallback.` A run whose agent would use a paid connection or Cloud hosted trial credits, or an agent without an AI connection whose environment holds a paid API key, fails before it starts with the same code.
 
 Important branding caveat:
 
@@ -602,6 +615,47 @@ A large export doesn't have to arrive in one upload. When a package is big, the 
 | `POST /api/companies/import/transfers/{transferId}/apply` | Reassemble the parts, verify the whole-file hash, and run the import | Board only |
 
 Declaring a transfer is idempotent: the manifest carries a content-derived key, so re-declaring the same package returns the same run rather than starting a fresh one. Once a transfer completes, that exact package is done — a repeat declare short-circuits and you re-export the company to import it again.
+
+---
+
+## Emergency stop
+
+```
+GET /api/companies/{companyId}/stop-status
+POST /api/companies/{companyId}/emergency-stop
+POST /api/companies/{companyId}/emergency-resume
+```
+
+These routes back the **Execution kill switch** card in your company's **Settings → General** (see [Emergency STOP](../../guides/day-to-day/costs.md#emergency-stop)). All three are board-only and check company access. Members with the `viewer` role can read the status, but stopping or resuming returns `403`.
+
+Both `POST` routes take an optional body:
+
+```json
+{ "reason": "pilot stop verification" }
+```
+
+`reason` is trimmed and may be up to 500 characters, or `null`.
+
+`emergency-stop` sets the company to `paused` with `pauseReason: "emergency_stop"` and saves `reason` as `stopReason`. It cancels the company's pending wake-ups and its `queued`, `scheduled_retry`, and `running` runs with error code `company_emergency_stop`, stops its open browser sessions, and releases its active and retained sandbox leases. The activity log records `company.emergency_stopped`.
+
+`emergency-resume` sets the company back to `active` and clears the pause and stop fields. The activity log records `company.emergency_resumed`. It returns `422` when the company is archived (`Archived companies cannot be resumed via Emergency Resume; use the normal company unarchive flow.`) or isn't paused by an emergency stop (`Company is not paused by Emergency STOP; use the normal status or budget incident resolution flow instead.`).
+
+All three return the company's stop status. The `POST` routes read it after the change:
+
+| Field | Meaning |
+|---|---|
+| `companyId`, `companyStatus` | The company and its current `status` |
+| `emergencyStopped` | `true` when the company is paused with `pauseReason` `emergency_stop` |
+| `pauseReason`, `stopReason`, `stoppedAt` | As on the company |
+| `admissionBlocked` | `true` whenever the company status isn't `active` |
+| `queuedRuns`, `scheduledRetryRuns`, `activeRuns` | Runs still `queued`, `scheduled_retry`, or `running` |
+| `activeBrowserSessions` | Browser sessions that haven't reached a final state |
+| `activeControllerLeases` | Native runner controller leases still held |
+| `liveProviderSandboxes` | Sandbox leases that are still active, awaiting cleanup, retained with a provider sandbox or unfinished cleanup, or failed to clean up |
+| `terminationReceipts` | Ended sandbox leases whose cleanup succeeded, whose sandbox was destroyed, or that were released after the stop |
+| `unconfirmedLeases` | Each lease still to confirm, with `leaseId`, `provider`, `providerLeaseId`, `status`, `cleanupStatus`, and `failureReason` |
+| `verifiedStopped` | `true` when admission is blocked and every count above except `terminationReceipts` is zero, with no unconfirmed leases |
+| `checkedAt` | When the status was read |
 
 ---
 

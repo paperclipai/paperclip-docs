@@ -161,14 +161,15 @@ the agent reviewed.
 The summary comment is headed with the bot's own name — for example
 *Storybook Bot — 3/5*, or *Storybook Bot — Incomplete*. If the App has no display
 name, Paperclip uses its login, then the assigned agent's name. The check keeps
-the name **Paperclip Review** so existing branch rules continue to match. When
-several bots review the same PR, each App publishes and updates only its own
-check, so the headings tell you which bot said what.
+the name **Paperclip Review** unless you set a custom **Check name** under
+**Review results** on the bot's **Settings** tab. When several bots review the same PR, each App
+publishes and updates only its own check, and the headings tell you which bot
+said what. A distinct **Check name** for each bot tells their checks apart too.
 
 | Review situation | What the check reports |
 | --- | --- |
-| Waiting for the agent | Queued |
-| Agent is reviewing | In progress |
+| Waiting for the agent | In progress, titled *Queued for agent* |
+| Agent is reviewing | In progress, titled *Agent is reviewing this commit* |
 | Complete assessment meets the threshold | Success |
 | Complete assessment falls below the threshold | Failure |
 | Incomplete assessment or execution that cannot finish | A non-passing result requiring attention |
@@ -331,8 +332,12 @@ superseded and the tools refuse it. The refusal tells the agent not to call
 review tools again, not to post the review as an ordinary comment, and not to
 block the task or ask anyone to request a review. When the PR is still open and
 a newer automatic review for the new commit is already queued on the task, it
-tells the agent to leave the task open for that review; otherwise, to finish
-the task as done. The refusal is final for that run, so retrying it won't help.
+tells the agent to leave the task open for that review, and Paperclip can stop
+the old run so the queued review takes its place. When a newer automatic review
+request for that commit has arrived but isn't queued yet, it tells the agent to
+leave the task open while Paperclip processes it. Otherwise, it tells the agent
+to finish the task as done. The refusal is final for that run, so retrying it
+won't help.
 
 A complete assessment has to cover every changed file in the PR that isn't
 excluded, not only the files that changed since the last review. If the agent
@@ -345,15 +350,23 @@ The conversation continues in the same Paperclip task, with review history
 retained and one current summary updated. Old executions cannot overwrite the
 latest head's assessment.
 
-On GitHub, the bot keeps one main comment per PR, owned by its App. A new push
-or repeat request updates that comment to **Review queued…**, and the agent's
-progress and final assessment keep editing the same comment rather than adding
+A published score can also be corrected, for example after the bot withdraws a
+finding. When the bot replies in the PR's conversation while the PR is open, and
+it already published a complete assessment of the current commit in that task,
+it can submit a corrected assessment of the same commit. Paperclip updates that
+commit's check with the corrected result, and review history keeps the earlier
+assessment too. An ordinary discussion reply doesn't change the check.
+
+On GitHub, the bot keeps one main comment per PR, owned by its App. While an
+automatic review waits or runs, the check shows its progress and Paperclip posts no
+placeholder comment. Once there's a result or a status to report, the bot's
+comment appears, and later pushes and repeat requests edit it rather than adding
 new ones. That stays true across restarts, and if you reconnect the same App
 while a review is running. Issue conversations and inline review threads still
 get one editable comment per request.
 
-If the work stops before the agent posts a result, Paperclip updates the comment
-so it doesn't keep claiming the bot is still working. When the task is blocked,
+If the work stops before the agent posts a result, Paperclip posts a status
+notice in the bot's comment instead. When the task is blocked,
 the comment reads *"Work is paused. Your request is saved. See the Paperclip
 task for details."* and the request stays open until work resumes. Otherwise,
 if the agent has published a later response on the same PR or issue since your

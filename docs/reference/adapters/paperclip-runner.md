@@ -134,7 +134,7 @@ Pi also needs its pinned runtime installed on the execution host before it can r
 
 | Provider | Runtime and setup |
 | --- | --- |
-| **Codex** (`codex`) | Native Codex app-server route, pinned to Codex `0.170.0`. Configure an OpenAI connection or another compatible Responses route. |
+| **Codex** (`codex`) | Native Codex app-server route, pinned to Codex `0.177.4`. Configure an OpenAI connection or another compatible Responses route. |
 | **OpenCode** (`opencode`) | Native OpenCode server route, pinned to `1.18.34`. Use a model in `provider/model` form. |
 | **ACP agents → Claude** (`acpx`, `claude`) | Qualified Claude ACP runtime — Claude Agent SDK `0.3.328`, which runs Claude Code `2.1.328`. Configure a Claude-compatible AI connection. |
 | **Grok Build** (`acpx`, `grok`) | Qualified Grok Build runtime. See [Grok setup](grok-local.md#grok-build-on-paperclip-runner). |
@@ -449,9 +449,9 @@ Existing `cursor`, `cursor_cloud`, `grok_local`, `claude_local`, `codex_local`, 
 
 ## Sandbox images and runtime versions
 
-When native Codex runs in a remote sandbox, the Runner checks the Codex version installed there before it starts. It doesn't have to match the `0.170.0` install pin: a different version is noted in the run log, and the Codex app-server itself decides whether it can run.
+When native Codex runs in a remote sandbox, the Runner checks the Codex version installed there before it starts. It doesn't have to match the `0.177.4` install pin: a different version is noted in the run log, and the Codex app-server itself decides whether it can run.
 
-Some Codex models need a newer CLI when you sign in with ChatGPT: `gpt-6.2-sol` and `gpt-6.2-astra` need `0.169.1` or newer, `gpt-6.1-sol` needs `0.159.0` or newer, and `gpt-6-sol` and `gpt-6-luna` need `0.157.0` or newer. If a fresh run's sandbox has a Codex release that's too old for the selected model, the Runner switches to the closest older model in the same family before launch, or to `gpt-5.6-sol`, which has no minimum CLI version. The task shows a warning such as *"Using gpt-5.6-sol because the sandbox's Codex 0.156.1 does not support gpt-6-sol."*, and the run log records a `runner.model_fallback` event. The agent and task settings keep the model you asked for. Update the sandbox's Codex CLI to use it.
+Some Codex models need a newer CLI when you sign in with ChatGPT: `gpt-6.3-astra` needs `0.177.3` or newer, `gpt-6.2-sol` and `gpt-6.2-astra` need `0.169.1` or newer, `gpt-6.1-sol` needs `0.159.0` or newer, and `gpt-6-sol` and `gpt-6-luna` need `0.157.0` or newer. If a run's sandbox has a Codex release that's too old for the selected model, the Runner switches to the closest older model in the same family before launch, or to `gpt-5.6-sol`, which has no minimum CLI version. The task gets a warning that names the model in use, the sandbox's Codex version, and the model you asked for, and the run log records a `runner.model_fallback` event. The agent and task settings keep the model you asked for. Update the sandbox's Codex CLI to use it.
 
 ACP agents on the Runner use the Claude Code and Codex versions bundled with the Runner itself, so there's no sandbox CLI to fall back from. If you pick a model that needs a newer CLI than the Runner bundles, the run stops before it starts with `paperclip_runner_claude_cli_version_incompatible` or `paperclip_runner_codex_cli_version_incompatible`, and the message names both versions:
 
@@ -459,7 +459,7 @@ ACP agents on the Runner use the Claude Code and Codex versions bundled with the
 <model> requires Claude Code <minimum> or newer; this Paperclip Runner bundles Claude Code <bundled version>. Choose another model or use the legacy Claude runner until the Runner is updated.
 ```
 
-The Codex message reads the same way. The versions bundled today, Claude Code `2.1.328` and Codex `0.170.0`, already meet the minimums for Claude Fable 5.2 and GPT-6.2, so neither model hits this check.
+The Codex message reads the same way. The versions bundled today, Claude Code `2.1.328` and Codex `0.177.4`, already meet the minimums for Claude Fable 5.2, GPT-6.2, and GPT-6.3 Astra, so none of these models hits this check.
 
 If you build your own sandbox images, keep two things in mind when you upgrade:
 

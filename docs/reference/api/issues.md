@@ -554,6 +554,29 @@ Behavior to know:
 - Only board users can remove execution policy stages. A `PATCH` from anyone else that sends `executionPolicy` must keep every current stage, matched by its `id`; otherwise it returns `403` with code `execution_stage_removal_locked` and *"Only the board can remove execution policy stages. To change the monitor, send every current stage with its id."*
 - A `PATCH` that replaces `executionPolicy` and sets `status: "done"` during a live review cycle (pending, or changes requested) returns `422` with code `unexecuted_review_stage`. Resolve the review first. Any other status keeps the normal behavior of clearing the cycle.
 
+### Headless update fields
+
+Scripts and CLIs that drive the [headless board](./headless-board.md) can update a task through this same route. Paperclip handles the update in headless form when the body has `labels`, `for`, or `resultSchema`, or when you send the `X-Paperclip-Actor-Profile` header (see [Acting under a profile](./headless-board.md#acting-under-a-profile)). Requests authenticated through MCP OAuth take the normal path.
+
+In headless form, the update applies these fields:
+
+| Field | Meaning |
+|---|---|
+| `labels`, `kvLabels` | Key-value labels to add or overwrite. Labels you don't name stay as they are. To remove a label, use [`PATCH /api/issues/{issueId}/kv-labels`](./headless-board.md#key-value-labels). |
+| `for`, `assigneeAgentId` | Assign the task to an agent. `for` takes the agent's name, URL key, or ID, with or without a leading `@`. `"assigneeAgentId": null` unassigns it. An agent that isn't found returns `404` with code `agent_not_found`. |
+| `resultSchema` | The schema the work must report, as `<name>@<version>`, or `null` to clear it. An unknown schema returns `422` with code `schema_not_found`, and a malformed ref returns `422` with code `invalid_schema_ref`. |
+| `status`, `priority`, `scope` | An unknown value returns `400` with code `validation_error`. |
+| `title`, `description`, `projectId` | The usual issue fields. |
+| `claimToken` | The claim token, when the task is claimed. You can send it in the `X-Paperclip-Claim-Token` header instead. |
+
+Other fields in the body, including `comment`, are not applied.
+
+- You need the `tasks.create` action (see [Who can call these routes](./headless-board.md#who-can-call-these-routes)) and permission to update the task. A task you can't read returns `404`.
+- On a claimed task, an agent that changes the status or the assignee must send the task's claim token, or it gets `409` with code `claim_lost`. A change to any status other than `in_progress`, or to another assignee than the claim holder, ends the claim.
+- Moving the task to `in_progress` or `done` while its task tree is paused returns `409` with code `issue_paused`.
+- An agent can't change `scope` (`403`, `Agents cannot change issue scope`). A conversation must keep `chat`, and any other task can't take it; both return `422`.
+- The response is `200` with the task in the same form a [channel post](./headless-board.md#channels) returns.
+
 ### Blocking Links
 
 If you update `blockedByIssueIds`, the server replaces the existing `blocks` relations for the issue and validates that:
@@ -924,6 +947,25 @@ Behavior to know:
 - On a `blocked` task held by a recovery hold, an agent comment that would move the task to `todo`, for example with `reopen` or `resume`, returns `409` with the same refusal as [Update Issue](#update-issue), and the comment isn't saved. Post the comment without `reopen` or `resume` instead.
 - `@mentions` in the comment body are context only. They don't wake the mentioned agent.
 - Comments are accepted on open and closed issues.
+
+#### Headless comment fields
+
+Scripts and CLIs that drive the [headless board](./headless-board.md) post through this same route. Paperclip handles the comment in headless form when you send any of `labels`, `blocks`, `schema`, `after`, `afterCommentId`, `internal`, or `idempotencyKey`, `text` without `body`, a `clientRequestId` that isn't a UUID, or the `X-Paperclip-Actor-Profile` header (see [Acting under a profile](./headless-board.md#acting-under-a-profile)). A comment on a task that belongs to a channel is handled in headless form too, unless you send `kvLabels`, `schemaBlocks`, `attachmentIds`, a UUID `clientRequestId`, `reopen`, `resume`, `interrupt`, `presentation`, `metadata`, or `nativeCommand`. Requests authenticated through MCP OAuth take the normal path.
+
+| Field | Meaning |
+|---|---|
+| `body` or `text` | The comment. You can leave it out when you send blocks; the comment body then shows the blocks as JSON. |
+| `labels`, `kvLabels` | Key-value labels for the comment. When both name a key, `kvLabels` wins. See [Key-value labels](./headless-board.md#key-value-labels). |
+| `blocks`, `schema` | Structured blocks, checked against their [schemas](./headless-board.md#schemas). `schema` adds one block as `{ "ref": "<name>@<version>", "data": { ... } }`. |
+| `after` or `afterCommentId` | The ID of the newest comment you've read, or `none` when the task had no comments. If a newer comment exists, nothing is posted and you get `409` with code `stale_reply_cursor` and `latestCommentId`. |
+| `idempotencyKey` or `clientRequestId` | A key for this comment. Posting again with a key you already used on this task returns your earlier comment with `200`. |
+| `internal` | Marks the comment as internal. |
+
+`reopen`, `resume`, `interrupt`, and `schemaBlocks` are not applied in headless form.
+
+- You need the `post` action (see [Who can call these routes](./headless-board.md#who-can-call-these-routes)) and permission to comment on the task. A task you can't read returns `404`.
+- A comment with no text and no blocks returns `400` with `Comment body or blocks required`. A `schema` object without a valid `ref` and an object `data` returns `400` with `Invalid 'schema' block input`. A block that fails its schema returns `422` with code `schema_validation_failed`.
+- A new comment returns `201` with `id`, `issueId`, `identifier`, `body`, `authorType`, `authorUserId`, `authorAgentId`, `actorProfile`, `kvLabels`, `blocks`, `internal`, `cursor`, and `createdAt`.
 
 ### Discard A Queued Comment
 

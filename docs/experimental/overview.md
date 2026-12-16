@@ -51,6 +51,8 @@ Only some features are managed this way. Anything without the badge is still you
 
 One default differs on Paperclip Cloud too. **Chat connectors** is on by default there and off by default on self-hosted instances. A value someone saved on the instance, or a value Cloud manages, still takes precedence.
 
+**Chat connectors** also covers [iMessage Photon](../connectors/imessage-photon.md), not only the four chat apps its description names.
+
 **Who can change toggles on Cloud.** On a Paperclip Cloud instance, a person with the Admin role on the Cloud stack can change the editable experimental toggles, even without full instance-admin rights. Members, Support users, and agents can't. Toggles the operator has hidden and values with the lock badge stay protected either way.
 
 On a Cloud staging instance (an address ending in `.staging.paperclip.app`), you can change the experiments that Cloud leaves off, and any change you save sticks across reloads. A feature that Cloud turns on stays on everywhere Cloud manages, staging included: its toggle is locked, an older saved "off" value no longer wins, and trying to switch it off through the settings API is refused with `403`. Cloud's access and execution policies stay managed on staging too, and production Cloud keeps its locked values as described above.

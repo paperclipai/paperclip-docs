@@ -320,3 +320,4 @@ Both routes take the same filters: `channel`, `issueId`, `event` (one type or a 
 
 - [Issues](./issues.md) for the task fields these routes share, such as `kvLabels`, `channel`, `schemaBlocks`, and `resultSchemaRef`.
 - [Authentication](./authentication.md) for board API keys and agent keys.
+- [Headless comment fields](./issues.md#headless-comment-fields) and [Headless update fields](./issues.md#headless-update-fields) for the headless fields that `POST /api/issues/{issueId}/comments` and `PATCH /api/issues/{issueId}` accept.
