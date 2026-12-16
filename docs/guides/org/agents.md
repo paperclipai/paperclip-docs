@@ -557,6 +557,8 @@ Under the heading, a one-line summary reminds you what the page covers: how the 
 
 Adapter-specific fields only affect this agent — changing them has no effect on any other agent.
 
+If a model you want isn't in the **Model** list yet, open the list and click **Refresh models** near the top (it's there while the search box is empty). It reads **Refreshing...** while Paperclip fetches the list again, and if the refresh fails, the error appears under the field. Agents on the `claude_local`, `codex_local`, `opencode_local`, or `paperclip_runner` adapter have the entry, unless the agent's AI connection defines its own model routing. An OpenRouter connection with no model list of its own shows it too. On a cloud instance, a Claude model list that doesn't come from a connection shows it only when the server can refresh Claude's catalog.
+
 ### Name, title, reporting line, and heartbeat
 
 These aren't on the Harness / Runtime page:
@@ -871,7 +873,7 @@ Claude and Codex accounts come with usage allowances. When an agent's provider s
 - **A used-up allowance with no reset isn't held.** When the provider says the usage allowance is exhausted and doesn't report when it resets, waiting won't help, so Paperclip doesn't hold the agent's work for it. Add credit or raise the allowance with the provider, or change the agent's AI connection. See [Run fails with a red provider notice](../../how-to/debug-stuck-heartbeat.md#8-run-fails-with-a-red-provider-notice).
 - **Some runs still start.** Manual runs, runs that are recovering, chat turns, and agents on a connection pool aren't held, so you can test a fix straight away.
 
-While work waits, the task shows a **Pool exhausted** banner with the time of the next usage recheck and *Tasks with a selected account keep it while waiting. Work resumes when usage permits or the agent uses a different account.*
+While work waits, the task shows a **Provider usage limit** banner with the time of the next usage recheck and *Work resumes when provider usage resets or the agent uses a different account.* In the task's run list, the waiting run carries a **Provider usage limit** badge. The **Pool exhausted** banner and badge are for work that's waiting on an AI connection pool instead.
 
 To continue sooner, you don't have to wait for the scheduled recheck. Each of these rechecks the waiting work right away:
 

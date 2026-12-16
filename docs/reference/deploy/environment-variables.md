@@ -720,6 +720,14 @@ The [Tailscale connector](../../connectors/tailscale.md) runs its own private Ta
 
 Both can go in your `.env` file like any other server setting. Restart the server after you change them. If Paperclip can't start the programs, connecting a tailnet fails with *"Tailscale sign-in could not start. Check that Tailscale is installed, then try again."*
 
+One more setting controls the devices themselves:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PAPERCLIP_TAILSCALE_MTU` | unset (no override) | MTU, in bytes, for the `tailscaled` device Paperclip starts for each connection. Must be a whole number from `576` to `1500`. Paperclip passes it to `tailscaled` as `TS_DEBUG_MTU`. |
+
+If the value isn't a whole number in that range, Paperclip doesn't start the device, and the server log records `Invalid PAPERCLIP_TAILSCALE_MTU; expected an integer between 576 and 1500`.
+
 ---
 
 ## HTTP Adapter Private Endpoint Allowlist

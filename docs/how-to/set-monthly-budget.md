@@ -47,9 +47,9 @@ curl -X POST "$PAPERCLIP_API_URL/api/companies/$COMPANY_ID/budgets/policies" \
   -H "Authorization: Bearer $PAPERCLIP_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "scope": "agent",
+    "scopeType": "agent",
     "scopeId": "'$AGENT_ID'",
-    "amountCents": 2500,
+    "amount": 2500,
     "warnPercent": 70,
     "hardStopEnabled": true,
     "notifyEnabled": true,
@@ -71,6 +71,8 @@ Defaults if you omit fields:
 Project policies default to lifetime caps — useful for one-shot work ("this project may never cost more than $200, regardless of when it finishes"). Pass `"windowKind": "calendar_month_utc"` if you want a project's budget to reset monthly instead.
 
 > Setting `hardStopEnabled: false` turns the policy into warn-only. The scope keeps spending past 100%; you only get the incident in the overview. Use sparingly.
+
+Want to limit how many runs can start, whatever they cost? Send `"metric": "attempted_runs"` with a run count as `amount` and a window such as `rolling_24h`. See [Attempted-run caps](../reference/api/costs.md#attempted-run-caps), or set the company's cap on its card under **Audit → Budgets** ([Cap how many runs can start](../guides/day-to-day/costs.md#cap-how-many-runs-can-start)).
 
 ---
 

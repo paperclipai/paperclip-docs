@@ -96,6 +96,26 @@ Antigravity model IDs combine a model family and a thinking level (`<family>-<le
 
 > **No Orchestrator model:** Google's pinned `1.5.2` ACP server does not expose the `"Orchestrator (Neon)"` model option.
 
+### Paid AI credits (Antigravity sign-in)
+
+An **Antigravity sign-in** connection has a **Use paid AI credits** toggle on its connection page under **Plugins**. When it's on, runs can spend paid Google AI credits after the subscription's included quota runs out. It's on for a new connection unless the company's AI billing policy is Subscription-only. For a walkthrough, see [Keep working on paid AI credits](../../how-to/antigravity-auth-and-models.md#keep-working-on-paid-ai-credits-when-included-quota-runs-out).
+
+For each sign-in run, Paperclip writes the setting into the run's private Antigravity home:
+
+| File | Setting |
+| --- | --- |
+| `antigravity-cli/settings.json` | `useG1Credits` |
+| `config/config.json` | `userSettings.useAiCredits` (other keys in the file are kept) |
+
+To change it through the API, call `PATCH /companies/:companyId/ai-connections/:connectionId/settings` with a body of `{ "usePaidCredits": true }` or `{ "usePaidCredits": false }`. `usePaidCredits` is required and is the only field accepted. A successful call returns `{ "ok": true, "usePaidCredits": <value> }` and logs an `ai_connection.settings_updated` activity entry.
+
+| Status | When |
+| --- | --- |
+| `404` | `AI connection not found` |
+| `422` | `Paid credit settings are only available for Google Antigravity sign-in connections` |
+| `422` | Turning credits on while the company's AI billing policy is Subscription-only |
+| `403` | `Viewers cannot update connection settings`, `Only the account owner can update this connection's settings` (personal connections), or `Missing connections:configure permission` (shared connections) |
+
 ### Running alongside other harnesses
 
 You can run Google Antigravity agents in the same company as Claude Code, Codex, OpenCode, GitHub Copilot, and other Paperclip harnesses, or switch an existing agent's harness in `/agents/:id/runtime` without rebuilding its instructions, skills, or repository assignments.

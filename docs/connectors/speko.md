@@ -30,6 +30,8 @@ Before testing, check the recording and retention settings in your Speko workspa
 
 On a task assigned to an agent with an active Speko connection, click **Talk to** followed by the agent's name. If the agent has more than one voice persona, pick one under **Voice persona** first.
 
+While a call is live, Paperclip tells the agent to post a short progress update on the task every 10 to 20 seconds as it works, and those updates are spoken to you on the call, so you hear what it's doing instead of silence.
+
 During a call you can mute or use **Repeat answer**. Click **End call** when you're done. Ending the call doesn't stop the work: accepted tasks keep running in Paperclip. Calls are limited to ten minutes.
 
 ## Phone calls
@@ -47,14 +49,21 @@ When the agent calls you, it can pass a short message, such as an update or a qu
 Under **Incoming calls**, choose a **Company phone number** from your Speko numbers. If none are listed, buy or import a number in Speko, finish its verification, add credits, and click **Refresh numbers**.
 
 - **Enable incoming calls on this number** turns the line on.
+- **Auto-approve incoming calls from allowlisted numbers** lets trusted callers skip the six-digit approval code. It's ticked by default, but does nothing until you add numbers under **Allowed caller numbers**: type a number in international format into **Add allowed caller number** and click **Add number**. If you've saved a callback number, **+ Add my callback** adds it in one click. You can list up to 50 numbers.
 - **Let callers start new low-trust tasks without sign-in** gives each call its own new task. The agent can discuss that conversation, but can't reach existing private tasks or private tools.
 - **Execution sandbox** picks where those low-trust tasks run. They need an active sandbox and isolated workspaces.
 
 Click **Save incoming call setting**.
 
+With that box ticked, Paperclip approves a call from an allowed number without the code; if that approval fails, the call falls back to a low-trust task when those are turned on, or otherwise waits for approval as usual. An auto-approved call runs with the access of the person whose saved callback number matches the caller, when exactly one person's does; otherwise it runs with the access of the person who saved the incoming call setting. Caller ID can be spoofed, so add only numbers you trust.
+
+A number saved on another Speko connection in your company can move to this one, as long as incoming calls are turned off on that connection: choose it here (if it isn't marked unavailable) and save. If incoming calls are still on there, saving fails with *"This phone number is already enabled on another voice connection. Disable incoming calls there before reassigning it."*
+
+Once a call from an allowed number is approved automatically, or a call is running as a low-trust task, the voice says *"I'm still working on it."* when the line goes quiet. These reminders don't hang up the call.
+
 ### Approve a caller for an existing task
 
-A caller who wants to discuss an existing task needs your approval first. When a call is waiting, an approval card appears on the connection's **Settings** tab, with a **Review phone intake** link when the call has an intake task. Enter the six-digit code spoken on the call, choose the **Conversation task**, and click **Approve live call**. Only approve the call you're on: approval gives that call your access to the selected task. Click **Deny call** to refuse it.
+A caller who wants to discuss an existing task needs your approval first. When a call is waiting, an **Incoming call awaiting approval** card appears at the top of the connection's page, whichever tab you're on, with a **Review phone intake** link when the call has an intake task. Enter the six-digit code spoken on the call, choose the **Conversation task**, and click **Approve live call**. Only approve the call you're on: approval gives that call your access to the selected task. Click **Deny call** to refuse it.
 
 ## Access and history
 
@@ -80,6 +89,8 @@ The team catalog includes an optional **Speko Company Phone Agent**: a voice rec
 | "Voice is unavailable. Check the Speko connection in Apps." | The task's voice connection is inactive | Open the connection and reconnect it |
 | No phone numbers are listed | The Speko workspace has no verified numbers | Buy or import a number in Speko, add credits, then **Refresh numbers** |
 | "That code does not match this live call." | The code was misheard or belongs to another call | Ask the phone agent to repeat the code |
+| "This phone number is already enabled on another voice connection." | Another Speko connection has incoming calls turned on for that number | Turn off incoming calls on the other connection, then save again |
+| "Use an international phone number, such as +12015551234." | An allowed caller number isn't in international format | Start with `+` and the country code |
 
 - Speko charges are billed by Speko and aren't included in agent costs.
 - To update the persona or API key, use **Reconnect**. Existing task assignments stay attached to their history. Removing the connection stops new voice requests; accepted work and task history stay in Paperclip.

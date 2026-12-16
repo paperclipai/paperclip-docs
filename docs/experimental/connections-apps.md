@@ -23,6 +23,8 @@ Several experimental flags in this area are still real. This page covers three o
 
 AgentMail, the GitHub Code Review Bot, and [Speko](../connectors/speko.md) voice are not behind it: they're available on every instance, whether **Chat connectors** is on or off. `enableGitHubReviewBots` remains in the settings API as a deprecated compatibility key that always reads `true`, and a stored or managed off value is ignored.
 
+[iMessage Photon](../connectors/imessage-photon.md) is behind it, even though the setting's description doesn't name it. While **Chat connectors** is off, iMessage Photon setup is hidden, an existing iMessage Photon connection's page sends you back to **Plugins**, and senders can't confirm their identity links.
+
 The server enforces **Chat connectors** when someone creates a chat endpoint, not just the UI. While it's off, `POST /api/companies/{companyId}/chat-endpoints` returns `403` saying *"Chat connectors is turned off on this instance, so this chat endpoint cannot be created."* The message points to the instance's experimental settings, where an instance admin can turn it on; agents can't change instance settings. AgentMail, GitHub, and Speko endpoints don't need the setting.
 
 The second is **Memory connectors**: *"Connect Mem0, Zep, Supermemory, Cognee, and Honcho for long-term memory and context."* It hides or shows setup for those [memory providers](../connectors.md#memory-experimental). Turning it off hides setup only; existing connections keep running.

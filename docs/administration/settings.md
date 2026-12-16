@@ -251,6 +251,8 @@ Above those sections, and above the warning, sits one personal card. **[Classic 
 
 **Chat connectors** is on by default on Paperclip Cloud and off by default on self-hosted instances. A value saved on the instance, or one set by managed configuration, still takes precedence.
 
+**Chat connectors** also covers [iMessage Photon](../connectors/imessage-photon.md): while it's off, iMessage Photon setup is hidden and its connection pages send you back to **Plugins**.
+
 **Paperclip Developer Mode** — *"Internal tools for developing, testing, and debugging Paperclip."* You won't need these for day-to-day use.
 
 - **[Auto-Restart Dev Server When Idle](../experimental/auto-restart-dev-server.md)** — only relevant under `pnpm dev:once`; restarts a stale dev boot once all local agent runs finish.

@@ -43,6 +43,17 @@ Use **Antigravity sign-in** when you want Paperclip to query your Google account
 
 > **Disconnect scope:** Disconnecting **Antigravity sign-in** removes Paperclip's encrypted copy and logs an activity entry, but **does not call Google's token revoke endpoint**. Your local Antigravity app and CLI stay signed in. To revoke access at Google as well, remove the app under your Google account's third-party connections (which signs that Google account out of Antigravity everywhere).
 
+### Keep working on paid AI credits when included quota runs out
+
+An **Antigravity sign-in** connection can spend your paid Google AI credits once the subscription's included quota runs out. The **Use paid AI credits** toggle decides this. It's on for a new connection, unless your company's AI billing policy is Subscription-only.
+
+1. In **Plugins**, open your Antigravity sign-in connection.
+2. Find **Use paid AI credits** (*Spend Google AI credits when included subscription quota runs out.*) and switch it on or off.
+
+Only the account's owner can change a personal connection; a shared connection needs permission to manage connections. While the company's AI billing policy is Subscription-only, Paperclip refuses to turn the toggle on. Turning it on releases runs that were waiting for that account's usage limit to reset, so they check usage again right away.
+
+When Paperclip holds an agent's new work until its account's usage limit resets, the task banner and the run's retry badge read **Provider usage limit**.
+
 ---
 
 ## 3. Connecting with a Gemini API key (`GEMINI_API_KEY`)

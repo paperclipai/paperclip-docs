@@ -251,12 +251,20 @@
               "file": "../docs/connectors/anthropic.md"
             },
             {
+              "title": "Apollo",
+              "file": "../docs/connectors/apollo.md"
+            },
+            {
               "title": "Arcade",
               "file": "../docs/connectors/arcade.md"
             },
             {
               "title": "Asana",
               "file": "../docs/connectors/asana.md"
+            },
+            {
+              "title": "Attio",
+              "file": "../docs/connectors/attio.md"
             },
             {
               "title": "AWS",
@@ -281,6 +289,10 @@
             {
               "title": "Calendly",
               "file": "../docs/connectors/calendly.md"
+            },
+            {
+              "title": "Canva",
+              "file": "../docs/connectors/canva.md"
             },
             {
               "title": "Circleback",
@@ -311,6 +323,10 @@
               "file": "../docs/connectors/context7.md"
             },
             {
+              "title": "Customer.io",
+              "file": "../docs/connectors/customer-io.md"
+            },
+            {
               "title": "Daytona",
               "file": "../docs/connectors/daytona.md"
             },
@@ -323,6 +339,10 @@
               "file": "../docs/connectors/ditto.md"
             },
             {
+              "title": "Dropbox",
+              "file": "../docs/connectors/dropbox.md"
+            },
+            {
               "title": "Enterpret",
               "file": "../docs/connectors/enterpret.md"
             },
@@ -333,6 +353,10 @@
             {
               "title": "Executor",
               "file": "../docs/connectors/executor.md"
+            },
+            {
+              "title": "Figma",
+              "file": "../docs/connectors/figma.md"
             },
             {
               "title": "Firecrawl",
@@ -440,6 +464,10 @@
               "file": "../docs/connectors/honcho.md"
             },
             {
+              "title": "HubSpot",
+              "file": "../docs/connectors/hubspot.md"
+            },
+            {
               "title": "Hugging Face",
               "file": "../docs/connectors/hugging-face.md"
             },
@@ -506,6 +534,10 @@
             {
               "title": "OpenRouter",
               "file": "../docs/connectors/openrouter.md"
+            },
+            {
+              "title": "Otter.ai",
+              "file": "../docs/connectors/otter-ai.md"
             },
             {
               "title": "PagerDuty",
@@ -586,6 +618,10 @@
             {
               "title": "Todoist",
               "file": "../docs/connectors/todoist.md"
+            },
+            {
+              "title": "Trello",
+              "file": "../docs/connectors/trello.md"
             },
             {
               "title": "Unikraft",

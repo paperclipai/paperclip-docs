@@ -207,6 +207,7 @@ select **Save changes**:
 | **Automatic review filters** | **Include draft PRs** and **Include bot authors** off; no author, branch, or label filters | Start with an ordinary non-draft PR opened by your linked human account, so the first outcome is easy to explain. |
 | **Ignored files** | Only the patterns you really want excluded | These apply to every review, including mentions. |
 | **Post a review summary** / **Post inline findings** | On | See the rationale and any relevant code findings in GitHub. |
+| **Check name** | Blank | The check uses **Paperclip Review**. Set a distinct name when several review bots run on the same repository. |
 | **Passing score** | 5 | A complete 3/5 fails; a complete 5/5 passes. |
 | **Approvals and change requests** | **Allow approvals** and **Allow request changes** off | Formal GitHub reviews are separate from scoring and checks. |
 
@@ -319,12 +320,14 @@ request such as “confirm you can read this issue.” Follow the resulting
 Paperclip task. Check the assigned agent, responsible user, and GitHub response.
 An issue conversation should not produce a PR rating check.
 
-In an issue, or in an inline review thread, the bot keeps one comment of its own
-per accepted request and edits it as the work progresses, from its working note
-to the final result, rather than posting a new comment at each step. In a PR's
-main conversation, the bot keeps a single main comment for the whole PR: new
-pushes, mentions, and repeat reviews all update that same comment, starting
-with **Review queued…**, instead of adding new ones. Mentions work in issue and
+The bot doesn't post a placeholder comment while it works. When it accepts a
+mention in a new comment, it reacts to that comment with **eyes**, and its own
+comment appears once it has a result or a status to report. In an issue, or in
+an inline review thread, the bot keeps one comment of its own per accepted
+request rather than posting a new comment at each step. In a PR's main
+conversation, the bot keeps a single main comment for the whole PR: new pushes,
+mentions, and repeat reviews all update that same comment instead of adding new
+ones. Mentions work in issue and
 PR descriptions as well as in comments, inline review comments, and review
 summaries.
 
@@ -390,6 +393,7 @@ GitHub repository rule:
 2. Open **Settings → Rules → Rulesets** and create or edit a branch ruleset
    targeting the intended branch, such as `main`.
 3. Add **Require status checks to pass** and select **Paperclip Review**.
+   If you set a custom **Check name** under **Review results**, select that name instead.
 4. Select this bot's GitHub App as the expected source where GitHub offers it.
    Preserve other required checks and choose bypass permissions deliberately.
 5. Set enforcement to **Active**. A classic branch-protection rule can also

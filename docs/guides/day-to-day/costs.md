@@ -472,7 +472,7 @@ Both actions are logged and become part of the audit trail.
 
 ### Budget policies by scope
 
-Below the incidents, the rest of the tab is organised into up to three sections — **Organization Budgets**, **Agent Budgets**, and **Project Budgets** — with one budget policy card per configured policy. A section only appears once it has at least one policy in it.
+Below the incidents, the rest of the tab is organised into up to three sections — **Organization Budgets**, **Agent Budgets**, and **Project Budgets** — with one budget policy card per configured policy. **Organization Budgets** always appears, because it also holds the company's [attempted-run cap](#cap-how-many-runs-can-start) card. The other two sections only appear once they have at least one policy in them.
 
 Each policy card shows:
 
@@ -494,6 +494,24 @@ If no policies exist yet, a single empty-state card says so: "No budget policies
 
 Once a policy exists, its card here is where you change it.
 
+### Cap how many runs can start
+
+A dollar budget limits what agents spend. An attempted-run cap limits how many runs can start in a time window, whatever they cost.
+
+The cap lives on its own card under **Organization Budgets**, next to the company's spend budget. Until you set it, the card reads **Rolling 72 hours attempted-run cap** and its **Hard cap** shows **Disabled**.
+
+1. Under **Rolling window**, pick **24h**, **72h**, **7d**, **Month**, or **Lifetime**. Your choice is saved as soon as you click it.
+2. Enter the most runs you want to allow in **Max attempted runs**.
+3. Click **Set cap** (or **Update cap** if one is already set). Setting it to `0` turns the cap off.
+
+Paperclip counts a run just before it starts. The card shows the count under **Attempted starts**, followed by the window, for example **Attempted starts (24h)**. Below the bar, it splits the count into **Manual**, **Scheduled**, **Delegated**, **Webhook**, **Retried**, and **Pre-lease failed**. A run the cap refused doesn't count.
+
+When the count reaches the cap, the next run that tries to start is cancelled instead, with a reason such as *Company reached its attempted-run cap (50/50 in rolling_24h).*, and the company is paused for budget. The cap doesn't send a stop to runs that are already going. A hard-stop card appears under **Active incidents**, reading *… of … attempted · paused pre-lease.* To lift it, enter a higher number in **New run cap (attempted runs)** and click **Raise cap & resume**. The new cap must be higher than the current count. Or click **Keep paused**.
+
+When the count reaches the warning threshold (80% of the cap unless you set another `warnPercent`), a warning card reads *… of … attempted · work continues.* and offers **Raise run cap** and **Dismiss warning**.
+
+You can also put a run cap on a single agent or project through the [policy API](../../reference/api/costs.md#policy-upsert).
+
 ### Setting a Company Budget
 
 1. **Open Audit → Budgets**
@@ -506,7 +524,7 @@ Once a policy exists, its card here is where you change it.
 
    Enter a dollar amount in the **Budget (USD)** field. This is the maximum your entire company can spend in a calendar month.
 
-   If there's no Organization Budgets card yet, set the first company budget through the API — [Set a monthly budget](../../how-to/set-monthly-budget.md) shows the one-line call. The card appears as soon as the policy exists.
+   If **Organization Budgets** shows only the attempted-run cap card, the company has no spend budget yet. Set the first one through the API — [Set a monthly budget](../../how-to/set-monthly-budget.md) shows the one-line call. Its **Monthly UTC budget** card appears as soon as the policy exists.
 
    > **Tip:** Start conservative — $50–100/month is enough for experimentation with a small team. You can always increase it once you have a feel for how much your agents are spending.
 
@@ -572,6 +590,46 @@ For reference, here's what an agent's policy card on **Audit → Budgets** looks
 ![Agent budget policy card at 100% — Paused badge, a full red bar, and a note that heartbeats are paused until the budget is raised or the incident is dismissed](../../user-guides/screenshots/light/costs/agent-budget-100pct-paused.png)
 
 *Budget exhausted — the card shows **Paused** and the agent is auto-paused. Increase the budget or wait for the month to reset.*
+
+---
+
+## Company Safety Controls
+
+Two company-wide controls live in your company's **Settings → General**: an emergency stop that halts the company's work at once, and a billing policy that blocks paid AI billing.
+
+### Emergency STOP
+
+Need every agent in the company to stop at once? Use the **Execution kill switch** card, titled with your company's name. While the company is running, its badge reads **Active**.
+
+1. Click **Emergency STOP**.
+2. Paperclip asks you to confirm and tells you how many active and queued runs it will cancel and how many active sandboxes it will terminate. Optionally type a reason in the field. It's saved with the stop.
+3. Click **Stop everything now**, or **Cancel** to back out.
+
+The stop pauses the company and cancels its queued, retrying, and running runs, with the message *Cancelled by company Emergency STOP* (followed by your reason, if you gave one). It also cancels wake-ups that hadn't started a run yet, stops open browser sessions, and releases the company's sandboxes. The stop is saved, so it holds across server restarts.
+
+A banner above the card shows how far the stop has got:
+
+- *Emergency STOP in progress — cancelling runs and terminating sandboxes...* while work is still winding down.
+- *Company stopped — verified zero active runs, leases, and sandboxes* once nothing is left.
+- *Company stopped — 1 provider sandbox termination receipt still unconfirmed* (or more) when runs have stopped but a sandbox hasn't confirmed it's gone.
+
+Under **Live stop-verification proof**, the card lists what's left: the admission gate, queued and scheduled-retry runs, active runs and browser sessions, native runner controller leases, and provider sandboxes. Click **Refresh proof** (or **Re-check leases** when sandboxes are unconfirmed) to check again.
+
+To start working again, click **Resume company** in the banner. Board members with view-only access can't stop or resume a company. If the company is already paused for another reason or archived, the badge says so and the **Emergency STOP** button isn't shown.
+
+### Subscription-only AI billing
+
+Want to keep a company off pay-as-you-go AI billing? The **AI billing policy** card has two choices:
+
+- **Subscription only** — paid AI billing is blocked, as described below. The badge reads **Subscription-only · No paid fallback**.
+- **Allow API keys & hosted credits** — the default. API keys, hosted credits, and subscriptions are all allowed. The badge reads **Paid API keys & credits allowed**.
+
+Click a choice to switch; it's saved straight away. Switching from **Subscription only** back to paid billing asks first: *Allowing paid API keys and hosted credits enables metered spend on this company. Continue?* Click **Allow paid billing** or **Keep locked**.
+
+With **Subscription only** on:
+
+- Adding an API-key AI connection, an OpenRouter or routed connection, or turning on paid credits for a Google Antigravity sign-in is refused.
+- A run doesn't start when its agent would use one of those connections or Cloud hosted trial credits, or when an agent without an AI connection has a paid API key in its environment (such as `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`).
 
 ---
 
