@@ -362,6 +362,10 @@
                   "file": "../docs/connectors/github-review-bot-setup.md"
                 },
                 {
+                  "title": "Visual Diff Review Bot",
+                  "file": "../docs/connectors/github-review-bots-visual-diff.md"
+                },
+                {
                   "title": "Review PRs With Open Models",
                   "file": "../docs/connectors/github-review-bots-open-models.md"
                 },

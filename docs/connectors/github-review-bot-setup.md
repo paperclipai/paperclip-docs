@@ -378,7 +378,42 @@ Switch **Updated commits** back on if you want future pushes reviewed
 automatically. Ordinary discussion should not change the rating; request a
 review explicitly when you want a new assessment.
 
-## 10. Optionally make the check a merge requirement
+## 10. Publish pull request artifacts
+
+GitHub supports **Pull Request Artifacts**—commit-pinned Markdown or self-contained HTML reports rendered in a pull request's **Artifacts** tab. Paperclip's GitHub review bots include two governed tools for this out of the box:
+
+- **`publish_artifact`:** Creates or replaces a `markdown` (GitHub `generic`) or `html` (GitHub `embedded_html`) artifact pinned to the exact PR head commit.
+- **`read_artifacts`:** Lists existing PR artifacts (optionally filtered by commit SHA) or reads a single artifact and its version history so bots can inspect peer reports.
+
+Both tools use the bot's existing GitHub App (`Pull requests: write`)—no extra permissions, personal `gh` tokens, or GitHub Actions YAML are required.
+
+### How to use it
+
+You literally just ask your review agent to upload an artifact—either in the bot's **Settings → Instructions**, in a repository skill, or directly in a PR comment mentioning `@your-bot`:
+
+- **One-off request on a PR:**
+  `@storybook-bot review this PR and upload a Markdown summary artifact called "review-summary".`
+- **Always-on instruction in Settings → Instructions:**
+  `After checking the PR, publish a Markdown or self-contained HTML report to the PR's Artifacts tab with publish_artifact, then link to it from your review summary.`
+
+![Paperclip GitHub Code Review Bot Settings showing plain-English Review Instructions for publishing a PR artifact alongside the built-in read_artifacts and publish_artifact tools](../user-guides/screenshots/light/github-review/pr-artifacts-prompt-instructions.png)
+
+*Ask your review agent in plain English under **Settings → Instructions** (or via an `@bot` mention) to publish a PR artifact—`read_artifacts` and `publish_artifact` are already wired into the bot App.*
+
+### Practical guidelines for HTML and Markdown artifacts
+
+- **Inline `body` vs. `attachmentId`:** For short Markdown summaries, the agent can pass `body` directly. For larger HTML reports—especially visual diffs containing embedded base64 screenshots—instruct the agent to write the file locally, attach it to the Paperclip task, and pass its `attachmentId` UUID to `publish_artifact`. Paperclip streams the verified UTF-8 bytes verbatim without LLM base64 transcription errors.
+- **No `<script>` tags in HTML artifacts:** GitHub's `embedded_html` viewer does not execute `<script>` tags. Use static HTML + CSS (`<input type="radio">` + `:checked` tabs and `<details>/<summary>` sections) for interactive views.
+- **Pinned to HEAD and updated in place:** Calling `publish_artifact` with the same `name` on a later commit replaces the bot's artifact of that name (the `format` cannot change once created). Stale-head uploads are rejected automatically, and secret redaction runs while preserving `data:image/*` URIs in HTML.
+- **Independent from checks:** Publishing an artifact does not post a PR comment, submit a score, or change the `Paperclip Review` check run—pair it with `submit_review` when you want both a scored check and a rich artifact.
+
+![GitHub Pull Request Artifacts tab displaying a commit-pinned HTML artifact published by a Paperclip review bot](../user-guides/screenshots/light/github-review/pr-artifacts-tab-github.png)
+
+*A commit-pinned HTML report rendered inside GitHub's **Artifacts** tab by a Paperclip review bot.*
+
+Want a full end-to-end example with Playwright screenshots? Follow [Make a visual diff code review bot with Paperclip](github-review-bots-visual-diff.md).
+
+## 11. Optionally make the check a merge requirement
 
 So far the bot provides feedback. A red check alone does not prevent a merge.
 If that is what you want, stop here and keep the reviewer advisory.
@@ -454,6 +489,7 @@ see [Understanding GitHub PR review bots](understanding-github-review-bots.md).
 
 ### Further tutorials
 
+- [Make a visual diff code review bot with Paperclip](github-review-bots-visual-diff.md) — capture before-and-after UI screenshots and publish interactive static HTML reports to GitHub PR Artifacts.
 - [Review your PRs with open models on OpenRouter](github-review-bots-open-models.md) — run DeepSeek and GLM review bots side by side with full traces and per-PR cost receipts.
 - [Gate merges on 5/5 Paperclip reviews with GitHub Rulesets](github-review-bots-required-checks.md) — turn structured 1–5 assessments into a commit-bound required check on `main`.
 - [Own your agentic code reviews on Paperclip Cloud](github-review-bots-cloud.md) — compare managed Paperclip Cloud webhook ingress and sandboxes with self-hosted and `localhost` setups.

@@ -1,6 +1,6 @@
 {
   "$schema_version": 1,
-  "description": "Registry of UI screenshots — what each captures, what code it depends on, and when it was last verified. Maintained by the /sync-docs skill (staleness detection) and humans (capture).",
+  "description": "Registry of UI screenshots \u2014 what each captures, what code it depends on, and when it was last verified. Maintained by the /sync-docs skill (staleness detection) and humans (capture).",
   "viewports": {
     "default": "1440x900"
   },
@@ -699,7 +699,7 @@
       "captured_against": null,
       "captured_sha": null,
       "depends_on": [],
-      "_note": "Hand-annotated asset — never auto-captured (see routes.mjs \"Left manual on purpose\"). Docs reference the plain dashboard/dashboard-overview instead."
+      "_note": "Hand-annotated asset \u2014 never auto-captured (see routes.mjs \"Left manual on purpose\"). Docs reference the plain dashboard/dashboard-overview instead."
     },
     {
       "file": "dark/dashboard/dashboard-overview.png",
@@ -2276,7 +2276,7 @@
       "captured_against": null,
       "captured_sha": null,
       "depends_on": [],
-      "_note": "Hand-annotated asset — never auto-captured (see routes.mjs \"Left manual on purpose\"). Docs reference the plain dashboard/dashboard-overview instead."
+      "_note": "Hand-annotated asset \u2014 never auto-captured (see routes.mjs \"Left manual on purpose\"). Docs reference the plain dashboard/dashboard-overview instead."
     },
     {
       "file": "light/dashboard/dashboard-overview.png",
@@ -3630,6 +3630,110 @@
         "ui/src/pages/apps/chat/GitHubBotManagement.tsx"
       ],
       "_note": "Campaign docs screenshot (PAP-10426): Paperclip Cloud GitHub Review Bot overview with verified HTTPS ingress and low_trust_review."
+    },
+    {
+      "file": "light/github-review/pr-artifacts-prompt-instructions.png",
+      "theme": "light",
+      "viewport": "1344x756",
+      "route": "/apps/chat/:id/settings",
+      "captured_against": "master",
+      "captured_sha": "8e765dd96c",
+      "depends_on": [
+        "ui/src/pages/apps/chat/GitHubBotConfiguration.tsx",
+        "server/src/services/chat-channels/github/pr-artifacts.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10879): GitHub Review Bot Settings showing plain-English PR Artifacts instructions and built-in read_artifacts/publish_artifact tools."
+    },
+    {
+      "file": "dark/github-review/pr-artifacts-prompt-instructions.png",
+      "theme": "dark",
+      "viewport": "1344x756",
+      "route": "/apps/chat/:id/settings",
+      "captured_against": "master",
+      "captured_sha": "8e765dd96c",
+      "depends_on": [
+        "ui/src/pages/apps/chat/GitHubBotConfiguration.tsx",
+        "server/src/services/chat-channels/github/pr-artifacts.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10879): GitHub Review Bot Settings showing plain-English PR Artifacts instructions and built-in read_artifacts/publish_artifact tools."
+    },
+    {
+      "file": "light/github-review/pr-artifacts-tab-github.png",
+      "theme": "light",
+      "viewport": "1344x756",
+      "route": "https://github.com/acme/storefront/pull/422",
+      "captured_against": "master",
+      "captured_sha": "8e765dd96c",
+      "depends_on": [
+        "server/src/services/chat-channels/github/pr-artifacts.ts",
+        "server/src/services/chat-github-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10879): GitHub PR #422 Artifacts tab rendering a commit-pinned static HTML visual diff report."
+    },
+    {
+      "file": "dark/github-review/pr-artifacts-tab-github.png",
+      "theme": "dark",
+      "viewport": "1344x756",
+      "route": "https://github.com/acme/storefront/pull/422",
+      "captured_against": "master",
+      "captured_sha": "8e765dd96c",
+      "depends_on": [
+        "server/src/services/chat-channels/github/pr-artifacts.ts",
+        "server/src/services/chat-github-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10879): GitHub PR #422 Artifacts tab rendering a commit-pinned static HTML visual diff report."
+    },
+    {
+      "file": "light/github-review/visual-diff-review-comment.png",
+      "theme": "light",
+      "viewport": "1344x756",
+      "route": "https://github.com/acme/storefront/pull/422",
+      "captured_against": "master",
+      "captured_sha": "8e765dd96c",
+      "depends_on": [
+        "server/src/services/chat-channels/github/pr-artifacts.ts",
+        "server/src/services/chat-github-reviews.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10879): GitHub PR #422 review comment linking to the visual-diff-report PR Artifact alongside a 3/5 Paperclip Review check."
+    },
+    {
+      "file": "dark/github-review/visual-diff-review-comment.png",
+      "theme": "dark",
+      "viewport": "1344x756",
+      "route": "https://github.com/acme/storefront/pull/422",
+      "captured_against": "master",
+      "captured_sha": "8e765dd96c",
+      "depends_on": [
+        "server/src/services/chat-channels/github/pr-artifacts.ts",
+        "server/src/services/chat-github-reviews.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10879): GitHub PR #422 review comment linking to the visual-diff-report PR Artifact alongside a 3/5 Paperclip Review check."
+    },
+    {
+      "file": "light/github-review/visual-diff-run-trace-artifact.png",
+      "theme": "light",
+      "viewport": "1344x756",
+      "route": "/agents/:id/runs/:runId",
+      "captured_against": "master",
+      "captured_sha": "8e765dd96c",
+      "depends_on": [
+        "server/src/services/chat-channels/github/pr-artifacts.ts",
+        "ui/src/components/RunDetail.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10879): Paperclip Run Inspector showing Playwright capture, HTML attachment upload, and github_bot:publish_artifact with attachmentId."
+    },
+    {
+      "file": "dark/github-review/visual-diff-run-trace-artifact.png",
+      "theme": "dark",
+      "viewport": "1344x756",
+      "route": "/agents/:id/runs/:runId",
+      "captured_against": "master",
+      "captured_sha": "8e765dd96c",
+      "depends_on": [
+        "server/src/services/chat-channels/github/pr-artifacts.ts",
+        "ui/src/components/RunDetail.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10879): Paperclip Run Inspector showing Playwright capture, HTML attachment upload, and github_bot:publish_artifact with attachmentId."
     }
   ]
 }
