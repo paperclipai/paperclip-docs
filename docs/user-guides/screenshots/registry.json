@@ -3734,6 +3734,136 @@
         "ui/src/components/RunDetail.tsx"
       ],
       "_note": "Campaign docs screenshot (PAP-10879): Paperclip Run Inspector showing Playwright capture, HTML attachment upload, and github_bot:publish_artifact with attachmentId."
+    },
+    {
+      "file": "light/slack/01-slack-mention-kickoff.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "slack://channel/engineering",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529): Mentioning @claude-eng in #engineering to start a linked Paperclip task in-thread."
+    },
+    {
+      "file": "dark/slack/01-slack-mention-kickoff.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "slack://channel/engineering",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529): Mentioning @claude-eng in #engineering to start a linked Paperclip task in-thread."
+    },
+    {
+      "file": "light/slack/02-slack-interactive-buttons.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "slack://channel/engineering/thread",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-channel-interactions.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529): Interactive ask_user_questions buttons rendered natively in a Slack thread."
+    },
+    {
+      "file": "dark/slack/02-slack-interactive-buttons.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "slack://channel/engineering/thread",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-channel-interactions.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529): Interactive ask_user_questions buttons rendered natively in a Slack thread."
+    },
+    {
+      "file": "light/slack/03-slack-multi-agent-team.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "slack://channel/releases",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529): Multiple Paperclip agents on Claude Code, Codex, and Antigravity collaborating in #releases."
+    },
+    {
+      "file": "dark/slack/03-slack-multi-agent-team.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "slack://channel/releases",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529): Multiple Paperclip agents on Claude Code, Codex, and Antigravity collaborating in #releases."
+    },
+    {
+      "file": "light/slack/04-slack-agent-dm.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "slack://dm/antigravity-ops",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529): Direct messaging @antigravity-ops in Slack for a daily engineering summary."
+    },
+    {
+      "file": "dark/slack/04-slack-agent-dm.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "slack://dm/antigravity-ops",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529): Direct messaging @antigravity-ops in Slack for a daily engineering summary."
+    },
+    {
+      "file": "light/slack/05-slack-connect-in-paperclip.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/connect?provider=slack",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "ui/src/pages/Connectors.tsx",
+        "server/src/services/chat-channels/slack.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529): Connecting a Paperclip agent to Slack via the guided setup flow."
+    },
+    {
+      "file": "dark/slack/05-slack-connect-in-paperclip.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/connect?provider=slack",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "ui/src/pages/Connectors.tsx",
+        "server/src/services/chat-channels/slack.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529): Connecting a Paperclip agent to Slack via the guided setup flow."
     }
   ]
 }
