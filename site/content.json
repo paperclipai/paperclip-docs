@@ -366,6 +366,18 @@
                   "file": "../docs/connectors/github-review-bot-setup.md"
                 },
                 {
+                  "title": "Review PRs With Open Models",
+                  "file": "../docs/connectors/github-review-bots-open-models.md"
+                },
+                {
+                  "title": "Gate Merges With GitHub Rulesets",
+                  "file": "../docs/connectors/github-review-bots-required-checks.md"
+                },
+                {
+                  "title": "Review Bots on Paperclip Cloud",
+                  "file": "../docs/connectors/github-review-bots-cloud.md"
+                },
+                {
                   "title": "GitHub Copilot",
                   "file": "../docs/connectors/github-copilot.md"
                 }
@@ -813,6 +825,14 @@
             {
               "title": "Write a Company Skill",
               "file": "../docs/how-to/write-a-company-skill.md"
+            },
+            {
+              "title": "Review Edits With Antigravity /plan Mode",
+              "file": "../docs/how-to/antigravity-plan-mode.md"
+            },
+            {
+              "title": "Antigravity Sign-In, API Keys & Thinking Levels",
+              "file": "../docs/how-to/antigravity-auth-and-models.md"
             }
           ]
         },
@@ -1399,6 +1419,10 @@
         {
           "title": "Gemini CLI",
           "file": "../docs/reference/adapters/gemini-cli.md"
+        },
+        {
+          "title": "Google Antigravity",
+          "file": "../docs/reference/adapters/antigravity.md"
         },
         {
           "title": "Cursor Local",

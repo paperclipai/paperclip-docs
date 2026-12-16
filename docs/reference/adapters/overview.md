@@ -31,6 +31,7 @@ Every adapter is responsible for the same core jobs:
 | Claude Code on your machine | [Claude Code](./claude-code.md) |
 | OpenAI Codex CLI on your machine | [Codex](./codex.md) |
 | Gemini CLI on your machine | [Gemini CLI](./gemini-cli.md) |
+| Google Antigravity (Gemini 4 & 3.8 Flash on Paperclip Runner) | [Google Antigravity](./antigravity.md) |
 | Cursor Agent CLI on your machine | [Cursor Local](./cursor-local.md) |
 | OpenCode CLI with provider/model routing | [OpenCode](./opencode.md) |
 | Pi CLI with its built-in tool set | [Pi](./pi.md) |
@@ -137,6 +138,7 @@ If you're running sandbox workers, leave `engine` on `auto` so the adapter uses 
 - [Claude Code](./claude-code.md)
 - [Codex](./codex.md)
 - [Gemini CLI](./gemini-cli.md)
+- [Google Antigravity](./antigravity.md)
 - [Cursor Local](./cursor-local.md)
 - [OpenCode](./opencode.md)
 - [Pi](./pi.md)

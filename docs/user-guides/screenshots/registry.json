@@ -1,6 +1,6 @@
 {
   "$schema_version": 1,
-  "description": "Registry of UI screenshots \u2014 what each captures, what code it depends on, and when it was last verified. Maintained by the /sync-docs skill (staleness detection) and humans (capture).",
+  "description": "Registry of UI screenshots — what each captures, what code it depends on, and when it was last verified. Maintained by the /sync-docs skill (staleness detection) and humans (capture).",
   "viewports": {
     "default": "1440x900"
   },
@@ -699,7 +699,7 @@
       "captured_against": null,
       "captured_sha": null,
       "depends_on": [],
-      "_note": "Hand-annotated asset \u2014 never auto-captured (see routes.mjs \"Left manual on purpose\"). Docs reference the plain dashboard/dashboard-overview instead."
+      "_note": "Hand-annotated asset — never auto-captured (see routes.mjs \"Left manual on purpose\"). Docs reference the plain dashboard/dashboard-overview instead."
     },
     {
       "file": "dark/dashboard/dashboard-overview.png",
@@ -2276,7 +2276,7 @@
       "captured_against": null,
       "captured_sha": null,
       "depends_on": [],
-      "_note": "Hand-annotated asset \u2014 never auto-captured (see routes.mjs \"Left manual on purpose\"). Docs reference the plain dashboard/dashboard-overview instead."
+      "_note": "Hand-annotated asset — never auto-captured (see routes.mjs \"Left manual on purpose\"). Docs reference the plain dashboard/dashboard-overview instead."
     },
     {
       "file": "light/dashboard/dashboard-overview.png",
@@ -3306,6 +3306,330 @@
         "ui/src/pages/IssueDetail.tsx"
       ],
       "_note": "Captured by hand with two local instances (sender local_trusted, receiver authenticated) and a real OAuth approval; the single-instance pipeline cannot produce it. Recapture by connecting two instances as in docs/how-to/connect-two-paperclip-instances.md."
+    },
+    {
+      "file": "light/adapters/antigravity-setup-connect.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/apps/connect?source=antigravity",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/McpConnect.tsx"
+      ],
+      "_note": "Approved campaign asset A4 synced from paperclipai/paperclip PR #23331. Requires live Google Antigravity runtime and OAuth/API key; recapture manually when Antigravity setup UI changes."
+    },
+    {
+      "file": "dark/adapters/antigravity-setup-connect.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/apps/connect?source=antigravity",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/McpConnect.tsx"
+      ],
+      "_note": "Approved campaign asset A4 synced from paperclipai/paperclip PR #23331. Requires live Google Antigravity runtime and OAuth/API key; recapture manually when Antigravity setup UI changes."
+    },
+    {
+      "file": "light/adapters/antigravity-plan-approval.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/issues/:id",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/components/task-chat/TaskChatComposer.tsx",
+        "ui/src/pages/IssueDetail.tsx"
+      ],
+      "_note": "Approved campaign asset A4 synced from paperclipai/paperclip PR #23331. Requires live Google Antigravity /plan turn; recapture manually when Plan approval card UI changes."
+    },
+    {
+      "file": "dark/adapters/antigravity-plan-approval.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/issues/:id",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/components/task-chat/TaskChatComposer.tsx",
+        "ui/src/pages/IssueDetail.tsx"
+      ],
+      "_note": "Approved campaign asset A4 synced from paperclipai/paperclip PR #23331. Requires live Google Antigravity /plan turn; recapture manually when Plan approval card UI changes."
+    },
+    {
+      "file": "light/adapters/antigravity-runtime-team.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/agents/:id/runtime",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/AgentDetail.tsx"
+      ],
+      "_note": "Approved campaign asset A4 synced from paperclipai/paperclip PR #23331. Requires live Google Antigravity runtime; recapture manually when Agent runtime settings UI changes."
+    },
+    {
+      "file": "dark/adapters/antigravity-runtime-team.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/agents/:id/runtime",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/AgentDetail.tsx"
+      ],
+      "_note": "Approved campaign asset A4 synced from paperclipai/paperclip PR #23331. Requires live Google Antigravity runtime; recapture manually when Agent runtime settings UI changes."
+    },
+    {
+      "file": "light/adapters/antigravity-plan-composer.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/issues/:id",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/components/task-chat/TaskChatComposer.tsx",
+        "ui/src/pages/IssueDetail.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10426): Google Antigravity /plan mode composer before read-only repo audit."
+    },
+    {
+      "file": "dark/adapters/antigravity-plan-composer.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/issues/:id",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/components/task-chat/TaskChatComposer.tsx",
+        "ui/src/pages/IssueDetail.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10426): Google Antigravity /plan mode composer before read-only repo audit."
+    },
+    {
+      "file": "light/adapters/antigravity-plan-run-inspector.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/agents/:id/runs/:runId",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/AgentDetail.tsx",
+        "ui/src/components/RunDetail.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10426): Google Antigravity completed execution run inspector with model receipt and token usage."
+    },
+    {
+      "file": "dark/adapters/antigravity-plan-run-inspector.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/agents/:id/runs/:runId",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/AgentDetail.tsx",
+        "ui/src/components/RunDetail.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10426): Google Antigravity completed execution run inspector with model receipt and token usage."
+    },
+    {
+      "file": "light/adapters/antigravity-api-key-models.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/apps/connect?source=antigravity",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/McpConnect.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10426): Google Antigravity Gemini API key tab, static 1.5.2 model catalog, and hosted redirect URL paste."
+    },
+    {
+      "file": "dark/adapters/antigravity-api-key-models.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/apps/connect?source=antigravity",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/McpConnect.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10426): Google Antigravity Gemini API key tab, static 1.5.2 model catalog, and hosted redirect URL paste."
+    },
+    {
+      "file": "light/github-review/pr-review-check.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "https://github.com/acme/billing-api/pull/418",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "server/src/services/github-review-bot.ts",
+        "ui/src/pages/apps/chat/GitHubBotManagement.tsx"
+      ],
+      "_note": "Approved campaign asset (9f3669ae-3d72-4b7c-af04-44677d81c988): GitHub PR #418 review comment and Paperclip Review check run."
+    },
+    {
+      "file": "dark/github-review/pr-review-check.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "https://github.com/acme/billing-api/pull/418",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "server/src/services/github-review-bot.ts",
+        "ui/src/pages/apps/chat/GitHubBotManagement.tsx"
+      ],
+      "_note": "Approved campaign asset (9f3669ae-3d72-4b7c-af04-44677d81c988): GitHub PR #418 review comment and Paperclip Review check run."
+    },
+    {
+      "file": "light/github-review/reviews-tab.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/:id/reviews",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/apps/chat/GitHubBotManagement.tsx"
+      ],
+      "_note": "Approved campaign asset (9f3669ae-3d72-4b7c-af04-44677d81c988): Paperclip Connectors GitHub Review Bot Reviews tab."
+    },
+    {
+      "file": "dark/github-review/reviews-tab.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/:id/reviews",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/apps/chat/GitHubBotManagement.tsx"
+      ],
+      "_note": "Approved campaign asset (9f3669ae-3d72-4b7c-af04-44677d81c988): Paperclip Connectors GitHub Review Bot Reviews tab."
+    },
+    {
+      "file": "light/github-review/run-trace.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/agents/:id/runs/:runId",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/AgentDetail.tsx",
+        "ui/src/components/RunDetail.tsx"
+      ],
+      "_note": "Approved campaign asset (9f3669ae-3d72-4b7c-af04-44677d81c988): Paperclip Agent Run Trace with token counts and exact run cost."
+    },
+    {
+      "file": "dark/github-review/run-trace.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/agents/:id/runs/:runId",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/AgentDetail.tsx",
+        "ui/src/components/RunDetail.tsx"
+      ],
+      "_note": "Approved campaign asset (9f3669ae-3d72-4b7c-af04-44677d81c988): Paperclip Agent Run Trace with token counts and exact run cost."
+    },
+    {
+      "file": "light/github-review/bot-settings-triggers.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/:id/settings",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/apps/chat/GitHubBotConfiguration.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10426): GitHub Review Bot Settings showing automatic PR triggers, 5/5 passing score, and instructions."
+    },
+    {
+      "file": "dark/github-review/bot-settings-triggers.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/:id/settings",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/apps/chat/GitHubBotConfiguration.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10426): GitHub Review Bot Settings showing automatic PR triggers, 5/5 passing score, and instructions."
+    },
+    {
+      "file": "light/github-review/openrouter-models.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/apps/openrouter",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/apps/chat/GitHubBotManagement.tsx",
+        "ui/src/pages/McpConnect.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10426): OpenRouter connection with DeepSeek and GLM review bots side by side."
+    },
+    {
+      "file": "dark/github-review/openrouter-models.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/apps/openrouter",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/apps/chat/GitHubBotManagement.tsx",
+        "ui/src/pages/McpConnect.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10426): OpenRouter connection with DeepSeek and GLM review bots side by side."
+    },
+    {
+      "file": "light/github-review/github-ruleset.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "https://github.com/acme/billing-api/settings/rules",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/apps/chat/GitHubBotConfiguration.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10426): GitHub Branch Ruleset requiring Paperclip Review pinned to the bot GitHub App."
+    },
+    {
+      "file": "dark/github-review/github-ruleset.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "https://github.com/acme/billing-api/settings/rules",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/apps/chat/GitHubBotConfiguration.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10426): GitHub Branch Ruleset requiring Paperclip Review pinned to the bot GitHub App."
+    },
+    {
+      "file": "light/github-review/cloud-overview.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/:id",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/apps/chat/GitHubBotManagement.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10426): Paperclip Cloud GitHub Review Bot overview with verified HTTPS ingress and low_trust_review."
+    },
+    {
+      "file": "dark/github-review/cloud-overview.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/:id",
+      "captured_against": "master",
+      "captured_sha": "7737b43240",
+      "depends_on": [
+        "ui/src/pages/apps/chat/GitHubBotManagement.tsx"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10426): Paperclip Cloud GitHub Review Bot overview with verified HTTPS ingress and low_trust_review."
     }
   ]
 }

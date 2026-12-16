@@ -6,6 +6,8 @@ seo_description: Learn why installing a review bot, choosing when it runs, and r
 
 # Understanding GitHub PR review bots
 
+![How Review Bots Work — Three Cliptoon agents illustrating the three independent choices: Install App, Choose Triggers, and Require Check](../user-guides/screenshots/light/heroes/understanding-github-review-bots-hero.png)
+
 > **Available everywhere:** GitHub review bots are a standard feature on every instance. The experimental **GitHub review bots** setting they used to need is gone, and they don't depend on **Chat connectors**. A bot is still separate from a GitHub tool connection: connecting GitHub for repository tools doesn't create one.
 
 A bot can review your PR, leave comments, and give it a 3/5 without preventing
@@ -113,6 +115,10 @@ A mention in an ordinary issue starts a task conversation; a PR rating check
 concerns a particular PR commit. Ordinary follow-up discussion does not change
 the rating. Repeat review requests continue the PR's existing Paperclip task.
 
+![Paperclip GitHub review bot Settings showing When to run automatic PR triggers and 5/5 passing score threshold](../user-guides/screenshots/light/github-review/bot-settings-triggers.png)
+
+*Paperclip's **Settings** page separates mention triggers, automatic PR events, passing score thresholds, and formal approval permissions.*
+
 ## 3. The agent's score becomes a GitHub check result
 
 At this point the agent has done a review. Suppose it finds a problem and gives
@@ -147,6 +153,10 @@ You can therefore see both a comment saying “3/5” and a red **Paperclip Revi
 check on the PR. The comment explains the result to a person. The check gives
 GitHub a result its rules can use. The check is attached to the exact commit
 the agent reviewed.
+
+![GitHub PR showing a 3/5 Paperclip Review summary comment, Must-fix inline finding, and red Paperclip Review check run tied to commit a4f91c2](../user-guides/screenshots/light/github-review/pr-review-check.png)
+
+*A `3/5` Paperclip Review summary comment paired with its commit-bound `Paperclip Review` check run on GitHub.*
 
 The summary comment is headed with the bot's own name — for example
 *Storybook Bot — 3/5*, or *Storybook Bot — Incomplete*. If the App has no display
@@ -410,3 +420,9 @@ has its own job, and you choose each one deliberately.
 Storybook example: choose an agent, connect and install its App, link your
 account, configure the prompts, and watch a failing check turn green. It also
 shows the optional GitHub rule that makes the result a merge requirement.
+
+For focused next steps, see:
+
+- [Review your PRs with open models on OpenRouter](github-review-bots-open-models.md)
+- [Gate merges on 5/5 Paperclip reviews with GitHub Rulesets](github-review-bots-required-checks.md)
+- [Own your agentic code reviews on Paperclip Cloud](github-review-bots-cloud.md)
