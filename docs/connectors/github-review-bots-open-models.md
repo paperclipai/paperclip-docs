@@ -68,6 +68,7 @@ Open a pull request on your enabled repository:
 
 - [Set up a GitHub review bot](github-review-bot-setup.md)
 - [Understanding GitHub PR review bots](understanding-github-review-bots.md)
+- [Make a visual diff code review bot with Paperclip](github-review-bots-visual-diff.md)
 - [Gate merges on 5/5 Paperclip reviews with GitHub Rulesets](github-review-bots-required-checks.md)
 - [Own your agentic code reviews on Paperclip Cloud](github-review-bots-cloud.md)
 - [OpenRouter connector](openrouter.md)

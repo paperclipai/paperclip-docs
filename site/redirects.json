@@ -140,5 +140,6 @@
   "api": "reference/api/overview",
   "governance": "guides/day-to-day/approvals",
   "experimental/task-watchdogs": "guides/projects-workflow/task-watchdogs",
+  "user-guides/slack": "connectors/slack",
   "adapters/*": "reference/adapters/overview"
 }

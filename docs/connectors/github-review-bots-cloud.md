@@ -69,6 +69,7 @@ Pull request diffs and comments are untrusted input. Use the `low_trust_review` 
 
 - [Set up a GitHub review bot](github-review-bot-setup.md)
 - [Understanding GitHub PR review bots](understanding-github-review-bots.md)
+- [Make a visual diff code review bot with Paperclip](github-review-bots-visual-diff.md)
 - [Review your PRs with open models on OpenRouter](github-review-bots-open-models.md)
 - [Gate merges on 5/5 Paperclip reviews with GitHub Rulesets](github-review-bots-required-checks.md)
 - [Trust and low-trust review](../administration/trust-and-low-trust-review.md)

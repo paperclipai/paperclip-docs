@@ -1201,6 +1201,8 @@ export const STATIC_DIAGRAMS = new Set([
   "heroes/github-review-bots-open-models-hero",
   "heroes/github-review-bots-required-checks-hero",
   "heroes/github-review-bots-cloud-hero",
+  "heroes/github-review-bots-visual-diff-hero",
+  "heroes/slack-hero",
 ]);
 
 // Screenshots captured by hand because the pipeline cannot stage them: the
@@ -1229,4 +1231,13 @@ export const MANUAL_CAPTURES = new Set([
   "github-review/openrouter-models",
   "github-review/github-ruleset",
   "github-review/cloud-overview",
+  "github-review/pr-artifacts-prompt-instructions",
+  "github-review/pr-artifacts-tab-github",
+  "github-review/visual-diff-review-comment",
+  "github-review/visual-diff-run-trace-artifact",
+  "slack/01-slack-mention-kickoff",
+  "slack/02-slack-interactive-buttons",
+  "slack/03-slack-multi-agent-team",
+  "slack/04-slack-agent-dm",
+  "slack/05-slack-connect-in-paperclip",
 ]);
