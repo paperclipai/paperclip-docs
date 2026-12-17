@@ -62,6 +62,12 @@ Every agent row shows the same pieces of information, just arranged differently 
 
 In the list view, the whole row highlights as you move across it. Click the agent's character or name to open its detail page, or click the live pill to open the run directly. In the org chart, click the agent's card.
 
+### Choose which columns to show
+
+The list view can also show who created each agent. To pick your columns, click the **⋯** button at the right end of the list's heading row. The **Columns** menu lists **Status**, **Harness**, **Default model**, **Connection**, and **Created by**, all ticked to start with. Untick a column to hide it, or click **Reset defaults** to show them all again. Paperclip remembers your choice for each company in this browser.
+
+The **Created by** column shows the creator's name and picture. If the creator is no longer in the company's member list, it shows **Former member**; an agent created by the local board user shows **Local user**. Agents with no recorded creator show a dash.
+
 ### Change the connection or model for several agents at once
 
 When you switch providers or want a whole team on a newer model, you don't have to open every agent. In the list view you can update the AI connection, the default model, or both for a group of agents in one go.
@@ -102,7 +108,7 @@ This section is about the direct path — clicking **New Agent** yourself.
 
 ### Step 1: Name
 
-Clicking **New Agent** opens a short dialog titled **Meet your next agent**. A progress line at the top shows the two steps: **1. Name** and **2. Adapter**.
+Clicking **New Agent** opens a short dialog titled **Meet your next agent**. A progress line at the top shows **1. Name** and **2. Adapter**. If you pick an adapter that connects to a model provider, a third step, **3. Connect**, joins them.
 
 Type the new agent's name in **Agent name** (for example "Ada") and click **Choose adapter**. That's the only thing this step asks for.
 
@@ -112,25 +118,40 @@ Paperclip saves the agent as soon as you submit its name, so your setup has a pl
 
 The dialog switches to **Choose an adapter** and asks how your agent should work. Pick one of the adapter cards — this decides which AI runtime powers the agent (Claude Code, Codex, OpenCode, a remote gateway, and so on). Paperclip Runner isn't a card of its own: the Claude Code, Codex, OpenCode, Pi and Grok Build cards start on the Runner on supported hosts.
 
-Click **Configure agent** to move on, or **Back** to change the name.
+What happens next depends on the card you pick:
+
+- **Claude Code**, **Codex**, **Grok Build**, or **Google Antigravity** — the button reads **Next** and takes you to the **Connect** step in the same dialog.
+- **Any other adapter** — the button reads **Configure agent**. Paperclip saves your choice and opens the agent's [Harness / Runtime](#harness-runtime) page, where you finish setup.
+
+Click **Back** to change the name.
 
 See [Agent adapters](./agent-adapters.md) for a full tour of each adapter and when to use it.
 
-### Connect, configure, and finish
+### Step 3: Connect
 
-After the dialog, you land on a setup page with your agent's character and name at the top and the remaining steps down the left:
+For Claude Code, Codex, Grok Build, and Google Antigravity, the dialog moves on to **Connect Claude**, **Connect OpenAI**, **Connect Grok**, or **Connect Antigravity**: *"Paperclip works with your subscription or API keys."*
 
-1. **Connect** — only for adapters that sign in to a model provider (Claude, Codex, Grok). Pick an **Environment** and connect your account.
-2. **Configure** — choose the **Runtime** options (the model, plus any adapter-specific fields like an API key) and the **Environment** the agent runs in. The **Test your agent** card at the bottom runs a quick check that your runtime and model can respond; click **Run test** before you finish.
-3. **Confirmation** — click **Finish setup**. Paperclip completes the agent you started and shows **Your agent is ready**, with buttons to **Edit configuration** or assign the new agent its first task. If your company requires board approval for new agents, the approval is requested at this point.
+You start on subscription sign-in, unless you've saved an API key for this provider before and no subscription, in which case you start on the API key. To switch, click **Use API key instead** or **Use subscription instead** under the card.
 
-**Environments that give each agent its own computer.** Some environments come from a [plugin](../../administration/plugins.md) that creates a separate computer for every agent. When you pick one, Paperclip saves your choice straight away and starts preparing that agent's computer in the background. You'll see **Preparing your agent computer…** while it works, and the test waits until it's done, because it runs on that computer. If preparation fails, the error appears with a **Retry preparation** button. Switching to a different environment keeps the account you already connected but clears the previous test result, so run the test again. If the switch can't be saved, click **Retry saving environment**. The agent still won't take ordinary work until you finish setup.
+- **Subscription** — follow the sign-in prompts to connect your subscription. If you've connected one before, choose it from the list and click **Use saved subscription**.
+- **API key** — paste your key into **API key** and click **Connect**, or pick a key you've saved before and click **Use saved API key**. Paperclip saves a new key as your own AI connection, for example *My Claude API*, so you can reuse it for your next agent. If the key you paste belongs to a different provider, the dialog says so — for example *"That looks like an OpenAI API key."* — and, if that provider is available here, offers a **Switch to OpenAI** button that keeps the key you pasted.
+- **Advanced** — expand it to pick another connection you've already saved, or choose **Connect an account…** to set up an OpenRouter, Amazon Bedrock, **Custom gateway**, or **Local endpoint** connection. Then click **Use connection**. See [Custom model providers](../../connectors/custom-model-providers.md).
 
-If your company requires approval for new agents, the computer isn't created until the hire is approved. The test tells you *"The selected account will be verified on the agent computer after hire approval."* and you can finish setup without it.
+Once the connection works, the dialog shows *Creating agent…*. Paperclip creates the agent with that connection and opens its [Harness / Runtime](#harness-runtime) page, where you can pick the model and click **Run test** on the **Test your agent** card.
+
+**When sign-in waits for the agent's computer.** Some environments come from a [plugin](../../administration/plugins.md) that creates a separate computer for every agent, and subscription sign-in may have to run on it. Until that computer is ready, the step shows *"Sign-in starts when your agent's computer is ready."* If preparing it fails, the error appears with a **Retry preparation** button.
+
+### Finishing setup on the Harness / Runtime page
+
+For the other adapters, the agent's [Harness / Runtime](#harness-runtime) page opens with a **Finish agent setup** banner: *"This agent is paused until setup is finished. Review its harness settings below, then finish setup to activate it."* Choose the model and any adapter-specific fields, run the **Test your agent** check if you like, then click **Finish setup** in the banner. Paperclip saves any changes you haven't saved yet and completes the agent. A notice says **Agent ready**, or **Agent submitted for approval** if your company requires approval for new agents. If it doesn't work, you'll see **Could not finish setup** with the reason.
+
+On the agent's other pages, the banner offers **Configure harness** instead, which takes you back to **Harness / Runtime**.
 
 **Signing in to Claude or Codex on an agent computer.** If the environment's plugin supports it, you can sign in with your Claude or ChatGPT subscription right on an agent's computer instead of in a temporary sandbox. When you sign in from a saved agent's settings, Paperclip uses that agent's computer. Otherwise, when the sign-in saves an AI connection, there's nothing to choose: Paperclip picks a Paperclip Runner agent on that environment that isn't terminated or awaiting approval, and whose computer is either ready (with the agent not paused) or still being verified. It prefers a ready computer and skips any computer that's already hosting another sign-in. If none is available, you'll see *"No agent computer is available for sign-in."* The computer Paperclip picks only hosts the sign-in. It doesn't change who owns the account or which agents may use it.
 
 **Coming back to an unfinished agent.** If you close setup part-way, the agent stays paused in your list. Its page header shows **Finish setup** as the main button, where **New task** would normally be. Click it to return to setup with your saved choices. An unfinished agent can't be resumed, and API keys can't be created for it, until setup is done.
+
+Where **Finish setup** takes you depends on the adapter. For Claude Code, Codex, Grok Build, and Google Antigravity it reopens the dialog at the **Connect** step, or at the adapter step if you hadn't picked one yet. For other adapters it opens the agent's **Harness / Runtime** page with the **Finish agent setup** banner.
 
 A task already assigned to an unfinished agent says so in its chat: ***Agent* is still being set up.** While the agent's computer is being prepared, the notice adds *Its computer is being prepared. Runs start automatically when setup finishes.* Otherwise it reads *Its setup isn't finished yet. Finish setup to let it start runs.*, with a **Finish setup** button that takes you to the agent's page. You didn't pause the agent, so there's nothing to resume.
 
@@ -159,7 +180,7 @@ If a step fails, the badge turns red (for example **Agent verification failed**)
 
 ### Approvals when agents hire agents
 
-When *you* create an agent through **New Agent**, it's usually ready straight away. (If your organization requires approval for new agents, the confirmation step says **Agent submitted for approval** instead.) When an *agent* creates one — by calling Paperclip's hire API — the request goes into the approval queue instead, and the new agent sits in `pending_approval` status until you decide. The proposal summary shows the proposed agent's **Name**, **Role**, **Title**, **Icon**, **Capabilities**, **Adapter**, and any requested **Skills**. The monthly budget it's asking for and who it would report to aren't in the summary — open **See full request** to check them in the raw payload. Review it like any other approval: **Approve**, **Reject**, or **Request revision**. See [Approvals — Reviewing a Hire Request](../day-to-day/approvals.md#reviewing-a-hire-request) for details.
+When *you* create an agent through **New Agent**, it's usually ready straight away. (If your organization requires approval for new agents, finishing setup submits it for approval instead.) When an *agent* creates one — by calling Paperclip's hire API — and your company requires approval for new agents, the request goes into the approval queue instead, and the new agent sits in `pending_approval` status until you decide. The proposal summary shows the proposed agent's **Name**, **Role**, **Title**, **Icon**, **Capabilities**, **Adapter**, and any requested **Skills**. The monthly budget it's asking for and who it would report to aren't in the summary — open **See full request** to check them in the raw payload. Review it like any other approval: **Approve**, **Reject**, or **Request revision**. See [Approvals — Reviewing a Hire Request](../day-to-day/approvals.md#reviewing-a-hire-request) for details.
 
 Agents that draft hires with the bundled `paperclip-create-agent` skill now write a short role description for the new agent — who it is and what it owns — instead of a long operating manual. Reporting line, capabilities, and skills go in their own fields of the request. Any company-specific instructions you asked for are kept. If you want more in the new agent's `AGENTS.md`, ask for it, or add it on the agent's [Identity](#identity) page after the hire.
 
@@ -258,7 +279,7 @@ Every agent has its own character — a small illustrated figure in one of 17 co
 
 Here's how an agent gets its look:
 
-- **New agents** are given a palette at random when you create them. While you're setting up a new agent, you'll see a sleepy, greyed-out preview of its character; it brightens up and celebrates once the setup test passes or the agent is created. The character you saw during setup is the one the agent keeps.
+- **New agents** are given a palette at random when you create them. While you're setting up a new agent, the **New Agent** dialog shows a sleepy, greyed-out preview of its character. The character you saw during setup is the one the agent keeps.
 - **Agents that existed before characters arrived** were each given a palette based on their ID, so they have a stable look too.
 - **Imported companies** keep each agent's character when you export and re-import a company package.
 

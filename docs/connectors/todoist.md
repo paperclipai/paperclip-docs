@@ -11,33 +11,37 @@ Agents can work with your Todoist tasks — finding them, reading details, and c
 ## Before you connect
 
 - A Todoist account with the projects you want agents to use.
-
-That is all. This is one of the simplest connectors to set up.
+- For the token method, your Todoist API token.
 
 ## Connect Todoist
 
 1. Open **Plugins**, select **Todoist**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
-3. Select **Continue to Todoist** and complete browser sign-in.
+3. Check how you'll authenticate. Setup starts on **Use an API token**. To sign in through the browser instead, select **Change** and choose **Sign in with Todoist**.
+4. For the token method, copy your API token from Todoist's **Settings → Integrations → Developer**, paste it into **Your Todoist key**, and select **Connect**. The **Where do I find this?** link opens that Todoist page. For browser sign-in, approve access in Todoist.
 
-Paperclip registers its client automatically, so there is nothing to configure in a developer console.
+For browser sign-in, Paperclip registers its client automatically, so there is nothing to configure in a developer console.
 
 ## Choose access
 
-Reach is the authorizing Todoist account's: its own projects, plus any shared projects it has joined. There is no project picker in Paperclip.
+Reach is the Todoist account behind the token or sign-in. There is no project picker in Paperclip.
 
 Shared projects are worth pausing on. A personal Todoist account often belongs to shared projects with a partner, a team, or a client. An agent with this connection can read and change tasks in all of them, and those changes appear to the other members as coming from you.
 
 If that matters, either connect an account that belongs to fewer shared projects, or keep writes restricted.
 
-To restrict writes, set the create, update, and complete actions on the connection's **Permissions** tab, leaving reads **Allowed**. The two settings are not equivalent, and the difference matters here:
+Every discovered action starts **Allowed** when setup finishes. To restrict writes, set the create, update, and complete actions on the connection's **Permissions** tab, leaving reads **Allowed**. The two settings are not equivalent, and the difference matters here:
 
 - **Off** is read-only. The agent cannot change your tasks at all.
 - **Ask first** is not read-only. The agent can still change your tasks; it just has to wait for a person to approve each call. If you approve, the edit happens.
 
 Choose **Off** if you want an agent that consults your task list and never edits it. Choose **Ask first** if you want it to propose edits you sign off on. See [Set action permissions](action-permissions.md).
 
-> **Note:** Completing a task in Todoist is a write, and for a recurring task it advances the recurrence. Treat completion as a change rather than a harmless acknowledgement.
+> **Note:** Paperclip classes completing, updating, and rescheduling tasks as destructive actions. Treat completion as a change rather than a harmless acknowledgement.
+
+After the first discovery, an action that Todoist adds or changes is held back instead of switching on, and agents can't call it until you turn it on from the connection's **Review** tab. See [What happens to a brand-new action](action-permissions.md#what-happens-to-a-brand-new-action).
+
+A new connection also comes with suggested guidance for agents under **Agent instructions** on the **Permissions** tab, switched on. You can edit it or switch it off; see [Saved connection instructions](connection-instructions.md).
 
 ## Try it
 

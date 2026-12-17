@@ -160,7 +160,7 @@ Every command family has its own page.
 **Setup and instance**
 
 - [Installation](installation.md) — getting the binary and the in-repo dev alias
-- [Setup commands](./setup-commands.md) — `onboard`, `doctor`, `configure`, `env`, `allowed-hostname`, `db:backup`, `run`
+- [Setup commands](./setup-commands.md) — `onboard`, `doctor`, `configure`, `env`, `allowed-hostname`, `db:backup`, `run`, `open`
 - [Dev environments](./dev-environments.md) — `env-lab` and `worktree` tooling
 - [Common options](common-options.md) — shared flags, profiles, data-dir
 - [Output and scripting](output-and-scripting.md) — `--json` and automation patterns

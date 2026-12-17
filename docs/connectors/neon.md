@@ -68,6 +68,10 @@ Write access here covers a lot of ground: creating and deleting projects and bra
 
 Every discovered action starts **Allowed**, including writes and destructive ones. After connecting, open the connection's **Permissions** screen and set deletion, branch reset, and compute changes to **Ask first** at minimum. See [Set action permissions](action-permissions.md).
 
+After the first discovery, an action that Neon adds or changes is held back instead of switching on, and agents can't call it until you turn it on from the connection's **Review** tab. See [What happens to a brand-new action](action-permissions.md#what-happens-to-a-brand-new-action).
+
+A new connection also comes with suggested guidance for agents under **Agent instructions** on the **Permissions** tab, switched on. You can edit it or switch it off; see [Saved connection instructions](connection-instructions.md).
+
 ## Try it
 
 Use a metadata read, not a query against real data:

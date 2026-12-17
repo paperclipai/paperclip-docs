@@ -20,7 +20,7 @@ The question to settle before connecting is *whose* memory an agent is reading a
 
 1. Open **Plugins**, select **Mem0**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
-3. Paste the **Mem0 API key**. Paperclip stores it as a secret.
+3. Paste the key into **Your Mem0 key**, then select **Connect**.
 
 ## Choose access
 
@@ -31,7 +31,9 @@ Two practical consequences:
 - If different agents must not see each other's memories, give them **separate connections with separate Mem0 projects and keys**. Do not rely on identifier discipline alone.
 - Be deliberate about what goes in. Memories persist across tasks and are readable later by anything holding the key, so personal data or secrets written into Mem0 outlive the conversation that produced them.
 
-Active actions start as **Allowed**, including writes and deletion.
+Active actions start as **Allowed**, including the ones that add, update, and delete memories. Paperclip classes all three kinds as destructive.
+
+After the first discovery, an action that Mem0 adds or changes is held back instead of switching on, and agents can't call it until you turn it on from the connection's **Review** tab. See [What happens to a brand-new action](action-permissions.md#what-happens-to-a-brand-new-action).
 
 Memory writes are easy to make and accumulate. An agent that writes on every run will build a store nobody curates, which degrades retrieval quality as much as it costs. Consider setting writes to **Ask first** at the start so you can see what an agent wants to remember. See [Set action permissions](action-permissions.md).
 

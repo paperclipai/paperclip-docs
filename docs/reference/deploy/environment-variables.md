@@ -117,6 +117,11 @@ These variables matter most once you move beyond a default local install.
 | `PAPERCLIP_AGENT_JWT_ISSUER` | Agent JWT issuer. |
 | `PAPERCLIP_AGENT_JWT_AUDIENCE` | Agent JWT audience. |
 | `PAPERCLIP_TOOL_ACTION_SIGNING_SECRET` | Signing secret for tool action approvals. Unlike `BETTER_AUTH_SECRET` it has no fallback — if it is unset, the server cannot issue signed tool action approvals and raises `ToolActionSigningSecretMissingError`. Set it in the instance's own environment; worktrees inherit it from `.paperclip/.env`. For local development the `.env.example` ships `paperclip-dev-tool-action-signing-secret-change-me`. `docker/docker-compose.quickstart.yml` and `docker/docker-compose.yml` pass it through to the container. |
+| `PAPERCLIP_AUTH_DISABLE_PASSWORD` | Set to `true` to turn off email-and-password accounts. Password sign-up, sign-in, password reset, and password change requests under `/api/auth` then answer `404` with `Not found`. Any other value leaves passwords on. |
+| `PAPERCLIP_LOCAL_OPERATOR_CREDENTIAL` | On a `local_trusted` instance, makes implicit board access also require the local operator credential, which a browser gets from [`paperclipai open`](../cli/setup-commands.md#paperclipai-open). `required`, `require`, `on`, `true`, `1`, or `yes` turns it on; `off`, `false`, `0`, or `no` turns it off. Unset means off. Any other value, including an empty one, turns it on and logs a warning. See [Deployment modes → Require the operator credential](deployment-modes.md#require-the-operator-credential). |
+| `PAPERCLIP_OPEN_ON_LISTEN` | Set to `true` to have the server open the board in your browser once it's listening. When a `local_trusted` instance requires the operator credential, it opens a one-time sign-in link instead of the plain address. |
+| `PAPERCLIP_UI_CSP_MODE` | How the board's HTML pages send their Content-Security-Policy: `enforce` (the default) sends `Content-Security-Policy`, `report-only` sends `Content-Security-Policy-Report-Only`, and `off` sends no policy. Any other value counts as `enforce`. |
+| `PAPERCLIP_UI_CSP_EXTRA_SOURCES` | Extra sources for the board's Content-Security-Policy, as directive names followed by sources. See [Extending the board's Content-Security-Policy](#extending-the-boards-content-security-policy). |
 
 Related deployment variables:
 
@@ -145,6 +150,18 @@ Accepted values:
 | a comma-separated list | Trust specific sources by named subnet (`loopback`, `linklocal`, `uniquelocal`) or CIDR (e.g. `10.0.0.0/8`, `fd00::/8`). |
 
 A malformed value (a stray sign, leading zeros, or an unrecognised token) makes the server **refuse to start** with an explanatory error, so a typo fails loudly rather than silently disabling proxy trust. After setting it, confirm `req.ip` in the request log matches the real client IP through your proxy.
+
+### Extending the board's Content-Security-Policy
+
+Does your board need to load something from, or connect to, an origin its Content-Security-Policy doesn't list? Add that origin with `PAPERCLIP_UI_CSP_EXTRA_SOURCES`. Write one directive name followed by its sources, and separate directives with `;`:
+
+```sh
+PAPERCLIP_UI_CSP_EXTRA_SOURCES="connect-src https://a.example; img-src https://b.example"
+```
+
+You can extend `connect-src`, `font-src`, `form-action`, `frame-src`, `img-src`, `media-src`, `script-src`, `style-src`, and `worker-src`. Paperclip adds your sources to the ones that directive already has.
+
+Paperclip skips an entry whose directive isn't in that list, and skips any single source it can't parse or that is an `'unsafe-…'` keyword while keeping the entry's other sources. Each skip logs `[paperclip] Ignoring invalid PAPERCLIP_UI_CSP_EXTRA_SOURCES entry: <entry>`.
 
 ---
 

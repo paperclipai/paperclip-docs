@@ -33,6 +33,12 @@ Writes reach a live site's data:
 
 > **Warning:** Content and business-data changes can appear publicly, and commerce or booking records are real business records. Keep writes on **Ask first** and anything that deletes records **Off**. Recovery is whatever Wix's own history provides.
 
+Every discovered action starts **Allowed** when setup finishes. Set writes and deletions on the **Permissions** tab before an agent starts working.
+
+After the first discovery, an action that Wix adds or changes is held back instead of switching on, and agents can't call it until you turn it on from the connection's **Review** tab. See [What happens to a brand-new action](action-permissions.md#what-happens-to-a-brand-new-action).
+
+A new connection also comes with suggested guidance for agents under **Agent instructions** on the **Permissions** tab, switched on. You can edit it or switch it off; see [Saved connection instructions](connection-instructions.md).
+
 See [Set action permissions](action-permissions.md).
 
 ## Try it

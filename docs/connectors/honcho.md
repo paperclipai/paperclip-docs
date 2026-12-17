@@ -18,7 +18,7 @@ You can let agents recall and save conversation context in Honcho. Choose the wo
 
 1. Open **Plugins**, select **Honcho**, then select **Connect**.
 2. Read the access line above the main button. Select **Change** to choose a personal credential or narrow which agents can use it.
-3. Enter the **Honcho API key** and required **Honcho workspace**, then complete setup.
+3. Enter the key in **Your Honcho key** and the required **Honcho workspace**, then select **Connect**.
 4. Open **Permissions** and review the exposed actions and **Agent instructions**.
 
 Paperclip connects to `https://mcp.honcho.dev`. For tools that declare a `workspace_id` argument, Paperclip supplies your configured workspace rather than letting the agent replace it.
@@ -28,6 +28,8 @@ Paperclip connects to `https://mcp.honcho.dev`. For tools that declare a `worksp
 Honcho's API key and provider access rules determine what data can be reached. The saved workspace provides the call context; it is not a claim that the key itself cannot reach other workspaces.
 
 Active actions start as **Allowed**, including writes and deletion-capable tools. Set writes to **Ask first** and unwanted actions to **Off** on **Permissions**.
+
+After the first discovery, an action that Honcho adds or changes is held back instead of switching on, and agents can't call it until you turn it on from the connection's **Review** tab. See [What happens to a brand-new action](action-permissions.md#what-happens-to-a-brand-new-action).
 
 Default instructions tell agents to use the configured workspace and the task's peer or session, and to clarify a missing memory target before saving. You can edit or disable that guidance; see [Saved connection instructions](connection-instructions.md).
 

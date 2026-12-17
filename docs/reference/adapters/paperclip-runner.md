@@ -156,7 +156,7 @@ Managed providers need operator-prepared profiles; they are not configured by pa
 ## Configure an agent
 
 1. Edit the agent and set **Harness** to **Paperclip Runner**. It's listed under **Advanced**, and only while the **Paperclip Runner** experimental setting is on. When you switch an existing agent this way, the form converts its settings to the matching Runner profile: ACP Claude, Pi, or Grok for a Claude, Pi, or Grok agent, OpenCode for an OpenCode agent, Cursor Cloud for a Cursor Cloud agent, and Codex for any other.
-2. For a Codex, OpenCode, Claude, Pi, or Grok profile, and for agents whose harness is Google Antigravity or GitHub Copilot, the form hides the Runner's own **Harness** and **ACP agent** lists, because the harness choice already sets the profile. Those lists still appear for some other Runner providers, such as Cursor or Kimi Code on ACP.
+2. For a Codex, OpenCode, Claude, Pi, Grok, or Cursor Cloud profile, and for agents whose harness is Google Antigravity or GitHub Copilot, the form hides the Runner's own **Harness** and **ACP agent** lists, because the harness choice already sets the profile. Those lists still appear for some other Runner providers, such as Cursor or Kimi Code on ACP.
 3. Select a model. When you edit a saved agent, choose a compatible **Connection** for Codex, OpenCode, Claude, Grok, Pi, GitHub Copilot, or Google Antigravity; Cursor, Cursor Cloud, and Kimi Code use their secret-backed credential environment instead.
 4. Choose the execution environment and review permissions. Cursor Cloud skips this step: Cursor hosts the execution environment, and the form doesn't show an environment picker.
 5. Save and use **Test Environment** before assigning work.

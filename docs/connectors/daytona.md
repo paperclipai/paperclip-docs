@@ -54,6 +54,8 @@ Reading a sandbox is not permission to run a command in it or delete it. Those a
 
 A few account and administrator endpoints need Daytona user sign-in and refuse an API key. When Daytona denies a call, Paperclip does not retry it as someone else.
 
+A new connection also comes with suggested guidance for agents under **Agent instructions** on the **Permissions** tab, switched on. You can edit it or switch it off; see [Saved connection instructions](connection-instructions.md).
+
 ## Try it
 
 Verify with a read:

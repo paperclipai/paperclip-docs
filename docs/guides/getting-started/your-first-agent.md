@@ -31,7 +31,7 @@ You'll need:
 
 2. **Name your agent**
 
-   A dialog titled **Meet your next agent** opens. It has two short steps — **1. Name** and **2. Adapter** — shown at the top.
+   A dialog titled **Meet your next agent** opens. The progress line at the top shows **1. Name** and **2. Adapter**; a third step, **3. Connect**, appears once you pick Claude Code or Codex.
 
    Type a name in **Agent name** (e.g. "CEO") and click **Choose adapter**. Paperclip saves the agent right away, paused, so you can close setup and pick it up later with **Finish setup** on the agent's page.
 
@@ -41,7 +41,7 @@ You'll need:
 
 3. **Choose an adapter**
 
-   An adapter tells Paperclip how to run your agent. The dialog now asks **Choose an adapter**, with one card per adapter. Pick one and click **Configure agent**.
+   An adapter tells Paperclip how to run your agent. The dialog now asks **Choose an adapter**, with one card per adapter. Pick **Claude Code** or **Codex** and click **Next**.
 
    ![Step 2 of the new agent dialog, "Choose an adapter", with a card for each available adapter](../../user-guides/screenshots/light/agents/adapter-type-dropdown.png)
 
@@ -65,27 +65,25 @@ You'll need:
 
 4. **Connect your model provider**
 
-   After the dialog closes, you land on a setup page with your agent's (still sleepy) character at the top and the steps down the left: **Connect**, **Configure**, and **Confirmation**.
+   The dialog moves on to **Connect Claude** (for Claude Code) or **Connect OpenAI** (for Codex). If you have no saved API key, you start on subscription sign-in: follow the prompts to sign in with your Claude or ChatGPT subscription. To use an API key instead, click **Use API key instead**, paste your key into **API key**, and click **Connect**. Paperclip saves the key as your own AI connection, so you can reuse it for your next agent.
 
-   On **Connect**, pick the **Environment** the agent runs in (the default is fine to start with), then connect Claude or OpenAI — either sign in with your subscription or provide an API key. Paperclip stores a key you enter as a secret, so it never sits in plain text in the agent's settings.
+   Once the connection works, Paperclip creates the agent and opens its **Harness / Runtime** page.
 
-5. **Configure and test**
+5. **Pick a model and test**
 
-   On **Configure**, choose the **Model** that powers this agent. For Claude Code, `claude-opus-4-6` is the most capable and best for strategic roles like the CEO; `claude-sonnet-4-6` is faster and cheaper for routine work. For Codex, the default model is a sensible starting point. Some adapters also offer a **Thinking effort** setting — leave it on **Auto** if you're not sure.
+   On **Harness / Runtime**, choose the **Model** that powers this agent — for Claude Code, for example `claude-opus-4-6` or `claude-sonnet-4-6`. For Codex, Paperclip starts you on a default model. Some adapters also offer a **Thinking effort** setting — leave it on **Auto** if you're not sure.
 
    ![A Claude Code agent's Harness / Runtime page showing the Adapter card with Model and Thinking effort](../../user-guides/screenshots/light/agents/claude-local-config-filled.png)
 
-   *The screenshot shows the same Model and Thinking effort settings on an existing agent's **Harness / Runtime** page — that's where you change them after setup.*
-
    At the bottom, the **Test your agent** card checks that your runtime and model can respond. Click **Run test**. When it says **Connection successful**, you're good to go.
 
-6. **Finish setup**
+6. **Open your agent**
 
-   Click **Finish setup**. Paperclip completes the agent and shows **Your agent is ready**, with the adapter, model, and environment it'll use.
-
-   From here, click **Edit configuration** to open the agent's settings, or **Assign CEO a Task** (the button uses your agent's name) to give it its first job. You can also open the agent from the **Agents** list. You should see it with a status of **idle** — configured and ready, but it hasn't run a heartbeat yet.
+   While Paperclip prepares or verifies a new agent, a status line under its name says **Preparing agent** or **Verifying agent**, and work stays queued until it's done — see [Setup checks before a new agent starts work](../org/agents.md#setup-checks-before-a-new-agent-starts-work).
 
    ![An agent's Overview page in idle status](../../user-guides/screenshots/light/agents/agent-detail-idle.png)
+
+   If you picked an adapter without a **Connect** step, the dialog sends you straight to **Harness / Runtime**. Configure the agent there, then click **Finish setup** in the **Finish agent setup** banner at the top.
 
 7. **Decide on a heartbeat schedule**
 

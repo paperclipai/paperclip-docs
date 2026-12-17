@@ -12,7 +12,7 @@ Instructions guide behavior. The connection's access rules and action permission
 
 ## Review or edit the guidance
 
-The five [memory connectors](memory-connectors.md) include reviewed defaults. When a connector declares a template, its setup shows **Agent instructions** on the existing screen; there is no extra setup step.
+Connectors whose catalog entry includes reviewed agent instructions, such as the [memory connectors](memory-connectors.md), Jira, or Fireflies, give a new connection those instructions with the toggle switched on. There is no extra setup step: you find them under **Agent instructions** on the connection's **Permissions** page.
 
 To change a saved connection:
 
