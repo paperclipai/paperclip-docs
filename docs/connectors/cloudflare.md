@@ -44,7 +44,11 @@ Three categories of action worth separating, because they carry very different c
 
 > **Warning:** Configuration changes here take effect on live traffic. A DNS or firewall edit can take a site off the internet within seconds, and provisioning new resources can incur charges on the account. Keep writes behind approval.
 
-See [Set action permissions](action-permissions.md).
+Every discovered action starts **Allowed** when setup finishes. Move actions into the settings above on the **Permissions** tab before you hand the connection to an agent. See [Set action permissions](action-permissions.md).
+
+After the first discovery, an action that Cloudflare adds or changes is held back instead of switching on, and agents can't call it until you turn it on from the connection's **Review** tab. See [What happens to a brand-new action](action-permissions.md#what-happens-to-a-brand-new-action).
+
+A new connection also comes with suggested guidance for agents under **Agent instructions** on the **Permissions** tab, switched on. You can edit it or switch it off; see [Saved connection instructions](connection-instructions.md).
 
 ## Try it
 

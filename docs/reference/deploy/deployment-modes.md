@@ -46,6 +46,23 @@ What this means for you:
 - On Linux, if the server can't tell which process sent a request, it looks at each process of its own user that it isn't allowed to inspect, and allows implicit board access only when all of them trace back through a readable chain of two or more processes with no agent run anywhere in it. If it can't decide, it refuses.
 - On other operating systems, on Linux when `/proc/net/tcp` and `/proc/net/tcp6` can't be read, or on macOS when `netstat` can't run or doesn't show which process owns a connection, Paperclip can't tell your processes from an agent's. It keeps the old behavior, where every local request gets board access, and logs this warning once: `This platform cannot identify the local process behind a request, so implicit local board access is not limited to operator processes`.
 
+### Require the operator credential
+
+Want implicit board access to depend on a credential, not only on which process sent the request? Turn on the local operator credential:
+
+1. Add `PAPERCLIP_LOCAL_OPERATOR_CREDENTIAL=required` to the server's environment, for example in the `.env` file next to your instance's `config.json`, and restart Paperclip.
+2. On the same computer, run [`paperclipai open`](../cli/setup-commands.md#paperclipai-open). It opens the board in your browser through a one-time sign-in link.
+
+With the credential required, a request without it gets no implicit board access, even when it comes from your own terminal. A request also still has to pass the process check above. Command-line tools and scripts need their own credential, such as a board API key. See [Authentication](../cli/authentication.md).
+
+Here's what you see:
+
+- A browser that isn't signed in shows **Open Paperclip from your terminal** and asks you to run `paperclipai open`.
+- A sign-in link expires after 10 minutes, and the running server refuses a link it has already accepted. An old or used link shows `` This sign-in link has expired or was already used. Run `paperclipai open` in your terminal to get a new one. ``
+- At startup the server prints `` Open the board from this computer with `paperclipai open`. `` If `PAPERCLIP_OPEN_ON_LISTEN` is `true`, it opens the sign-in link in your browser instead.
+
+The credential comes from a key file, `secrets/local-operator.key`, next to the instance's config file. Paperclip creates it with owner-only permissions the first time it needs it. See [Environment variables](./environment-variables.md#deployment-and-auth) for the values the setting accepts.
+
 Choose this when:
 
 - you are installing Paperclip for yourself

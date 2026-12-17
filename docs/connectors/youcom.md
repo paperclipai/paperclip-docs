@@ -20,7 +20,7 @@ You.com connects agents to its hosted web intelligence server. Choose browser si
 1. **Unverified:** Open **Plugins**, select **You.com**, then select **Connect**.
 2. **Unverified:** Choose **Sign in with You.com**, **Use an API key**, or **Use the free profile**.
 3. **Unverified:** On **Access**, choose the identity and the agents that may use it.
-4. **Unverified:** Complete browser sign-in, paste the key into **You.com API key**, or continue without credentials for the free profile. Sign-in and key methods use `https://api.you.com/mcp`; the free method uses `https://api.you.com/mcp?profile=free`. Paperclip sends API keys as an `Authorization: Bearer` header.
+4. **Unverified:** Complete browser sign-in, paste the key into **Your You.com key**, or continue without credentials for the free profile. Sign-in and key methods use `https://api.you.com/mcp`; the free method uses `https://api.you.com/mcp?profile=free`. Paperclip sends API keys as an `Authorization: Bearer` header.
 5. **Unverified:** Finish the check and inspect the action list for the chosen profile.
 
 The product server is separate from You.com's documentation-search server. Use the endpoints above for this connector.
@@ -28,6 +28,10 @@ The product server is separate from You.com's documentation-search server. Use t
 ## Choose access
 
 Every tool starts as **Allowed**. Set any exposed action to **Ask first** or **Off** on **Permissions**. Read-only calls can still send search terms or requested URLs to the provider.
+
+After the first discovery, an action that You.com adds or changes is held back instead of switching on, and agents can't call it until you turn it on from the connection's **Review** tab. See [What happens to a brand-new action](action-permissions.md#what-happens-to-a-brand-new-action).
+
+A new connection also comes with suggested guidance for agents under **Agent instructions** on the **Permissions** tab, switched on. You can edit it or switch it off; see [Saved connection instructions](connection-instructions.md).
 
 The free profile offers fewer tools than authenticated access. Inspect the connected profile's list rather than assuming that every You.com API is exposed as an action. Provider rate limits and account entitlements apply.
 

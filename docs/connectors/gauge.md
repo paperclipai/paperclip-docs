@@ -39,6 +39,10 @@ An API key works differently, and it is worth knowing before you pick it:
 
 Write tools start enabled, so the action list on the **Permissions** tab is where you decide what agents may do. Reading visibility and keyword reports is low risk. Anything that publishes content should be **Ask first** at the very least, so a person sees each publish before it reaches your site. See [Set action permissions](action-permissions.md).
 
+After the first discovery, an action that Gauge adds or changes is held back instead of switching on, and agents can't call it until you turn it on from the connection's **Review** tab. See [What happens to a brand-new action](action-permissions.md#what-happens-to-a-brand-new-action).
+
+A new connection also comes with suggested guidance for agents under **Agent instructions** on the **Permissions** tab, switched on. You can edit it or switch it off; see [Saved connection instructions](connection-instructions.md).
+
 ## Try it
 
 ```txt

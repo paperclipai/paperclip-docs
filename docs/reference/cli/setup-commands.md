@@ -23,6 +23,7 @@ Reach for setup commands when you need to:
 - take a one-off database snapshot ([`db:backup`](#paperclipai-dbbackup))
 - let a hostname reach a private instance ([`allowed-hostname`](#paperclipai-allowed-hostname))
 - bootstrap and launch a local server in one step ([`run`](#paperclipai-run-local-bootstrap))
+- open your local board in the browser, signed in as the operator on a `local_trusted` instance ([`open`](#paperclipai-open))
 - keep an instance running in the background across logins ([`service`](./service.md))
 - install, update, roll back, or remove the CLI itself ([Installing the CLI](./installation.md) and [Update Paperclip](../../how-to/update-paperclip.md))
 - mint the first board credential headlessly ([`auth bootstrap-ceo`](#paperclipai-auth-bootstrap-ceo))
@@ -103,6 +104,35 @@ Once the service is running, onboarding hands you off to it instead of stopping 
 > **Note:** If a valid config already exists, `onboard` preserves it unchanged, ensures the agent JWT secret, the tool-action signing secret, and the secrets key exist, and prints next-step commands. Use [`configure`](#paperclipai-configure) to change settings on an existing install rather than re-onboarding.
 
 When the instance is `authenticated` with the embedded database, the bootstrap CEO invite is deferred until the server is running — `onboard` reminds you to run `paperclipai run` then [`auth bootstrap-ceo`](#paperclipai-auth-bootstrap-ceo).
+
+---
+
+## `paperclipai open`
+
+Want to get into your local board from the terminal? `open` opens it in your browser, signed in as the operator when the instance is `local_trusted`. You need it when a `local_trusted` instance requires the operator credential; see [Require the operator credential](../deploy/deployment-modes.md#require-the-operator-credential).
+
+```sh
+paperclipai open
+paperclipai open --instance dev
+paperclipai open --no-browser
+```
+
+| Flag | Use |
+|---|---|
+| `-c, --config <path>` | Path to the config file. |
+| `-d, --data-dir <path>` | Isolate all local state from `~/.paperclip`. |
+| `-i, --instance <id>` | Local instance id. |
+| `--api-base <url>` | Base URL of the local Paperclip server. |
+| `--no-browser` | Print the link instead of opening a browser. |
+
+`open` picks the board from `--config`, else `--instance`, else the config the server finds from your environment and working directory. It opens `--api-base` when you pass it, else the address of that instance's running server, else the address in its config.
+
+What it opens depends on the deployment mode, which it reads from `PAPERCLIP_DEPLOYMENT_MODE` or else the config:
+
+- **`local_trusted`**: a one-time sign-in link. The address has to be `localhost`, `::1`, or a `127.x.x.x` address. For any other address, `open` stops with `` `paperclipai open` signs in to a Paperclip running on this computer; <address> is not local. ``
+- **`authenticated`**: the board's address. You sign in with your account there.
+
+When `open` can't start a browser, or you pass `--no-browser`, it prints the link instead. For a sign-in link it says `Open this link in your browser within 10 minutes to sign in to the board:`.
 
 ---
 

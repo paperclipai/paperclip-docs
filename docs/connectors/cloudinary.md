@@ -39,7 +39,11 @@ Separate three kinds of operation when you set permissions:
 
 > **Note:** Reads change nothing, but do not assume they are free. API calls count against your Cloudinary plan's own rate and usage limits, and how those are metered is Cloudinary's business, not Paperclip's. Check your plan if an agent will be reading at volume.
 
-See [Set action permissions](action-permissions.md).
+Every discovered action starts **Allowed** when setup finishes. Set deletion to **Off** on the **Permissions** tab before you hand the connection to an agent. See [Set action permissions](action-permissions.md).
+
+After the first discovery, an action that Cloudinary adds or changes is held back instead of switching on, and agents can't call it until you turn it on from the connection's **Review** tab. See [What happens to a brand-new action](action-permissions.md#what-happens-to-a-brand-new-action).
+
+A new connection also comes with suggested guidance for agents under **Agent instructions** on the **Permissions** tab, switched on. You can edit it or switch it off; see [Saved connection instructions](connection-instructions.md).
 
 ## Try it
 

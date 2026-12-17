@@ -57,6 +57,12 @@ One tool deserves separate attention: `runCollection` is present in the Minimal 
 
 Set write and destructive actions to **Ask first** or **Off** on the **Permissions** tab. On this connector that is the read-only control. See [Set action permissions](action-permissions.md).
 
+Every discovered action starts **Allowed** when setup finishes.
+
+After the first discovery, an action that Postman adds or changes is held back instead of switching on, and agents can't call it until you turn it on from the connection's **Review** tab. See [What happens to a brand-new action](action-permissions.md#what-happens-to-a-brand-new-action).
+
+A new connection also comes with suggested guidance for agents under **Agent instructions** on the **Permissions** tab, switched on. You can edit it or switch it off; see [Saved connection instructions](connection-instructions.md).
+
 ## Try it
 
 ```txt

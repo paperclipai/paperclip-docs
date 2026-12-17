@@ -20,7 +20,7 @@ Fireflies gives agents access to meeting transcripts, summaries, and action item
 1. **Unverified:** Open **Plugins**, select **Fireflies**, then select **Connect**.
 2. **Unverified:** Choose **Sign in with Fireflies** for browser authorization, or **Use an API key** for a key you control.
 3. **Unverified:** On **Access**, choose the identity and the agents that may use it.
-4. **Unverified:** Complete browser sign-in, or paste the key in **Fireflies API key**. Both methods use `https://api.fireflies.ai/mcp`; Paperclip sends the key as an `Authorization: Bearer` header.
+4. **Unverified:** Complete browser sign-in, or paste the key into **Your Fireflies key**. Both methods use `https://api.fireflies.ai/mcp`; Paperclip sends the key as an `Authorization: Bearer` header.
 5. **Unverified:** Finish the connection check and inspect the action list before asking an agent to read a meeting.
 
 ## Choose access
@@ -28,6 +28,10 @@ Fireflies gives agents access to meeting transcripts, summaries, and action item
 The connected account's meeting access determines what data can be reached. Paperclip's agent selection and action permissions determine who can call exposed actions through the connector.
 
 Every tool starts as **Allowed**. Use **Ask first** or **Off** for actions you want to review or prevent. Meeting text can contain confidential information; select agents that may handle the intended meetings.
+
+After the first discovery, an action that Fireflies adds or changes is held back instead of switching on, and agents can't call it until you turn it on from the connection's **Review** tab. See [What happens to a brand-new action](action-permissions.md#what-happens-to-a-brand-new-action).
+
+A new connection also comes with suggested guidance for agents under **Agent instructions** on the **Permissions** tab, switched on. You can edit it or switch it off; see [Saved connection instructions](connection-instructions.md).
 
 Optional summary-ready webhooks are configured separately in a routine's **Triggers** tab. Their signing secret is separate from the Fireflies API key. Connecting this account does not configure a routine trigger.
 

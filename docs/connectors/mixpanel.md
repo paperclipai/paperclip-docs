@@ -8,8 +8,6 @@ seo_description: Let agents query Mixpanel product analytics. Project and region
 
 Agents can query your Mixpanel product analytics — running reports, checking event volumes, and answering questions about product usage.
 
-> **Warning:** Mixpanel's hosted server is in beta. Expect the available tools and their behaviour to change, and re-read the connection's action list after provider changes rather than assuming last month's surface.
-
 ## Before you connect
 
 - A Mixpanel account with access to the project you want agents to query.
@@ -33,6 +31,10 @@ This connector is mostly about reading. The thing to manage is not destruction b
 
 If the connection exposes anything that writes — saving reports, changing project configuration — treat it as a write and keep it behind approval. See [Set action permissions](action-permissions.md).
 
+Every discovered action starts **Allowed** when setup finishes. That includes any action that writes, so set those on the **Permissions** tab.
+
+A new connection also comes with suggested guidance for agents under **Agent instructions** on the **Permissions** tab, switched on. You can edit it or switch it off; see [Saved connection instructions](connection-instructions.md).
+
 Event data commonly contains user identifiers and properties. An agent querying Mixpanel can surface those into a task transcript, so prefer **Just agents I pick**.
 
 ## Try it
@@ -55,10 +57,7 @@ Compare against the same figure in the Mixpanel UI. A single event over a short 
 | A query fails immediately with an authorization error | The credential or the account's project permission | Check the account's access in Mixpanel |
 | A query fails after running for a while | A query or rate limit, not authentication | Narrow the date range or the event set, then retry |
 | Numbers disagree with the Mixpanel UI | Different date range, timezone, or filters than the UI report | Ask the agent which window and filters it used |
-| A tool disappeared or changed | The hosted server is in beta | Use **Refresh actions** and re-check the list |
 | **Needs attention** | The grant expired or was revoked | Select **Reconnect** |
-
-Limitations: Beta provider surface, so the tool list moves. Query cost and rate limits are Mixpanel's.
 
 > **Note:** Paperclip has no project picker on this connector, so which projects are reachable follows the authorizing Mixpanel account and that account's own project permissions. Whether the provider's server further narrows a session to a single project is Mixpanel's behaviour and we have not verified it — if an agent must be confined to one project, authorize with an account that has access to only that project rather than relying on a ceiling we cannot evidence.
 

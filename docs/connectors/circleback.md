@@ -32,10 +32,14 @@ This connection can read and write. Write actions start switched on, and Papercl
 
 Two kinds of action deserve a closer look before agents run on their own:
 
-- **Sharing.** Circleback's share actions can share meetings and folders with other people or with anyone who has the link. Paperclip treats them as writes.
-- **Deleting.** `DeleteActionItem`, `DeleteTag`, and `DeleteFolder` are destructive, and a delete can't be undone.
+- **Sharing.** Circleback's share actions can share meetings and folders with other people or with anyone who has the link. Paperclip classes them as destructive.
+- **Changing and deleting.** Paperclip also classes `DeleteActionItem`, `DeleteTag`, and `DeleteFolder` as destructive, along with the actions that update action items, tags, folders, meetings, and calendar events. A delete can't be undone.
 
-Set share and delete actions to **Ask first** on the **Permissions** tab. Searching and reading meetings, transcripts, action items, calendar events, and emails can stay **Allowed**. Paperclip treats a tool it hasn't reviewed as a write, so check the action list again when Circleback adds tools. See [Set action permissions](action-permissions.md).
+Set share and delete actions to **Ask first** on the **Permissions** tab. Searching and reading meetings, transcripts, action items, calendar events, and emails can stay **Allowed**. Paperclip treats a tool it hasn't reviewed as a write, or as destructive when the tool marks itself destructive. See [Set action permissions](action-permissions.md).
+
+After the first discovery, an action that Circleback adds or changes is held back instead of switching on, and agents can't call it until you turn it on from the connection's **Review** tab. See [What happens to a brand-new action](action-permissions.md#what-happens-to-a-brand-new-action).
+
+A new connection also comes with suggested guidance for agents under **Agent instructions** on the **Permissions** tab, switched on. You can edit it or switch it off; see [Saved connection instructions](connection-instructions.md).
 
 Meeting transcripts and connected email often hold confidential material. Only give this connection to agents whose work needs it.
 
@@ -92,6 +96,6 @@ Limitations: browser sign-in is the only method. The available actions are whate
 ## Sources
 
 - [Circleback definition](https://github.com/paperclipai/paperclip/blob/ff971149c2c6e1a4a1f73231a0830c859a832c0b/packages/shared/src/app-definitions/circleback.json): method, server, scopes, guidance, and warnings.
-- [Circleback action classification](https://github.com/paperclipai/paperclip/blob/70a43513433d96537b1e5b26430fddd1c06ca0d0/packages/shared/src/app-definitions/circleback.json): the `reviewedTools` list, which says which tools count as reads, writes, and destructive actions.
+- [Circleback action classification](https://github.com/paperclipai/paperclip/blob/d15f23045d61e1e6beb10d33591f3cb7d04e3cdc/packages/shared/src/app-definitions/circleback.json): the `reviewedTools` list, which says which tools count as reads, writes, and destructive actions.
 - [Task chat cards](https://github.com/paperclipai/paperclip/blob/081dacba1d44e5b2b357d7f5105adda82f99e450/ui/src/components/mcp-app/McpAppTurnViews.tsx): how cards appear under a reply, and the full-screen control.
 - [Card view](https://github.com/paperclipai/paperclip/blob/081dacba1d44e5b2b357d7f5105adda82f99e450/ui/src/components/mcp-app/McpAppView.tsx): suggested messages and the full-screen window.

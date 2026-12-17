@@ -31,7 +31,6 @@ Each row is a single project entry. Reading left to right you see:
 - **Description** (subtitle) — the project description if one has been set. If the project has no description, this area is empty.
 - **Task count** — how many tasks the project holds, for example "9 tasks".
 - **Budget** and **Target date** — shown in muted text only when the project has a budget or a target date set.
-- **Status badge** — the current project status, such as `planned` or `in progress`. The badge color is consistent with issue status badges used elsewhere in the app.
 - **Lock** — a private project shows a lock on the right of its row, and also in the sidebar and the composer's project picker.
 - **Pin**, or **Join / Leave** and a **star** — personal controls for your sidebar. In the [Coordinator workspace](../../experimental/coordinator-workspace.md) each row has a pin button; in the Classic workspace you get **Join / Leave** and a star instead (see [Keeping projects (and agents) in your sidebar](#keeping-projects-and-agents-in-your-sidebar)).
 

@@ -32,6 +32,8 @@ For most people getting started, **`claude_local`** is the right choice. It runs
 
 ![Step 2 of the new agent dialog, "Choose an adapter", with a card for each available adapter](../../user-guides/screenshots/light/agents/adapter-type-dropdown.png)
 
+After you pick an adapter in the new agent dialog, **Claude Code**, **Codex**, **Grok Build**, and **Google Antigravity** continue with **Next** to a step where you connect the provider. For the other adapters, **Configure agent** saves the agent and opens its **Harness / Runtime** page. The agent stays paused there under a **Finish agent setup** banner: review its harness settings, then click **Finish setup** to activate it, or to send it for approval if your company requires board approval for new agents.
+
 > **Note:** On Paperclip Cloud, the deployment can limit which harnesses you see when you add, import, or configure an agent, so your list may be shorter than the one on this page (see [`PAPERCLIP_AVAILABLE_HARNESSES`](../../reference/deploy/environment-variables.md#cloud-managed-instances)). Grok agents connect with an xAI subscription or API key during setup.
 
 > **Tip:** Grok Build can also run on the experimental **Paperclip Runner** adapter (`paperclip_runner`) — choose **Grok Build** as the provider. It needs Grok Build installed at a fixed path in the execution environment. See [Grok Build on Paperclip Runner](../../reference/adapters/grok-local.md#grok-build-on-paperclip-runner).

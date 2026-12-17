@@ -12,18 +12,27 @@ Agents can work with your Netlify teams and sites — checking deploy status, in
 
 - A Netlify account with access to the team and sites you want agents to use.
 - If you belong to several Netlify teams, know which one you want. Reach follows the account, and there is no team picker in Paperclip.
+- For the token method, a Netlify personal access token.
+
+There are two ways to connect:
+
+| Method | What you need | When to use it |
+| --- | --- | --- |
+| **Use a Personal Access Token** | A personal access token you create in Netlify | When you'd rather not go through a browser sign-in |
+| **Sign in with Netlify** | Nothing to create. You approve access in the browser | When you want to authorize in Netlify directly |
 
 ## Connect Netlify
 
 1. Open **Plugins**, select **Netlify**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
-3. Select **Continue to Netlify** and complete browser sign-in.
+3. Check how you'll authenticate. Setup starts on **Use a Personal Access Token**. To sign in through the browser instead, select **Change** and choose **Sign in with Netlify**.
+4. For the token method, paste the token into **Your Netlify key** and select **Connect**. The **Where do I find this?** link opens Netlify's personal access token settings. For browser sign-in, approve access in Netlify.
 
-Paperclip registers its client with Netlify automatically, so there is nothing to set up in a developer console.
+For browser sign-in, Paperclip registers its client with Netlify automatically, so there is nothing to set up in a developer console.
 
 ## Choose access
 
-Reach is the authorizing Netlify account's: the teams it belongs to and the sites within them, subject to Netlify's own role permissions.
+Reach is the authorizing Netlify account's — the one that signed in or created the token: the teams it belongs to and the sites within them, subject to Netlify's own role permissions.
 
 The distinction that matters here is between observing a deploy and causing one:
 
@@ -39,6 +48,12 @@ Not every deploy is a production deploy. Netlify distinguishes production deploy
 > **Warning:** A production deploy puts code in front of real users, and a configuration change can break a site. Keep deploy and configuration actions on **Ask first** or **Off**. Reading build logs to diagnose a failure is the common, safe use of this connector; triggering the rebuild is the part a person should approve.
 
 Netlify environment variables frequently hold API keys. An agent that can read site configuration may surface them, so prefer **Just agents I pick** for a connection with configuration access. See [Set action permissions](action-permissions.md).
+
+Every discovered action starts **Allowed** when setup finishes. That includes deploy and configuration actions, so set them before an agent starts working.
+
+After the first discovery, an action that Netlify adds or changes is held back instead of switching on, and agents can't call it until you turn it on from the connection's **Review** tab. See [What happens to a brand-new action](action-permissions.md#what-happens-to-a-brand-new-action).
+
+A new connection also comes with suggested guidance for agents under **Agent instructions** on the **Permissions** tab, switched on. You can edit it or switch it off; see [Saved connection instructions](connection-instructions.md).
 
 ## Try it
 

@@ -31,7 +31,7 @@ The token carries that user's permissions. If an agent should only read, issue t
 1. Open **Plugins**, select **PagerDuty**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Check the service region. To switch between **US service region** and **EU service region**, select **Change**.
-4. Paste the **PagerDuty API key**. Paperclip stores it as a secret.
+4. Paste the key into **Your PagerDuty key**, then select **Connect**.
 
 ### Which PagerDuty token to create
 
@@ -53,6 +53,12 @@ Incident operations are consequential in a way that is easy to underestimate. Ac
 > **Warning:** Keep incident mutations — acknowledge, resolve, reassign, and anything that creates or triggers an incident — on **Ask first** or **Off**. An agent resolving an incident it did not understand silently ends an escalation.
 
 Reads are safe to leave **Allowed**. See [Set action permissions](action-permissions.md).
+
+Every discovered action starts **Allowed** when setup finishes. That includes incident and on-call changes, so set them before an agent starts working.
+
+After the first discovery, an action that PagerDuty adds or changes is held back instead of switching on, and agents can't call it until you turn it on from the connection's **Review** tab. See [What happens to a brand-new action](action-permissions.md#what-happens-to-a-brand-new-action).
+
+A new connection also comes with suggested guidance for agents under **Agent instructions** on the **Permissions** tab, switched on. You can edit it or switch it off; see [Saved connection instructions](connection-instructions.md).
 
 ## Try it
 
