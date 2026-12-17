@@ -3864,6 +3864,162 @@
         "server/src/services/chat-channels/slack.ts"
       ],
       "_note": "Campaign docs screenshot (PAP-10529): Connecting a Paperclip agent to Slack via the guided setup flow."
+    },
+    {
+      "file": "light/slack/01-w2-interactive-question-card.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/connect?provider=slack",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529 Wave 2): Interactive agent question card rendered as native Slack buttons inside a #bugs thread."
+    },
+    {
+      "file": "dark/slack/01-w2-interactive-question-card.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/connect?provider=slack",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529 Wave 2): Interactive agent question card rendered as native Slack buttons inside a #bugs thread."
+    },
+    {
+      "file": "light/slack/02-w2-thread-continuity-and-new.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/connect?provider=slack",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529 Wave 2): Thread continuity across follow-up replies and resetting with /new or /close."
+    },
+    {
+      "file": "dark/slack/02-w2-thread-continuity-and-new.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/connect?provider=slack",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529 Wave 2): Thread continuity across follow-up replies and resetting with /new or /close."
+    },
+    {
+      "file": "light/slack/03-w2-multi-agent-slack-bots.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/connect?provider=slack",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529 Wave 2): Separate dedicated Slack bots for Claude Code, Codex, and Antigravity agents."
+    },
+    {
+      "file": "dark/slack/03-w2-multi-agent-slack-bots.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/connect?provider=slack",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529 Wave 2): Separate dedicated Slack bots for Claude Code, Codex, and Antigravity agents."
+    },
+    {
+      "file": "light/slack/04-w2-invite-people-allowed-channels.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/connect?provider=slack",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529 Wave 2): Invite people modal and Allowed Channels controls in Paperclip Slack settings."
+    },
+    {
+      "file": "dark/slack/04-w2-invite-people-allowed-channels.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/connect?provider=slack",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529 Wave 2): Invite people modal and Allowed Channels controls in Paperclip Slack settings."
+    },
+    {
+      "file": "light/slack/05-w2-routine-cron-schedule.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/connect?provider=slack",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529 Wave 2): Recurring weekday morning Paperclip Routine assigned to a Slack-connected agent."
+    },
+    {
+      "file": "dark/slack/05-w2-routine-cron-schedule.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/connect?provider=slack",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529 Wave 2): Recurring weekday morning Paperclip Routine assigned to a Slack-connected agent."
+    },
+    {
+      "file": "light/slack/06-w2-scheduled-dm-briefing.png",
+      "theme": "light",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/connect?provider=slack",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529 Wave 2): Morning agent briefing delivered directly to the responsible user's Slack DM."
+    },
+    {
+      "file": "dark/slack/06-w2-scheduled-dm-briefing.png",
+      "theme": "dark",
+      "viewport": "1920x1080",
+      "route": "/apps/chat/connect?provider=slack",
+      "captured_against": "master",
+      "captured_sha": "current",
+      "depends_on": [
+        "server/src/services/chat-channels/slack.ts",
+        "server/src/services/chat-slack-tools.ts"
+      ],
+      "_note": "Campaign docs screenshot (PAP-10529 Wave 2): Morning agent briefing delivered directly to the responsible user's Slack DM."
     }
   ]
 }
