@@ -63,7 +63,9 @@ If this browser kept your Recents itself before they moved to the server, Paperc
 
 Each task, subtask included, has its own row. A task with something new for you shows its title in bold with a small unread dot.
 
-To keep something from Recents close at hand, pin it. Hover a task, chat, or project row (or move to it with the keyboard) and click its pin button; the button also shows on the row for the page you're on. Pinned items join your pinned links above **More**, in the same draggable order as pinned pages and agents, and stay there even after they drop out of Recents.
+To keep something from Recents close at hand, pin it. Hover a task, chat, or project row (or move to it with the keyboard) and click its pin button; the button also shows on the row for the page you're on. Pinned items join your pinned links above **More**, in the same draggable order as pinned pages and agents.
+
+A pinned item leaves Recents, so it isn't listed twice. Pinning a chat row pins its agent, so while an agent is pinned none of your chats with it show in Recents. Unpin an item and it can show up in Recents again.
 
 A project, in Recents or pinned, shows as a folder. Click it to open the folder and see up to 12 of the project's most recently updated tasks without leaving the page, each with its status and unread marker. Click it again to close it. To open the project itself, go through **More → Projects**.
 

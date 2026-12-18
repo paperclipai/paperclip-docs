@@ -383,12 +383,29 @@ review explicitly when you want a new assessment.
 
 ## 10. Publish pull request artifacts
 
-GitHub supports **Pull Request Artifacts**—commit-pinned Markdown or self-contained HTML reports rendered in a pull request's **Artifacts** tab. Paperclip's GitHub review bots include two governed tools for this out of the box:
+GitHub supports **Pull Request Artifacts**—commit-pinned Markdown or self-contained HTML reports rendered in a pull request's **Artifacts** tab. A GitHub review bot with tools turned on gets two governed tools for this: `read_artifacts` alongside `read_pull_request`, and `publish_artifact` alongside `comment`.
 
 - **`publish_artifact`:** Creates or replaces a `markdown` (GitHub `generic`) or `html` (GitHub `embedded_html`) artifact pinned to the exact PR head commit.
-- **`read_artifacts`:** Lists existing PR artifacts (optionally filtered by commit SHA) or reads a single artifact and its version history so bots can inspect peer reports.
+- **`read_artifacts`:** Lists the PR's artifacts, or reads one artifact and its version history when you pass its `number`.
 
-Both tools use the bot's existing GitHub App (`Pull requests: write`)—no extra permissions, personal `gh` tokens, or GitHub Actions YAML are required.
+Both tools call GitHub as the bot's own GitHub App, the same App that posts its comments, and work on the PR the task belongs to.
+
+### What the agent passes
+
+`publish_artifact` takes these fields:
+
+| Field | Required | What it is |
+| --- | --- | --- |
+| `name` | Yes | The artifact's name, up to 128 characters, with no `/`, `\`, `..` or control characters |
+| `format` | Yes | `markdown` (GitHub `generic`) or `html` (GitHub `embedded_html`) |
+| `body` | One of `body` or `attachmentId` | The report text, written straight into the call |
+| `attachmentId` | One of `body` or `attachmentId` | The ID of a UTF-8 Markdown or HTML file attached to this Paperclip task |
+| `reviewedCommit` | Yes | The PR's current 40-character head commit SHA |
+| `idempotencyKey` | Yes | A stable key of up to 160 characters, so a retry does not publish twice |
+
+A Markdown artifact can be up to 1,000,000 characters and an HTML artifact up to 2,500,000. When the call succeeds, the agent gets back the artifact's `number`, `name`, `format`, pinned commit and `url`.
+
+`read_artifacts` takes three optional fields: `number` to read one artifact, `commitOid` to filter the list (`current`, `all`, or a commit SHA), and `page` (1–100, 100 results a page). Everything it returns is marked untrusted, so treat artifact content as input to check, not instructions to follow.
 
 ### How to use it
 
@@ -405,14 +422,27 @@ You literally just ask your review agent to upload an artifact—either in the b
 
 ### Practical guidelines for HTML and Markdown artifacts
 
-- **Inline `body` vs. `attachmentId`:** For short Markdown summaries, the agent can pass `body` directly. For larger HTML reports—especially visual diffs containing embedded base64 screenshots—instruct the agent to write the file locally, attach it to the Paperclip task, and pass its `attachmentId` UUID to `publish_artifact`. Paperclip streams the verified UTF-8 bytes verbatim without LLM base64 transcription errors.
+- **Inline `body` vs. `attachmentId`:** For short Markdown summaries, the agent can pass `body` directly. For larger HTML reports—especially visual diffs containing embedded base64 screenshots—instruct the agent to write the file locally, attach it to the Paperclip task, and pass that attachment's ID as `attachmentId`. Paperclip reads the file itself, so the model never has to re-type the base64. The file must be attached to the same task, and Paperclip checks it against the checksum recorded when it was attached.
 - **No `<script>` tags in HTML artifacts:** GitHub's `embedded_html` viewer does not execute `<script>` tags. Use static HTML + CSS (`<input type="radio">` + `:checked` tabs and `<details>/<summary>` sections) for interactive views.
-- **Pinned to HEAD and updated in place:** Calling `publish_artifact` with the same `name` on a later commit replaces the bot's artifact of that name (the `format` cannot change once created). Stale-head uploads are rejected automatically, and secret redaction runs while preserving `data:image/*` URIs in HTML.
+- **Pinned to HEAD and updated in place:** Calling `publish_artifact` with the same `name` on a later commit replaces the bot's artifact of that name. If `reviewedCommit` is no longer the PR's head, the call fails.
+- **Redacted before it reaches GitHub:** Paperclip strips credentials and secrets from the report before publishing. In HTML it keeps the markup and base64 `data:image/*` images (PNG, JPEG, WebP, GIF, SVG), and removes other `data:` links and `javascript:` links.
 - **Independent from checks:** Publishing an artifact does not post a PR comment, submit a score, or change the `Paperclip Review` check run—pair it with `submit_review` when you want both a scored check and a rich artifact.
 
 ![GitHub Pull Request Artifacts tab displaying a commit-pinned HTML artifact published by a Paperclip review bot](../user-guides/screenshots/light/github-review/pr-artifacts-tab-github.png)
 
 *A commit-pinned HTML report rendered inside GitHub's **Artifacts** tab by a Paperclip review bot.*
+
+### Errors the agent may get back
+
+| Message | What to do |
+| --- | --- |
+| `Provide exactly one of body or attachmentId` | Pass the report inline or as an attachment, not both and not neither |
+| `The PR head changed. Review the new commits first.` | Read the new commits and publish again with the new head SHA |
+| `Artifact attachment must belong to this task` | Attach the file to the task the bot is working on, and use that attachment's ID |
+| `Artifact attachment exceeds the html size limit` (or `markdown`) | Shrink the report, for example with smaller or fewer screenshots |
+| `Artifact attachment must be valid UTF-8 text` | Save the report as UTF-8 text |
+| `Artifact attachment changed before publication` | Attach the final file again and publish with its new ID |
+| `Artifact attachment read timed out. Retry this operation.` | Retry the same call |
 
 Want a full end-to-end example with Playwright screenshots? Follow [Make a visual diff code review bot with Paperclip](github-review-bots-visual-diff.md).
 

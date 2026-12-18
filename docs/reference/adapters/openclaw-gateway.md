@@ -35,6 +35,14 @@ The adapter always uses WebSocket gateway transport. The URL must start with `ws
 4. Wait for completion via `req agent.wait`.
 5. Stream `event agent` frames into Paperclip's logs and transcript parser.
 
+### Which addresses the gateway URL can reach
+
+On a Cloud-managed instance, the adapter opens its WebSocket through the same address check as the [HTTP adapter](http.md#private-vs-public-endpoints). A gateway URL that points at, or resolves to, a private, reserved, or loopback address is refused, and so is `localhost`. Link-local addresses are refused even when their origin is allowlisted.
+
+To reach a gateway on a private address, add its origin to `PAPERCLIP_HTTP_ADAPTER_PRIVATE_ENDPOINT_ALLOWLIST`. Write the origin with `http` in place of `ws` and `https` in place of `wss`: for `ws://openclaw.internal.example:18789`, the entry is `http://openclaw.internal.example:18789`.
+
+When the environment test's gateway probe is refused this way, the test fails with `openclaw_gateway_address_not_allowed` and the hint *Set the gateway URL to its public address.*
+
 ---
 
 ## Common Fields

@@ -130,13 +130,16 @@ Start with **Google Workspace** for a new Google account if [your instance has t
 
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
+| Activepieces | Workflow automation. Agents use the Activepieces workflows and connected app tools your signed-in workspace authorizes. | Sign in with Activepieces |
 | [Arcade](connectors/arcade.md) | Tool gateway combining the tools you select from several servers behind one URL. Agents use the exposed tools; authentication follows your gateway settings. Setup is unverified. | Gateway URL · Browser sign-in or token/headers |
 | [Asana](connectors/asana.md) | Work management for team projects, tasks, and goals. Agents work with the projects and tasks the authorizing Asana account can reach. | Connect with Paperclip · Your own OAuth app |
 | Basecamp | Projects, to-dos, messages, Campfire chats, schedules, and documents in Basecamp. | Sign in with Basecamp |
 | Cal.com | Event types, availability schedules, and bookings. Agents can create, reschedule, and cancel bookings. | Sign in with Cal.com |
 | [Calendly](connectors/calendly.md) | Scheduling links and bookings. Agents review event types and availability, and where you allow it, use Calendly's scheduling actions. The sign-in grants read and write together, so set booking actions to **Ask first**. | Sign in with Calendly |
 | Canny | Customer feedback boards. Agents read posts, comments, and votes, add posts, comments, and votes, and change a post's status. | API key |
+| Capsule CRM | CRM contacts, organisations, opportunities, tasks, and projects. Agents search and read them, and create contacts, organisations, and tasks. | Personal access token |
 | [Circleback](connectors/circleback.md) | Meeting notes, transcripts, action items, calendar events, and connected email the signed-in user can see. Agents can show meetings as cards in the task chat. Set share and delete actions to **Ask first**. | Sign in with Circleback |
+| Clockify | Time tracking. Agents read workspaces, projects, tags, and time entries, log time, and create projects. | API key |
 | Coda | Docs, pages, tables, and comments. Agents search, read, and update them. | Sign in with Coda · MCP API token |
 | [Composio](connectors/composio.md) | App discovery and execution through Composio Connect or a configured session. Upstream app authorization happens in Composio; broad execution actions need separate review. Setup is unverified. | Composio Connect sign-in · Configured session URL and headers |
 | DocuSeal | E-signature templates, submissions, and signers. Agents create and archive submissions. | API key |
@@ -144,6 +147,9 @@ Start with **Google Workspace** for a new Google account if [your instance has t
 | [Dropbox](connectors/dropbox.md) | File storage and sharing. Agents browse, search, move, and rename files and folders and create shared links. | Access token |
 | Eventbrite | Organizations, events, venues, orders, and attendees. Agents create and publish events. | Private token |
 | [Executor](connectors/executor.md) | One remote endpoint for configured integrations. Agents use its exposed actions within Executor's upstream policies. Setup is unverified. | Deployment URL · Browser sign-in or token/headers |
+| Featurebase | Customer feedback and support. Agents work with feedback posts, boards, and comments, help center articles, and changelogs. | Sign in with Featurebase |
+| Fibery | Workspace databases and entities. Agents inspect database schemas, query entities, and create and update them. | API token |
+| Fillout | Fillout and Zite workspaces, tables, records, apps, and automations. Agents query records, run read-only SQL, build apps, and run automations. | Sign in with Fillout · API key |
 | [Fireflies](connectors/fireflies.md) — **Live exception; not yet stable** | Meeting transcripts, summaries, and action items the connected account can access. Setup is unverified. | Sign in with Fireflies · API key |
 | Granola | Meeting notes, AI summaries, transcripts, and folders. Agents search and read meetings, and organize and update notes. | Sign in with Granola |
 | Harvest | Time tracking. Agents read clients, projects, tasks, and time entries, create time entries, and stop timers. | Personal access token |
@@ -155,6 +161,9 @@ Start with **Google Workspace** for a new Google account if [your instance has t
 | [Notion](connectors/notion.md) | Workspace for notes, documents, and databases. Agents read and update content accessible to the Notion account you authorize. Paperclip does not add a page-level filter. | Sign in with Notion |
 | [Otter.ai](connectors/otter-ai.md) | Meeting notes. Agents search and read conversations, transcripts, summaries, and action items. | Sign in with Otter.ai |
 | PandaDoc | Documents, templates, contacts, and folders. Agents create documents from templates and send them. | API key |
+| PDF4me | PDF tools. Agents read PDF metadata, extract text, convert documents to PDF, and compress and merge PDFs. | API key |
+| SavvyCal | Scheduling links and meetings. Agents read links and events and book events. | Personal access token |
+| Softr | Softr apps, databases, tables, records, and workflows. Agents build and publish apps, manage records, and edit workflows. | Personal access token |
 | Tally | Forms, submissions, and webhooks. Agents create, edit, and publish forms and read submissions. | Sign in with Tally · API key |
 | TickTick | Tasks, projects, and lists. Agents search, create, update, and complete tasks. | Sign in with TickTick |
 | [Todoist](connectors/todoist.md) | Tasks, projects, sections, labels, comments, and reminders. Agents search, create, update, reschedule, and complete tasks. | Sign in with Todoist · API token |
@@ -180,19 +189,28 @@ Services that connect to many apps for you and hand them to Paperclip through on
 | --- | --- | --- |
 | [AgentMail](connectors/agentmail.md) | Email inboxes built for software agents. Gives an agent its own inbox and turns each email conversation into a Paperclip task. Available on every instance; no experimental setting needed. | API key |
 | Brevo | Email marketing and CRM: contacts, lists, campaigns, transactional templates, and deals. | Sign in with Brevo · MCP key |
+| Buttondown | Newsletters, subscribers, tags, and emails. Agents add subscribers and draft newsletter issues. | API key |
+| Courier | Notification templates, delivery logs, recipient profiles, and lists. Agents send notifications and update profiles. | API key |
 | [Customer.io](connectors/customer-io.md) | Customer messaging. Agents inspect and manage people, segments, campaigns, and broadcasts; set changes to **Ask first**. | Sign in with Customer.io |
+| EmailOctopus | Email lists, contacts, tags, and campaigns. Agents add and update contacts. | API key |
 | Hunter | Find and verify professional email addresses, enrich companies and people, and manage leads and outreach sequences. | Sign in with Hunter · API key |
 | Instantly | Cold outreach: campaigns, email accounts, lead lists, and analytics. | API key |
+| Kickbox | Email verification. Agents verify addresses, check batch verification jobs, and check whether a domain is disposable. | API key |
 | Kit | Kit (ConvertKit) subscribers, tags, forms, sequences, and broadcasts. Agents add and tag subscribers. | API key |
+| Knock | Notification workflows, recipients, templates, environments, and message delivery. Agents read messages and delivery logs, and read and write through Knock's management API. | Sign in with Knock |
 | [LinkedIn](connectors/linkedin.md) | Publish and delete posts on your personal LinkedIn profile. Posts are public by default. | Connect with Paperclip · Your own OAuth app |
 | Loops | Mailing lists, contacts, contact properties, and transactional emails. Agents create and update contacts and send events. | API key |
+| Mailboxlayer | Email verification: syntax, MX records, SMTP deliverability, disposable domains, and quality scores, for one address or a batch. | API access key |
 | Mailchimp | Audiences, subscribers, and campaigns. Agents manage subscriber tags and draft campaigns. | API key |
 | MailerLite | Subscribers, groups, campaigns, fields, and automations. Agents add subscribers and manage group membership. | API token |
+| Novu | Subscribers, workflows, topics, and notification activity. Agents create subscribers and trigger workflows. | API key |
+| ntfy | Push notifications over ntfy.sh topics. Agents publish messages and poll cached ones. | No credential |
 | OneSignal | Apps, notifications, segments, templates, and outcomes. Agents send and cancel notifications. | REST API key |
 | Plain | Customer support threads, customers, companies, labels, and help center content. | Sign in with Plain |
 | [Resend](connectors/resend.md) | Transactional email delivery for developers. Agents work with the sending domains and delivery records of the Resend team you sign in to. The grant is full access, including sending and deletion, so set actions deliberately. | Sign in with Resend |
 | [Slack](connectors/slack.md) | Team messaging. As an app integration, agents read and post within the authorizing account's access. Its separate **experimental** chat channel lets people work with one agent from Slack. | Agent-tool setup: see compatibility notice · Provider app registration for chat |
 | Smartlead | Cold email campaigns, leads, mailboxes, deliverability checks, and inbox replies. | API key |
+| Typebot | Chatbot workspaces, typebots, results, and analytics. Agents create and publish typebots. | API token |
 
 ### Developer tools
 
@@ -201,82 +219,163 @@ Services that connect to many apps for you and hand them to Paperclip through on
 | [21st Dev](connectors/21st-dev.md) | UI components. Agents search components, retrieve their code, and generate designs. Generation needs AI access and credits on the account. | API key |
 | [1Password](connectors/1password.md) | Read and manage items and secrets in the vaults a service account can reach. Item reads return secret values to the agent; archive and delete are destructive. | API key |
 | Algolia | Read-only search and inspection of Algolia applications, indices, and records. | Sign in with Algolia |
+| Appwrite | Projects, databases, tables, rows, users, teams, storage, functions, and sites. Agents look up Appwrite operations and run them; changes go through a separate action marked destructive. | Sign in with Appwrite |
 | Auth0 | Users, tenant logs, applications, and roles. Agents update users and create roles. | Machine-to-machine app credentials |
 | [AWS](connectors/aws.md) | Work in an AWS account through AWS's hosted server, with short-lived credentials made for each connection. **Read only** by default. | Access key · AWS role (no stored keys) |
 | Axiom | Logs, datasets, monitors, and dashboards. Agents query data and create dashboards and monitors. | Sign in with Axiom |
 | Better Stack | Uptime monitors, SLA availability, status pages, and incidents. Agents acknowledge and resolve incidents. | Uptime API token |
 | [Braintrust](connectors/braintrust.md) | AI evaluation and observability. Agents query traces, manage datasets and scorers, and run evaluations, in the US or EU region. Dataset row edits and automation activation are destructive, and evaluations can use credits. | Sign in with Braintrust · API key |
+| Browserless | Headless Chromium. Agents render JavaScript-heavy pages, scrape elements, and capture screenshots and PDFs. | API token |
 | [Browser Use Cloud](connectors/browser-use-cloud.md) | Run browser tasks in Browser Use Cloud, open a live browser session from the task, and reuse a browser profile. | API key |
 | Browserbase | Projects, usage, and headless browser sessions. Agents launch and release remote browser sessions. | API key |
+| Bugsnag | Organizations, projects, errors, and releases. Agents update errors and comment on them. | Personal auth token |
 | Buildkite | Pipelines, builds, jobs, logs, clusters, artifacts, and test runs. | Sign in with Buildkite · API token |
+| Bunny.net | CDN pull zones, storage zones, DNS zones, and regions. Agents purge cached files. | API key |
+| Checkly | Synthetic API and browser checks, their results, alert channels, groups, and dashboards. Agents create API checks and update checks. | Account ID and API key |
 | Clerk | Instances, domains, users, organizations, and invitations. Agents create invitations. | Secret key |
+| CloudConvert | File conversion. Agents read jobs, tasks, and supported formats, run conversion jobs, and cancel tasks. | API key |
 | [Cloudflare](connectors/cloudflare.md) | DNS, CDN, and edge compute. Agents work with the account your Cloudflare sign-in can reach. | Sign in with Cloudflare · API key |
 | [Context7](connectors/context7.md) | Up-to-date public library documentation and code examples. Read-only and keyless; anonymous rate limits apply, and private repositories are out of reach. | No credential |
+| ConvertAPI | Document conversion. Agents read converters, convert files, turn web pages into PDFs, and extract PDF text. | API token |
 | Convex | Tables, schemas, functions, and environment variables of a Convex deployment. Agents run queries, mutations, and actions. | Deploy key |
+| Cronitor | Cron job, heartbeat, and uptime monitors, and their issues. Agents create, update, pause, and delete monitors. | API key |
+| cron-job.org | Scheduled HTTP cron jobs and their history. Agents create, update, and delete jobs. | API key |
+| Crowdin | Localization projects, language progress, files, strings, and translations. Agents add strings, translations, and comments. | Personal access token |
 | Datadog | Dashboards, monitors, metrics, events, logs, and hosts. Agents create and mute monitors. | API and application keys |
 | [Daytona](connectors/daytona.md) | Manage your own Daytona account: sandboxes, files, commands, Git, snapshots, and volumes, across 274 actions. Separate from the Daytona sandbox provider that runs agents. Gate deletions and commands. | API key |
+| Descope | Users, tenants, roles, and permissions. Agents create users and tenants. | Project ID and management key |
+| E2B | Cloud sandboxes and templates. Agents launch sandboxes, set their timeout, and terminate them. | API key |
+| Flagsmith | Organisations, projects, environments, feature flags, and segments. Agents create flags and update flag states. | Organisation admin API key |
 | Grafana | Dashboards, folders, data sources, annotations, and alerts in Grafana Cloud. Agents save dashboards and create folders and annotations. | Service account token |
+| GrowthBook | Feature flags, experiments, and metrics. Agents read them through GrowthBook's API; changes go through a separate action marked destructive. | Sign in with GrowthBook · API key |
+| Healthchecks.io | Checks for cron jobs and background tasks, with pings, status flips, badges, and notification channels. Agents create, pause, and resume checks. | API key |
 | Honeycomb | Traces, datasets, SLOs, triggers, and boards. Agents run queries. | Sign in with Honeycomb |
+| Inngest | Events, function runs, and bulk cancellations. Agents cancel runs and create and delete cancellations. | Signing key |
+| Instatus | Status pages, components, incidents, and maintenances. Agents create incidents, post incident updates, and change component status. | API key |
+| Jam | Bug reports with recordings, console logs, network requests, and user events. Agents search and read them, and manage comments and folders. | Sign in with Jam · Personal access token |
 | Kernel | Cloud browsers, profiles, apps, and Playwright sessions. | Sign in with Kernel · API key |
 | LaunchDarkly | Feature flags, projects, environments, targeting rules, and observability. | Sign in with LaunchDarkly |
+| Liveblocks | Collaboration rooms, active users, and comment threads. Agents create and update rooms. | Secret key |
 | Mapbox | Place search and geocoding, routes, isochrones, travel matrices, elevation, spatial geometry, and map rendering. | Sign in with Mapbox · Access token |
+| Meilisearch | Indexes, documents, and tasks in Meilisearch Cloud. Agents search, create indexes, and add documents. | API key |
+| Mermaid Chart | Mermaid diagrams and projects. Agents create, validate, render, update, and repair diagrams. | Sign in with Mermaid Chart |
 | Mintlify | Documentation sites: pages, navigation, configuration, analytics, and members. Agents edit pages and publish. | Sign in with Mintlify |
 | [Netlify](connectors/netlify.md) | Teams, projects, deploys, logs, and extensions. Agents can trigger builds and manage site settings. | Sign in with Netlify · Personal access token |
 | New Relic | Run NRQL queries, search entities, and manage alert policies and tags. | User API key |
 | ngrok | Reserved domains, endpoints, tunnels, and tunnel sessions. Agents manage IP policies. | API key |
+| Nhost | The Hasura GraphQL schema and tracked Postgres tables. Agents run GraphQL queries and mutations and reload metadata. | Hasura admin secret |
+| npm Registry | Public npm packages. Agents search packages and read versions, dist-tags, and download counts. | No credential |
+| Oh Dear | Website monitors: uptime, downtime, SSL certificates, broken links, and status pages. Agents request check runs and snooze checks. | API token |
+| Olostep | Web scraping. Agents scrape pages, map a site's URLs, and start and read crawls. | API key |
 | [PagerDuty](connectors/pagerduty.md) | On-call scheduling and incident response. Agents work with the incidents, services, and schedules your token can reach. Choose the US or EU service region when you connect. | API key |
 | [Postman](connectors/postman.md) | API development and testing workspace. Agents work with the collections and APIs your Postman account can reach. Choose a toolset: Minimal, Code, or Full. Minimal is not read-only; set action permissions separately. | Sign in with Postman · API key |
 | Prisma | Prisma Postgres databases, backups, connection strings, and Prisma Console workspaces. | Sign in with Prisma |
+| Pusher | Pusher Channels. Agents check channels and their users, and trigger events. | Channels app URL |
 | [Railway](connectors/railway.md) | Infrastructure work in consented workspaces, including service, deployment, and bounded log actions when API access is accepted. Live qualification is pending; container commands require separate SSH setup. | Sign in with Railway |
 | Render | Workspaces, web services, static sites, Postgres databases, logs, metrics, deploys, and workflows. | API key |
 | Retool | Apps, workflows, resources, and organization details. | Sign in with Retool |
+| Rollbar | Error items, occurrences, deploys, and environments. Agents update items. | Project access token |
 | Rootly | Incidents, alerts, on-call schedules, services, and retrospectives. | Sign in with Rootly |
+| ScreenshotOne | Website screenshots and PDFs, page metadata, and Markdown. Agents also check usage. | Access key |
 | [Sentry](connectors/sentry.md) | Error and performance monitoring. Agents investigate errors, releases, and production issues. | Sign in with Sentry · User auth token |
+| Shodan | Internet host intelligence. Agents look up hosts, resolve DNS and reverse DNS, list crawled ports and protocols, and check API credits. | API key |
 | Shortcut | Stories, epics, iterations, objectives, and docs. Agents search, create, and update them. | Sign in with Shortcut · API token |
 | Statsig | Feature gates, experiments, dynamic configs, and segments. Agents create and update feature gates. | Console API key |
+| Stytch | B2B organizations and members. Agents search them and create organizations and members. | Project ID and secret |
 | [Supabase](connectors/supabase.md) | Deploy Edge Functions and configure Auth and the Data API for a Supabase project. Also listed under Data and analytics. | Sign in with Supabase · Personal access token · Deploy and configure with an access token |
 | [Superagent](connectors/superagent.md) | Security platform. Agents review security findings, start red-team reports, and score content and packages. Some actions use credits or delete permanently, so gate them. | API key |
+| Svix | Webhook applications, endpoints, event types, and messages. Agents create applications and messages. | API token |
 | Trigger.dev | Trigger background tasks, inspect runs, replay or cancel them, and view schedules and queues. | Secret API key |
 | [Unikraft](connectors/unikraft.md) | Manage your Unikraft Cloud organization: instances, services, autoscaling, volumes, images, certificates, and sandbox commands and files, across 105 actions in five metros. Gate deletions and sandbox commands. | API key |
 | Upstash | Redis databases, Vector indexes, Search databases, QStash, Workflows, Boxes, and Blob storage. | Sign in with Upstash |
+| UptimeRobot | Uptime monitors, alert contacts, and status pages. Agents create, edit, and delete monitors. | Main API key |
+| urlscan.io | Web page scans. Agents search past scans, read results, and submit URLs for scanning. | API key |
 | [Vercel](connectors/vercel.md) | Website hosting and deploys. Agents deploy projects and manage build settings, environment variables, and domains in one Vercel team. Deploys are previews unless production is requested; gate deploys and deletions. | Access token |
 | WorkOS | Organizations, AuthKit users, SSO connections, and directories. Agents create and update organizations and send invitations. | API key |
+| Zeplin | Design projects, screens, components, and styleguides. Agents post screen notes. | Personal access token |
 
 ### Data and analytics
 
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
+| Abstract API | Email reputation. Agents check an address's deliverability, sender, domain, and risk. | API key |
 | [Airtable](connectors/airtable.md) | Spreadsheet-database hybrid for structured team data. Agents work with the bases your Airtable sign-in or personal access token can reach. | Sign in with Airtable · Personal access token |
+| Alpha Vantage | Stock quotes, daily price series, company overviews, FX rates, market status, and news sentiment. | API key |
 | Amplitude | Product analytics: events, charts, funnels, cohorts, dashboards, and experiments. | Sign in with Amplitude |
 | Apify | Run Apify Store scrapers and automation Actors, read their datasets and key-value stores, and search and fetch web pages. | API token |
 | [Apollo](connectors/apollo.md) | B2B contact and company data. Agents search and enrich contacts and companies, manage accounts and lists, and inspect sequences. | API key · Sign in with Apollo |
 | [Attio](connectors/attio.md) | CRM. Agents search and manage records, companies, people, deals, lists, and notes. | Sign in with Attio |
+| Baserow | Database tables. Agents read fields and rows and create, update, and delete rows. | Database token |
 | [Bitly](connectors/bitly.md) | Link shortening and click analytics. Agents read links, QR codes, and click data. The grant covers Bitly's full tool list, including permanent link deletion and Sites publishing, so keep writes and deletes Off. | Sign in with Bitly · API key |
+| Brandfetch | Brand logos, colors, fonts, and company details. Agents search brands and look them up by domain or ticker. | API key |
 | ChartMogul | SaaS revenue metrics such as MRR, ARR, churn, and LTV, plus customers, plans, and data sources. Agents create and tag customers. | API key |
 | Clay | Search and enrich people and companies, query workspace tables, and run Clay workflows. Enrichment and workflows use Clay credits. | Sign in with Clay |
 | [ClickHouse](connectors/clickhouse.md) | Columnar database built for analytical queries over very large datasets. Agents query the ClickHouse Cloud service you name. | Sign in with ClickHouse |
+| ClinicalTrials.gov | The clinical studies registry. Agents search studies and read protocols, posted results, and registry statistics. | No credential |
+| CoinGecko | Crypto prices, market data, trending coins, and global market stats. | No credential · Demo API key |
+| CoinMarketCap | Crypto listings, quotes, metadata, global market metrics, and price conversion. | API key |
 | Copper | CRM for Google Workspace teams. Agents search companies, people, opportunities, and tasks, and create companies and tasks. | Email and API key |
+| Crossref | Scholarly works, journals, and funders. | No credential |
+| CurrencyFreaks | Live fiat and crypto exchange rates, currency conversion, and supported currencies. | API key |
 | DataForSEO | Live Google search rankings, Google Ads search volumes, domain technology stacks, and account balance. | API login and password |
+| Deepnote | Notebooks, blocks, projects, files, schedules, and data apps. Agents read, edit, and run notebooks. | Sign in with Deepnote · API key |
+| Diffbot | Knowledge Graph search, organization and person enrichment, and structured extraction from web pages. | API token |
+| Dub | Short links, domains, analytics, tags, folders, customers, and partner programs. Agents create links and manage partners and commissions. | API key |
 | [Enterpret](connectors/enterpret.md) | Customer feedback analysis. Agents ask about feedback themes and pull verbatim quotes with citations, through Enterpret's read-only server. Graph queries start on **Ask first**. | API key (auth token) · Sign in with Enterpret |
+| Figshare | Public research articles, collections, and categories. | No credential |
+| Finnhub | Stock quotes, company profiles, symbol search, market status, news, and analyst recommendations. | API key |
 | Folk | CRM groups, people, companies, and notes. Agents create people and notes. | API key |
 | [Gauge](connectors/gauge.md) | AI-answer visibility and content workflows. Agents read brand mentions, SEO, and traffic data for one Gauge organization. Content tools can publish live to your CMS; set publish actions to **Ask first**. | Sign in with Gauge · API key |
+| Geoapify | Geocoding, reverse geocoding, autocomplete, nearby place search, and IP geolocation. | API key |
+| GNews | News article search and top headlines. | API key |
 | [GSC Wizard](connectors/gsc-wizard.md) | Search performance from Google Search Console, Bing Webmaster, and analytics for the properties you connected in GSC Wizard. Some tools submit URLs for indexing; review those separately. | Sign in with GSC Wizard · MCP key |
 | [HubSpot](connectors/hubspot.md) | CRM. Agents search and list contacts, list companies and deals, and create contacts, companies, deals, and notes. | Service Key or private app token |
+| IPGeolocation | IP geolocation, time zones, sunrise and sunset data, and User-Agent parsing. | API key |
+| IPinfo | IP geolocation, hostnames, and ASN details, for one address or a batch. | API token |
+| ipstack | IP geolocation, for one address or in bulk. | API access key |
+| Jina AI | Read web pages and PDFs as Markdown, search the web, arXiv, and SSRN, and rerank and deduplicate text. | API key |
 | Local Falcon | Local SEO grid scans, saved locations, campaigns, Falcon Guard monitoring, competitor and trend reports, and Google Business Profiles. | Sign in with Local Falcon · API key |
 | Lusha | Search and enrich B2B contacts and companies, check buying signals, and manage prospecting tables. | Sign in with Lusha · API key |
+| Microlink | Link previews and page metadata, screenshots, PDFs, HTTP headers, and technology insights for public URLs. | No credential · Pro API key |
 | [Mixpanel](connectors/mixpanel.md) | Product analytics for user and event behaviour. Agents work with the events and reports your Mixpanel account can reach. | Sign in with Mixpanel |
 | [Neon](connectors/neon.md) | Serverless Postgres with branching. Agents manage projects and branches, run SQL, and inspect schemas, optionally pinned to one project. Use a development project. | Sign in with Neon · API key |
+| NocoDB | Workspaces, bases, and tables. Agents read records and create, update, and delete them. | API token |
+| Numverify | Phone number validation with carrier and line type, plus supported countries. | API access key |
 | [Okara](connectors/okara.md) | SEO and AI visibility audits, Reddit threads, and drafted posts and campaigns across your Okara projects. Sign-in leaves out publishing and ad spend, and write and destructive actions start on **Ask first**. | Sign in with Okara |
+| OpenAlex | Scholarly works, authors, institutions, and topics. | No credential |
+| OpenCage | Forward and reverse geocoding, plus rate-limit status. | API key |
+| Open Library | Books, authors, works, and subjects, plus ISBN lookup. | No credential |
+| Open-Meteo | Weather forecasts, place geocoding, air quality, and historical weather. | No credential |
+| Open PageRank | Domain rank scores, for one domain or many. | API key |
+| People Data Labs | Person, company, and job title enrichment, plus autocomplete and cleaning for companies, locations, and schools. | API key |
 | Pinecone | Vector indexes. Agents query and fetch vectors, check index stats, and upsert or update vectors. | API key |
 | Plausible | Website traffic: aggregates, realtime visitors, timeseries, and breakdowns. Read-only. | Stats API key |
+| Polygon.io | Market status and holidays, price bars, tickers, company details, and news. | API key |
+| Positionstack | Forward and reverse geocoding. | API key |
 | [PostHog](connectors/posthog.md) | Product analytics with session replay, feature flags, and experiments. Agents analyse product usage, errors, flags, and experiments. | Sign in with PostHog · API key |
+| Prospeo | Person and company enrichment and search, plus account credits. | API key |
+| PubMed | Biomedical literature. Agents search articles, read summaries and abstracts, and find related papers. | No credential · NCBI API key |
+| Refiner | In-product surveys, responses, contacts, segments, and team stats. Agents identify users and track events. | API key |
+| RocketReach | Search people and companies, look up their contact details, and check the account. | API key |
+| ScrapingAnt | Scrape public pages as Markdown or HTML, extract structured fields, and check credit usage. | API key |
+| ScrapingBee | Scrape pages as Markdown, text, or HTML, extract fields with CSS or XPath rules, run Google searches, and check credit usage. | API key |
 | SEC EDGAR | US public company filings. Agents look up companies, read filings and XBRL financial facts, and search filings. | No credential |
+| Semantic Scholar | Papers, authors, citations, references, and paper recommendations. | No credential · API key |
+| Serper | Google web, news, image, places, Scholar, and shopping results, plus remaining credits. | API key |
 | [SpreadJam](connectors/spreadjam.md) | AI search visibility: analytics, tracked prompts and answers, and opportunities. Some actions publish content or spend credits; write and destructive actions start on **Ask first**. | Sign in with SpreadJam · API key |
 | [Supabase](connectors/supabase.md) | Hosted Postgres with authentication, storage, and edge functions. Agents create projects, run database work, deploy Edge Functions, and configure Auth and the Data API, organization-wide or pinned to one project. Use a development project. Also listed under Developer tools. | Sign in with Supabase · Personal access token · Deploy and configure with an access token |
 | SurveyMonkey | Surveys, questions, collectors, and responses. Agents create surveys and collectors. | Access token |
+| Survicate | Surveys, questions, responses, and respondent attributes. | Data Export API key |
 | Turso | Organizations, groups, libSQL databases, usage, and locations. Agents create and delete databases. | Platform API token |
+| Twelve Data | Stock, ETF, forex, and crypto quotes and prices, time series, symbol search, market state, and API usage. | API key |
 | Twenty | CRM companies, people, opportunities, views, dashboards, and workflows. | API key |
+| Visualping | Web page change monitoring. Agents read jobs and reports, and create, update, and run jobs. | API key |
+| WeatherAPI | Current weather, forecasts with alerts, astronomy, time zones, and location search. | API key |
+| WhoisXML API | WHOIS records, DNS records, domain availability, and credit balance. | API key |
 | [Windsor.ai](connectors/windsor-ai.md) | Marketing, analytics, CRM, and warehouse data across the sources you linked in Windsor.ai. Sign-in always includes the provider's delete scope, and some tools change campaigns or budgets. | Sign in with Windsor.ai · API key |
+| World Bank | Country development indicators and country data. | No credential |
+| Zenodo | Open research records, communities, and licenses. Agents search and read them. | No credential · Personal access token |
+| ZeroBounce | Validate and score email addresses, guess a domain's email format, check inbox activity, and see credits and API usage. | API key |
 
 Google Sheets is the other common home for tabular data; it sits under [Google Workspace](#google-workspace) with the rest of the suite.
 
@@ -285,16 +384,40 @@ Google Sheets is the other common home for tabular data; it sits under [Google W
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
 | [Box](connectors/box.md) | Enterprise file storage and sharing. Agents work with the files and folders your Box integration can reach. | Your own OAuth app |
+| Buffer | Social media scheduling. Agents read channels, posts, ideas, templates, tags, and post metrics, and create and edit posts. | API key |
 | [Canva](connectors/canva.md) | Designs, folders, and assets. Agents search, create, export, and comment on designs. | Sign in with Canva |
 | [Cloudinary](connectors/cloudinary.md) | Image and video hosting with on-the-fly transformation. Agents work with the assets your Cloudinary roles allow. | Sign in with Cloudinary |
+| DEV.to | Articles, tags, user profiles, comments, and podcast episodes. Agents read them. | No credential · API key |
 | [Ditto](connectors/ditto.md) | Product copy and style guides. Agents search approved text, check wording against your style guide, and create, edit, and translate text. Deletes are permanent, so set them to **Ask first**. | Sign in with Ditto · API key |
 | [Figma](connectors/figma.md) | Design files. Agents inspect files, nodes, versions, rendered images, and comments, and post comments. | Personal access token |
 | Framer | Workspaces and projects. Agents list, open, and create projects. | Sign in with Framer |
+| GIPHY | Search and browse GIFs, stickers, categories, and trending searches. | API key |
+| Hacker News | Search stories and comments, and read the front page, items, and user profiles. | No credential |
+| Hashnode | Publications, posts, drafts, series, and comments. Agents create, update, and publish posts and drafts. | Sign in with Hashnode |
+| HTML/CSS to Image | Render HTML and CSS into images, manage templates, check usage, and delete images. | User ID and API key |
+| Hygraph | Headless CMS. Agents read the schema, query content and assets, and run mutations. | Permanent auth token |
+| ImgBB | Image hosting. Agents upload images from a URL or as base64 data. | API key |
 | [Kitful](connectors/kitful.md) | SEO articles for your sites. Agents read sites, articles, and Google Search Console data and save drafts. Writing an article spends credits and publishing puts it live; both start on **Ask first**. | Sign in with Kitful |
+| Mediastack | News article search and news sources. | API access key |
 | Mux | Video assets, live streams, direct uploads, and playback analytics. Agents create assets and live streams. | Access token |
+| NewsData.io | Search latest, crypto, and market news, and list sources. | API key |
+| Orshot | Brand colors, brand images, and Studio templates. Agents render templates and add brand colors. | API key |
+| Pixabay | Search and fetch royalty-free photos and videos. | API key |
+| Prismic | Headless CMS repositories, custom types, slices, documents, and releases. Agents create and update documents and publish releases. | Sign in with Prismic |
+| Rebrandly | Branded short links, domains, and workspaces. Agents create and update links. | API key |
 | Sanity | Query, create, edit, and publish documents, and work with schemas, datasets, and releases. | Sign in with Sanity · API token |
+| Short.io | Branded short links and domains. Agents create, update, and archive links. | Secret API key |
 | Slite | Knowledge-base docs, channels, collections, and comment threads. Agents search, read, create, and edit docs. | Sign in with Slite · API key |
+| Storyblok | Spaces, stories, components, and assets. Agents create and update stories. | Personal access token |
+| Templated | Templates, layers, folders, and renders. Agents create image or PDF renders and delete templates. | API key |
+| TinyURL | Short links. Agents create, update, redirect, and archive links. | API token |
+| TMDB | Movies, TV shows, and people, plus trending titles. | Read access token |
+| Typefully | Social media drafts, queues, tags, comments, and engagements. Agents create and edit drafts and set the queue schedule. | API key |
+| Unsplash | Stock photos, collections, topics, and photographer portfolios. | Access key |
+| Urlbox | Screenshots, PDFs, Markdown, and HTML of public web pages. | Secret API key |
+| Vimeo | Videos, folders, showcases, transcripts, captions, and analytics. Agents read them; changes go through a separate action marked destructive. | Access token |
 | [Webflow](connectors/webflow.md) | Visual website builder with a CMS behind it. Agents work with the sites and collections your Webflow roles allow. | Sign in with Webflow |
+| Wikipedia | Search English Wikipedia, read page summaries and extracts, and browse On This Day. | No credential |
 | Wistia | Video projects, media, and account stats. Agents create projects and update media details. | API token |
 | [Wix](connectors/wix.md) | Website builder and hosting. Agents work with the sites your Wix account can reach. | Sign in with Wix |
 
@@ -302,7 +425,15 @@ Google Sheets is the other common home for tabular data; it sits under [Google W
 
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
+| AfterShip | Shipment tracking. Agents read trackings and carriers, and create, update, and delete trackings. | API key |
+| ExchangeRate-API | Exchange rates, currency conversion, supported currencies, and quota. | API key |
+| Fixer | Latest and historical exchange rates, currency conversion, and supported currencies. | API access key |
+| Frankfurter | Current and historical exchange reference rates and currency conversion. | No credential |
 | Gumroad | Products, offer codes, subscribers, and sales. Agents enable and disable products. | Access token |
+| Marketstack | End-of-day stock prices, tickers, and exchanges. | API access key |
+| Printify | Print-on-demand shops, products, orders, print providers, and blueprints. Agents create and publish products. | Personal access token |
+| Salesflare | CRM accounts, contacts, opportunities, tasks, and pipelines. Agents create accounts and tasks. | API key |
+| Shippo | Addresses, shipments, labels, carrier accounts, and tracking. Agents create addresses and shipments. | API token |
 | [Shopify](connectors/shopify.md) | E-commerce platform for online stores. Agents search a store's products and policies and manage shopping carts. You give a store domain; there is no sign-in, and no access to the store's admin. | No credential |
 | [Stripe](connectors/stripe.md) | Payments, invoicing, and billing. Agents read customers, invoices, and payouts in the account you connect. | Sign in with Stripe · API key |
 | Ticket Tailor | Events, ticket types, orders, issued tickets, and check-ins. | Sign in with Ticket Tailor |
@@ -321,6 +452,7 @@ Services whose subject matter is machine learning, plus the web search and page-
 | Replicate | Find AI models, inspect hardware and collections, and run, monitor, or cancel predictions. | API token |
 | [Tavily](connectors/tavily.md) | Web search and page extraction using your Tavily account's credits. Read-only. Sign-in needs a public HTTPS Paperclip address. | Sign in with Tavily |
 | [Telem.AI](connectors/telem.md) | Web search and page reading across many search providers with one API key. Optional routing, tier, and provider lists. Usage bills to your Telem account. | API key |
+| Weaviate Cloud | Vector database. Agents read cluster metadata, collections, and objects, and create collections and objects. | API key |
 | [You.com](connectors/youcom.md) | Hosted web intelligence. The free profile has a reduced read-only tool set; provider limits apply. Setup is unverified. | Sign in with You.com · API key · No credential (free profile) |
 
 <span id="memory-experimental"></span>

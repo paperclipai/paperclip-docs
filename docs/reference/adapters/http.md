@@ -113,6 +113,8 @@ If your runtime genuinely lives on a private origin — an internal service, a w
 
 Anything that doesn't parse as a clean origin is ignored rather than loosely matched, so a typo silently drops out of the allowlist instead of opening more than you meant. An origin only reaches private networking when it matches an allowlist entry exactly — a different port or scheme is a different origin. See the [environment variables reference](../deploy/environment-variables.md) for the full entry.
 
+On a Cloud-managed instance, the [OpenClaw Gateway](openclaw-gateway.md#which-addresses-the-gateway-url-can-reach) and [Hermes Gateway](hermes-gateway.md#which-addresses-apibaseurl-can-reach) adapters connect through this same check and read the same allowlist.
+
 ---
 
 ## Environment Test

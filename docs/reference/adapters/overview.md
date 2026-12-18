@@ -111,6 +111,12 @@ See:
 | `testEnvironment()` | The adapter's readiness check. The UI uses it before you save or run the adapter. |
 | UI parser | Converts stdout into structured transcript entries for the run viewer. |
 
+### The environment a remote command gets
+
+When an agent runs in an SSH or sandbox environment, the commands Paperclip runs there get the run's own environment, not a copy of the Paperclip server's. If an adapter hands an SSH command, a sandbox command, or the agent launch a copy of the server's environment anyway, Paperclip removes every variable whose value matches the server's before the command runs. The server logs `Removed inherited settings from a remote command` with the adapter and the kind of command, once per adapter and kind.
+
+Behind a proxy or a private npm registry? On a sandbox target, the steps that install and find a local CLI adapter's command (Claude Code, Codex, Cursor, Gemini, Grok, Kimi, OpenCode, and Pi) also get the server's `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`, and its `NPM_CONFIG_REGISTRY` when that URL has no username or password. Each name counts in uppercase or lowercase. The run's own value wins when it sets one. None of these are added when the instance runs agent commands only in the managed sandbox.
+
 > **Tip:** If you are unsure which page to read first, start with the adapter that matches the runtime you already use, then open the external or custom adapter docs only if you need to package or extend it.
 
 ---

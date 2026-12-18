@@ -225,6 +225,8 @@ PATCH /api/companies/{companyId}
 
 Board callers can update the full company record here. CEO agents can also call this route, but only with branding fields. Board users can also set `defaultDecisionOwnerUserId` and `budgetOwnerUserId` here; each must be an active member of the company, and `null` clears it (see [Decision owners](attention.md#decision-owners)). If you only want to change branding, the dedicated `/branding` route below is the clearer option.
 
+Setting `status` to `archived`, or changing the status of a company that is already archived, counts as archiving or restoring it. That needs the owner or admin role, the same as the [archive route](#archive-or-delete). If the company gets archived while your status change is in flight, the route returns `409` with code `company_archived`.
+
 ### AI billing policy
 
 Board callers can set `aiBillingPolicy` on this route:
@@ -640,6 +642,8 @@ Both `POST` routes take an optional body:
 
 `emergency-resume` sets the company back to `active` and clears the pause and stop fields. The activity log records `company.emergency_resumed`. It returns `422` when the company is archived (`Archived companies cannot be resumed via Emergency Resume; use the normal company unarchive flow.`) or isn't paused by an emergency stop (`Company is not paused by Emergency STOP; use the normal status or budget incident resolution flow instead.`).
 
+On an archived company, `emergency-stop` sets the status to `paused`, so the company is no longer archived. So on an archived company, `emergency-stop` needs the owner or admin role, the same as the [archive route](#archive-or-delete). If the company gets archived while your stop is in flight, the stop returns `409` with code `company_archived`.
+
 All three return the company's stop status. The `POST` routes read it after the change:
 
 | Field | Meaning |
@@ -667,6 +671,19 @@ DELETE /api/companies/{companyId}
 ```
 
 Archiving changes the company status to `archived` and removes it from default listings. It also runs a cascade that pauses every active agent in the company (pause reason `company_archived`) and cancels their queued or in-flight wake-up requests, so an archived company stops doing background work. Deleting removes the company and its related data. Deletion is destructive and should be treated as irreversible.
+
+Who can call these routes depends on your role in the company:
+
+| Route | Who may call it |
+|---|---|
+| `POST /api/companies/{companyId}/archive` | Owners and admins |
+| `DELETE /api/companies/{companyId}` | Owners |
+
+The local board of a `local_trusted` instance can call both. So can instance admins who are members of the company, except through an MCP connection or a board API key restricted to one company or a locked profile; those use the company role only. A board API key whose scopes limit its channels or actions can't call either route. A board API key carries the role its user has in the company now, so a key made by an owner who was later made a member can no longer delete. Agents can't call either route, even one acting for an owner.
+
+A company member without the role gets `403`, with an error that names the role they need: `Only an organization owner can delete this organization.` or `Only an organization owner or admin can archive or restore this organization.` (viewers get `Viewer access is read-only`).
+
+When the operator has turned deletion off by setting [`PAPERCLIP_ENABLE_COMPANY_DELETION`](../deploy/environment-variables.md#server-configuration) to anything other than `true`, `DELETE` returns `403` with `Organization deletion is turned off on this server.` and code `company_deletion_disabled`, even for owners and the local board. Archiving still works.
 
 ---
 

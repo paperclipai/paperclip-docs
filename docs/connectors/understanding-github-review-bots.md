@@ -387,7 +387,9 @@ In addition to summary comments, inline findings, and `Paperclip Review` checks,
 - **`publish_artifact`:** Publishes a Markdown (`generic`) or self-contained static HTML (`embedded_html`) report pinned to the exact PR head commit (`reviewedCommit`). Publishing with the same artifact `name` replaces the bot's previous artifact of that name.
 - **`read_artifacts`:** Lists artifacts on the PR (optionally filtered by commit) or reads a single artifact and its version history, with all provider content marked untrusted.
 
-Artifact publication is **opt-in per bot**—Paperclip never forces an artifact on every review. To use it, simply ask the agent in its review instructions or via an `@bot` mention on a PR. For HTML reports with embedded screenshots, the agent can attach the generated HTML file to its Paperclip task and pass `attachmentId` to `publish_artifact` so bytes are uploaded verbatim without LLM transcription errors, using CSS-only interactivity because GitHub's `embedded_html` preview does not execute `<script>` tags.
+An artifact is published only when the agent calls `publish_artifact`; to get one, ask for it in the bot's review instructions or in an `@bot` mention on a PR. The agent passes the report either inline as `body` or as `attachmentId`, the ID of a file attached to its Paperclip task. Use `attachmentId` for HTML reports with embedded screenshots: Paperclip reads the attached file itself, so the model never re-types the base64. The tool asks for static HTML and CSS, because GitHub's `embedded_html` preview does not execute `<script>` tags.
+
+`reviewedCommit` must be the PR's current head; if the PR has moved on, the call fails. See [Publish pull request artifacts](github-review-bot-setup.md#10-publish-pull-request-artifacts) for every field, the size limits and the errors.
 
 ![GitHub Pull Request Artifacts tab showing a commit-pinned HTML visual diff report published by a Paperclip review bot](../user-guides/screenshots/light/github-review/pr-artifacts-tab-github.png)
 
