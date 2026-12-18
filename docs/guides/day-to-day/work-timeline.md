@@ -22,11 +22,11 @@ Think of the page as a Gantt chart drawn after the fact. A planning Gantt shows 
 
 Each horizontal lane belongs to one actor — an agent or an automation, labeled with its avatar. (A human isn't given a lane of their own; they appear as the avatar that kicked a piece of work off.) Each bar in a lane is a work period: a stretch of time that actor was executing. The time axis is shared by every lane, and that shared axis is what makes the two signals readable.
 
-![The Work Timeline on the Timeline tab under Audit: one lane per actor, bars for work periods, overlapping work visible across lanes.](../../user-guides/screenshots/light/work-timeline/work-timeline-overview.png)
+![The Work Timeline on the Timeline tab under Audit: one lane per Larkspoon agent, from Rosa to Hal, with bars for work periods, overlapping work visible across lanes, and the Now line on the right.](../../user-guides/screenshots/light/work-timeline/work-timeline-overview.png)
 
 A handoff reads across lanes: one actor's bar ends, and at about the same point on the axis a bar begins in another lane. Work stopped in one lane and picked up in another. Where Paperclip can see the delegation, hovering a bar draws a connector line to the bar it handed off to, so a handoff isn't left to visual inference alone.
 
-![A handoff on the Audit Timeline tab: the upper actor's bar ends where the lower actor's bar begins.](../../user-guides/screenshots/light/work-timeline/work-timeline-handoff.png)
+![Handoffs on the Audit Timeline tab, zoomed in: arrowed connectors run from one of Otto's runs to later bars in Kai's, Ada's and Rosa's lanes, and hovering Rosa's bar for LAR-35 shows a tooltip saying it was kicked off by Otto as a solid handoff (delegation or assignment).](../../user-guides/screenshots/light/work-timeline/work-timeline-handoff.png)
 
 Overlap reads down the page: bars in different lanes covering the same stretch of the axis. A vertical slice through the chart is your company's parallelism at that moment. Gaps in a lane are time the actor was not executing, and a dense column of parallel bars is a busy stretch.
 

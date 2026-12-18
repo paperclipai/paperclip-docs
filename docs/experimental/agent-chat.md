@@ -65,6 +65,8 @@ If the agent has already used up its daily run limit or daily cost limit, your m
 
 In a chat, the agent's job is to understand what you want — not to quietly start building. It asks about anything important that's missing, can research and draft a plan with you, and then, when there's substantial work to do, creates ordinary tasks for it, in a suitable project, with the context, any plan you agreed, and what "done" looks like. The conversation itself never turns into the work.
 
+![A chat with Mira, the Design Lead: she asks one question, gets a one-word answer, and then suggests two tasks in a Suggested Task card with Reject, Revise…, and Create buttons](../user-guides/screenshots/light/chat/conversation-proposal.png)
+
 You can still pick **Plan mode** or **Ask mode** in the composer, just like on a task. Ask mode keeps the agent read-only; Plan mode is for clarifying and shaping a plan.
 
 Paperclip saves your browser's time zone for you, and the chat agent is told it. So when you say "nine in the morning" or "today", the agent reads it in your zone, and it saves schedules such as routine triggers in that zone too.

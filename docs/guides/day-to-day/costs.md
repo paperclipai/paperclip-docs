@@ -136,7 +136,7 @@ If a subscription account records extra usage charges (overage, for example) in 
 
 ## Overview
 
-![Overview view on the Audit Costs tab](../../user-guides/screenshots/light/costs/overview.png)
+![Overview view on the Audit Costs tab, with Larkspoon's $220.00 month spend and the By agent breakdown led by Felix, Wren, Otto and Pip](../../user-guides/screenshots/light/costs/overview.png)
 
 **Overview** is the default view when you open the Costs tab. It gives you a single-screen readout of spend health without forcing you to drill into any one dimension. The headline spend and budget figures live in the metric tiles above the views; Overview breaks them down.
 
@@ -186,7 +186,7 @@ The individual finance events are listed in the [Finance](#finance) view.
 
 ## Providers
 
-![Providers view on the Audit Costs tab](../../user-guides/screenshots/light/costs/providers.png)
+![Providers view on the Audit Costs tab, with spend split across Anthropic, OpenAI, Google, xAI and Cursor](../../user-guides/screenshots/light/costs/providers.png)
 
 The **Providers** view breaks spend down by who the inference was actually performed by — Anthropic, OpenAI, Google, and any other model provider your agents use. This is the view you want when you're asking "how much am I sending Anthropic this month?" or "is my OpenAI usage growing?".
 
@@ -222,7 +222,7 @@ Underneath the quota bars, Paperclip also shows **window spend** — what the pr
 
 ## Billers
 
-![Billers view on the Audit Costs tab](../../user-guides/screenshots/light/costs/billers.png)
+![Billers view on the Audit Costs tab, with a sub-tab for each of the five billers and the Anthropic and OpenAI biller cards, each showing period spend, runs, billing types and upstream providers](../../user-guides/screenshots/light/costs/billers.png)
 
 The **Billers** view answers a different question than **Providers**: not "who ran the inference?" but "who charged me for it?". In most companies these are the same entity, but they can diverge — for example, when you run Claude models through a subscription plan (Anthropic is the biller *and* provider) versus through the API (Anthropic is still the biller, but the pricing model is different), or when a gateway or reseller handles the billing relationship on your behalf.
 
@@ -251,7 +251,7 @@ Every cost event in Paperclip is tagged with both a provider (who did the infere
 
 ## Finance
 
-![Finance view on the Audit Costs tab](../../user-guides/screenshots/light/costs/finance.png)
+![Finance view on the Audit Costs tab: the Finance ledger card with its debits, credits, net and estimated totals, and the By biller cards for OpenAI and Cursor below](../../user-guides/screenshots/light/costs/finance.png)
 
 The **Finance** view is the account-level ledger — everything that isn't a per-request inference cost. Subscription fees, invoice reconciliations, credit top-ups, refunds, and adjustments all land here. If the Providers and Billers views show what your agents did, the Finance view shows what actually hit your accounts.
 
@@ -337,7 +337,7 @@ The **Fast responses** view on the Costs tab lists those acknowledgements in the
 
 ## Budgets Tab
 
-![Audit page on the Budgets tab, showing the Budget control plane card and budget policy cards](../../user-guides/screenshots/light/costs/budgets.png)
+![The Budgets tab's Active incidents, with Felix's hard-stop card (paused, pending approval, Raise budget & resume) and Pip's budget warning (Raise budget, Dismiss warning), followed by Larkspoon's organization budget card](../../user-guides/screenshots/light/costs/budgets.png)
 
 Open **Audit** in the sidebar and click the **Budgets** tab. This is where you configure the spend ceilings that protect your company. It's a peer of the Costs tab rather than part of it, and it doesn't use the date-range selector — budgets always work on their own windows. Think of it as the control plane for hard stops — the place where you decide, in dollars, how much any given scope is allowed to spend before Paperclip pulls the emergency brake.
 
@@ -500,7 +500,7 @@ Once a policy exists, its card here is where you change it.
 
    Click **Audit** in the sidebar, then the **Budgets** tab. The company-wide policy appears under **Organization Budgets**.
 
-   ![Organization budget policy card on Audit → Budgets, showing observed spend, the Budget (USD) field, and the Update budget button](../../user-guides/screenshots/light/costs/company-budget-field.png)
+   ![Larkspoon's organization budget policy card on Audit → Budgets, showing $220.00 observed of a $400.00 monthly budget, the Budget (USD) field, and the Update budget button](../../user-guides/screenshots/light/costs/company-budget-field.png)
 
 2. **Set the monthly budget**
 
@@ -520,7 +520,7 @@ Each agent should have its own budget. This limits exposure from any single agen
 
    Click **Audit** in the sidebar, then the **Budgets** tab, and find the agent under **Agent Budgets**. (From an agent's own page you can get here too: click **Budgets** under **Audit** in the agent's side menu.)
 
-   ![Agent budget policy card on Audit → Budgets, showing the agent's observed spend, monthly cap, and Budget (USD) field](../../user-guides/screenshots/light/costs/agent-budget-field.png)
+   ![Ada's agent budget policy card on Audit → Budgets, showing her observed spend, the $25.00 monthly cap, and the Budget (USD) field with Update budget](../../user-guides/screenshots/light/costs/agent-budget-50pct.png)
 
    If the agent has no card yet, it doesn't have a budget policy. Agents hired through the API with a monthly budget get one automatically, but the setup flow in the app doesn't set one. To give any other agent a cap, use the CLI's `budget agent:update` command (see [Cost & budget commands](../../reference/cli/cost.md)) or the [Set agent budget](../../reference/api/costs.md#set-agent-budget) API. [Set a monthly budget](../../how-to/set-monthly-budget.md) walks through the API call.
 
@@ -549,6 +549,8 @@ If an agent hits its 100% limit and auto-pauses, you have two options:
 1. Open **Audit → Budgets**. The breach shows up as a card under **Active incidents**, and the agent's policy card under **Agent Budgets** is marked **Paused**.
 2. Either enter a higher amount in the incident card's **New budget (USD)** field and click **Raise budget & resume**, or type it into the policy card's **Budget (USD)** field and click **Update budget**.
 
+   ![Felix's hard-stop incident card, pending approval at $40.12 of $40.00 spent, with the New budget (USD) field, the Raise budget & resume button, and Keep paused](../../user-guides/screenshots/light/costs/incident-card.png)
+
 The agent will resume immediately. It won't wait for the month to roll over — as long as its spend is fully counted. If unpriced usage is still blocking, it stays paused until that's sorted out. Runs awaiting accounting don't keep it paused or hold new work, though their reservations and reported costs still count against the budget (see [When spend is uncertain](#when-spend-is-uncertain)).
 
 **Option 2: Wait for the month to reset**
@@ -561,15 +563,15 @@ On the 1st of each UTC month, all monthly budgets reset to zero. A paused agent 
 
 For reference, here's what an agent's policy card on **Audit → Budgets** looks like at each stage:
 
-![Agent budget policy card at about 50% — Healthy badge and a green utilisation bar](../../user-guides/screenshots/light/costs/agent-budget-50pct.png)
+![Ada's agent budget policy card at about 50%, $13.10 of $25.00, with a Healthy badge and a green utilisation bar](../../user-guides/screenshots/light/costs/agent-budget-50pct.png)
 
 *Normal operation — **Healthy**, green bar, no action needed.*
 
-![Agent budget policy card at about 80% — amber Warning badge and an amber utilisation bar](../../user-guides/screenshots/light/costs/agent-budget-80pct-warning.png)
+![Pip's agent budget policy card at about 80%, $20.60 of $25.00, with an amber Warning badge and an amber utilisation bar](../../user-guides/screenshots/light/costs/agent-budget-80pct-warning.png)
 
 *Warning threshold reached — the badge flips to **Warning**. This is your signal to intervene before the hard stop.*
 
-![Agent budget policy card at 100% — Paused badge, a full red bar, and a note that heartbeats are paused until the budget is raised or the incident is dismissed](../../user-guides/screenshots/light/costs/agent-budget-100pct-paused.png)
+![Felix's agent budget policy card past 100%, $40.12 of $40.00, with a Paused badge, a full red bar, and a note that heartbeats are paused until the budget block is resolved](../../user-guides/screenshots/light/costs/agent-budget-100pct-paused.png)
 
 *Budget exhausted — the card shows **Paused** and the agent is auto-paused. Increase the budget or wait for the month to reset.*
 
@@ -581,9 +583,11 @@ For reference, here's what an agent's policy card on **Audit → Budgets** looks
 
 The **Month Spend** card on the dashboard shows what the company has spent this month and how that compares with the company budget (for example, `62% of $100.00 budget`). If any budget has been breached, a red banner above the cards counts the active incidents and paused agents.
 
+![The red budget banner on the dashboard: 2 active budget incidents, with 1 agent paused, 0 projects paused and 1 pending budget approval, and the Open budgets link](../../user-guides/screenshots/light/dashboard/budget-banner.png)
+
 Check the card whenever you open Paperclip. Click it to jump to the Costs tab under Audit, where the **Overview** breaks spend down by agent and by project:
 
-![Overview on the Audit Costs tab, showing the date-range presets, the headline metric tiles, the inference and finance ledger cards, and the By agent breakdown](../../user-guides/screenshots/light/costs/costs-dashboard-overview.png)
+![The headline metric tiles on the Audit Costs tab's Overview: API spend of $220.00, Subscriptions, Budget with 2 incidents, Recorded charges, and Finance events](../../user-guides/screenshots/light/costs/costs-dashboard-overview.png)
 
 An agent whose total has jumped unexpectedly since your last check is worth investigating.
 
@@ -591,7 +595,7 @@ An agent whose total has jumped unexpectedly since your last check is worth inve
 
 In the **By agent** card on the Costs tab's Overview, click an agent's row to expand it. You get one line per provider and model the agent used, with its share of the agent's spend, the cost, the token count, and the biller.
 
-![By agent card on the Audit Costs tab with one agent's row expanded into per-model lines showing provider, model, share of spend, cost, and tokens](../../user-guides/screenshots/light/costs/per-run-cost-detail.png)
+![Otto's row in the By agent card on the Audit Costs tab, expanded into one line per model (claude-opus-5-5 and claude-sonnet-5-5) with provider, billing type, cost, share of spend, and tokens](../../user-guides/screenshots/light/costs/per-run-cost-detail.png)
 
 From an agent's own page, the **Audit** section of its overview links straight to that agent's **Runs** (to inspect individual heartbeats) and **Budgets** (to see its cap and utilisation). This is useful when you want to understand why a particular agent is spending more than expected.
 

@@ -26,11 +26,11 @@ Binding decides which doors ask for a badge: a definition bound to a target — 
 
 Start from the definition. Creating a secret means declaring its scope up front. Under **Who provides the value** in the **New secret** dialog you pick **Organization**, meaning one shared value, or **Each user**, meaning one value per human. Scope is a property of the definition, so everyone in the company sees the same definition either way; what differs is who is expected to fill it.
 
-![A user-scoped secret definition in the secrets UI, with the user scope distinct from company scope](../user-guides/screenshots/light/secrets/user-secret-definition.png)
+![The Secrets list, where Figma token is provided by Each user (1 of 4 added) and used by Pip, while the other secrets are provided by the Organization and used by one or more agents](../user-guides/screenshots/light/secrets/user-secret-definition.png)
 
 Under a user scope, each person stores their own value for the definition, in the product under Settings → Secrets → **My secrets**. The active ones you haven't filled in yet appear at the top. Click **Set value** to add yours, or **Replace** to change one you already added. Your value is yours alone: it is used when you are the responsible user for a run, and once saved it can be replaced but never viewed. While a connection uses a user secret as its saved sign-in, Paperclip won't remove or disable that secret or a value of it: the request fails with `409` and code `secret_used_by_connection`, and the message names the connection. Disconnect that account instead.
 
-![The My secrets tab, where the current user supplies their own value for a user-scoped definition](../user-guides/screenshots/light/secrets/per-user-value-entry.png)
+![The Set your value for Figma token dialog, where the current user pastes their own value for a user-scoped secret and saves it](../user-guides/screenshots/light/secrets/per-user-value-entry.png)
 
 Definitions bind to the things that need them — an environment, an agent, a project, and other targets — which is how a run comes to need a secret in the first place: a run inherits the bound definitions of the target it runs under, and those are the secrets it must supply.
 
@@ -40,7 +40,7 @@ The check itself is deterministic and happens before dispatch. If the responsibl
 
 The check also surfaces early. Creating a task whose runs will need a user-scoped value you haven't supplied yet warns you at creation time, with an inline prompt to set the value, rather than waiting for dispatch to hold the run.
 
-![The check surfaced at task creation: a user secret the responsible user hasn't supplied yet, with an inline prompt to set the value](../user-guides/screenshots/light/secrets/dispatch-check.png)
+![The check surfaced at task creation: a new task for Pip warns that the Figma token user secret has no value yet, with a Set value button](../user-guides/screenshots/light/secrets/dispatch-check.png)
 
 The check confirms presence, not correctness. It guarantees the responsible user has supplied a value; a value that is wrong or expired still fails wherever it is actually used. What you are buying is the elimination of one specific failure class: a run that starts, does work, and then dies mid-flight because nobody ever stored the credential it needed.
 

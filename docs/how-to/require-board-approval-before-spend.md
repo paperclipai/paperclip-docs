@@ -134,13 +134,13 @@ curl -X PATCH "$PAPERCLIP_API_URL/api/issues/$ISSUE_ID" \
 
 The approval lands in **Approvals → Pending** with a yellow badge.
 
-![Approvals queue with a pending request_board_approval row](../user-guides/screenshots/light/approvals/approvals-list.png)
+![Approvals → Pending with four requests, newest first: a Hire Agent card and a CEO Strategy card at the top, each with Approve, Reject, and View details; the board approval for spend sits further down the list](../user-guides/screenshots/light/approvals/approvals-list.png)
 
 Open it. The detail view shows the three structured fields up top (title, summary, recommended action), the risks as a bulleted list, a **See full request** expander for any extra payload fields the agent included, and a **Comments** thread for back-and-forth that does not warrant a full revision request.
 
 The decision buttons sit at the bottom — same three buttons every approval gets:
 
-![Approve, Reject, and Request revision buttons](../user-guides/screenshots/light/approvals/approve-reject-revision-buttons.png)
+![A pending approval card, here a hire request, with the Approve, Reject, and Request revision buttons every approval gets](../user-guides/screenshots/light/approvals/approve-reject-revision-buttons.png)
 
 - **Approve** — the agent is woken with `PAPERCLIP_APPROVAL_STATUS=approved` and proceeds with the spend.
 - **Reject** — the agent is woken with `PAPERCLIP_APPROVAL_STATUS=rejected` and abandons the spend per its instructions.

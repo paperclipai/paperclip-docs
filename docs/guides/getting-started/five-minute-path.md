@@ -8,7 +8,7 @@ paperclip_version: v2026.1012.0
 
 The shortest route from a running Paperclip instance to an agent that has just completed work for you. After Paperclip is installed, the path takes about 5 minutes: create a company, hire a CEO agent, approve its first strategy, watch tasks land on the board.
 
-![The Paperclip dashboard showing live agent cards, a budget incident banner, summary cards including Month Spend, and recent activity](../../user-guides/screenshots/light/dashboard/dashboard-overview.png)
+![The dashboard of a running company, Larkspoon, with live agent cards, a budget incident banner, summary cards including Month Spend, and the run and task charts](../../user-guides/screenshots/light/dashboard/dashboard-overview.png)
 
 ---
 

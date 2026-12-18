@@ -14,32 +14,32 @@ export async function installGitHubReviewFixture(page, ids, stage) {
     // connected bot's Access and Settings tabs since v2026.1106.0.
     status: stage === "connect" || stage === "identity" ? "verifying" : "active",
     deploymentMode: "direct", assignedAgentId: ids.agentId,
-    assignedAgentName: "Storybook Bot", sponsorUserId: null,
-    providerAccountId: "1000", providerAccountLabel: "acme",
-    botExternalId: "1001", botUsername: "acme-storybook[bot]", botLabel: "Storybook Bot",
+    assignedAgentName: "Otto", sponsorUserId: null,
+    providerAccountId: "1000", providerAccountLabel: "larkspoon",
+    botExternalId: "1001", botUsername: "larkspoon-review[bot]", botLabel: "larkspoon-review",
     allowDirectMessages: false, allowGroupChats: false, allowUnlinkedPeople: false,
     replyMode: "subscribed", capabilities: {},
     setup: {
       step: "provider_setup", webhookUrl: "https://paperclip.example.com/api/chat-webhooks/demo-public-id/github",
       webhookVerifiedAt: now, webhookSecretConfigured: true,
-      github: { stage, appSlug: stage === "connect" ? null : "acme-storybook", installationUrl: "https://github.com/apps/acme-storybook/installations/new", managementUrl: "https://github.com/settings/installations/1000" },
+      github: { stage, appSlug: stage === "connect" ? null : "larkspoon-review", installationUrl: "https://github.com/apps/larkspoon-review/installations/new", managementUrl: "https://github.com/settings/installations/1000" },
     },
     healthMessage: null, lastActivityAt: now, lastPublicationAt: null,
     activatedAt: null, createdAt: now, updatedAt: now,
   };
-  const events = ["opened", "synchronize", "reopened", "ready_for_review", "mention", "comment"];
+  const events = ["opened", "synchronize", "reopened", "ready_for_review"];
   const configuration = { revision: 1, configuration: {
     version: 1, toolsEnabled: true, responsibleUserId: "local-board", memberAccess: "all_linked", people: [], repositories: {},
     defaults: {
       invocation: "linked_authors", events, reviewDrafts: false, reviewBotAuthors: false,
       includeAuthors: [], excludeAuthors: [], targetBranches: [], excludedBranches: [], requiredLabels: [], excludedLabels: [], ignoredPaths: [],
-      instructions: "Generate and build stories for the changed UI. Open the rendered pages. Require visible, case-sensitive oogabooga from the product UI; do not inject it into test fixtures. Submit the exact head, evidence, and honest coverage. Complete and matching: 5/5. Complete without a match: 3/5. Build or browser failure: incomplete.",
-      prompts: Object.fromEntries(events.map(event => [event, event === "opened" ? "Run the Storybook acceptance review for this new PR using the configured review instructions. Submit an assessment for its current head commit." : "Follow the configured review instructions and use the supplied event context."])),
-      findingCategories: ["correctness", "accessibility"], minimumCommentSeverity: "warning",
+      instructions: "Review every change for correctness first. Look hard at the shared-list sync and dedupe code and at anything under the Family Plans billing paths: two people editing one list must never duplicate or drop items, and a seat change must never double-charge. Run the tests. Score 5/5 only when the change is complete and covered.",
+      prompts: Object.fromEntries(events.map(event => [event, event === "opened" ? "Review this new pull request using the configured review instructions. Submit an assessment for its current head commit." : "Follow the configured review instructions and use the supplied event context."])),
+      findingCategories: ["correctness", "security"], minimumCommentSeverity: "warning",
       publishSummary: true, publishInline: true, allowApprove: false, allowRequestChanges: false, ratingThreshold: 5,
     },
   }};
-  const resources = ["acme/storybook-demo", "acme/design-system"].map((name, index) => ({
+  const resources = ["larkspoon/app", "larkspoon/site"].map((name, index) => ({
     id: `demo-repository-${index}`, companyId: ids.companyId, endpointId,
     type: "repository", providerResourceId: String(2000 + index), label: name,
     detail: "Private repository", providerUrl: `https://github.com/${name}`,
@@ -55,11 +55,6 @@ export async function installGitHubReviewFixture(page, ids, stage) {
       const response = await route.fetch();
       const flags = response.ok() ? await response.json() : {};
       return send(route, { ...flags, enableChatConnectors: true, enableGitHubReviewBots: true, enableIsolatedWorkspaces: true });
-    }
-    if (path === `/api/companies/${ids.companyId}/agents`) {
-      const response = await route.fetch();
-      const agents = await response.json();
-      return send(route, agents.map(agent => agent.id === ids.agentId ? { ...agent, name: "Storybook Bot", permissions: { ...agent.permissions, trustPreset: "low_trust_review" } } : agent));
     }
     if (path === `/api/chat-endpoints/${endpointId}`) return send(route, endpoint);
     if (path === `/api/chat-endpoints/${endpointId}/resources`) return send(route, {resources});

@@ -27,7 +27,7 @@ You'll need:
 
    In the sidebar, click **Agents**. If this is your first agent, you'll see an empty list with a prompt to create one. Click **New Agent**.
 
-   ![The empty agents list with a New Agent button](../../user-guides/screenshots/light/agents/agents-list-empty.png)
+   ![Saltmarsh Studio's empty Agents page, inviting you to create your first agent with a New Agent button](../../user-guides/screenshots/light/agents/agents-list-empty.png)
 
 2. **Name your agent**
 
@@ -35,7 +35,7 @@ You'll need:
 
    Type a name in **Agent name** (e.g. "CEO") and click **Choose adapter**. Paperclip saves the agent right away, paused, so you can close setup and pick it up later with **Finish setup** on the agent's page.
 
-   ![The "Meet your next agent" dialog with the Agent name field](../../user-guides/screenshots/light/agents/new-agent-name-role.png)
+   ![The "Meet your next agent" dialog on step 1, Name, with an agent name typed in and the Choose adapter button](../../user-guides/screenshots/light/agents/new-agent-name-role.png)
 
    There's no role to pick. The first agent in a company is always the **CEO**, and Paperclip sets that for you. The CEO reports directly to the board — to you. Agents you hire later start with a general role and report to the CEO; you can change both afterwards. Pick a new manager with **Reports to:** in the agent's **Profile** panel (see [Changing an agent's manager](../org/org-structure.md#changing-an-agents-manager)), and edit `role` on the agent's **Advanced** page.
 
@@ -43,7 +43,7 @@ You'll need:
 
    An adapter tells Paperclip how to run your agent. The dialog now asks **Choose an adapter**, with one card per adapter. Pick one and click **Configure agent**.
 
-   ![Step 2 of the new agent dialog, "Choose an adapter", with a card for each available adapter](../../user-guides/screenshots/light/agents/adapter-type-dropdown.png)
+   ![Step 2 of the new agent dialog, "Choose an adapter", with a tile for each available adapter and the Configure agent button](../../user-guides/screenshots/light/agents/adapter-type-dropdown.png)
 
    <!-- tabs: Claude Code (Recommended), Codex -->
 
@@ -71,9 +71,9 @@ You'll need:
 
 5. **Configure and test**
 
-   On **Configure**, choose the **Model** that powers this agent. For Claude Code, `claude-opus-4-6` is the most capable and best for strategic roles like the CEO; `claude-sonnet-4-6` is faster and cheaper for routine work. For Codex, the default model is a sensible starting point. Some adapters also offer a **Thinking effort** setting — leave it on **Auto** if you're not sure.
+   On **Configure**, choose the **Model** that powers this agent. For Claude Code, the default, `claude-opus-5-5` (Claude Opus 5.5), is a strong choice for strategic roles like the CEO; `claude-sonnet-5-5` (Claude Sonnet 5.5) is faster and cheaper for routine work. For Codex, the default model is a sensible starting point. Some adapters also offer a **Thinking effort** setting — leave it on **Auto** if you're not sure.
 
-   ![A Claude Code agent's Harness / Runtime page showing the Adapter card with Model and Thinking effort](../../user-guides/screenshots/light/agents/claude-local-config-filled.png)
+   ![A Claude Code agent's Harness / Runtime page with the Harness, Model and Thinking effort fields, Permission mode, Environment override, the Test your agent card, and an Environment variables card below](../../user-guides/screenshots/light/agents/claude-local-config-filled.png)
 
    *The screenshot shows the same Model and Thinking effort settings on an existing agent's **Harness / Runtime** page — that's where you change them after setup.*
 
@@ -85,7 +85,7 @@ You'll need:
 
    From here, click **Edit configuration** to open the agent's settings, or **Assign CEO a Task** (the button uses your agent's name) to give it its first job. You can also open the agent from the **Agents** list. You should see it with a status of **idle** — configured and ready, but it hasn't run a heartbeat yet.
 
-   ![An agent's Overview page in idle status](../../user-guides/screenshots/light/agents/agent-detail-idle.png)
+   ![Saltmarsh Studio's CEO on its Overview page before its first run: no activity or runs yet, $0.00 spent, and suggested tasks to start with](../../user-guides/screenshots/light/agents/agent-detail-idle.png)
 
 7. **Decide on a heartbeat schedule**
 
@@ -109,11 +109,9 @@ You'll need:
 
    Paperclip checks the runtime — for Claude Code, that Claude Code is installed and reachable and that your connection works — and waits for the model to respond.
 
-   ![The Test your agent card showing Connection successful](../../user-guides/screenshots/light/agents/test-environment-success.png)
+   If the test succeeds, the card reads **Connection successful** and you're ready. If it fails, the card says **Couldn't connect** or **Connection needs attention**. Open **Test details** underneath to see the checks it ran:
 
-   If the test succeeds, you're ready. If it fails, the card says **Couldn't connect** or **Connection needs attention**, with details underneath:
-
-   ![The Test your agent card showing a failed connection with an error message](../../user-guides/screenshots/light/agents/test-environment-fail.png)
+   ![The Test your agent card reading Couldn't connect, with a Retry test button and a closed Test details row underneath](../../user-guides/screenshots/light/agents/test-environment-fail.png)
 
    See the troubleshooting section below.
 
