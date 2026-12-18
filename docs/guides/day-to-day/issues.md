@@ -12,7 +12,7 @@ Most of the time, your CEO agent creates issues automatically as part of its str
 
 The product language uses **task** and **issue** for the same piece of work. The UI calls the page **Tasks**; the underlying API route is `/api/issues`.
 
-![The Tasks page, listing every task in the company with sub-tasks nested under their parent](../../user-guides/screenshots/light/issues/list.png)
+![Larkspoon's Tasks page on All tasks, listing every task in the company with LAR-4's sub-tasks nested under it](../../user-guides/screenshots/light/issues/list.png)
 
 ---
 
@@ -204,6 +204,8 @@ An agent has checked out the issue and is actively working on it. Only one agent
 **Monitoring**
 A display-only label for an **In Progress** task that's waiting on a scheduled [monitor](#the-issue-detail-sidebar) check. You see it, with a blue clock icon, when the task is assigned to an agent, has a scheduled monitor, and nothing is running or queued on it right now (no active run, no recovery in progress, and no review or response pending). Monitoring appears in status icons, list groups, its own board column, status filters, and search filters. The task's stored status is still `in_progress`, and the label never gives the agent permission to run. As soon as a check starts, the task shows as **In Progress** again. A monitor waiting on provider usage limits doesn't show as Monitoring. You can't drag a card into the Monitoring board column; it only reflects what the monitor is doing. A task (other than a chat with an agent) that recovery is holding, because a failed run's work can't safely be replayed, shows as **Blocked** instead of Monitoring, even while its monitor check is due. Until someone resolves the hold, Paperclip skips the due check, and the task stays on **Blocked** with its recovery controls for a person to use.
 
+![The top of LAR-29, "iOS 3.4 release build with Family Plans", with the blue clock icon and a Waiting on monitor banner that names the next check, the attempt number and what it's watching (App Store review), plus a Check now button](../../user-guides/screenshots/light/issues/monitor-banner.png)
+
 **In Review**
 The agent has completed the work and moved the issue to review. It's waiting for sign-off before being closed.
 
@@ -230,7 +232,7 @@ If you've opted in to the [Classic workspace](../../experimental/coordinator-wor
 
 The **Inbox** is the human-facing triage view. Where the Issues page is an exhaustive index of every issue in the company, the Inbox surfaces only the things that need **your** attention right now — issues you're involved in, approvals waiting on you, failed heartbeat runs, and pending join requests — grouped into five tabs: **Mine**, **Recent**, **Unread**, **Blocked**, and **All**.
 
-![Inbox](../../user-guides/screenshots/light/issues/inbox.png)
+![The Mine view under Tasks in Coordinator, with Larkspoon tasks grouped by day and, among them, a join request, approvals with Approve and Reject buttons, and a failed run with a Retry button](../../user-guides/screenshots/light/issues/inbox.png)
 
 ### Tabs
 
@@ -314,7 +316,7 @@ A row that can be archived has an archive button: on Mine in the Classic Inbox, 
 
 Earlier versions of Paperclip had a separate **My Issues** page. It's gone now — your personal queue is **Mine**, which also pulls in the approvals and failed runs that are waiting on you. In the Coordinator workspace it's a view under **Tasks** (`/issues?view=mine`). In the Classic workspace it's a tab of the Inbox (`/inbox/mine`).
 
-![Inbox → Mine, showing your tasks alongside approvals waiting on you](../../user-guides/screenshots/light/issues/my-issues.png)
+![The Mine view, showing your tasks alongside approvals waiting on you, each with inline Approve and Reject buttons](../../user-guides/screenshots/light/issues/inbox.png)
 
 Approval rows on Mine carry inline **Approve** and **Reject** buttons, so you can decide straight from the queue. Use **Recent**, **Unread**, **Blocked**, and **All** when you need a wider lens.
 
@@ -324,7 +326,7 @@ Approval rows on Mine carry inline **Approve** and **Reject** buttons, so you ca
 
 Opening any task lands you on the detail view. On the default chat-style page, the conversation fills the center and the **Properties** tab of the side panel on the right holds the task's fields (on mobile, they sit inside the **Properties** bottom sheet). Each property is a live editor — changes save immediately and are visible to the agent on its next heartbeat.
 
-![A task's Properties tab in the side panel, beside the conversation](../../user-guides/screenshots/light/issues/detail-sidebar.png)
+![The Properties tab for LAR-25, "Family Plans landing page": status In Review, Sam Okafor as reviewer, you as approver with Execution reading Approval pending with You, and the task's workspace, branch and service](../../user-guides/screenshots/light/issues/detail-sidebar.png)
 
 To change a task's status without opening the panel, click the status icon in front of the task's name in the breadcrumb at the top of the page and pick a status from the list.
 
@@ -348,6 +350,8 @@ The fields are grouped into sections, in this order. Some rows only appear when 
 - **Blocked by** — other tasks blocking this one. While any "blocked by" link is unresolved, agents treat the task as not-yet-startable.
 - **Blocking** — the inverse view: tasks that depend on this one. Read-only here; you edit it from the other side.
 - **Subtasks** — direct children, shown as pills. Open the picker to see the full list and use **Add subtask** to create a new child without leaving the page. A subtask gets its own execution workspace, created from the project base on its first run, unless it runs in shared workspace mode, where every task uses the project's one folder. It keeps the parent's project and workspace strategy, such as the base ref and branch template, but never the parent's checkout, branch, or unmerged changes. A subtask created in a different project, or under a parent with no project workspace, takes the project's defaults instead. A subtask an earlier version attached to its parent's workspace moves to its own on a later run, once none of its own earlier runs or file recovery is holding the old one.
+
+![The Relationships section for LAR-36, "Launch checklist: Family Plans", blocked by LAR-25 (in review) and LAR-32 (in progress)](../../user-guides/screenshots/light/issues/blocked-chain.png)
 
 **Execution**
 
@@ -539,7 +543,7 @@ References also roll up into **badges** on issue rows and in the sidebar and inb
 
 On the default page, the conversation fills the center column: comments and live agent activity appear together, and completed turns fold down to a summary. **Classic Task Interface** has a separate **Chat** tab for the same task history.
 
-![The default task page, with the conversation in the center and the composer at the bottom](../../user-guides/screenshots/light/issues/detail-chat.png)
+![LAR-32 on the default task page: the branch, preview and draft pull request at the top, Ada's updates and your question in the conversation, her live run, and the "Work with Ada" composer at the bottom](../../user-guides/screenshots/light/issues/detail-chat.png)
 
 The task conversation combines four data sources into a single timeline:
 
@@ -549,6 +553,8 @@ The task conversation combines four data sources into a single timeline:
 - **Historical runs** — completed runs that were linked to this issue. Surfaced as collapsed cards so you can expand and read the transcript of any past heartbeat.
 
 When an agent creates a subtask or a separate follow-up task from this task, a card for it appears in the timeline at the moment it was created. The card reads **Subtask created** or **Task created** and shows the new task's current title, number, and status. Click it to open that task. A task that already appears as a handoff or as an accepted task suggestion doesn't get a second card.
+
+![The conversation on LAR-4, "Family Plans: shared grocery lists", with a Subtask created card for each child: LAR-7 and LAR-11 done, LAR-22 in review, LAR-32 in progress and LAR-35 blocked](../../user-guides/screenshots/light/issues/subtask-tree.png)
 
 ### Composer
 
@@ -595,7 +601,7 @@ In **Classic Task Interface**, the **Activity** tab is the chronological system 
 
 *This screenshot shows the Activity tab in Classic Task Interface, which applies only in the Classic workspace, where you can turn it on under **Legacy** in Experimental settings. The default task page has no Activity tab.*
 
-![The Activity tab in Classic Task Interface](../../user-guides/screenshots/light/issues/detail-activity.png)
+![The Activity tab for LAR-32 in Classic Task Interface, with the task's cost summary, the run ledger showing Ada's live run, and activity rows below it such as her comments and the work products she created](../../user-guides/screenshots/light/issues/detail-activity.png)
 
 The tab assembles three streams:
 

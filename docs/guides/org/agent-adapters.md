@@ -30,7 +30,7 @@ Without an adapter, an agent is just a record in a database. With one, it's a wo
 
 For most people getting started, **`claude_local`** is the right choice. It runs directly on your Mac using the same Claude that powers Anthropic's Claude.ai, and it only needs Claude Code plus an API key wired through environment variables.
 
-![Step 2 of the new agent dialog, "Choose an adapter", with a card for each available adapter](../../user-guides/screenshots/light/agents/adapter-type-dropdown.png)
+![Step 2 of the new agent dialog, "Choose an adapter", with a tile for each available adapter, from Claude Code and Codex to Google Antigravity](../../user-guides/screenshots/light/agents/adapter-type-dropdown.png)
 
 > **Note:** On Paperclip Cloud, the deployment can limit which harnesses you see when you add, import, or configure an agent, so your list may be shorter than the one on this page (see [`PAPERCLIP_AVAILABLE_HARNESSES`](../../reference/deploy/environment-variables.md#cloud-managed-instances)). Grok agents connect with an xAI subscription or API key during setup.
 
@@ -92,7 +92,7 @@ The agent form includes an **Environment variables** section. Add `ANTHROPIC_API
 **Timeout (`timeoutSec`)**
 How long a single heartbeat run is allowed to take before Paperclip cuts it off. On an existing agent, it's the `timeoutSec` key in `adapterConfig`, which you edit on the agent's **Advanced** page (see [Edit an agent as YAML](./agent-configuration-yaml.md)). It starts at `0`, which means no timeout. If you set one, leave plenty of headroom — complex coding tasks can run for 10 minutes or more, and a limit that's too low cuts agents off mid-task.
 
-![The Adapter card on an agent's Harness / Runtime page, showing the Claude Code adapter type, Model, and Thinking effort, with the top of the Configuration card below](../../user-guides/screenshots/light/agents/claude-local-config-filled.png)
+![Ada's Harness / Runtime page with Claude Code as the harness, Claude Sonnet 5.5 as the model, Thinking effort on Auto, Permission mode, Environment override, the Test your agent card, and GITHUB_TOKEN bound to a secret under Environment variables](../../user-guides/screenshots/light/agents/claude-local-config-filled.png)
 
 ### Common errors
 
@@ -128,7 +128,7 @@ The fields are the same as `claude_local` — mainly model selection and environ
 
 See [Codex — Models](../../reference/adapters/codex.md#models) for the full list.
 
-![Codex local adapter configuration form](../../user-guides/screenshots/light/agents/codex-local-config.png)
+![The Harness card on Kai's Harness / Runtime page with Codex as the harness, its authentication note, the gpt-6.1-sol model, and Thinking effort on Auto](../../user-guides/screenshots/light/agents/codex-local-config.png)
 
 ---
 
@@ -174,8 +174,6 @@ Extra request headers — typically a secret token, so your server can verify th
 
 **Timeout** (`timeoutMs`)
 How long Paperclip waits for a response, in milliseconds, before treating the heartbeat as failed. Also set through the API or a company export.
-
-![The Harness / Runtime page for an agent using the HTTP adapter, with HTTP selected under Adapter type](../../user-guides/screenshots/light/agents/http-adapter-config.png)
 
 > **Note:** The HTTP adapter is aimed at developers building custom agent integrations. If you're using a standard AI provider locally, `claude_local` or `codex_local` is the simpler choice.
 

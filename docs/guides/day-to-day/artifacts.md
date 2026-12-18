@@ -54,6 +54,8 @@ A single task can produce several artifacts, and a big piece of work can fan out
 
 A task with several artifacts shows as a paper stack with its newest artifact on top. Under it you see the task's title, its identifier, how many artifacts it holds (for example "3 Artifacts"), and when it was last updated. Click the stack to see just that task's artifacts; an **All stacks** link takes you back to the overview. A task with just one artifact is a single tile that opens that artifact directly.
 
+![The Artifacts page on the Tasks view: document tiles for the Launch plan (LAR-36), Pricing memo (LAR-24) and Launch email draft (LAR-37), then a stack of ad creatives, an HTML file and a CSV file](../../user-guides/screenshots/light/artifacts/stacks.png)
+
 Use the grouping control (the layered-squares button next to the search box) to choose how artifacts are bundled:
 
 - **Task** — group everything by the individual task that produced it. This is the default.
@@ -150,9 +152,11 @@ This is separate from the **Preview data** button on a CSV row in the Artifacts 
 
 ### HTML reports
 
-Agents often deliver reports as a single HTML file with charts, tables, or filters. HTML attachments and workspace `.html` / `.htm` files open rendered, so you can use the report right inside Paperclip. Switch to **Raw** to read the source, and download to get the original file.
+Agents often deliver reports as a single HTML file with charts, tables, or filters. HTML attachments and workspace `.html` / `.htm` files open rendered, so you can use the report right inside Paperclip. Switch to **Raw** (the code icon next to the eye) to read the source, and download to get the original file.
 
 The report runs in a locked-down sandbox. Its scripts can drive the page itself, but they can't read your Paperclip session, cookies, or storage, and they can't touch the rest of the app. Network requests, remote scripts, styles, images, and fonts, forms, pop-ups, and navigating away are all blocked. So a report has to be self-contained: inline its scripts and styles, and embed images and fonts as `data:` URLs. A report that loads a charting library from a CDN won't work until that library is embedded.
+
+![LAR-25's landing-copy.html rendered in the viewer, with the Rendered, Raw and download icons at the top right: the Family Plans landing page with its hero, a What you share section, and a What it costs section where the price reads Price coming soon](../../user-guides/screenshots/light/artifacts/html-preview.png)
 
 Implementation reference: [upload controls](https://github.com/paperclipai/paperclip/blob/8de28c12e4c77b5fe0089ddeaf9ea18d216344c9/ui/src/components/artifacts/ArtifactUploadControls.tsx), [CSV table](https://github.com/paperclipai/paperclip/blob/8de28c12e4c77b5fe0089ddeaf9ea18d216344c9/ui/src/components/CsvPreview.tsx), and [HTML sandbox policy](https://github.com/paperclipai/paperclip/blob/8de28c12e4c77b5fe0089ddeaf9ea18d216344c9/ui/src/lib/html-preview.ts).
 
@@ -212,6 +216,8 @@ You can start a comment anywhere there's text to select — this works the same 
 ### The thread panel
 
 Each comment opens a **threaded panel** where you and everyone else can reply back and forth. Where that panel lives adapts to your screen: on desktop it docks as a **side panel** (a comment gutter alongside the document), and on a phone it slides up as a **bottom sheet** so the conversation doesn't crowd the text.
+
+![Revision 2 of the Pricing memo with its comment thread open beside the text: the highlighted line "Refunds on upgrades: about 2.1%", Inés Ferreira's comment explaining where the figure comes from, the four reaction buttons, and the Reply and Resolve buttons](../../user-guides/screenshots/light/artifacts/document-comments.png)
 
 Both **teammates and agents** can author comments and replies. Agent authors are labelled as such in the thread, so it's always clear whether a note came from a person or from one of your agents reviewing the work.
 

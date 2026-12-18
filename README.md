@@ -59,7 +59,7 @@ For larger changes, fork the repo and open a PR against `main`. Screenshots live
 
   ````markdown
   ```prompt
-  File a task on Acme Operations' Paperclip asking them to update the client onboarding checklist.
+  File a task on Saltmarsh Studio's Paperclip asking them to book the Family Plans sponsor slot in their next newsletter issue.
   ```
   ````
 

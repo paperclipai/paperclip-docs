@@ -850,7 +850,7 @@ GET /api/companies/{companyId}/secret-proposals
 
 The same list is what the board sees under **Settings → Secrets → Proposals**, where the tab carries a count badge while anything is pending. Requests waiting for a decision are listed first. If you're allowed to decide one, it has a **Reject** button, which asks you for a reason, and an approve button that says what it will do, such as **Approve access** or **Approve and save secret**. If you aren't, the request says who can. Once anything has been decided, a **Recently decided** section below shows the latest outcomes:
 
-![The Proposals tab in company secrets settings: one pending proposal showing its path-style name, the proposing agent, the value's fingerprint and byte length, its expiry, the agent's stated reason, and Approve and Reject buttons](../../user-guides/screenshots/light/secrets/proposals-tab.png)
+![The Proposals tab in company secrets settings: pending proposals from Iris and Felix, each with its path-style name, the agent's stated reason, the value's fingerprint and byte length, its expiry, and Reject and Approve and save secret buttons, above a Recently decided section](../../user-guides/screenshots/light/secrets/proposals-tab.png)
 
 The board-side list. Returns proposals for the company, newest first, as a plain array (not wrapped). Add `?status=` to filter by one of `pending`, `approved`, `rejected`, `withdrawn`, or `expired`. It takes the same `limit`/`offset` paging and the same `X-Page-*` headers as the agent list.
 

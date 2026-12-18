@@ -35,13 +35,15 @@ Use this when the key was pasted directly into the agent's environment variables
 4. Click **Save changes** in the bar at the bottom of the page.
 5. Choose **Harness / Runtime** in the sidebar and click **Run test** in the **Test your agent** card. The test runs the adapter's checks on your runtime, and for many adapters also sends the model a short prompt; **Connection successful** means the checks passed.
 
+   If the new key is wrong, the card reads **Couldn't connect** instead. Open **Test details** to see which check failed, fix the value, and click **Retry test**.
+
+   ![The Test your agent card after a failed test: Couldn't connect, a hint to check your model and provider connection, a Retry test button, and a closed Test details row underneath](../user-guides/screenshots/light/agents/test-environment-fail.png)
+
 Your agent's next run picks up the new value. No restart needed.
 
 > **Tip:** When a value looks like a credential, the row offers **Store as secret**. Click it, name the secret, click **Store & bind** to move the key into the secret store and point the row at it, and then click **Save changes**, so your next rotation can use Path B.
 >
 > If a secret with that name already exists, the popover tells you so and offers choices. **Use existing secret** binds the row to that secret as it is. **Save as new version** saves your new key as the secret's next version and binds the row to it, which rotates the secret in the same step. It only appears when the existing secret is active and isn't a reference to an external store. Or type a different name and click **Store & bind**.
-
-![The Environment variables card on an agent's Harness / Runtime page, with a GITHUB_TOKEN row bound to a secret and an Add variable link](../user-guides/screenshots/light/agents/test-environment-fail.png)
 
 > **Warning:** Text values are stored on the agent record. If you're running with `PAPERCLIP_SECRETS_STRICT_MODE=true`, the server rejects a non-empty text value for any env key whose name matches a sensitive-keyword pattern (`api_key`, `access_token`, `auth`, `authorization`, `bearer`, `secret`, `passwd`, `password`, `credential`, `jwt`, `private_key`, `cookie`, `connectionstring`). Either turn strict mode off temporarily, or use Path B.
 

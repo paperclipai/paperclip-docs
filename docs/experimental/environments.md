@@ -8,7 +8,7 @@ seo_description: Run agents somewhere other than the Paperclip host. Define name
 
 By default, agent runs execute on the Paperclip host itself. **Environments** let you define named, reusable execution targets — a remote machine over SSH, or a sandbox from a provider plugin — and assign them per instance or per agent. Each environment carries its own configuration and, for sandbox environments, supports connection probing and reusable custom images.
 
-![Environment management in instance settings](../user-guides/screenshots/light/experimental/environments.png)
+![The Environments settings with Local chosen as the default, an SSH environment named build-01 with Test connection and Edit buttons, and the Local environment managed by Paperclip](../user-guides/screenshots/light/experimental/environments.png)
 
 ## Why it exists
 

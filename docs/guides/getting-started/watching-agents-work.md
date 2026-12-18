@@ -48,9 +48,9 @@ The CEO cannot create tasks or assign work until you approve its strategy. This 
 
    Once a heartbeat fires, the agent status changes from **idle** to **running**.
 
-   You can watch this happen in real time. Click **Runs** under **Audit** in the agent's side menu (or the **Runs** tile on its **Overview**). The CEO's runs open right there on its page, newest first, so the run in progress is at the top. Click it to follow the transcript live.
+   You can watch this happen in real time. Click **Runs** under **Audit** in the agent's side menu (or the **Runs** tile on its **Overview**). The CEO's runs open right there on its page, newest first, so the run in progress is at the top. Click it to follow the transcript live. The company's **Audit** page lists the same runs on its **Runs** tab when you pick the CEO under **Agent**:
 
-   ![The CEO's runs list, with a run in progress at the top](../../user-guides/screenshots/light/agents/run-history-in-progress.png)
+   ![The Runs tab on the Audit page filtered to Saltmarsh Studio's CEO, with a running timer run at the top and the finished assignment run below it](../../user-guides/screenshots/light/agents/run-history-in-progress.png)
 
    The first heartbeat typically takes a few minutes to complete — the CEO is reading your goal, reasoning about strategy, and composing a proposal. Subsequent heartbeats on routine tasks are usually faster.
 
@@ -62,11 +62,11 @@ The CEO cannot create tasks or assign work until you approve its strategy. This 
 
    You'll see a pending approval labelled **CEO Strategy**.
 
-   ![The Approvals page's Pending tab with a pending CEO Strategy approval in the queue](../../user-guides/screenshots/light/approvals/approvals-queue-strategy.png)
+   ![The Approvals page's Pending tab with one CEO Strategy approval from Saltmarsh Studio's CEO, "First month: weekly rhythm, newsletter, podcast pilot", and its Approve and Reject buttons](../../user-guides/screenshots/light/approvals/approvals-queue-strategy.png)
 
    Click the approval to open it.
 
-   ![The strategy approval detail page showing the CEO's proposed plan](../../user-guides/screenshots/light/approvals/strategy-approval-detail.png)
+   ![The strategy approval detail page showing the CEO's proposed plan, with Approve, Reject and Request revision buttons and an empty Comments box below](../../user-guides/screenshots/light/approvals/strategy-approval-detail.png)
 
    The strategy will typically include:
    - An interpretation of the company goal
@@ -82,10 +82,10 @@ The CEO cannot create tasks or assign work until you approve its strategy. This 
 
    At the bottom of the approval detail page you'll find three options:
 
-   ![The approve, request revision, and reject buttons on the strategy approval page](../../user-guides/screenshots/light/approvals/approve-reject-buttons.png)
+   ![The Approve, Reject and Request revision buttons on the strategy approval page](../../user-guides/screenshots/light/approvals/approve-reject-buttons.png)
 
    - **Approve** — The CEO's strategy is accepted. Paperclip queues the CEO to wake automatically, so follow-up work usually begins shortly after approval.
-   - **Request revision** — Leave a note explaining what needs to change. The CEO will receive your feedback, revise the strategy, and resubmit.
+   - **Request revision** — Add a comment on the approval explaining what needs to change, then click **Request revision**. The CEO will receive your feedback, revise the strategy, and resubmit.
    - **Reject** — The strategy is declined outright. The CEO will receive a rejection and can propose a new strategy.
 
    If the strategy looks broadly right, approve it. You can always update the company goal and request a revised strategy later if priorities shift.
@@ -94,7 +94,7 @@ The CEO cannot create tasks or assign work until you approve its strategy. This 
 
    Once the strategy is approved, the CEO starts creating work on the board. Click **Tasks** in the sidebar.
 
-   ![The task inbox showing newly created tasks from the CEO's first planning heartbeat](../../user-guides/screenshots/light/tasks/inbox-newly-created-tasks.png)
+   ![Saltmarsh Studio's Tasks page right after the strategy was approved, listing the five new tasks SAL-1 to SAL-5 created by the CEO](../../user-guides/screenshots/light/tasks/inbox-newly-created-tasks.png)
 
    You'll see tasks in `todo` or `backlog` status, assigned to the CEO or left unassigned. If you've only hired the CEO so far, it will assign tasks to itself — that's expected. Once you hire additional agents, the CEO will delegate tasks to them based on their role and capabilities.
 
@@ -106,9 +106,9 @@ The CEO cannot create tasks or assign work until you approve its strategy. This 
 
 6. **Follow a task's conversation**
 
-   Open any task that the CEO has moved to `in_progress`. The task page is a conversation: the agent's updates and your messages run down the middle, with the task's properties (status, assignee, project, and so on) in a panel on the right.
+   Open any task that the CEO has moved to `in_progress`. The task page is a conversation: the agent's updates and your messages run down the middle, with the task's properties (status, assignee, project, and so on) in a panel on the right that the **Show properties** button at the top right opens.
 
-   ![A task page showing the conversation between you and the agent, with the Properties panel on the right](../../user-guides/screenshots/light/tasks/task-detail-with-comments.png)
+   ![SAL-1, "Pick a publishing platform and set up the newsletter", in progress: the CEO's updates on choosing a platform, its live run at the bottom, and the "Work with CEO" composer](../../user-guides/screenshots/light/tasks/task-detail-with-comments.png)
 
    Agents post updates as they work — explaining what they're doing, what decisions they made, and what they found. This is your primary window into what's actually happening inside each task.
 
@@ -120,7 +120,7 @@ The CEO cannot create tasks or assign work until you approve its strategy. This 
 
 For a deeper look at what happened during any heartbeat, go to the **Agents** page, open the CEO, and click **Runs** under **Audit** in its side menu. Click any completed run to open the transcript.
 
-![The run transcript view showing the full log of what the CEO did during a single heartbeat](../../user-guides/screenshots/light/agents/run-transcript-view.png)
+![The CEO's first run, the assignment run that proposed a first-month strategy, open on the CEO's page: its runs listed on the left, the run's status, model and token counts, and the start of the transcript with the CEO's reasoning and tool calls](../../user-guides/screenshots/light/agents/run-transcript-view.png)
 
 The transcript shows the full conversation the agent had with the AI model — every step it took, every decision it made, every tool it called. If you're ever unsure why the CEO did something, the transcript tells the full story.
 

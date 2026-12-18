@@ -10,7 +10,7 @@ Paperclip ships some features behind opt-in flags before they become default beh
 
 This section has one page per experimental feature: why it exists, how to turn it on, and how to use it.
 
-![The Experimental settings page](../user-guides/screenshots/light/settings/experimental.png)
+![The Experimental settings page, with the Classic workspace card and a warning banner above the list of experimental features](../user-guides/screenshots/light/settings/experimental.png)
 
 ## What "experimental" means
 
