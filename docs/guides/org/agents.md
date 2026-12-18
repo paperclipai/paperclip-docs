@@ -24,14 +24,19 @@ The agent list is the front door. Open **Agents** in the sidebar and you land on
 
 A toolbar at the top of the page holds a **Search agents…** box, the view toggle, the filter button, and the **New Agent** button. Type in the search box to narrow the list by name, role, or title — it works in both the list and the org chart.
 
-The filter button sits right beside the view toggle. Click it to open **Filters**, where you can narrow the roster by four things at once:
+The filter button sits right beside the view toggle. Click it to open **Filters**, where you can narrow the roster by five things at once:
 
 - **Model**: the agent's default model, or **Harness default** for agents that use their harness's own choice.
 - **Status**: for example only paused agents.
 - **Harness**: for example only your Codex agents.
 - **Connection**: which AI connection the agent uses, such as a named connection or pool, **Local credentials**, **Responsible user's default**, or **Managed externally**.
+- **Created by**: the person who created the agent, shown with their avatar. Agents with no recorded creator are grouped under **Unknown**, and agents whose creator is no longer in the company's member list are grouped under **Former member**.
 
-Each menu starts with an **All** option (**All models**, **All statuses**, and so on). Filters combine with each other and with your search, and the button shows a small badge with how many are active. Click **Clear filters** to reset them without losing your search. Your filters stay in place when you switch between the list and the org chart. In the org chart, nothing moves: every agent keeps its place in the tree, and agents that don't match are dimmed, along with their reporting lines. Dimmed cards still open the agent when you click them. In the list view, the heading above the agent names shows how many agents match, for example **12 agents**. If nothing matches, the list shows *"No agents match these filters."*
+Each group lists the values found on the agents in your roster, each with a checkbox, so you can tick more than one. Within a group, an agent matches if it has any of the values you ticked: tick two statuses to see agents with either one. Every group has its own search box, such as **Search models...** or **Search creators...**, to find a choice in a long list.
+
+Different groups combine with each other and with your search, and the button shows a small badge with how many choices you've ticked. Click **Clear filters** to reset them without losing your search. If a value you ticked disappears from the roster, it stays ticked and shows as **Previously selected …** (for example **Previously selected model**) so you can untick it.
+
+Your filters stay in place when you switch between the list and the org chart. In the org chart, nothing moves: every agent keeps its place in the tree, and agents that don't match are dimmed, along with their reporting lines. Dimmed cards still open the agent when you click them. In the list view, the heading above the agent names shows how many agents match, for example **12 agents**. If nothing matches, the list shows *"No agents match these filters."*
 
 There are no status tabs any more. Paused agents stay in the full roster and carry a `paused` status badge, so you can spot them without switching views. Old bookmarks such as `/agents/active` or `/agents/paused` simply open the full roster at `/agents/all`.
 

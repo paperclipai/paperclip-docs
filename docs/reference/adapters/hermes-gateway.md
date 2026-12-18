@@ -62,6 +62,12 @@ When Paperclip triggers a run for a `hermes_gateway` agent, the adapter does the
 
 **Extra headers.** The `headers` field is for non-secret auxiliary headers only. The adapter generates the authentication and session headers itself; any attempt to include security-critical headers via `headers` will be ignored.
 
+### Which addresses `apiBaseUrl` can reach
+
+On a Cloud-managed instance, the adapter sends its requests through the same address check as the [HTTP adapter](http.md#private-vs-public-endpoints). An `apiBaseUrl` that points at, or resolves to, a private, reserved, or loopback address is refused, and so is `localhost`. Link-local addresses are refused even when their origin is allowlisted. To reach a Hermes API server on a private address, add its origin (such as `https://hermes.internal.example:9119`) to `PAPERCLIP_HTTP_ADAPTER_PRIVATE_ENDPOINT_ALLOWLIST`.
+
+When the environment test's health check is refused this way, the test fails with `hermes_gateway_address_not_allowed` and the hint *Set apiBaseUrl to the gateway's public address.* A run fails with `hermes_gateway_api_base_url_invalid` and an error that starts with `Hermes gateway request refused:`.
+
 ---
 
 ## Session Key Strategy

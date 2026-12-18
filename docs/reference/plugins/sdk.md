@@ -116,6 +116,40 @@ If you want to know when someone closes your tab, add an optional `closePath` ne
 
 The manifest is rejected if the rules aren't met: `taskSidePanel` on anything but a `detailTab` with `"agent"` in `entityTypes` fails with "taskSidePanel requires an agent detailTab", a missing or mismatched availability route fails with "taskSidePanel availability requires a declared board GET route scoped to agent :entityId", and a missing or mismatched close route fails with "taskSidePanel close requires a declared board POST route scoped to agent :entityId". Neither route can be a WebSocket route.
 
+#### Showing the view inside the chat
+
+Your view can also appear in the conversation, as a card under the agent's reply on a task or in an agent chat. Add `chatEmbed` to the same agent `detailTab` slot:
+
+```json
+{
+  "type": "detailTab",
+  "id": "live-console",
+  "displayName": "Live console",
+  "exportName": "LiveConsole",
+  "entityTypes": ["agent"],
+  "chatEmbed": {
+    "availabilityPath": "/agents/:entityId/view/availability",
+    "activation": { "namespace": "example.runtime", "activityKey": "desktop.used" },
+    "preferInline": true
+  }
+}
+```
+
+- `availabilityPath` (required) follows the same rules as the task side panel's: declare it in `apiRoutes` as a `GET` route with `auth: "board"` and `companyResolution: { from: "agent", param: "entityId" }`, answering `{ "available": true }` or `{ "available": false }`.
+- `activation` (required) is the runtime activity your run records to put the view on a turn. Record it from inside the run with `PAPERCLIP_RUNTIME_NOTIFICATION_HELPER`, exactly as shown above.
+- `closePath` (optional) must be a declared `POST` route with the same `auth` and `companyResolution`.
+- `preferInline` (optional) set to `true` stops the task side panel from opening your tab by itself when the slot's `taskSidePanel` activation arrives, so the chat card is the one people see. The tab stays in the side panel's launcher.
+
+A card appears under an agent's reply once that reply's run has recorded your activity. Paperclip reads up to the 256 most recent activity entries across the runs on the task or chat, so earlier turns keep their cards too. The newest card for each agent and plugin shows your view live. Older ones show a short **Used in this turn** row with a **Show live view** button, which moves the live view to that card. Each card can be collapsed, and if your plugin declares several `chatEmbed` slots, the card shows them as tabs.
+
+Before mounting your component, Paperclip asks your availability route, with `:entityId` replaced by the agent's ID and `runId` and `issueId` query parameters for that turn's run and the task. While it waits, the card shows *"Checking Live console…"* (your `displayName`). If your route says no or fails, the card shows *"Live console is not currently available."* with a **Retry** button.
+
+Your component gets the agent as its host context (`entityType: "agent"`, `entityId`), the task's ID as `parentEntityId`, and `renderEnvironment.environment` set to `"hostInline"`, so you can tell it's inside a chat card. `agentEnvironmentDriver` applies here too: a card only shows for agents whose environment matches.
+
+If the slot also declares `taskSidePanel`, the card for the task's current agent gets a **Side panel** button that moves the view into the task's side panel. The newest card then reads **Open in side panel**, with a **Show in chat** button to bring it back.
+
+The manifest is rejected if `chatEmbed` sits on anything but a `detailTab` with `"agent"` in `entityTypes` ("chatEmbed requires an agent detailTab"), or if its routes aren't declared as described ("chatEmbed availability requires a declared board GET route scoped to agent :entityId", "chatEmbed close requires a declared board POST route scoped to agent :entityId").
+
 ---
 
 ## Public API

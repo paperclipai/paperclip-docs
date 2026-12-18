@@ -28,7 +28,7 @@ Publishing a GitHub PR Artifact solves all three:
 
 - **Dedicated Artifacts tab, pinned to the commit:** Every artifact is bound to the exact 40-character PR head SHA (`reviewedCommit`), so reviewers always know which commit produced the screenshots.
 - **Interactive HTML + CSS without comment clutter:** Render side-by-side desktop and mobile comparisons with CSS-only tabs and expandable diff details inside GitHub's embedded HTML viewer, while keeping the PR conversation concise.
-- **Zero-corruption screenshot uploads via `attachmentId`:** Instead of making the LLM transcribe tens of thousands of base64 characters into a tool argument, the agent writes `visual-diff-report.html` locally, attaches it to its Paperclip task, and passes the `attachmentId` UUID to `publish_artifact` so Paperclip streams the exact bytes verbatim.
+- **Zero-corruption screenshot uploads via `attachmentId`:** Instead of making the LLM transcribe tens of thousands of base64 characters into a tool argument, the agent writes `visual-diff-report.html` locally, attaches it to its Paperclip task, and passes that attachment's ID as `attachmentId` to `publish_artifact`, so Paperclip reads the file itself.
 
 ## 2. Create your Visual Diff Reviewer agent and instructions
 
@@ -52,6 +52,7 @@ When a PR changes UI components, styles, or pages:
    - `format`: `"html"`
    - `attachmentId`: `<the task attachment UUID>`
    - `reviewedCommit`: `<exact 40-char PR head SHA>`
+   - `idempotencyKey`: `<a stable key, such as "visual-diff-<head SHA>">`
 6. Inspect the screenshots for layout regressions (wrapping CTAs, clipped text, overlapping elements, broken contrast, or horizontal overflow).
 7. Call `submit_review` with your structured 1–5 score, concrete findings, and a link to the published `visual-diff-report` artifact in the summary.
 ```
@@ -67,7 +68,7 @@ When a PR changes UI components, styles, or pages:
 GitHub renders HTML PR artifacts (`format: "html"`, stored as `embedded_html`) inside a sandboxed viewer that **does not execute `<script>` tags**. Three small habits make your visual diff reports rock-solid:
 
 - **Use CSS-only interactivity:** Pair hidden `<input type="radio" name="view">` controls with `:checked` selectors for `Side-by-Side` / `Before` / `After` view switching, and `<details><summary>` for viewport metadata or pixel-diff stats.
-- **Always pass `attachmentId` for embedded images:** Inline `body` works well for short Markdown or text-only HTML, but large base64 images should always be saved to a file, attached to the Paperclip task, and passed via `attachmentId`. Paperclip validates the SHA-256 checksum, enforces size limits, redacts any accidental secrets while preserving `data:image/*` URIs, and streams the exact UTF-8 HTML to GitHub.
+- **Always pass `attachmentId` for embedded images:** Inline `body` works well for short Markdown or text-only HTML, but large base64 images should always be saved to a file, attached to the Paperclip task, and passed via `attachmentId`. Paperclip checks that the file still matches its SHA-256 checksum, enforces the 2,500,000-character HTML limit, and redacts any accidental secrets while keeping base64 `data:image/*` images before it publishes the HTML.
 - **Reuse the same artifact `name` across commits:** Calling `publish_artifact` with `name: "visual-diff-report"` on a new push updates the bot's artifact in place for the new head commit rather than cluttering the **Artifacts** tab with duplicates. (An artifact's `format` cannot change once created, so keep `"html"` consistent for that name.)
 
 ## 4. Test the bot on a UI pull request
@@ -94,7 +95,7 @@ Click **Open Paperclip task** in the PR comment footer (or **Details** on the `P
 
 - The PR metadata read (`github_bot:read_pull_request`)
 - The Playwright capture commands and generated `visual-diff-report.html` task attachment
-- The exact `github_bot:publish_artifact` call with `attachmentId` and `200 OK` receipt
+- The exact `github_bot:publish_artifact` call with `attachmentId`, and the receipt with the artifact's `url`
 - The final `github_bot:submit_review` call, token counts, and exact per-PR dollar cost
 
 ![Paperclip Agent Run Trace showing Visual Diff Bot capturing Playwright screenshots, attaching visual-diff-report.html, calling github_bot:publish_artifact with attachmentId, and submitting the 3/5 review](../user-guides/screenshots/light/github-review/visual-diff-run-trace-artifact.png)

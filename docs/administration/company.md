@@ -84,7 +84,11 @@ The old **Company Packages** shortcuts are gone too. **Export** and **Import** a
 
 At the bottom of the page is a **Danger Zone** with an **Archive organization** button. Archiving hides the organization from the sidebar and persists the change in the database. A confirmation dialog appears before the archive takes effect, and the UI automatically switches you to the next non-archived organization if one is available.
 
+Only an organization owner or admin can archive the organization, and so can an instance admin or anyone using a local trusted mode instance. Everyone else sees the **Archive organization** button greyed out, with the note *Only an organization owner or admin can archive this organization.*
+
 Archiving also quiets the company so it stops doing work in the background: every active agent is paused (with the pause reason `company_archived`), and any queued or in-flight wake-up requests are cancelled. Archiving is not destructive — unlike deletion, your agents, projects, and issues are all preserved — but the company will not wake its agents again until you bring it back.
+
+To bring an archived organization back, open the **Organizations** page (`/companies`) and choose **Unarchive** from that organization's menu. The same people can unarchive it; nobody else sees the item.
 
 ---
 

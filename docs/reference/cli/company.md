@@ -79,6 +79,8 @@ paperclipai company archive <company-id>
 
 `company archive` posts to `/api/companies/{id}/archive` and takes no payload. Archiving is the reversible way to take a company out of active rotation. Reach for [`company delete`](#delete-a-company) only when you genuinely need the records gone and the server is configured to permit it.
 
+Archiving needs the owner or admin role in the company. A person without it gets `Only an organization owner or admin can archive or restore this organization.` [Companies API → Archive or delete](../api/companies.md#archive-or-delete) lists who else may archive.
+
 ---
 
 ## Export and Import
@@ -223,14 +225,15 @@ The selector argument is either a company ID (UUID) or an issue prefix/shortname
 
 ### Guard rails
 
-Deletion has to clear four separate checks, by design:
+Deletion has to clear five separate checks, by design:
 
-1. **Server policy.** The instance must have `PAPERCLIP_ENABLE_COMPANY_DELETION` enabled. If it is off, the API rejects the delete regardless of your flags.
-2. **`--yes`.** Without it the command errors immediately — no API call is made.
-3. **`--confirm <value>`.** The value must match the resolved company's ID or its issue prefix (prefix match is case-insensitive). A mismatch errors with the expected ID and prefix so you can correct it.
-4. **Unambiguous resolution.** In `auto` mode, a selector that matches both a different company's ID and another's prefix is rejected as ambiguous — re-run with `--by id` or `--by prefix`.
+1. **Server policy.** When the operator sets [`PAPERCLIP_ENABLE_COMPANY_DELETION`](../deploy/environment-variables.md#server-configuration) to anything other than `true`, the API rejects the delete with `Organization deletion is turned off on this server.`, even for an owner.
+2. **Your role.** You need the owner role in the company. A person without it gets `Only an organization owner can delete this organization.` [Companies API → Archive or delete](../api/companies.md#archive-or-delete) lists who else may delete.
+3. **`--yes`.** Without it the command errors immediately — no API call is made.
+4. **`--confirm <value>`.** The value must match the resolved company's ID or its issue prefix (prefix match is case-insensitive). A mismatch errors with the expected ID and prefix so you can correct it.
+5. **Unambiguous resolution.** In `auto` mode, a selector that matches both a different company's ID and another's prefix is rejected as ambiguous — re-run with `--by id` or `--by prefix`.
 
-Resolution order: the CLI tries an ID lookup when the selector looks like a UUID (or `--by id`), then your scoped company from context, then a board-wide company list. With an agent credential, the board-wide lookup is unavailable — deletion is company-scoped, so use the current company's ID or prefix (via `--company-id` or `PAPERCLIP_COMPANY_ID`), not another company's.
+Resolution order: the CLI tries an ID lookup when the selector looks like a UUID (or `--by id`), then your scoped company from context, then a board-wide company list. Run the command with your own user credentials: the API refuses to delete a company for an agent credential.
 
 > **Warning:** There is no undo. If you only need to take a company out of rotation, use [`company archive`](#archive) instead.
 
