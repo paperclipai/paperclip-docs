@@ -580,6 +580,18 @@
               "file": "../docs/connectors/slack.md"
             },
             {
+              "title": "Slack: Triage Bugs & Interactive Questions",
+              "file": "../docs/connectors/slack-thread-triage.md"
+            },
+            {
+              "title": "Slack: Multi-Harness AI Team",
+              "file": "../docs/connectors/slack-ai-team.md"
+            },
+            {
+              "title": "Slack: Scheduled DM Briefings",
+              "file": "../docs/connectors/slack-scheduled-briefings.md"
+            },
+            {
               "title": "Speko",
               "file": "../docs/connectors/speko.md"
             },

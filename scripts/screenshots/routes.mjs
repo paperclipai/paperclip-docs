@@ -1240,4 +1240,10 @@ export const MANUAL_CAPTURES = new Set([
   "slack/03-slack-multi-agent-team",
   "slack/04-slack-agent-dm",
   "slack/05-slack-connect-in-paperclip",
+  "slack/01-w2-interactive-question-card",
+  "slack/02-w2-thread-continuity-and-new",
+  "slack/03-w2-multi-agent-slack-bots",
+  "slack/04-w2-invite-people-allowed-channels",
+  "slack/05-w2-routine-cron-schedule",
+  "slack/06-w2-scheduled-dm-briefing",
 ]);
