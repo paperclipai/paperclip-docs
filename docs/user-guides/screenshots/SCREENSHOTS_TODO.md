@@ -203,7 +203,7 @@ Costs tabs live in React state (not URL/hash). Capture each tab by clicking its 
 
 ### Experimental features (`screenshots/light/experimental/`)
 
-Used by `docs/experimental/*`. Seed enables the gating flags (`seed.mjs` step 14e) before capture.
+Used by `docs/experimental/*`. The seed enables the gating flags before capture.
 
 | Filename | URL | Notes |
 |---|---|---|
@@ -359,14 +359,14 @@ Manual follow-ups after the batch:
 ## Target paths and routes (v2026.817.0 release batch)
 
 New surfaces that shipped in v2026.817.0. All of these are seeded automatically —
-`seed-new-surfaces.mjs` proposes the decisions, writes the status-card summaries,
+the seed (`scripts/screenshots/seed/`) proposes the decisions, writes the status-card summaries,
 and raises the secret proposals through genuine agent runs — so the routes below
 render real content rather than empty states. `routes.mjs` is the authoritative
 machine-readable copy; keep the two in step.
 
 ### Decisions (`screenshots/light/decisions/`)
 
-Requires the `enableDecisions` experimental flag (set by `seed.mjs`).
+Requires the `enableDecisions` experimental flag (set by the seed).
 
 | File | Route | Notes |
 |---|---|---|
@@ -427,6 +427,3 @@ screenshot pipeline with `--only github-review` (see its README).
 | Target | Setup stage |
 | --- | --- |
 | `github-review/connect` | Connect GitHub App |
-| `github-review/repositories` | Select repositories |
-| `github-review/identity` | Connect your account |
-| `github-review/prompts` | Configure behavior, review instructions |
