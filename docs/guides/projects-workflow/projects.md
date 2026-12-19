@@ -172,7 +172,9 @@ The **Source repos** section (marked optional) is where you connect the project 
 - **Add GitHub repo** picks a repository from your connected GitHub accounts. If you haven't connected GitHub yet, you can connect it from here. Once a repo is added, the button becomes **Add another repo**.
 - **Existing repo URL** shows a repository URL bound the older way, as a plain link. Click **Edit** to change it.
 
-Repository changes don't auto-save. When you've made your picks, click **Save changes** (or **Discard changes** to undo). You'll see **Changes saved** once they're stored.
+Working across several repos? Pick the one the project uses by default. Once the list has two or more repos, select **Make default** on a repo to make it the default. The default repo's workspace becomes the project's primary workspace (see [Project workspace vs. execution workspaces](#project-workspace-vs-execution-workspaces)). If you remove the default repo from the list, the first remaining repo becomes the default when you save.
+
+Repository changes, including a new default, don't auto-save. When you've made your picks, click **Save changes** (or **Discard changes** to undo). You'll see **Changes saved** once they're stored.
 
 If the project's storage plugin uses Paperclip's GitHub access, saving private repositories can need your permission too. When the project's [background GitHub authorization](#background-github-authorization) doesn't reach every private repository in your picks, or there isn't one yet, a **GitHub account** list appears under the repositories. It offers only your connections that can reach all of those private repositories. Choose one before you click **Save changes**; it replaces the project's authorization.
 

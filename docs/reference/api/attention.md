@@ -299,6 +299,8 @@ Two fields set on create decide routing:
 | `resolverPolicy` | `anyone`, `not_creator`, `human_only` (or a deprecated alias) | The policy requested when the card was created. Optional on create. |
 | `addresseeAgentId` | agent UUID or `null` | Optional. Addresses the card to one specific agent, which is woken to resolve it. Must reference an invokable agent in the same company. |
 
+When an agent creates a new `ask_user_questions` card with `resolverPolicy` set to `human_only` (or `board_only`), the request fails with `422` and code `interaction_agent_human_only_disallowed`. Leave `resolverPolicy` out, or pick another value. The headless [`/ask` route](./headless-board.md#questions-confirmations-and-answers) applies the same rule to `humanOnly`.
+
 The server resolves the requested policy against **company governance** and stores the result on the interaction:
 
 | Field | Meaning |

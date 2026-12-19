@@ -104,12 +104,21 @@ When a sign-in fails, the setup screen tells you why when it can. That works whe
 | *"The provider rejected this OAuth app’s client credentials. Check your client ID and secret and try again."* | Re-copy the **Client ID** and **Client secret** from your OAuth app. |
 | *"The provider refused to authorize this OAuth app. Check your OAuth app configuration and try again."* | Check the OAuth app's configuration in the provider's console. |
 | *"The provider reported an internal error. Try again shortly."* or *"The provider is temporarily unavailable. Try again shortly."* | Wait a moment and try again. |
+| *"The provider refused Paperclip’s automatic sign-in setup. Ask the provider to allowlist Paperclip’s callback URL, or use your own OAuth client ID."* or *"The provider rejected Paperclip’s callback URL during automatic sign-in setup. Ask the provider to allowlist Paperclip’s callback URL, or use your own OAuth client ID."* | Ask the provider to allow Paperclip's callback URL, or connect with your own OAuth client where setup offers it. |
+| *"The provider rate-limited automatic sign-in setup. Wait a moment and try again."* or *"The provider reported a temporary error during automatic sign-in setup. Try again shortly."* | Wait a moment and try again. |
+| *"The provider returned an invalid response during automatic sign-in setup. Try again or use your own OAuth client ID."* | Try again, or connect with your own OAuth client where setup offers it. |
 | *"Slack MCP access is disabled for this app. Ask the Slack app owner to enable Model Context Protocol under Features → Agents & AI Apps, then try again."* | Do what it says. See [Slack as an agent tool](slack.md#slack-as-an-agent-tool). |
 | *"You signed in, but the Paperclip for GitHub app isn’t installed on any account you can use. Install it and choose at least one repository, then try again. An organization owner may need to approve the install."* or *"GitHub access is required. Install Paperclip and grant at least one repository, then try again."* | Select **Install Paperclip on GitHub** or **Manage repositories on GitHub** when the screen offers them, then try again. See [Set up GitHub](github-setup.md#3a-managed-path--authorize-and-choose-repositories-in-github). |
 
 If you declined at the provider, the screen says *"Authorization was cancelled or declined. Your saved connection was not changed."*, or *"Authorization was cancelled. You can try again."* on a connection request. Other failed sign-ins show a message for the reason when Paperclip recognizes it, or else a general one, such as *"Authorization did not complete. Try again when you’re ready."*
 
 Provider sign-in opens in its own tab or window. If you close it early, Paperclip usually tells you the sign-in window closed, and you can try again. If your browser blocks it, Paperclip offers a sign-in link instead, usually **Open sign-in in a new tab**, sometimes with a message such as *"Paperclip couldn’t open the sign-in window. Open sign-in in a new tab to continue."* Click the link, or allow pop-ups for your Paperclip address and try again.
+
+### You cancelled a sign-in partway
+
+You started connecting an app with sign-in and stopped before you finished.
+
+**Cancel** at the top of the **Secure sign-in** or **Secure MCP sign-in** screen removes the connection Paperclip made for this setup, as long as it's a new connection nobody has signed in to yet, and then closes setup. It doesn't remove a connection you were finishing or reconnecting, or one an agent asked for on a task. If the request to remove it fails, a **Couldn’t cancel sign-in** notice says why; select **Cancel** again.
 
 ### The action is refused
 

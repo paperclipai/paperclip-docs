@@ -1676,6 +1676,7 @@ Request body fields:
 - `idempotencyKey` — optional. Recommended for `request_confirmation` interactions tied to a plan revision (e.g. `confirmation:{issueId}:plan:{revisionId}`) so re-sends do not double-create.
 - `continuationPolicy` — one of `none`, `wake_assignee`, or `wake_assignee_on_accept`. It defaults to `wake_assignee` for every kind except `request_confirmation`, which defaults to `none`.
 - `resolverPolicy` — optional. One of `anyone`, `not_creator`, or `human_only` (the deprecated aliases `board_or_agents` and `board_only` still write, normalizing to `anyone` and `human_only`). Names the card's audience — who may resolve it. When omitted, it falls back to the company's per-kind `defaultPolicy`, else the built-in default, which is `anyone` for every kind. A governed action forces `human_only`, and a company `cap` can only narrow it further. See [Agent-addressed interactions](./attention.md#agent-addressed-issue-thread-interactions).
+  An agent creating a new `ask_user_questions` interaction can't set `human_only` (or `board_only`); that request fails with `422` and code `interaction_agent_human_only_disallowed` (`Agents cannot set resolverPolicy to "human_only" on ask_user_questions; omit resolverPolicy.`).
 - `addresseeAgentId` — optional agent UUID (or `null`). Addresses the card to a specific agent, which is then woken to resolve it. Must reference an invokable agent in the same company. See [Agent-addressed interactions](./attention.md#agent-addressed-issue-thread-interactions).
 
 Permissions:

@@ -435,6 +435,21 @@ Validation rules:
 - Passing `isPrimary: true` makes that workspace primary.
 - If you remove the primary workspace, Paperclip promotes another workspace automatically.
 
+### Choosing the Default Repository
+
+In a project with several GitHub repositories, the default repository is the one whose workspace is primary. To pick it while you save the project's repositories, add `defaultRepositoryId` to the body of `PUT /api/projects/{projectId}/repositories`:
+
+```json
+{ "repositoryIds": ["123456", "789012"], "defaultRepositoryId": "789012" }
+```
+
+- `defaultRepositoryId` is optional and must be one of the `repositoryIds`; otherwise the request fails with `400 defaultRepositoryId must be one of repositoryIds`. Like `repositoryIds`, it's a GitHub repository ID written as a string of digits.
+- Paperclip makes that repository's workspace the primary one and clears `isPrimary` on the project's other workspaces.
+- The response is the updated project. The change is logged as `project.repositories_updated`, with `defaultRepositoryId` in the details when you sent one.
+- Only board users can call this route.
+
+The project's `executionWorkspacePolicy` no longer has a `defaultProjectWorkspaceId` field. Use the primary workspace, through `defaultRepositoryId` here or `isPrimary` on a workspace, to choose where project work goes by default.
+
 ### List Workspaces
 
 ```
