@@ -2,32 +2,39 @@
 // Screenshot coverage gate for paperclip-docs.
 //
 // Asserts that every screenshot REFERENCED in docs/**/*.md is also:
-//   1. a CAPTURE_TARGET in scripts/screenshots/routes.mjs (so it is recaptured
-//      automatically) — or listed in MANUAL_CAPTURES there, for the few shots
-//      a single seeded instance cannot stage — and
+//   1. captured by the pipeline: a CAPTURE_TARGET in scripts/screenshots/routes.mjs,
+//      or one of the two-instance PEER_SHOTS; or, for the images no script can
+//      make, listed in MANUAL_CAPTURES (hand-made, a closed list) or
+//      OUTSIDE_PAPERCLIP (another product's screen); and
 //   2. indexed in docs/user-guides/screenshots/registry.json with a non-empty
 //      depends_on (so /sync-docs flags it stale when the underlying UI changes).
 //
-// This is the backstop that prevents documented screenshots from silently
-// drifting out of date: if someone adds an image to a doc without wiring up a
-// capture target, this fails loudly.
+// With --base <ref> it also fails when MANUAL_CAPTURES has a name the base ref
+// does not have. A hand-made image of a Paperclip screen cannot be refreshed
+// and goes out of date silently; that list only shrinks. Add a capture target
+// instead, or, for another product's screen, list the image in OUTSIDE_PAPERCLIP.
 //
 // Theme is collapsed — a doc reference to either light/<x> or dark/<x> is
 // satisfied by a target named <x> (which captures both themes).
 //
-// Exits 1 if any referenced screenshot is untracked. Use --json for machine output.
+// Exits 1 if any check fails. Use --json for machine output.
 //
-// Usage: node scripts/sync/verify-screenshots.mjs [--json]
+// Usage: node scripts/sync/verify-screenshots.mjs [--base REF] [--json]
 
+import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve, relative } from "node:path";
-import { CAPTURE_TARGETS, MANUAL_CAPTURES, STATIC_DIAGRAMS } from "../screenshots/routes.mjs";
+import { CAPTURE_TARGETS, MANUAL_CAPTURES, OUTSIDE_PAPERCLIP, PEER_SHOTS, STATIC_DIAGRAMS } from "../screenshots/routes.mjs";
+import { newManualCaptures } from "./lib/screenshots.mjs";
 
 const ROOT = resolve(new URL("../..", import.meta.url).pathname);
 const DOCS = join(ROOT, "docs");
 const REGISTRY = join(DOCS, "user-guides/screenshots/registry.json");
+const ROUTES_FILE = "scripts/screenshots/routes.mjs";
 const IMAGE_RE = /!\[[^\]]*\]\(([^)]+)\)/g;
-const JSON_OUT = process.argv.includes("--json");
+const argv = process.argv.slice(2);
+const JSON_OUT = argv.includes("--json");
+const BASE = argv.includes("--base") ? argv[argv.indexOf("--base") + 1] : null;
 
 function walk(dir, acc = []) {
   for (const entry of readdirSync(dir)) {
@@ -45,7 +52,8 @@ function toTargetName(screenshotPath) {
   return m ? m[1] : null;
 }
 
-const targetNames = new Set(CAPTURE_TARGETS.map((t) => t.name));
+const targetNames = new Set([...CAPTURE_TARGETS.map((t) => t.name), ...PEER_SHOTS]);
+const handMade = new Set([...MANUAL_CAPTURES, ...OUTSIDE_PAPERCLIP]);
 
 // Build the set of registry files that carry a non-empty depends_on.
 const registry = JSON.parse(readFileSync(REGISTRY, "utf8"));
@@ -74,9 +82,9 @@ for (const file of walk(DOCS)) {
 
 const untracked = []; // referenced but not a capture target
 const unindexed = []; // is a target but no registry entry with depends_on (either theme)
-const manual = []; // hand-captured: must be indexed, cannot be a capture target
+const manual = []; // hand-made: must be indexed, cannot be a capture target
 for (const [name, info] of refs) {
-  if (MANUAL_CAPTURES.has(name)) manual.push(name);
+  if (handMade.has(name)) manual.push(name);
   else if (!targetNames.has(name)) {
     untracked.push({ name, ...info });
     continue;
@@ -86,22 +94,43 @@ for (const [name, info] of refs) {
   if (!lightIndexed && !darkIndexed) unindexed.push({ name, ...info });
 }
 
+// The closed list: nothing may have been added to MANUAL_CAPTURES since the base ref.
+let addedManual = [];
+let baseError = null;
+if (BASE) {
+  const r = spawnSync("git", ["-C", ROOT, "show", `${BASE}:${ROUTES_FILE}`], { encoding: "utf8", maxBuffer: 1024 * 1024 * 64 });
+  if (r.status !== 0) baseError = `could not read ${ROUTES_FILE} at ${BASE}: ${(r.stderr || "").trim().split("\n")[0]}`;
+  else addedManual = newManualCaptures(r.stdout, MANUAL_CAPTURES);
+}
+// A name cannot be both a hand-made image and something the pipeline captures.
+const both = [...handMade].filter((n) => targetNames.has(n)).sort();
+
+const failed = untracked.length || unindexed.length || addedManual.length || both.length || baseError;
+
 if (JSON_OUT) {
-  console.log(JSON.stringify({ referenced: refs.size, manual, untracked, unindexed }, null, 2));
+  console.log(JSON.stringify({ referenced: refs.size, manual, untracked, unindexed, added_manual: addedManual, both, base: BASE, base_error: baseError }, null, 2));
 } else {
   console.log(`verify-screenshots: ${refs.size} screenshots referenced in guide docs.`);
-  if (manual.length) console.log(`  ${manual.length} are hand-captured (MANUAL_CAPTURES): staleness is tracked, recapture is manual.`);
+  if (manual.length) console.log(`  ${manual.length} are hand-made (MANUAL_CAPTURES, OUTSIDE_PAPERCLIP): staleness is tracked, no script can refresh them.`);
   if (untracked.length) {
     console.log(`\n✗ ${untracked.length} referenced screenshot(s) are NOT capture targets (will go stale silently):`);
-    for (const u of untracked) console.log(`   - ${u.name}  (in ${u.doc})  → add a target in scripts/screenshots/routes.mjs`);
+    for (const u of untracked) console.log(`   - ${u.name}  (in ${u.doc})  → add a target in ${ROUTES_FILE}`);
   }
   if (unindexed.length) {
     console.log(`\n✗ ${unindexed.length} target(s) have no registry entry with depends_on (run npm run screenshots:sync-registry):`);
     for (const u of unindexed) console.log(`   - ${u.name}`);
   }
-  if (!untracked.length && !unindexed.length) {
-    console.log("✓ every documented screenshot is a tracked, indexed capture target.");
+  if (addedManual.length) {
+    console.log(`\n✗ ${addedManual.length} hand-made image(s) were added to MANUAL_CAPTURES since ${BASE}. That list is closed:`);
+    for (const n of addedManual) console.log(`   - ${n}`);
+    console.log("   A Paperclip screen gets a capture target in CAPTURE_TARGETS (scripts/screenshots/README.md → \"Adding a target\").");
+    console.log("   An image of another product's screen (Slack, GitHub) goes in OUTSIDE_PAPERCLIP instead.");
+  }
+  if (both.length) console.log(`\n✗ ${both.length} name(s) are listed as hand-made and are also captured by the pipeline; remove them from the hand-made list: ${both.join(", ")}`);
+  if (baseError) console.log(`\n✗ ${baseError}`);
+  if (!failed) {
+    console.log(`✓ every documented screenshot is tracked and indexed${BASE ? `, and no hand-made image was added since ${BASE}` : ""}.`);
   }
 }
 
-process.exit(untracked.length || unindexed.length ? 1 : 0);
+process.exit(failed ? 1 : 0);

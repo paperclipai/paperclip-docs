@@ -62,3 +62,18 @@ jobs:
       - name: Preview host noindex
         if: always()
         run: npm run docs:test:pages-dev-noindex
+
+      # Every embedded screenshot is one the pipeline captures. On a pull
+      # request it also fails when a hand-made image was added to the closed
+      # MANUAL_CAPTURES list (scripts/screenshots/routes.mjs explains what to
+      # do instead).
+      - name: Screenshot tracking
+        if: always()
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            node scripts/sync/verify-screenshots.mjs --base "origin/$BASE_REF"
+          else
+            node scripts/sync/verify-screenshots.mjs
+          fi

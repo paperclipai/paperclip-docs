@@ -67,7 +67,7 @@ async function loadSeedIds() {
 }
 
 /** Get the current HEAD SHA of the parent repo. */
-async function parentHeadSha() {
+export async function parentHeadSha() {
   try {
     const { stdout } = await execFileAsync("git", ["-C", PARENT_REPO, "rev-parse", "HEAD"]);
     return stdout.trim();
@@ -97,7 +97,7 @@ async function parentGit(args) {
  * that contains the commit (tag → describe → containing branch), falling back to
  * the short SHA. `captured_sha` still pins the exact commit either way.
  */
-async function parentRefName() {
+export async function parentRefName() {
   const branch = await parentGit(["symbolic-ref", "--quiet", "--short", "HEAD"]);
   if (branch) return branch;
 
@@ -733,6 +733,57 @@ export async function assertImageHasContent(page, path, minContent = 0.01) {
   if (share < minContent) throw new Error(`image is near-uniform (${(share * 100).toFixed(2)}% non-background pixels): splash or blank page`);
 }
 
+/** Record on the registry entries of `files` that they were captured from the current parent checkout. */
+export async function stampRegistry(files) {
+  const wanted = new Set(files);
+  const [sha, refName] = [await parentHeadSha(), await parentRefName()];
+  if (!sha || !wanted.size) return 0;
+  const registry = JSON.parse(await readFile(REGISTRY_PATH, "utf8"));
+  let n = 0;
+  registry.entries = registry.entries.map((entry) => {
+    if (!wanted.has(entry.file)) return entry;
+    n++;
+    return { ...entry, captured_against: refName, captured_sha: sha };
+  });
+  await writeFile(REGISTRY_PATH, JSON.stringify(registry, null, 2) + "\n", "utf8");
+  return n;
+}
+
+/**
+ * The text a reader can see inside the shot, in reading order: every text node whose centre lies inside the
+ * crop and is not covered by something else (a dialog's backdrop, an overflow edge). Saved next to the images
+ * as the shot's fingerprint: `compare.mjs` strips dates and numbers from it and tells a renamed label or a
+ * new section apart from a date that moved. Pixels cannot do that.
+ */
+export async function visibleText(page, rect) {
+  return page.evaluate((box) => {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const area = box ?? { x: 0, y: 0, width: vw, height: vh };
+    const found = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.nodeValue.replace(/\s+/g, " ").trim();
+      const el = node.parentElement;
+      if (!text || !el || el.closest("script, style, noscript")) continue;
+      range.selectNodeContents(node);
+      const r = range.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) continue;
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      if (cx < area.x || cx > area.x + area.width || cy < area.y || cy > area.y + area.height) continue;
+      if (cx < 0 || cy < 0 || cx >= vw || cy >= vh) continue;
+      const style = getComputedStyle(el);
+      if (style.visibility === "hidden" || Number(style.opacity) === 0) continue;
+      const hit = document.elementFromPoint(cx, cy);
+      if (!hit || !(hit === el || el.contains(hit) || hit.contains(el))) continue;
+      found.push({ text, x: r.left, y: r.top });
+    }
+    // Reading order: rows of 10 px, left to right inside a row.
+    found.sort((a, b) => (Math.round(a.y / 10) - Math.round(b.y / 10)) || (a.x - b.x));
+    return found.map((f) => f.text);
+  }, rect ?? null);
+}
+
 // ── Core capture function ─────────────────────────────────────────────────────
 
 /**
@@ -819,7 +870,7 @@ export default async function capture(opts = {}) {
 
   if (work.length === 0) {
     console.log("capture: nothing to do.");
-    return { ok: [], failures };
+    return { ok: [], failures, retried: [], texts: {} };
   }
 
   console.log(`capture: capturing ${work.length} screenshot(s)…`);
@@ -834,6 +885,8 @@ export default async function capture(opts = {}) {
 
   // Track which registry entries we stamped this run.
   const stampedFiles = new Set();
+  const texts = new Map(); // target name → visible text lines (see visibleText)
+  const retried = [];
 
   const captureStartedAt = new Date();
   const browser = await launchBrowser();
@@ -1000,6 +1053,7 @@ export default async function capture(opts = {}) {
       // `clip` captures a single element (e.g. one dashboard panel) instead of
       // the whole page. Falls back to a full-page shot if the element is missing.
       let clipped = false;
+      let shotRect = null; // the crop the screenshot used; null is the whole viewport
       // `clipContent`: crop to the union box of what is drawn inside a container
       // (e.g. the org-chart tree inside its mostly empty pan/zoom canvas),
       // ignoring anything matching `exclude`, plus `padding` px.
@@ -1029,6 +1083,7 @@ export default async function capture(opts = {}) {
           }, { exclude: target.clipContent.exclude ?? null, padding: target.clipContent.padding, padOutside: !!target.clipContent.padOutside });
           if (box && box.width > 0 && box.height > 0) {
             await page.screenshot({ path: outPath, clip: box });
+            shotRect = box;
             clipped = true;
           }
         } catch (err) {
@@ -1058,7 +1113,8 @@ export default async function capture(opts = {}) {
           const x = Math.max(0, bb.x - pad), y = Math.max(0, bb.y - padTop);
           // maxWidth/maxHeight: keep only the top-left part of a large element (half-frame shots of <main>)
           const maxW = target.clip.maxWidth ?? Infinity, maxH = target.clip.maxHeight ?? Infinity;
-          await page.screenshot({ path: outPath, clip: { x, y, width: Math.min(vp.width - x, bb.width + 2 * pad, maxW), height: Math.min(vp.height - y, bb.y + bb.height + pad - y, maxH) } });
+          shotRect = { x, y, width: Math.min(vp.width - x, bb.width + 2 * pad, maxW), height: Math.min(vp.height - y, bb.y + bb.height + pad - y, maxH) };
+          await page.screenshot({ path: outPath, clip: shotRect });
           clipped = true;
         } catch (err) {
           throw new Error(`clip failed: ${err.message.split("\n")[0]}`);
@@ -1068,6 +1124,8 @@ export default async function capture(opts = {}) {
         await page.screenshot({ path: outPath });
       }
       await assertImageHasContent(page, outPath, target.minContent);
+      // One fingerprint per target: the text is the same in both themes, so the first theme shot provides it.
+      if (!texts.has(target.name)) texts.set(target.name, await visibleText(page, shotRect).catch(() => null));
       await rename(outPath, finalPath).catch(async (err) => {
         if (err.code !== "EXDEV") throw err;
         await copyFile(outPath, finalPath);
@@ -1077,6 +1135,7 @@ export default async function capture(opts = {}) {
       } catch (err) {
         if (attempt === 1) {
           retry = true;
+          retried.push({ file, error: err.message.split("\n")[0] });
           console.warn(`capture: RETRY [${theme}] ${target.name} after: ${err.message.split("\n")[0]}`);
         } else {
           failures.push({ file, error: err.message.split("\n")[0] });
@@ -1116,7 +1175,8 @@ export default async function capture(opts = {}) {
       console.warn("capture: could not write registry.json:", err.message);
     }
   }
-  return { ok: [...stampedFiles], failures };
+  for (const [name, lines] of texts) if (!lines) texts.delete(name);
+  return { ok: [...stampedFiles], failures, retried, texts: Object.fromEntries(texts) };
 }
 
 // ── CLI entry point ───────────────────────────────────────────────────────────

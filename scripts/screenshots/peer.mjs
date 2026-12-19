@@ -21,13 +21,16 @@
  *   node scripts/screenshots/peer.mjs --serve    boot and seed both, then stay up (Ctrl-C stops both)
  *   node scripts/screenshots/peer.mjs --theme light|dark|both   (default both)
  *   node scripts/screenshots/peer.mjs --keep     keep both instance homes
+ *   node scripts/screenshots/peer.mjs --at ref   capture from the pipeline's own checkout of that commit or tag
+ *   node scripts/screenshots/peer.mjs --out dir  dry run: images, `peer-text.json` and `peer-result.json` go to
+ *                                                `dir`; the docs images, registry and text baseline stay as they are
  *
  * Environment: PAPERCLIP_REPO, PAPERCLIP_SCREENSHOT_NODE, PAPERCLIP_SCREENSHOT_CHROMIUM as for run.mjs.
  * PEER_RECEIVER_PORT (3201), PEER_SENDER_PORT (3202): the page names these addresses, so keep the defaults.
  * PEER_RECEIVER_HOME, PEER_SENDER_HOME: instance homes (default: new temp dirs).
  */
 import { spawn } from "node:child_process";
-import { mkdtempSync, mkdirSync, rmSync, existsSync, createWriteStream, readFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, rmSync, existsSync, createWriteStream, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,6 +39,17 @@ const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const flag = (f) => { const i = args.indexOf(f); return i === -1 ? undefined : args[i + 1]; };
 const has = (f) => args.includes(f);
+
+// --at: prepare the product checkout once, in the parent; the two instance children inherit PAPERCLIP_REPO.
+if (flag("--at") && !flag("--instance")) {
+  const { prepareCheckout } = await import("./lib/checkout.mjs");
+  try {
+    process.env.PAPERCLIP_REPO = prepareCheckout({ at: flag("--at") }).dir;
+  } catch (err) {
+    console.error(`peer: ${err.message}`);
+    process.exit(2);
+  }
+}
 
 /** What each instance holds. */
 const ROLES = {
@@ -169,6 +183,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && !flag("--instance")) {
   process.on("SIGTERM", () => teardown(143));
   const t0 = Date.now();
   let code = 0;
+  const dryDir = flag("--out") ? resolve(flag("--out")) : null;
+  if (dryDir) mkdirSync(dryDir, { recursive: true });
+  const outcome = { captured: [], failures: [], texts: {}, error: null };
   try {
     // One after the other: each boot picks a free Postgres port, and two scans at once could pick the same one.
     const receiver = startChild("receiver", RECEIVER_PORT);
@@ -181,11 +198,26 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && !flag("--instance")) {
       await new Promise(() => {});
     }
     const { shootPeer } = await import("./peer-flow.mjs");
-    const r = await shootPeer({ receiverUrl: RECEIVER_URL, senderUrl: SENDER_URL, homes, theme: flag("--theme") ?? "both" });
+    const r = await shootPeer({ receiverUrl: RECEIVER_URL, senderUrl: SENDER_URL, homes, theme: flag("--theme") ?? "both", ...(dryDir ? { outDir: dryDir } : {}) });
+    Object.assign(outcome, { captured: r.ok, failures: r.failures, texts: r.texts });
     if (r.failures.length) code = 1;
+    if (!dryDir) {
+      // A real capture: the images are in the docs tree, so record what they were shot from.
+      const { stampRegistry } = await import("./capture.mjs");
+      const { updateBaseline } = await import("./lib/fingerprint.mjs");
+      const stamped = await stampRegistry(r.ok);
+      updateBaseline(r.texts);
+      console.log(`peer: stamped ${stamped} registry entries; text baseline updated for ${Object.keys(r.texts).length} shot(s).`);
+    }
   } catch (err) {
     console.error(`peer: FAILED: ${err.message}`);
+    outcome.error = err.message;
     code = 1;
+  }
+  if (dryDir) {
+    const { texts, ...rest } = outcome;
+    writeFileSync(resolve(dryDir, "peer-text.json"), JSON.stringify(texts, null, 1) + "\n");
+    writeFileSync(resolve(dryDir, "peer-result.json"), JSON.stringify({ ...rest, seconds: Math.round((Date.now() - t0) / 1000) }, null, 2) + "\n");
   }
   console.log(`peer: finished in ${Math.round((Date.now() - t0) / 1000)} s`);
   await teardown(code);

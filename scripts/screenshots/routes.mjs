@@ -1809,19 +1809,26 @@ export const STATIC_DIAGRAMS = new Set([
   "heroes/slack-hero",
 ]);
 
-// Screenshots captured by hand because the pipeline cannot stage them: the
-// seeded instance is a single local Paperclip, and these need two instances
-// talking to each other. They are still indexed in registry.json with a
-// `depends_on`, so /sync-docs flags them stale when the UI behind them
-// changes; recapturing them is a manual job. Keep this list short: anything a
-// single seeded instance can show belongs in CAPTURE_TARGETS.
+/**
+ * The six shots of "connect two Paperclip instances", in the order the flow takes them. They need two
+ * instances, so `peer.mjs` captures them (`npm run screenshots:peer`), not `run.mjs`.
+ */
+export const PEER_SHOTS = [
+  "receiver-address", "paste-address", "check-link", "approve", "connection", "task-arrived",
+].map((s) => `connectors/paperclip-peer-${s}`);
+
+/** The pages that flow opens, for the coverage report (which screens of the product have a screenshot). */
+export const PEER_ROUTES = ["/{salPrefix}/apps/assistant-connection", "/{prefix}/apps/byo", "/{salPrefix}/issues/{issueId}"];
+
+// Images made by hand. No script can refresh them, so each one goes out of date
+// silently: they are still indexed in registry.json with a `depends_on`, which
+// only says that the code behind them changed.
+//
+// THIS LIST IS CLOSED. `verify-screenshots.mjs --base <ref>` fails when a name
+// is added to it. A new image of a Paperclip screen is a capture target in
+// CAPTURE_TARGETS (with the demo data it needs), never a hand-made image or a
+// mock-up. An image of another product's screen goes in OUTSIDE_PAPERCLIP.
 export const MANUAL_CAPTURES = new Set([
-  "connectors/paperclip-peer-receiver-address",
-  "connectors/paperclip-peer-paste-address",
-  "connectors/paperclip-peer-check-link",
-  "connectors/paperclip-peer-approve",
-  "connectors/paperclip-peer-connection",
-  "connectors/paperclip-peer-task-arrived",
   "adapters/antigravity-setup-connect",
   "adapters/antigravity-plan-approval",
   "adapters/antigravity-runtime-team",
@@ -1850,3 +1857,11 @@ export const MANUAL_CAPTURES = new Set([
   "slack/05-w2-routine-cron-schedule",
   "slack/06-w2-scheduled-dm-briefing",
 ]);
+
+// Images of another product's screen (a Slack thread, a GitHub pull request),
+// which this pipeline cannot open. New ones are listed here, one per line with
+// the product named in a comment. Nothing that shows the Paperclip UI belongs
+// here.
+export const OUTSIDE_PAPERCLIP = new Set([
+]);
+
