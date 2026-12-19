@@ -17,21 +17,34 @@ The story is pinned to one day ("D0", "now" is 09:40 UTC), so every relative tim
 
 ## Prerequisites
 
-1. **A Paperclip checkout with dependencies installed.** Point `PAPERCLIP_REPO` at it. The pipeline runs the
-   server from source (`cli/src/index.ts` through the server's `tsx`). Shots are only as current as that checkout.
+1. **A Paperclip checkout at the commit you want to show.** Pass `--at <tag or commit>` and the pipeline keeps
+   its own (`lib/checkout.mjs`): it clones once into `~/.cache/paperclip-sync/screenshots-checkout`
+   (`PAPERCLIP_SCREENSHOT_CHECKOUT` to move it), checks out that commit, runs `pnpm install --frozen-lockfile`
+   when the lockfile changed, and builds the plugin SDK and the two bundled plugins the seed installs. It needs
+   `git` and `pnpm` on `PATH`. To capture from a checkout of your own instead, leave `--at` out and point
+   `PAPERCLIP_REPO` at it, with dependencies installed and `@paperclipai/plugin-llm-wiki` and
+   `@paperclipai/plugin-file-browser-example` built (a missing `dist/` fails the surfaces phase and names the
+   command to run). The pipeline runs the server from source (`cli/src/index.ts` through the server's `tsx`).
 2. **Node 24.11 or newer** for the server. The scripts use the Node that runs them unless
    `PAPERCLIP_SCREENSHOT_NODE` names another binary; an older version stops the run with a clear message.
 3. **Playwright Chromium.** `npx playwright install chromium` once, or set `PAPERCLIP_SCREENSHOT_CHROMIUM` to a
    Chromium executable. A missing browser fails the run with both fixes named (`lib/browser.mjs`).
-4. **Bundled plugins built** (for plugin and wiki shots). The seed installs
-   `@paperclipai/plugin-llm-wiki` and `@paperclipai/plugin-file-browser-example` from the checkout. If a plugin has
-   no `dist/`, the surfaces phase fails and names the command to run, e.g.
-   `cd <checkout>/packages/plugins/plugin-llm-wiki && pnpm build`.
+
+**Settings for this machine** go in `~/.config/paperclip-docs/screenshots.env` (or the file
+`PAPERCLIP_SCREENSHOT_ENV` names), one `KEY=VALUE` per line. Every pipeline script reads it
+(`lib/local-env.mjs`), so an unattended run needs no shell profile. Only the pipeline's own variables are taken
+from it, and one already set in the environment wins:
+
+```sh
+PAPERCLIP_SCREENSHOT_NODE=/path/to/node-24/bin/node
+PAPERCLIP_SCREENSHOT_CHROMIUM=/path/to/chromium
+```
 
 ## One command
 
 ```sh
-PAPERCLIP_REPO=/path/to/paperclip npm run screenshots:refresh
+npm run screenshots:refresh -- --at v2026.1214.0 --all     # every image, from that release
+npm run screenshots:peer -- --at v2026.1214.0              # the six two-instance images, afterwards
 ```
 
 **Capture window: run between 09:40 and 24:00 UTC, ideally right after 09:40.** Only the browser clock is
@@ -83,8 +96,9 @@ contain a weekday name or a date.
    written image is then checked too: a near-uniform image (under 1% of pixels away from the dominant colour,
    which is what a splash or blank page looks like) fails the target. Each PNG is written to a temp file
    outside the repo and moved into place only on success.
-5. **Registry.** `sync-registry.mjs` merges routes and `dependsOn` into `registry.json`; captured entries are
-   stamped with the checkout's commit.
+5. **Registry and text fingerprint.** `sync-registry.mjs` merges routes and `dependsOn` into `registry.json`;
+   captured entries are stamped with the checkout's commit. The text a reader can see in each shot is written to
+   `baseline-text.json`, with dates, numbers and ids replaced by placeholders (see "Dry capture" below).
 6. **Teardown.** The server and Postgres stop on success, on error and on Ctrl-C; the home is removed unless
    `--keep`. The exit code is 1 when anything failed, with a summary of every failure.
 
@@ -103,6 +117,8 @@ target while the dev server compiles each page for the first time.
 | `--stale f1,f2` | Only these registry files. |
 | `--keep` | Keep the instance home after the run (inspect it, or reuse it). |
 | `--any-time` | Run outside the capture window (see above). |
+| `--at <ref>` | Capture from the pipeline's own checkout of this product tag or commit (see "Prerequisites"). |
+| `--out <dir>` | Dry run: images, `text.json` and `result.json` go to `<dir>`; the docs images, the registry and the text baseline are not touched, and a failed seed phase does not stop the run. `screenshots:check` uses it. |
 | `--serve` | Boot and seed, then stay up for iterating; Ctrl-C stops it. |
 | `--reuse` | Start on an existing `PAPERCLIP_SCREENSHOT_HOME` instead of a new one (with `--skip-seed` to skip seeding). |
 
@@ -115,7 +131,8 @@ target while the dev server compiles each page for the first time.
 | `screenshots:seed` | `seed/index.mjs` | Seed a running instance (`--company`, `--from`, `--until`, `--only <step>`). Writes `.seed-ids.json` (gitignored) for route tokens. |
 | `screenshots:capture` | `capture.mjs` | Capture against a running, seeded instance. Same `--all`/`--only`/`--theme`/`--stale` flags. |
 | `screenshots:sync-registry` | `sync-registry.mjs` | Sync routes and `dependsOn` from `routes.mjs` into `registry.json`. |
-| `screenshots:peer` | `peer.mjs`, `peer-flow.mjs` | The six `connectors/paperclip-peer-*` images (connect two instances). Boots two instances, Saltmarsh Studio on `localhost:3201` (restarted in authenticated mode, owned by Nora Lindqvist through the board-claim link) and Larkspoon on `localhost:3202`, connects them through the UI, sends SAL-6 through a gateway client token, shoots light and dark, stops both. About 10 min. `--serve` to keep both up, `--keep` to keep the homes. These names stay in `MANUAL_CAPTURES`. |
+| `screenshots:peer` | `peer.mjs`, `peer-flow.mjs` | The six `connectors/paperclip-peer-*` images (connect two instances). Boots two instances, Saltmarsh Studio on `localhost:3201` (restarted in authenticated mode, owned by Nora Lindqvist through the board-claim link) and Larkspoon on `localhost:3202`, connects them through the UI, sends SAL-6 through a gateway client token, shoots light and dark, stops both. About 10 min. `--serve` to keep both up, `--keep` to keep the homes, `--at <ref>` and `--out <dir>` as for `run.mjs`. Their names are `PEER_SHOTS` in `routes.mjs`. |
+| `screenshots:check` | `check.mjs`, `compare.mjs` | The dry capture: `-- --at <ref>` shoots everything against that commit without changing the repo and reports what fails and what no longer matches. See "Dry capture" below. |
 | `screenshots:assets` | `assets/make-assets.mjs` | Re-render the demo files the seed uploads (logo, people, ad creatives, PDFs, CSVs) into `assets/out/`. Only needed after editing a template; the outputs are committed. |
 | — | `samples.mjs` | `node scripts/screenshots/samples.mjs <outDir> [--only x]`: a fixed review set of representative pages, shot into `outDir` without touching the docs images. |
 
@@ -124,10 +141,17 @@ target while the dev server compiles each page for the first time.
 ```
 run.mjs                 orchestrator (instance → seed phases → captures → registry → teardown)
 capture.mjs             Playwright capture engine
+check.mjs               the dry capture (checkout → run.mjs --out → peer.mjs --out → compare)
+compare.mjs             a dry run against the committed images; the text changes of a real capture (--since)
+baseline-text.json      text fingerprint of every committed image (written by a capture, never by hand)
 routes.mjs              CAPTURE_TARGETS: name, route, themes, readiness and framing options
 samples.mjs             the review set
 config.mjs              ports, paths, env vars
 lib/instance.mjs        isolated, offline instance (start/stop, stubs, free Postgres port)
+lib/checkout.mjs        the pipeline's own product checkout at one commit (--at)
+lib/local-env.mjs       this machine's settings file
+lib/fingerprint.mjs     text fingerprints: normalizing, comparing, the baseline file
+lib/png.mjs             PNG reading and pixel comparison without dependencies
 lib/engine.mjs          seed state per home, step recording, loud failure
 lib/api.mjs, env.mjs    REST helper, instance paths, database access
 lib/story-time.mjs      the story clock (D0; override with PAPERCLIP_SCREENSHOT_D0=YYYY-MM-DD)
@@ -153,6 +177,11 @@ how something is written into Paperclip, edit the phase that writes it.
    kind of data, with its text in `content/<company>/`.
 3. With an instance up (`npm run screenshots:serve`), run `npm run screenshots:capture -- --only <name>` and
    open both PNGs. Then `npm run screenshots:sync-registry` to give it a registry entry.
+
+A new image of a Paperclip screen is always a target. `MANUAL_CAPTURES` in `routes.mjs` (hand-made images
+no script can refresh) is a closed list: `sync:verify-screenshots -- --base <ref>` and the docs checks on a pull
+request fail when a name is added to it. An image of another product's screen (Slack, GitHub) is listed in
+`OUTSIDE_PAPERCLIP`.
 
 ### Adding a company
 
@@ -194,6 +223,52 @@ Add `content/<company>/` and `seed/<company>/index.mjs` exporting its phases
 - `viewport` for a taller page, `experimental` for per-shot experimental flags (restored afterwards),
   `block` (regex) to answer non-GET requests locally so a shot does not change state (for example marking a
   chat read, or a refresh that would reach an outside service).
+
+## Dry capture: is the set still true?
+
+```sh
+npm run screenshots:check -- --at <tag or commit>      # about 50 minutes; --only a,b for a few targets
+```
+
+Paperclip changes every day and the images are recaptured only for a release. The dry capture is how the gap
+is seen in between: it shoots every target against the given commit into a scratch directory
+(`/tmp/paperclip-sync/screenshots-dry/<sha>-<time>/`), changes nothing in the repo, and sorts the targets into:
+
+- **failed**: the target can no longer be shot (a wait text is gone, a selector no longer matches, a seed step
+  broke). The next real capture would fail on it too.
+- **changed**: the image differs from the committed one in a way the calendar does not explain.
+  `text`: labels, headings or copy came or went; `size`: the crop has other dimensions; `pixels`: over 10% of
+  the pixels differ with the same text and size (a restyle).
+- **unchanged**.
+
+Pixels alone cannot make that call. Two captures of the same product on different days differ in up to about
+5% of their pixels (dates on chart axes, weekday names, amounts around the first of the month), measured over
+the whole set, while a renamed button changes far fewer. So each shot also records the text a reader can see
+in it; `lib/fingerprint.mjs` replaces dates, weekdays, numbers and generated ids with placeholders, and what is
+left is compared with `baseline-text.json`. A real capture rewrites the baseline entries of the targets it
+shot; `node scripts/screenshots/compare.mjs --since <git ref>` then lists the screenshots whose text changed,
+which are the ones to open before committing.
+
+It exits 0 when everything was shot and matches, 1 when something failed or differs, and 2 when it could not
+run at all (nothing was measured). It runs from a copy of the pipeline taken at the start, on its own port,
+so it can run beside other work in the repo, including a second check with `--only`. Two captures share the
+`--at` checkout only at the same commit: one that asks for another commit is refused until the first ends.
+
+The nightly docs sync runs it against its pin and writes the result into `SCREENSHOTS_PENDING.md`
+(`skills/sync-docs/nightly.md`); a release recaptures for real and cannot ship otherwise
+(`skills/sync-docs/release.md`).
+
+`--only <target> --adopt-new` is for a target that has no image yet: after a clean check its two images are
+copied into the docs tree with a registry entry and a fingerprint. It never replaces an existing image.
+
+### Which screens have no screenshot
+
+The docs sync also compares the product's route table (`ui/src/App.tsx`) with the capture targets
+(`scripts/sync/lib/ui-routes.mjs`) and lists the pages no image shows, with the ones added since the last run
+on top. A page counts as shown when a target's `route` opens it, or, for a page a target reaches by clicking,
+when the target names the page's source file in `dependsOn`. So keep `dependsOn` true: it is what marks an
+image stale when the code moves, and what tells the sync a screen is covered. Redirects and the product's own
+test and design-lab routes (`INTERNAL_ROUTES`) are not counted.
 
 ## Rules
 

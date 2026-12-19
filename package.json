@@ -28,6 +28,8 @@
     "sync:detect-renames": "node scripts/sync/detect-renames.mjs",
     "sync:verify-edit": "node scripts/sync/verify-edit.mjs",
     "sync:verify-screenshots": "node scripts/sync/verify-screenshots.mjs",
+    "sync:verify-screenshots-current": "node scripts/sync/verify-screenshots-current.mjs",
+    "sync:screenshots-pending": "node scripts/sync/screenshots-pending.mjs",
     "sync:prepare": "node scripts/sync/prepare.mjs",
     "sync:gates": "node scripts/sync/gates.mjs",
     "sync:audit": "node scripts/sync/audit.mjs",
@@ -44,6 +46,7 @@
     "screenshots:serve": "node scripts/screenshots/run.mjs --serve",
     "screenshots:refresh:all": "node scripts/screenshots/run.mjs --all",
     "screenshots:peer": "node scripts/screenshots/peer.mjs",
+    "screenshots:check": "node scripts/screenshots/check.mjs",
     "docs:test:prompt-blocks": "node scripts/verify-prompt-blocks.mjs"
   },
   "devDependencies": {

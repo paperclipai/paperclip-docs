@@ -19,6 +19,8 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync, chmodSync, symlinkS
 import { resolve, delimiter } from "node:path";
 import {
   BASE_URL,
+  PORT,
+  isPortFree,
   PARENT_REPO,
   scratchHome,
   instanceEnv,
@@ -165,6 +167,13 @@ export async function startInstance({ home = scratchHome(), reuse = false, log =
   const paths = runtimePaths(home);
   if (!reuse && existsSync(instanceConfigPath(home))) {
     throw new Error(`screenshots: ${home} already holds an instance. Use a new PAPERCLIP_SCREENSHOT_HOME (or remove it).`);
+  }
+  // Something already listening here would answer the health check, and the seed would write into it.
+  // A restart on the same home (reuse) may find its own previous server still letting go of the port: wait.
+  let portFree = await isPortFree(PORT);
+  for (let i = 0; i < 30 && !portFree; i++) { await sleep(500); portFree = await isPortFree(PORT); }
+  if (!portFree) {
+    throw new Error(`screenshots: port ${PORT} is in use (another capture, or another program). Wait for it, or set PAPERCLIP_SCREENSHOT_PORT.`);
   }
   mkdirSync(home, { recursive: true });
   prepareShims(paths, nodeBin);

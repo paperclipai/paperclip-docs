@@ -19,15 +19,14 @@ import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 import { NOW as STORY_NOW } from "./lib/story-time.mjs";
 import { launchBrowser } from "./lib/browser.mjs";
+import { PEER_SHOTS } from "./routes.mjs";
 import { VIEWPORT, DEVICE_SCALE, SHOTS_DIR, REGISTRY_PATH, openInstanceDb } from "./config.mjs";
 import {
   CAPTURE_CLOCK, themeInitScript, installEnvPathMasking, maskEnvPaths, waitForPageSettled,
-  assertAppReady, assertImageHasContent,
+  assertAppReady, assertImageHasContent, visibleText,
 } from "./capture.mjs";
 
-export const PEER_SHOTS = [
-  "receiver-address", "paste-address", "check-link", "approve", "connection", "task-arrived",
-].map((s) => `connectors/paperclip-peer-${s}`);
+export { PEER_SHOTS };
 
 /** The task Larkspoon's agent files on Saltmarsh Studio (content bible: Family Plans launch, Saltmarsh newsletter). */
 const TASK = {
@@ -86,7 +85,7 @@ async function setTheme(page, theme) {
   await page.waitForTimeout(400);
 }
 
-export function createShooter({ outDir, themes, failures, ok }) {
+export function createShooter({ outDir, themes, failures, ok, texts = {} }) {
   return async function shoot(page, name, theme, { shell = true, clip } = {}) {
     const file = `${theme}/${name}.png`;
     const finalPath = resolve(outDir, file);
@@ -96,8 +95,11 @@ export function createShooter({ outDir, themes, failures, ok }) {
       await page.waitForTimeout(500);
       await maskEnvPaths(page);
       await assertAppReady(page, { shell }, theme);
-      await page.screenshot({ path: tmp, ...(clip ? { clip: await clip(page) } : {}) });
+      const rect = clip ? await clip(page) : null;
+      await page.screenshot({ path: tmp, ...(rect ? { clip: rect } : {}) });
       await assertImageHasContent(page, tmp);
+      // The shot's text fingerprint (see capture.mjs visibleText); the first theme shot provides it.
+      if (!(name in texts)) { const lines = await visibleText(page, rect).catch(() => null); if (lines) texts[name] = lines; }
       await mkdir(resolve(finalPath, ".."), { recursive: true });
       await rename(tmp, finalPath).catch(async (err) => { if (err.code !== "EXDEV") throw err; await copyFile(tmp, finalPath); });
       ok.push(file);
@@ -299,8 +301,8 @@ async function dateTaskOntoStory(home, issueId) {
 
 export async function shootPeer({ receiverUrl, senderUrl, homes, theme = "both", outDir = SHOTS_DIR }) {
   const themes = theme === "both" ? ["light", "dark"] : [theme];
-  const failures = [], ok = [];
-  const shoot = createShooter({ outDir, themes, failures, ok });
+  const failures = [], ok = [], texts = {};
+  const shoot = createShooter({ outDir, themes, failures, ok, texts });
   shoot.failures = failures;
   const receiverCookie = await signInCookie(receiverUrl);
   shoot.receiver = { receiverUrl, receiverCookie };
@@ -377,7 +379,7 @@ export async function shootPeer({ receiverUrl, senderUrl, homes, theme = "both",
     await shootStatic(browser, shoot, themes, PEER_SHOTS[5], `${receiverUrl}/${SAL}/issues/${issue.identifier}`, {
       readyText: TASK.title,
     });
-    return { failures, ok, saltmarsh, larkspoon, connectionUrl, connection: connection.name, tool: sent.createName, issue: issue.identifier };
+    return { failures, ok, texts, saltmarsh, larkspoon, connectionUrl, connection: connection.name, tool: sent.createName, issue: issue.identifier };
   } finally {
     await browser.close();
   }

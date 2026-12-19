@@ -4,6 +4,7 @@
  * All other scripts in this directory import from here so values stay in one place.
  */
 
+import "./lib/local-env.mjs"; // this machine's settings, before anything below reads the environment
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { createRequire } from "node:module";
@@ -55,9 +56,10 @@ export const REGISTRY_PATH = resolve(SHOTS_DIR, "registry.json");
 
 /**
  * Gitignored JSON file written by the seed (seed/route-ids.mjs) containing the entity IDs created on
- * the demo instance (company, agents, project, …).
+ * the demo instance (company, agents, project, …). One instance, one file: a second run at the same time
+ * must name its own with PAPERCLIP_SCREENSHOT_SEED_IDS (check.mjs does), or each would read the other's ids.
  */
-export const SEED_IDS_PATH = resolve(__dirname, ".seed-ids.json");
+export const SEED_IDS_PATH = resolve(process.env.PAPERCLIP_SCREENSHOT_SEED_IDS || resolve(__dirname, ".seed-ids.json"));
 
 /**
  * Absolute path to the parent Paperclip repo.
@@ -173,7 +175,7 @@ export function instanceConfigPath(home = scratchHome()) {
 }
 
 /** Resolve true if nothing is listening on 127.0.0.1:<port>. */
-function isPortFree(port) {
+export function isPortFree(port) {
   return new Promise((res) => {
     const srv = net.createServer();
     srv.once("error", () => res(false));

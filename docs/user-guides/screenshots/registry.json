@@ -694,74 +694,68 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/mcp-connect/:requestId",
-      "captured_against": "master",
-      "captured_sha": "12635af2735a3dd3e7fd8f0b4296db0c0897ceef",
+      "captured_against": "v2026.1214.0",
+      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
       "depends_on": [
         "ui/src/pages/McpConnect.tsx"
-      ],
-      "_note": "Captured by hand with two local instances (sender local_trusted, receiver authenticated) and a real OAuth approval; the single-instance pipeline cannot produce it. Recapture by connecting two instances as in docs/how-to/connect-two-paperclip-instances.md."
+      ]
     },
     {
       "file": "dark/connectors/paperclip-peer-check-link.png",
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/ROB/apps/byo",
-      "captured_against": "master",
-      "captured_sha": "12635af2735a3dd3e7fd8f0b4296db0c0897ceef",
+      "captured_against": "v2026.1214.0",
+      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
       "depends_on": [
         "ui/src/features/connections/ConnectionSetupFlow.tsx"
-      ],
-      "_note": "Captured by hand with two local instances (sender local_trusted, receiver authenticated) and a real OAuth approval; the single-instance pipeline cannot produce it. Recapture by connecting two instances as in docs/how-to/connect-two-paperclip-instances.md."
+      ]
     },
     {
       "file": "dark/connectors/paperclip-peer-connection.png",
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/ROB/apps/:connectionId/permissions",
-      "captured_against": "master",
-      "captured_sha": "12635af2735a3dd3e7fd8f0b4296db0c0897ceef",
+      "captured_against": "v2026.1214.0",
+      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
       "depends_on": [
         "ui/src/pages/apps/AppDetail.tsx",
         "ui/src/features/connections/ConnectionInstructions.tsx",
         "packages/shared/src/paperclip-peer.ts"
-      ],
-      "_note": "Captured by hand with two local instances (sender local_trusted, receiver authenticated) and a real OAuth approval; the single-instance pipeline cannot produce it. Recapture by connecting two instances as in docs/how-to/connect-two-paperclip-instances.md."
+      ]
     },
     {
       "file": "dark/connectors/paperclip-peer-paste-address.png",
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/ROB/apps/byo",
-      "captured_against": "master",
-      "captured_sha": "12635af2735a3dd3e7fd8f0b4296db0c0897ceef",
+      "captured_against": "v2026.1214.0",
+      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
       "depends_on": [
         "ui/src/features/connections/ConnectionSetupFlow.tsx"
-      ],
-      "_note": "Captured by hand with two local instances (sender local_trusted, receiver authenticated) and a real OAuth approval; the single-instance pipeline cannot produce it. Recapture by connecting two instances as in docs/how-to/connect-two-paperclip-instances.md."
+      ]
     },
     {
       "file": "dark/connectors/paperclip-peer-receiver-address.png",
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/ACM/apps/assistant-connection",
-      "captured_against": "master",
-      "captured_sha": "12635af2735a3dd3e7fd8f0b4296db0c0897ceef",
+      "captured_against": "v2026.1214.0",
+      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
       "depends_on": [
         "ui/src/pages/apps/AssistantConnection.tsx"
-      ],
-      "_note": "Captured by hand with two local instances (sender local_trusted, receiver authenticated) and a real OAuth approval; the single-instance pipeline cannot produce it. Recapture by connecting two instances as in docs/how-to/connect-two-paperclip-instances.md."
+      ]
     },
     {
       "file": "dark/connectors/paperclip-peer-task-arrived.png",
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/ACM/issues/ACM-1",
-      "captured_against": "master",
-      "captured_sha": "12635af2735a3dd3e7fd8f0b4296db0c0897ceef",
+      "captured_against": "v2026.1214.0",
+      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx"
-      ],
-      "_note": "Captured by hand with two local instances (sender local_trusted, receiver authenticated) and a real OAuth approval; the single-instance pipeline cannot produce it. Recapture by connecting two instances as in docs/how-to/connect-two-paperclip-instances.md."
+      ]
     },
     {
       "file": "dark/coordinator/classic-comparison.png",
@@ -2988,74 +2982,68 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/mcp-connect/:requestId",
-      "captured_against": "master",
-      "captured_sha": "12635af2735a3dd3e7fd8f0b4296db0c0897ceef",
+      "captured_against": "v2026.1214.0",
+      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
       "depends_on": [
         "ui/src/pages/McpConnect.tsx"
-      ],
-      "_note": "Captured by hand with two local instances (sender local_trusted, receiver authenticated) and a real OAuth approval; the single-instance pipeline cannot produce it. Recapture by connecting two instances as in docs/how-to/connect-two-paperclip-instances.md."
+      ]
     },
     {
       "file": "light/connectors/paperclip-peer-check-link.png",
       "theme": "light",
       "viewport": "1440x900",
       "route": "/ROB/apps/byo",
-      "captured_against": "master",
-      "captured_sha": "12635af2735a3dd3e7fd8f0b4296db0c0897ceef",
+      "captured_against": "v2026.1214.0",
+      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
       "depends_on": [
         "ui/src/features/connections/ConnectionSetupFlow.tsx"
-      ],
-      "_note": "Captured by hand with two local instances (sender local_trusted, receiver authenticated) and a real OAuth approval; the single-instance pipeline cannot produce it. Recapture by connecting two instances as in docs/how-to/connect-two-paperclip-instances.md."
+      ]
     },
     {
       "file": "light/connectors/paperclip-peer-connection.png",
       "theme": "light",
       "viewport": "1440x900",
       "route": "/ROB/apps/:connectionId/permissions",
-      "captured_against": "master",
-      "captured_sha": "12635af2735a3dd3e7fd8f0b4296db0c0897ceef",
+      "captured_against": "v2026.1214.0",
+      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
       "depends_on": [
         "ui/src/pages/apps/AppDetail.tsx",
         "ui/src/features/connections/ConnectionInstructions.tsx",
         "packages/shared/src/paperclip-peer.ts"
-      ],
-      "_note": "Captured by hand with two local instances (sender local_trusted, receiver authenticated) and a real OAuth approval; the single-instance pipeline cannot produce it. Recapture by connecting two instances as in docs/how-to/connect-two-paperclip-instances.md."
+      ]
     },
     {
       "file": "light/connectors/paperclip-peer-paste-address.png",
       "theme": "light",
       "viewport": "1440x900",
       "route": "/ROB/apps/byo",
-      "captured_against": "master",
-      "captured_sha": "12635af2735a3dd3e7fd8f0b4296db0c0897ceef",
+      "captured_against": "v2026.1214.0",
+      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
       "depends_on": [
         "ui/src/features/connections/ConnectionSetupFlow.tsx"
-      ],
-      "_note": "Captured by hand with two local instances (sender local_trusted, receiver authenticated) and a real OAuth approval; the single-instance pipeline cannot produce it. Recapture by connecting two instances as in docs/how-to/connect-two-paperclip-instances.md."
+      ]
     },
     {
       "file": "light/connectors/paperclip-peer-receiver-address.png",
       "theme": "light",
       "viewport": "1440x900",
       "route": "/ACM/apps/assistant-connection",
-      "captured_against": "master",
-      "captured_sha": "12635af2735a3dd3e7fd8f0b4296db0c0897ceef",
+      "captured_against": "v2026.1214.0",
+      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
       "depends_on": [
         "ui/src/pages/apps/AssistantConnection.tsx"
-      ],
-      "_note": "Captured by hand with two local instances (sender local_trusted, receiver authenticated) and a real OAuth approval; the single-instance pipeline cannot produce it. Recapture by connecting two instances as in docs/how-to/connect-two-paperclip-instances.md."
+      ]
     },
     {
       "file": "light/connectors/paperclip-peer-task-arrived.png",
       "theme": "light",
       "viewport": "1440x900",
       "route": "/ACM/issues/ACM-1",
-      "captured_against": "master",
-      "captured_sha": "12635af2735a3dd3e7fd8f0b4296db0c0897ceef",
+      "captured_against": "v2026.1214.0",
+      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx"
-      ],
-      "_note": "Captured by hand with two local instances (sender local_trusted, receiver authenticated) and a real OAuth approval; the single-instance pipeline cannot produce it. Recapture by connecting two instances as in docs/how-to/connect-two-paperclip-instances.md."
+      ]
     },
     {
       "file": "light/coordinator/classic-comparison.png",

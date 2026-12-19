@@ -19,6 +19,9 @@ A run has nobody to ask. For each failure below there is one thing to do. When n
 | The `review` gate fails | A sentence in the commit lacks two OKs: it was changed after its reviewers read it, or the loop was not finished. `review.mjs status` lists them. Plan one more round (`review.md` → "After the loop"). Never skip the gate. |
 | `review.mjs record` refuses most of a reply ("not a file in the parent code") | The reviewer cited paths from another checkout, or absolute paths. Its verdicts are not proof: give the batch to another reviewer. |
 | `prepare` prints `audit: MISSING` | The audit of an earlier sync did not run. Carry on, and say so in the PR body, the summary and the notification (`nightly.md` step 2). |
+| `screenshots:check` exits 2 | It could not run, so nothing was measured: no Node 24.11, outside 09:40–24:00 UTC, the checkout would not install. Nightly: `nightly.md` step 5 ("It could not run"): log it, say so in the summary and the notification, carry on. Release: `release.md` section 5; the release stops. |
+| The `screenshots` gate says hand-made images were added | `MANUAL_CAPTURES` is a closed list. A Paperclip screen gets a capture target (`nightly.md` step 3); an image of another product's screen is listed in `OUTSIDE_PAPERCLIP`. Take the name out of `MANUAL_CAPTURES`; never change the check or the base. |
+| The `screenshots-current` gate fails | Images on the release branch were not taken from the tag. Recapture (`release.md` section 5). There is no waiver. |
 | A subagent has been silent for 20 minutes | Check on it. If it is dead, redo its work; a run once sat 80 minutes on a dead agent. |
 | CI is red on the PR | Read the failing job, fix, push, wait again. Three attempts, then leave the PR open and `SYNC FAILED`. |
 | CI shows no checks at all | That is not green. Wait; if nothing reports after 10 minutes, `SYNC FAILED` (the Pages app or Actions is down). |
