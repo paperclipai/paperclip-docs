@@ -22,7 +22,7 @@ Agents can check how your brand shows up in AI search answers through SpreadJam:
 2. Choose a method:
    - Browser sign-in: sign in to SpreadJam and approve access.
    - Workspace API key: paste the `sk_` key. Paperclip sends it as a bearer token.
-3. Optionally, enter a Jam project ID during setup to pin the connection to that project. Paperclip then sends it with every call in the `X-Jam-Project` header. Leave it blank to let agents pass a project per call.
+3. Optionally, pin the connection to one Jam project. Before you continue, select **Change** below the setup form and enter the project's ID in **Pin to project ID**. Paperclip then sends it to SpreadJam in the `X-Jam-Project` header. Leave the field blank if you don't want to pin a project.
 
 Neither method asks SpreadJam for narrower scopes, so choose the account whose access you want agents to have.
 

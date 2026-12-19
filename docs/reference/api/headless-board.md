@@ -277,12 +277,14 @@ The `POST` body takes `add` and `remove` (up to 50 task references each), `relea
 
 | Route | Action | Body |
 |---|---|---|
-| `POST /api/issues/{issueId}/ask` | `interactions.create` | `question` (required), `choices`, `humanOnly`, `agent`, `continuationPolicy`, `idempotencyKey`, and the claim token. |
+| `POST /api/issues/{issueId}/ask` | `interactions.create` | `question` (required), `choices`, `humanOnly` (not for agents), `agent`, `continuationPolicy`, `idempotencyKey`, and the claim token. |
 | `POST /api/issues/{issueId}/confirm` | `interactions.create` | `prompt` (required), `humanOnly`, `wakeOnAccept`, `continuationPolicy`, `idempotencyKey`, and the claim token. |
 | `POST /api/issues/{issueId}/approve` | `interactions.resolve` | Optional `interactionId`, `note`, `reason`, `answer`. |
 | `POST /api/issues/{issueId}/reject` | `interactions.resolve` | The same fields as `approve`. |
 
 `continuationPolicy` is `none`, `wake_assignee`, or `requeue_on_resolve`; `confirm` also accepts `wake_assignee_on_accept`. Each route returns the interaction: `id`, `kind` (`ask_user_questions` or `request_confirmation`), `status`, `prompt`, `choices`, `resolverPolicy`, `continuationPolicy`, `answer`, `note`, and timestamps.
+
+When an agent calls `ask` with `humanOnly: true` and no `idempotencyKey` that matches an earlier interaction on the task, the request fails with `422`, code `interaction_agent_human_only_disallowed`, and the message `Agents cannot set humanOnly on ask_user_questions; omit humanOnly.` Leave `humanOnly` out when you ask as an agent.
 
 Without an `interactionId`, `approve` and `reject` act on the task's newest pending interaction; with none pending you get `404` with `No pending interaction found on issue`. An interaction that's already resolved returns `409` with code `interaction_already_resolved`. A confirmation that guards a tool action or a secret proposal can't be resolved here, and an agent can't resolve a human-only interaction; both return `403` with code `human_resolver_required`. An interaction addressed to a user can be resolved only by that user, and one addressed to an agent only by that agent or a board user; anyone else gets `403` with code `interaction_addressee_mismatch`.
 

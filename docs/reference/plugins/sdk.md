@@ -51,6 +51,22 @@ Most UI slots mount on one page or one entity. Two slot types in `PLUGIN_UI_SLOT
 
 The organization switcher is deliberately cautious. The host reserves the space while plugins load, and falls back to its built-in menu if no plugin contributes the slot, more than one does, discovery fails, or your component throws — so users can always reach their organizations. `currentCompany` describes the company inside this Paperclip instance; if your menu shows an external account or organization, fetch that from the service that owns it. For both slots, treat the props and host context as display information, not proof of who the user is: authenticate anything sensitive at the service that owns it. Replacing the menu changes only how it looks, not who can access which company.
 
+### Adding actions to the Members page, sidebar footer, and account menu
+
+Want to put your own button, such as an invite flow or a feedback launcher, where people manage their organization? Three slot types give you fixed spots for it. Each needs the `ui.action.register` capability.
+
+| Slot type | Where it renders | Props your component gets |
+|---|---|---|
+| `companyMembersHeaderAction` | In the header of the **Organization Members** page. | `PluginCompanyMembersHeaderActionProps`: `context` with `companyId` and `companyPrefix`. |
+| `sidebarFooterAction` | At the bottom of the sidebar, next to the account menu button. | `PluginSidebarFooterActionProps`: `context` with `companyId` and `companyPrefix`, plus `sidebarFooterAction.variant` (`"sidebar"` or `"production"`), which tells you which sidebar layout you're drawn in. |
+| `sidebarAccountMenuAction` | Inside the account menu that opens from the bottom of the sidebar. | `PluginSidebarAccountMenuActionProps`: `context` with `companyId` and `companyPrefix`, plus `sidebarAccountMenuAction.variant` (`"compact"` or `"production"`) and `sidebarAccountMenuAction.onNavigate`, which closes the menu (and, on mobile, the sidebar). Call it before you send the user somewhere else. |
+
+When a plugin fills `companyMembersHeaderAction` or `sidebarAccountMenuAction`, its component takes the place of the host's own invite shortcut in that spot, if the host shows one: the **Invite people** button on the Members page, or the **Invite** item in the account menu. While the first component contributed to either of these slots isn't loaded yet, or if it throws, the host shows its own shortcut there instead.
+
+### Adding a button to an agent run
+
+You can add a button to the toolbar of an agent run, the row that holds **Inspect run**, with a `toolbarButton` slot whose `entityTypes` includes `"run"`. It needs the `ui.action.register` capability. Your component renders after **Inspect run** and gets a `context` with `companyId`, `entityType: "run"`, and `entityId` set to the run's ID.
+
 ### Adding a view to an agent's page
 
 You can give every agent its own plugin view, such as a report, notes, or a live console, by declaring a `detailTab` slot with `entityTypes: ["agent"]`. The slot needs the `ui.detailTab.register` capability. The view doesn't have to use WebSockets. A component backed by your normal JSON API or UI bridge works the same way.
