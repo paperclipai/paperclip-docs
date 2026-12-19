@@ -64,6 +64,8 @@ Start typing and the palette switches into search mode, pulling results from acr
 - **Tasks** — issues that match your query.
 - **Agents** — agents whose names match.
 
+![The command palette with "fam" typed in, showing the Family Plans project at the top under Projects and the matching tasks LAR-4, LAR-25, LAR-12 and LAR-22 under Tasks](../../user-guides/screenshots/light/command-palette/results.png)
+
 At the top of the results you'll also see a **Search all** option. If the quick matches aren't quite what you're after, choose it — or just press **Enter** when the quick list is empty — to run a full search across everything and land on the dedicated search results.
 
 If nothing matches yet, the palette tells you so and nudges you to press **Enter** to search all, or keep typing to refine.

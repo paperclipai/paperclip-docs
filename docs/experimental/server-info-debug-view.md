@@ -8,7 +8,7 @@ seo_description: Answer which commit a server is actually running from inside th
 
 "Which commit is this server actually running?" is the first question in a lot of support and development conversations. The **Server Info Debug View** answers it from inside the app: it adds a **Server** section to the account drawer showing when the server last restarted, the running commit, and whether the checkout has local changes.
 
-![The Server section in the account drawer](../user-guides/screenshots/light/experimental/server-info.png)
+![The account drawer for Nora Lindqvist with the flag on: below the Settings, Invite, Documentation, and Switch to dark mode rows, the Server section shows Last restarted, Running commit, and Checkout state](../user-guides/screenshots/light/experimental/server-info.png)
 
 ## Turn it on
 

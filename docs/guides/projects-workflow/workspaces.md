@@ -231,7 +231,7 @@ There are two places to see your workspaces, and they show the same data from di
 
 Either way, you'll see the project's primary workspace and any isolated execution workspaces Paperclip has provisioned. If nothing has been provisioned yet, the company-wide view shows **"No workspace activity yet."**
 
-![The company-wide Workspaces screen, grouped by project: the Website project's isolated execution workspace (with a running service and a linked task) above its primary "main" workspace](../../user-guides/screenshots/light/workspaces/list.png)
+![The company-wide Workspaces screen: the workspace summary at the top, then workspaces grouped by project, starting with Launch Campaign's LAR-25 family landing execution workspace with its branch, path, running service and linked task](../../user-guides/screenshots/light/workspaces/list.png)
 
 Each workspace appears as a card showing:
 
@@ -259,7 +259,7 @@ Installed plugins can add their own tabs alongside these (for example, a workspa
 
 The **Services** tab is the control surface for runtime behaviour: services you want running in the background, and one-shot jobs you want to fire off against this workspace. (The header above the tabs mirrors the service controls as quick start/stop/restart buttons, so you can act on them from any tab.)
 
-![Services tab](../../user-guides/screenshots/light/workspaces/services.png)
+![The Services tab of the LAR-32 list dedupe workspace, with its web service running and healthy at its local address](../../user-guides/screenshots/light/workspaces/services.png)
 
 Two rules govern what you can do here:
 
@@ -279,7 +279,7 @@ When Paperclip is busy running an action (for example, starting a service), the 
 
 The Configuration tab is where you inspect and edit everything that makes this workspace concrete — the path on disk, the repo and branch it points at, the provisioning and teardown commands, and any runtime overrides specific to this execution workspace.
 
-![Configuration tab](../../user-guides/screenshots/light/workspaces/configuration.png)
+![The Configuration tab of the LAR-32 list dedupe workspace, with its branch, base ref, repository and worktree path](../../user-guides/screenshots/light/workspaces/configuration.png)
 
 ### Workspace settings
 
@@ -367,7 +367,7 @@ Paperclip validates the JSON when you hit **Save changes**; if it can't be parse
 
 Switch to the Runtime logs tab to see what Paperclip has actually done with this workspace — which commands ran, when they ran, how they exited, and what they printed.
 
-![Runtime logs tab](../../user-guides/screenshots/light/workspaces/runtime-logs.png)
+![The Runtime logs tab of the LAR-32 list dedupe workspace, listing recent commands such as pnpm dev, the database migrations and pnpm install, each with its outcome](../../user-guides/screenshots/light/workspaces/runtime-logs.png)
 
 Under the **Recent operations** heading, each entry represents one workspace operation:
 
@@ -403,7 +403,7 @@ If nothing about a failure is obvious from the excerpt, remember that excerpts a
 
 The Tasks tab shows every issue that has ever run against this execution workspace — not just the source issue that created it, but also retries and any other task set to reuse the workspace.
 
-![Tasks tab](../../user-guides/screenshots/light/workspaces/issues.png)
+![The Tasks tab of the LAR-32 list dedupe workspace, with the workspace summary above the list of tasks that ran in it, here only LAR-32](../../user-guides/screenshots/light/workspaces/issues.png)
 
 The list uses the same components and filters as the main issues view, so you get:
 

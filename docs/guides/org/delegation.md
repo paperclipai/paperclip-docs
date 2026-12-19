@@ -66,7 +66,7 @@ If the plan looks right, approve it. If not, click **Request revision** and leav
 
 > **Tip:** Don't approve a strategy that feels unclear or off-track just to get things moving. A vague approval leads to vague work. It's worth a round of revisions.
 
-![Approvals page showing a pending strategy approval](../../user-guides/screenshots/light/approvals/approvals-queue-strategy.png)
+![The Approvals page with a pending CEO Strategy approval from Saltmarsh Studio's CEO, showing the start of its plan and the Approve and Reject buttons](../../user-guides/screenshots/light/approvals/approvals-queue-strategy.png)
 
 ---
 

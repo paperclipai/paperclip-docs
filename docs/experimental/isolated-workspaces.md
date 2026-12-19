@@ -8,7 +8,7 @@ seo_description: Give each task run its own git worktree on its own branch, so s
 
 By default, every task run on a project works in the project's primary checkout — one shared working tree. **Isolated workspaces** give a task run its own checkout instead: a git worktree on its own branch, so several agents can work on the same project at the same time without stepping on each other's files.
 
-![The Workspaces screen](../user-guides/screenshots/light/workspaces/list.png)
+![The Workspaces screen, with the workspace summary above LAR-25's isolated execution workspace under Launch Campaign, showing its branch, path, running service, and linked task](../user-guides/screenshots/light/workspaces/list.png)
 
 ## Why it exists
 

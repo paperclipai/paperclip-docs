@@ -165,9 +165,9 @@ curl "$PAPERCLIP_API_URL/api/companies/$COMPANY_ID/skills" \
 
 Find the row whose `slug` is `release-note-writer`. Note its `key` and its `id`. Either is a valid handle for assignment.
 
-You can also browse the result in the UI under **Skills** — the new row shows up with its source badge (`local`, `github`, or `skills.sh`) and the file inventory you wrote.
+You can also browse the result in the UI under **Skills** — the new row shows up with its source (a folder, GitHub, or skills.sh icon with the path or repository it came from) and the file inventory you wrote.
 
-![Skills page showing available skills with their names and descriptions](../user-guides/screenshots/light/org/skills-list.png)
+![The Installed tab of the Skills page with 18 skills, starting with Larkspoon's own skills such as Code Review and Larkspoon Voice, each with its description and how many agents it is enabled for](../user-guides/screenshots/light/org/skills-list.png)
 
 ---
 

@@ -76,7 +76,7 @@ If your skills live in a GitHub repository, the best home for them is **Skills �
 
 You can also choose **New → Import from path or URL**. That opens an **Import a skill** dialog with one field — paste a GitHub URL (or a `skills.sh` install command) and click **Import**. The dialog also links out to **Browse skills.sh** and **Search GitHub** if you're still looking for something. A plain GitHub repository, folder, or `SKILL.md` URL is filed under **Sources** too, so it gets the same refresh controls. GitHub-sourced skills are pinned to a specific commit — you can check for updates and upgrade the pin from the skill detail pane.
 
-![The Installed skills view, with the search box, Sort menu, scan button, and the New and New folder buttons above the skill cards](../../user-guides/screenshots/light/skills/add-skill-dialog.png)
+![The Installed skills view, with the search box, Sort menu, scan button, and the New and New folder buttons above Larkspoon's skill cards, starting with Code Review, Larkspoon Voice and Incident Response](../../user-guides/screenshots/light/skills/add-skill-dialog.png)
 
 ### 2. Import from a gist
 
@@ -121,7 +121,7 @@ Click **Create skill** and the skill is added to the library as a Paperclip-mana
 
 The skill is now available in the company library. When creating or editing an agent, you can attach optional skills from that library.
 
-![Skills page showing available skills with their names and descriptions](../../user-guides/screenshots/light/org/skills-list.png)
+![The Installed skills view reading 18 skills, sorted by Most agents: Code Review, Larkspoon Voice, Incident Response, Release Notes, Customer Triage and Monthly Close, each with how many agents use it](../../user-guides/screenshots/light/org/skills-list.png)
 
 ### Install a ready-made skill from the built-in catalog
 
@@ -446,7 +446,7 @@ Every skill is a folder, not a single file. Open a skill's detail page and switc
 - **Deprecated** — when a skill is retired, it is marked deprecated in the library and hidden from agent skill menus. Existing agents keep working until you detach the skill from them.
 - **Virtual** — some entries in the inventory are virtual: they represent content the adapter synthesises at runtime (for example, materialised runtime skills for adapters that do not support skills natively). Virtual entries are tagged in the row and cannot be edited directly.
 
-![A skill's detail page on the Files tab, with SKILL.md in the file list, View, Code, and Edit controls above the rendered file, and the Location, Tags, Agents, and Source column on the right](../../user-guides/screenshots/light/skills/file-inventory.png)
+![The Code Review skill's detail page on the Files tab, with SKILL.md in the file list, View, Code, and Edit controls above the rendered file, and the Location, Tags, Agents, and Source column on the right](../../user-guides/screenshots/light/skills/file-inventory.png)
 
 Above the file viewer you'll see the file's name, a **View** / **Code** toggle, and **Edit** when the skill is editable. The skill's metadata sits in a column on the right of the page, whichever tab you're on:
 
@@ -479,7 +479,7 @@ Skills live at the company level, but each agent decides which of those skills t
 
 **From the skill.** Open the skill's detail page from the **Installed** view. In the right-hand column, under **Agents**, click **Add to agent**. A picker opens with a **Filter agents** box, a **Version** menu, and a checkbox per agent — tick the agents that should get the skill and click **Save**.
 
-![A skill's detail page with the Add to agent picker open, showing the agent checklist and the Version menu](../../user-guides/screenshots/light/skills/assign-to-agent.png)
+![The Code Review skill's detail page with the Add to agent picker open: the Filter agents box, the Version menu, and the agent checklist with Ada, Kai and Otto ticked](../../user-guides/screenshots/light/skills/assign-to-agent.png)
 
 **From the agent.** To see and change everything one agent uses:
 

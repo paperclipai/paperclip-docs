@@ -78,7 +78,7 @@ Project policies default to lifetime caps — useful for one-shot work ("this pr
 
 At 80% (or whatever `warnPercent` you set) Paperclip records a **soft incident** against the policy. At 100% it records a **hard incident** and pauses the scope. In the UI, open **Audit** in the sidebar and switch to the **Budgets** tab. Open incidents appear there as cards above the policy list:
 
-![Audit page on the Budgets tab, showing the Budget control plane card, active incidents, and budget policy cards](../user-guides/screenshots/light/costs/budgets.png)
+![Active incidents on Audit → Budgets: Felix's agent hard stop with Raise budget & resume and Keep paused, and Pip's budget warning with Raise budget and Dismiss warning, above the Larkspoon organization budget card](../user-guides/screenshots/light/costs/budgets.png)
 
 A warning shows as an amber **… budget warning** card that reads *… of … spent · work continues.*, with **Raise budget** and **Dismiss warning**. A hard stop shows as a red **… hard stop** card that reads *… of … spent · paused.*, with **Raise budget & resume** and **Keep paused**, unless unpriced or pending usage caused it. Only a hard stop pauses work.
 
@@ -135,7 +135,7 @@ When the hard incident fires:
 
 Only the scope that hit its limit is affected. An agent budget pauses just that agent. A project budget stops work in that project, but the same agents keep working on their other projects. Running work also counts against the cap before it finishes, when the provider reports usage as it goes, so a long run can trip the hard stop partway through.
 
-![Agent budget policy card on Audit → Budgets at 100% — full red bar, Paused status, and a note that heartbeats are paused until the budget is raised or the incident is dismissed](../user-guides/screenshots/light/costs/agent-budget-100pct-paused.png)
+![Felix's agent budget policy card on Audit → Budgets at 100.3% of its $40.00 limit: full red bar, Paused status, and a note that heartbeats are paused until the budget block is resolved](../user-guides/screenshots/light/costs/agent-budget-100pct-paused.png)
 
 Two things to know:
 

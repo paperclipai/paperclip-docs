@@ -22,7 +22,7 @@ This guide covers:
 
 The Goals page lists every goal defined for the selected company. Because goals can have parents and children, the list is rendered as a tree rather than a flat list.
 
-![Goals list](../../user-guides/screenshots/light/goals/list.png)
+![Larkspoon's Goals page, showing the company goal with its team goals and an agent goal nested beneath](../../user-guides/screenshots/light/goals/list.png)
 
 ### Tree view
 
@@ -50,7 +50,7 @@ The Goals list itself does not expose a filter bar. The tree shows every goal, a
 
 Opening a goal from the tree takes you to its detail page. The layout has three regions: a header with the goal's identity, the main body with editable title and description, and a tab bar with **Sub-Goals** and **Projects** tabs.
 
-![Goal detail](../../user-guides/screenshots/light/goals/detail.png)
+![The detail page for the team goal Launch Family Plans, with its Sub-Goals tab listing the agent goal Shared lists sync with no duplicates](../../user-guides/screenshots/light/goals/detail.png)
 
 ### Header and body
 

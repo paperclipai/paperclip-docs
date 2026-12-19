@@ -33,6 +33,8 @@ The new dashboard becomes your company's home page, at `/responsibilities`, and 
 
 Your dashboard is yours alone. Other people in the company have their own, and no other person can see or change yours, company admins included.
 
+![Nora's dashboard for Larkspoon: four areas, Product, Growth, Customers, and Money, with two responsibilities each, a search field and New area button above them, and a composer for chatting with Wren below](../user-guides/screenshots/light/responsibilities/dashboard.png)
+
 The page lists your areas as cards. Click an area's bar to fold or unfold it (this browser remembers which you folded, separately for each company and person), and click the **+** on the bar of an area that isn't archived to add a responsibility there. Under each area, every responsibility is one line: its bar sentence, or its name if it doesn't have a bar yet. On the right of the line are the avatars of the agents assigned to its routines that aren't archived, up to four, then a count of the rest (*+2*). Click a line to open that responsibility's page. One line beside the search counts the areas and responsibilities shown.
 
 Above the areas, a **Search** field narrows the page to what matches, opening any folded area that has a match, and **New area** adds one. Your areas are your own: renaming or archiving one changes only your dashboard, and a teammate can have an area with the same name. The **Rename area** dialog still reads *"Everyone in the company sees the new name."*, and the archive dialog *"It is archived for everyone in the company"*, but the change only reaches your own area.
@@ -100,6 +102,8 @@ An agent acts for you this way only when you directed its run: it's your own cha
 Open a responsibility to see its sentence as the heading, with its area above it and the less common actions in one menu: **Rename…**, **Move to area**, **Let go**, and **Delete…**. Letting go keeps the responsibility's history; deleting removes the responsibility, its bar, and its number, but the projects, tasks, and routines filed under it stay.
 
 Under the heading is **The bar**: how you'll know it's going well. If none is set yet, the page asks *"How will you know this is going well?"* and offers **Set it with** *agent name*, with **Set it by hand** in the bar's **⋯** menu (or as the main button when no agent is free). Setting it with an agent opens a short conversation where the agent asks a few questions and proposes a bar. Nothing is applied until you accept it. Once a bar is set, use **Record a reading** in that same menu to log where it stands.
+
+![The page for Trial-to-paid conversion reaches 14% in the Growth area: The bar shows 9.8% of 14% with a Change it with Wren button, above the Routines section with the running newsletter routine, Skills with Larkspoon Voice and Release Notes, and Projects with Launch Campaign](../user-guides/screenshots/light/responsibilities/detail.png)
 
 Below the bar, the work is laid out in sections: **Routines**, **Skills**, **Projects**, **Tasks**, **Recent runs**, and **Artifacts**. The **+** on **Routines**, **Projects**, and **Tasks** adds a new one or files an existing one under this responsibility. A new task opens **New task for an agent**, where you say **What to do**, choose the agent, and pick **How** it works:
 

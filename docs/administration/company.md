@@ -18,7 +18,7 @@ The **General** page groups the settings that apply to the whole organization ra
 
 Company and instance settings now share one navigation, so this is also where the instance-wide general controls appear. Below the organization sections you'll find the deployment and auth readiness summary, log censoring, backup retention, AI feedback sharing, and a **Sign out** button (unless an operator has hidden it) — see [Settings](./settings.md#instance-general) for what each one does. Keyboard shortcuts are no longer a setting at all — they're [always on](./settings.md#keyboard-shortcuts) for every signed-in user. The sections below cover the organization-specific settings.
 
-![The General settings page, showing the organization name, description, and logo fields](../user-guides/screenshots/light/company/settings.png)
+![The General settings page for Larkspoon, showing the organization name, description, and logo fields](../user-guides/screenshots/light/company/settings.png)
 
 ### Name and description
 
@@ -112,7 +112,7 @@ When an instance admin has turned on **Experimental fast responses**, a fast-res
 
 The **Members** page is where you manage human memberships: who belongs to the organization, what role they hold, and which permissions they have on top of that role. Open it from **Settings → Members**, or directly from the sidebar. The page carries two tabs — **Members** (covered here) and **Invites** (covered in the next section) — which used to be separate pages and now sit side by side.
 
-![Members list](../user-guides/screenshots/light/company/access.png)
+![The Members list for Larkspoon: Nora Lindqvist as Owner, Sam Okafor as Admin, and Inés Ferreira and Theo Marsh as Operators, each with Edit and Remove buttons](../user-guides/screenshots/light/company/access.png)
 
 ### Roles
 
@@ -166,8 +166,6 @@ If you hold the `joins:approve` grant and there are pending human join requests,
 
 The **Invites** tab of the Members page creates invite links for new humans. Each link is single-use — the first successful use consumes the link. A person who accepts gets the selected role as soon as they sign in; only agent invites still create a join request that someone has to approve.
 
-![The Invites tab, with the Invite a person card and its role choices above the invite history](../user-guides/screenshots/light/company/invites.png)
-
 ### Creating an invite
 
 The **Invite a person** card has one required choice, under **Choose a role**: which role the invite should grant. The options are the four roles described above — **Viewer**, **Operator** (the default), **Admin**, and **Owner** — each rendered with a short description and a one-line summary of what the role gets.
@@ -195,6 +193,8 @@ Below the creator is a paginated **Invite history** table with one row per invit
 - **Join request** — a **Review request** link to the join request queue if the invite has produced one.
 - **Action** — a **Revoke** button for invites still in the `Active` state.
 
+![The Invite history on Larkspoon's Invites tab: an accepted agent invite with a Review request link, and an active operator invite with a Revoke button](../user-guides/screenshots/light/company/invites.png)
+
 The table shows five invites at a time and includes a **View more** button when there are more pages. An **Open join request queue** link in the header jumps to the full queue.
 
 ### What the invited person sees
@@ -207,7 +207,7 @@ When a human opens the invite URL, they land on a Paperclip join page. Once they
 
 The **Join Request Queue** consolidates every join request — human and agent — that has come in against the organization. Open it from `/inbox/requests`, or from the **Open join request queue** link in the **Invite history** on the Invites tab. Because human invites now grant access as soon as they're accepted, most of what lands here is agent requests.
 
-![The Join Request Queue with its Status and Request type filters; the list is empty when nothing is waiting](../user-guides/screenshots/light/company/join-requests.png)
+![A pending agent join request in the Join Request Queue: Juniper, a claude_local agent, with its invite context, request details, and Reject and Approve buttons](../user-guides/screenshots/light/company/join-requests.png)
 
 ### Filters
 
@@ -239,7 +239,7 @@ The queue requires the `joins:approve` grant. Accounts without it see a "You do 
 
 The **Export** page turns the current organization — its agents, projects, tasks, skills, and settings — into a portable markdown package you can download as a zip. It's a full page, not a dialog: open it from **Export** in the settings sidebar, or from the **Export organization** button above the Org Chart.
 
-![The Export page, with the Package files tree on the left and a file preview on the right](../user-guides/screenshots/light/company/export.png)
+![The Export page for Larkspoon, with the Export button, the warnings and Not included in this export notices, and the Package files list with its What to include checkboxes](../user-guides/screenshots/light/company/export.png)
 
 ### What gets included
 
@@ -275,7 +275,7 @@ For a deeper description of what lives in each file, see [Export & Import](../gu
 
 The **Import** page is the reverse direction: it takes an exported package and loads it into Paperclip, either as a new organization or on top of an existing one. Open it from **Import** in the settings sidebar, or from the **Import organization** button above the Org Chart.
 
-![The Import page, with the Import source, Target, and Collision strategy controls](../user-guides/screenshots/light/company/import.png)
+![The Import source card, with GitHub repo and Local zip choices and the Target, New organization name, and Collision strategy fields](../user-guides/screenshots/light/company/import.png)
 
 ### Choosing a source
 

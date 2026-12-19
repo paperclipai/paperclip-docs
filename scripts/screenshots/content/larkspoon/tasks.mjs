@@ -1,0 +1,101 @@
+/**
+ * tasks.mjs — LAR-1..LAR-40 (content plan §8). Order = creation order = issue number.
+ * created/closed use T() strings; by = creator (agent key or human key). project/assignee/labels by key.
+ * status is the FINAL status. monitor/blockedBy/parent drive relations. desc = description bubble.
+ */
+import { words } from "./time.mjs";
+
+const t = (key, o) => ({ key, ...o });
+
+export const tasks = [
+  t("LAR-1", { title: "Spec: Family Plans v1 (shared plan, shared list, 6 seats)", project: "family", status: "done", pri: "high", assignee: "otto", created: "D-20 09:10", closed: "D-17 16:20", by: "wren", workMode: "planning",
+    desc: "Write the v1 spec. Scope: one shared plan, one shared list, up to 6 people, owner pays. Out of scope: per-person diets, multiple lists." }),
+  t("LAR-2", { title: "Set a monthly AI budget for every agent", project: "ops", status: "done", pri: "medium", assignee: "wren", labels: ["finance"], created: "D-20 09:40", closed: "D-19 11:05", by: "nora",
+    desc: "Give every agent a monthly budget inside the $400 company cap. CEO $30–50, managers $20–40, workers $10–25." }),
+  t("LAR-3", { title: "Help center: answer the 20 most-asked questions", project: "support", status: "done", pri: "medium", assignee: "hal", labels: ["support"], created: "D-20 10:30", closed: "D-10 15:40", by: "theo",
+    desc: "Turn the 20 most common support questions from last quarter into short help articles." }),
+  t("LAR-4", { title: "Family Plans: shared grocery lists", project: "family", goal: "launch", status: "in_progress", pri: "high", assignee: "otto", created: "D-19 10:00", by: "otto",
+    desc: "Parent for the shared-list work. Done when two people can edit one list on any device without conflicts." }),
+  t("LAR-5", { title: "Household invites by link (iOS and Android)", project: "family", status: "done", pri: "high", assignee: "kai", labels: ["mobile"], created: "D-19 10:20", closed: "D-11 17:10", by: "otto",
+    desc: "Owner sends a link; the invitee taps it and joins the household. Handle expired links and full households." }),
+  t("LAR-6", { title: "Weekly plan: week 1", project: "ops", status: "done", pri: "medium", assignee: "wren", created: "D-16 08:00", closed: "D-16 08:40", by: "routine:weekly", routine: "weekly",
+    desc: "Routine: write this week's priorities for every team and post them as a plan." }),
+  t("LAR-7", { title: "Shared list data model and migration", project: "family", parent: "LAR-4", status: "done", pri: "high", assignee: "ada", labels: ["backend"], created: "D-16 10:15", closed: "D-13 15:30", by: "otto",
+    desc: "Add households, shared lists and list memberships. Migrate existing solo lists without downtime." }),
+  t("LAR-8", { title: "Positioning: Family Plans in one sentence", project: "launch", status: "done", pri: "medium", assignee: "felix", labels: ["marketing"], created: "D-16 11:00", closed: "D-12 12:10", by: "wren",
+    desc: "One sentence that says who Family Plans is for and why it beats texting a list around." }),
+  t("LAR-9", { title: "Close last month's books", project: "ops", status: "done", pri: "medium", assignee: "iris", labels: ["finance"], created: "D-15 08:30", closed: "D-12 16:45", by: "ines",
+    desc: "Reconcile payouts, accrue invoices, produce the P&L. Target: closed by working day 3." }),
+  t("LAR-10", { title: "Research: grocery delivery partners with public APIs", project: "partners", status: "done", pri: "medium", assignee: "sol", labels: ["research"], created: "D-15 10:00", closed: "D-11 14:20", by: "wren", workMode: "ask",
+    desc: "Which grocery delivery services have a public cart API we could send a Larkspoon list to? Sources for every claim." }),
+  t("LAR-11", { title: "Real-time list sync", project: "family", parent: "LAR-4", goal: "nodupes", status: "done", pri: "high", assignee: "ada", labels: ["backend"], created: "D-14 09:20", closed: "D-6 17:30", by: "otto",
+    desc: "Push list changes to every household member within a second. Survive flaky mobile connections." }),
+  t("LAR-12", { title: "Family onboarding screens (3 screens + empty states)", project: "family", status: "done", pri: "high", assignee: "pip", labels: ["design"], created: "D-14 10:30", closed: "D-8 16:00", by: "mira",
+    desc: "Three onboarding screens (plan, list, invite) plus empty states. Export at 2x." }),
+  t("LAR-13", { title: "Macro replies for billing questions", project: "support", status: "done", pri: "low", assignee: "hal", labels: ["support"], created: "D-13 11:00", closed: "D-11 10:30", by: "theo",
+    desc: "Saved replies for the five billing questions we answer every week." }),
+  t("LAR-14", { title: "Seat management in Settings → Family", project: "family", status: "done", pri: "medium", assignee: "kai", labels: ["mobile"], created: "D-13 14:00", closed: "D-5 15:20", by: "otto",
+    desc: "Owner can see seats used, remove a member and transfer ownership." }),
+  t("LAR-15", { title: "Hire a content and social writer", project: "ops", status: "done", pri: "medium", assignee: "wren", created: "D-12 09:30", closed: "D-12 10:20", by: "nora", approval: "AP5",
+    desc: "We need someone on landing pages, launch emails and the newsletter before launch." }),
+  t("LAR-16", { title: "Competitor price watch: week 1", project: "partners", status: "done", pri: "low", assignee: "sol", labels: ["research"], created: "D-12 14:00", closed: "D-12 15:10", by: "routine:pricewatch", routine: "pricewatch", workMode: "ask",
+    desc: "Routine: record the current family-tier prices of the five closest competitors." }),
+  t("LAR-17", { title: "Sentry: TypeError in meal-plan export (iOS 3.3.2)", project: "family", status: "done", pri: "medium", assignee: "kai", labels: ["bug", "mobile"], created: "D-11 07:52", closed: "D-9 13:15", by: "routine:sentry", routine: "sentry",
+    desc: "Sentry alert: TypeError: undefined is not an object (evaluating 'recipe.servings') in MealPlanExport.swift. 37 events, 21 users." }),
+  t("LAR-18", { title: "Weekly plan: week 2", project: "ops", status: "done", pri: "medium", assignee: "wren", created: "D-9 08:00", closed: "D-9 08:35", by: "routine:weekly", routine: "weekly",
+    desc: "Routine: write this week's priorities for every team and post them as a plan." }),
+  t("LAR-19", { title: "Load test sync with 500 households", project: "family", status: "done", pri: "high", assignee: "rosa", labels: ["backend"], created: "D-9 10:00", closed: "D-6 11:40", by: "otto",
+    desc: "Simulate 500 households editing at once. Report p50/p95 and errors per minute." }),
+  t("LAR-20", { title: "Beta feedback: tag and summarise 140 replies", project: "support", status: "done", pri: "high", assignee: "sol", labels: ["research"], created: "D-9 11:30", closed: "D-7 15:40", by: "mira",
+    desc: "Tag all 140 beta survey replies by theme and write a one-page summary with numbers." }),
+  t("LAR-21", { title: "Newsletter draft: week 2", project: "launch", status: "done", pri: "low", assignee: "lena", labels: ["marketing"], created: "D-8 10:00", closed: "D-7 09:30", by: "routine:newsletter", routine: "newsletter",
+    desc: "Routine: draft this week's newsletter. One recipe, one tip, one product note." }),
+  t("LAR-22", { title: "Billing: Family plan product and upgrade flow", project: "family", parent: "LAR-4", status: "in_review", pri: "high", assignee: "ada", labels: ["backend"], created: "D-8 14:00", by: "otto",
+    desc: "Add the Family plan to Stripe and the in-app upgrade sheet. Read the price from plan config; don't hard-code it." }),
+  t("LAR-23", { title: "Launch campaign plan", project: "launch", status: "in_progress", pri: "high", assignee: "felix", labels: ["marketing"], created: "D-7 09:00", by: "wren",
+    desc: "Plan for launch week: landing page, launch email, 6 paid social variants, newsletter feature. Budget for paid social needs board approval." }),
+  t("LAR-24", { title: "Price the Family plan", project: "ops", status: "in_progress", pri: "high", assignee: "iris", labels: ["finance"], created: "D-7 09:30", by: "wren",
+    desc: "Pick a monthly price for Family Plans before billing (LAR-22) and the landing page (LAR-25) ship. Solo is $6.99. Floor: margin after store fees and refunds stays at or above 70%." }),
+  t("LAR-25", { title: "Family Plans landing page", project: "launch", parent: "LAR-23", status: "in_review", pri: "high", assignee: "lena", labels: ["marketing", "design"], created: "D-6 10:12", by: "felix",
+    desc: "One page for Family Plans at /family. Audience: people who already use Larkspoon alone. It has to answer three things: what's shared, what it costs, how to invite. Use Pip's art from LAR-12." }),
+  t("LAR-26", { title: "Ad creatives: 6 variants for paid social", project: "launch", parent: "LAR-23", status: "done", pri: "medium", assignee: "felix", labels: ["marketing", "design"], created: "D-6 11:00", closed: "D-1 11:40", by: "felix",
+    desc: "Six square creatives for paid social, one headline each. Pip's palette, no stock photos." }),
+  t("LAR-27", { title: "Competitor price watch: week 2", project: "partners", status: "done", pri: "low", assignee: "sol", labels: ["research"], created: "D-5 14:00", closed: "D-5 15:05", by: "routine:pricewatch", routine: "pricewatch", workMode: "ask",
+    desc: "Routine: record the current family-tier prices of the five closest competitors." }),
+  t("LAR-28", { title: "End-to-end tests for the invite flow", project: "family", status: "in_progress", pri: "medium", assignee: "rosa", created: "D-5 09:30", by: "otto",
+    desc: "Cover invite by link, accept, decline and seat-limit reached. Run on iOS and Android simulators." }),
+  t("LAR-29", { title: "iOS 3.4 release build with Family Plans", project: "family", status: "in_progress", pri: "high", assignee: "kai", labels: ["mobile"], created: "D-3 10:00", by: "otto",
+    monitor: { service: "App Store review", next: "D0 11:40", notes: "Build 3.4 (212) is in App Store review. Check status and release when approved." },
+    desc: "Build 3.4 (212) with Family Plans behind the remote flag. Submit for store review and watch it." }),
+  t("LAR-30", { title: "Weekly plan: week 3", project: "ops", status: "done", pri: "medium", assignee: "wren", created: "D-2 08:00", closed: "D-2 08:45", by: "routine:weekly", routine: "weekly",
+    desc: "Routine: write this week's priorities for every team and post them as a plan." }),
+  t("LAR-31", { title: "Customers report duplicate items in shared lists", project: "support", status: "in_progress", pri: "high", assignee: "hal", labels: ["support", "bug"], created: "D-2 09:10", by: "hal",
+    desc: "Customers say items show up twice in shared lists. Collect tickets here, reply to each, link the fix." }),
+  t("LAR-32", { title: "Fix duplicate grocery items when two people edit the same list", project: "family", parent: "LAR-4", goal: "nodupes", status: "in_progress", pri: "critical", assignee: "ada", labels: ["bug", "backend", "launch-blocker"], created: "D-2 11:20", by: "hal",
+    desc: words("When two people in a Family household add the same item within a few seconds and one phone is offline, the item shows up twice. 11 tickets since the weekend, all Family beta households. Collecting them in LAR-31. This blocks the Family Plans launch.") }),
+  t("LAR-33", { title: "Sentry: duplicate key on list_items insert (spike)", project: "family", status: "cancelled", pri: "high", assignee: "rosa", labels: ["bug"], created: "D-2 11:48", closed: "D-2 12:12", by: "routine:sentry", routine: "sentry",
+    desc: "Sentry alert: duplicate key value violates unique constraint \"list_items_client_id_key\". 212 events in 1 hour." }),
+  t("LAR-34", { title: "Newsletter draft: week 3", project: "launch", status: "in_review", pri: "low", assignee: "lena", labels: ["marketing"], created: "D-1 10:00", by: "routine:newsletter", routine: "newsletter",
+    desc: "Routine: draft this week's newsletter. One recipe, one tip, one product note." }),
+  t("LAR-35", { title: "Regression pass: shared lists on Android", project: "family", parent: "LAR-4", status: "blocked", pri: "high", assignee: "rosa", labels: ["mobile"], created: "D-1 09:30", by: "otto", blockedBy: ["LAR-32"],
+    desc: "Full regression of shared lists on Android once LAR-32 merges. Use the 500-household fixture." }),
+  t("LAR-36", { title: "Launch checklist: Family Plans", project: "launch", status: "blocked", pri: "high", assignee: "wren", labels: ["launch-blocker"], created: "D-1 10:05", by: "wren", blockedBy: ["LAR-32", "LAR-25"],
+    desc: "Everything that must be true before launch, with an owner each. Go/no-go is Nora's call." }),
+  t("LAR-37", { title: "Launch email to 4,200 trial users", project: "launch", parent: "LAR-23", status: "todo", pri: "high", assignee: "lena", labels: ["marketing"], created: "D-1 11:15", by: "felix",
+    desc: "One email to the 4,200 people on trial. Lead with sharing, then price. Send at launch, 10:00 local." }),
+  t("LAR-38", { title: "Refund one month for 2 families hit by duplicate items", project: "support", status: "todo", pri: "medium", assignee: "hal", labels: ["support", "finance"], created: "D0 08:40", by: "hal",
+    desc: "Two families asked for a refund of this month after the duplicate-items bug. $6.99 each via Stripe." }),
+  t("LAR-39", { title: "Partner shortlist and outreach emails", project: "partners", status: "backlog", pri: "medium", labels: ["research"], created: "D0 09:00", by: "wren",
+    desc: "Turn LAR-10's research into a shortlist of 3 and draft outreach. Waits for the Partnerships Lead hire." }),
+  t("LAR-40", { title: "Prototype: send a list to Greengage Market's cart", project: "partners", status: "backlog", pri: "low", assignee: "ada", labels: ["backend"], created: "D0 09:05", by: "otto",
+    desc: "Spike: can we push a Larkspoon list into Greengage Market's cart API? Half a day, no production code." }),
+];
+export const taskByKey = Object.fromEntries(tasks.map((x) => [x.key, x]));
+
+/**
+ * Reassignments in the story, recorded the way the product logs an assignee change (issue.updated with
+ * changes.assigneeAgentId {from, to}). The task's creation receipt names `from` as its first owner.
+ */
+export const handoffs = [
+  { task: "LAR-32", at: "D-2 11:34", by: "otto", from: "hal", to: "ada" },
+];

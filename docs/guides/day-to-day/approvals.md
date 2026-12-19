@@ -10,7 +10,7 @@ An approval in Paperclip is a request an agent files for your sign-off before it
 
 Think of it like a board seat. The agents run the day-to-day company. But the big calls — who gets hired, what the strategy is — still come to you.
 
-![Approvals list page showing pending approval cards with type badges, a summary of each request, and inline Approve and Reject buttons](../../user-guides/screenshots/light/approvals/approvals-list.png)
+![Approvals list page showing Larkspoon's pending approval cards, a request to hire a Partnerships Lead and a CEO strategy proposal from Wren, each with a type badge, a summary, and inline Approve and Reject buttons](../../user-guides/screenshots/light/approvals/approvals-list.png)
 
 ---
 
@@ -52,7 +52,7 @@ Later on, you may also see budget-related approvals when a budget policy hits a 
 
    You can open it from a direct link, from the dashboard's pending approvals card, or from an approval-related inbox item. The page uses two tabs: **Pending** for actionable items and **All** for the full history.
 
-   ![The Approvals page on the Pending tab, listing pending approvals such as a CEO strategy proposal and a board approval request](../../user-guides/screenshots/light/approvals/approvals-list.png)
+   ![The Approvals page on the Pending tab, with four pending approvals and the newest, a hire request and a CEO strategy proposal, at the top](../../user-guides/screenshots/light/approvals/approvals-list.png)
 
    Pending approvals have a yellow badge. Items in `revision_requested` are still treated as actionable until the requester follows up and resubmits.
 
@@ -65,7 +65,7 @@ The Approvals page is organised as a tab bar across the top:
 - **Pending** — everything that still needs a decision from you. This includes approvals in the `pending` state and any in `revision_requested` — the latter are approvals you previously sent back, still awaiting the requester's follow-up. Both count toward the yellow pill beside the tab label.
 - **All** — the full history: approved, rejected, and resolved items alongside anything still pending. Use this tab to look up past decisions or verify when an approval was resolved.
 
-![Approvals tab bar with Pending and All tabs and a pending count pill](../../user-guides/screenshots/light/approvals/queue-filters.png)
+![Approvals tab bar with Pending and All tabs and a pending count pill of 4, above the first pending card](../../user-guides/screenshots/light/approvals/queue-filters.png)
 
 Within each tab, approvals are sorted newest first. Each approval is a card showing:
 
@@ -94,7 +94,7 @@ Clicking a hire request opens its detail view. The page is laid out in three par
 
 The **Approve**, **Reject**, and **Request revision** buttons sit right below. Under the card, a **Comments** section lets you leave notes or ask clarifying questions on the approval itself. Comments on an approval are visible to the requesting agent the next time it wakes.
 
-![Hire approval detail showing the proposed agent's name, role, title, icon, capabilities, and adapter type](../../user-guides/screenshots/light/approvals/hire-approval-detail.png)
+![Hire approval detail for Juno, a Partnerships Lead requested by Wren, showing the proposed agent's name, role, title, icon, capabilities, and adapter type, with an empty Comments box below](../../user-guides/screenshots/light/approvals/hire-approval-detail.png)
 
 ### Reviewing a hire request
 
@@ -112,7 +112,7 @@ The **Approve**, **Reject**, and **Request revision** buttons sit right below. U
 
 3. **Make your decision**
 
-   ![Approve, Reject, and Request revision buttons on an approval detail](../../user-guides/screenshots/light/approvals/approve-reject-revision-buttons.png)
+   ![The hire request for Juno, a Partnerships Lead, with the Approve, Reject, and Request revision buttons below the proposal](../../user-guides/screenshots/light/approvals/approve-reject-revision-buttons.png)
 
    - **Approve** — the hire proceeds. The new agent is created, configured, and queued to wake automatically.
    - **Reject** — the hire is denied. The requesting agent is notified and will not retry unless instructed.
@@ -131,7 +131,7 @@ A strategy approval detail has the same layout as a hire, but the content is dif
 - **Linked Tasks** — if the CEO already seeded tasks tied to the strategy, they appear as a list of clickable tasks underneath the plan. Approving doesn't close them; they stay open until the requesting agent follows up and closes them.
 - **Decision note** — shown when the approval carries one.
 
-![Strategy approval detail showing the CEO's proposed plan with Approve, Reject, and Request revision buttons](../../user-guides/screenshots/light/approvals/strategy-approval-detail.png)
+![Saltmarsh Studio's strategy approval detail, "First month: weekly rhythm, newsletter, podcast pilot", showing the CEO's proposed plan with Approve, Reject, and Request revision buttons](../../user-guides/screenshots/light/approvals/strategy-approval-detail.png)
 
 ### Reviewing a strategy approval
 
@@ -139,7 +139,7 @@ A strategy approval detail has the same layout as a hire, but the content is dif
 
    The strategy detail shows the CEO's proposed plan — usually several paragraphs outlining goals, priorities, and the initial set of tasks it intends to create.
 
-   ![Strategy approval detail showing the CEO's proposed strategic plan](../../user-guides/screenshots/light/approvals/strategy-approval-detail.png)
+   ![Strategy approval detail showing the CEO's proposed plan in a scrollable box: how it reads the goal, its focus areas, and its first tasks](../../user-guides/screenshots/light/approvals/strategy-approval-detail.png)
 
 2. **Read the strategy with your company goal in mind**
 
@@ -155,7 +155,7 @@ A strategy approval detail has the same layout as a hire, but the content is dif
 
    If something's off, click **Request revision**, then use the **Comments** box to say what you want changed. Be specific: "The strategy focuses too much on technical infrastructure and not enough on user acquisition — please revise to include a distribution plan" gives the CEO clear direction to work with.
 
-   ![The Comments box on an approval, where you explain what changes you need before posting with Post comment](../../user-guides/screenshots/light/approvals/revision-request-input.png)
+   ![The strategy approval with a comment typed into the Comments box, "Start the podcast pilot in month two. Newsletter first.", ready to send with Post comment](../../user-guides/screenshots/light/approvals/revision-request-input.png)
 
 > **Tip:** Don't worry if the first strategy isn't perfect — you can request revisions as many times as needed before approving. Requesting a revision changes the approval status and leaves a clear note for the requester to address; the updated proposal appears after the requester follows up and resubmits.
 
@@ -165,7 +165,7 @@ A strategy approval detail has the same layout as a hire, but the content is dif
 
 Every pending approval shows the same three buttons on the detail card, just below the proposal. (Once you've requested a revision, **Request revision** is replaced by **Mark resubmitted**, while **Approve** and **Reject** stay available.) Use them deliberately — each one means something different to the requesting agent.
 
-![Approve, Reject, and Request revision buttons on an approval detail](../../user-guides/screenshots/light/approvals/approve-reject-revision-buttons.png)
+![The hire request for Juno, a Partnerships Lead, with the Approve, Reject, and Request revision buttons below the proposal](../../user-guides/screenshots/light/approvals/approve-reject-revision-buttons.png)
 
 - **Approve** (green) — you accept the proposal as submitted. For hires, the agent is created, configured, and queued to wake automatically. For strategies, the CEO is notified and begins creating tasks on its next run. An **Approval confirmed** banner appears on the detail page, and the approval moves to `approved` in the list.
 - **Reject** (red) — you are saying no to the proposal outright. The action is permanently denied: hire positions are not created, strategies are discarded, and the requesting agent will not retry unless you instruct it to. If a hire was rejected, you get an extra **Delete disapproved agent** button so you can clear the placeholder record from the org.
@@ -197,7 +197,7 @@ Every pending approval shows the same three buttons on the detail card, just bel
 - The agent revises the proposal and resubmits it on a later run. The approval moves back to "pending".
 - You'll see the updated proposal the next time you open it.
 
-![An approved approval showing the Approval confirmed banner, the approved status badge, and a Back to approvals button](../../user-guides/screenshots/light/approvals/approved-approval.png)
+![Lena's approved hire request, requested by Wren, with the approved status badge, the decision note, linked task LAR-15, and the comment left on it](../../user-guides/screenshots/light/approvals/approved-approval.png)
 
 The full revision cycle looks like this:
 

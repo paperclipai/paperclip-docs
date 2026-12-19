@@ -36,12 +36,14 @@
     "sync:realign": "node scripts/sync/realign-nightly.mjs",
     "sync:check": "npm run sync:lint-links && npm run sync:verify-nav && npm run sync:verify-screenshots && npm run sync:check-drift",
     "sync:test": "node scripts/sync/test.mjs",
-    "screenshots:seed": "node scripts/screenshots/seed.mjs",
+    "screenshots:seed": "node scripts/screenshots/seed/index.mjs",
+    "screenshots:assets": "node scripts/screenshots/assets/make-assets.mjs",
     "screenshots:capture": "node scripts/screenshots/capture.mjs",
     "screenshots:sync-registry": "node scripts/screenshots/sync-registry.mjs",
     "screenshots:refresh": "node scripts/screenshots/run.mjs",
     "screenshots:serve": "node scripts/screenshots/run.mjs --serve",
     "screenshots:refresh:all": "node scripts/screenshots/run.mjs --all",
+    "screenshots:peer": "node scripts/screenshots/peer.mjs",
     "docs:test:prompt-blocks": "node scripts/verify-prompt-blocks.mjs"
   },
   "devDependencies": {

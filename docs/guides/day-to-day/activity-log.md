@@ -10,11 +10,11 @@ The activity log is the complete record of everything that has ever happened in 
 
 The log exists for two reasons. First, accountability: you can always see what actually happened and who did it. Second, debugging: when something goes wrong, the activity log is your first place to look.
 
-You'll find it under **Audit** in the sidebar. The Audit page has five tabs — **Activity**, **Runs**, **Costs**, **Budgets**, and **Timeline** — and it opens on **Activity**, which is what this guide covers. (Costs and Budgets are covered in the [Costs guide](./costs.md), and Timeline in the [Work Timeline guide](./work-timeline.md).)
+You'll find it under **Audit** in the sidebar. The Audit page has six tabs — **Activity**, **Runs**, **Commentary**, **Costs**, **Budgets**, and **Timeline** — and it opens on **Activity**, which is what this guide covers. (Commentary collects suggestions and complaints from your agents. Costs and Budgets are covered in the [Costs guide](./costs.md), and Timeline in the [Work Timeline guide](./work-timeline.md).)
 
 If the question you're really asking is "what did my *agents* do, and on whose behalf?", you don't need a different page. The Activity tab answers both questions: flip the scope toggle from **Activity** to **Agent Actions** to narrow from every actor down to agent work, without leaving the feed. See [Focusing on agent actions](#focusing-on-agent-actions) below.
 
-![Audit page open on the Activity tab, showing the Activity / Agent Actions toggle, the filter bar, and a chronological feed of events with actor names, action descriptions, and timestamps](../../user-guides/screenshots/light/activity/activity-log-full.png)
+![Audit page open on the Activity tab, showing the Activity / Agent Actions toggle, the filter bar, and Larkspoon's feed of events, newest first, such as Hal commenting on LAR-31 on behalf of Nora Lindqvist](../../user-guides/screenshots/light/activity/activity-log-full.png)
 
 ---
 
@@ -43,7 +43,7 @@ Click **Audit** in the left sidebar. The page opens on the **Activity** tab: a c
 
 Each row in the feed reads like a sentence — the actor's name, what they did, and the thing they did it to — with a relative timestamp on the right (hover it for the exact date and time). The raw action name, such as `issue.updated`, sits underneath in small type. Click the linked task or other item in a row to jump to it — useful when you want to inspect the thing that changed.
 
-![Rows in the Audit Activity feed, each showing the actor, a plain-language action, the linked task, the raw action name, and a relative timestamp](../../user-guides/screenshots/light/activity/activity-log-full.png)
+![Rows in the Audit Activity feed, such as Ada commenting on LAR-22, each showing the actor, a plain-language action, the linked task, the raw action name, and a relative timestamp](../../user-guides/screenshots/light/activity/activity-log-full.png)
 
 ### Connector rows
 
@@ -72,7 +72,7 @@ Some removals add a line underneath that says what happened next. When the last 
 
 When you're looking for something specific, use the filters at the top of the Activity tab.
 
-![Audit Activity tab with the filter bar open, showing the scope toggle plus agent, responsible user, action, entity, and date range filters](../../user-guides/screenshots/light/activity/activity-filters.png)
+![The Action filter on the Audit Activity tab, open on its list of event categories: Tasks, Cases, Agents, Runs, Approvals, Projects, Goals, Apps & tools, Costs and Organization](../../user-guides/screenshots/light/activity/activity-filters.png)
 
 Start with the **scope toggle**. It switches between two views of the same feed:
 
@@ -87,7 +87,7 @@ Below the toggle you can narrow further:
 - **Entity** — the kind of thing that changed, such as a task, agent, project, goal, or company.
 - **From** and **To** dates — a day range.
 
-![Audit Activity feed narrowed with the filter bar, showing only the matching events](../../user-guides/screenshots/light/activity/activity-filtered-by-agent.png)
+![Audit Activity feed with the Agent filter set to Ada, showing only her events: a work product and a comment on LAR-22, then her comments on LAR-32](../../user-guides/screenshots/light/activity/activity-filtered-by-agent.png)
 
 The feed loads newest first and pages as you scroll, so there's no 200-row ceiling — you can follow a thread as far back as it goes.
 
