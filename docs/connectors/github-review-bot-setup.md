@@ -80,7 +80,7 @@ Select **Continue to GitHub**. Paperclip hands GitHub a ready-made App
 definition with the permissions, events, and return addresses the bot needs.
 GitHub asks you to confirm the App's owner and name, then to install it.
 
-![Connect GitHub step in Paperclip showing the GitHub account selector and App name field before continuing to GitHub](../user-guides/screenshots/light/github-review/connect.png)
+![Connect GitHub step in Paperclip showing the GitHub account selector and the App name field filled with larkspoon-review, before continuing to GitHub](../user-guides/screenshots/light/github-review/connect.png)
 
 *Choosing the GitHub account owner and dedicated App name before registering the bot on GitHub.*
 
@@ -223,9 +223,9 @@ neutral checks for merging. The
 [explanation of scores and checks](understanding-github-review-bots.md#3-the-agents-score-becomes-a-github-check-result)
 covers that distinction.
 
-![Paperclip GitHub review bot Settings showing When to run automatic PR triggers, 5/5 passing score threshold, and review instructions](../user-guides/screenshots/light/github-review/bot-settings-triggers.png)
+![Paperclip GitHub review bot Settings showing When to run with four automatic PR events checked, Review results with summary and inline findings on, and a 5 out of 5 passing score](../user-guides/screenshots/light/github-review/bot-settings-triggers.png)
 
-*Configuring automatic PR triggers, a `5/5` passing score threshold, and concrete review instructions on the bot's **Settings** page.*
+*Configuring automatic PR triggers, review results, and a `5/5` passing score threshold on the bot's **Settings** page.*
 
 ## 7. Give the Storybook bot a concrete review instruction
 

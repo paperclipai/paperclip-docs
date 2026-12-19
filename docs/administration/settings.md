@@ -22,7 +22,7 @@ This guide walks through both, section by section.
 
 ## Profile
 
-![Profile settings](../user-guides/screenshots/light/settings/profile.png)
+![The Profile page for Nora Lindqvist, with the avatar and its Change photo and Remove buttons above the Display name and read-only Email fields](../user-guides/screenshots/light/settings/profile.png)
 
 To get here, click your avatar at the bottom of the sidebar to open the account menu, then click your picture and name at the top of the menu. That opens your public profile page; click **Edit profile** there to land on this page. It's scoped to you — nobody else's profile changes when you edit yours.
 
@@ -54,7 +54,7 @@ Shortcuts stay out of your way while you type: they ignore key presses inside te
 
 ## Instance: General
 
-![The General settings page, with the organization fields at the top; the instance-wide sections sit further down the same page](../user-guides/screenshots/light/settings/instance-general.png)
+![The instance-wide sections of the General settings page: Deployment and auth in Local trusted mode, the Censor username in logs toggle, and the Backup retention choices](../user-guides/screenshots/light/settings/instance-general.png)
 
 There's no separate instance General page anymore. Open **Settings** and you land on **General** — the first item in the settings sidebar. The top of that page holds your organization's own settings (**Organization name**, **Description**, **Logo**, hiring, interaction governance, and agent observability). Scroll past **Agent observability** and you reach the instance-wide sections described below, sitting just above the **Danger Zone**. This is where you see how the instance was deployed and flip a few cross-cutting toggles.
 
@@ -108,7 +108,7 @@ A plain **Sign out** button, the last of the instance sections (just above the *
 
 ## Instance: Access
 
-![Instance access](../user-guides/screenshots/light/settings/instance-access.png)
+![The Instance Access page, with the instance's four users listed on the left and Nora Lindqvist's organization access to Saltmarsh Studio and Larkspoon, and her current memberships, on the right](../user-guides/screenshots/light/settings/instance-access.png)
 
 Instance Access is where you promote users to **instance admin** and pick which companies each user can see. This is different from the roles you grant *inside* a company.
 
@@ -137,7 +137,7 @@ In the detail view, a button toggles the user's instance-admin status: **Promote
 
 ### Company access
 
-The lower half of the detail view is a grid of every company on the instance with a checkbox next to each. Tick the ones this user should be a member of, untick the ones they shouldn't, and click **Save company access**.
+The lower half of the detail view is a grid of every company on the instance with a checkbox next to each. Tick the ones this user should be a member of, untick the ones they shouldn't, and click **Save organization access**.
 
 Adding access creates an *active operator* membership by default. If the user needs a higher role inside that company (manager, for example), switch to that company and raise their role there — this page only controls *whether* they have access, not *what role* they have.
 
@@ -149,7 +149,7 @@ Beneath the checkbox grid, **Current memberships** lists what's actually on reco
 
 ## Instance: Adapters
 
-![Instance adapters](../user-guides/screenshots/light/settings/instance-adapters.png)
+![The Built-in Adapters list on the Adapters page, with ACPX (retired), Claude Code, Codex, Cursor, Cursor Cloud and Gemini CLI, each showing its adapter type, its model count and a power toggle](../user-guides/screenshots/light/settings/instance-adapters.png)
 
 The Adapters page (**Settings → Adapters**) is the operator view of every adapter currently registered against this Paperclip install. Adapters are how Paperclip talks to an AI runtime — Claude's local CLI, Codex, OpenAI, OpenClaw, and so on — so this is the surface you use when you need to add a new runtime, hide one from agent hiring menus, or upgrade a runtime's package to a newer release.
 
@@ -206,7 +206,7 @@ For the full catalog of adapters Paperclip supports out of the box, along with t
 
 ## Instance: Experimental
 
-![The Experimental settings page, with the warning banner above the Experimental features cards](../user-guides/screenshots/light/settings/experimental.png)
+![The Experimental settings page, with the Classic workspace card and the warning banner above the Experimental features cards](../user-guides/screenshots/light/settings/experimental.png)
 
 Experimental flags opt the instance into features that aren't yet defaults. They're gated here because they may change behaviour, performance, or migrations before they graduate.
 

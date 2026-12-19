@@ -25,7 +25,7 @@ That's why the same surfaces keep showing up for both:
 
 You mostly deal with the human side, but knowing it's one system explains why the invite and approval flows feel symmetrical.
 
-![The Organization Members page listing the company's human members with their email, role, and status](../../user-guides/screenshots/light/company/access.png)
+![The Members table listing Larkspoon's four people, Nora Lindqvist (Owner), Sam Okafor (Admin), and Inés Ferreira and Theo Marsh (Operator), each with their email, status, and Edit and Remove buttons](../../user-guides/screenshots/light/company/access.png)
 
 ---
 
@@ -87,7 +87,7 @@ It's a useful lens when you want to see what a teammate has actually been doing,
 
 Members edit their *own* display name and avatar from **Settings → Profile**. The account email is not editable from the profile page.
 
-![The profile settings page, where you edit your own name and avatar](../../user-guides/screenshots/light/settings/profile.png)
+![The profile settings page for Nora Lindqvist, where you edit your own display name and avatar](../../user-guides/screenshots/light/settings/profile.png)
 
 ---
 

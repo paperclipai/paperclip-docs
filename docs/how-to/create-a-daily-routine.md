@@ -75,6 +75,8 @@ Cron is the standard 5-field syntax. The five worth memorising:
 
 `timezone` is an IANA name — `UTC`, `America/New_York`, `Asia/Tokyo`. Paperclip evaluates the cron in that zone, so a 9am routine stays at 9am local through DST switches instead of drifting an hour. The **Next run** time beside the routine page's **Status** switch comes from the server's next-run calculation for this combination, not from the browser clock.
 
+![The Weekly plan routine page: the Status switch set to Active with the next run time beside it, a weekly schedule and an API trigger under Repeats, and the instructions above earlier runs under History](../user-guides/screenshots/light/routines/list-triggers.png)
+
 A routine can have more than one trigger. Same `POST` route, different bodies — overlap is fine, all triggers fire independently.
 
 ---
@@ -368,6 +370,8 @@ A skipped run tells you why in `failureReason`:
 A skipped run with no `failureReason` was dropped by the concurrency policy — a `skip_if_active` routine whose previous execution issue is still open, for instance. That case isn't a mystery either: its `linkedIssueId` points at the execution issue that caused the skip.
 
 In the UI, **History** on the routine page lists the execution issues the routine created, newest first. Skipped ticks don't create an issue, so they aren't listed there. Runs among the 25 most recent that were folded into a task still in progress are counted in a note under History; for the rest, use the `runs` endpoint above.
+
+![The History section of the Sentry alert triage routine: two execution tasks, LAR-33 cancelled and LAR-17 done, and a note that 2 runs were folded into a task that was still in progress](../user-guides/screenshots/light/routines/run-history.png)
 
 For a deeper look at what the agent actually did, follow `linkedIssueId` to the execution issue and read its comments.
 

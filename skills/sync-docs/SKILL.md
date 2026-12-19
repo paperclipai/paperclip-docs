@@ -72,7 +72,7 @@ The next-day audit (`audit.md`) has one permission of its own: it posts, or repl
 npm run --silent sync:prepare            # add: -- --pin <sha>, or -- --mode release
 ```
 
-It fetches, picks the mode, finds the pin (or the tag), extracts the parent code at exactly that commit, diffs the window, runs the drift check and lists stale screenshots. Read the summary, then the JSON it names (`/tmp/paperclip-sync/run-<short>/prepare.json`) for detail. Exit code 2 means blocked.
+It fetches, picks the mode, finds the pin (or the tag), extracts the parent code at exactly that commit, diffs the window, runs the drift check, and reports on screenshots: whether a dry capture has measured this pin, which product pages no screenshot opens, and which images have a changed source file. Read the summary, then the JSON it names (`/tmp/paperclip-sync/run-<short>/prepare.json`) for detail. Exit code 2 means blocked.
 
 | `prepare` says | Do |
 |---|---|
@@ -103,17 +103,18 @@ Two paths from `prepare.json` are used for every read of parent code for the res
    - Read exit codes directly. `cmd | tail` reports `tail`'s status.
    - `for x in $VAR` does not word-split; use `while IFS= read -r x`.
    - Quote every redirect target and every glob argument (`grep --include='*.ts'`): an unquoted glob that matches nothing is an error in zsh. Scratch files go in the run directory, never the repo.
-9. **Use the scripts.** `sync:prepare`, `sync:review`, `sync:gates` and `sync:realign` exist because doing these steps by hand went wrong. If one of them is wrong, report it; do not patch it mid-run and do not substitute a hand-rolled check. They need the network (`git fetch`, `gh`): if the harness sandboxes shell commands, run them with the sandbox off.
+9. **Use the scripts.** `sync:prepare`, `sync:review`, `sync:gates`, `sync:realign` and `screenshots:check` exist because doing these steps by hand went wrong. If one of them is wrong, report it; do not patch it mid-run and do not substitute a hand-rolled check. They need the network (`git fetch`, `gh`): if the harness sandboxes shell commands, run them with the sandbox off.
 
 ## Files a run reads and writes
 
 - `.sync-state.json` — written from `next_state` in `prepare.json`, once, in the commit that carries the docs. A run that changes nothing, or fails before that commit, leaves it alone. Its `audits_applied` list is how a run knows which audits an earlier run has already handled.
 - `<run_dir>/review/` — the review ledger and the reviewer batches (`review.md`). Not in the repository; the `review` gate reads it.
 - `PENDING.md` (nightly) — what this window applied, what it skipped, what was cut, open questions. Format in `nightly.md`.
-- `SCREENSHOTS_PENDING.md` (nightly) — copied from the generated file in the run directory.
+- `SCREENSHOTS_PENDING.md` (nightly) — written by `sync:screenshots-pending` once the run's dry capture has finished (`nightly.md` step 5).
+- `scripts/screenshots/routes.mjs`, `content/`, `seed/` — the capture targets and the demo company. They describe the product, like pages do, and follow it the same way: a nightly run changes them when a target stops capturing or a new screen is documented (`nightly.md` steps 3 and 5). The capture engine beside them is a script under rule 9.
 - `docs/reference/changelog.md` (release only) — one entry per release.
 - `scripts/sync/anchor-map.json` — read-only: which parent paths map to which docs, and `quarantine_hours`.
-- `docs/user-guides/screenshots/registry.json` — read by `prepare`; written only by the screenshot pipeline.
+- `docs/user-guides/screenshots/registry.json`, `scripts/screenshots/baseline-text.json` — read by `prepare` and the gates; written only by the screenshot pipeline. Images are recaptured in a release run only; a nightly run adds the images of a new target and nothing else.
 
 ## Before anything is pushed
 
@@ -121,14 +122,14 @@ Commit first, then:
 
 ```sh
 npm run --silent sync:gates -- --against <pin-or-tag>            # nightly
-npm run --silent sync:gates -- --against <tag> --base origin/main   # release
+npm run --silent sync:gates -- --against <tag> --base origin/main --release   # release
 ```
 
-One command runs the build, every `docs:test:*` gate, links, nav, screenshots, duplicated blocks, the identifier check on added lines, the review ledger (every statement in the commit has its two OKs), and drift, and exits non-zero if a blocking gate failed. Fix the page, never the check. See `troubleshooting.md` for the one sanctioned way to waive a proven checker false positive.
+One command runs the build, every `docs:test:*` gate, links, nav, screenshots (every embedded image is tracked, no hand-made image was added, and in a release every image was taken from the tag), duplicated blocks, the identifier check on added lines, the review ledger (every statement in the commit has its two OKs), and drift, and exits non-zero if a blocking gate failed. Fix the page, never the check. See `troubleshooting.md` for the one sanctioned way to waive a proven checker false positive.
 
 ## The last message
 
-End every run with a short summary: mode, pin or tag, pages changed, the review table (findings per round, statements confirmed by two reviewers, findings settled), claims cut, gates, any earlier sync commit with no audit, open questions, the PR link and (nightly) the merge commit. If the harness has a notification tool, send a one-line digest as well (under 200 characters: `Docs sync: <mode> <short-pin>, N pages, PR #n merged`, or the `SYNC FAILED:` line); the summary itself stays in the thread. No tool, or a notification that could not be delivered, is not a failure: say so in one line of the summary.
+End every run with a short summary: mode, pin or tag, pages changed, the review table (findings per round, statements confirmed by two reviewers, findings settled), claims cut, gates, the dry capture (targets failing, images differing, or that it did not run and why), any earlier sync commit with no audit, open questions, the PR link and (nightly) the merge commit. If the harness has a notification tool, send a one-line digest as well (under 200 characters: `Docs sync: <mode> <short-pin>, N pages, PR #n merged`, or the `SYNC FAILED:` line); the summary itself stays in the thread. No tool, or a notification that could not be delivered, is not a failure: say so in one line of the summary.
 
 `<short-pin>` in branch names and titles is always the first **8** characters of the pin (`window.pin_short`).
 

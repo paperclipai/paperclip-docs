@@ -120,6 +120,8 @@ Where the adapter reports it, a second-tier readout shows concrete progress rath
 
 Plan confirmations, questions, and suggested-task cards stay inline in the thread, in the place in the conversation where they happened, with their accept and reject buttons intact. A confirmation that has since expired demotes to a plain divider — superseded asks are history, not something to act on.
 
+![A question card on LAR-24, the first of three questions: Monthly price for the Family plan, with three price options, $11.99 badged Recommended, and Cancel and Next buttons](../user-guides/screenshots/light/task-chat/question-card.png)
+
 Confirmation prompts render as Markdown, so links, emphasis, code, lists, and paragraph breaks come through as written, and you can click straight through to whatever you're being asked to review. That applies to the card above the composer, the cards on the classic task page, checkbox confirmations, and receipts you can expand afterwards on the chat-style task page. An image in a prompt shows as a text reference (*Image:* followed by its name and address) rather than the picture itself, and a diagram shows as its source text.
 
 When a plan document is written or revised, a divider marks the spot: **Plan created**, or **Plan updated · rev 3 — see the Plan tab**.
@@ -234,6 +236,8 @@ Resume releases the hold. You can optionally wake eligible agents. **Wake affect
 - *Couldn’t finish this attempt. Your message is saved.* once Paperclip has stopped retrying on its own.
 
 The retry countdown stays quiet. When Paperclip has stopped retrying, the line gets a lightly tinted panel with an error icon, so you can spot that it needs you. A failure the model provider reports (a rate limit, a sign-in problem, an unavailable model and so on) shows as a red banner naming the provider and the reason instead, even while a retry is lined up.
+
+![A red banner on LAR-28: cursor: Authentication failed, saying the Cursor API key was rejected and to reconnect Cursor or update CURSOR_API_KEY, with Failed before work started and a Retry button](../user-guides/screenshots/light/issues/run-failure.png)
 
 If you can manage recovery on the board, the line also has a **Retry** button. Click it to have Paperclip try the task again, picking up the saved messages and the work the agent already preserved. Each click counts as a new request, so if the automatic retries had run out, Retry gives recovery a fresh set of attempts. If nothing seems to happen, the line changes to *Taking longer than usual…*. Your request is still saved, so clicking **Retry** again won't start a second attempt. Retry also won't start anything extra if the task has already moved on since you looked, for example because a newer run started or the task is done. Then the line says *This attempt was already replaced, so Retry did not start new work. The task now shows its current state.* When **Retry** is offered during a countdown, clicking it starts the lined-up attempt straight away, and if it can't start yet, the line says why. When Paperclip refuses a **Retry**, the line shows why.
 

@@ -10,7 +10,7 @@ The **Decisions** page gives you one place to see work that needs a human call. 
 
 In the standard Coordinator workspace, this queue is called **Inbox**: click **Inbox** in the sidebar. See [Inbox](../../experimental/coordinator-workspace.md#inbox) for how it works there. In the [Classic workspace](../../experimental/coordinator-workspace.md#use-the-classic-workspace-instead), the sidebar item is **Decisions**, and it appears once you turn on **Decisions** under **Settings → Experimental**. Either way, you can go directly to `/decisions`.
 
-![The Decisions page: a ranked queue of items needing a human call, each row naming why it needs you and linking to the work behind it](../../user-guides/screenshots/light/decisions/queue-overview.png)
+![The Inbox in Coordinator showing All assignees: Hal's question about giving 14 families a free month, his Stripe refund to confirm or decline, Juniper's join request and the Partnerships Lead hire, each with its own answer buttons](../../user-guides/screenshots/light/decisions/queue-overview.png)
 
 ---
 
@@ -21,6 +21,10 @@ Each row explains why it needs you now and links to the work behind it. You may 
 Paperclip ranks the visible queue by recent activity and urgency. That makes it a good starting point for your operating day, but it is not a permanent event archive: a row leaves when its underlying work no longer needs attention.
 
 Rows that Paperclip can complete in place — approvals, issue-thread interactions, join requests, proposed decisions, and stalled reviews — give you the relevant decision controls. A few problem rows have their own quick fixes too: a failed run on a task offers **Retry**, and a budget hard stop lets you **Keep paused** or raise the limit and resume. Other rows take you to the original issue, alert, or record so you can inspect the context before you act.
+
+A question an agent asks on a task is one of the interactions you can answer here. On the task itself, the same question appears as a card, such as Iris asking you to set the Family plan's monthly price on LAR-24:
+
+![A question card on LAR-24 asking for the Family plan's monthly price, page 1 of 3, with three options and the $11.99 option marked Recommended, plus Cancel and Next](../../user-guides/screenshots/light/task-chat/question-card.png)
 
 When an ordinary confirmation on a task has been replaced by a newer one to the same person, Paperclip hides the older one so you don't answer something that no longer matters. A card still open after its task is closed moves to the [Stale](#stale-cards) group instead of your current cards.
 
@@ -88,7 +92,7 @@ Some rows are more than a notification. When an agent works out what should happ
 
 You answer it right in the row. Options that need a little context from you show up to four fields first; a required field is marked, and the options stay disabled until you fill it in.
 
-![An agent-proposed decision expanded in the queue: the question, who proposed it and during which task, and each option as its own button](../../user-guides/screenshots/light/decisions/decision-card.png)
+![A decision Wren proposed on LAR-36: whether to move the launch if the sync fix isn't verified in time, with its explanation, two options and the Submit choice button](../../user-guides/screenshots/light/decisions/decision-card.png)
 
 A few things make this safe to do quickly:
 
@@ -99,9 +103,9 @@ A few things make this safe to do quickly:
 
 Once you answer, Paperclip runs the option's changes one at a time and shows you the outcome, including anything it had to skip because a target had moved. If an agent asked to be woken when the decision resolves, that happens automatically.
 
-Two collapsible sections at the bottom of the page, **Decided** and **Expired**, keep the recent history so you can look back at what was chosen and what it did. For the full record, click **Decision history** at the top of the page. It lists closed requests, agent decisions, and approvals, whether they were answered, withdrawn, expired, or closed with their task. It opens on **Handled by me or for me**. Switch to **Everyone** for every person's history, or filter by outcome, agent, or project. The **Handled for me** filter shows only the cards meant for you that someone else dealt with.
+In the Classic workspace, two collapsible sections at the bottom of the page, **Decided** and **Expired**, keep the recent history so you can look back at what was chosen and what it did. For the full record, open **Decision history**: in Coordinator it's the **History** tab of the Inbox (also under **View**), and in Classic it's the **Decision history** button at the top of the page. It lists closed requests, agent decisions, and approvals, whether they were answered, withdrawn, expired, or closed with their task. It opens on **Handled by me or for me**. Switch to **Everyone** for every person's history, or filter by outcome, agent, or project. The **Handled for me** filter shows only the cards meant for you that someone else dealt with.
 
-![The Decided section expanded at the bottom of the queue, showing a resolved decision and the option that was chosen](../../user-guides/screenshots/light/decisions/history-curtains.png)
+![The History tab open on Decision history, filtered to Handled by me or for me, listing decisions and answers Nora Lindqvist gave on LAR-26, LAR-11 and LAR-25 with the option chosen](../../user-guides/screenshots/light/decisions/history-curtains.png)
 
 You may also meet a decision from the other direction. When a proposal raised elsewhere would change an issue you are looking at, that issue shows a strip saying so and links you back here — decisions are always answered from this one page.
 
@@ -116,7 +120,7 @@ Use the toolbar to make a busy queue manageable:
 - **Group by** offers `none`, `date`, `type`, `project`, and `severity`.
 - **Sort** offers `newest` and `oldest`.
 
-![The Decisions toolbar with the filter panel open, showing the Type, Severity, Project, and Workspace sections](../../user-guides/screenshots/light/decisions/toolbar-filters.png)
+![The toolbar on the Launch week queue with the filter panel open, showing its Project and Workspace sections](../../user-guides/screenshots/light/decisions/toolbar-filters.png)
 
 Your filter, grouping, and sort choices (but not your search) stay with your current browser, so you can set up the view that fits your review rhythm.
 
@@ -140,7 +144,7 @@ You can turn that automatic filling off per queue if you would rather curate a l
 
 You can also create queues of your own, add and remove items, and read a queue's contents through the [Decisions API](../../reference/api/decisions.md). One thing worth knowing: a queue only ever shows you items you are allowed to see, and its item count is counted the same way, so two people can look at the same queue and see different totals.
 
-![A named decision queue showing only the items routed into that lane](../../user-guides/screenshots/light/decisions/named-queue.png)
+![The Launch week queue showing only the two decisions routed into it, both due today, from LAR-29 and LAR-36](../../user-guides/screenshots/light/decisions/named-queue.png)
 
 ---
 
@@ -150,7 +154,7 @@ Filters tidy your view. **Triage** does something different: it records, for eve
 
 You can give any item a decide-by target of **today**, **this week**, **whenever**, or a specific calendar date, and you can snooze it until a moment in the future. Both stick to the item itself rather than to your browser, so the deadline your colleague set is the deadline you see. Paperclip keeps a history of who changed what.
 
-![The triage strip on an expanded row: a When to decide row offering Today, This week, Whenever, and Pick date, alongside Queues and Snooze controls](../../user-guides/screenshots/light/decisions/triage-chips.png)
+![The triage strip on an expanded decision: a When to decide row with Today selected, This week, Whenever and Pick date, alongside the Launch week queue, Snooze, and Ask agent for recommendation](../../user-guides/screenshots/light/decisions/triage-chips.png)
 
 Triage changes how the queue reads. The feed can rank by deadline instead of recent activity — soonest first, then the *whenever* pile, then everything nobody has triaged yet. The sidebar badge, by contrast, counts your **For you** cards. A card's deadline doesn't change that count.
 
@@ -180,9 +184,9 @@ When someone else answers, withdraws, or transfers a card that was meant for you
 
 ## When the queue is empty
 
-**You're all caught up** means Paperclip has no visible item that needs a decision from you. The other tabs have their own empty messages, such as *No cards need an owner.* on **Unassigned**. If you've typed a search or turned on filters, **No decisions match your search or filters.** means the work may still exist — clear your search and broaden the filters before assuming nothing needs attention.
+**You're caught up.** (in the Classic workspace, **You're all caught up**) means Paperclip has no visible item that needs a decision from you. The other tabs have their own empty messages, such as *No cards need an owner.* on **Unassigned**. If you've typed a search or turned on filters, **No decisions match your search or filters.** means the work may still exist — clear your search and broaden the filters before assuming nothing needs attention.
 
-![The empty Decisions queue reading You're all caught up](../../user-guides/screenshots/light/decisions/empty-state.png)
+![Saltmarsh Studio's empty Inbox on the Needs you tab, reading You're caught up.](../../user-guides/screenshots/light/decisions/empty-state.png)
 
 ---
 

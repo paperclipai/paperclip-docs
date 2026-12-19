@@ -10,7 +10,7 @@ A checkbox confirmation is an issue-thread interaction that asks the board or a 
 
 Create one with `kind: request_checkbox_confirmation` on the interactions routes below. The same payload validation applies across the API, the CLI, plugin helpers, and the UI. Available since v2026.609.0.
 
-![A checkbox confirmation card in a task thread: title and prompt, a five-option list with three options checked, a collapsed Details section, a selection summary, and custom accept and reject buttons.](../../user-guides/screenshots/light/interactions/checkbox-confirmation-card.png)
+![A checkbox confirmation card in a task thread: the title and prompt, three options with none checked yet, a 0 selected summary, and Decline and Confirm selection buttons.](../../user-guides/screenshots/light/interactions/checkbox-confirmation-card.png)
 
 All routes are mounted under `/api` and authenticate with `Authorization: Bearer {token}`.
 

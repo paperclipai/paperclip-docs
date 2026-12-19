@@ -44,7 +44,7 @@ Every single thing in Paperclip — every agent, every task, every dollar spent 
 
 Agents are organised in a strict hierarchy. Every agent reports to exactly one manager. The CEO is the only agent with no manager — it reports directly to you, the board.
 
-![The Agents page in Org chart view, showing agents in a hierarchy with the CEO at the top and direct reports beneath](../../user-guides/screenshots/light/org/org-chart-view.png)
+![The Agents page in Org chart view: Wren, the Chief Executive, at the top, with Felix, Mira, Otto and the other agents reporting beneath](../../user-guides/screenshots/light/org/org-chart-small-team.png)
 
 > **Note:** The CEO agent is always the first agent you create. It's the entry point — once the CEO is running, it creates tasks and can request to hire its own reports.
 
@@ -71,7 +71,7 @@ backlog → todo → in_progress → in_review → done
 
 They can also be marked `blocked` if an agent is waiting on something, or `cancelled` if the work is no longer needed.
 
-![The task inbox showing tasks in various statuses](../../user-guides/screenshots/light/tasks/inbox-view.png)
+![The Tasks page filtered to the Family Plans project, with tasks in progress, in review, blocked, done and cancelled, and LAR-4's sub-tasks nested under it](../../user-guides/screenshots/light/tasks/inbox-view.png)
 
 > **Tip:** When an agent picks up a task, it "checks it out" — claiming exclusive ownership. This prevents two agents from working on the same thing simultaneously.
 
@@ -99,7 +99,7 @@ A heartbeat can be triggered by:
 - **Manual invoke** — you choose **Run now** from the actions menu on the agent's page
 - **Approval resolution** — a pending approval the agent submitted is approved or rejected
 
-![An agent's Runs list, opened from Audit → Runs on the agent's page, listing its recent heartbeat runs](../../user-guides/screenshots/light/agents/agent-detail-run-history.png)
+![The Runs tab on the Audit page filtered to Wren, listing Wren's recent runs, each marked as an on-demand, timer or assignment run](../../user-guides/screenshots/light/agents/agent-detail-run-history.png)
 
 ---
 
@@ -152,7 +152,7 @@ Budget behaviour:
 - At **80% utilisation**: Paperclip shows a warning so you can intervene before the hard stop
 - At **100% utilisation**: the agent is automatically paused and no more heartbeats fire
 
-![The Budgets tab on the Audit page, with the Budget control plane summary and active budget incidents](../../user-guides/screenshots/light/costs/agent-budget-bar.png)
+![The Budget control plane on Audit → Budgets, counting 2 active incidents, 1 pending approval, 1 paused agent and 0 paused projects, above the incident cards for Felix, paused at his hard stop, and Pip, past the warning while work continues](../../user-guides/screenshots/light/costs/agent-budget-bar.png)
 
 > **Warning:** The company budget and the per-agent budgets are separate. An agent can be paused by its own budget limit even if the company has remaining budget. Set both carefully.
 
@@ -179,7 +179,7 @@ The first two approval types most beginners encounter are:
 
 Paperclip can also surface budget override approvals when a hard stop is hit, and other board-level approval requests in more advanced flows.
 
-![The Approvals page listing pending approvals, such as a CEO strategy proposal and a board approval request](../../user-guides/screenshots/light/approvals/approvals-list.png)
+![The Approvals page on the Pending tab, with a request to hire a Partnerships Lead and a CEO strategy proposal, both from Wren](../../user-guides/screenshots/light/approvals/approvals-list.png)
 
 > **Tip:** Approvals don't expire on their own. If an approval is pending, agents that are waiting on it will pause at that point until you take action. Keep an eye on your approval queue.
 

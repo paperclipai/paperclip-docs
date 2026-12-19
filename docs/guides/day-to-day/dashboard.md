@@ -12,7 +12,7 @@ Think of it like the cockpit instruments on a plane. You don't need to read ever
 
 > **Experimental alternative:** with **Areas & Responsibilities dashboard** turned on in **Settings → Experimental**, a dashboard built around the areas you care about and the responsibilities you own replaces this one in the navigation and becomes your company's home page. Turning it off brings this page back. See [Areas & Responsibilities](../../experimental/responsibilities.md).
 
-![The Paperclip dashboard showing the current overview cards, charts, recent activity, and recent tasks](../../user-guides/screenshots/light/dashboard/dashboard-overview.png)
+![Larkspoon's dashboard: live agent cards for Hal, Otto and Ada, the budget incident banner, the four overview cards, and the three 14-day charts, with Recent Activity and Recent Tasks starting below](../../user-guides/screenshots/light/dashboard/dashboard-overview.png)
 
 ---
 
@@ -22,7 +22,7 @@ At the top of the dashboard, Paperclip shows your live agent activity in the **A
 
 The first overview card, **Agents Enabled**, rolls your agent states into one number: the total count of enabled agents, with a line underneath that breaks out how many are running, paused, or in error. Click the card to jump to your agents list.
 
-![Agents Enabled overview card showing the total enabled agents, with a "1 running, 1 paused, 0 errors" breakdown underneath](../../user-guides/screenshots/light/dashboard/agent-status-panel.png)
+![Agents Enabled overview card showing the total enabled agents, with a "3 running, 1 paused, 1 errors" breakdown underneath](../../user-guides/screenshots/light/dashboard/agent-status-panel.png)
 
 Here's what each state means:
 
@@ -50,6 +50,8 @@ The four cards across the top summarize the company at a glance:
 
 If any budget has been breached, a red banner appears above the cards with the number of active budget incidents, how many agents and projects are paused, and an **Open budgets** link.
 
+![The red budget banner on the dashboard: 2 active budget incidents, with 1 agent paused, 0 projects paused and 1 pending budget approval, and the Open budgets link](../../user-guides/screenshots/light/dashboard/budget-banner.png)
+
 ---
 
 ## Charts, Recent Activity, and Recent Tasks
@@ -64,7 +66,7 @@ Further down, two lists sit side by side: **Recent Activity** on the left and **
 
 The **Recent Activity** list shows the 10 most recent events across your whole company — task status changes, comments, approvals, agent state changes, and budget events.
 
-![Recent Activity list on the dashboard showing the latest events, each with the actor, what they did, the task it touched, and a relative timestamp](../../user-guides/screenshots/light/dashboard/activity-feed.png)
+![Recent Activity list on the dashboard, newest first, with events such as Hal commenting on LAR-31 and Otto creating LAR-40, each with the actor, what they did, the task it touched, and a relative timestamp](../../user-guides/screenshots/light/dashboard/activity-feed.png)
 
 This feed isn't meant for deep investigation — it's a pulse check. Scan it after a few hours away and you'll quickly understand what's been happening. For detailed investigation, open **Audit** in the sidebar (covered in the [Audit: Activity guide](./activity-log.md)).
 
@@ -74,7 +76,7 @@ This feed isn't meant for deep investigation — it's a pulse check. Scan it aft
 
 Next to the activity feed, the **Recent Tasks** list shows the tasks that changed most recently, each with its status icon, assignee, task identifier, and how long ago it was updated. Click any row to open the task.
 
-![Recent Tasks list on the dashboard showing recently updated tasks with status icons, assignees, identifiers, and relative timestamps](../../user-guides/screenshots/light/dashboard/task-breakdown-panel.png)
+![Recent Tasks list on the dashboard showing Larkspoon's ten most recently updated tasks, from LAR-31 down to LAR-24, each with its status icon, assignee, identifier, and relative timestamp](../../user-guides/screenshots/light/dashboard/task-breakdown-panel.png)
 
 ---
 

@@ -47,6 +47,10 @@ An issue can have review only, approval only, both in sequence, or neither (just
    - `executionState.status` becomes `completed`.
    - Issue reaches `done` for real.
 
+In the app, the task's properties panel shows where it stands. Here the reviewer has approved and the task waits on its approver:
+
+![The Execution section of LAR-25's properties: Sam Okafor as reviewer, you as approver, and Execution reading Approval pending with You](../../user-guides/screenshots/light/task-chat/stage-approval-card.png)
+
 ---
 
 ## Changes-requested loop
@@ -66,6 +70,10 @@ An issue can have review only, approval only, both in sequence, or neither (just
 3. Executor makes changes and transitions to `done` again.
 4. The runtime routes back to the **same reviewer** — not the beginning of the policy.
 5. The loop continues until the reviewer approves.
+
+In the task's conversation, the loop reads as an exchange of comments:
+
+![LAR-25's conversation: after Pip attaches the new hero image, reviewer Sam Okafor asks for two changes, Lena fixes both and attaches the updated landing-copy.html, and Sam approves and hands over to Nora](../../user-guides/screenshots/light/execution-policy/changes-requested.png)
 
 ---
 
