@@ -35,7 +35,7 @@ Changes take effect immediately — no restart, no migration. Each feature page 
 
 One card works differently. **Classic workspace**, at the top of the page above the warning, is a personal preference rather than an instance flag. It swaps the standard Coordinator workspace for the previous interface, only for you, across every company on the instance, and it's off until you turn it on. See [Use the Classic workspace instead](coordinator-workspace.md#use-the-classic-workspace-instead).
 
-The page groups its toggles into up to three sections — **Experimental features**, **Paperclip Developer Mode**, and **Legacy** — and lists the cards alphabetically within each one, so you can scan for a name. If every toggle in the developer or legacy section is hidden, that section heading disappears too.
+The page groups its toggles into up to three sections — **Experimental features**, **Paperclip Developer Mode**, and **Legacy** — and lists most of the cards alphabetically within each one. A few sit out of order, such as **Dreamdata connector** after **First task: propose with a plan document**, so scan the whole section if you don't spot a name. If every toggle in the developer or legacy section is hidden, that section heading disappears too.
 
 ## If a toggle is missing
 
@@ -61,7 +61,7 @@ On a Cloud staging instance (an address ending in `.staging.paperclip.app`), you
 
 ## The features
 
-The tables follow the page's own sections and order. Where a feature has a page in these docs, its name links there.
+The tables follow the page's own sections and list each section's features alphabetically. Where a feature has a page in these docs, its name links there.
 
 ### Your workspace
 
@@ -79,9 +79,11 @@ This card sits above the instance-wide sections, and only affects you.
 | Beta skills | Lets agents pin beta releases of the Paperclip core skill. Turning it off returns every agent to the default live skill without removing saved pins. |
 | [Built-in Agents](../reference/api/built-in-agents.md) | Paperclip-managed built-in agent surfaces: roster badges and setup controls. |
 | [Chat connectors](../connectors.md#chat-channels-experimental) | Connect agents to Slack, Discord, Microsoft Teams, and Telegram conversations. When it's off, existing chat connections are not removed, but Slack tools on a task bound to a Slack thread and Slack search are refused with *"Chat connectors are disabled"*, and a person's board comment is copied to the bound Slack thread only when it wakes the agent. AgentMail, GitHub review bots, and [Speko](../connectors/speko.md) voice are unaffected. |
+| [Code Mode](../reference/adapters/paperclip-runner.md#code-mode-experimental) | **Off by default.** Gives Paperclip Runner agents, except Muse, a sandboxed `run_paperclip_script` tool, so they can combine several Paperclip and app tool calls, filter the results, and hand back a short summary in one JavaScript step. Turning it off removes the tool from agent runs and refuses new scripts. |
 | [Combined Inbox + Task List](task-chat.md#an-optional-combined-task-list) | **Classic workspace only.** Reach inbox and task views from one **Tasks** navigation entry. Coordinator always includes personal views in Tasks. |
 | Command/Ctrl+Enter to Submit | Restores the previous keyboard shortcut for task replies and new tasks: Command/Ctrl+Enter submits and Enter adds a new line. Off by default, so Enter submits and Shift+Enter adds a new line. |
 | [Decisions](../guides/day-to-day/decisions.md) | **Classic workspace only.** Shows the **Decisions** item in the main sidebar, where the tasks awaiting your input collect. Coordinator always has **Inbox**. |
+| [Dreamdata connector](../connectors.md) | **Off by default.** Shows the built-in Dreamdata connector while Dreamdata's approval of Paperclip's OAuth client is pending. While it's off, Dreamdata is hidden from **Plugins** and can't be set up or run. |
 | [Durable app actions (MCP Tasks)](../connectors/custom-mcp-servers.md#long-running-actions-experimental) | **Off by default.** Lets connected apps that support MCP Tasks run long actions, such as CI runs or deploys, as tasks Paperclip keeps track of, so the agent collects the result later instead of starting the work over. Turning it off stops new tasks, and apps answer as before. |
 | [Enable Environments](environments.md) | Environment management in settings, plus project and agent environment assignment — including custom sandbox images. |
 | [Enable External Objects](external-objects.md) | Detects external URLs in issues and shows live status for referenced pull requests, tickets, and other work objects. |
@@ -92,6 +94,7 @@ This card sits above the instance-wide sections, and only affects you.
 | Google Antigravity swarm | **Off by default.** Start a comment on a [Google Antigravity](../reference/adapters/paperclip-runner.md#google-antigravity-on-paperclip-runner) agent's task with `/swarm` to run Antigravity's own swarm: a coordinator, helpers, and a checker working together in the task folder. It works only in a standard task, not in Plan mode. The card notes *"Local computers with a Google sign-in only."* Helper actions are approved automatically, and Paperclip doesn't sandbox the helpers, so their shell commands can write outside the task folder. |
 | [Google Workspace connector (Paperclip)](../connectors/google-workspace.md#turn-on-the-built-in-connector) | Shows the built-in Google Workspace connector for Gmail, Drive, and Calendar while Google verification is pending. Off by default; while it's off, Google apps are offered through Composio and Arcade, and the built-in connector can't be set up or run. |
 | [Grok Bot](external-agents.md) | Connect an existing Grok Bot as an agent. Needs Paperclip Runner and authenticated public HTTPS. |
+| [Interactive Decision Views](../guides/day-to-day/decisions.md#answer-an-interactive-review) | **Off by default.** Lets agents attach a sandboxed interactive review (`request_decision_view`) to a task, where you make your choices and submit your decision. Turning it off blocks new reviews, and the ones already on tasks stay readable and can still be answered or cancelled. |
 | [Memory connectors](../connectors/memory-connectors.md) | Set up Mem0, Zep, Supermemory, Cognee, or Honcho for agents. Existing connections keep running when setup is hidden. |
 | [Muse — Personal agent](external-agents.md) | Connect your personal Meta Muse and verify a background reply before assigning tasks. Needs Paperclip Runner and an authenticated instance with a public HTTPS URL. |
 | [OpenAI Dot](external-agents.md) | Adds OpenAI Dot as a standalone agent choice. Needs an authenticated instance with a public HTTPS URL. |

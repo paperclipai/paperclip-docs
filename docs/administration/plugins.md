@@ -140,7 +140,9 @@ If you build your own Paperclip image — for a managed fleet or an in-house dis
 
 Paperclip checks the catalog before it runs any plugin code. The folder's contents must match the digest, the package's version and plugin ID must match the entry, its entrypoints must already be built, and nothing in it may be a symlink. An entry can't reuse the key or plugin ID of a built-in plugin. If any of that fails, Paperclip won't load the plugin — and for a bad catalog, digest, version, or entrypoint the server refuses to start rather than load something it can't vouch for. Once an entry passes, its `key` can go in the instance's auto-install list like any built-in key.
 
-Upgrading the image upgrades these plugins in place, but with one safeguard: if the new version asks for capabilities the installed one didn't have, the plugin lands in `upgrade_pending` and stays offline until an operator approves it on the plugin's detail page — exactly like any other upgrade. Disabled plugins stay disabled, and a plugin someone deliberately uninstalled stays uninstalled on a self-hosted instance.
+Upgrading the image upgrades these plugins in place on the next boot. If the new version asks for capabilities the installed one didn't have, Paperclip approves them with the upgrade, so the plugin moves to the new version instead of landing in `upgrade_pending`. Disabled plugins stay disabled.
+
+On a cloud-managed instance, a plugin from this catalog on the auto-install list that's already in `upgrade_pending` can recover on its own when the instance's `PAPERCLIP_HIDDEN_SETTINGS` hides `instance.plugins`. At boot, once its shipped manifest checks out, Paperclip moves it back to `ready`. If the activity log shows a user or the system disabling that plugin at any point, it stays in `upgrade_pending` instead.
 
 On a managed instance, the fleet's document can also give any plugin on its auto-install list, whether it's one of these or a built-in key from the table above, named process variables and let it serve specific companies without saved configuration. See [Plugin variables and company access](../reference/deploy/environment-variables.md#plugin-variables-and-company-access) for the keys and the variable names the server refuses. It can provision an environment served by an auto-installed plugin too, and make it the instance default when no default is set yet. See [Plugin environments](../reference/deploy/environment-variables.md#plugin-environments).
 
@@ -256,9 +258,9 @@ When a plugin is upgraded to a new version, Paperclip compares the capabilities 
 - If the new version asks for the same capabilities or fewer, Paperclip upgrades it in place and the plugin returns to `ready` on the new version.
 - If the new version asks for **new** capabilities that weren't there before — access to a new data surface, a new integration point — Paperclip parks the plugin in `upgrade_pending`. The worker stays stopped until an operator looks at what changed.
 
-To apply an upgrade pending approval, open the plugin's detail page, review the updated capabilities and description, and click **Enable**. That moves the plugin back to `ready` on the new version. If you're not happy with the new capabilities, you can leave the plugin in `upgrade_pending` indefinitely, or uninstall it.
+To apply an upgrade pending approval, open the plugin's detail page and review the new capabilities under **Permissions**. Then, under **Installed system plugins**, click the plugin's power button (**Enable**). That moves the plugin back to `ready` on the new version. If you're not happy with the new capabilities, you can leave the plugin in `upgrade_pending` indefinitely, or uninstall it.
 
-This gate exists so plugins can't quietly grow permissions on you between versions. The first time a capability is requested is always a deliberate action you took.
+Plugins shipped inside the image of a cloud-managed instance don't go through this step: see [Plugins shipped inside a custom image](#plugins-shipped-inside-a-custom-image).
 
 ---
 

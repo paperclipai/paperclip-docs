@@ -5,11 +5,12 @@ seo_description: Connect HubSpot with a Service Key or private app token so agen
 
 # HubSpot
 
-Agents can work with HubSpot: list, search, create, and update CRM contacts, list and create companies and deals, and add notes.
+Agents can work with HubSpot: list, search, create, and update CRM contacts, list and create companies and deals, add notes, build target lists of contacts, companies, or deals, log and send emails, and check how your marketing emails perform.
 
 ## Before you connect
 
-- A HubSpot account and a Service Key or Private App access token. The setup screen asks for a token with the `crm.objects.contacts`, `crm.objects.companies`, and `crm.objects.deals` scopes.
+- A HubSpot account and a Service Key or Private App access token. The hint under the key field asks for CRM contacts, companies, deals, emails, and lists scopes, plus the optional `marketing-email`, `content`, and `business-intelligence` scopes.
+- Two actions name more in their descriptions: `hubspot_send_single_email` needs the `marketing-email` scope and Marketing Hub Enterprise or the Transactional Email add-on, and `hubspot_list_events` needs the `business-intelligence` scope (Marketing Hub Enterprise).
 
 ## Connect HubSpot
 
@@ -21,10 +22,25 @@ A token is the only method. Paperclip sends agents' requests to `https://api.hub
 
 ## What agents can do
 
-Paperclip offers ten HubSpot actions:
+Paperclip offers 23 HubSpot actions:
 
-- **Read** — `hubspot_get_account_info`, `hubspot_list_contacts`, `hubspot_search_contacts`, `hubspot_list_companies`, and `hubspot_list_deals`.
-- **Write** — `hubspot_create_contact`, `hubspot_update_contact`, `hubspot_create_company`, `hubspot_create_deal`, and `hubspot_create_note`.
+- **Read** — `hubspot_get_account_info`, `hubspot_list_contacts`, `hubspot_search_contacts`, `hubspot_list_companies`, `hubspot_list_deals`, `hubspot_search_lists`, `hubspot_get_list`, `hubspot_get_list_memberships`, `hubspot_list_emails`, `hubspot_list_marketing_emails`, `hubspot_get_email_statistics`, `hubspot_list_email_events`, and `hubspot_list_events`.
+- **Write** — `hubspot_create_contact`, `hubspot_update_contact`, `hubspot_create_company`, `hubspot_create_deal`, `hubspot_create_note`, `hubspot_create_list`, `hubspot_add_list_members`, `hubspot_create_email`, and `hubspot_send_single_email`.
+- **Destructive** — `hubspot_remove_list_members`.
+
+### Target lists
+
+Use lists to group the contacts, companies, or deals you want to target. Agents can search your lists by name, object type, or processing type, read a list and its members, and create a list. A new list is static: `MANUAL` (the default) or `SNAPSHOT`, for contacts unless the agent picks companies or deals. Agents add or remove up to 100 records at a time.
+
+### Emails
+
+`hubspot_create_email` logs an email engagement in HubSpot's CRM and can attach it to a contact, company, or deal. `hubspot_send_single_email` is the one that sends email: it sends one of your single-send marketing email templates to one recipient, with optional CC and BCC addresses. Set it to **Ask first** if you want to approve each send.
+
+### Email and event tracking
+
+Agents can list your marketing emails with their statistics, get statistics added up over a time range or a set of emails, and list individual email events such as `OPEN` and `CLICK`, including the clicked URL. `hubspot_list_events` reads behavioral and custom events, optionally for one CRM record.
+
+If HubSpot refuses a request with 401 or 403, the action fails with a message to check your token's scopes and plan tier, then reconnect.
 
 ## Choose access
 

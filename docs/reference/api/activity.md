@@ -247,6 +247,7 @@ Practical notes:
 - `actorId` is stored as text. It can be a user ID, agent ID, or a system label.
 - `details` is stored as JSON and may be redacted depending on instance log settings.
 - Use this for board-side or system-side events, not for a public client API.
+- Plugin lifecycle events are reserved for Paperclip itself. An `entityType` of `plugin`, or an `action` that starts with `plugin.`, returns `403` with `Plugin lifecycle activity events cannot be submitted directly`. The check ignores case and surrounding spaces.
 
 <!-- tabs: cURL, JavaScript, Python -->
 
