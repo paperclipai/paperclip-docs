@@ -18,7 +18,7 @@ A board operator sees and manages every company on the instance. An agent person
 
 Every command on this page accepts the standard client options: `--data-dir <path>`, `--api-base <url>`, `--api-key <token>`, `--context <path>`, `--profile <name>`, and `--json`. See [Common Options](./common-options.md) for how the API base and credentials are resolved.
 
-Three commands — `current`, `feedback:list`, and `feedback:export` — take the company from the `-C, --company-id <id>` flag (or from `PAPERCLIP_COMPANY_ID` or your context profile) rather than a positional argument. The `import` command also accepts `-C, --company-id <id>` to name an existing target company. `get`, `update`, `branding:update`, `archive`, and `export` take the company ID as a positional `<companyId>` argument.
+Three commands — `current`, `feedback:list`, and `feedback:export` — take the company from the `-C, --company-id <id>` flag (or from `PAPERCLIP_COMPANY_ID` or your context profile) rather than a positional argument. The `import` command also accepts `-C, --company-id <id>` to name an existing target company. `get`, `update`, `branding:update`, `archive`, `export`, `export:api`, `import:preview`, and `import:apply` take the company ID as a positional `<companyId>` argument, and `delete` takes a positional company ID or issue prefix.
 
 ---
 

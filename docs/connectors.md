@@ -158,6 +158,7 @@ Start with **Google Workspace** for a new Google account if [your instance has t
 | [Linear](connectors/linear.md) | Issue tracking for product and engineering teams. Agents create, update, and read issues across whatever the authorizing Linear account can reach. A Read-only API key gives a read-only connection. | Sign in with Linear · API key |
 | [Make](connectors/make.md) | Automation scenarios you expose to MCP in Make. Agents look up organizations and teams and run scenarios; set scenario runs to **Ask first**. | Sign in with Make · MCP token |
 | [Miro](connectors/miro.md) | Shared online whiteboards for diagrams, planning, and workshops. Agents work with the boards your Miro account can reach. | Sign in with Miro |
+| monday.com | Boards and items such as CRM deals and contacts. Agents read boards, items, and updates, search items by column value, create items, update column values, post updates, and archive items. | API token · Sign in with monday.com (MCP) |
 | [Notion](connectors/notion.md) | Workspace for notes, documents, and databases. Agents read and update content accessible to the Notion account you authorize. Paperclip does not add a page-level filter. | Sign in with Notion |
 | [Otter.ai](connectors/otter-ai.md) | Meeting notes. Agents search and read conversations, transcripts, summaries, and action items. | Sign in with Otter.ai |
 | PandaDoc | Documents, templates, contacts, and folders. Agents create documents from templates and send them. | API key |
@@ -256,6 +257,7 @@ Services that connect to many apps for you and hand them to Paperclip through on
 | Kernel | Cloud browsers, profiles, apps, and Playwright sessions. | Sign in with Kernel · API key |
 | LaunchDarkly | Feature flags, projects, environments, targeting rules, and observability. | Sign in with LaunchDarkly |
 | Liveblocks | Collaboration rooms, active users, and comment threads. Agents create and update rooms. | Secret key |
+| Lovable | Build and deploy Lovable apps. Agents inspect workspaces and projects, create and remix apps, send build messages, work with Lovable Cloud databases, and deploy projects. Building and deploying can spend Lovable credits and publish live URLs; write and destructive actions start on **Ask first**. | Sign in with Lovable |
 | Mapbox | Place search and geocoding, routes, isochrones, travel matrices, elevation, spatial geometry, and map rendering. | Sign in with Mapbox · Access token |
 | Meilisearch | Indexes, documents, and tasks in Meilisearch Cloud. Agents search, create indexes, and add documents. | API key |
 | Mermaid Chart | Mermaid diagrams and projects. Agents create, validate, render, update, and repair diagrams. | Sign in with Mermaid Chart |
@@ -320,6 +322,7 @@ Services that connect to many apps for you and hand them to Paperclip through on
 | DataForSEO | Live Google search rankings, Google Ads search volumes, domain technology stacks, and account balance. | API login and password |
 | Deepnote | Notebooks, blocks, projects, files, schedules, and data apps. Agents read, edit, and run notebooks. | Sign in with Deepnote · API key |
 | Diffbot | Knowledge Graph search, organization and person enrichment, and structured extraction from web pages. | API token |
+| Dreamdata — **Experimental** | B2B analytics in Dreamdata's Analytics Hub. Agents run saved reports, query audiences, inspect company journeys, and save new reports, audiences, and dashboards. Hidden until the **Dreamdata connector** experimental setting is turned on; it's off by default. | Connect with Paperclip · Sign in with Dreamdata (local OAuth) |
 | Dub | Short links, domains, analytics, tags, folders, customers, and partner programs. Agents create links and manage partners and commissions. | API key |
 | [Enterpret](connectors/enterpret.md) | Customer feedback analysis. Agents ask about feedback themes and pull verbatim quotes with citations, through Enterpret's read-only server. Graph queries start on **Ask first**. | API key (auth token) · Sign in with Enterpret |
 | Figshare | Public research articles, collections, and categories. | No credential |
@@ -329,7 +332,7 @@ Services that connect to many apps for you and hand them to Paperclip through on
 | Geoapify | Geocoding, reverse geocoding, autocomplete, nearby place search, and IP geolocation. | API key |
 | GNews | News article search and top headlines. | API key |
 | [GSC Wizard](connectors/gsc-wizard.md) | Search performance from Google Search Console, Bing Webmaster, and analytics for the properties you connected in GSC Wizard. Some tools submit URLs for indexing; review those separately. | Sign in with GSC Wizard · MCP key |
-| [HubSpot](connectors/hubspot.md) | CRM. Agents search and list contacts, list companies and deals, and create contacts, companies, deals, and notes. | Service Key or private app token |
+| [HubSpot](connectors/hubspot.md) | CRM and marketing email. Agents work with contacts, companies, deals, notes, and CRM lists, log email engagements, send single-send marketing emails, and read email statistics, email events, and behavioral events. | Service Key or private app token |
 | IPGeolocation | IP geolocation, time zones, sunrise and sunset data, and User-Agent parsing. | API key |
 | IPinfo | IP geolocation, hostnames, and ASN details, for one address or a batch. | API token |
 | ipstack | IP geolocation, for one address or in bulk. | API access key |

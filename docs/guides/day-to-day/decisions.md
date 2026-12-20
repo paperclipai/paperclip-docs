@@ -28,6 +28,20 @@ A question an agent asks on a task is one of the interactions you can answer her
 
 When an ordinary confirmation on a task has been replaced by a newer one to the same person, Paperclip hides the older one so you don't answer something that no longer matters. A card still open after its task is closed moves to the [Stale](#stale-cards) group instead of your current cards.
 
+### Answer an interactive review
+
+With **Interactive Decision Views** turned on under **Settings → Experimental**, an agent can put a small interactive page on a task for you to work through. It shows as a card with the agent's title and an **Interactive review** badge, with the agent's prompt underneath when it differs from the title.
+
+1. Make your selections or edits inside the card. The strip at the bottom previews the decision you're about to send. Until there's something to preview, it reads *"Make your selections or edits above to preview your decision."*
+2. Click **Expand** if you want more room. The review opens full screen, and **Exit full screen** brings you back.
+3. Click **Submit decision** to send it, or **Cancel** to close the review without deciding. The agent can rename either button.
+
+Once it's settled, the card shrinks to a summary with a badge such as **Decision submitted**, **Cancelled**, or **Superseded by comment**. Click **Inspect review** to open a read-only copy of what you saw.
+
+Your browser needs the Navigation API to show the review. If it doesn't have it, an open review's card says *"This browser cannot safely render interactive decision views. Please use a Chromium-based browser that supports the Navigation API."*
+
+If someone turns **Interactive Decision Views** off later, agents can't add new reviews, but the ones already on tasks stay readable and you can still answer or cancel them.
+
 ---
 
 ## Choose whose cards you see

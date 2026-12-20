@@ -205,6 +205,21 @@ Each call makes one PNG with `gpt-image-2`. The prompt can be up to 8,000 charac
 
 Images are billed to your OpenAI account through that key, and each one counts against the agent's budget. Before spending anything, Paperclip rechecks that the agent may still change the task and that no budget has stopped it. Each image is recorded as a cost event with an estimated price from OpenAI's published token rates. If OpenAI rejects the request with an HTTP error, no charge is recorded. If a reply is lost and OpenAI may have billed anyway, the event is recorded as unpriced.
 
+## Code Mode (experimental)
+
+When an agent has to look through many tasks, records, or app items, calling one tool at a time fills its context fast. Code Mode lets a Runner agent do that work in one short script instead.
+
+Turn on **Code Mode** under **Settings → Experimental**. It's off by default. While it's on, Paperclip Runner agents get a `run_paperclip_script` tool. Muse agents don't. The agent writes the body of an async JavaScript function. Inside it, `await paperclip.<toolName>(input)` or `await paperclip.call(toolName, input)` calls the agent's other Paperclip and app tools, and `paperclip.tools()` lists the ones it can call. The agent gets back what the script returns plus its console output, not each tool's raw response, so the script can boil many results down to a short summary.
+
+A script stays within these limits:
+
+- It runs for 30 seconds unless the agent sets `timeoutMs`, which can be 100 to 60,000 milliseconds.
+- It can make up to 50 tool calls.
+- It can't call `paperclip_finish`, `paperclip_block`, or `run_paperclip_script` itself.
+- When the task isn't in Auto (`standard`) mode, or the agent passes `readOnly: true`, it can call read-only tools only.
+
+Turning **Code Mode** off removes `run_paperclip_script` from agent runs that start afterwards, and the agent's attempt to run a script there is refused with *"Code Mode is not enabled on this instance. Enable Code Mode in Experimental settings to use run_paperclip_script."*
+
 ## Sessions and task modes
 
 The Runner records native session identity and recovers through the provider's supported session-load path. Recovery rechecks the saved provider, environment, credential, and task authority; a durable run is not a guarantee that every interrupted provider operation can resume.

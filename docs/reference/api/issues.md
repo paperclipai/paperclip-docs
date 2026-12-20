@@ -427,7 +427,8 @@ Rules for agents:
 
 - An agent can't create a task with scope `board` (`403`, `Only board users can create issues with scope 'board'`) or move a task to it (`403`, `Only board users can promote issues to scope 'board'`).
 - An agent can't clear or change a task's existing `resultSchemaRef`: `403` with code `result_schema_ref_immutable_for_agent`.
-- When an agent marks a task with a `resultSchemaRef` as `done`, a block for that schema whose data passes it must be in the update, the task's own blocks or description, or one of its comments. Otherwise the update fails with `422` and code `result_schema_validation_failed`, and the details carry `requiredResultSchema`, `jsonSchema`, and `errors`.
+- When an agent marks a task with a `resultSchemaRef` as `done`, a block for that schema whose data passes it must be in the update (including its [`output`](#update-issue)), the task's own blocks or description, or one of its comments. Otherwise the update fails with `422` and code `result_schema_validation_failed`, and the details carry `requiredResultSchema`, `jsonSchema`, and `errors`.
+- The block that passes is then added to the task's `schemaBlocks`, unless the agent's work is quarantined for low-trust review.
 
 When you set a channel on an existing task, its scope becomes `channel` unless you send `scope` or it's a `chat` task. A conversation task can't be filed in a channel (`422`, `Conversation issues cannot belong to a channel`). Removing the channel from a `channel`-scope task moves it to `agent` scope when an agent does it and to `board` scope otherwise, unless you send `scope`.
 
@@ -528,6 +529,8 @@ Update an issue and optionally add a comment in the same request.
 This endpoint accepts the issue create fields as partial updates, plus:
 
 - `comment`
+- `summary`
+- `output`
 - `reopen`
 - `interrupt`
 - `hiddenAt`
@@ -535,6 +538,11 @@ This endpoint accepts the issue create fields as partial updates, plus:
 Behavior to know:
 
 - If `comment` is present, the server adds a comment as part of the same update flow.
+- `summary` is another name for `comment`. You can send both if their text matches once leading and trailing spaces are trimmed; otherwise you get `422` with code `validation_error` and `Provide either comment or summary, or pass matching text for both`.
+- `output` lets you report a task's result as a plain JSON object instead of writing a schema block yourself. Paperclip checks it against the task's `resultSchemaRef`, or against the one you set in the same request, and stores it as a `{ schema, version, data }` block in the task's [`schemaBlocks`](#structured-fields). If the same request adds a comment, the block goes on that comment too.
+  - Without a `resultSchemaRef`, `output` returns `422` with code `result_schema_ref_required`.
+  - If the schema isn't registered, or `output` doesn't pass it, you get `422` with code `result_schema_validation_failed`. The details carry `requiredResultSchema`, `jsonSchema`, and `errors`.
+  - When the update comes from an agent whose work is quarantined for low-trust review, the block goes on the comment but not on the task.
 - If `reopen: true` is included with a comment and the issue is closed, the issue is moved back to `todo` unless you explicitly set another status.
 - `interrupt` only works when a comment is also being added.
 - Only board users can interrupt an active run from issue comments.
