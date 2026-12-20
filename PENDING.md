@@ -5,7 +5,7 @@
 - **Review:** round 1 (2 reviewers, 93 verdicts): 1 WRONG, 2 OVERSTATED. Round 2 (3 reviewers, 95 verdicts): 1 OVERSTATED. Round 3 (2 reviewers, 3 verdicts) and round 4 (2 reviewers, 8 verdicts, the carried follow-up fixes): no findings. 97 of 97 statements confirmed by two reviewers; 4 findings changed the page; 0 settled from the code; 0 claims cut.
 - **Drift:** 0 (`source: snapshot`).
 - **Audit:** no audit was published for #251, #249, #247, #244, #237 or #236.
-- **Screenshots:** DRYCAPTURE
+- **Screenshots:** dry capture at `c2a8234d`: 11 targets fail (0 fixed this run: none marked new on this first measurement), 68 images differ, 77 match. No screenshot added for a new screen.
 
 ## Applied this run (`4182fd52..c2a8234d`)
 - **New catalog connectors** (#25815, #25816, #24452): `connectors.md` → Lovable, monday.com (API token, plus MCP sign-in) and Dreamdata (Experimental, behind the off-by-default **Dreamdata connector** setting) rows; `connectors/recognized-providers.md` → monday.com left the withheld list and is in the catalog with its API token method; its MCP sign-in row now says the token method doesn't use that sign-in.
