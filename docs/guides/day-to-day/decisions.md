@@ -86,7 +86,7 @@ An ownerless request shows a **Claim** button next to its *No owner yet* line. *
 Every card also has a **Close…** menu (the **⋯** button) with the actions that make sense for it.
 
 - **Transfer to…** — hands a request to someone else. It moves to their **For you** list, and the history records the transfer. Only the person it's addressed to, a company owner or admin, or an instance admin can move someone else's request. The new person must be able to open the task, and a question asked in a chat stays with the person in that chat.
-- **Withdraw request…** — closes a request for everyone because it's out of date. It never counts as an approval. You can add a reason, which shows in the history and is sent to the agent that asked. Hire requests can't be withdrawn: reject them instead. Cards that aren't requests, such as failed runs, budget stops, and reviews, have their own actions instead.
+- **Withdraw request** — closes a request for everyone because it's out of date. It never counts as an approval. You can add a reason, which is kept in the history. Hire requests can't be withdrawn: reject them instead. Cards that aren't requests, such as failed runs, budget stops, and reviews, have their own actions instead.
 - **Archive for me** and **Snooze for me** — hide the card just for you. See [Set something aside](#set-something-aside-without-losing-it).
 - **Open source** — opens the task or record behind the card.
 
@@ -137,6 +137,28 @@ Use the toolbar to make a busy queue manageable:
 ![The toolbar on the Launch week queue with the filter panel open, showing its Project and Workspace sections](../../user-guides/screenshots/light/decisions/toolbar-filters.png)
 
 Your filter, grouping, and sort choices (but not your search) stay with your current browser, so you can set up the view that fits your review rhythm.
+
+---
+
+## Work through cards from the keyboard
+
+When you have a lot of cards to get through, you can triage them without reaching for the mouse. In the Coordinator **Inbox**, start by selecting a card: press `j` or `↓` to move down, `k` or `↑` to move up, or click the card. Then:
+
+| Key | What it does |
+|---|---|
+| `⌘` + `Enter` (`Ctrl` + `Enter` on Windows and Linux) | Clicks the selected card's main button. This works even while you're typing in a field on that card. |
+| `Enter` | Opens the document, approval, or images the card points to in the sidebar, or closes them again. A card with nothing to show there opens its task or record instead. |
+| `o` | Opens the card's task or record. |
+| `y` | Archives the card for you and selects the next one. It does nothing in the **Archived** view or on a card that can't be archived. |
+| `u` | Brings back the card you archived last. |
+| `m` | Opens the card's **Close…** menu. |
+| `Esc` | Clears the selection. |
+
+Not sure which button a key presses? Hold `⌘` (`Ctrl` on Windows and Linux) while a card is selected. Small badges appear on that card: `⌘↵` (`Ctrl↵` on Windows and Linux) on its main button, `↵` on the document row, and `O` on the task link.
+
+The single-letter keys and `Enter` pause while you're typing in a text field, and every key here pauses while a dialog or menu is open. They're off on the **History** tab. Press `?` to see them in the keyboard shortcuts list.
+
+The Classic workspace's **Decisions** page has a shorter set: `j` or `↓` and `k` or `↑` to move, `Enter` to expand or collapse the selected decision (or open it, if it can't be answered on the page), and `x` or `y` to archive it for you.
 
 ---
 

@@ -23,7 +23,7 @@ There's nothing to turn on. Coordinator is the workspace everyone gets, on new a
 Prefer the interface you had before? You can opt in, for yourself only.
 
 1. Go to **Settings → Experimental**.
-2. The **Classic workspace** card sits at the top of the page, above the warning and the instance-wide toggles. It reads *"Use the previous workspace instead of the standard Coordinator workspace. This changes your interface across companies on this instance."*
+2. Find the **Classic workspace** card below the warning, right after **Legacy UI** and before the instance-wide toggles. It reads *"Use the previous workspace instead of the standard Coordinator workspace. This changes your interface across companies on this instance."*
 3. Flip the switch. While it saves you'll see **Saving your workspace…**.
 
 A few things to know about it:

@@ -405,6 +405,18 @@ Drag the panel's left edge to resize it, or use **Maximize side panel** and **Re
 
 Implementation reference: [side-panel tabs and launcher](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/ui/src/components/task-side-panel/TaskSidePanel.tsx).
 
+#### Browse and read other tasks
+
+Want to check another task without losing your place in this one? Open **Tasks** from the **+** menu. It's there even when nothing is related to the task yet.
+
+When the task has subtasks, **Subtasks** shows a progress bar and a count such as *2 of 5 complete*. The subtask to look at next comes first, tagged **Next**, or **Blocked** when it's blocked.
+
+Click **All tasks** to expand a list of up to 200 of the company's most recently updated tasks, newest first, grouped under **Last hour**, **Earlier today**, **Yesterday**, and **Earlier**. Type in the *Filter by title, ID or assignee* box or click a status to narrow it down, and click **Clear** to reset. Subtasks of the task you're on are tagged **Subtask**. **Open the Tasks page** takes you to the full list.
+
+In **Subtasks** and **All tasks**, each row shows the task's title, then its ID, assignee, and when it was last updated. Click the title to go to that task. To read it here instead, click the panel button on the row (**Open in side panel**). You can also open a task beside this one from anywhere on the page: hold **Alt** (**⌥** on a Mac) and click a task link, or hover the link and click **Open in side panel** on its preview card. The **+** menu also lists up to five **Recently updated tasks**.
+
+A task opened in the panel gets its own tab. It shows the task's status, ID, title, and assignee, the task it's a subtask of (if any), and its latest updates, newest first. There's no reply box here: click **Open task** when you want to work on it. If you follow a task link from inside the panel, your Properties, Tasks, Artifacts, document, skill, and task tabs come with you to that task.
+
 #### The Plan tab
 
 Open **Plan** and you get the plan itself, rendered, rather than a link to go find it. Above the text a small line tells you which version you're reading — for example *"Revision 3 · updated Aug 3, 2:15 PM"* — so you can tell at a glance whether the agent has revised the plan since you last looked.

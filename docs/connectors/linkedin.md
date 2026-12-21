@@ -32,6 +32,13 @@ Both ask LinkedIn for the `openid`, `profile`, `email`, and `w_member_social` sc
 
 When LinkedIn rejects the access token, the agent's call fails with a message that standard LinkedIn tokens expire after 60 days and that you should reconnect LinkedIn.
 
+If the sign-in left Paperclip no refresh token, Paperclip stops an agent's call to an **Allowed** action before it reaches LinkedIn once the token is about to expire:
+
+- With Paperclip's LinkedIn app, from an hour before the token expires. The call fails with `oauth_reauthorization_required` and *"Managed authorization must be reconnected"*.
+- With your own LinkedIn app, from a minute before it expires. The call fails with `oauth_refresh_missing` and *"OAuth credentials have expired and no refresh token is available"*.
+
+Either way, reconnect LinkedIn to get a new token. See [Reauthorize, revoke, or disconnect](reauthorize-and-disconnect.md).
+
 ## What agents can do
 
 The connector has three actions:
@@ -69,6 +76,7 @@ Using LinkedIn, tell me the name on the connected profile. Do not publish or del
 | Problem | Fix |
 | --- | --- |
 | LinkedIn rejects the access token | Reconnect LinkedIn |
+| A call fails with `oauth_reauthorization_required` or `oauth_refresh_missing` | Reconnect LinkedIn |
 | LinkedIn denies access | If you use your own LinkedIn app, check that it has **Sign In with LinkedIn using OpenID Connect** and **Share on LinkedIn** enabled, then reconnect |
 | LinkedIn can't find the post | Check the post URN |
 | LinkedIn rate limits a request | Wait before retrying |
