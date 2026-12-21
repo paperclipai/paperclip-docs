@@ -462,26 +462,21 @@ On a self-hosted instance, telemetry carries no personal data (Paperclip Cloud w
 
 ### Paperclip Cloud analytics (PostHog)
 
-This section only matters on Paperclip Cloud. A self-hosted instance ignores every variable below: it keeps sending telemetry the way the section above describes, never loads PostHog in the browser, and doesn't serve the PostHog proxy.
+This section only matters on Paperclip Cloud. On a self-hosted instance these variables don't change where telemetry goes: it keeps sending telemetry the way the section above describes.
 
-On a Cloud-managed stack that has a PostHog project token and a stack ID, two things change:
+On a Cloud-managed stack that has a PostHog project token and a stack ID, one thing changes:
 
 - **Server telemetry goes straight to PostHog** instead of through the collector, as long as `PAPERCLIP_POSTHOG_ENVIRONMENT` is also set. On this path, task IDs are sent unhashed, and each event also carries the stack ID and, when known, the company and the acting person.
-- **Browser analytics can be turned on** for the board UI: page views, clicks, Web Vitals, and session recordings, sent through a same-origin proxy at `/_ph`.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `PAPERCLIP_POSTHOG_PROJECT_TOKEN` | unset | PostHog project token. Cloud direct delivery and browser analytics both need it, plus `PAPERCLIP_CLOUD_STACK_ID`. |
+| `PAPERCLIP_POSTHOG_PROJECT_TOKEN` | unset | PostHog project token. Cloud direct delivery needs it, plus `PAPERCLIP_CLOUD_STACK_ID`. |
 | `PAPERCLIP_CLOUD_STACK_ID` | unset | The Cloud stack's ID, used as the workspace key on every event. |
 | `PAPERCLIP_POSTHOG_HOST` | `https://us.i.posthog.com` | PostHog ingest host. |
 | `PAPERCLIP_POSTHOG_ENVIRONMENT` | unset | `staging` or `production`, added to every event. Server events stay on the collector until it's set. |
 | `PAPERCLIP_POSTHOG_DIRECT` | on | `0` sends server telemetry through the collector again. |
-| `PAPERCLIP_POSTHOG_BROWSER_ENABLED` | off | `1` turns browser analytics on for the stack. |
-| `PAPERCLIP_POSTHOG_REPLAY_ENABLED` | on when browser analytics is on | `0` turns session recordings off and keeps the rest of browser analytics. |
-| `PAPERCLIP_POSTHOG_PROXY_MAX_IN_FLIGHT` | `1024` | Most proxy requests in flight for the whole server. |
-| `PAPERCLIP_POSTHOG_PROXY_MAX_IN_FLIGHT_PER_CLIENT` | `128` | Most proxy requests in flight from one public client address. |
 
-The two proxy limits take a whole number from 1 to 65536. The server reads them at startup, and an invalid value logs a warning and falls back to the default. A request over a limit gets a `429` with `Retry-After: 1`. The per-client limit is keyed on `req.ip` and only applies when that's a public address, which behind a proxy depends on `TRUST_PROXY` (see [above](#deployment-and-auth)). Behind an untrusted platform hop on a private address, only the server-wide limit applies.
+Built-in browser analytics is retired: the board no longer gets a PostHog configuration from the server, so `PAPERCLIP_POSTHOG_BROWSER_ENABLED` and `PAPERCLIP_POSTHOG_REPLAY_ENABLED` have no effect. The PostHog proxy is gone too, along with its `PAPERCLIP_POSTHOG_PROXY_MAX_IN_FLIGHT` and `PAPERCLIP_POSTHOG_PROXY_MAX_IN_FLIGHT_PER_CLIENT` limits.
 
 ---
 
@@ -625,6 +620,7 @@ A script that uses the `paperclip()` client from `paperclipai/sdk` in Node reads
 | `PAPERCLIP_API_KEY` | Bearer token, when you don't pass `apiKey` and no saved profile supplies one. |
 | `PAPERCLIP_COMPANY_ID` | Company ID or reference, when you don't pass `company`. |
 | `PAPERCLIP_PROFILE` | Name of a saved profile to use, when you don't pass `profile`. |
+| `PAPERCLIP_CONTEXT` | Path to a saved context file to read in place of `~/.paperclip/context.json`. If that file can't be read, the client falls back to `~/.paperclip/context.json`. Ignored when you pass `homeDir`. |
 | `PAPERCLIP_AUTH_STORE` | Path to the stored board sign-in file. Without it, the client reads `auth.json` in `PAPERCLIP_HOME`, or `~/.paperclip/auth.json`. |
 
 ---

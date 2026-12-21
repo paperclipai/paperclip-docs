@@ -247,7 +247,10 @@ Services that connect to many apps for you and hand them to Paperclip through on
 | Descope | Users, tenants, roles, and permissions. Agents create users and tenants. | Project ID and management key |
 | E2B | Cloud sandboxes and templates. Agents launch sandboxes, set their timeout, and terminate them. | API key |
 | Flagsmith | Organisations, projects, environments, feature flags, and segments. Agents create flags and update flag states. | Organisation admin API key |
+| [GitHub](connectors/github.md) | Code hosting. Agents work with repositories, issues, and pull requests within the connection's permissions. When you connect with Paperclip, shell Git and `gh` also get this identity for the run, and per-action **Ask first** controls don't limit them. | Connect with Paperclip · Personal access token |
+| [GitHub Code Review Bot](connectors/github-review-bot-setup.md) | Have an agent review pull requests and answer mentions in GitHub under its own GitHub App. Available on every instance, without **Chat connectors**. | Provider app registration |
 | Grafana | Dashboards, folders, data sources, annotations, and alerts in Grafana Cloud. Agents save dashboards and create folders and annotations. | Service account token |
+| Greptile | AI code review. Agents find repositories, start Greptile reviews of a diff, two pushed commits, or an open pull request, and read the results and findings. Connecting over MCP, by signing in or with an organization API key, also reaches review comments, custom rules, and knowledge bases. | API key · Sign in with Greptile |
 | GrowthBook | Feature flags, experiments, and metrics. Agents read them through GrowthBook's API; changes go through a separate action marked destructive. | Sign in with GrowthBook · API key |
 | Healthchecks.io | Checks for cron jobs and background tasks, with pings, status flips, badges, and notification channels. Agents create, pause, and resume checks. | API key |
 | Honeycomb | Traces, datasets, SLOs, triggers, and boards. Agents run queries. | Sign in with Honeycomb |
@@ -483,6 +486,7 @@ These hold the credential Paperclip uses to run models. They publish no actions 
 | [Anthropic](connectors/anthropic.md) | Run Claude models. A subscription signs in with your Claude plan; an API key can be scoped and rotated separately. | Claude subscription · API key |
 | [OpenAI](connectors/openai.md) | Run OpenAI models. | OpenAI subscription · API key |
 | [OpenRouter](connectors/openrouter.md) | Run models from many vendors through one credential and one bill. | API key |
+| Boundless | Run open and frontier models through one API key. Choose the US or EU region when you connect. | API key |
 | [GitHub Copilot](connectors/github-copilot.md) | Run agents on your Copilot plan through Paperclip Runner. Model access only, with its own card separate from **GitHub**. | Personal access token |
 | [Grok](connectors/xai.md) | Run xAI's Grok models. | Grok subscription · API key |
 | [Custom model providers](connectors/custom-model-providers.md) | Use a compatible custom or local endpoint through a supported agent harness. Compatibility depends on the API route. | API key · Endpoint URL |
@@ -497,7 +501,6 @@ These give people a place to talk to an agent. They require the **Chat connector
 
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
-| [GitHub Code Review Bot](connectors/github-review-bot-setup.md) | Have an agent review pull requests and answer mentions in GitHub under its own App identity. Choose the agent, then GitHub creates and installs the App for you. Available on every instance, without **Chat connectors**. | Provider app registration |
 | [Discord](connectors/discord.md) | Mention the agent in a server channel and Paperclip opens a thread, keeping it tied to one task. | Provider app registration |
 | [iMessage Photon](connectors/imessage-photon.md) | Message the agent from Apple Messages through a Photon Cloud project. Shared Pro lines carry direct messages; a dedicated line also carries groups you enable. | Provider app registration |
 | [Microsoft Teams](connectors/microsoft-teams.md) | Message the agent in a chat, a team channel, or a group chat. Needs a work or school Microsoft 365 organization; personal Teams accounts cannot complete the setup. | Provider app registration |

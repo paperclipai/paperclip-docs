@@ -166,6 +166,19 @@ the name **Paperclip Review** unless you set a custom **Check name** under
 publishes and updates only its own check, and the headings tell you which bot
 said what. A distinct **Check name** for each bot tells their checks apart too.
 
+### Where the findings appear
+
+Each finding the agent reports points at a file, a line, and a side of the
+diff. With **Post inline findings** on, a finding at or above the **Minimum
+inline severity** becomes an inline comment on that line.
+
+Sometimes a finding that would become an inline comment points at a line that
+isn't in GitHub's current diff for the PR. With **Post a review summary** on, Paperclip moves that finding into the
+summary comment, under the heading *Findings without an inline location*. With
+**Post a review summary** off, Paperclip rejects the assessment and the agent
+has to point each of those findings at a line from the current diff. The
+summary, with those findings added, can be at most 24,000 characters.
+
 | Review situation | What the check reports |
 | --- | --- |
 | Waiting for the agent | In progress, titled *Queued for agent* |
@@ -205,14 +218,14 @@ completion rule into the agent's instructions or into **Instructions** on the
 bot's **Settings**. CI or a merge only counts when your rule explicitly asks for
 it.
 
-Say your rule lets a review-only assignment finish at 5/5. The agent marks the
-task done once a complete assessment of the current PR head is rated 5/5 and
-its publication on GitHub is confirmed. Its report includes the publication
-link, the reviewed commit, the score, coverage limits, and whatever check
-evidence is available. If CI results aren't available, it says so rather than
-claiming they passed. An incomplete assessment, a publication that is still
-queued or uncertain, or a newer head on the PR doesn't satisfy the rule. The
-agent also won't publish the same review again just to change the task's status.
+Once a complete assessment of the current PR head is published on GitHub and
+the publication is confirmed, the review is finished, whatever the score. If
+your rule asks for nothing more, the agent marks the task done. Its report
+includes the publication link, the reviewed commit, the score, coverage limits,
+and whatever check evidence is available. If CI results aren't available, it
+says so. An incomplete assessment, a publication that is still queued or
+uncertain, or a newer head on the PR doesn't count. The agent also won't publish
+the same review again just to change the task's status.
 
 A plain discussion reply, such as an answer to a question someone asked the bot,
 finishes the same way. Once the reply is published and nothing else is assigned,
@@ -224,6 +237,13 @@ still needs an authorized reply or a later review, for example when you've told
 it to keep tracking PRs that score below 5. An open PR alone isn't a reason to
 wait. While it waits, it stays out of your **Mine** view. You only hear from the
 bot when it genuinely needs your input, such as repository access.
+
+The bot's instructions keep the conversation on the pull request. Its findings,
+assessment, recommendations, and follow-up for the author go on the PR it was
+asked to review, and it replies in the GitHub thread it is answering. If it
+needs information from the PR author, it asks there. It is told not to create
+Paperclip requests or follow-up work for the author, and not to ask anyone in
+Paperclip to approve its review or settle a design question.
 
 [Set up a GitHub review bot](github-review-bot-setup.md#7-give-the-storybook-bot-a-concrete-review-instruction)
 includes an example completion rule you can paste.

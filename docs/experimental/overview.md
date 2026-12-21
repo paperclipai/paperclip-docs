@@ -33,7 +33,7 @@ All experimental flags live in one place, and they're instance-wide (they apply 
 
 Changes take effect immediately — no restart, no migration. Each feature page in this section repeats the exact toggle name to look for.
 
-One card works differently. **Classic workspace**, at the top of the page above the warning, is a personal preference rather than an instance flag. It swaps the standard Coordinator workspace for the previous interface, only for you, across every company on the instance, and it's off until you turn it on. See [Use the Classic workspace instead](coordinator-workspace.md#use-the-classic-workspace-instead).
+Two cards work differently. **Legacy UI** and **Classic workspace** sit right below the warning, before the instance-wide sections, and they're personal preferences rather than instance flags. **Legacy UI** brings back the previous colors, typography and agent portraits in the browser you set it in, and reloads the page when you flip it. **Classic workspace** swaps the standard Coordinator workspace for the previous interface, only for you, across every company on the instance. Both are off until you turn them on. See [Use the Classic workspace instead](coordinator-workspace.md#use-the-classic-workspace-instead).
 
 The page groups its toggles into up to three sections — **Experimental features**, **Paperclip Developer Mode**, and **Legacy** — and lists most of the cards alphabetically within each one. A few sit out of order, such as **Dreamdata connector** after **First task: propose with a plan document**, so scan the whole section if you don't spot a name. If every toggle in the developer or legacy section is hidden, that section heading disappears too.
 
@@ -65,10 +65,11 @@ The tables follow the page's own sections and list each section's features alpha
 
 ### Your workspace
 
-This card sits above the instance-wide sections, and only affects you.
+These cards sit above the instance-wide sections.
 
 | Feature | What it adds |
 | --- | --- |
+| Legacy UI | **Personal, off by default.** Use the previous colors, typography and agent portraits. It applies to the browser you set it in, and flipping it reloads the page. |
 | [Classic workspace](coordinator-workspace.md#use-the-classic-workspace-instead) | **Personal, off by default.** Use the previous workspace instead of the standard Coordinator workspace. Old Coordinator experiment settings don't turn it on; you have to choose it. Turn it off to return to Coordinator. |
 
 ### Experimental features
@@ -112,10 +113,9 @@ Internal tools for developing, testing, and debugging Paperclip itself.
 | --- | --- |
 | [Auto-Restart Dev Server When Idle](auto-restart-dev-server.md) | Restarts a stale `pnpm dev:once` boot once all local runs finish. |
 | Managed Environment Only | Hides the local environment and runs all agents in the platform-managed environment. |
-| Paperclip Developer Mode | Internal maintainer tools and observability links, such as Honeycomb trace queries on run pages. |
+| Paperclip Developer Mode | A switch for Paperclip maintainers. |
 | Run tasks in this worktree | Only shown when the server runs inside a git worktree. |
 | [Server Info Debug View](server-info-debug-view.md) | A "Server" section in the account drawer with the server restart time and running commit. |
-| Smoke Lab | A **Smoke Lab** tab under **Apps → Developer** and an **Integration smoke** dashboard card. Private deployments only. |
 | [Task Plan Decomposition](plan-decomposition-panel.md) | Shows accepted-plan decomposition history on task detail pages. |
 
 ### Legacy

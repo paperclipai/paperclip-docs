@@ -12,7 +12,7 @@ Around that broker sit the pieces you configure. **Applications** and **connecti
 
 Every route below is company-scoped, and company access is checked on every request. If you are new to the API, read the [API Overview](./overview.md) first for base URL, authentication, and error-code conventions; this page builds on those and won't repeat them.
 
-> **Always on.** The Tools, Profiles, and Apps surfaces are no longer experimental. The old `enableApps` setting is kept only for compatibility: it reads `true`, and a stored or managed off value is ignored, so you can't turn this surface off. The Smoke Lab described near the end of this page is gated separately behind `enableSmokeLab`, and while that flag is off every Smoke Lab route responds `404 Not Found` with `{ "error": "Smoke lab is disabled" }`. The API is still young, so expect the request and response shapes below to change between releases.
+> **Always on.** The Tools, Profiles, and Apps surfaces are no longer experimental. The old `enableApps` setting is kept only for compatibility: it reads `true`, and a stored or managed off value is ignored, so you can't turn this surface off. The API is still young, so expect the request and response shapes below to change between releases.
 
 ---
 
@@ -850,48 +850,6 @@ You can also look up how decisions landed for a specific agent run:
 ```
 GET /api/companies/{companyId}/tools/runs/{runId}/decisions
 ```
-
----
-
-## Smoke Lab
-
-The Smoke Lab is a self-contained rehearsal environment: a fake OAuth provider and a set of loopback fixture services, so you can exercise the whole connect-authorize-call-audit path without touching a real vendor.
-
-> **Gated twice.** Smoke Lab needs the `enableSmokeLab` experimental setting turned on, *and* it refuses to run on a publicly exposed instance. While it is off, every route here responds `404 Not Found` with `{ "error": "Smoke lab is disabled" }`.
-
-```
-GET  /api/companies/{companyId}/smoke-lab/services
-POST /api/companies/{companyId}/smoke-lab/services/start
-POST /api/companies/{companyId}/smoke-lab/services/stop
-POST /api/companies/{companyId}/smoke-lab/install-fixtures
-POST /api/companies/{companyId}/smoke-lab/reset
-```
-
-`install-fixtures` creates a ready-made application, connection, catalog, and profile, responding `201 Created` the first time and `200 OK` if they already exist. `reset` puts everything back.
-
-Runs record what a rehearsal actually did:
-
-```
-GET   /api/companies/{companyId}/smoke-lab/runs
-POST  /api/companies/{companyId}/smoke-lab/runs
-GET   /api/companies/{companyId}/smoke-lab/runs/{runId}
-PATCH /api/companies/{companyId}/smoke-lab/runs/{runId}
-POST  /api/companies/{companyId}/smoke-lab/runs/{runId}/steps
-```
-
-A run has a `trigger` and a `status`; each recorded step has a `path` and a `status`, and both board users and agents can create runs and record steps — which is what lets an agent drive its own end-to-end check.
-
-The lab's fake OAuth provider lives under the same prefix and behaves like a real one, so a connection you configure against it needs no special handling:
-
-```
-GET  /api/companies/{companyId}/smoke-lab/oauth/authorize
-POST /api/companies/{companyId}/smoke-lab/oauth/authorize
-POST /api/companies/{companyId}/smoke-lab/oauth/token
-GET  /api/companies/{companyId}/smoke-lab/oauth/userinfo
-POST /api/companies/{companyId}/smoke-lab/oauth/revoke
-```
-
-Redirect URIs are checked against the instance's own origin, so a fixture authorization code can never be handed to an outside host.
 
 ---
 

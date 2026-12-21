@@ -26,9 +26,7 @@ This guide walks through both, section by section.
 
 To get here, click your avatar at the bottom of the sidebar to open the account menu, then click your picture and name at the top of the menu. That opens your public profile page; click **Edit profile** there to land on this page. It's scoped to you — nobody else's profile changes when you edit yours.
 
-> **Tip:** The account menu also has an **Invite** row when you're allowed to invite people. On a self-hosted instance it opens the **Members** page on its **Invites** tab, and it shows for company owners, admins, and operators, instance admins, and local boards. On Paperclip Cloud it opens the People settings for your stack instead, and shows only to the stack's owner or admins.
->
-> On Paperclip Cloud you may also see a Slack button next to your avatar in the sidebar footer. Hover it for **Slack the Paperclip team**, and click it to open **Your private Slack channel**. If Cloud has a link to the channel, click **Open Slack channel** to go there. Otherwise the dialog shows a message from Cloud instead, and **Got it** closes it.
+> **Tip:** On a self-hosted instance the account menu also has an **Invite** row when you're allowed to invite people. It opens the **Members** page on its **Invites** tab. Unless your hosting operator hides the Members or Invites page, or a plugin adds its own account-menu action in that spot, it shows for instance admins, local boards, and company members whose role is owner, admin, operator, or member. On Paperclip Cloud the menu has no built-in **Invite** row.
 
 The profile page includes:
 
@@ -57,6 +55,8 @@ Shortcuts stay out of your way while you type: they ignore key presses inside te
 ![The instance-wide sections of the General settings page: Deployment and auth in Local trusted mode, the Censor username in logs toggle, and the Backup retention choices](../user-guides/screenshots/light/settings/instance-general.png)
 
 There's no separate instance General page anymore. Open **Settings** and you land on **General** — the first item in the settings sidebar. The top of that page holds your organization's own settings (**Organization name**, **Description**, **Logo**, hiring, interaction governance, and agent observability). Scroll past **Agent observability** and you reach the instance-wide sections described below, sitting just above the **Danger Zone**. This is where you see how the instance was deployed and flip a few cross-cutting toggles.
+
+When you're done, click **Back to app** at the top of the settings sidebar. It takes you to **Chat**, the same page the main sidebar's **Chat** item opens.
 
 > **Upgrading from an older release?** Old links to the instance General or Heartbeats pages still work — they redirect to this **General** page.
 
@@ -224,7 +224,10 @@ Turning one on is not dangerous in the "this will break your data" sense — but
 
 Open **Settings → Experimental**. The page groups its toggles into up to three sections and lists the cards alphabetically within each one. Where a flag has its own page in the [Experimental](../experimental/overview.md) section (or elsewhere in these docs), the name links to it.
 
-Above those sections, and above the warning, sits one personal card. **[Classic workspace](../experimental/coordinator-workspace.md#use-the-classic-workspace-instead)** swaps the standard Coordinator workspace for the previous interface, for you only, across every company on the instance. It's off by default, and old Coordinator experiment settings don't turn it on.
+Below the warning, before those sections, sit two personal cards. They change things for you only, not for the rest of the instance:
+
+- **Legacy UI** brings back the previous colors, typography and agent portraits. It's off, so you get the refreshed look, until you turn it on. It applies only to the browser you set it in, and flipping it reloads the page. If your browser blocks site storage, the card shows *"Couldn’t save Legacy UI. Allow site storage in your browser and try again."*
+- **[Classic workspace](../experimental/coordinator-workspace.md#use-the-classic-workspace-instead)** swaps the standard Coordinator workspace for the previous interface across every company on the instance. It's off by default, and old Coordinator experiment settings don't turn it on.
 
 **Experimental features** — *"Optional product features that are still being evaluated."*
 
@@ -257,10 +260,9 @@ Above those sections, and above the warning, sits one personal card. **[Classic 
 
 - **[Auto-Restart Dev Server When Idle](../experimental/auto-restart-dev-server.md)** — only relevant under `pnpm dev:once`; restarts a stale dev boot once all local agent runs finish.
 - **Managed Environment Only** — hides the local environment and runs all agents in the platform-managed environment.
-- **Paperclip Developer Mode** — shows internal maintainer tools and observability links, including Honeycomb trace queries on run pages.
+- **Paperclip Developer Mode** — a switch for Paperclip maintainers.
 - **Run tasks in this worktree** — only appears when the server is running inside a git worktree.
 - **[Server Info Debug View](../experimental/server-info-debug-view.md)** — a "Server" section in the account drawer with the server restart time and running commit.
-- **Smoke Lab** — adds a **Smoke Lab** tab under **Apps → Developer** and an **Integration smoke** card on the dashboard for exercising integration paths against local fixtures. Private (non-public) deployments only.
 - **[Task Plan Decomposition](../experimental/plan-decomposition-panel.md)** — accepted-plan decomposition history on task detail pages, for debugging sub-task creation.
 
 **Legacy** — *"These features are going to be removed."*
@@ -279,6 +281,7 @@ If you're coming from an older release, a few toggles you may remember are gone:
 - **[Artifacts V1](../guides/day-to-day/artifacts.md)** — no toggle any more. Stacks, tiles, and compact rows are how artifacts look on every instance. A hosting operator can still [hold the older cards in place](../guides/day-to-day/artifacts.md#if-your-instance-shows-the-older-cards).
 - **[Auto-Create Recovery Tasks](../experimental/auto-create-recovery-tasks.md)** — retired, along with its preview and run actions.
 - **[Cloud Sync](../experimental/cloud-sync.md)** — retired, toggle included. To move a company between instances, use [company Import/Export](../how-to/back-up-and-restore-a-company.md).
+- **Smoke Lab** — retired, toggle included.
 - **Streamlined Left Navigation Bar** — replaced by **Streamlined UI**.
 
 Toggles take effect immediately on save. If one misbehaves, flip it back off — no migration is required.

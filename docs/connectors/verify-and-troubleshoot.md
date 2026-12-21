@@ -120,6 +120,17 @@ You started connecting an app with sign-in and stopped before you finished.
 
 **Cancel** at the top of the **Secure sign-in** or **Secure MCP sign-in** screen removes the connection Paperclip made for this setup, as long as it's a new connection nobody has signed in to yet, and then closes setup. It doesn't remove a connection you were finishing or reconnecting, or one an agent asked for on a task. If the request to remove it fails, a **Couldn’t cancel sign-in** notice says why; select **Cancel** again.
 
+### A server address doesn't connect
+
+You're adding a server by its address, and a warning appears on the setup screen. Paperclip checks the address in the background as soon as the setup screen opens, and it shows what went wrong there.
+
+| Warning | What to do |
+| --- | --- |
+| **We couldn't find that host** — *"The address didn't resolve. Check the spelling, or confirm the server is published on the internet."* | Check the address for typos and try again. |
+| **We couldn't reach that server** | Confirm the server is running at that address, then try again. |
+
+See [Connect a custom MCP server](custom-mcp-servers.md#connect-your-own-mcp-server) for the rest of the setup.
+
 ### The action is refused
 
 - *"This action is off and won't run."* — the action is set to **Off**.

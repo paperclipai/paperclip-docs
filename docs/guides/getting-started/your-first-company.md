@@ -75,7 +75,7 @@ Want a different account after you've reached the review screen? Go **Back** to 
 
 The review screen announces that your agent is ready to work. Click **Get started**, and the wizard opens your [chat](../../experimental/agent-chat.md) with the new agent. It doesn't create a task or a project for you: no work starts until you've agreed what it is.
 
-Once the chat is on screen, your agent welcomes you and a card asks *What would you like to do first?* Pick **Interview me about my goals**, **Tell me what Paperclip can do**, or **Help me accomplish a task** (choosing it opens a box to describe the task), then click **Continue**. The agent doesn't start working until you answer the card or write to it. It already knows your organization's name and any company goals, so you don't have to repeat them. If the welcome can't start, the chat says so and offers **Retry welcome**.
+Once the chat is on screen, your agent welcomes you and a card asks *What would you like to do first?* Pick **Interview me about my goals** (marked **Recommended**), **Tell me what Paperclip can do**, or **Help me accomplish a task** (choosing it opens a box to describe the task), then click **Continue**. The agent doesn't start working until you answer the card or write to it. It already knows your organization's name and any company goals, so you don't have to repeat them. If the welcome can't start, the chat says so and offers **Retry welcome**.
 
 ![Saltmarsh Studio's chat with its CEO agent right after setup: the welcome message and the "Choose a starting point" card asking What would you like to do first?, with three options and Cancel and Continue buttons](../../user-guides/screenshots/light/chat/onboarding-welcome.png)
 

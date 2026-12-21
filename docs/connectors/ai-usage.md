@@ -22,6 +22,7 @@ Usage checks and AI connection setup do not require an experimental setting.
 | OpenAI subscription | Provider-reported allowance windows, reset times, and overage when available |
 | Grok subscription | Provider-reported subscription limits and overage when available |
 | OpenRouter API key | Key credit limits, reset cadence, and free-model limits when available |
+| Boundless API key | Seat plan allowance, API key credit cap, and team credits when available |
 | Other API-key methods | **Unavailable for this sign-in method.** |
 
 The check uses the stored connection you selected. It does not probe an ambient CLI login. Opening an account page does not trigger the check automatically.

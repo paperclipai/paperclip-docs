@@ -333,6 +333,8 @@ Decision requests count against your budgets like any other spend: the company b
 
 The **Fast responses** view on the Costs tab lists those acknowledgements in the same table as **Decisions**, with an extra **Connection** column showing which connection paid for each one.
 
+Not every acknowledgement costs a model call. Some messages, such as asking whether the agent can access something or asking it to reply with exact wording, get a standard acknowledgement that Paperclip writes without calling the model, so those cost nothing.
+
 ---
 
 ## Budgets Tab
