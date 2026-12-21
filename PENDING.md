@@ -5,7 +5,7 @@
 - **Review:** round 1 (4 reviewers, 190 verdicts): 6 OVERSTATED, 1 COPIED (plus 1 WRONG on the GitHub row's method name that `record` refused for a missing line number; fixed anyway). Round 2 (5 reviewers, 201 verdicts): 3 OVERSTATED. Round 3 (2 reviewers, 6 verdicts): 1 UNPROVEN. Round 4 (2 reviewers, 2 verdicts): none. Round 5 (2 reviewers, 2 verdicts, a `verify-edit` fix after the loop): none. 192 of 192 statements confirmed by two reviewers; 11 findings changed the page; 0 settled from the code; 2 claims cut.
 - **Drift:** 17 (`source: snapshot`): 2 PostHog proxy env vars and 15 Smoke Lab routes, all removed in this window (#25643, #25641); every row and section was taken off its page.
 - **Audit:** no audit was published for #254, #251, #249, #247, #244 or #237.
-- **Screenshots:** SCREENSHOTS_LINE
+- **Screenshots:** dry capture at `11236f82`: 11 targets fail (0 fixed this run: none marked new), 94 images differ, 51 match. No screenshot added for a new screen.
 
 ## Applied this run (`c2a8234d..11236f82`)
 - **Refreshed look by default, Legacy UI switch, Back to app** (#26236, #26235): `administration/settings.md`, `experimental/overview.md`, `experimental/coordinator-workspace.md` → the personal **Legacy UI** card (per browser, off by default) replaces UI Refresh; the warning now comes first and the personal cards follow it; **Back to app** in Settings opens Chat.
