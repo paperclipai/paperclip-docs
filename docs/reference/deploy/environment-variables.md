@@ -476,7 +476,7 @@ On a Cloud-managed stack that has a PostHog project token and a stack ID, one th
 | `PAPERCLIP_POSTHOG_ENVIRONMENT` | unset | `staging` or `production`, added to every event. Server events stay on the collector until it's set. |
 | `PAPERCLIP_POSTHOG_DIRECT` | on | `0` sends server telemetry through the collector again. |
 
-Built-in browser analytics is retired: the board no longer gets a PostHog configuration from the server, so `PAPERCLIP_POSTHOG_BROWSER_ENABLED` and `PAPERCLIP_POSTHOG_REPLAY_ENABLED` have no effect. The PostHog proxy is gone too, along with its `PAPERCLIP_POSTHOG_PROXY_MAX_IN_FLIGHT` and `PAPERCLIP_POSTHOG_PROXY_MAX_IN_FLIGHT_PER_CLIENT` limits.
+Built-in browser analytics is retired: the board no longer gets a PostHog configuration from the server, so `PAPERCLIP_POSTHOG_BROWSER_ENABLED` and `PAPERCLIP_POSTHOG_REPLAY_ENABLED` have no effect. The PostHog proxy is gone too.
 
 ---
 
