@@ -5,7 +5,7 @@
 - **Review:** round 1 (2 reviewers, 99 verdicts): 1 WRONG, 4 OVERSTATED. Round 2 (3 reviewers, 95 verdicts): 1 WRONG, 3 OVERSTATED (10 OKs refused for a citation without a line number, re-read in round 3). Round 3 (2 reviewers, 16 verdicts): none. 99 of 99 statements confirmed by two reviewers; 9 findings changed the page; 0 settled from the code; 1 claim cut.
 - **Drift:** 0 (`source: snapshot`).
 - **Audit:** no audit was published for #255, #254, #251, #249, #247 or #244.
-- **Screenshots:** SCREENSHOTS_LINE
+- **Screenshots:** dry capture at `b2e6b637`: 11 targets fail (0 fixed this run: none marked new), 95 images differ, 50 match. No `gone:` label on a newly differing image is used by a page. No screenshot added for a new screen.
 
 ## Applied this run (`11236f82..b2e6b637`)
 - **13 Marketing Apps connectors** (#26286): `connectors.md` rows for ActiveCampaign, Adobe Creative Cloud, Adspirer, Creative Claw, Descript, Gamma, Hightouch, MagicPath, Replit, Suno, Supermetrics, TinyFish and vidIQ, in Communication, Developer tools, Data and analytics, Content and design, and AI tools.
