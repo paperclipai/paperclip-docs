@@ -33,7 +33,7 @@ The Claude Code adapter, `claude_local`, runs Anthropic's Claude Code CLI on the
 |---|---:|---|
 | `cwd` | no | Deprecated. A legacy fallback working directory, used only when a run has no project workspace. The create flow no longer shows it, and an existing agent that still has a value shows it as **Working directory (deprecated)**. Set the repository on the [project](../../guides/projects-workflow/projects.md) instead. |
 | `engine` | no | How Claude Code is run: `auto` (the default — runs ACP), `acp` (always the Agent Client Protocol), or `cli` (always the classic Claude CLI). See [ACP Engine](#acp-engine). |
-| `model` | no | Claude model id. Common choices include `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-opus-4-8`, `claude-sonnet-5`, `claude-fable-5-2`, and `claude-fable-5-1`. |
+| `model` | no | Claude model id. Common choices include `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-sonnet-5-5[1m]` (Sonnet 5.5 with a 1M context window), `claude-opus-4-8`, `claude-sonnet-5`, `claude-fable-5-2`, and `claude-fable-5-1`. |
 | `promptTemplate` | no | Prompt template used for the run. |
 | `env` | no | Environment variables passed to Claude Code. Secret refs are supported. |
 | `command` | no | Defaults to `claude`. Override only if you need a different executable path. |
@@ -80,7 +80,7 @@ The `effort` choices in the agent form follow the model you pick:
 
 | Model | Effort levels |
 |---|---|
-| `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-haiku-5-5`, `claude-fable-5-2`, `claude-fable-5-1`, `claude-fable-5` | `low`, `medium`, `high`, `xhigh`, `max` |
+| `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5-5`, `claude-sonnet-5-5[1m]`, `claude-sonnet-5`, `claude-haiku-5-5`, `claude-fable-5-2`, `claude-fable-5-1`, `claude-fable-5` | `low`, `medium`, `high`, `xhigh`, `max` |
 | `claude-opus-4-6`, `claude-sonnet-4-6` | `low`, `medium`, `high`, `max` |
 | `claude-haiku-4-5` and other `claude-haiku-*` models | No effort control |
 | Other models | `low`, `medium`, `high` |
@@ -156,7 +156,7 @@ Discovered models are cached for about a minute (keyed to the API key and base U
 > **Heads-up:** Some newer models need a minimum Claude Code version on the CLI lane:
 >
 > - Claude Opus 5.5 (`claude-opus-5-5`, or `us.anthropic.claude-opus-5-5` on Bedrock) needs Claude Code `2.1.280` or newer.
-> - Claude Sonnet 5.5 (`claude-sonnet-5-5`, or `us.anthropic.claude-sonnet-5-5` on Bedrock) needs Claude Code `2.1.284` or newer.
+> - Claude Sonnet 5.5 (`claude-sonnet-5-5` or `claude-sonnet-5-5[1m]`, or `us.anthropic.claude-sonnet-5-5` on Bedrock) needs Claude Code `2.1.284` or newer.
 > - Claude Haiku 5.5 (`claude-haiku-5-5`, or `us.anthropic.claude-haiku-5-5` on Bedrock) needs Claude Code `2.1.293` or newer.
 > - Claude Fable 5.2 (`claude-fable-5-2`, or `global.anthropic.claude-fable-5-2` on Bedrock) needs Claude Code `2.1.321` or newer.
 > - Claude Fable 5.1 (`claude-fable-5-1`, or `us.anthropic.claude-fable-5-1` on Bedrock) needs Claude Code `2.1.251` or newer.
@@ -189,6 +189,8 @@ Discovered models are cached for about a minute (keyed to the API key and base U
 Claude Code stores the Claude Code session id and resumes it on the next heartbeat when the working directory still matches.
 
 If the adapter cannot resume the previous session, it falls back to a fresh one automatically.
+
+If a run fails because the session's context window is full, Paperclip drops the saved session, so the next heartbeat starts a fresh one instead of resuming the full session again. When a resumed session is already full before the agent has called any tool in the run, the adapter retries straight away with a fresh session, and the run log says it is retrying with a fresh session.
 
 The session codec also preserves the important location hints from Claude's own session state, including:
 

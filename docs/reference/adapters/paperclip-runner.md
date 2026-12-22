@@ -205,6 +205,23 @@ Each call makes one PNG with `gpt-image-2`. The prompt can be up to 8,000 charac
 
 Images are billed to your OpenAI account through that key, and each one counts against the agent's budget. Before spending anything, Paperclip rechecks that the agent may still change the task and that no budget has stopped it. Each image is recorded as a cost event with an estimated price from OpenAI's published token rates. If OpenAI rejects the request with an HTTP error, no charge is recorded. If a reply is lost and OpenAI may have billed anyway, the event is recorded as unpriced.
 
+### Propose a pull request
+
+An agent working under [low-trust review](../../administration/trust-and-low-trust-review.md) can still offer you a code change, through the `propose_pull_request` tool. The agent calls it with a `title`, a `body`, and a `branchSlug`. Paperclip reads the diff from the agent's workspace, checks it, and does the GitHub work itself with a GitHub credential it resolves for the run. Standard runs can use the tool too.
+
+The agent gets the tool only when the task runs in Auto (`standard`) mode and has a workspace. Ask and Plan runs don't get it, and neither do Muse, Grok Bot, or OpenAI Dot agents, or completion reviews. On a remote target, Paperclip has to be able to read the diff there.
+
+When the proposal goes through, Paperclip:
+
+- picks a GitHub repository configured on the task's project, or on another project the agent names with `projectId`. If that project has several GitHub repositories and none is primary, the agent has to name one with `repository`.
+- targets `baseBranch`, or else the repository's configured branch, or `main`.
+- pushes the change to a new `low-trust/` branch named after `branchSlug`, and opens a draft pull request labelled `low-trust-proposed`.
+- registers the draft on the task as a pull request work product, so the agent can cite it when it finishes.
+
+Before anything reaches GitHub, Paperclip refuses a diff that is empty, touches a `.git` folder or `.github/workflows/`, changes a binary file, a symlink, or a submodule, changes more than 50 files or more than 5,000 lines, is larger than 256 KiB, or looks like it contains a secret such as an API key or private key. The agent sees *Pull request proposal rejected by safety gate* with the reason.
+
+For a low-trust run, the boundary has to list the target project in `projectIds`. If the boundary sets `allowedToolClasses`, the list has to include `git.pr.propose`; the built-in list does. The run also needs a managed GitHub connection or PAT grant it's authorized to use. If it has neither, the call is refused with *"Low-trust pull request proposals require a run-authorized managed GitHub connection or PAT grant."* A standard run can also fall back to a company GitHub secret or the server's own token. See [Connect an agent to GitHub](../../how-to/connect-agent-to-github.md#6-review-workflow) for how a proposed draft affects finishing the task.
+
 ## Code Mode (experimental)
 
 When an agent has to look through many tasks, records, or app items, calling one tool at a time fills its context fast. Code Mode lets a Runner agent do that work in one short script instead.
@@ -217,6 +234,8 @@ A script stays within these limits:
 - It can make up to 50 tool calls.
 - It can't call `paperclip_finish`, `paperclip_block`, or `run_paperclip_script` itself.
 - When the task isn't in Auto (`standard`) mode, or the agent passes `readOnly: true`, it can call read-only tools only. These include the read actions of Paperclip's built-in Slack tools assigned to the run, and Railway's hosted log read (`get-logs`) unless Railway marks that tool as a write.
+
+If a script calls a tool that isn't available to the run, the script gets an error that points it at `paperclip.tools()`, such as *paperclip_runner_tool_not_advertised: Tool "<name>" is unavailable. Run `return paperclip.tools()` to find a current tool name.*
 
 Turning **Code Mode** off removes `run_paperclip_script` from agent runs that start afterwards, and the agent's attempt to run a script there is refused with *"Code Mode is not enabled on this instance. Enable Code Mode in Experimental settings to use run_paperclip_script."*
 

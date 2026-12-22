@@ -40,11 +40,11 @@ curl -s \
 | `view` | `mine` (cards for you), `unassigned` (ownerless cards in the pool; only `issue_thread_interaction` cards can be claimed), `company` (company-wide alerts), `archived` (open cards you archived or snoozed for yourself), `waiting` (cards Paperclip is retrying on its own that aren't addressed to someone else, plus cards you snoozed), or `all` (default). See [Audience and views](#audience-and-views) and [Provider usage-limit cards](#provider-usage-limit-cards). |
 | `activitySince` / `activityUntil` | ISO timestamps bounding each item's `activityAt`. |
 | `queue` | Only items belonging to the [decision queue](./decisions.md) with this key. |
-| `sort` | `activity` (default) or `decide`. |
+| `sort` | `activity`, `decide`, or `priority`. Defaults to `activity`, except with `view=mine` while [personalized prioritization](#personalized-prioritization) is active for you, where it defaults to `priority`. |
 | `cursor` | Continue from a previous page's `nextCursor`. |
 | `limit` | Integer between 1 and 100. Defaults to 50. |
 
-A bad boundary returns `400 Bad Request` with `"activitySince must be an ISO timestamp"` (or the same for `activityUntil`), and a reversed pair returns `"activitySince must be before or equal to activityUntil"`. An unknown view returns `"view must be one of mine, unassigned, company, archived, all, waiting"`. Other validation messages are `"sort must be 'activity' or 'decide'"`, `"limit must be an integer between 1 and 100"`, and — for a cursor that is malformed or was minted under a different sort — `"Invalid attention cursor"`.
+A bad boundary returns `400 Bad Request` with `"activitySince must be an ISO timestamp"` (or the same for `activityUntil`), and a reversed pair returns `"activitySince must be before or equal to activityUntil"`. An unknown view returns `"view must be one of mine, unassigned, company, archived, all, waiting"`. Other validation messages are `"sort must be 'activity', 'decide', or 'priority'"`, `"limit must be an integer between 1 and 100"`, and — for a cursor that is malformed or was minted under a different sort — `"Invalid attention cursor"`.
 
 The response is an `AttentionFeed` with these top-level fields:
 
@@ -61,6 +61,7 @@ The response is an `AttentionFeed` with these top-level fields:
 | `countsBySourceKind` | Counts grouped by each attention source. |
 | `items` | The ranked `AttentionItem` records for this page. |
 | `receipts` | Only with `view=mine`: what other people did with cards meant for you. See [Receipts](#receipts). |
+| `prioritization` | Only with `view=mine` or `sort=priority`: whether personalized prioritization is active for you, and how far scoring has got. See [Personalized prioritization](#personalized-prioritization). |
 
 Each item tells you what needs attention (`whyNow`), the subject to open (`subject`), suggested actions (`decisionVerbs`), its `severity`, and its `activityAt` time. It also carries an `entryRule` and `exitRule` so an operator can understand why it appeared and what clears it. When available, `relatedIssue`, `project`, `workspace`, and `detail` add context without another lookup.
 
@@ -86,6 +87,7 @@ Items also carry their sidecar state and a little provenance:
 | `changeFingerprint` | An opaque value built from the card's important content and whether the card is addressed to you. Pass it along when you archive or snooze; the card shows again once that content differs, or once the card is addressed to you anew. |
 | `obligationKey` / `obligationLeadId` | Shared by cards that stand for a single obligation, for example a waiting approval together with its task sitting in review, or a blocked task together with the failed run behind it. `obligationLeadId` names the main card, and the UI nests the rest under it. Both are `null` for a card on its own. |
 | `providerLimit` | Present on a card caused by a provider usage limit. See [Provider usage-limit cards](#provider-usage-limit-cards). |
+| `priority` | Your cached personal score for the card, when personalized prioritization has scored it. See [Personalized prioritization](#personalized-prioritization). |
 
 ### Sources and severity
 
@@ -106,6 +108,8 @@ Items also carry their sidecar state and a little provenance:
 `severity` is one of `critical`, `high`, `medium`, or `low`.
 
 Paperclip deduplicates the underlying signals, then ranks the feed. With the default `sort=activity` that means recent activity first, then severity, then source priority, then a stable deduplication key. With `sort=decide` the feed leads with items that have a real deadline — soonest first — then items marked `whenever`, then everything untriaged, breaking ties on `expiresAt`, severity, and the activity order above.
+
+With `sort=priority`, cards whose `decideBy` is `today` or a date no later than today come first, then cards that expire within four hours, then `budget_alert` cards, then the rest ranked by your `priority.score`, and stale or shelved cards last. A card without a score ranks as if it had scored 1.5.
 
 Treat it as a decision queue, not as a complete history of every event in your company.
 
@@ -128,6 +132,32 @@ Cards in one group with the same audience share an `obligationKey` (starting wit
 A card whose `state` isn't `needs_retry` is waiting on Paperclip, not on you. Views follow a group's lead: when the lead is such a card, the whole group is left out of `mine`, `unassigned`, `company`, and `all` (pass `includeDismissed=true` to see it there) and isn't counted under them in `viewCounts`. Instead it shows in your `waiting` view when it's meant for you or isn't addressed to one person. If you archived it, it moves to `archived` instead; if you snoozed it, it shows in both `waiting` and `archived` and counts under `archived`.
 
 The cards clear themselves once the task recovers: when a later run for the same task is running or has succeeded, or the task is `done` or `cancelled`. A failed-run card for a task that's `done` or `cancelled` leaves the feed too, whatever caused it. While a usage-limit card is open for a task, that task's ordinary blocker card is left out of the feed, and an agent error alert is left out when it only repeats the error of the agent's last run and that run is behind a usage-limit card or failed with `native_provider_usage_limit` on a task that has since recovered.
+
+### Personalized prioritization
+
+**Personalized Decisions Prioritization** is an [experimental](../../experimental/overview.md) instance setting, `enableDecisionPrioritization`, off by default. It's active for a company when the setting is on and the company's [decision model](./decision-models.md) is enabled, has a connection selected, and has `allowBackground` on. While it's active, each time you load the feed with `view=mine` or `sort=priority`, Paperclip queues that page's cards with no score yet (up to 50, skipping stale or shelved ones) for background scoring with the decision model, and the feed attaches the scores it has so far.
+
+`prioritization` on the feed has these fields:
+
+| Field | What you get |
+|---|---|
+| `active` | `true` when both the setting and the decision model are ready. |
+| `experimentalEnabled` | Whether the experimental setting is on. |
+| `decisionModelReady` | Whether the company's decision model is ready for this. |
+| `profileSource` | `llm` or `fallback`, how your learned priority profile was last built, or `null`. |
+| `profileUpdatedAt` | When your profile was last built, or `null`. |
+| `scoredCount` | How many of the feed's cards already have a score for you. |
+| `pendingCount` | How many are waiting to be scored. |
+
+`priority` on an item is `{ score, quickUnblock, quickUnblockProb, scoredAt, profileVersion }`: a higher `score` means the card matters more to you, `quickUnblockProb` is the decision model's estimate that you can settle the card in under 30 seconds to unblock waiting work, and `quickUnblock` is `true` when that estimate is 0.5 or more.
+
+To clear what Paperclip has learned about you, reset it:
+
+```
+POST /api/companies/{companyId}/attention/prioritization/reset
+```
+
+The route needs company access, board access, and a board user context (`403` with `"User context required"` otherwise). It takes no body. It clears your learned priority profile for this company and deletes your cached scores there, logs `attention.prioritization_reset`, and returns `{ "ok": true }`. Other people's profiles and scores are untouched.
 
 ### Decisions in the feed
 

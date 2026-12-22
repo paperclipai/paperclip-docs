@@ -39,6 +39,10 @@ If the sign-in left Paperclip no refresh token, Paperclip stops an agent's call 
 
 Either way, reconnect LinkedIn to get a new token. See [Reauthorize, revoke, or disconnect](reauthorize-and-disconnect.md).
 
+Paperclip's health check for LinkedIn refreshes the credential too. Once a check runs in that window, LinkedIn shows **Needs attention** on **Plugins**, with *"Access to this app ended. Reconnect to continue."* for Paperclip's app or *"OAuth credentials have expired and need to be reconnected."* for your own.
+
+For an **Ask first** action you've already approved, the card on the task reads **Approved · Sign-in needed**: *"Your approval is saved. Reconnect the app to continue. Paperclip will check the account and action again before it runs."* The card's **Reconnect LinkedIn** button takes you to the connection so you can reconnect it.
+
 ## What agents can do
 
 The connector has three actions:
