@@ -1,7 +1,7 @@
 ---
 paperclip_version: v2026.1207.0
-seo_title: GitHub App (Bot Identity) for Coding Agents
-seo_description: Connect a dedicated GitHub App in Paperclip so agents open Draft PRs as my-bot[bot] with 1-hour, single-repo installation tokens instead of your personal account.
+seo_title: GitHub App (Bot Identity)
+seo_description: Connect a dedicated GitHub App so Paperclip agents open Draft PRs as my-bot[bot] with 1-hour, single-repo tokens instead of your personal account.
 ---
 
 # GitHub App (Bot Identity)

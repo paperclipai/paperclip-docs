@@ -1,7 +1,7 @@
 ---
 paperclip_version: v2026.1207.0
-seo_title: Set Up a GitHub App Bot Identity (5-Min Tutorial)
-seo_description: Walk through creating a least-privilege GitHub App for your Paperclip agent in 5 minutes and verify it opens Draft PRs as my-bot[bot] without using your personal account.
+seo_title: Set Up a GitHub App Bot Identity
+seo_description: Create a least-privilege GitHub App for your Paperclip agent in 5 minutes and verify it opens Draft PRs as my-bot[bot] without personal credentials.
 ---
 
 # Give Your Paperclip Agent Its Own GitHub App Bot Identity
