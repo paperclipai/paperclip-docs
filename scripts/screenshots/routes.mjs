@@ -1806,6 +1806,8 @@ export const STATIC_DIAGRAMS = new Set([
   "heroes/github-review-bots-required-checks-hero",
   "heroes/github-review-bots-cloud-hero",
   "heroes/github-review-bots-visual-diff-hero",
+  "heroes/github-app-bot-identity-hero",
+  "heroes/github-app-bot-identity-tutorial-hero",
   "heroes/slack-hero",
 ]);
 
