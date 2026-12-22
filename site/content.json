@@ -354,6 +354,14 @@
                   "file": "../docs/connectors/github-setup.md"
                 },
                 {
+                  "title": "GitHub App (Bot Identity)",
+                  "file": "../docs/connectors/github-app-bot-identity.md"
+                },
+                {
+                  "title": "Set Up a Bot Identity",
+                  "file": "../docs/connectors/github-app-bot-identity-tutorial.md"
+                },
+                {
                   "title": "Understanding Review Bots",
                   "file": "../docs/connectors/understanding-github-review-bots.md"
                 },
