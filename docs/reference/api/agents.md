@@ -1284,6 +1284,8 @@ Behavior is similar to wakeup, but the response is simpler:
 
 Returns the company's runs, newest first. Pass `agentId` to list one agent's runs. The list returns 200 runs by default; `limit` asks for up to 1,000, and `offset` skips that many runs. Add `summary=true` for lighter rows.
 
+An `agentId` that isn't a single UUID, such as a truncated ID or one with spaces around it, gets `400` with `"Agent ID filter must be an agent UUID"`.
+
 The caller needs access to the company and `company_scope:read` on it. A caller with company access but without `company_scope:read` gets `403` with `"Run telemetry is outside this actor's authorization boundary"`.
 
 A run you aren't allowed to read comes back as a reduced row with `redacted: true`.

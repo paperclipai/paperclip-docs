@@ -138,6 +138,19 @@ Use the toolbar to make a busy queue manageable:
 
 Your filter, grouping, and sort choices (but not your search) stay with your current browser, so you can set up the view that fits your review rhythm.
 
+### Sort by what matters to you (experimental)
+
+In the Classic workspace, the **For you** tab can put the cards you're most likely to care about first. Paperclip learns your priorities from how you handle cards, such as the ones you claim, archive, snooze, or transfer, and your company's decision model scores your open cards against them.
+
+To turn it on:
+
+1. Set up a decision model in the **Decision model** section of **Settings → Connections**, with **Enable decisions** and **Allow company-sponsored background decisions** both on. See [Costs and Budgets: Decisions](./costs.md#decisions).
+2. Turn on **Personalized Decisions Prioritization** under **Settings → Experimental**. It's off by default.
+
+Once both are on, the **Sort** menu on **For you** adds **Priority** above **Newest first** and **Oldest first**. If you haven't picked a sort in this browser, **Priority** is the one you get. With **Priority** selected and **Group by** set to `none`, the page shows a **Decide now** shelf for cards whose decide-by deadline is today or earlier, then the rest of your cards in a **Prioritized** shelf.
+
+To start over, open the **Sort** menu and click **Reset learned priorities**. Paperclip forgets what it learned about you and clears your scores for this company.
+
 ---
 
 ## Work through cards from the keyboard

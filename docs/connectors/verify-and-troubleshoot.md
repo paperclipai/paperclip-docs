@@ -128,6 +128,7 @@ You're adding a server by its address, and a warning appears on the setup screen
 | --- | --- |
 | **We couldn't find that host** — *"The address didn't resolve. Check the spelling, or confirm the server is published on the internet."* | Check the address for typos and try again. |
 | **We couldn't reach that server** | Confirm the server is running at that address, then try again. |
+| **The remote server returned an error**, followed by what the server answered, such as *"Remote app returned HTTP 404"* | Check that the address points at the server's MCP endpoint and that the server is up, then try again. |
 
 See [Connect a custom MCP server](custom-mcp-servers.md#connect-your-own-mcp-server) for the rest of the setup.
 

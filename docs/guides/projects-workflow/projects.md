@@ -209,6 +209,8 @@ A task's workspace may need preparing by a storage plugin that uses Paperclip's 
 
 Only a person can answer the card, and authorizing needs permission to edit the project's workspaces. Your choice becomes the project's background authorization, and the card reads *"GitHub access authorized. Paperclip will prepare the repositories and resume this task."* To turn the request down, click **Decline**; the card then reads *"GitHub access was not authorized."*
 
+If the task is `blocked` because its last run stopped to wait for this access, authorizing also moves it back to `in_progress`, as long as nothing else is still blocking it. If an agent is assigned and the task isn't closed, authorizing wakes that agent too.
+
 ### Codebase and local folder
 
 Below the first divider, the **Codebase** section shows where the project's code lives on the machine running Paperclip. Use **Set local folder** (or **Change local folder**) to point the project at a directory. Agents work directly in this folder, or in isolated worktrees derived from it. If the project's primary workspace defines runtime services, they're listed here too.
