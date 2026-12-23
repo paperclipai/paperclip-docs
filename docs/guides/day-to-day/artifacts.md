@@ -54,7 +54,7 @@ A single task can produce several artifacts, and a big piece of work can fan out
 
 A task with several artifacts shows as a paper stack with its newest artifact on top. Under it you see the task's title, its identifier, how many artifacts it holds (for example "3 Artifacts"), and when it was last updated. Click the stack to see just that task's artifacts; an **All stacks** link takes you back to the overview. A task with just one artifact is a single tile that opens that artifact directly.
 
-![The Artifacts page on the Tasks view: document tiles for the Launch plan (LAR-36), Pricing memo (LAR-24) and Launch email draft (LAR-37), then a stack of ad creatives, an HTML file and a CSV file](../../user-guides/screenshots/light/artifacts/stacks.png)
+![The Artifacts page on the Tasks view: document tiles for the Launch email draft (LAR-37) and Launch plan (LAR-36), a stack of ad creatives (LAR-26, 6 Artifacts), then an HTML file, the Pricing memo and a CSV file](../../user-guides/screenshots/light/artifacts/stacks.png)
 
 Picking a type view always shows the flat list, and picking any view closes an open stack. Your search stays applied as you move in and out of a stack.
 

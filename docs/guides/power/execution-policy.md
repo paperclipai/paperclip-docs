@@ -49,7 +49,7 @@ An issue can have review only, approval only, both in sequence, or neither (just
 
 In the app, the task's properties panel shows where it stands. Here the reviewer has approved and the task waits on its approver:
 
-![The Execution section of LAR-25's properties: Sam Okafor as reviewer, you as approver, and Execution reading Approval pending with You](../../user-guides/screenshots/light/task-chat/stage-approval-card.png)
+![The Execution section of LAR-25's properties: Sam Okafor as reviewer, you as approver, and Execution reading Approval pending with You, with a Record decision button below](../../user-guides/screenshots/light/task-chat/stage-approval-card.png)
 
 ---
 

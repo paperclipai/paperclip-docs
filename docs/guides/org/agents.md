@@ -671,7 +671,7 @@ See [Edit an agent as YAML](agent-configuration-yaml.md) for the document format
 
 When you want to see what the agent actually did — and whether it worked — open its runs. Click **Runs** under **Audit** in the agent's side menu, or click the **Runs** tile on [Overview](#overview). The list opens right inside the agent's page and only ever shows this agent's runs: every execution, newest first.
 
-![Ada's Runs page inside her agent page, listing every run newest first, with her running assignment run at the top and each run's status, trigger, and timing](../../user-guides/screenshots/light/agents/runs.png)
+![Ada's Runs page inside her agent page, listing every run newest first, with her running Assignment run at the top and each run's status, Runtime, When, and Source](../../user-guides/screenshots/light/agents/runs.png)
 
 ### The run list
 

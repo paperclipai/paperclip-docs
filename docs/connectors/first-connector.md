@@ -24,7 +24,7 @@ In the left sidebar, select **Plugins**.
 
 The page opens on **All**, with shelves of apps grouped by category. Use **Search plugins** to find **Hugging Face**, select its tile to open its page, then select **Connect**. Later on, **Installed** shows only the apps you have saved accounts for. See [Where connectors live in Paperclip](../connectors.md#where-connectors-live-in-paperclip) for a tour of the page.
 
-![The Plugins page on the All tab, with the Search plugins field and the Most used shelf of app tiles such as GitHub, Linear, Notion, and PostHog, each with a + button](../user-guides/screenshots/light/apps/catalog.png)
+![The Plugins page on the All tab, with the Search plugins field and the Most used shelf of app tiles such as GitHub, Linear, Notion, and Jira, each with a + button](../user-guides/screenshots/light/apps/catalog.png)
 
 ## 2. Check who it is for
 
