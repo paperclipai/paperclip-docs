@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Experimental Features
 seo_description: Real, working features shipped behind opt-in flags while they are evaluated against live usage. What lives here, and what turning one on commits you to.
 ---
@@ -35,7 +35,7 @@ Changes take effect immediately — no restart, no migration. Each feature page 
 
 One card works differently. **Classic workspace**, at the top of the page above the warning, is a personal preference rather than an instance flag. It swaps the standard Coordinator workspace for the previous interface, only for you, across every company on the instance, and it's off until you turn it on. See [Use the Classic workspace instead](coordinator-workspace.md#use-the-classic-workspace-instead).
 
-The page groups its toggles into up to three sections — **Experimental features**, **Paperclip Developer Mode**, and **Legacy** — and lists the cards alphabetically within each one, so you can scan for a name. If every toggle in the developer or legacy section is hidden, that section heading disappears too.
+The page groups its toggles into up to three sections — **Experimental features**, **Paperclip Developer Mode**, and **Legacy** — and lists most of the cards alphabetically within each one. A few sit out of order, such as **Google Antigravity swarm** after **Durable app actions (MCP Tasks)**, so scan the whole section if you don't spot a name. If every toggle in the developer or legacy section is hidden, that section heading disappears too.
 
 ## If a toggle is missing
 
@@ -49,6 +49,10 @@ That's not a permission problem with your account. Paperclip Cloud sets those va
 
 Only some features are managed this way. Anything without the badge is still yours to turn on and off exactly as described above, and the two kinds sit side by side in the same list — so the badge is what tells you which is which, on any given release.
 
+On Paperclip Cloud, **Chat connectors** is on by default; on self-hosted instances it's off. A value someone saved on the instance, or a value Cloud manages, still takes precedence.
+
+**Chat connectors** also covers [iMessage Photon](../connectors/imessage-photon.md), not only the four chat apps its description names.
+
 **Who can change toggles on Cloud.** On a Paperclip Cloud instance, a person with the Admin role on the Cloud stack can change the editable experimental toggles, even without full instance-admin rights. Members, Support users, and agents can't. Toggles the operator has hidden and values with the lock badge stay protected either way.
 
 On a Cloud staging instance (an address ending in `.staging.paperclip.app`), you can change the experiments that Cloud leaves off, and any change you save sticks across reloads. A feature that Cloud turns on stays on everywhere Cloud manages, staging included: its toggle is locked, an older saved "off" value no longer wins, and trying to switch it off through the settings API is refused with `403`. Cloud's access and execution policies stay managed on staging too, and production Cloud keeps its locked values as described above.
@@ -57,7 +61,7 @@ On a Cloud staging instance (an address ending in `.staging.paperclip.app`), you
 
 ## The features
 
-The tables follow the page's own sections and order. Where a feature has a page in these docs, its name links there.
+Where a feature has a page in these docs, its name links there.
 
 ### Your workspace
 
@@ -74,8 +78,7 @@ This card sits above the instance-wide sections, and only affects you.
 | [Areas & Responsibilities dashboard](responsibilities.md) | **Off by default.** Replaces the classic dashboard with one built around the areas you care about and the responsibilities you own in each; an agent can interview you to draft it. Turning it off brings back the classic dashboard and keeps your areas and responsibilities. |
 | Beta skills | Lets agents pin beta releases of the Paperclip core skill. Turning it off returns every agent to the default live skill without removing saved pins. |
 | [Built-in Agents](../reference/api/built-in-agents.md) | Paperclip-managed built-in agent surfaces: roster badges and setup controls. |
-| [Cases](cases.md) | Durable work products that tasks create and iterate on, with one primary task that agents hand off phase by phase. Adds the **Cases** tab and the agent case API ([API reference](../reference/api/cases.md)). |
-| [Chat connectors](../connectors.md#chat-channels-experimental) | Connect agents to Slack, Discord, Microsoft Teams, and Telegram conversations. When it's off, existing chat connections are not removed, but Slack tools on a task bound to a Slack thread and Slack search are refused with *"Chat connectors are disabled"*, and a person's board comment is copied to the bound Slack thread only when it wakes the agent. [Speko](../connectors/speko.md) voice connections are refused too. AgentMail and GitHub review bots are unaffected. |
+| [Chat connectors](../connectors.md#chat-channels-experimental) | Connect agents to Slack, Discord, Microsoft Teams, and Telegram conversations. When it's off, existing chat connections are not removed, but Slack tools on a task bound to a Slack thread and Slack search are refused with *"Chat connectors are disabled"*, and a person's board comment is copied to the bound Slack thread only when it wakes the agent. AgentMail, GitHub review bots, and [Speko](../connectors/speko.md) voice are unaffected. |
 | [Combined Inbox + Task List](task-chat.md#an-optional-combined-task-list) | **Classic workspace only.** Reach inbox and task views from one **Tasks** navigation entry. Coordinator always includes personal views in Tasks. |
 | Command/Ctrl+Enter to Submit | Restores the previous keyboard shortcut for task replies and new tasks: Command/Ctrl+Enter submits and Enter adds a new line. Off by default, so Enter submits and Shift+Enter adds a new line. |
 | [Decisions](../guides/day-to-day/decisions.md) | **Classic workspace only.** Shows the **Decisions** item in the main sidebar, where the tasks awaiting your input collect. Coordinator always has **Inbox**. |
@@ -93,6 +96,7 @@ This card sits above the instance-wide sections, and only affects you.
 | [Muse — Personal agent](external-agents.md) | Connect your personal Meta Muse and verify a background reply before assigning tasks. Needs Paperclip Runner and an authenticated instance with a public HTTPS URL. |
 | [OpenAI Dot](external-agents.md) | Adds OpenAI Dot as a standalone agent choice. Needs an authenticated instance with a public HTTPS URL. |
 | [Paperclip Runner](../reference/adapters/paperclip-runner.md) | Native agent execution, on by default for self-hosted instances and off by default on Cloud. The switch controls the Runner's other providers (Muse and Grok Bot need it, for example). New Codex, Claude Code, OpenCode, and Pi agents resolve to the Runner on supported macOS and Linux hosts even when it's off (OpenCode and Pi stay on the Legacy runner on Linux ARM64, and a Claude Code agent on a macOS SSH host defaults to the Legacy runner), unless you create them with the `legacy` runner through the API or CLI. GitHub Copilot and Google Antigravity agents keep running when the switch is off, and both stay in the agent form's **Harness** list; turning it off hides the **Paperclip Runner** choice. See [GitHub Copilot](../connectors/github-copilot.md) and [Experimental external providers](../reference/adapters/paperclip-runner.md#experimental-external-providers). |
+| [Record Databases](record-databases.md) | **Off by default.** Typed company databases under `/records`, with Table and Board views, relations, files, and Markdown record pages; agents create and fill them. Turning it off hides only the web UI: the API, CLI commands, and stored data stay. |
 | [Simplified English Interactions](../reference/skills/optional/content/simplified-english.md) | Agents write confirmations, questions, and suggested tasks in ASD-STE100 Simplified Technical English. |
 | [Status Cards](status-cards.md) | A shared board of living summaries, kept current by the Summarizer. Enabling it also enables Summaries. |
 | Streamlined UI | **On by default.** The simplified sidebar, focused task detail layout, and contextual navigation. Turning it off restores the legacy shell and navigation for people in Classic. Coordinator always uses the streamlined shell, but a few page layouts, such as the Routines **Runs** tab, the Skills browse rails, and the Agents view, still follow this setting there. |

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Attention API
 seo_description: Read the board's ranked decision queue by audience, then claim, transfer, withdraw, or archive cards, and look back through decision history.
 ---
@@ -20,7 +20,7 @@ If you have not read it yet, start with the [API Overview](./overview.md) for th
 GET /api/companies/{companyId}/attention
 ```
 
-The route requires company access and board access. A board actor also needs a user context; otherwise it returns `403` with `"Board user context required"`.
+The route requires company access and board access. A board actor also needs a user context; otherwise it returns `403` with `"User context required"`.
 
 By default, the feed leaves out items that the current user has dismissed or snoozed. Add `includeDismissed=true` when you are rendering those hidden rows as well.
 
@@ -183,7 +183,7 @@ GET /api/companies/{companyId}/attention/summary
 GET /api/companies/{companyId}/attention/tasks
 ```
 
-Both need company access, board access, and a board user context. Without a user context they return `403` with `"Board user context required"`. They take no query parameters and always cover the whole queue as the feed's defaults would show it to you: items you've dismissed or snoozed and archived items are left out.
+Both need company access, board access, and a board user context. Without a user context they return `403` with `"User context required"`. They take no query parameters and always cover the whole queue as the feed's defaults would show it to you: items you've dismissed or snoozed and archived items are left out.
 
 `/attention/summary` returns an `AttentionSummary`: the same `companyId`, `generatedAt`, `totalCount`, `deskBadgeCount`, `viewCounts`, `countsBySourceKind`, and (when set) `waitingCount` and `nextSnoozeAt` you get at the top of the feed, with no `items` and no `nextCursor`.
 
@@ -203,7 +203,7 @@ curl -s \
 GET /api/companies/{companyId}/attention/run-history
 ```
 
-This lists recent failed runs, newest first, whether or not they ever got a card, so you can see what happened even after a card was grouped or cleared. It needs company access, board access, and a board user context (`403` with `"Board user context required"` without one). Each call returns up to 100 runs that failed, timed out, or were held for a provider usage limit, and only on tasks you can read.
+This lists recent failed runs, newest first, whether or not they ever got a card, so you can see what happened even after a card was grouped or cleared. It needs company access, board access, and a board user context (`403` with `"User context required"` without one). Each call returns up to 100 runs that failed, timed out, or were held for a provider usage limit, and only on tasks you can read.
 
 Each entry has `runId`, `agentId`, `agentName`, `taskId`, `taskTitle`, `identifier`, `recordedAt`, and two readable labels:
 
@@ -224,7 +224,7 @@ The feed above only shows what is still open. Once something has been answered, 
 GET /api/companies/{companyId}/attention/history
 ```
 
-The route needs company access, board access, and a board user context. Without a user context it returns `403` with `"Board user context required"`. It's read-only. Each entry points back at the record that holds the actual decision.
+The route needs company access, board access, and a board user context. Without a user context it returns `403` with `"User context required"`. It's read-only. Each entry points back at the record that holds the actual decision.
 
 The history merges three kinds of closed records: issue-thread interactions that are no longer `pending` (answered questions, accepted or rejected confirmations, item reviews, and so on), [decisions](./decisions.md) that are no longer `open`, and [approvals](./approvals.md) that are no longer `pending`. It only includes records you're allowed to read. A decision also needs every issue it targets to be readable by you.
 
@@ -288,7 +288,7 @@ Every card carries a resolver policy that names its audience — who is allowed 
 |---|---|
 | `anyone` | Anyone in the company can respond — the board or any agent, including the one that asked. |
 | `not_creator` | Anyone in the company except the agent that created the card, and its creating run. |
-| `human_only` | Only a person on the board can respond. Agents are turned away. |
+| `human_only` | Only users in the organization can respond. |
 
 Two older values, `board_or_agents` and `board_only`, are **deprecated compatibility aliases** kept writable for one migration window. On write they normalize to canonical values — `board_or_agents` → `anyone`, `board_only` → `human_only` — and every record you read back reports the canonical value. For back-compatibility each record also carries `legacyResolverPolicyAliases` with the alias form of the requested and effective policies (`anyone` and `human_only` map back to `board_or_agents` and `board_only`; `not_creator` has no alias and reports `null`).
 
@@ -353,7 +353,7 @@ Treat `withdrawn`, `issue_closed`, and `addressee_deleted` as administrative end
 
 ## Claim, close, or transfer a card
 
-These routes act on one card, named by its `sourceKind` and source ID (the `subject.id` of the item). All three need company access, board access, and a board user context (`403` with `"Board user context required"` otherwise). A `sourceKind` that isn't one of the [attention sources](#sources-and-severity) returns `400`, and so does a `sourceId` that isn't a UUID (`"sourceId must be a UUID"`).
+These routes act on one card, named by its `sourceKind` and source ID (the `subject.id` of the item). All three need company access, board access, and a board user context (`403` with `"User context required"` otherwise). A `sourceKind` that isn't one of the [attention sources](#sources-and-severity) returns `400`, and so does a `sourceId` that isn't a UUID (`"sourceId must be a UUID"`).
 
 ```
 POST /api/companies/{companyId}/attention/{sourceKind}/{sourceId}/claim
@@ -478,7 +478,7 @@ GET /api/workspace-preferences/me
 PUT /api/companies/{companyId}/workspace-preferences/me
 ```
 
-Both routes need board access with a user context. A non-board caller gets `403` with `"Board access required"`, and a board caller with no user context gets `403` with `"Board user access required"`. Responses are sent with `Cache-Control: private, no-store`.
+Both routes need board access with a user context. A non-board caller, or a board caller with no user context, gets `403` with `"User access required"`. Responses are sent with `Cache-Control: private, no-store`.
 
 `GET` returns your current preference. If you've never chosen Classic, you get Coordinator. That includes accounts that had the old Coordinator experiment off, because the old value no longer selects Classic:
 

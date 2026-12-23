@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Artifacts: Files Your Agents Produce
 seo_description: Documents, images, video, and exports from every task in one place. Filter by type, browse stacks by task, and read files in the in-app viewer.
 ---
@@ -54,15 +54,21 @@ A single task can produce several artifacts, and a big piece of work can fan out
 
 A task with several artifacts shows as a paper stack with its newest artifact on top. Under it you see the task's title, its identifier, how many artifacts it holds (for example "3 Artifacts"), and when it was last updated. Click the stack to see just that task's artifacts; an **All stacks** link takes you back to the overview. A task with just one artifact is a single tile that opens that artifact directly.
 
-![The Artifacts page on the Tasks view: document tiles for the Launch plan (LAR-36), Pricing memo (LAR-24) and Launch email draft (LAR-37), then a stack of ad creatives, an HTML file and a CSV file](../../user-guides/screenshots/light/artifacts/stacks.png)
+![The Artifacts page on the Tasks view: document tiles for the Launch email draft (LAR-37) and Launch plan (LAR-36), a stack of ad creatives (LAR-26, 6 Artifacts), then an HTML file, the Pricing memo and a CSV file](../../user-guides/screenshots/light/artifacts/stacks.png)
 
-Use the grouping control (the layered-squares button next to the search box) to choose how artifacts are bundled:
+Picking a type view always shows the flat list, and picking any view closes an open stack. Your search stays applied as you move in and out of a stack.
 
-- **Task** — group everything by the individual task that produced it. This is the default.
-- **Parent task** — roll sub-task artifacts up under their top-level parent, so all the outputs from one larger initiative land in a single stack.
-- **None** — turn grouping off and see a flat grid of every artifact.
+---
 
-Picking a type view always shows the flat list, and picking any view closes an open stack. Choosing **Task** or **Parent task** from the grouping control switches the page back to **Tasks**. Your search stays applied as you move in and out of a stack, and the grouping you choose is preserved in the URL so the view is shareable.
+## Choosing a layout
+
+Three buttons next to the search box decide how the shelf is laid out:
+
+- **Grid view** — large tiles. This is the default.
+- **Compact grid view** — smaller tiles, so more fit on the screen.
+- **List view** — one row per artifact, with its task identifier and how long ago it was updated. In **Tasks**, a task with several artifacts is a folder row that shows how many it holds; click it to expand its artifacts in place underneath.
+
+The layout you pick is remembered in this browser.
 
 ---
 
@@ -74,7 +80,9 @@ Tiles let you tell artifacts apart at a glance, without downloading anything:
 - **Images and videos** appear as bordered prints of the picture or clip, and videos carry a play button.
 - **Other files** appear as a sheet with the file type's icon and its type in capitals, such as PDF or CSV.
 
-Under each one you see its name, the task's identifier, and when it was last updated. Click a tile to jump to that artifact on its originating issue, where you have the full context: the conversation, the run that produced it, and any related work.
+Under each one you see its name, the task's identifier, and when it was last updated. Click the identifier to open the task.
+
+Click an image, a video, a document, or a text file attached to a task to preview it right on the page. Any other artifact takes you to its spot on the originating issue, where you have the full context: the conversation, the run that produced it, and any related work.
 
 ---
 

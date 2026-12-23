@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: CLI Agent Commands
 seo_description: Hire, inspect, configure, and steer the AI workers doing your company's work, including adapters, budgets, and lifecycle changes.
 ---
@@ -330,7 +330,7 @@ Profiles are saved as `profiles/<name>.json` in the CLI's local store. See [Loca
 
 This is the practical bridge for running Claude or Codex **locally** as a Paperclip agent. It accepts an agent ID or shortname/url-key, needs a company (`-C, --company-id <id>`, or the one from `PAPERCLIP_COMPANY_ID` or your context profile), and in one shot:
 
-1. Mints a long-lived agent API key (label it with `--key-name <name>`; defaults to a timestamped `local-cli` key).
+1. Mints a long-lived agent API key (label it with `--key-name <name>`; defaults to `local-cli`).
 2. Installs the bundled Paperclip skills into `~/.codex/skills`, `~/.claude/skills`, and `~/.kimi-code/skills` as symlinks (respecting `CODEX_HOME` / `CLAUDE_HOME` / `KIMI_CODE_HOME` if set).
 3. Prints the shell `export` lines for `PAPERCLIP_API_URL`, `PAPERCLIP_COMPANY_ID`, `PAPERCLIP_AGENT_ID`, and `PAPERCLIP_API_KEY`.
 

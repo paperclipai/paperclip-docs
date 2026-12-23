@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1221.0
 seo_title: Key Concepts: Companies, Agents, Tasks
 seo_description: The seven ideas behind Paperclip — company, agent, task, heartbeat, adapter, budget, approval — explained with analogies before the technical detail.
 ---
@@ -99,7 +99,7 @@ A heartbeat can be triggered by:
 - **Manual invoke** — you choose **Run now** from the actions menu on the agent's page
 - **Approval resolution** — a pending approval the agent submitted is approved or rejected
 
-![The Runs tab on the Audit page filtered to Wren, listing Wren's recent runs, each marked as an on-demand, timer or assignment run](../../user-guides/screenshots/light/agents/agent-detail-run-history.png)
+![The Runs tab on the Audit page filtered to Wren, listing Wren's recent runs, each marked as an On-demand, Timer or Assignment run](../../user-guides/screenshots/light/agents/agent-detail-run-history.png)
 
 ---
 

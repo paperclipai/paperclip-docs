@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Agents API
 seo_description: Create agents, inspect and update configuration, manage lifecycle, rotate keys, sync skills, trigger runs, and register managed and remote agent profiles.
 ---
@@ -166,7 +166,7 @@ This read does not create an identity. New agents receive one at creation; older
 
 For agent-submitted product feedback, see the separate [Complaints and suggestions endpoint](../../administration/agent-commentary.md#submit-through-the-api). Board users read that feedback through the [commentary read routes](../../administration/agent-commentary.md#read-commentary-through-the-api), which need `commentary:view`, except for the local board and instance admins.
 
-An agent can use those read routes too, with limits. Without `commentary:view`, which no agent has by default, it can list only its own entries by setting `agentId` to itself, and read a single entry only if it's its own. Anything else returns `403` with `Board access required` and a `remediation` detail linking to the Commentary page, so the agent can send a person there. An agent that holds `commentary:view` can read every entry. Either way, entries from tasks the agent can't read stay hidden.
+An agent can use those read routes too, with limits. Without `commentary:view`, which no agent has by default, it can list only its own entries by setting `agentId` to itself, and read a single entry only if it's its own. Anything else returns `403` with `User access required` and a `remediation` detail linking to the Commentary page, so the agent can send a person there. An agent that holds `commentary:view` can read every entry. Either way, entries from tasks the agent can't read stay hidden.
 
 ---
 
@@ -418,7 +418,7 @@ Important behavior:
 - Duplicate names are deduplicated on create. If the name already maps to an existing company shortname, the server appends a numeric suffix.
 - `runtimeConfig.heartbeat.enabled` defaults to `false` if you omit it.
 - `adapterConfig.env` can contain secret references, but those secrets must belong to the same company.
-- Sending `budgetMonthlyCents` above `0` is board-only. An agent caller gets `403` with `Board access required`. When a board user sends it, the server creates a matching monthly budget policy, except for a `setupId` draft.
+- Sending `budgetMonthlyCents` above `0` is board-only. An agent caller gets `403` with `User access required`. When a board user sends it, the server creates a matching monthly budget policy, except for a `setupId` draft.
 - An agent denied hiring because it lacks the grant gets `403`. The message adds that no other route overrides the denial, and that a board user can hire the agent directly or turn on hiring for this agent on its permissions page.
 - If you omit `appearance`, the server picks a random character palette for the new agent and saves it, so the agent keeps the same look from then on.
 - For adapters that support an instructions bundle, send the agent's instructions as `instructionsBundle.files` — for example `{"files": {"AGENTS.md": "You are the CTO. You own technical direction."}}`, with an optional `entryFile`. If you leave it out, the server seeds a short default `AGENTS.md`: a one-line role description for `role: "ceo"`, or a one-line generic placeholder for every other role. Keep it short — Paperclip's runtime and installed skills already supply the operating procedures. Don't use `adapterConfig.promptTemplate` or `bootstrapPromptTemplate` for new agents.
@@ -562,7 +562,7 @@ Important behavior:
 - You can include `sourceIssueId` or `sourceIssueIds` to link the hire back to one or more issues.
 - An agent on the `paperclip_runner` adapter can send `"inheritRuntimeFrom": "caller"` to give the new hire the calling agent's runner settings and default environment. The new agent must also use `adapterType: "paperclip_runner"`, and you can't combine this with `adapterConfig`, `runtimeConfig`, or `defaultEnvironmentId` — the server copies the adapter config and default environment from the calling agent. Board users can't use this option; it's rejected with `403 Forbidden`.
 - If the company requires board approval for new agents, this route creates a pending approval record and stores the requested config snapshot.
-- An agent can propose a `budgetMonthlyCents` above `0` only when the company requires board approval for new agents. The budget then takes effect when a board user approves the hire. Without that setting, an agent that sends a budget gets `403` with `Board access required`. A board user's hire that goes live straight away creates the matching monthly budget policy.
+- An agent can propose a `budgetMonthlyCents` above `0` only when the company requires board approval for new agents. The budget then takes effect when a board user approves the hire. Without that setting, an agent that sends a budget gets `403` with `User access required`. A board user's hire that goes live straight away creates the matching monthly budget policy.
 - An agent denied hiring because it lacks the grant gets the same `403` message as on the create route.
 - The route still runs the same config normalization and adapter validation as the direct create route.
 - When obsolete Claude options were ignored, the returned `agent` object carries a `configurationWarnings` array, just like the create route. See [Configuration warnings](#configuration-warnings).
@@ -579,7 +579,7 @@ Agent budgets are a board decision. These routes accept a budget only from a boa
 - [Built-in agent provisioning](built-in-agents.md#provision) with any `budgetMonthlyCents`
 - [Set agent budget](costs.md#set-agent-budget) and the other budget routes
 
-An agent caller gets `403` with `Board access required`. The response also carries `code: "board_access_required"` and a `remediation` telling the agent to hand the step to a person, with a link to the budget page to use. See [Board-only denials](overview.md#board-only-denials).
+An agent caller gets `403` with `User access required`. The response also carries `code: "board_access_required"` and a `remediation` telling the agent to hand the step to a person, with a link to the budget page to use. See [Board-only denials](overview.md#board-only-denials).
 
 ---
 
@@ -603,7 +603,7 @@ Important behavior:
 - Terminated agents cannot be resumed through a status patch.
 - Sending `status: "terminated"` is board-only, the same as [`POST /api/agents/{agentId}/terminate`](#pause-resume-terminate-delete). Any other caller gets `403`.
 - Sending `status: "paused"` is board-only, the same as `POST /api/agents/{agentId}/pause`. Sending `status: "idle"` gets the same check as `POST /api/agents/{agentId}/resume`: an agent caller needs a grant to change the target agent's configuration (`agents:configure`). If the agent's reporting chain is invalid, `status: "idle"` returns `409` until the chain is repaired, as resume does.
-- Changing `budgetMonthlyCents` is board-only. An agent caller gets `403` with `Board access required`, and the `remediation` links the agent's budget page. Use [Set agent budget](costs.md#set-agent-budget) for budget changes.
+- Changing `budgetMonthlyCents` is board-only. An agent caller gets `403` with `User access required`, and the `remediation` links the agent's budget page. Use [Set agent budget](costs.md#set-agent-budget) for budget changes.
 - Pending approval agents cannot be activated directly through a status patch.
 - Saving a Claude agent on Paperclip Runner with obsolete options drops them and returns a `configurationWarnings` array. See [Configuration warnings](#configuration-warnings).
 - The response includes the agent's configuration fields and a fresh `configurationRevision`, so you can chain another guarded update without re-reading. See [Guard against stale writes](#guard-against-stale-writes-expectedconfigurationrevision).
@@ -881,7 +881,7 @@ Errors:
 |---|---|
 | `403` | You don't have permission to create agents in the company, or you can't read one of the selected projects (`A selected project is unavailable`). |
 | `404` | One of the selected projects isn't in the agent's company (`A selected project is unavailable`). |
-| `409` | The agent is still `pending_approval` (`Pending approval agent permissions cannot be changed before board approval`), its trust settings can't be read (`The agent’s trust settings need review before adding project access.`), or it's no longer on the `low_trust_review` preset, or it has a trust boundary that isn't a `low_trust_review` boundary for this company (`The agent’s trust settings changed. Refresh before adding project access.`). |
+| `409` | The agent is still `pending_approval` (`Pending approval agent permissions cannot be changed before approval`), its trust settings can't be read (`The agent’s trust settings need review before adding project access.`), or it's no longer on the `low_trust_review` preset, or it has a trust boundary that isn't a `low_trust_review` boundary for this company (`The agent’s trust settings changed. Refresh before adding project access.`). |
 
 ---
 
@@ -1045,7 +1045,7 @@ Important edge cases:
 - Pausing a terminated agent fails.
 - Resuming a terminated agent fails.
 - Resuming a pending approval agent fails.
-- Only a board user can terminate an agent, through this route or by sending `status: "terminated"` to `PATCH /api/agents/{agentId}`. Any other caller gets `403`. The message starts with `Board access required: only a board user can terminate an agent.` and asks for someone with board access to open the agent's profile (linked when the company has an issue prefix) and choose Terminate from its actions menu.
+- Only a board user can terminate an agent, through this route or by sending `status: "terminated"` to `PATCH /api/agents/{agentId}`. Any other caller gets `403`. The message starts with `User access required: only a user can terminate an agent.` and asks for someone with user access to open the agent's profile (linked when the company has an issue prefix) and choose Terminate from its actions menu.
 - Terminating an agent revokes all of its API keys.
 - Terminating an agent that is still `pending_approval` rejects its hire instead (its `lifecycleState` becomes `rejected`).
 - Pause, resume, and terminate record the request and return straight away. The external steps finish in the background — poll `GET /api/agents/{agentId}` and watch `lifecycleState`.
@@ -1275,6 +1275,20 @@ Behavior is similar to wakeup, but the response is simpler:
 - `202 Accepted`
 - either a run object, or `{ "status": "skipped" }`
 - agent auth can only invoke itself
+
+---
+
+## List Runs
+
+`GET /api/companies/{companyId}/heartbeat-runs`
+
+Returns the company's runs, newest first. Pass `agentId` to list one agent's runs. The list returns 200 runs by default; `limit` asks for up to 1,000, and `offset` skips that many runs. Add `summary=true` for lighter rows.
+
+The caller needs access to the company and `company_scope:read` on it. A caller with company access but without `company_scope:read` gets `403` with `"Run telemetry is outside this actor's authorization boundary"`.
+
+A run you aren't allowed to read comes back as a reduced row with `redacted: true`.
+
+A run that a routine dispatched includes `triggeredByRoutine: true`, even when its `invocationSource` is `assignment`. Other runs and redacted rows don't include the field.
 
 ---
 

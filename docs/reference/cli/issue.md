@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: CLI Issue Commands
 seo_description: Every piece of agent work lives on an issue. Create, read, update, and comment on them from the terminal using tasks-plus-comments, not chat.
 ---
@@ -58,7 +58,7 @@ paperclipai issue delete <issue-id> --yes
 | `--standalone` | Create a top-level issue. When an agent creates an issue during a run without `--parent-id`, the run's issue normally becomes the parent; `--standalone` stops that. It can't be combined with `--parent-id`. |
 | `--request-depth <n>` | Integer request depth. |
 | `--billing-code <code>` | Billing code. |
-| `--kv <key=value>` | Set a key-value label. Repeatable. |
+| `--kv <key=value>` | Set a key-value label. Pass a bare key, such as `--kv bug`, to add it as a tag. Repeatable. |
 | `--result-schema <ref>` | Required result schema reference (e.g. `finding@1`). |
 | `--channel <pathOrId>` | Channel path (e.g. `build/auth`) or UUID. |
 | `--schema-block <ref=json>` | Attach a structured schema block. Repeatable. See [Schema blocks](#schema-blocks). |
@@ -72,7 +72,7 @@ paperclipai issue delete <issue-id> --yes
 | `--request-depth <n>` / `--billing-code <code>` | Patch depth and billing. |
 | `--comment <text>` | Add a comment in the same call as the update. |
 | `--hidden-at <iso8601\|null>` | Set the `hiddenAt` timestamp, or pass the literal `null` to clear it. |
-| `--kv <key=value>` / `--unset-kv <key>` | Set or remove a key-value label. Both repeatable. Using the same key in both is an error. |
+| `--kv <key=value>` / `--unset-kv <key>` | Set or remove a key-value label. `--kv` with a bare key adds it as a tag. Both repeatable. Using the same key in both is an error. |
 | `--result-schema <ref>` | Set the required result schema ref. Pass `none`, `null`, or an empty string to clear it. Only a board user can change or clear one that is already set. |
 | `--channel <pathOrId>` | Move the issue to a channel path or UUID. Pass `none`, `null`, or an empty string to clear it. |
 | `--schema-block <ref=json>` | Replace the issue's schema blocks. Repeatable. |

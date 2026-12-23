@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Issues: Creating and Tracking Work
 seo_description: Each issue is one unit of work tied to your company goal. Create them yourself or let the CEO do it, then track progress, comment, and close them.
 ---
@@ -253,7 +253,7 @@ The same rules decide your unread counts, the Inbox badge, and task notification
 
 Mine also shows failed agent runs — but only the ones you're responsible for, such as a run that started from your request. When an agent run fails for a teammate, it stays out of your Mine and out of the red failure count on the Inbox badge; you can still see it under **All** → **Failed runs** and in the run details. Only an agent's most recent run counts, so an old failure on a shared agent doesn't resurface once a newer run has gone through. On a local single-user board, older failed runs that aren't tied to anyone still show in Mine, since they can only be yours.
 
-A failed run that belongs to a task opens that task when you click it, and its row describes where the task stands now rather than the raw error: **Thinking** while a new attempt runs, *Trying again in …* while an automatic retry is lined up, or *Couldn’t finish this attempt. Your message is saved.* When the task is waiting on you, the row says what it needs instead, for example **Approval required**, **Respond to the pending question**, **Reconnect account**, **Assign an agent**, **Choose a supported model**, **Work is paused**, or **Budget limit reached**. While an agent's question is still waiting for your answer on a task that isn't done or cancelled, no run is queued or running, and the task isn't already waiting on you for something else, the task itself reads *Respond to the pending question to continue.*, and recovery waits for your reply instead of repeatedly trying to continue the task. The **Retry** button only appears when retrying can help, and the row drops out once the task has recovered. If **Streamlined UI** is turned off in Experimental settings and you're not in the Coordinator workspace, the row instead opens the run, shows the run's error, and always has **Retry**.
+A failed run that belongs to a task opens that task when you click it, and its row can describe where the task stands now instead of the raw error, for example **Thinking** while a new attempt runs, *Trying again in …* while an automatic retry is lined up, or *Couldn’t finish this attempt. Your message is saved.* When the task is waiting on you, the row says what it needs instead, for example **Approval required**, **Respond to the pending question**, **Sign in to AI account**, **Assign an agent**, **Choose a supported model**, **Work is paused**, or **Budget limit reached**. While an agent's question is still waiting for your answer on a task that isn't done or cancelled, no run is queued or running, and the task isn't already waiting on you for something else, recovery waits for your reply instead of repeatedly trying to continue the task. The **Retry** button only appears when retrying can help, and the row drops out once the task has recovered. If **Streamlined UI** is turned off in Experimental settings and you're not in the Coordinator workspace, the row instead opens the run, shows the run's error, and always has **Retry**.
 
 **Recent**
 Recently touched issues, including ones you're not directly assigned to but have participated in (commented on, been mentioned in, or previously owned). Useful for keeping an eye on work that is adjacent to yours.
@@ -339,9 +339,11 @@ The fields are grouped into sections, in this order. Some rows only appear when 
 - **Model** — appears when the assigned agent's adapter offers model options, so you can pick one for this task.
 - **Usage limit** — how much of the assigned agent's provider allowance is used, once a Codex or Claude agent on Paperclip Runner has reported it. The row shows the fullest current window, with a live countdown to its reset and the exact time in your own time zone, such as `5h 78% · resets in 44 minutes (Nov 18, 2026, 12:17 PM PST)`. It turns amber above 80% and red when a window is used up. **Limited · resets in …** means the provider is refusing work, and `using credits` means a used-up window has fallen back to account credits. Click the row for every window and a **View agent** link. You only see this row if you can manage agents. See [When a provider usage limit is reached](../org/agents.md#when-a-provider-usage-limit-is-reached) for what happens to the agent's work.
 - **Project** — the project this task belongs to. The arrow button deep-links to the project page.
-- **Labels** — free-form company-scoped labels with a colour. You can create a new label straight from the picker by typing a name and choosing a colour.
+- **Labels** — tags such as `urgent` and `key=value` labels such as `stage=verified`, together in one row.
+  - Click **Add** (or **None** when the task has no labels yet) to open the picker. Pick an existing label under **Tags** or **Structured key-values**, or type a tag name or `key=value` in the search box and press **Enter**. Paperclip turns what you type into a valid key, in lowercase, with spaces and other unsupported characters replaced by `-`. A key holds one value at a time, so setting a new value replaces the old one. Values can be up to 256 bytes with no control characters.
+  - Each tag, and each value of a key, can have its own colour from a fixed palette of 16 swatches, or **No color (neutral)**. For a new label, use the swatch button next to **Apply tag** or **Set** before you press **Enter**. To recolour a tag on the task, click its name. In the picker, click the square in front of a tag or the palette button next to a value. Colours are saved in the company's label list, so a label looks the same on every task.
+  - Click a `key=value` label's value to change it (**Enter** saves, **Escape** cancels), or click a label's **×** to remove it. Labels whose key starts with `paperclip.` show a lock and are read-only. If someone else changed the task's labels first, you'll see *"Labels changed concurrently. Refresh and retry."*
 - **Channel** — the channel the task belongs to, shown as `#` and the channel's path. It only appears when the task is in a channel you're allowed to see.
-- **Key-values** — `key=value` pairs on the task, shown once it has at least one. Click a pair to change its value (**Enter** saves, **Escape** cancels), or click its **×** to remove it. Click **Add** to add another pair, type a key and a value, then click **Save**. Keys are up to 64 lowercase letters, numbers, `.`, `_`, or `-`, starting with a letter or number, and values can't be empty, contain control characters, or be longer than 256 bytes. Keys starting with `paperclip.` are reserved, so you can't add them here and their pairs are read-only. If someone else changed the same pair first, you'll see *"Key-value changed concurrently. Refresh and retry."*
 
 **Relationships**
 
@@ -499,6 +501,8 @@ Paperclip looks for these links across the surfaces you already use:
 Each place a link appears is recorded as a source, so a pill knows it was mentioned in, say, the description and twice in comments. When the same object is referenced more than once, the pill shows a small `×N` count, and hovering it tells you where those mentions came from.
 
 A pull request link written into task Markdown gets a preview card as well. Hover it for a moment, or tab to it, and a small card shows the pull request's title, author, and status, including **Merge conflicts** when it can't merge cleanly. Paperclip looks it up when you hover or focus the link, and quietly in the background once the page has loaded, uses your own GitHub connection when you have one, and keeps the result for you. If GitHub can't be reached, the card keeps the last status Paperclip saved; with nothing saved, it shows only the `owner/repo#number` label and the pull request's address. See [Chat-Style Tasks](../../experimental/task-chat.md#bubbles) for the full card.
+
+An open pull request that isn't a draft and is waiting in GitHub's merge queue shows **Queued**, in amber. Paperclip checks the merge queue only when it reads GitHub with a token, such as your own GitHub connection or a company GitHub token. Without a token, or when the merge-queue check fails, the card shows the pull request's other status instead.
 
 ### What the pill tells you
 
@@ -807,7 +811,7 @@ Sometimes Paperclip can't verify where the saved files came from, for example wh
 
 Often you won't need to. When file recovery has run out of attempts because the files' source can never be verified or read, for example because the sandbox that held them no longer exists, the only way forward is a fresh workspace. If the run stopped for a reason on Paperclip's side, rather than something only you can sort out (such as a pause, a budget stop, or a missing credential), Paperclip doesn't wait for your **Retry**: it continues the task in a fresh workspace on its own. This covers runs that stopped in the last 24 hours.
 
-You need board access to this task to request recovery. Company members with the viewer role can't, and they see *A board member with task access can request file recovery.* You can do the same thing from the failed run's page: click **Inspect recovery** and the recovery controls appear with the run's recorded failure.
+You need board access to this task to request recovery. Company members with the viewer role can't, and they see *A user with task access can request file recovery.* You can do the same thing from the failed run's page: click **Inspect recovery** and the recovery controls appear with the run's recorded failure.
 
 ### When a subtask or blocker needs the board
 
@@ -815,7 +819,7 @@ A parent task normally hears about its subtasks only when they finish, and a dep
 
 Each waiting task that's assigned to an agent and is `todo`, `in_progress`, `in_review`, or `blocked` wakes its agent once for that stop. An agent that's paused or doesn't take on-demand wakes is tried again later. If the agent can't read the stopped task, it only learns that a task it can't read is stalled and that the board needs to act. A new stop later on, such as after another failed Retry, wakes it again.
 
-On the waiting task's page, a notice reads **A dependency needs the board** (or **2 dependencies need the board**, and so on). Each row says whether it's a **Child** or a **Blocker**, links to the task, and shows the next step recovery recorded. When that task can be retried, the row has its own **Retry**, so you can restart it without opening it. Tasks you can't read aren't listed, and a row disappears once the stopped task moves on.
+On the waiting task's page, a notice reads **A dependency needs user input** (or **2 dependencies need user input**, and so on). Each row says whether it's a **Child** or a **Blocker**, links to the task, and shows the next step recovery recorded. When that task can be retried, the row has its own **Retry**, so you can restart it without opening it. A row disappears once the stopped task moves on.
 
 ### Resolution outcomes
 

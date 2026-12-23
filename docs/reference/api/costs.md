@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Costs API
 seo_description: Company-scoped endpoints for the four spend questions: what was spent, by whom, against which budget, and how close the company is to its cap.
 ---
@@ -444,6 +444,8 @@ Use this when you want the board-level view of budget health. It returns:
 
 Each policy summary also reports `unpricedEventCount` and `pendingRunCount` for its window, its `reservationCents`, and its `unpricedUsagePolicy`, so you can see why a scope is blocked even when spend is under the cap.
 
+An `attempted_runs` policy summary also carries `attemptBreakdown` (counts for `manual`, `scheduled`, `delegated`, `webhook`, `retried`, and `preLeaseFailed`) and `oldestAttemptExpiresAt`: when the oldest counted attempt leaves a rolling window, or `null`.
+
 ### Policy upsert
 
 `POST /api/companies/{companyId}/budgets/policies`
@@ -453,7 +455,7 @@ This is the general budget policy API. Use it when you need a policy for a compa
 Request fields:
 
 - `scopeType` and `scopeId` — required; which company, agent, or project the policy covers
-- `amount` — the cap in whole cents. Required when you create a policy; optional when you update one. `0` turns enforcement off.
+- `amount` — the cap: whole cents for a `billed_cents` policy, or a number of runs for an `attempted_runs` policy. Required when you create a policy; optional when you update one. `0` turns enforcement off.
 - `reservationCents` — optional per-run hold (see [Budget reservations](#budget-reservations)); a number or decimal string, zero or more
 - `unpricedUsagePolicy` — optional; `block` or `allow` (see below)
 - `metric`, `windowKind`, `warnPercent` (1–99), `hardStopEnabled`, `notifyEnabled`, `isActive` — optional
@@ -471,6 +473,28 @@ Important defaults from the implementation:
 - `isActive` defaults to `true`
 
 These defaults apply when a policy is first created. When you update an existing policy, any field you leave out keeps its current value — so you can change just `unpricedUsagePolicy` or `reservationCents` without resending the rest.
+
+### Attempted-run caps
+
+Set `metric` to `attempted_runs` to cap how many runs may start, instead of how much they cost:
+
+```json
+{
+  "scopeType": "company",
+  "scopeId": "<company-id>",
+  "metric": "attempted_runs",
+  "windowKind": "rolling_24h",
+  "amount": 50
+}
+```
+
+- `amount` is the number of runs allowed in the window.
+- `windowKind` can be `rolling_24h`, `rolling_72h`, `rolling_7d`, `calendar_month_utc`, or `lifetime`. The rolling windows work only with `attempted_runs`; sending one with `billed_cents` returns `422` with `Rolling time windows are only supported for attempted_runs policies`.
+- A scope has one attempted-run cap. Sending a different `windowKind` for the same scope updates that cap rather than adding a second one.
+- Paperclip counts a run just before it starts. Runs the cap refused aren't counted.
+- When the count has reached the cap and `hardStopEnabled` is on, the next run is cancelled before it starts. Running work isn't sent a stop.
+- To lift it, resolve the incident with `raise_budget_and_resume` and an `amount` above the current count, or the request fails with `422` and `New budget must exceed current observed spend`.
+- An attempted-run cap doesn't change `budgetMonthlyCents` on the company or agent, and `reservationCents` doesn't apply to it.
 
 ### Budget reservations
 

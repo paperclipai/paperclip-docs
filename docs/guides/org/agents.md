@@ -124,7 +124,7 @@ After the dialog, you land on a setup page with your agent's character and name 
 2. **Configure** — choose the **Runtime** options (the model, plus any adapter-specific fields like an API key) and the **Environment** the agent runs in. The **Test your agent** card at the bottom runs a quick check that your runtime and model can respond; click **Run test** before you finish.
 3. **Confirmation** — click **Finish setup**. Paperclip completes the agent you started and shows **Your agent is ready**, with buttons to **Edit configuration** or assign the new agent its first task. If your company requires board approval for new agents, the approval is requested at this point.
 
-**Environments that give each agent its own computer.** Some environments come from a [plugin](../../administration/plugins.md) that creates a separate computer for every agent. When you pick one, Paperclip saves your choice straight away and starts preparing that agent's computer in the background. You'll see **Preparing your agent computer…** while it works, and the test waits until it's done, because it runs on that computer. If preparation fails, the error appears with a **Retry preparation** button. Switching to a different environment keeps the account you already connected but clears the previous test result, so run the test again. If the switch can't be saved, click **Retry saving environment**. The agent still won't take ordinary work until you finish setup.
+**Environments that give each agent its own computer.** Some environments come from a [plugin](../../administration/plugins.md) that creates a separate computer for every agent. When you pick one, and your company doesn't require approval for new agents, Paperclip saves your choice straight away and starts preparing that agent's computer in the background. You'll see **Preparing your agent's computer…** while it works, and the test waits until it's done, because it runs on that computer. If preparation fails, the error appears with a **Retry preparation** button. Switching to a different environment keeps the account you already connected but clears the previous test result, so run the test again. If the switch can't be saved, click **Retry saving environment**. The agent still won't take ordinary work until you finish setup.
 
 If your company requires approval for new agents, the computer isn't created until the hire is approved. The test tells you *"The selected account will be verified on the agent computer after hire approval."* and you can finish setup without it.
 
@@ -159,7 +159,7 @@ If a step fails, the badge turns red (for example **Agent verification failed**)
 
 ### Approvals when agents hire agents
 
-When *you* create an agent through **New Agent**, it's usually ready straight away. (If your organization requires approval for new agents, the confirmation step says **Agent submitted for approval** instead.) When an *agent* creates one — by calling Paperclip's hire API — the request goes into the approval queue instead, and the new agent sits in `pending_approval` status until you decide. The proposal summary shows the proposed agent's **Name**, **Role**, **Title**, **Icon**, **Capabilities**, **Adapter**, and any requested **Skills**. The monthly budget it's asking for and who it would report to aren't in the summary — open **See full request** to check them in the raw payload. Review it like any other approval: **Approve**, **Reject**, or **Request revision**. See [Approvals — Reviewing a Hire Request](../day-to-day/approvals.md#reviewing-a-hire-request) for details.
+When *you* create an agent through **New Agent**, it's usually ready straight away. (If your organization requires approval for new agents, the confirmation step says **Agent submitted for approval** instead.) When an *agent* creates one — by calling Paperclip's hire API — and your company requires approval for new agents, the request goes into the approval queue instead, and the new agent sits in `pending_approval` status until you decide. The proposal summary shows the proposed agent's **Name**, **Role**, **Title**, **Icon**, **Capabilities**, **Adapter**, and any requested **Skills**. The monthly budget it's asking for and who it would report to aren't in the summary — open **See full request** to check them in the raw payload. Review it like any other approval: **Approve**, **Reject**, or **Request revision**. See [Approvals — Reviewing a Hire Request](../day-to-day/approvals.md#reviewing-a-hire-request) for details.
 
 Agents that draft hires with the bundled `paperclip-create-agent` skill now write a short role description for the new agent — who it is and what it owns — instead of a long operating manual. Reporting line, capabilities, and skills go in their own fields of the request. Any company-specific instructions you asked for are kept. If you want more in the new agent's `AGENTS.md`, ask for it, or add it on the agent's [Identity](#identity) page after the hire.
 
@@ -290,7 +290,7 @@ Choosing a primary also makes sure you're a member of that agent, the same as jo
 
 ### Banners at the top of the page
 
-When the agent is in `pending_approval` status, a banner at the top of the page says **This agent is pending board approval and cannot be invoked yet.**, with an **Approve agent** button beside it.
+When the agent is in `pending_approval` status, a banner at the top of the page says **This agent is awaiting approval. It can run once approved.**, with an **Approve agent** button beside it.
 
 Two amber banners can also appear near the top of the page, and they mean different things:
 
@@ -557,6 +557,8 @@ Under the heading, a one-line summary reminds you what the page covers: how the 
 
 Adapter-specific fields only affect this agent — changing them has no effect on any other agent.
 
+If a model you want isn't in the **Model** list yet, open the list and click **Refresh models** near the top (it's there while the search box is empty). It reads **Refreshing...** while Paperclip fetches the list again, and if the refresh fails, the error appears under the field. Agents on the `claude_local`, `codex_local`, `opencode_local`, or `paperclip_runner` adapter have the entry, unless the agent's AI connection defines its own model routing. An OpenRouter connection with no model list of its own shows it too. On a cloud instance, a Claude model list that doesn't come from a connection shows it only when the server can refresh Claude's catalog.
+
 ### Name, title, reporting line, and heartbeat
 
 These aren't on the Harness / Runtime page:
@@ -641,7 +643,7 @@ Every time someone saves a change to this agent's configuration — a rename, a 
 Open the actions menu (`⋯`) in the header and choose **Agent history**. A dialog lists every saved change, newest first, in four columns:
 
 - **Configuration** — a plain-language summary of what changed, such as *Changed name and title* or *Restored an earlier version*, with the exact setting names underneath.
-- **Team member** — who made the change: a person, an agent, or **Board**.
+- **Team member** — who made the change: a person, an agent, or **Local user**.
 - **Date configured** — when the change was saved.
 - **Restore** — puts the agent back to that version.
 
@@ -669,15 +671,17 @@ See [Edit an agent as YAML](agent-configuration-yaml.md) for the document format
 
 When you want to see what the agent actually did — and whether it worked — open its runs. Click **Runs** under **Audit** in the agent's side menu, or click the **Runs** tile on [Overview](#overview). The list opens right inside the agent's page and only ever shows this agent's runs: every execution, newest first.
 
-![Ada's Runs page inside her agent page, listing every run newest first, with her running assignment run at the top and each run's status, trigger, and timing](../../user-guides/screenshots/light/agents/runs.png)
+![Ada's Runs page inside her agent page, listing every run newest first, with her running Assignment run at the top and each run's status, Runtime, When, and Source](../../user-guides/screenshots/light/agents/runs.png)
 
 ### The run list
 
 A **Status** filter sits above the list — pick a run status, or **All statuses**. **Clear filters** appears once you've picked one and puts it back. Each entry shows:
 
-- The agent's name, a short run ID, and a status badge
-- A one-line summary of the run
-- Why it ran (Timer, Assignment, On-demand, Automation), how long it took, and how long ago it started
+- The title of the task the run worked on. A run without a task reads **Agent run**, and one whose task you can't open reads **Task unavailable**.
+- The task's ID, when you can open the task, and **Run** with a short run ID, plus a status badge
+- **Runtime** (how long the run took), **When** (how long ago it started, or was created if it hasn't started), and **Source** (Timer, Assignment, On-demand, or Automation)
+
+A run a routine dispatched shows **Automation** as its source, and when its task came from a routine, that label opens the routine. An **Assignment** source opens the task when you can open it. In a narrow window each value carries its label; in a wide one the labels sit in a header row above the list.
 
 The list shows the most recent runs, newest first.
 
@@ -859,7 +863,7 @@ While an agent is going through setup, or is mid-pause or mid-resume, its status
 
 The status badge on every row and on the agent header reflects one of these values directly. `active`, `running`, and `idle` all mean "this agent is healthy and doing (or ready to do) work"; `paused` and `error` are the ones to watch for when you triage.
 
-**One thing to know about `paused`:** you can still assign work to a paused agent — staging a task for an agent you plan to resume later is a legitimate workflow, and the pause state is right there on screen so you know what you're doing. Other **agents** can't. When an agent tries to assign a task to a paused agent, Paperclip refuses it with `Cannot assign work to a paused agent. Assign an invokable agent, leave the issue unassigned, or escalate to a board operator instead.` Without that refusal, agent escalations to a paused manager would be accepted and then never run. See [Delegation → Guardrails on agent-to-agent delegation](./delegation.md#guardrails-on-agent-to-agent-delegation).
+**One thing to know about `paused`:** you can still assign work to a paused agent yourself, for example to stage a task for an agent you plan to resume later. Other **agents** can't. When an agent tries to assign a task to a paused agent, Paperclip refuses it with `Cannot assign work to a paused agent. Assign an invokable agent, leave the issue unassigned, or escalate to a user instead.` See [Delegation → Guardrails on agent-to-agent delegation](./delegation.md#guardrails-on-agent-to-agent-delegation).
 
 ### When a provider usage limit is reached
 
@@ -871,7 +875,7 @@ Claude and Codex accounts come with usage allowances. When an agent's provider s
 - **A used-up allowance with no reset isn't held.** When the provider says the usage allowance is exhausted and doesn't report when it resets, waiting won't help, so Paperclip doesn't hold the agent's work for it. Add credit or raise the allowance with the provider, or change the agent's AI connection. See [Run fails with a red provider notice](../../how-to/debug-stuck-heartbeat.md#8-run-fails-with-a-red-provider-notice).
 - **Some runs still start.** Manual runs, runs that are recovering, chat turns, and agents on a connection pool aren't held, so you can test a fix straight away.
 
-While work waits, the task shows a **Pool exhausted** banner with the time of the next usage recheck and *Tasks with a selected account keep it while waiting. Work resumes when usage permits or the agent uses a different account.*
+While work waits, the task shows a **Provider usage limit** banner with the time of the next usage recheck and *Work resumes when provider usage resets or the agent uses a different account.* In the task's run list, the waiting run carries a **Provider usage limit** badge. The **Pool exhausted** banner and badge are for work that's waiting on an AI connection pool instead.
 
 To continue sooner, you don't have to wait for the scheduled recheck. Each of these rechecks the waiting work right away:
 

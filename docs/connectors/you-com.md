@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: You.com Connector
 seo_description: Give agents web search through You.com. Choose browser sign-in, an API key, or the keyless free profile, then run a quick search test and troubleshoot.
 ---
@@ -22,7 +22,7 @@ You have three options, and one of them needs nothing at all:
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
 3. Pick how to connect:
    - **Sign in with You.com** — complete browser sign-in. Paperclip registers its client automatically.
-   - **Use an API key** — paste your key into the **You.com API key** field. Use this when browser sign-in is not suitable.
+   - **Use an API key** — paste your key into the **Your You.com key** field. Use this when browser sign-in is not suitable.
    - **Use the free profile** — connect without an account. You.com limits this to a reduced, read-only tool set with its own rate limits.
 
 All three connect to the MCP server You.com hosts, so the search actions your agents see come from that server. The free profile is a good way to try the connector before deciding whether you need a key.

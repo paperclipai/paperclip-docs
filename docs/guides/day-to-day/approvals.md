@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1012.0
+paperclip_version: v2026.1221.0
 seo_title: Approvals: Staying in Control
 seo_description: Agents pause for your sign-off before consequential actions. Review hires and strategies, then approve, reject, or send them back for revision.
 ---
@@ -69,7 +69,7 @@ The Approvals page is organised as a tab bar across the top:
 
 Within each tab, approvals are sorted newest first. Each approval is a card showing:
 
-- A type badge (**Hire Agent**, **CEO Strategy**, **Budget Override**, or **Board Approval**) and, when an agent filed the request, a **Requested by** line with that agent's name.
+- A type badge (**Hire Agent**, **CEO Strategy**, **Budget Override**, or **Approval**) and, when an agent filed the request, a **Requested by** line with that agent's name.
 - The request's subject and when it was created ("Approval request created 16m ago").
 - A status badge, such as **Pending** or **Approved**.
 - A summary of the request — for example the proposed hire's name, role, and adapter, or a board approval's summary and recommended action.

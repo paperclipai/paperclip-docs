@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Tailscale Connector for SSH Environments
 seo_description: Connect your tailnet to Paperclip with device sign-in, then pick its machines when you create SSH environments so agents can run tasks on them.
 ---
@@ -67,6 +67,8 @@ If the machine can't be reached, the task stops with a clear message instead of 
 | *Your machine is offline. Wake it and retry the task.* | Wake the computer or reconnect it to Tailscale, then retry. |
 | *This machine is no longer available on the connected tailnet.* | The machine left the tailnet. Pick another machine in the environment. |
 | *Reconnect Tailscale and save this environment again.* | The tailnet was disconnected, or it was reconnected after you saved the environment. Reconnect it on the connector page if needed, then open the environment and save it again while the machine is online. |
+
+When a machine has both an IPv4 and an IPv6 Tailscale address, Paperclip uses the IPv4 one, both for **Host** in the form and when it connects. To change the MTU of Paperclip's Tailscale devices, set `PAPERCLIP_TAILSCALE_MTU` on the server; see [Environment variables](../reference/deploy/environment-variables.md#tailscale-connector).
 
 The tailnet stays connected across server restarts. Its device state is saved in the company vault and reused, so you approve the device once, not per task. These secrets are reserved for the connector: they don't appear in the company's secret list and can't be bound to agents or environments.
 

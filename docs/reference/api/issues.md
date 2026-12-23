@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Issues API
 seo_description: The core work objects: hierarchy, blockers, approvals, agent checkout, comments, and keyed extensions. Endpoints for creating, reading, and moving issues.
 ---
@@ -51,12 +51,12 @@ When a write is refused, the server returns a single, structured denial payload 
 
 ```json
 {
-  "error": "Task is outside this actor's visibility (Issue visibility). Issue writes are open by default, but only for tasks the actor can already read. TASK-482 is not visible to Scout, so its comment, update, child, and assignment channels are all closed — the wall is visibility, not the write itself. Who can act: the current assignee, and any agent or board member the task is visible to. Try this: Ask the board to widen visibility for Scout.",
+  "error": "Task is outside this actor's visibility (Issue visibility). Issue writes are open by default, but only for tasks the actor can already read. TASK-482 is not visible to Scout, so its comment, update, child, and assignment channels are all closed — the wall is visibility, not the write itself. Who can act: the current assignee, and any agent or user the task is visible to. Try this: Ask a user to widen visibility for Scout.",
   "details": {
     "code": "issue_write_not_visible",
     "boundary": "Issue visibility",
-    "whoCanAct": "the current assignee, and any agent or board member the task is visible to.",
-    "sanctionedPath": "Ask the board to widen visibility for Scout."
+    "whoCanAct": "the current assignee, and any agent or user the task is visible to.",
+    "sanctionedPath": "Ask a user to widen visibility for Scout."
   }
 }
 ```
@@ -125,7 +125,7 @@ Return all issues visible to a company, ordered by priority unless a search quer
 | `projectId` | Filter by project |
 | `executionWorkspaceId` | Filter by execution workspace |
 | `parentId` | Filter by parent issue. Also accepts the alias `parentIssueId` |
-| `labelId` | Filter by label |
+| `labelId` | Filter by a label from the company's [label list](#labels). A tag matches tasks that have its key; a `key=value` label matches tasks whose key has that value |
 | `scope` | Filter by [scope](#structured-fields): one value or a comma-separated list of `board`, `channel`, `agent`, and `chat` |
 | `channel` | Filter by channel, as a channel ID or a path such as `build/auth`. End the path with `/` or `/*` to include the channels under it |
 | `kvLabel` | Filter by [key-value label](#structured-fields): `key`, `key=value`, or `key=a\|b`. Repeat it for up to 16 filters |
@@ -230,7 +230,7 @@ POST   /api/companies/{companyId}/recent-tasks/me/import
 DELETE /api/companies/{companyId}/recent-tasks/me/{issueId}
 ```
 
-These routes read and change your own list of recent tasks in a company, the list behind **Recents** in the [Coordinator workspace](../../experimental/coordinator-workspace.md) sidebar. The list belongs to the board user making the call. An agent gets `403` with `Board access required`, and a board caller that isn't tied to a user gets `403` with `Board user context required`.
+These routes read and change your own list of recent tasks in a company, the list behind **Recents** in the [Coordinator workspace](../../experimental/coordinator-workspace.md) sidebar. The list belongs to the board user making the call. An agent gets `403` with `User access required`, and a board caller that isn't tied to a user gets `403` with `User context required`.
 
 - **GET** returns `{ "entries": [{ "issueId", "recordedAt" }] }`, newest first, at most 200 entries. Tasks you can't read are left out. Responses are sent with `Cache-Control: private, no-store`.
 - **POST** records one task. The body is `{ "issueId": "<uuid>", "touch": true }`. `touch` is optional and defaults to `true`, which moves the task to the top. With `"touch": false` the task is added only if it isn't listed yet, and a task that's already listed keeps its place. The response is `{ "entry" }`, where `entry` is `null` when nothing changed. A task that doesn't exist, belongs to another company, or that you can't read returns `404` with `Issue not found`.
@@ -419,7 +419,7 @@ Tasks carry a few fields that scripts and the [headless board](./headless-board.
 |---|---|
 | `scope` | Where the task belongs: `board`, `channel`, `agent`, or `chat`. |
 | `channel` | The channel to file the task in: a channel ID, or a path such as `build/auth` or `#build/auth`. A path that doesn't exist yet creates the channel. An ID must name a channel in the company that isn't archived, or you get `404`. Responses carry `channelId`, and `channelPath` when you can see the channel (otherwise `null`). |
-| `kvLabels` | Up to 64 key-value labels. A key matches `^[a-z0-9][a-z0-9_.-]{0,63}$` and can't start with `paperclip.`. A value is 1 to 256 UTF-8 bytes with no control characters. To change labels with a compare-and-swap check, use [`PATCH /api/issues/{issueId}/kv-labels`](./headless-board.md#key-value-labels). |
+| `kvLabels` | Up to 64 key-value labels. A key matches `^[a-z0-9][a-z0-9_.-]{0,63}$` and can't start with `paperclip.`. A value is up to 256 UTF-8 bytes with no control characters, and an empty value (`""`) makes the label a tag. To change labels with a compare-and-swap check, use [`PATCH /api/issues/{issueId}/kv-labels`](./headless-board.md#key-value-labels). |
 | `schemaBlocks` | Up to 32 structured blocks, each `{ schema, version, data }`, checked against its registered [schema](./headless-board.md#schemas). Fenced ```` ```json schema=<name>@<version> ```` blocks in the description are checked and stored too. |
 | `resultSchemaRef` | The schema the finished work has to report, as `<name>@<version>`, such as `test-report@1`. It must name a registered schema. |
 
@@ -430,6 +430,51 @@ Rules for agents:
 - When an agent marks a task with a `resultSchemaRef` as `done`, a block for that schema whose data passes it must be in the update, the task's own blocks or description, or one of its comments. Otherwise the update fails with `422` and code `result_schema_validation_failed`, and the details carry `requiredResultSchema`, `jsonSchema`, and `errors`.
 
 When you set a channel on an existing task, its scope becomes `channel` unless you send `scope` or it's a `chat` task. A conversation task can't be filed in a channel (`422`, `Conversation issues cannot belong to a channel`). Removing the channel from a `channel`-scope task moves it to `agent` scope when an agent does it and to `board` scope otherwise, unless you send `scope`.
+
+---
+
+## Labels
+
+Labels live in a company-wide list. Each entry is a tag (a key with no value) or one value of a key, such as `stage=verified`, and carries the colour the task page shows for it. Any caller with access to the company can list labels. When a viewer tries to create, change or delete one, the route returns `403` with `Viewer access is read-only`. A label in another company, or one that doesn't exist, returns `404` with `Label not found`.
+
+### List Labels
+
+```
+GET /api/companies/{companyId}/labels
+```
+
+Returns the company's labels, sorted by name.
+
+### Create Label
+
+```
+POST /api/companies/{companyId}/labels
+```
+
+Request body:
+
+- `color` — required. A 6-digit hex colour such as `#4f46e5`, a swatch ID (`coral`, `orange`, `amber`, `yellow`, `lime`, `emerald`, `teal`, `cyan`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `brown`, or `slate`), or `none` for no colour. A swatch ID is saved as its hex value. Anything else fails validation (`400`) with `Color must be a 6-digit hex value or valid swatch id`.
+- `name` — optional, 1 to 128 characters.
+- `labelKey` — optional. Follows the same rules as a [`kvLabels`](#structured-fields) key.
+- `labelValue` — optional, or `null`. Leave it out for a tag.
+
+Send `name` or `labelKey`, or the request fails validation. Without a `labelKey`, the key is made from the name. Without a `name`, the name is the key, or `key=value`. If the company already has a label with the same key and value, that label's name and colour are updated instead of adding a second one. Either way you get `201` with the label. If a different label already has the name, you get `409` with `A label named "<name>" already exists for a different key or value`.
+
+### Update Label
+
+```
+PATCH /api/labels/{labelId}
+```
+
+Request body: `name` (1 to 128 characters), `color` (same values as on create), or both. Send at least one, or the request fails validation. Returns the updated label.
+
+### Delete Label
+
+```
+DELETE /api/labels/{labelId}
+```
+
+Removes the label from the company's list and returns it. Deleting a tag also removes that tag from the company's tasks.
 
 ---
 
@@ -504,8 +549,33 @@ Behavior to know:
 - `visibility` switches the issue between `open` and `private`. An agent that can update the task may make it `private`; any other change needs someone who can manage the task's privacy (see [Privacy and access grants](#privacy-and-access-grants)). Making a task public fails with `422` while it inherits privacy from a parent or a shared private project (`A task cannot be made public while it inherits private access`, `Move this task out of its private project before making it public`). In a personal private project, making the task public moves it out of that project instead. Existing private children stay private.
 - `expectedExecutionPolicy` is an optional snapshot of the `executionPolicy` you last read. When you send it, the update must change only `executionPolicy` (otherwise `422`, `expectedExecutionPolicy requires a policy-only update`), and the server rejects it with `409` and code `execution_policy_changed` if the stored policy changed since. The board uses this when you cancel a monitor from its card.
 - `expectedStatusVersion` guards promoting a prepared task from `backlog` to `todo`. Send only `status: "todo"` and the `statusVersion` you last read; anything else returns `422` (`expectedStatusVersion requires a status-only backlog-to-todo promotion`). If the task's status or assignment changed, or it's no longer in `backlog`, the server returns `409` with code `issue_status_version_changed`.
+- `expectedExecutionStageId` guards a review or approval decision. Send the `executionState.currentStageId` you last read, alongside the `status` and `comment` of your decision. If the task has no pending stage, or its pending stage isn't that one, the server returns `409` with code `execution_stage_changed` and *"This review or approval stage has changed. Refresh the task to see its current state."* `details` carries `currentStageId`, `currentStageAttemptId`, and `currentStageStatus`. If the stage still matches but you aren't its `currentParticipant`, it returns `409` with code `execution_stage_participant_mismatch` and *"You are no longer the active reviewer or approver for this stage."*
+- `expectedExecutionStageAttemptId` narrows that guard to one attempt at the stage: send the `executionState.currentStageAttemptId` you last read (it may be `null`). If it doesn't match, you get the same `409` `execution_stage_changed`. Sending it without `expectedExecutionStageId` returns `422` with `expectedExecutionStageAttemptId requires expectedExecutionStageId`.
 - Only board users can remove execution policy stages. A `PATCH` from anyone else that sends `executionPolicy` must keep every current stage, matched by its `id`; otherwise it returns `403` with code `execution_stage_removal_locked` and *"Only the board can remove execution policy stages. To change the monitor, send every current stage with its id."*
 - A `PATCH` that replaces `executionPolicy` and sets `status: "done"` during a live review cycle (pending, or changes requested) returns `422` with code `unexecuted_review_stage`. Resolve the review first. Any other status keeps the normal behavior of clearing the cycle.
+
+### Headless update fields
+
+Scripts and CLIs that drive the [headless board](./headless-board.md) can update a task through this same route. Paperclip handles the update in headless form when the body has `labels`, `for`, or `resultSchema`, or when you send the `X-Paperclip-Actor-Profile` header (see [Acting under a profile](./headless-board.md#acting-under-a-profile)). Requests authenticated through MCP OAuth take the normal path.
+
+In headless form, the update applies these fields:
+
+| Field | Meaning |
+|---|---|
+| `labels`, `kvLabels` | Key-value labels to add or overwrite. Labels you don't name stay as they are. To remove a label, use [`PATCH /api/issues/{issueId}/kv-labels`](./headless-board.md#key-value-labels). |
+| `for`, `assigneeAgentId` | Assign the task to an agent. `for` takes the agent's name, URL key, or ID, with or without a leading `@`. `"assigneeAgentId": null` unassigns it. An agent that isn't found returns `404` with code `agent_not_found`. |
+| `resultSchema` | The schema the work must report, as `<name>@<version>`, or `null` to clear it. An unknown schema returns `422` with code `schema_not_found`, and a malformed ref returns `422` with code `invalid_schema_ref`. |
+| `status`, `priority`, `scope` | An unknown value returns `400` with code `validation_error`. |
+| `title`, `description`, `projectId` | The usual issue fields. |
+| `claimToken` | The claim token, when the task is claimed. You can send it in the `X-Paperclip-Claim-Token` header instead. |
+
+Other fields in the body, including `comment`, are not applied.
+
+- You need the `tasks.create` action (see [Who can call these routes](./headless-board.md#who-can-call-these-routes)) and permission to update the task. A task in your company that you can't read returns `404`.
+- On a claimed task, an agent that changes the status or the assignee must send the task's claim token, or it gets `409` with code `claim_lost`. A change to any status other than `in_progress`, or to another assignee than the claim holder, ends the claim.
+- Moving the task to `in_progress` or `done` while its task tree is paused returns `409` with code `issue_paused`.
+- An agent can't change `scope` (`403`, `Agents cannot change issue scope`). A conversation must keep `chat`, and any other task can't take it; both return `422`.
+- The response is `200` with the task in the same form a [channel post](./headless-board.md#channels) returns.
 
 ### Blocking Links
 
@@ -799,7 +869,7 @@ New chat conversations don't get a task number: their `identifier` is `null`, an
 
 `{agentRef}` accepts an agent ID or the agent's URL reference. Notes:
 
-- Only signed-in board users can call these routes; anything else gets `403` with `Board user access required`.
+- Only signed-in board users can call these routes; an agent in the company gets `403` with `User access required`.
 - An unknown agent returns `404` (`Agent not found`); a reference that matches more than one agent returns `409` (`Agent reference is ambiguous`).
 - Conversations returned by these routes include `isUnreadForMe` (whether the conversation has an agent message newer than your last read) and `lastExternalCommentAt` (when the latest agent message arrived).
 - Conversations follow ordinary company task visibility — teammates can read yours — but only the person who owns a conversation can post messages in it. Anyone else gets `403` with `Only the conversation owner can send messages or start a new session`.
@@ -826,7 +896,7 @@ POST /api/companies/{companyId}/chats/{agentRef}/onboarding/greeting
 | `POST .../onboarding` | Returns your existing conversation with the agent, or creates it with the company's name, goals, and the idea you entered during setup as context. Opening it never starts work. Creation is logged as `issue.conversation_opened`. |
 | `POST .../onboarding/greeting` | Asks the agent for its welcome message (the app calls it once the chat is on screen) and returns `{ "started": true }` when it starts a welcome or one is already under way. It returns `{ "started": false }` once the chat has any comment (your reply, or the welcome itself), after you've sent `/new`, or when the chat isn't an onboarding chat. With no conversation yet, it returns `404` (`Conversation not found`). |
 
-Both are for signed-in board users only (`403` with `Board user access required` otherwise). An unknown agent, or a reference that matches more than one agent, returns `404` (`Agent not found`).
+Both are for signed-in board users only (an agent in the company gets `403` with `User access required`). An unknown agent, or a reference that matches more than one agent, returns `404` (`Agent not found`).
 
 ---
 
@@ -877,6 +947,25 @@ Behavior to know:
 - On a `blocked` task held by a recovery hold, an agent comment that would move the task to `todo`, for example with `reopen` or `resume`, returns `409` with the same refusal as [Update Issue](#update-issue), and the comment isn't saved. Post the comment without `reopen` or `resume` instead.
 - `@mentions` in the comment body are context only. They don't wake the mentioned agent.
 - Comments are accepted on open and closed issues.
+
+#### Headless comment fields
+
+Scripts and CLIs that drive the [headless board](./headless-board.md) post through this same route. Paperclip handles the comment in headless form when you send any of `labels`, `blocks`, `schema`, `after`, `afterCommentId`, `internal`, or `idempotencyKey`, `text` without `body`, a `clientRequestId` that isn't a UUID, or the `X-Paperclip-Actor-Profile` header (see [Acting under a profile](./headless-board.md#acting-under-a-profile)). A comment on a task that belongs to a channel is handled in headless form too, unless you send `kvLabels`, `schemaBlocks`, `attachmentIds`, a UUID `clientRequestId`, `reopen`, `resume`, `interrupt`, `presentation`, `metadata`, or `nativeCommand`. Requests authenticated through MCP OAuth take the normal path.
+
+| Field | Meaning |
+|---|---|
+| `body` or `text` | The comment. You can leave it out when you send blocks; the comment body then shows the blocks as JSON. |
+| `labels`, `kvLabels` | Key-value labels for the comment. When both name a key, `kvLabels` wins. See [Key-value labels](./headless-board.md#key-value-labels). |
+| `blocks`, `schema` | Structured blocks, checked against their [schemas](./headless-board.md#schemas). `schema` adds one block as `{ "ref": "<name>@<version>", "data": { ... } }`. |
+| `after` or `afterCommentId` | The ID of the newest comment you've read, or `none` when the task had no comments. If a newer comment exists, nothing is posted and you get `409` with code `stale_reply_cursor` and `latestCommentId`. |
+| `idempotencyKey` or `clientRequestId` | A key for this comment. Posting again with a key you already used on this task returns your earlier comment with `200`. |
+| `internal` | Marks the comment as internal. |
+
+`reopen`, `resume`, `interrupt`, and `schemaBlocks` are not applied in headless form.
+
+- You need the `post` action (see [Who can call these routes](./headless-board.md#who-can-call-these-routes)) and permission to comment on the task. A task in your company that you can't read returns `404`.
+- A comment with no text and no blocks returns `400` with `Comment body or blocks required`. A `schema` object without a valid `ref` and an object `data` returns `400` with `Invalid 'schema' block input`. A block that fails its schema returns `422` with code `schema_validation_failed`.
+- A new comment returns `201` with `id`, `issueId`, `identifier`, `body`, `authorType`, `authorUserId`, `authorAgentId`, `actorProfile`, `kvLabels`, `blocks`, `internal`, `cursor`, and `createdAt`.
 
 ### Discard A Queued Comment
 
@@ -1602,6 +1691,8 @@ POST /api/issues/{issueId}/interactions/{interactionId}/respond
 
 `accept` and `reject` are used for `request_confirmation`, `request_checkbox_confirmation`, and `suggest_tasks`. To create only some of a `suggest_tasks` card's tasks, send their `clientKey` values in `selectedClientKeys` on `accept`. `respond` answers an `ask_user_questions` card; any other kind gets `422`. For `ask_user_questions`, `answers` takes one entry per question (`questionId`, `optionIds`, and optional `otherText`). A card holds up to 64 questions, and `answers` accepts up to 64 entries, so you can answer every question on the card.
 
+Sending `otherText` for a question that only takes its listed options returns `422` with `Question <questionId> only allows listed options`.
+
 After a terminal action, the interaction is sealed — further responses are rejected.
 
 Accepting a card that gates a tool call can fail if the tool or connection changed after the review. You get `409` with `code: "approved_tool_target_changed"` and an `error` such as `Tool definition or connection changed; request a new review`. Other `4xx` rejections from the [tool gateway](./tool-gateway.md) also keep their status, code, and `details`. Gateway server failures still return `500` with `Internal server error`.
@@ -1623,7 +1714,7 @@ There's no request body. Dismissal works on any pending interaction kind. It onl
 
 The call is idempotent: dismissing a card that's already dismissed, or no longer `pending`, returns it unchanged.
 
-Who may dismiss a card: a board user who can read the issue and who is in the card's resolver audience. For confirmation cards on an issue that's `in_review`, the issue's current review policy is checked too. Agent callers get `403` (`Board access required`), and any non-human actor gets `403` (`Only a human can dismiss a request`).
+Who may dismiss a card: a board user who can read the issue and who is in the card's resolver audience. For confirmation cards on an issue that's `in_review`, the issue's current review policy is checked too. Agent callers get `403` (`User access required`), and any non-human actor gets `403` (`Only a human can dismiss a request`).
 
 Dismissal is written to the audit trail as `issue.thread_interaction_dismissed`, with the interaction id and kind attached.
 
@@ -1656,7 +1747,7 @@ Everyone else gets a `403`. The errors you can hit:
 | `401` | `Agent run id required` | An agent called the route without an active run id. |
 | `403` | `Task-watchdog runs cannot withdraw issue-thread interactions` | The caller is a task-watchdog run. Watchdogs supervise issues; they do not get to retract other agents' questions. |
 | `403` | `Issue is outside this actor's authorization boundary` | The calling agent cannot mutate this issue at all. |
-| `403` | `Only the interaction creator, current issue assignee, or a board user may withdraw it` | The agent is authorized on the issue but is neither the creator nor the assignee. |
+| `403` | `Only the interaction creator, current issue assignee, or a user may withdraw it` | The agent is authorized on the issue but is neither the creator nor the assignee. |
 | `404` | `Interaction not found` | The interaction id does not belong to this issue and company. |
 | `409` | `Interaction has already been resolved` | The card is no longer `pending` — someone answered, accepted, rejected, or cancelled it first. |
 | `409` | `The linked tool action is already executing and can no longer be withdrawn` | A `request_confirmation` whose approved tool call has already been claimed for execution. Once the action is in flight it cannot be recalled. |
@@ -2194,7 +2285,7 @@ POST /api/issues/{issueId}/file-resources/availability
 
 Before offering to open a workspace file an agent referenced on an issue, the UI checks whether that file can actually be opened right now. This endpoint answers that question for a batch of paths in one call, returning an availability outcome per path (openable, denied, or unavailable) rather than the file contents.
 
-`{issueId}` takes a task's UUID or identifier, such as `ABC-230`, as do the other `file-resources` routes. A malformed or unknown value returns `404` with `Issue not found`. These routes are board-only, so an agent gets `403` with `Board access required`. The request carries the file paths to check, and the number of paths per request is capped — oversized requests are rejected. The endpoint is rate-limited per company, actor, and issue, so a burst of checks backs off rather than hammering the workspace.
+`{issueId}` takes a task's UUID or identifier, such as `ABC-230`, as do the other `file-resources` routes. A malformed or unknown value returns `404` with `Issue not found`. These routes are board-only, so an agent gets `403` with `User access required`. The request carries the file paths to check, and the number of paths per request is capped — oversized requests are rejected. The endpoint is rate-limited per company, actor, and issue, so a burst of checks backs off rather than hammering the workspace.
 
 ---
 
@@ -2304,6 +2395,8 @@ When the server transitions an issue, it also:
 ### Review stages and `executionState`
 
 When an issue moves to `in_review` under an execution policy, the server also populates the `executionState` field with the current review or approval stage. That object captures `currentStageType`, `currentParticipant`, `returnAssignee`, and `lastDecisionOutcome`. Only the current stage participant can advance or reject the stage — other actors get `422`.
+
+The object also carries `currentStageId` and `currentStageAttemptId`. Send them back as `expectedExecutionStageId` and `expectedExecutionStageAttemptId` with your decision so it's refused if the stage has moved on (see [Update Issue](#update-issue)).
 
 For full mechanics see the [Execution Policy guide](../../guides/power/execution-policy.md).
 

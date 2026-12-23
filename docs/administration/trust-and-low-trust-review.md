@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1221.0
 seo_title: Trust and Low-Trust Review
 seo_description: Contain work born from input you cannot vouch for. How presets are chosen, what changes at runtime, and how to review and promote low-trust output.
 ---
@@ -100,7 +100,7 @@ When a run resolves to `low_trust_review`, Paperclip refuses to start it unless 
 - **Isolated workspaces are enabled** for the instance. Without them there is nowhere safe to contain the work.
 - **The execution workspace mode is `isolated_workspace`.** A shared or host-local workspace is not acceptable for low-trust work.
 - **The issue being run is inside the resolved boundary** — either directly named, in an allowed project, or a descendant of the boundary's `rootIssueId` (ancestry is checked up to a bounded depth) — or it's the exact task a person directed the agent to (see [Work a person asks for directly](#work-a-person-asks-for-directly)). Any other issue outside the boundary is rejected.
-- **The environment uses the `sandbox` driver.** A host-local adapter process is not allowed for managed low-trust execution; you need a sandboxed environment instead.
+- **The environment is isolated.** It uses the `sandbox` driver, or the `plugin` driver when the agent runs on Paperclip Runner. A host-local adapter process is not allowed for managed low-trust execution, so `local` and `ssh` environments are refused.
 
 On top of that, two further constraints apply:
 
@@ -129,9 +129,17 @@ The exception is narrow on purpose:
 - **Only a signed-in board user counts.** The agent's responsible user, a sender attributed by an outside connector, a plugin acting "for" a user, or a claim from another agent don't qualify.
 - **It covers one task.** The agent can read, comment on, and update that exact task. It doesn't extend to other tasks, children, the whole project, configuration, instructions, secrets, or runtime management. Normal responsible-user checks still apply.
 - **Reassigning cancels it.** When the task changes hands, earlier human requests are cancelled, and assigning it back doesn't revive them. Automatic retries of the same task carry the direction forward; a cancelled run can't authorize a retry.
-- **The sandbox rules don't relax.** The run still needs the sandbox driver and an isolated workspace, and the exception is never written into the agent's inherited boundary.
+- **The sandbox rules don't relax.** The run still needs an isolated environment driver and an isolated workspace, and the exception is never written into the agent's inherited boundary.
 
 If you assign a task into the backlog, the assignment is remembered so the later launch is authorized, without starting work early.
+
+### Questions and suggestions for people
+
+On a task it may work on, a low-trust agent can post cards that ask people for input: `suggest_tasks`, `ask_user_questions`, `request_confirmation`, `request_checkbox_confirmation`, and `request_item_verdicts`. A card addressed to another agent, and every other interaction kind, is refused with `403` and *"Low-trust actors cannot use this control-plane surface"*. A confirmation can't carry `payload.toolAction` or `payload.secretProposal`; those return `422`.
+
+### Its own Agent Chat
+
+A low-trust agent can read, comment on, and update its own Agent Chat conversation with a person, even from a run on another task, such as a routine. When the run acts for a person, it has to be that person's conversation.
 
 ### Creating tasks inside the boundary
 

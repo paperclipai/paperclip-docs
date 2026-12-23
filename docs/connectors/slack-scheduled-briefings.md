@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Schedule Slack DM Briefings With Routines
 seo_description: Use ordinary Paperclip Routines with slack_open_dm and slack_post_message to send daily or weekly agent briefings to your Slack DM.
 ---
@@ -24,7 +24,7 @@ Ordinary Paperclip tasks and routines receive only the active Slack connections 
 
 1. Open **Routines** in Paperclip and click **New routine**.
 2. Assign the Routine to your Slack-connected agent (for example, `@antigravity-ops` or `@claude-eng`).
-3. Confirm **Responsible person** is set to you (or the linked teammate who should receive the DM).
+3. Confirm **Default responsible user** is set to you (or the linked teammate who should receive the DM).
 4. Set your schedule (for example, `0 9 * * 1-5` for 9:00 AM Monday–Friday in your chosen timezone).
 
 ## 2. Instruct the Agent to Open Your DM and Send Explicitly

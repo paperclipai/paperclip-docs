@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: CLI Authentication and Tokens
 seo_description: The identity reference for the CLI: how it knows who it is, which instance it talks to, and what that identity is allowed to do.
 ---
@@ -168,7 +168,7 @@ The `auth` commands manage the board-user credential for an API base. The creden
 
 ### `auth login`
 
-Authenticate the CLI for board-user access via a browser-approval (device-code style) flow. The CLI creates a challenge, opens the approval URL in your browser, and polls until you approve, cancel, or it expires. On approval it confirms identity via `/api/cli-auth/me` and stores the board token for this `apiBase`.
+Authenticate the CLI for user access via a browser-approval (device-code style) flow. The CLI creates a challenge, opens the approval URL in your browser, and polls until you approve, cancel, or it expires. On approval it confirms identity via `/api/cli-auth/me` and stores the board token for this `apiBase`.
 
 ```sh
 paperclipai auth login
@@ -180,7 +180,7 @@ paperclipai auth login --no-browser
 
 | Flag | Use |
 | --- | --- |
-| `--instance-admin` | Request instance-admin approval instead of plain board access. The approver must themselves be an instance admin. |
+| `--instance-admin` | Request instance-admin approval instead of plain user access. The approver must themselves be an instance admin. |
 | `--company-id <id>` | Scope the requested access to a specific company. |
 | `--no-browser` | Don't try to open a browser — just print the approval URL so you can open it yourself. Handy on headless hosts or over SSH. |
 
@@ -190,7 +190,7 @@ If the server rate-limits the polling (`429`), the CLI waits as long as the serv
 
 ### `auth whoami`
 
-Show the current board-user identity for this API base. Calls `/api/cli-auth/me`.
+Show the current user identity for this API base. Calls `/api/cli-auth/me`.
 
 ```sh
 paperclipai auth whoami --json

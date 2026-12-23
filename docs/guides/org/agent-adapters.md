@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Choosing an Agent Adapter
 seo_description: Compare the adapters that run your agents — Claude Code, Codex, OpenCode, HTTP webhook and more — and pick the right bridge for each role you hire.
 ---
@@ -121,7 +121,8 @@ The fields are the same as `claude_local` — mainly model selection and environ
 
 **Model** examples for Codex:
 - `gpt-6.1-sol` — the default and the normal starting point, with reasoning effort up to `ultra`
-- `gpt-6.2-sol` or `gpt-6.2-astra` — the newest GPT-6.2 models, at the top of the picker. With ChatGPT sign-in they need Codex CLI `0.169.1` or newer
+- `gpt-6.3-astra` — at the top of the picker. With ChatGPT sign-in it needs Codex CLI `0.177.3` or newer
+- `gpt-6.2-sol` or `gpt-6.2-astra` — the GPT-6.2 models. With ChatGPT sign-in they need Codex CLI `0.169.1` or newer
 - `gpt-5.6-sol` — the previous default, still available if you'd rather stay on it
 - `gpt-6-astra`, `gpt-6-sol`, or `gpt-6-luna` — the GPT-6 family, with extra reasoning-effort levels
 - `o4-mini` — fast and cost-effective for routine tasks

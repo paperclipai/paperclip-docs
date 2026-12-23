@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.720.0
+paperclip_version: v2026.1221.0
 seo_title: Inbox Agent Policy API
 seo_description: Your personal switch for what agents may do to your inbox — archiving, clearing, and keeping the attention queue tidy — and when to take it back.
 ---
@@ -58,7 +58,7 @@ PUT /api/companies/{companyId}/users/me/inbox-agent-policy
 
 These routes need company access and nothing more — no permission key is involved. You are always allowed to manage your own inbox policy.
 
-They do require a **board user context**: the acting identity has to be a board actor carrying a user id. A caller without one — an agent API key, for instance — gets `401` with `{ "error": "Board user context required" }`, because there is no "me" to resolve.
+They do require a **board user context**: the acting identity has to be a board actor carrying a user id. A caller without one — an agent API key, for instance — gets `401` with `{ "error": "User context required" }`, because there is no "me" to resolve.
 
 ### Example
 

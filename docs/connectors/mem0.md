@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Mem0 Connector
 seo_description: Give agents a persistent memory store with Mem0. Whose memory is being read, how namespacing works, a scoped read test, and troubleshooting.
 ---
@@ -20,7 +20,7 @@ The question to settle before connecting is *whose* memory an agent is reading a
 
 1. Open **Plugins**, select **Mem0**, then select **Connect**.
 2. Read the access line above the main button. It says who the connection signs in as and which agents can use it. To pick a different identity, narrow the agents, or use another sign-in method, select **Change**.
-3. Paste the **Mem0 API key**. Paperclip stores it as a secret.
+3. Paste the key into **Your Mem0 key**, then select **Connect**.
 
 ## Choose access
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: CLI Setup Commands
 seo_description: Stand up a Paperclip instance, repair a broken one, or change the settings the server runs on — the commands that touch install and launch.
 ---
@@ -249,7 +249,7 @@ paperclipai allowed-hostname my-host.ts.net
 
 The command adds the hostname to `server.allowedHostnames` in the local config. When the entry is new, it reminds you to restart the Paperclip server for the change to take effect.
 
-Paperclip checks the list whenever the instance's exposure is `private`: in `local_trusted` mode and in `authenticated` + `private` mode. In `authenticated` + `public` mode it does not check the list.
+Paperclip checks the list whenever the instance's exposure is `private`: in `local_trusted` mode and in `authenticated` + `private` mode. In `authenticated` + `public` mode it does not check the list, and the command prints `Note: Allowed hostnames are not enforced in authenticated/public mode.`
 
 ---
 

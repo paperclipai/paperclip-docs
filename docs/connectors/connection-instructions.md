@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1106.0
+paperclip_version: v2026.1221.0
 seo_title: Saved Connection Instructions
 seo_description: Give agents guidance from a saved connection, edit or disable provider defaults, and see when the instructions apply without changing tool permissions.
 ---
@@ -12,7 +12,7 @@ Instructions guide behavior. The connection's access rules and action permission
 
 ## Review or edit the guidance
 
-The five [memory connectors](memory-connectors.md) include reviewed defaults. When a connector declares a template, its setup shows **Agent instructions** on the existing screen; there is no extra setup step.
+The five [memory connectors](memory-connectors.md) include reviewed defaults, and so do some other connectors, such as Apollo and Canva. When a connector declares a template, **Agent instructions** appears on the connection's **Permissions** page; there is no extra setup step.
 
 To change a saved connection:
 

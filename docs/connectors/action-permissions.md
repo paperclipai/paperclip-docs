@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Set Connector Action Permissions
 seo_description: Switch each connector action to Allowed, Ask first, or Off, refresh the action list when a provider changes it, and see how new actions are handled.
 ---
@@ -79,7 +79,7 @@ The refresh reports how many actions it discovered — *"Found 24 actions"* — 
 | How the connection was set up | A newly discovered or changed action |
 | --- | --- |
 | **Paperclip-managed sign-in** | New or changed actions are normally quarantined on refresh. Where safe defaults are enabled, read-classified actions are exempt. Check the resulting action list |
-| **Your own credential or OAuth client** — the ordinary catalog setup for most connectors | Becomes **active** on discovery. It is then governed by the action policies already in force for that connection, not held in a separate review queue |
+| **Your own credential or OAuth client** — the ordinary catalog setup for most connectors | Becomes **active** on discovery. It is then governed by the action policies already in force for that connection, not held in a separate review queue. The exception is a connector that holds back new actions for review, such as Buffer, Daytona, or Railway: once the connection lists actions, new or changed actions are normally quarantined on refresh |
 | **A custom MCP server you pasted a URL for** | Becomes active on discovery, as above |
 | **A Paperclip example connection** | Safe defaults exempt read-classified actions; new or changed write and destructive actions are held back |
 

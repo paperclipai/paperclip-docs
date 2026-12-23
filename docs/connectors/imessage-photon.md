@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: iMessage Photon Connector
 seo_description: Let people message a Paperclip agent from Apple Messages using Photon Cloud. Line types, sender enrollment, group support, and troubleshooting.
 ---
@@ -12,7 +12,7 @@ People message your agent from Apple Messages, and Paperclip starts work. Delive
 
 ## Before you connect
 
-- **Chat connectors** must be switched on for the instance. It is an experimental setting, off by default, enabled by an instance administrator under experimental settings.
+- **Chat connectors** must be switched on for the instance. It is an experimental setting that an instance administrator turns on under experimental settings. It's on by default on Paperclip Cloud and off by default on self-hosted instances.
 - A Photon Cloud account and project, and the project's **project secret**.
 - A decision about which kind of line you need — see below. It determines whether groups work at all.
 - The agent that will answer.
@@ -47,13 +47,15 @@ Paperclip verifies the credentials against Photon at this point. Two failures ar
 
 Linking works by discovery — you message the line first so Paperclip can see the sender, then you link what it discovered:
 
-1. **On a shared allocation**, first enroll your sender in the Photon project under **Users**, and find the project's assigned number under **Get started**. On a dedicated allocation, use the line's own number, which Paperclip shows with a **Copy** button.
+1. **On a shared allocation**, first enroll your sender in the Photon project under **Users**, and find that sender's assigned number under **Get started**. On a dedicated allocation, use the line's own number, which Paperclip shows at the top of the connection with a **Copy number** button.
 2. From Apple Messages, send a **fresh** message to that number.
-3. That message discovers your phone number or Apple account address. Open **Access** on the connection and link that exact identity to a Paperclip person.
+3. Open the connection in Paperclip. Your sender now appears in the list at the top of the page, headed for example **1 sender waiting to link**. Select **Create confirmation link** next to it, then select **Open confirmation** (or **Copy link** to send it to that person) and sign in to Paperclip to confirm. The same button is on each waiting sender in the connection's **Access** tab.
 4. Send **another fresh request**. Paperclip does not replay the message you sent in step 2, and earlier messages do not start work retrospectively.
 5. Wait for the agent's actual reply. Setup completes when that reply is delivered, not when you send.
 
 > **Warning:** Step 4 is the one people miss. Linking does not retroactively turn the discovery message into a task — you must send again afterwards.
+
+To bring in someone else, open the connection's **Access** tab and select **Invite people**. **Copy invitation** copies instructions you can send them. Once they've texted the line, create their confirmation link from the waiting list.
 
 ### 3. Groups, on a dedicated line only
 
@@ -75,6 +77,17 @@ Photon's [connection and routing guide](https://photon.codes/docs/spectrum-ts/pr
 | An enrolled sender messages the line | A task is created for the connected agent |
 | They keep replying | The conversation continues on the same task |
 | A message arrives in an enabled group, on a dedicated line | Routed to the connected agent as group context |
+| The agent asks a question and you answer it on the task in Paperclip | The agent continues with your answer |
+
+When Paperclip accepts your message, it reacts to it with 👀 and shows a typing indicator in Messages.
+
+When the agent's reply contains public `https` links, Paperclip sends each link as its own message after the text, so Messages can show a link preview bubble for it. This happens for up to three different links; a reply with more than three gets no preview bubbles.
+
+### Stop the agent
+
+To stop what the agent is doing, send `/stop` on its own in the conversation. Paperclip cancels the agent's active work on that conversation's task and replies *"Stopped active work on"* followed by the task's identifier. If nothing was running or queued, the reply starts *"No active run to stop on"* instead. If the conversation has no task yet, the reply is *"No task is active in this conversation."*
+
+Only a linked sender who can see the task can stop it. From anyone else, `/stop` is ignored.
 
 ## Choose access
 

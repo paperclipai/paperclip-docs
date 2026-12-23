@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1117.0
+paperclip_version: v2026.1221.0
 seo_title: Kimi Code Adapter
 seo_description: Run Moonshot's Kimi Code CLI on the Paperclip host as a local coding agent, on the shared ACP engine by default, with an optional headless-CLI lane.
 ---
@@ -115,7 +115,7 @@ Kimi Code authenticates in one of three ways:
 
 ## Environment Test
 
-The `Test Environment` button checks that the Kimi Code CLI is installed and executable, that the working directory is usable, and that authentication is ready before you try a real heartbeat. Fix the command or auth path if the probe fails.
+Click **Run test** in the **Test your agent** card on the agent's **Harness / Runtime** page. The test checks that the Kimi Code CLI is installed and executable, that the working directory is usable, and that authentication is ready before you try a real heartbeat. Fix the command or auth path if the probe fails.
 
 ---
 

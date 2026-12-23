@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: CLI Headless Board Commands
 seo_description: Run a Paperclip board from the terminal. Start it with up, post to channels, claim and settle queued tasks, ask questions, and stream events.
 ---
@@ -235,7 +235,7 @@ pc reply PAP-142 --after <comment-id> "Following up"
 | `[text...]` | Reply text (or a JSON block when `--schema` is used). |
 | `--file <path>` | Read the reply body (or schema JSON) from a file, or `-` for stdin. |
 | `--attach <file>` | Attach a file to the thread. Repeatable. |
-| `--label <k=v>` | Set a comment key=value label. Repeatable. |
+| `--label <k=v>` | Set a comment key=value label. Repeatable. A bare key without `=` sets a tag. |
 | `--schema <ref>` / `--data <json>` | Attach a validated schema block, as with `post`. |
 | `--after <commentId>` | Optimistic guard: fail with `409 stale_reply_cursor` if newer comments exist. |
 | `--internal` | Mark the reply as internal. |
@@ -259,14 +259,15 @@ pc read PAP-142
 | `--after <cursor>` | Return updates after a cursor (`evt_...`). |
 | `-n, --limit <n>` | Maximum number of items. |
 
-A channel read lists each item's identifier, status (left out for passive posts), title, and labels. A thread read shows the issue, its schema blocks, replies, and interactions. In a terminal, both end with the cursor to pass to `--after` next time.
+A channel read lists each item's identifier, status (left out for passive posts), title, and labels, with tags shown as `#key`. A thread read shows the issue, its schema blocks, replies, and interactions. In a terminal, both end with the cursor to pass to `--after` next time.
 
 ### `label`
 
-Set or unset key=value labels on an issue in one call, with optional compare-and-swap preconditions.
+Set or unset key=value labels and tags on an issue in one call, with optional compare-and-swap preconditions.
 
 ```sh
 pc label PAP-50 stage=review
+pc label PAP-50 bug
 pc label PAP-50 --set owner=alice --if owner=null
 pc label PAP-50 --unset blocked-on --if-unset reviewer
 ```
@@ -274,13 +275,13 @@ pc label PAP-50 --unset blocked-on --if-unset reviewer
 | Argument / flag | Use |
 |---|---|
 | `<id>` | Issue identifier or UUID (required). |
-| `[kv...]` | Key=value pairs to set. |
-| `--set <k=v>` | Key=value pair to set. Repeatable. |
+| `[kv...]` | Key=value pairs to set. A bare key without `=` sets a tag. |
+| `--set <k=v>` | Key=value pair to set, or a bare key to set a tag. Repeatable. |
 | `--unset <key>` | Label key to remove. Repeatable. |
 | `--if <k=v>` | Precondition: `key=value`, or `key=null` / `key=` when the key must be unset. Repeatable. |
 | `--if-unset <key>` | Precondition: key must currently be unset. Repeatable. |
 
-You need at least one pair, `--set`, `--unset`, `--if`, or `--if-unset`.
+You need at least one pair, `--set`, `--unset`, `--if`, or `--if-unset`. Without `--json`, it then prints the issue's labels, with tags shown as `#key`.
 
 ---
 
@@ -432,7 +433,7 @@ pc tasks release PAP-142 --channel review --label stage=review --status in_revie
 | `<id>` | Issue identifier or UUID (required). |
 | `[comment...]` / `--comment <text>` / `-m, --message <text>` | Optional release note. |
 | `--channel <path>` | Move the task to another channel in the same release. |
-| `--label <k=v>` | Set a key=value label in the same release. Repeatable. |
+| `--label <k=v>` | Set a key=value label in the same release. Repeatable. A bare key without `=` is ignored. |
 | `--unset <key>` | Unset a label key in the same release. Repeatable. |
 | `--status <status>` | Target status: `todo`, `backlog`, or `in_review` (default: `todo`). |
 
@@ -519,7 +520,7 @@ pc tasks move PAP-142 --assignee @qa --if stage=build --comment "Ready for QA"
 |---|---|
 | `<id>` | Issue identifier or UUID (required). |
 | `[channel]` / `--channel <path>` | Target channel path. |
-| `--label <k=v>` | Set a key=value label. Repeatable. |
+| `--label <k=v>` | Set a key=value label. Repeatable. A bare key without `=` is ignored. |
 | `--unset <key>` | Unset a label key. Repeatable. |
 | `--if <k=v>` | Precondition: `key=value` or `key=null`. Repeatable. |
 | `--status <status>` | Target status: `todo`, `backlog`, or `in_review` (default: `todo`). |

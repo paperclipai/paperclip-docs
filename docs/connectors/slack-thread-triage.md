@@ -1,7 +1,7 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Triage Bugs and Unblock Agents in Slack
-seo_description: Start a Paperclip task from a Slack @mention, answer structured agent questions with native Slack buttons, and manage thread continuity with /new and /close.
+seo_description: Start a Paperclip task from a Slack @mention, answer agent questions with native Slack buttons, and keep follow-up replies on the same task.
 ---
 
 # Triage Bugs and Answer Agent Questions Inside Slack Threads
@@ -42,16 +42,16 @@ When an agent reaches a decision point and asks structured questions in Papercli
 
 > **Authority check on every click:** Only teammates with an active linked Paperclip account and permission on the task can resolve an interactive prompt. Unlinked participants in the channel cannot answer questions or approve actions.
 
-## 3. Keep Thread Continuity and Reset With `/new` or `/close`
+## 3. Keep Thread Continuity, and Reset DM Conversations With `new` or `close`
 
 Once a Slack thread is bound to a Paperclip task, every follow-up reply in that thread routes to the same task without requiring another `@mention`.
 
-![Thread continuity across follow-up replies and starting fresh with /new or /close](../user-guides/screenshots/light/slack/02-w2-thread-continuity-and-new.png)
+![Thread continuity across follow-up replies in a bound Slack thread](../user-guides/screenshots/light/slack/02-w2-thread-continuity-and-new.png)
 
 - **Follow-ups after completion:** Replying in a bound thread continues the same Paperclip task even after it reaches **Done** or **Cancelled**, so you can ask for a follow-up test or tweak in the same conversation.
 - **Reply from Paperclip too:** Human comments posted on the task inside the Paperclip UI mirror back to the original Slack thread labeled with the author's display name and *"via Paperclip"*.
-- **Start a fresh task (`/new`):** Post `/new` in the thread when you want the next message to open a brand-new Paperclip task instead of continuing the previous one.
-- **End the thread binding (`/close`):** Post `/close` when the bug is resolved and you want to unbind the thread from the agent.
+- **Start fresh in a DM (`new` or `close`):** In a direct message with the bot, send your agent's slash command followed by `new` or `close` (for example, `/<agent> new`). Your next top-level DM then starts a new Paperclip task instead of continuing the previous one.
+- **In a channel, use the thread:** If you send `new` or `close` with the slash command in a channel, the bot only replies that they work in a direct message, and that in a channel you open the Paperclip task from its Slack thread.
 
 ## Next Steps
 

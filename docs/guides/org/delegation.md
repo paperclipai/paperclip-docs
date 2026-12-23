@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1221.0
 seo_title: Delegation: How Work Reaches Agents
 seo_description: Set a goal, approve a plan, and the CEO carries it out or hands tasks to your team. What you own, what the CEO handles, and the agent guardrails.
 ---
@@ -143,9 +143,9 @@ A paused agent never runs. If another agent assigns it a task — typically an e
 
 So when the assigning actor is an agent and the assignee is paused, Paperclip refuses the assignment with a conflict and this message:
 
-> Cannot assign work to a paused agent. Assign an invokable agent, leave the issue unassigned, or escalate to a board operator instead.
+> Cannot assign work to a paused agent. Assign an invokable agent, leave the issue unassigned, or escalate to a user instead.
 
-The message names the three ways out on purpose: pick an agent that can actually run, leave the task unassigned so a human can route it, or escalate to a board operator. The existing refusals for terminated agents, agents still pending approval, and agents with an invalid org chain are unchanged and still apply to everyone.
+The message names three ways out: pick an agent that can actually run, leave the task unassigned so a human can route it, or escalate to a user. The existing refusals for terminated agents, agents still pending approval, and agents with an invalid org chain are unchanged and still apply to everyone.
 
 ### An agent can't delegate work back around a loop
 
@@ -153,7 +153,7 @@ Here's the shape this catches. Agent A hits something it can't do — say it can
 
 When an agent creates a child task and the assignee is the agent that created a **still-open** ancestor in the same chain, Paperclip refuses the creation with a conflict carrying the code `delegation_cycle`. The message names the ancestor task, then spells out the alternatives:
 
-> Complete the remaining work in your own issue, leave the child unassigned, or escalate to a board operator — do not delegate the work back to the agent that delegated it to you.
+> Complete the remaining work in your own issue, leave the child unassigned, or escalate to a user — do not delegate the work back to the agent that delegated it to you.
 
 A few things deliberately don't trip this:
 
@@ -236,7 +236,7 @@ After you approve a strategy, Paperclip queues the CEO to wake automatically so 
 3. Check the assigned agent's status — it may be paused or over budget
 4. If needed: reassign the task to a different agent, or add a comment with specific guidance for the current agent
 
-If the stuck task is waiting on a subtask or blocker that has stopped and needs the board, its page shows **A dependency needs the board**, with a **Retry** for that task when retrying can help. Its agent is woken once for that stop, too. See [When a subtask or blocker needs the board](../day-to-day/issues.md#when-a-subtask-or-blocker-needs-the-board).
+If the stuck task is waiting on a subtask or blocker that has stopped and needs the board, its page shows **A dependency needs user input**, with a **Retry** for that task when retrying can help. Its agent is woken once for that stop, too. See [When a subtask or blocker needs the board](../day-to-day/issues.md#when-a-subtask-or-blocker-needs-the-board).
 
 ---
 

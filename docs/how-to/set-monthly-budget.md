@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Set a Monthly Budget and Enforce It
 seo_description: A misconfigured loop can run a four-figure tab in a weekend. Set a cap Paperclip enforces automatically, with warnings before the hard stop.
 ---
@@ -47,9 +47,9 @@ curl -X POST "$PAPERCLIP_API_URL/api/companies/$COMPANY_ID/budgets/policies" \
   -H "Authorization: Bearer $PAPERCLIP_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "scope": "agent",
+    "scopeType": "agent",
     "scopeId": "'$AGENT_ID'",
-    "amountCents": 2500,
+    "amount": 2500,
     "warnPercent": 70,
     "hardStopEnabled": true,
     "notifyEnabled": true,
@@ -72,13 +72,15 @@ Project policies default to lifetime caps — useful for one-shot work ("this pr
 
 > Setting `hardStopEnabled: false` turns the policy into warn-only. The scope keeps spending past 100%; you only get the incident in the overview. Use sparingly.
 
+Want to limit how many runs can start, whatever they cost? Send `"metric": "attempted_runs"` with a run count as `amount` and a window such as `rolling_24h`. See [Attempted-run caps](../reference/api/costs.md#attempted-run-caps), or set the company's cap on its card under **Audit → Budgets** ([Cap how many runs can start](../guides/day-to-day/costs.md#cap-how-many-runs-can-start)).
+
 ---
 
 ## 3. Where the warnings show up
 
 At 80% (or whatever `warnPercent` you set) Paperclip records a **soft incident** against the policy. At 100% it records a **hard incident** and pauses the scope. In the UI, open **Audit** in the sidebar and switch to the **Budgets** tab. Open incidents appear there as cards above the policy list:
 
-![Active incidents on Audit → Budgets: Felix's agent hard stop with Raise budget & resume and Keep paused, and Pip's budget warning with Raise budget and Dismiss warning, above the Larkspoon organization budget card](../user-guides/screenshots/light/costs/budgets.png)
+![Active incidents on Audit → Budgets: Felix's agent hard stop with Raise budget & resume and Keep paused, and Pip's budget warning with Raise budget and Dismiss warning, above Organization Budgets with Larkspoon's Monthly UTC budget card and its Rolling 72 hours attempted-run cap card](../user-guides/screenshots/light/costs/budgets.png)
 
 A warning shows as an amber **… budget warning** card that reads *… of … spent · work continues.*, with **Raise budget** and **Dismiss warning**. A hard stop shows as a red **… hard stop** card that reads *… of … spent · paused.*, with **Raise budget & resume** and **Keep paused**, unless unpriced or pending usage caused it. Only a hard stop pauses work.
 

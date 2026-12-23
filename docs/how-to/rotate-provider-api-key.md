@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Update or Rotate a Provider API Key
 seo_description: Swap the credential a running agent uses — after a provider rotation, an expiry, or a move from subscription login to a console-issued key.
 ---
@@ -37,7 +37,7 @@ Use this when the key was pasted directly into the agent's environment variables
 
    If the new key is wrong, the card reads **Couldn't connect** instead. Open **Test details** to see which check failed, fix the value, and click **Retry test**.
 
-   ![The Test your agent card after a failed test: Couldn't connect, a hint to check your model and provider connection, a Retry test button, and a closed Test details row underneath](../user-guides/screenshots/light/agents/test-environment-fail.png)
+   ![The Test your agent card after a failed test: Couldn't connect, a hint to check your model and provider connection, a Retry test button, and the open Test details list underneath, where the Cursor version probe failed](../user-guides/screenshots/light/agents/test-environment-fail.png)
 
 Your agent's next run picks up the new value. No restart needed.
 

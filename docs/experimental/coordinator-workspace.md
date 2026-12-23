@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Coordinator Workspace
 seo_description: The standard Paperclip workspace, built around Chat, Tasks, and Inbox, so a conversation leads straight to assigned tasks and the decisions they raise.
 ---
@@ -30,7 +30,7 @@ A few things to know about it:
 
 - **It's off by default.** Nobody gets Classic until they turn it on.
 - **It's yours alone.** The setting is stored for your account and follows you across every company on this instance. As the card puts it, *"Your work and your teammates’ settings stay the same."* You don't need to be an instance admin to change it.
-- **Local instances share one identity.** On a local, single-user instance the card notes *"This local instance uses the shared Local Board identity."* — everyone using that local board shares the one preference.
+- **Local instances share one identity.** On a local, single-user instance the card notes *"This local instance uses the shared Local user identity."* — everyone using that local board shares the one preference.
 - **Coming back is the same switch.** The card says *"Off by default. Turn it off to return to Coordinator."* Your sidebar, Tasks page, and decision queue change back, and nothing you created in either workspace is lost.
 
 Chat is still there in Classic; see [Opening a chat](agent-chat.md#opening-a-chat) for where it sits.
@@ -53,7 +53,7 @@ Want to hand off work right away? A **New task** button sits at the top, above *
 
 Looking for something? Click the search icon beside the organization menu, at the very top of the sidebar. It opens the same quick search as ⌘K (Ctrl+K), covering tasks, agents, and projects.
 
-Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas & Responsibilities dashboard** experiment is on), **Projects**, **Routines**, **Artifacts**, **Agents**, **Skills**, **Plugins**, **Audit**, and **Settings**, plus **Cases** when that experiment is on. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. To take one back off, hover it and click its unpin icon.
+Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas & Responsibilities dashboard** experiment is on), **Projects**, **Routines**, **Artifacts**, **Agents**, **Skills**, **Plugins**, **Audit**, and **Settings**. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. To take one back off, hover it and click its unpin icon.
 
 **Plugins** starts out pinned. You can unpin it like any other page.
 
@@ -145,7 +145,7 @@ Every organization view, **Needs attention** included, loads in pages, and so do
 
 ## Inbox
 
-**Inbox** is where decisions land. It was labelled **Needs you** in earlier releases, and it replaces the classic Decisions page while you're in Coordinator. It lives at the same address, `/decisions`, and lists everything waiting on you, from questions and confirmations to agent decisions and reviews.
+**Inbox** is where decisions land. It replaces the classic Decisions page while you're in Coordinator. It lives at the same address, `/decisions`, and lists everything waiting on you, from questions and confirmations to agent decisions and reviews.
 
 Coordinator no longer has a separate **Inbox** page under **More**. Those personal views moved into **Tasks**, as described above.
 
@@ -155,8 +155,8 @@ If an agent asks for confirmation more than once on a task, even about different
 
 Three buttons under the toolbar switch what Inbox shows:
 
-- **Needs you** (where you start) — open requests that are waiting on you.
-- **Waiting** — cards you snoozed, and tasks Paperclip will retry on its own after a provider usage limit. Its button shows a count when there's something in it. If **Needs you** is empty in the **Assigned to you** view but something is waiting, you'll see *"You're caught up."* with how many items are waiting.
+- **Needs attention** (where you start) — open requests that are waiting on you.
+- **Waiting** — cards you snoozed, and tasks Paperclip will retry on its own after a provider usage limit. Its button shows a count when there's something in it. If **Needs attention** is empty in the **Assigned to you** view but something is waiting, you'll see *"You're caught up."* with how many items are waiting.
 - **History** — your [decision history](#decision-history), plus a table of recent failed runs.
 
 Use the toolbar above the queue to narrow it down:
@@ -169,6 +169,8 @@ Use the toolbar above the queue to narrow it down:
 
 Inbox remembers your assignee, agent, project, and grouping choices in this browser, for each company, and opens with them next time. A link that names a view you can open still opens that view. Filters you set in **Waiting** reset when you leave it.
 
+Beside a card's time and **⋯** menu, you can see who it's for: **For you**, **For** and a teammate's name, or **No owner yet**. On a phone, that line sits at the top of the card.
+
 An ownerless request that an agent posted in a task's thread has a **Claim** button, and a card's **Close…** menu (**⋯**) offers whichever of transferring, withdrawing, archiving, or snoozing that card supports. See [Claim, hand off, or withdraw a card](../guides/day-to-day/decisions.md#claim-hand-off-or-withdraw-a-card). On a desktop, when a card points at a document, you can open it beside the queue in a side panel tab.
 
 Once you answer a card, a short receipt replaces it for a moment before it drops off the queue. When someone else handles a card that was meant for you, a note about it shows under **Updates** in **History** while your assignee filter is **Assigned to you**. When your **Assigned to you** queue is empty, with no stale cards, you'll see *"You're caught up."*
@@ -180,11 +182,11 @@ When an agent's provider account hits its usage limit, the repeated attempts don
 - Runs on the same account that share a reported reset become one card, such as *"3 tasks paused by the provider usage limit"*. It shows the provider's reset time when one was reported, and when retries are scheduled. Click **View 3 tasks** to see each task, its agent, its retry status, and a **Run log** link.
 - Otherwise each task gets one card for its chain of attempts, with its retry status (**Retry scheduled**, **Retry requested**, or **Needs retry**), the number of attempts, and the provider's reset time or *"Reset time unknown"*. When two or more tasks in the same group of the queue have one of these, they're folded under *"N tasks hit usage limits"*. Click it to expand.
 
-While Paperclip still has a retry coming, the card sits in **Waiting**. Once nobody will retry it automatically, it moves to **Needs you** (a grouped card's title changes to say how many tasks need a retry, such as *"2 tasks need a retry after the usage limit"*). Open the task to retry it; when exactly one task on the card needs a retry, **Open task to retry** takes you there. A usage-limit card clears on its own once its task recovers: a later run for it is running or succeeds, or the task is done or cancelled. Archiving or snoozing the card hides the whole group.
+While Paperclip still has a retry coming, the card sits in **Waiting**. Once nobody will retry it automatically, it moves to **Needs attention** (a grouped card's title changes to say how many tasks need a retry, such as *"2 tasks need a retry after the usage limit"*). Open the task to retry it; when exactly one task on the card needs a retry, **Open task to retry** takes you there. A usage-limit card clears on its own once its task recovers: a later run for it is running or succeeds, or the task is done or cancelled. Archiving or snoozing the card hides the whole group.
 
 ### Decision history
 
-Click **History**, or choose **Decision history** from the **View** menu, to see closed requests, agent decisions, and approvals. It replaces the queue in the main pane, and **Needs you** takes you back. By default it shows **Handled by me or for me**; pick **Everyone** to include other people's decisions too. You can search it, filter by outcome (**Approved**, **Answered**, **Changes requested**, **Decided**, **Withdrawn**, **Expired**, **Closed with task**, **Cancelled**, or **Handled for me**), agent, or project, group it, and sort it. Each entry links back to its task or approval. Scroll down and click **Load more decisions** to go further back.
+Click **History**, or choose **Decision history** from the **View** menu, to see closed requests, agent decisions, and approvals. It replaces the queue in the main pane, and **Needs attention** takes you back. By default it shows **Handled by me or for me**; pick **Everyone** to include other people's decisions too. You can search it, filter by outcome (**Approved**, **Answered**, **Changes requested**, **Decided**, **Withdrawn**, **Expired**, **Closed with task**, **Cancelled**, or **Handled for me**), agent, or project, group it, and sort it. Each entry links back to its task or approval. Scroll down and click **Load more decisions** to go further back.
 
 History only includes records you're allowed to read. The [Attention API](../reference/api/attention.md#read-decision-history) serves the same list.
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Paperclip Connectors
 seo_description: Every service Paperclip can connect, grouped by what it is for, with the access model, action permissions, and a setup guide behind each one.
 ---
@@ -21,7 +21,7 @@ A **connector** is a saved connection to an outside service: a Gmail mailbox, a 
 
 ## Where connectors live in Paperclip
 
-To find, add, or manage a connector, open **Plugins** in the sidebar.
+To find, add, or manage a connector, open **Plugins** in the sidebar (in the Coordinator workspace, it's under **More**). **Connect apps**, just above your account menu at the bottom of the sidebar, opens the same page.
 
 The top of the page has a **Reviews** shortcut and an **Add** menu. **Reviews** opens the queue of [actions waiting for your OK](connectors/review-requests.md). When requests are waiting, the shortcut shows how many, such as **3 to review**, next to the logos of the plugins they came from. **Add** is for connections that aren't in the catalog: **MCP server URL**, **Paste a config**, and **Assistant connection**.
 
@@ -74,9 +74,9 @@ Some app integrations give you more than an action list. An app can draw its res
 
 **Model providers** supply the credential Paperclip uses to run models. Setup ends in a stored key or subscription, and there is no action list, because nothing here is a tool an agent can call. Paperclip uses it on the agent's behalf whenever the agent thinks. If you have ever wondered why your Anthropic connection has no permissions to set, this is why.
 
-**Chat channels — Experimental** let people talk to your agents from a messaging app. An administrator must enable **Chat connectors**, which is off by default. Setup connects a provider app or bot to Paperclip; eligible messages can start or continue agent tasks.
+**Chat channels — Experimental** let people talk to your agents from a messaging app. Except for AgentMail, the GitHub Code Review Bot, and Speko, they need the **Chat connectors** setting, which is on by default on Paperclip Cloud. On a self-hosted instance it's off by default, and an administrator turns it on. Setup connects a provider app or bot to Paperclip; eligible messages can start or continue agent tasks.
 
-One service can do more than one of these. Slack offers an app integration and an experimental chat channel, configured separately with separate credentials. Google Chat is an app integration: agents read and post in it, but people cannot use it to talk to an agent. **GitHub** for repository tools and **GitHub Code Review Bot** for the review bot are separate entries, both under Developer tools. The review bot is not experimental and needs no setting: it's available on every instance, whether **Chat connectors** is on or off.
+One service can have more than one catalog entry. For Slack, **Slack** is the app integration agents use, and **Slackbot** is the experimental chat channel; you set them up separately, with separate credentials. Google Chat is an app integration only: agents read and post in it, and it has no chat channel entry. **GitHub** for repository tools and **GitHub Code Review Bot** for the review bot are separate entries, both under Developer tools. The review bot is not experimental and needs no setting: it's available on every instance, whether **Chat connectors** is on or off.
 
 ## Connection methods
 
@@ -91,7 +91,7 @@ Every row in the catalog lists the methods that connector supports. The names me
 | Provider app registration | You create an app or bot in the provider's developer console, give it the documented permissions and events, and connect its credentials. Provider-specific channel guides describe exceptions, such as managed inboxes. |
 | No credential | Nothing to sign in to. You identify the target — a store domain, a generated URL, a shared file — and that is the whole setup. |
 
-Which methods you actually see depends on your instance. **Connect with Paperclip** works only when your instance is enrolled with Paperclip Cloud and Cloud advertises a profile for that connector. Google connectors offer it only on Paperclip Cloud: on your own Paperclip server, you connect Google with your own Google OAuth app. Every chat channel is behind the **Chat connectors** instance setting, which is off by default, except two that are available on every instance: the GitHub Code Review Bot and AgentMail's email inboxes. The [memory providers](#memory-experimental) are behind a separate **Memory connectors** setting, also off by default. Each connector page lists its own prerequisites.
+Which methods you actually see depends on your instance. **Connect with Paperclip** works only when your instance is enrolled with Paperclip Cloud and Cloud advertises a profile for that connector. Google connectors offer it only on Paperclip Cloud: on your own Paperclip server, you connect Google with your own Google OAuth app. Every chat channel is behind the **Chat connectors** instance setting (on by default on Paperclip Cloud, off by default on self-hosted instances), except three that are available on every instance: the GitHub Code Review Bot, AgentMail's email inboxes, and Speko voice. The [memory providers](#memory-experimental) are behind a separate **Memory connectors** setting, which is off by default. Each connector page lists its own prerequisites.
 
 ### What setup looks like
 
@@ -135,6 +135,7 @@ Start with **Google Workspace** for a new Google account if [your instance has t
 | [Calendly](connectors/calendly.md) | Scheduling links and bookings. Agents review event types and availability, and where you allow it, use Calendly's scheduling actions. The sign-in grants read and write together, so set booking actions to **Ask first**. | Sign in with Calendly |
 | [Circleback](connectors/circleback.md) | Meeting notes, transcripts, action items, calendar events, and connected email the signed-in user can see. Agents can show meetings as cards in the task chat. Set share and delete actions to **Ask first**. | Sign in with Circleback |
 | [Composio](connectors/composio.md) | App discovery and execution through Composio Connect or a configured session. Upstream app authorization happens in Composio; broad execution actions need separate review. Setup is unverified. | Composio Connect sign-in · Configured session URL and headers |
+| [Dropbox](connectors/dropbox.md) | File storage and sharing. Agents browse, search, move, and rename files and folders and create shared links. | Access token |
 | [Executor](connectors/executor.md) | One remote endpoint for configured integrations. Agents use its exposed actions within Executor's upstream policies. Setup is unverified. | Deployment URL · Browser sign-in or token/headers |
 | [Fireflies](connectors/fireflies.md) — **Live exception; not yet stable** | Meeting transcripts, summaries, and action items the connected account can access. Setup is unverified. | Sign in with Fireflies · API key |
 | [Jira](connectors/jira.md) | Atlassian's issue tracker for software teams. Agents work with the issues on the Jira site you connect. | Sign in with Jira |
@@ -142,7 +143,9 @@ Start with **Google Workspace** for a new Google account if [your instance has t
 | [Make](connectors/make.md) | Automation scenarios you expose to MCP in Make. Agents look up organizations and teams and run scenarios; set scenario runs to **Ask first**. | Sign in with Make · MCP token |
 | [Miro](connectors/miro.md) | Shared online whiteboards for diagrams, planning, and workshops. Agents work with the boards your Miro account can reach. | Sign in with Miro |
 | [Notion](connectors/notion.md) | Workspace for notes, documents, and databases. Agents read and update content accessible to the Notion account you authorize. Paperclip does not add a page-level filter. | Sign in with Notion |
+| [Otter.ai](connectors/otter-ai.md) | Meeting notes. Agents search and read conversations, transcripts, summaries, and action items. | Sign in with Otter.ai |
 | [Todoist](connectors/todoist.md) | Task lists for individuals and small teams. Agents work with the tasks and projects in your Todoist account. | Sign in with Todoist |
+| [Trello](connectors/trello.md) | Boards, lists, and cards. Agents read boards and create, update, move, and comment on cards. | Power-Up API key and token |
 | [Zapier](connectors/zapier.md) | Automation service that wires thousands of apps together. You choose the actions in Zapier and paste one generated URL, so the agent gets the actions you put in it. Treat that URL as a secret — its token is part of the address. | Generated MCP URL |
 
 ### MCP aggregators
@@ -161,14 +164,16 @@ Services that connect to many apps for you and hand them to Paperclip through on
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
 | [AgentMail](connectors/agentmail.md) | Email inboxes built for software agents. Gives an agent its own inbox and turns each email conversation into a Paperclip task. Available on every instance; no experimental setting needed. | API key |
+| [Customer.io](connectors/customer-io.md) | Customer messaging. Agents inspect and manage people, segments, campaigns, and broadcasts; set changes to **Ask first**. | Sign in with Customer.io |
 | [LinkedIn](connectors/linkedin.md) | Publish and delete posts on your personal LinkedIn profile. Posts are public by default. | Connect with Paperclip · Your own OAuth app |
 | [Resend](connectors/resend.md) | Transactional email delivery for developers. Agents work with the sending domains and delivery records of the Resend team you sign in to. The grant is full access, including sending and deletion, so set actions deliberately. | Sign in with Resend |
-| [Slack](connectors/slack.md) | Team messaging. As an app integration, agents read and post within the authorizing account's access. Its separate **experimental** chat channel lets people work with one agent from Slack. | Agent-tool setup: see compatibility notice · Provider app registration for chat |
+| [Slack](connectors/slack.md#slack-as-an-agent-tool) | Team messaging. Agents read and post within the access of the Slack account that signs in. To let people talk to an agent from Slack, use [Slackbot](#chat-channels) under Chat channels instead. | Your own OAuth app |
 
 ### Developer tools
 
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
+| [21st Dev](connectors/21st-dev.md) | UI components. Agents search components, retrieve their code, and generate designs. Generation needs AI access and credits on the account. | API key |
 | [1Password](connectors/1password.md) | Read and manage items and secrets in the vaults a service account can reach. Item reads return secret values to the agent; archive and delete are destructive. | API key |
 | [AWS](connectors/aws.md) | Work in an AWS account through AWS's hosted server, with short-lived credentials made for each connection. **Read only** by default. | Access key · AWS role (no stored keys) |
 | [Braintrust](connectors/braintrust.md) | AI evaluation and observability. Agents query traces, manage datasets and scorers, and run evaluations, in the US or EU region. Dataset row edits and automation activation are destructive, and evaluations can use credits. | Sign in with Braintrust · API key |
@@ -180,7 +185,7 @@ Services that connect to many apps for you and hand them to Paperclip through on
 | [PagerDuty](connectors/pagerduty.md) | On-call scheduling and incident response. Agents work with the incidents, services, and schedules your token can reach. Choose the US or EU service region when you connect. | API key |
 | [Postman](connectors/postman.md) | API development and testing workspace. Agents work with the collections and APIs your Postman account can reach. Choose a toolset: Minimal, Code, or Full. Minimal is not read-only; set action permissions separately. | Sign in with Postman · API key |
 | [Railway](connectors/railway.md) | Infrastructure work in consented workspaces, including service, deployment, and bounded log actions when API access is accepted. Live qualification is pending; container commands require separate SSH setup. | Sign in with Railway |
-| [Sentry](connectors/sentry.md) | Error and performance monitoring. Agents investigate errors, releases, and production issues in the Sentry organization you authorize. | Sign in with Sentry |
+| [Sentry](connectors/sentry.md) | Error and performance monitoring. Agents investigate errors, releases, and production issues in the Sentry organization you authorize. | Sign in with Sentry · User auth token |
 | [Supabase](connectors/supabase.md) | Deploy Edge Functions and configure Auth and the Data API for a Supabase project. Also listed under Data and analytics. | Sign in with Supabase · Personal access token · Deploy and configure with an access token |
 | [Superagent](connectors/superagent.md) | Security platform. Agents review security findings, start red-team reports, and score content and packages. Some actions use credits or delete permanently, so gate them. | API key |
 | [Unikraft](connectors/unikraft.md) | Manage your Unikraft Cloud organization: instances, services, autoscaling, volumes, images, certificates, and sandbox commands and files, across 105 actions in five metros. Gate deletions and sandbox commands. | API key |
@@ -191,11 +196,14 @@ Services that connect to many apps for you and hand them to Paperclip through on
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
 | [Airtable](connectors/airtable.md) | Spreadsheet-database hybrid for structured team data. Agents work with the bases your Airtable sign-in or personal access token can reach. | Sign in with Airtable · Personal access token |
+| [Apollo](connectors/apollo.md) | B2B contact and company data. Agents search and enrich contacts and companies, manage accounts and lists, and inspect sequences. | API key · Sign in with Apollo |
+| [Attio](connectors/attio.md) | CRM. Agents search and manage records, companies, people, deals, lists, and notes. | Sign in with Attio |
 | [Bitly](connectors/bitly.md) | Link shortening and click analytics. Agents read links, QR codes, and click data. The grant covers Bitly's full tool list, including permanent link deletion and Sites publishing, so keep writes and deletes Off. | Sign in with Bitly · API key |
 | [ClickHouse](connectors/clickhouse.md) | Columnar database built for analytical queries over very large datasets. Agents query the ClickHouse Cloud service you name. | Sign in with ClickHouse |
 | [Enterpret](connectors/enterpret.md) | Customer feedback analysis. Agents ask about feedback themes and pull verbatim quotes with citations, through Enterpret's read-only server. Graph queries start on **Ask first**. | API key (auth token) · Sign in with Enterpret |
 | [Gauge](connectors/gauge.md) | AI-answer visibility and content workflows. Agents read brand mentions, SEO, and traffic data for one Gauge organization. Content tools can publish live to your CMS; set publish actions to **Ask first**. | Sign in with Gauge · API key |
 | [GSC Wizard](connectors/gsc-wizard.md) | Search performance from Google Search Console, Bing Webmaster, and analytics for the properties you connected in GSC Wizard. Some tools submit URLs for indexing; review those separately. | Sign in with GSC Wizard · MCP key |
+| [HubSpot](connectors/hubspot.md) | CRM. Agents search, list, and update contacts, list companies and deals, and create contacts, companies, deals, and notes. | Service Key or private app token |
 | [Mixpanel](connectors/mixpanel.md) | Product analytics for user and event behaviour. Agents work with the events and reports your Mixpanel account can reach. | Sign in with Mixpanel |
 | [Neon](connectors/neon.md) | Serverless Postgres with branching. Agents manage projects and branches, run SQL, and inspect schemas, optionally pinned to one project. Use a development project. | Sign in with Neon · API key |
 | [Okara](connectors/okara.md) | SEO and AI visibility audits, Reddit threads, and drafted posts and campaigns across your Okara projects. Sign-in leaves out publishing and ad spend, and write and destructive actions start on **Ask first**. | Sign in with Okara |
@@ -211,8 +219,12 @@ Google Sheets is the other common home for tabular data; it sits under [Google W
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
 | [Box](connectors/box.md) | Enterprise file storage and sharing. Agents work with the files and folders your Box integration can reach. | Your own OAuth app |
+| [Buffer](connectors/buffer.md) | Social media scheduling. Agents inspect connected channels, draft and schedule posts, capture ideas, and review post performance. A post can go out immediately and deletes can't be undone, so set those actions to **Ask first**. | API key |
+| [Canva](connectors/canva.md) | Designs, folders, and assets. Agents search, create, export, and comment on designs. | Sign in with Canva |
 | [Cloudinary](connectors/cloudinary.md) | Image and video hosting with on-the-fly transformation. Agents work with the assets your Cloudinary roles allow. | Sign in with Cloudinary |
 | [Ditto](connectors/ditto.md) | Product copy and style guides. Agents search approved text, check wording against your style guide, and create, edit, and translate text. Deletes are permanent, so set them to **Ask first**. | Sign in with Ditto · API key |
+| [Figma](connectors/figma.md) | Design files. Agents inspect files, nodes, versions, rendered images, and comments, and post comments. | Personal access token |
+| [Kitful](connectors/kitful.md) | SEO articles for your sites. Agents read sites, articles, and Google Search Console data and save drafts. Writing an article spends credits and publishing puts it live; both start on **Ask first**. | Sign in with Kitful |
 | [Webflow](connectors/webflow.md) | Visual website builder with a CMS behind it. Agents work with the sites and collections your Webflow roles allow. | Sign in with Webflow |
 | [Wix](connectors/wix.md) | Website builder and hosting. Agents work with the sites your Wix account can reach. | Sign in with Wix |
 
@@ -272,7 +284,7 @@ These hold the credential Paperclip uses to run models. They publish no actions 
 
 ### Chat channels — Experimental
 
-These give people a place to talk to an agent. They require an administrator to enable **Chat connectors** in the instance's experimental settings; the setting is off by default. The GitHub Code Review Bot is the exception: it's no longer experimental, so it's listed on every instance with no setting to turn on. Setup registers an app or bot with the provider and points it at a Paperclip webhook; one connection carries one agent.
+These give people a place to talk to an agent. They require the **Chat connectors** setting in the instance's experimental settings. It's on by default on Paperclip Cloud; on a self-hosted instance it's off by default, and an administrator turns it on. The GitHub Code Review Bot and Speko are the exceptions: they're available on every instance, with no setting to turn on. Setup connects the provider's app, bot, or voice agent to Paperclip; one connection carries one agent.
 
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
@@ -280,8 +292,8 @@ These give people a place to talk to an agent. They require an administrator to 
 | [Discord](connectors/discord.md) | Mention the agent in a server channel and Paperclip opens a thread, keeping it tied to one task. | Provider app registration |
 | [iMessage Photon](connectors/imessage-photon.md) | Message the agent from Apple Messages through a Photon Cloud project. Shared Pro lines carry direct messages; a dedicated line also carries groups you enable. | Provider app registration |
 | [Microsoft Teams](connectors/microsoft-teams.md) | Message the agent in a chat, a team channel, or a group chat. Needs a work or school Microsoft 365 organization; personal Teams accounts cannot complete the setup. | Provider app registration |
-| [Slack](connectors/slack.md) | Message the agent directly, or mention it in a channel to start a task from that thread. Set up separately from the Slack agent tool on the same page. | Provider app registration |
-| [Speko](connectors/speko.md) | Talk to an agent by voice from a task, and optionally by phone. | Provider API key |
+| [Slackbot](connectors/slack.md#slack-as-a-channel) | Message the agent directly, or mention it in a channel to start a task from that thread. A separate entry from the **Slack** agent tool, with its own credentials. | Provider app registration |
+| [Speko](connectors/speko.md) | Talk to an agent by voice from a task, and optionally by phone. Available on every instance, without **Chat connectors**. | Provider API key |
 | [Telegram](connectors/telegram.md) | Message the agent through a bot you create with BotFather. | Provider app registration |
 
 ## Can't find your app?

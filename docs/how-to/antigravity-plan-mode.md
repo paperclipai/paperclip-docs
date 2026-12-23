@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Review Edits With Antigravity /plan Mode
 seo_description: Prefix a Paperclip task comment with /plan so a Google Antigravity agent inspects your repo read-only and saves a Plan doc for approval.
 ---
@@ -18,7 +18,7 @@ This workflow keeps high-impact refactors, migrations, and cross-file changes re
 
 Before you start, confirm:
 
-1. **Google Antigravity is connected and assigned to an agent.** On a self-hosted host (`darwin-arm64` Apple Silicon macOS or `linux-x64`), run `paperclipai runtime setup antigravity` once, then select **Google Antigravity** as the agent's harness and connect either **Antigravity sign-in** or a **Gemini API key**. On Paperclip Cloud deployments that offer Google Antigravity, the runtime is bundled in the Cloud image and needs no local setup. See [Google Antigravity](../reference/adapters/antigravity.md) for full setup instructions.
+1. **Google Antigravity is connected and assigned to an agent.** On a self-hosted host (`darwin-arm64`, `darwin-x64`, `linux-x64`, or `linux-arm64`), run `paperclipai runtime setup antigravity` once, then select **Google Antigravity** as the agent's harness and connect either **Antigravity sign-in** or a **Gemini API key**. On Paperclip Cloud deployments that offer Google Antigravity, the runtime is bundled in the Cloud image and needs no local setup. See [Google Antigravity](../reference/adapters/antigravity.md) for full setup instructions.
 2. **The task is attached to a project with a repository workspace.** Isolated worktrees (when enabled on the project) give each task its own branch and working copy once you approve execution.
 3. **You are working in a task thread (not a 1:1 agent chat).** The `/plan` slash prefix applies to task threads.
 
@@ -47,7 +47,7 @@ Paperclip wakes the Antigravity agent in `planning` mode. During this turn, the 
 
 ## 3. Reviewing the saved Plan document
 
-When the planning turn finishes, the agent saves its proposal as a revisioned **Plan** document attached to the task, and Paperclip presents an approval card above the composer with **Approve plan** and **Request changes**.
+When the planning turn finishes, the agent saves its proposal as a revisioned **Plan** document attached to the task, and Paperclip presents a review card with **Approve plan** and **Revise…**.
 
 ![Google Antigravity inspecting a repository read-only in /plan mode and waiting for human approval on a structured Paperclip Plan document](../user-guides/screenshots/light/adapters/antigravity-plan-approval.png)
 
@@ -56,7 +56,7 @@ When the planning turn finishes, the agent saves its proposal as a revisioned **
 What to check before approving:
 
 - **File scope:** Confirm every file the agent plans to create or edit belongs in this change.
-- **Assumptions and edge cases:** If anything is ambiguous or overly broad, click **Request changes** and reply with corrections. The agent revises the Plan document in a new read-only turn without modifying workspace files.
+- **Assumptions and edge cases:** If anything is ambiguous or overly broad, click **Revise…** and describe your corrections. The agent revises the Plan document in a new read-only turn without modifying workspace files.
 - **Explicit confirmation required:** Switching the composer chip back to **Auto** or posting another comment does **not** automatically approve a pending plan. Use the approval card's **Approve plan** action when you are ready for implementation.
 
 > **If no plan was saved:** If an agent ends a Plan-mode turn without saving a new Plan document revision, Paperclip wakes it once to save the plan; if it still finishes without one, the task shows a recovery prompt so you can ask for the plan or switch out of Plan mode. See [Work modes](../guides/day-to-day/work-modes.md) for details.
@@ -95,9 +95,9 @@ After the implementation turn completes, verify both the code output and the run
 Keep these runtime boundaries in mind when using Google Antigravity with `/plan`:
 
 - **Per-turn execution only (`lifecycleMode: "per_turn"`):** Google Antigravity runs one turn at a time and does not support warm session reuse, including on warm plugin environments (Paperclip Computer, Daytona, and Unikraft). Each planning turn and the subsequent implementation turn run as clean, separate turns anchored to the saved Plan document.
-- **Session recovery is `unverified`:** Live ACP `session/load` resume is not verified against the pinned `1.5.2` server, so the capability profile keeps `recovery: unverified`. If a turn is interrupted or hits a transient Google `503` overload after retries exhaust, use **Retry** to continue cleanly in a fresh replacement turn with the same workspace and saved Plan document.
-- **`/swarm` is not supported in Plan or Ask mode:** Paperclip refuses experimental local-only `/swarm` requests in Plan mode, Ask mode, chats, Cloud/remote environments, or with Gemini API keys.
-- **Supported self-hosted platforms:** Local self-hosted execution is supported and verified on `darwin-arm64` (Apple Silicon macOS) and `linux-x64` (`darwin-x64` is unsupported; `linux-arm64` is statically verified only).
+- **Session recovery is `unverified`:** The capability profile keeps `recovery: unverified`.
+- **`/swarm` is not supported in Plan or Ask mode:** Paperclip refuses experimental `/swarm` requests in Plan mode, Ask mode, chats, or with Gemini API keys.
+- **Supported self-hosted platforms:** The pinned runtime has builds for `darwin-arm64` (Apple Silicon macOS), `darwin-x64` (Intel macOS), `linux-x64`, and `linux-arm64`.
 
 ---
 

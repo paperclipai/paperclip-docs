@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Environment Variables Reference
 seo_description: Every variable Paperclip reads for server configuration, plus the ones it injects into agent processes at runtime — the list to wire deployments from.
 ---
@@ -85,6 +85,7 @@ Use it when you are wiring a deployment, debugging a startup issue, or checking 
 | `PAPERCLIP_REATTACH_PHASE_CAP_MS` | `180000` (3 minutes) | The longest time, in milliseconds, a server holds back new runs and its assigned-work recovery sweep while it reattaches live runs a previous server left behind, counted from when the last of those runs became claimable. The phase ends early once there's nothing left to reattach or every run has settled. Values are clamped to 5000–600000; `0` or less turns the phase off, and a blank or non-numeric value uses the default. |
 | `PAPERCLIP_DB_RESPONSE_CAPTURE_WINDOW` | unset | Diagnostic only. Set to a UTC time window, `<start>/<end>` in ISO form such as `2026-11-17T10:00:00Z/2026-11-17T10:01:00Z`, to log row counts, timings, and sampled response sizes for the server's database queries during that window. The window can be at most 60 seconds long, must end in the future, and must start within the next 30 minutes; any other value is ignored. |
 | `PAPERCLIP_ISSUE_PRIVACY_MODE` | `enforce` | How private tasks and projects are enforced. `enforce` hides them from anyone without access. `shadow` only logs the reads it would deny, and `off` skips the check; use those two only to diagnose a rollout, never when private tasks must stay confidential. |
+| `PAPERCLIP_MEMBERSHIP_READ_CACHE_TTL_MS` | `5000` | How long, in milliseconds, the server reuses a read of company memberships, permission grants, and instance admin roles. Set to `0` to turn the cache off. A negative or non-numeric value falls back to the default. |
 | `PAPERCLIP_NATIVE_MCP_STDIO` | unset | Set on the **execution host**, not in task environments: a JSON array of local stdio MCP server bindings (`name`, `command`, `args`, `env`, `sha256`, `serialResource`) that Paperclip Runner offers to native sessions. Each command is checked against its digest before it runs. Read-only sessions leave these tools out. See [Local MCP tools on the execution host](../adapters/paperclip-runner.md#local-mcp-tools-on-the-execution-host). |
 | `PAPERCLIP_NATIVE_MCP_PROXY` | unset | Set on the execution host together with `PAPERCLIP_NATIVE_MCP_STDIO`: the path of the assigned Paperclip Runner executable. Neither variable is passed into configurable task environments or provider shells. |
 | `PAPERCLIP_RUNNER_PUBLIC_URL` | unset | The `wss:` address a [Paperclip Runner](../adapters/paperclip-runner.md) on a remote machine, such as an SSH machine, connects back to this server on. Paperclip adds the run's own path to it. It's needed when a remote environment other than a Daytona sandbox doesn't offer the sandbox provider's own WebSocket ingress; without either, the run stops with `runner_transport_ineligible`. An address that isn't `wss:`, or that has a user name, password, query string or fragment, stops the run with `runner_direct_wss_failed`. |
@@ -154,6 +155,7 @@ A malformed value (a stray sign, leading zeros, or an unrecognised token) makes 
 |---|---|---|
 | `PAPERCLIP_MANAGED_CONFIG` | unset (self-hosted) | Set only by the Paperclip Cloud harness. Holds one JSON document describing which experimental feature flags the harness manages for this instance, the plugin keys it declares for auto-install, and optionally the environments it provisions for you at boot (one sandbox, plus any number of plugin environments), the process variables a plugin may read, and the companies a plugin serves without saved configuration. **Absent** means self-hosted: no overlay, no behavior change. **Present but blank, or malformed, makes the server refuse to start.** |
 | `PAPERCLIP_AVAILABLE_HARNESSES` | unset | Read only on a Cloud-managed instance. A JSON array of harness IDs, such as `["claude_local","codex_local"]`, that limits which harnesses the web app offers when you add, import, or configure an agent. An ID covers its harness on both runners, so `codex_local` also allows Codex on Paperclip Runner. **Unset** leaves the choices as they are. An **empty array** allows none, and so does a value that isn't a JSON array of at most 128 IDs made of lowercase letters, digits, `_`, `:`, and `-`, starting with a letter; the server logs a warning when it ignores a value. The app reads the list from `availableHarnesses` in the `cloud` section of `GET /api/health`. |
+| `PAPERCLIP_NATIVE_CONNECTOR_YIELD_OVERRIDES` | unset | Read only on a Cloud-managed instance. A JSON object that maps connector slugs to `"native"` or `"yield"`, such as `{"slack":"yield"}`. `native` keeps new setup of that connector on Paperclip's own connector. `yield` lets Paperclip offer new setup through an [MCP aggregator](../../connectors/mcp-aggregators.md) instead, even for a connector that prefers its own setup, as long as every way to set the connector up needs an OAuth app you create with the provider. If the value is invalid, the server logs a warning and uses each connector's default. |
 
 You don't set this variable yourself. It exists so that a hosted instance gets its feature configuration from the fleet that runs it rather than from its own database, and it's documented here so you can recognise it in a running container's environment.
 
@@ -164,7 +166,7 @@ The value is a single JSON document:
   "v": 1,
   "mode": "cloud",
   "catalogVersion": "2026.720.0",
-  "features": { "enableApps": false, "enableCases": true },
+  "features": { "enableApps": false, "enableChatConnectors": true },
   "plugins": { "autoInstall": ["daytona", "remote-host"] },
   "environments": [
     { "name": "Daytona", "provider": "daytona", "config": { "target": "us" } },
@@ -194,7 +196,7 @@ Only an **absent** variable means self-hosted. Everything else is treated as a h
 - not valid JSON, or not a JSON object
 - carrying an unknown top-level key, or a `v` other than `1`, or a `mode` other than `"cloud"`
 - missing `features` or `plugins.autoInstall`
-- naming a feature key this build doesn't have, or one whose feature-catalog tier isn't `managed`
+- naming a feature key this build doesn't have, or one whose feature-catalog tier isn't `managed` (the retired `enableCases` and `enablePipelines` keys are skipped when their value is a boolean)
 - giving a non-boolean value for a feature, or a blank/duplicate plugin key
 - carrying a malformed `plugins.workerEnv` or `plugins.enabledCompanies` section — see [Plugin variables and company access](#plugin-variables-and-company-access)
 - carrying a malformed `environments` section — more than one sandbox entry, a `driver` other than `"sandbox"` or `"plugin"` (an explicit `null` counts), an unknown key inside an entry, a blank or repeated `name`, a blank `provider`, a `provider` that isn't also listed in `plugins.autoInstall`, a `config` that sets `provider` itself, a `config` or `driverConfig` key that looks like a credential, or a plugin entry that breaks the rules in [Plugin environments](#plugin-environments)
@@ -339,6 +341,22 @@ Each entry must be a lowercase company UUID. A few limits are worth knowing:
 
 Self-hosted instances have no managed document, so neither setting applies there.
 
+### Uninstalling a plugin from the fleet
+
+To take a plugin off your instances, list its catalog key in the optional `plugins.uninstall` array:
+
+```json
+"plugins": {
+  "autoInstall": ["daytona"],
+  "uninstall": ["example-extension"]
+}
+```
+
+- **Check the release first.** Only a build whose `server/src/services/managed-config-capabilities.json` lists the `pluginUninstall` capability accepts the key. An older build refuses to start, because `plugins` rejects unknown keys.
+- **Keys follow `autoInstall`.** Use the same catalog keys. The server refuses to start if a key is in both lists, or if an entry is blank, has surrounding whitespace, or repeats. A key the catalog doesn't know is logged and skipped.
+- **It runs at startup.** Each listed plugin that's installed is uninstalled before the auto-install pass, and its connector connections are archived. Its data isn't removed. A plugin that isn't installed is skipped.
+- **Its environments are archived.** Active environments that only the uninstalled plugin served are archived. Agents set to one of them go back to following the instance default. If the instance default was archived too, agents following it, and the default itself, move to the plugin environment marked `instanceDefault`; when there isn't one, no agent is moved.
+
 ### When the provider isn't ready
 
 Provisioning waits for the bundled-plugin startup pass to finish, then checks that the entry's provider plugin is installed, `ready`, **and** running a live worker. A plugin whose record says `ready` but whose activation failed has no worker and can't serve a lease, so that check matters.
@@ -385,8 +403,9 @@ These values are covered in more detail in [Secrets](./secrets.md).
 | `PAPERCLIP_STORAGE_S3_PREFIX` | Optional object key prefix. |
 | `PAPERCLIP_STORAGE_S3_FORCE_PATH_STYLE` | Enable path-style S3 requests when the provider needs them. |
 | `PAPERCLIP_DURABLE_AGENT_FILES` | Set to `true` to keep agents' personal files in S3, with the current version recorded in Postgres. Needs `s3` storage and a one-time import of existing files. Removing it later doesn't move files back to disk. See [Storage → Opt-in: keep agent files in S3](storage.md#opt-in-keep-agent-files-in-s3). |
+| `PAPERCLIP_COMPUTER_UPLOAD_MAX_BYTES` | Maximum size, in bytes, of one file you send to an agent's Paperclip Computer. Defaults to `10737418240` (10 GiB), which also applies when the value isn't a positive whole number. A larger file is refused with `413` and code `file_too_large`. See [Computer Transfers](../api/computer-transfers.md#create-an-upload-session). |
 | `PAPERCLIP_IMPORT_ZIP_MAX_BYTES` | Maximum size, in bytes, of a company-import `.zip` upload. Defaults to `1073741824` (1 GB). Set it higher to accept larger packages, or lower to tighten the cap. Values are clamped to the range 1 byte – 64 GiB; anything non-numeric, fractional-to-zero, or out of range falls back to the 1 GB default. |
-| `PAPERCLIP_ALLOWED_ATTACHMENT_TYPES` | Comma-separated list of the file types Paperclip accepts on asset uploads (`POST /api/companies/{companyId}/assets/images`), on files that arrive through chat and email channels, and on files sent out through chat channels. Each entry is an exact MIME type (`application/pdf`), a pattern ending in `/*` or `.*` (`image/*`), or `*` for any type, for example `image/*,application/pdf`. Your list replaces the default instead of adding to it, so include every type you still need. Unset or empty keeps the default: PNG, JPEG, WebP, GIF, HEIC, and HEIF images; MPEG, MP4, Ogg, WAV, and WebM audio; MP4, M4V, WebM, and QuickTime video; PDF, plain text, Markdown, CSV, JSON, HTML, and zip; and Word, Excel, PowerPoint, and OpenDocument (`.odt`, `.ods`, `.odp`) files. SVG images are accepted on the asset upload either way. Task attachments uploaded through the board or the API aren't checked against this list; ones uploaded through the MCP server are. The server reads it at startup. |
+| `PAPERCLIP_ALLOWED_ATTACHMENT_TYPES` | Comma-separated list of the file types Paperclip accepts on asset uploads (`POST /api/companies/{companyId}/assets/images`), record attachment uploads (`POST /api/companies/{companyId}/records/{recordId}/attachments`), on files that arrive through chat and email channels, and on files sent out through chat channels. Each entry is an exact MIME type (`application/pdf`), a pattern ending in `/*` or `.*` (`image/*`), or `*` for any type, for example `image/*,application/pdf`. Your list replaces the default. Unset or empty keeps the default: PNG, JPEG, WebP, GIF, HEIC, and HEIF images; MPEG, MP4, Ogg, WAV, and WebM audio; MP4, M4V, WebM, and QuickTime video; PDF, plain text, Markdown, CSV, JSON, HTML, and zip; and Word, Excel, PowerPoint, and OpenDocument (`.odt`, `.ods`, `.odp`) files. SVG images are accepted on asset and record attachment uploads either way. Task attachments uploaded through the board or the API aren't checked against this list; ones uploaded through the MCP server are. The server reads it at startup. |
 
 ---
 
@@ -591,6 +610,7 @@ A script that uses the `paperclip()` client from `paperclipai/sdk` in Node reads
 | `PAPERCLIP_COMPANY_ID` | Company ID or reference, when you don't pass `company`. |
 | `PAPERCLIP_PROFILE` | Name of a saved profile to use, when you don't pass `profile`. |
 | `PAPERCLIP_AUTH_STORE` | Path to the stored board sign-in file. Without it, the client reads `auth.json` in `PAPERCLIP_HOME`, or `~/.paperclip/auth.json`. |
+| `PAPERCLIP_CONTEXT` | Path to a saved context file to read in place of `~/.paperclip/context.json`. If that file can't be read, the client falls back to `~/.paperclip/context.json`. Ignored when you pass `homeDir`. |
 
 ---
 
@@ -641,7 +661,7 @@ Each entry needs a non-empty `id`; `label` is optional and defaults to the `id`.
 { "claude_local": ["claude-opus-5-5", "claude-sonnet-5-5"], "codex_local": ["gpt-6.1-sol", "gpt-6-luna"] }
 ```
 
-Onboarding tests the first model. If the test reports that the model isn't available, it tries the next one, and it keeps the first model the test doesn't refuse (or the last one in the list). Only `claude_local` and `codex_local` entries are used.
+Onboarding tests the first model. If the test reports that the model isn't available, it tries the next one, and it keeps the first model the test doesn't refuse (or the last one in the list). Only `claude_local`, `codex_local`, `grok_local`, and `antigravity_runtime` entries are used.
 
 The whole value is ignored, and onboarding tests the agent with the model it would use without this variable, when any of these is true:
 
@@ -702,6 +722,14 @@ The [Tailscale connector](../../connectors/tailscale.md) runs its own private Ta
 | `PAPERCLIP_TAILSCALED` | `tailscaled` | The `tailscaled` command Paperclip starts for each connection's device. A bare name is looked up on the server's `PATH`; give a full path if the program isn't there. |
 
 Both can go in your `.env` file like any other server setting. Restart the server after you change them. If Paperclip can't start the programs, connecting a tailnet fails with *"Tailscale sign-in could not start. Check that Tailscale is installed, then try again."*
+
+One more setting controls the devices themselves:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PAPERCLIP_TAILSCALE_MTU` | unset (no override) | MTU, in bytes, for the `tailscaled` device Paperclip starts for each connection. Must be a whole number from `576` to `1500`. Paperclip passes it to `tailscaled` as `TS_DEBUG_MTU`. |
+
+If the value isn't a whole number in that range, Paperclip doesn't start the device, and the server log records `Invalid PAPERCLIP_TAILSCALE_MTU; expected an integer between 576 and 1500`.
 
 ---
 

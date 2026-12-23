@@ -966,9 +966,11 @@ export const CAPTURE_TARGETS = [
     route: "/{prefix}/activity/budgets",
     dependsOn: ["ui/src/pages/Costs.tsx", "ui/src/components/BudgetPolicyCard.tsx"],
     wait: 2000,
-    scrollTo: { css: 'xpath=(//*[@data-slot="card"][.//*[@data-slot="card-title" and normalize-space()="Larkspoon"]][.//*[@data-slot="card-description"]])[last()]' },
+    // Larkspoon's spend budget card ("Monthly UTC budget"), not its attempted-run cap card ("… attempted-run cap"),
+    // which sits after it under Organization Budgets since v2026.1221.0.
+    scrollTo: { css: 'xpath=(//*[@data-slot="card"][.//*[@data-slot="card-title" and normalize-space()="Larkspoon"]][.//*[@data-slot="card-description" and not(contains(., "attempted-run"))]])[last()]' },
     // padTop 6: the section description sits just above the card
-    clip: { css: 'xpath=(//*[@data-slot="card"][.//*[@data-slot="card-title" and normalize-space()="Larkspoon"]][.//*[@data-slot="card-description"]])[last()]', pad: 16, padTop: 6 },
+    clip: { css: 'xpath=(//*[@data-slot="card"][.//*[@data-slot="card-title" and normalize-space()="Larkspoon"]][.//*[@data-slot="card-description" and not(contains(., "attempted-run"))]])[last()]', pad: 16, padTop: 6 },
   },
   {
     // "By agent" card on Audit → Costs: Otto's row expanded into per-model lines (Opus and Sonnet).
@@ -1073,13 +1075,14 @@ export const CAPTURE_TARGETS = [
       { click: { role: "button", name: "Run test" } },
       { waitMs: 6000 },
       { waitFor: { text: "Couldn't connect" } },
-      // Test details stays closed, as the card reads right after a failed test.
+      // Test details opens on its own after a failed test.
       { scrollTo: { css: '[aria-label="Runtime test"]' } },
       { waitMs: 600 },
     ],
-    // The whole card: title, description, Retry test and the closed Test details row, with its bottom border.
-    // Less than the 12 px gap to the cards above, so none of them shows at the top edge.
-    clip: { css: '[aria-label="Runtime test"]', pad: 10 },
+    // The card from its title down to the failed "Cursor version probe failed." line; the 10 px pad is less than
+    // the 12 px gap to the cards above. maxHeight ends the frame 6 px below that line, above the probe's detail
+    // (the stub CLI's "docs screenshots: the real agent CLI is disabled", shown since v2026.1221.0) and its hint.
+    clip: { css: '[aria-label="Runtime test"]', pad: 10, maxHeight: 272 },
   },
   // Saltmarsh before the CEO exists (seed/saltmarsh, phase 1).
   { name: "agents/agents-list-empty", phase: "saltmarsh-empty", route: "/{salPrefix}/agents/all", dependsOn: ["ui/src/pages/Agents.tsx"], viewport: { width: 1340, height: 900 }, clip: { css: "main", maxHeight: 440 } },
@@ -1580,8 +1583,8 @@ export const CAPTURE_TARGETS = [
     name: "issues/run-failure",
     block: "/api/issues/[^/]+/read", // keep the seeded unread state
     route: "/{prefix}/issues/LAR-28",
-    dependsOn: ["ui/src/components/ProviderFailureNotice.tsx"],
-    readyText: "Authentication failed",
+    dependsOn: ["ui/src/components/ProviderFailureNotice.tsx", "ui/src/components/ExecutionBlockerNotice.tsx"],
+    readyText: "Sign-in required", // the authentication label since v2026.1221.0 (was "Authentication failed")
     clip: { css: 'main [data-task-chat-shell] > [role="note"]', pad: 16 },
   },
   {
@@ -1733,12 +1736,14 @@ export const CAPTURE_TARGETS = [
     name: "execution-policy/changes-requested",
     route: "/{prefix}/issues/LAR-25",
     block: "/api/issues/[^/]+/read", // keep the seeded unread state
-    dependsOn: ["ui/src/components/task-chat/TaskChatThreadView.tsx"],
+    dependsOn: ["ui/src/components/task-chat/TaskChatThreadView.tsx", "ui/src/components/task-chat/TaskChatRunnerTimeline.tsx"],
     readyText: "Over to Nora",
     viewport: { width: 1240, height: 900 },
-    // Lena's run message arrives after the comments; wait for it so both themes show the same thread
-    steps: [{ waitFor: { text: "Fixing Sam's two review notes" }, reload: true }, { waitMs: 800 }],
-    alignTop: { text: "Two things. The price can't say", fitEnd: true },
+    // Lena's run reply arrives after the comments; wait for it so both themes show the same thread.
+    // Its preamble ("Fixing Sam's two review notes.") is folded behind the "Bash" work disclosure.
+    steps: [{ waitFor: { text: "Price now reads from plan config" }, reload: true }, { waitMs: 800 }],
+    // Start at Pip's hero image; the stage's Approval required card below the thread lets the scroller reach Sam.
+    alignTop: { text: "Swapped the hero for the kitchen-table illustration", fitEnd: true },
     clip: { testid: "task-chat-scroller", maxHeight: 756 }, // ends between Sam's last line and its "1d ago"
   },
   {

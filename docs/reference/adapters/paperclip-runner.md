@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Paperclip Runner Setup and Providers
 seo_description: Configure Paperclip Runner for native agent sessions. Choose a supported provider, set permissions and model access, and understand runtime limits.
 ---
@@ -134,7 +134,7 @@ Pi also needs its pinned runtime installed on the execution host before it can r
 
 | Provider | Runtime and setup |
 | --- | --- |
-| **Codex** (`codex`) | Native Codex app-server route, pinned to Codex `0.170.0`. Configure an OpenAI connection or another compatible Responses route. |
+| **Codex** (`codex`) | Native Codex app-server route, pinned to Codex `0.177.4`. Configure an OpenAI connection or another compatible Responses route. |
 | **OpenCode** (`opencode`) | Native OpenCode server route, pinned to `1.18.34`. Use a model in `provider/model` form. |
 | **ACP agents → Claude** (`acpx`, `claude`) | Qualified Claude ACP runtime — Claude Agent SDK `0.3.328`, which runs Claude Code `2.1.328`. Configure a Claude-compatible AI connection. |
 | **Grok Build** (`acpx`, `grok`) | Qualified Grok Build runtime. See [Grok setup](grok-local.md#grok-build-on-paperclip-runner). |
@@ -156,7 +156,7 @@ Managed providers need operator-prepared profiles; they are not configured by pa
 ## Configure an agent
 
 1. Edit the agent and set **Harness** to **Paperclip Runner**. It's listed under **Advanced**, and only while the **Paperclip Runner** experimental setting is on. When you switch an existing agent this way, the form converts its settings to the matching Runner profile: ACP Claude, Pi, or Grok for a Claude, Pi, or Grok agent, OpenCode for an OpenCode agent, Cursor Cloud for a Cursor Cloud agent, and Codex for any other.
-2. For a Codex, OpenCode, Claude, Pi, or Grok profile, and for agents whose harness is Google Antigravity or GitHub Copilot, the form hides the Runner's own **Harness** and **ACP agent** lists, because the harness choice already sets the profile. Those lists still appear for some other Runner providers, such as Cursor or Kimi Code on ACP.
+2. For a Codex, OpenCode, Claude, Pi, Grok, or Cursor Cloud profile, and for agents whose harness is Google Antigravity or GitHub Copilot, the form hides the Runner's own **Harness** and **ACP agent** lists, because the harness choice already sets the profile. Those lists still appear for some other Runner providers, such as Cursor or Kimi Code on ACP.
 3. Select a model. When you edit a saved agent, choose a compatible **Connection** for Codex, OpenCode, Claude, Grok, Pi, GitHub Copilot, or Google Antigravity; Cursor, Cursor Cloud, and Kimi Code use their secret-backed credential environment instead.
 4. Choose the execution environment and review permissions. Cursor Cloud skips this step: Cursor hosts the execution environment, and the form doesn't show an environment picker.
 5. Save and use **Test Environment** before assigning work.
@@ -398,7 +398,7 @@ If you've already saved a Google account, setup offers to reuse it.
 - **On the Paperclip host**, it checks the selected connection and exact model. If the runtime is missing or damaged, you see *"Paperclip could not complete the local Google Antigravity installation check."* Ask your instance operator to repair the runtime.
 - **In a cloud environment**, it checks that the environment has the verified runtime, and Google checks your sign-in or API key and the model on the agent's first run. If the runtime is missing, Test reports *"This cloud environment does not have the current Google Antigravity runtime. Use the current Paperclip runner image for this environment."*
 
-**Run a swarm (experimental).** When an instance admin turns on **Google Antigravity swarm** under **Settings → Experimental**, you can start a comment with `/swarm` on the task of an Antigravity agent that uses a Google sign-in, followed by what you want done. Antigravity then runs its native swarm: a coordinator, helpers, and a checker working together in the task folder. Send it from a comment on an existing task in Auto mode, and leave the message's model and effort choices empty, because the swarm uses the agent's configured model. The swarm runs in Antigravity's auto mode, which approves helper actions without asking, and helper shell commands aren't kept inside the task folder. If the swarm can't run, Paperclip tells you why instead of handling your comment as a normal request.
+**Run a swarm (experimental).** When an instance admin turns on **Google Antigravity swarm** under **Settings → Experimental**, you can start a comment with `/swarm` on the task of an Antigravity agent that uses a Google sign-in, followed by what you want done. Antigravity then runs its native swarm: a coordinator, helpers, and a checker working together in the task folder. The swarm runs on the pinned Google Antigravity CLI. If the host doesn't have it, the swarm is refused with a message asking you to run [`paperclipai runtime setup antigravity-cli`](../cli/runtime.md) as the user that runs Paperclip. Send it from a comment on an existing task in Auto mode, and leave the message's model and effort choices empty, because the swarm uses the agent's configured model. The swarm runs in Antigravity's auto mode, which approves helper actions without asking, and helper shell commands aren't kept inside the task folder. If the swarm can't run, Paperclip tells you why instead of handling your comment as a normal request.
 
 Antigravity agents run one turn at a time. For how that interacts with warm environments, see [Sessions and task modes](#sessions-and-task-modes).
 
@@ -449,9 +449,9 @@ Existing `cursor`, `cursor_cloud`, `grok_local`, `claude_local`, `codex_local`, 
 
 ## Sandbox images and runtime versions
 
-When native Codex runs in a remote sandbox, the Runner checks the Codex version installed there before it starts. It doesn't have to match the `0.170.0` install pin: a different version is noted in the run log, and the Codex app-server itself decides whether it can run.
+When native Codex runs in a remote sandbox, the Runner checks the Codex version installed there before it starts. It doesn't have to match the `0.177.4` install pin: a different version is noted in the run log, and the Codex app-server itself decides whether it can run.
 
-Some Codex models need a newer CLI when you sign in with ChatGPT: `gpt-6.2-sol` and `gpt-6.2-astra` need `0.169.1` or newer, `gpt-6.1-sol` needs `0.159.0` or newer, and `gpt-6-sol` and `gpt-6-luna` need `0.157.0` or newer. If a fresh run's sandbox has a Codex release that's too old for the selected model, the Runner switches to the closest older model in the same family before launch, or to `gpt-5.6-sol`, which has no minimum CLI version. The task shows a warning such as *"Using gpt-5.6-sol because the sandbox's Codex 0.156.1 does not support gpt-6-sol."*, and the run log records a `runner.model_fallback` event. The agent and task settings keep the model you asked for. Update the sandbox's Codex CLI to use it.
+Some Codex models need a newer CLI when you sign in with ChatGPT: `gpt-6.3-astra` needs `0.177.3` or newer, `gpt-6.2-sol` and `gpt-6.2-astra` need `0.169.1` or newer, `gpt-6.1-sol` needs `0.159.0` or newer, and `gpt-6-sol` and `gpt-6-luna` need `0.157.0` or newer. If a run's sandbox has a Codex release that's too old for the selected model, the Runner switches to the closest older model in the same family before launch, or to `gpt-5.6-sol`, which has no minimum CLI version. The task gets a warning that names the model in use, the sandbox's Codex version, and the model you asked for, and the run log records a `runner.model_fallback` event. The agent and task settings keep the model you asked for. Update the sandbox's Codex CLI to use it.
 
 ACP agents on the Runner use the Claude Code and Codex versions bundled with the Runner itself, so there's no sandbox CLI to fall back from. If you pick a model that needs a newer CLI than the Runner bundles, the run stops before it starts with `paperclip_runner_claude_cli_version_incompatible` or `paperclip_runner_codex_cli_version_incompatible`, and the message names both versions:
 
@@ -459,7 +459,7 @@ ACP agents on the Runner use the Claude Code and Codex versions bundled with the
 <model> requires Claude Code <minimum> or newer; this Paperclip Runner bundles Claude Code <bundled version>. Choose another model or use the legacy Claude runner until the Runner is updated.
 ```
 
-The Codex message reads the same way. The versions bundled today, Claude Code `2.1.328` and Codex `0.170.0`, already meet the minimums for Claude Fable 5.2 and GPT-6.2, so neither model hits this check.
+The Codex message reads the same way. The versions bundled today, Claude Code `2.1.328` and Codex `0.177.4`, already meet the minimums for Claude Fable 5.2, GPT-6.2, and GPT-6.3 Astra, so none of these models hits this check.
 
 If you build your own sandbox images, keep two things in mind when you upgrade:
 

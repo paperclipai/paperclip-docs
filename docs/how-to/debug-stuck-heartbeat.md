@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Debug a Stuck Heartbeat
 seo_description: The handful of symptoms behind almost every agent-not-working report, each diagnosed from the Run history on the agent's detail page.
 ---
@@ -108,7 +108,7 @@ Pull requests work the same way. When a Runner agent registers a pull request as
 
 **Symptom.** A task or run on [Paperclip Runner](../reference/adapters/paperclip-runner.md) shows a red notice such as **Claude: Rate limit reached** instead of a generic failure.
 
-**Cause.** The model provider reported a problem. The title gives the provider and one of these reasons: *Rate limit reached*, *Usage allowance exhausted*, *Authentication failed*, *Access denied*, *Model unavailable*, *Request rejected*, *Provider at capacity*, *Provider timed out*, or *Provider error*. Below that you get the provider's own message, *Failed before work started* or *Failed during work*, and the HTTP status, provider code, and request ID when they're available.
+**Cause.** The title gives the provider and one of these reasons: *Rate limit reached*, *Usage allowance exhausted*, *Sign-in required*, *Access denied*, *Model unavailable*, *Request rejected*, *Provider at capacity*, *Provider timed out*, or *Provider error*.
 
 **Fix.** Act on the message: wait out a rate limit, add allowance, reconnect the account, or pick another model. Separately, when a run fails during startup and the provider reported a rate limit, or a usage limit with a reset time, Paperclip waits that out, for at most 24 hours, before its next attempt. If it says *Paperclip will retry automatically.*, you can leave it alone. If **Retry** is there, click it once you've fixed the cause.
 
@@ -279,7 +279,7 @@ A run on a server whose host wasn't recorded asks the same thing in different wo
 
 Other things an earlier run held can wait for the same answer when they were saved before Paperclip recorded which server held them, such as a sandbox lease, a sandbox cleanup, a workspace save, or the run's result handling. The task names what is held, for example *A sandbox lease from this task’s earlier run was recorded before Paperclip stored which server held it, so Paperclip can’t verify that the server stopped. It stays reserved until then.* Confirm in the same way. The task then shows what's being released, such as *Releasing the sandbox lease…* If the held item changed after Paperclip asked, the confirmation is refused with *This record changed since recovery asked. Refresh the task and inspect its run.*, so refresh the task and confirm what it shows now.
 
-A local run can ask a similar question about the agent itself. If the server restarted after it started the agent but before it recorded the agent's process, the task says *Paperclip can't confirm that the previous run stopped. The server restarted after it started the agent but before it recorded the agent's process. If no agent is still working on this task, a board operator can confirm that it stopped, and your Retry starts right away. Your message is saved.* Check the server host for an agent process still working on the task, such as a `codex` or `claude` process. Then click **Confirm it stopped**, answer *How did you confirm that no agent is still working on this task?*, and click **Confirm and resume**. The task shows *Starting your Retry…* If Paperclip still finds a runner for that run on the host, it refuses with *A runner for this run is still running on this host. Stop it first.*
+A local run can ask a similar question about the agent itself. If the server restarted after it started the agent but before it recorded the agent's process, the task says *Paperclip can't confirm that the previous run stopped. The server restarted after it started the agent but before it recorded the agent's process. If no agent is still working on this task, a user can confirm that it stopped, and your Retry starts right away. Your message is saved.* Check the server host for an agent process still working on the task, such as a `codex` or `claude` process. Then click **Confirm it stopped**, answer *How did you confirm that no agent is still working on this task?*, and click **Confirm and resume**. The task shows *Starting your Retry…* If Paperclip still finds a runner for that run on the host, it refuses with *A runner for this run is still running on this host. Stop it first.*
 
 Only a company owner or admin, an instance admin, or a board user on a local trusted instance can confirm. Anyone else sees *Paperclip is waiting to confirm that the previous server stopped.*
 
@@ -381,7 +381,7 @@ Two other cases also protect a person's message. If a server restart loses the w
 
 **Fix.** Usually nothing. The task shows as working, without a **Retry** button, and Paperclip tries again about once a minute, up to 10 times. After a credential rejection, the server asks its usual credential source for fresh credentials before the next try. A plain *access denied*, or a server that can't load any credentials at all, isn't treated as a temporary outage and fails the run.
 
-Paperclip only promises an automatic retry when one is actually scheduled. If no storage retry gets scheduled, for example because the run is held for recovery under another failure code, or the retry was refused or replaced by a case handoff, nothing retries it, and the message says so instead:
+Paperclip only promises an automatic retry when one is actually scheduled. If no retry gets scheduled, for example because the run is held for recovery under another failure code, or the retry was refused, nothing retries it, and the message says so instead:
 
 - *File storage was unavailable, so this attempt stopped before it could save its work. Paperclip is not retrying it automatically. Retry or send a message to continue.*
 - *File storage rejected Paperclip's storage credentials (they may have expired or been rotated), so this attempt stopped before it could save its work. Paperclip is not retrying it automatically. Retry or send a message to continue.*

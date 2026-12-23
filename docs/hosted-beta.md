@@ -85,7 +85,7 @@ Use **Plugins** to see the available connections and authorize access.
 <summary>Does Paperclip collect analytics while I use the beta?</summary>
 <div class="accordion-body">
 
-It can. When product analytics is on, Paperclip uses analytics, and session recordings where they're turned on, to improve the product. Recordings hide what you type and your messages, documents, and connected accounts, but may show page names like task titles.
+It can. When product analytics is on, Paperclip uses analytics, and session recordings where they're turned on, to improve the product. Recordings hide what you type, secrets, and connected-account data. Task descriptions, documents, and chat messages are masked as well, unless work content in recordings is turned on and the company has no Google, Slack, aggregator, or router connection and no Slack chat channel. They may show page names like task titles.
 
 See the [privacy policy](https://paperclip.ing/privacy/) for details.
 

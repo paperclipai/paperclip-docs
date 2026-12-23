@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Circleback Meeting Notes Connector
 seo_description: Let agents search Circleback meetings, transcripts, and action items, and see meetings as interactive cards in task chat. Setup, access, and fixes.
 ---
@@ -35,7 +35,7 @@ Two kinds of action deserve a closer look before agents run on their own:
 - **Sharing.** Circleback's share actions can share meetings and folders with other people or with anyone who has the link. Paperclip treats them as writes.
 - **Deleting.** `DeleteActionItem`, `DeleteTag`, and `DeleteFolder` are destructive, and a delete can't be undone.
 
-Set share and delete actions to **Ask first** on the **Permissions** tab. Searching and reading meetings, transcripts, action items, calendar events, and emails can stay **Allowed**. Paperclip treats a tool it hasn't reviewed as a write, so check the action list again when Circleback adds tools. See [Set action permissions](action-permissions.md).
+Set share and delete actions to **Ask first** on the **Permissions** tab. Searching and reading meetings, transcripts, action items, calendar events, and emails can stay **Allowed**. Paperclip treats a tool it hasn't reviewed as a write, or as destructive when the tool marks itself destructive, so check the action list again when Circleback adds tools. See [Set action permissions](action-permissions.md).
 
 Meeting transcripts and connected email often hold confidential material. Only give this connection to agents whose work needs it.
 

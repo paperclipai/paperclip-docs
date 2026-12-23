@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Responsibilities API
 seo_description: Routes behind the experimental Areas & Responsibilities dashboard: areas, responsibilities, bars, dashboard conversations, and routine offers.
 ---
@@ -121,7 +121,7 @@ A person builds and edits their dashboard in a conversation with an agent. Each 
 | `POST` | `/api/issues/{issueId}/dashboard-changes/{interactionId}/decline` | Decline it. |
 | `POST` | `/api/responsibility-dashboard-versions/{id}/restore` | Go back to a saved version. Board only. |
 
-Only the person whose dashboard it is can start a conversation, accept, decline, or restore. Any other person gets `404`; an agent gets `403` (`Board access required`), except that on accept and decline an agent that can't read the conversation task gets `404`. Only the agent in the conversation can propose. Without an `agentId`, Paperclip picks an agent that can take work, preferring a top-level CEO. A `create` conversation is titled `Create my dashboard` and opens with interview questions; `edit` is titled `Edit my dashboard`.
+Only the person whose dashboard it is can start a conversation, accept, decline, or restore. Any other person gets `404`; an agent gets `403` (`User access required`), except that on accept and decline an agent that can't read the conversation task gets `404`. Only the agent in the conversation can propose. Without an `agentId`, Paperclip picks an agent that can take work, preferring a top-level CEO. A `create` conversation is titled `Create my dashboard` and opens with interview questions; `edit` is titled `Edit my dashboard`.
 
 A proposal is an ordered list of up to 60 changes. Each has an `op`: `add_area`, `rename_area`, `remove_area`, `add_responsibility`, `reword_responsibility`, `move_responsibility`, or `remove_responsibility`. Removals need a `reason`.
 

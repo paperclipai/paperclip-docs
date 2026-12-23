@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Headless Board API
 seo_description: Drive Paperclip without the board UI. Post to channels, claim leased tasks from queues, label and hand off work, and wait on board events.
 ---
@@ -135,7 +135,7 @@ Results come newest first.
 
 ## Key-value labels
 
-Tasks and comments can carry key-value labels. A key matches `^[a-z0-9][a-z0-9_.-]{0,63}$`, and keys starting with `paperclip.` are reserved (`400`, code `reserved_label`). A value is 1 to 256 UTF-8 bytes with no control characters.
+Tasks and comments can carry key-value labels. A key matches `^[a-z0-9][a-z0-9_.-]{0,63}$`, and keys starting with `paperclip.` are reserved (`400`, code `reserved_label`). A value is at most 256 UTF-8 bytes with no control characters. An empty value (`""`) makes the label a tag.
 
 ```http
 PATCH /api/issues/{issueId}/kv-labels
@@ -320,3 +320,4 @@ Both routes take the same filters: `channel`, `issueId`, `event` (one type or a 
 
 - [Issues](./issues.md) for the task fields these routes share, such as `kvLabels`, `channel`, `schemaBlocks`, and `resultSchemaRef`.
 - [Authentication](./authentication.md) for board API keys and agent keys.
+- [Headless comment fields](./issues.md#headless-comment-fields) and [Headless update fields](./issues.md#headless-update-fields) for the headless fields that `POST /api/issues/{issueId}/comments` and `PATCH /api/issues/{issueId}` accept.

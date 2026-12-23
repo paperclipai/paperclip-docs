@@ -235,6 +235,10 @@
               "file": "../docs/connectors/1password.md"
             },
             {
+              "title": "21st Dev",
+              "file": "../docs/connectors/21st-dev.md"
+            },
+            {
               "title": "AgentMail",
               "file": "../docs/connectors/agentmail.md"
             },
@@ -247,12 +251,20 @@
               "file": "../docs/connectors/anthropic.md"
             },
             {
+              "title": "Apollo",
+              "file": "../docs/connectors/apollo.md"
+            },
+            {
               "title": "Arcade",
               "file": "../docs/connectors/arcade.md"
             },
             {
               "title": "Asana",
               "file": "../docs/connectors/asana.md"
+            },
+            {
+              "title": "Attio",
+              "file": "../docs/connectors/attio.md"
             },
             {
               "title": "AWS",
@@ -275,8 +287,16 @@
               "file": "../docs/connectors/browser-use-cloud.md"
             },
             {
+              "title": "Buffer",
+              "file": "../docs/connectors/buffer.md"
+            },
+            {
               "title": "Calendly",
               "file": "../docs/connectors/calendly.md"
+            },
+            {
+              "title": "Canva",
+              "file": "../docs/connectors/canva.md"
             },
             {
               "title": "Circleback",
@@ -307,6 +327,10 @@
               "file": "../docs/connectors/context7.md"
             },
             {
+              "title": "Customer.io",
+              "file": "../docs/connectors/customer-io.md"
+            },
+            {
               "title": "Daytona",
               "file": "../docs/connectors/daytona.md"
             },
@@ -319,6 +343,10 @@
               "file": "../docs/connectors/ditto.md"
             },
             {
+              "title": "Dropbox",
+              "file": "../docs/connectors/dropbox.md"
+            },
+            {
               "title": "Enterpret",
               "file": "../docs/connectors/enterpret.md"
             },
@@ -329,6 +357,10 @@
             {
               "title": "Executor",
               "file": "../docs/connectors/executor.md"
+            },
+            {
+              "title": "Figma",
+              "file": "../docs/connectors/figma.md"
             },
             {
               "title": "Firecrawl",
@@ -354,24 +386,12 @@
                   "file": "../docs/connectors/github-setup.md"
                 },
                 {
-                  "title": "GitHub App (Bot Identity)",
-                  "file": "../docs/connectors/github-app-bot-identity.md"
-                },
-                {
-                  "title": "Set Up a Bot Identity",
-                  "file": "../docs/connectors/github-app-bot-identity-tutorial.md"
-                },
-                {
                   "title": "Understanding Review Bots",
                   "file": "../docs/connectors/understanding-github-review-bots.md"
                 },
                 {
                   "title": "Set Up a Review Bot",
                   "file": "../docs/connectors/github-review-bot-setup.md"
-                },
-                {
-                  "title": "Visual Diff Review Bot",
-                  "file": "../docs/connectors/github-review-bots-visual-diff.md"
                 },
                 {
                   "title": "Review PRs With Open Models",
@@ -448,6 +468,10 @@
               "file": "../docs/connectors/honcho.md"
             },
             {
+              "title": "HubSpot",
+              "file": "../docs/connectors/hubspot.md"
+            },
+            {
               "title": "Hugging Face",
               "file": "../docs/connectors/hugging-face.md"
             },
@@ -458,6 +482,10 @@
             {
               "title": "Jira",
               "file": "../docs/connectors/jira.md"
+            },
+            {
+              "title": "Kitful",
+              "file": "../docs/connectors/kitful.md"
             },
             {
               "title": "Linear",
@@ -510,6 +538,10 @@
             {
               "title": "OpenRouter",
               "file": "../docs/connectors/openrouter.md"
+            },
+            {
+              "title": "Otter.ai",
+              "file": "../docs/connectors/otter-ai.md"
             },
             {
               "title": "PagerDuty",
@@ -602,6 +634,10 @@
             {
               "title": "Todoist",
               "file": "../docs/connectors/todoist.md"
+            },
+            {
+              "title": "Trello",
+              "file": "../docs/connectors/trello.md"
             },
             {
               "title": "Unikraft",
@@ -748,6 +784,10 @@
         {
           "title": "Chat-Style Tasks",
           "file": "../docs/experimental/task-chat.md"
+        },
+        {
+          "title": "Record Databases",
+          "file": "../docs/experimental/record-databases.md"
         },
         {
           "title": "Cases",
@@ -1024,6 +1064,14 @@
           "file": "../docs/reference/api/folders.md"
         },
         {
+          "title": "Records",
+          "file": "../docs/reference/api/records.md"
+        },
+        {
+          "title": "Computer Transfers",
+          "file": "../docs/reference/api/computer-transfers.md"
+        },
+        {
           "title": "Company Skill Policy",
           "file": "../docs/reference/api/company-skill-policy.md"
         },
@@ -1254,6 +1302,14 @@
         {
           "title": "Asset",
           "file": "../docs/reference/cli/asset.md"
+        },
+        {
+          "title": "Records",
+          "file": "../docs/reference/cli/records.md"
+        },
+        {
+          "title": "Computer",
+          "file": "../docs/reference/cli/computer.md"
         },
         {
           "title": "Feedback",

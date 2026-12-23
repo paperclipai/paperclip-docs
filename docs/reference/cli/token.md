@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: CLI Token Commands
 seo_description: Mint, list, and revoke the API keys that let agents, CI jobs, and board operators reach a Paperclip instance from outside the browser.
 ---
@@ -23,7 +23,7 @@ Every command here accepts the [common client options](./common-options.md) (`--
 | `token agent revoke` | Revoke one of an agent's API keys by ID. |
 | `token board create` | Mint a named API key for your board-operator identity. |
 | `token board list` | List the board API keys for the current board user. |
-| `token board revoke` | Revoke a board API key by ID. |
+| `token board revoke` | Revoke a user API key by ID. |
 
 ---
 

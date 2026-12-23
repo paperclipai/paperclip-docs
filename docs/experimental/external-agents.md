@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Connect Dot, Grok Bot, or Muse as an Agent
 seo_description: Bring OpenAI Dot, a Grok Bot, or your personal Muse into Paperclip as an agent. Turn on the experiment, pair it, verify delivery, and assign work.
 ---
@@ -71,7 +71,7 @@ Three settings sit under the panel. They are all off by default:
 
 ### How Dot works on tasks
 
-Assign a task to the Dot agent as usual. Normal scheduling, budgets, and approval rules still decide when it starts. Dot works on one assignment at a time; other tasks wait in the queue.
+Assign a task to the Dot agent as usual. Normal scheduling, budgets, and approval rules still decide when it starts. Dot works on one assignment at a time; other tasks wait in the queue. A waiting task's queue line shows a limit of one slot and its place in line, with no **Configure** link, because Dot's limit is fixed. For the same reason, Dot's settings don't show **Max concurrent runs**.
 
 If Dot reports no useful activity for 15 minutes, the panel flags it. Check the Dot in ChatGPT before you assign replacement work.
 

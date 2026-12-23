@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Set Up Your Own Google OAuth App
 seo_description: One reusable procedure for connecting any Google Workspace connector with your own OAuth client — preview access, APIs, callback URI, and fixes.
 ---
@@ -96,7 +96,22 @@ In the Cloud console, open the **Chat API** → **Configuration** and complete t
 4. If setup offers **Use your own Google OAuth app**, select it, then supply the client ID and secret from step 3. If setup opens on **Connect with Paperclip** or a *… sign-in is unavailable* card instead, the link names the connector, such as **Use your own Google Calendar OAuth app**.
 5. Complete Google's consent screen **signed in as the registered Workspace account**. On Google Workspace, the service picker opens first; choose services and access, then select **Continue**.
 
+On your own Paperclip server, step 4 can hand the Google Cloud work to an agent; see [Let an agent set up the client](#let-an-agent-set-up-the-client).
+
 Then open the **Permissions** tab and set the actions. Reads **Allowed**; writes and destructive actions **Ask first** or **Off** until you have watched the agent work.
+
+### Let an agent set up the client
+
+On your own Paperclip server, the step where you enter your Google client leads with an agent prompt, and the client form sits under **Advanced**.
+
+1. For Google Workspace, pick your services under **Choose Google services** first. The prompt lists only the APIs and scopes for the services you select.
+2. Select **Set it up with your agent** to copy the prompt, then paste it into an agent such as Claude Code, Codex, or ChatGPT. The prompt asks the agent to check your Google Cloud project, enable the APIs, configure the consent screen and scopes, and create a Web application client with Paperclip's callback URL as its redirect URI.
+3. Get the client back into Paperclip. When live progress is on, the prompt includes a short-lived link for this setup, so don't share it. The agent reports its steps on the setup screen and sends the client to Paperclip itself, and the screen then reads *"Your agent configured the Google OAuth client. Click Continue to sign in."* Otherwise the agent gives you the **Client ID** and **Client secret**, and you paste them under **Advanced**.
+4. Select **Continue to sign in**.
+
+If live progress can't start, a **Live progress isn’t available** warning appears. The prompt still works; your agent just won't show its steps on the screen. **Advanced** opens by itself when its fields already hold a client that didn't come from your agent, or when there's an error.
+
+You can also skip the agent and open **Advanced** to enter the client from [step 3](#3-create-the-oauth-client-and-register-paperclips-callback) yourself.
 
 ## Verify with a read
 

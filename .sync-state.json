@@ -1,9 +1,9 @@
 {
   "branch_mode": "release",
-  "base_release_tag": "v2026.1214.0",
-  "base_release_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
-  "last_seen_parent_sha": "888ee99de1b547ac60508d1969aedd6375b8ed3b",
+  "base_release_tag": "v2026.1221.0",
+  "base_release_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+  "last_seen_parent_sha": "0a12c492d5fa00e160f1e1fcbaa04aa2791858b2",
   "last_applied_manifest_hash": null,
-  "last_run_at": "2026-12-15T11:00:11.466Z",
+  "last_run_at": "2026-12-23T11:00:12.844Z",
   "last_run_outcome": "applied"
 }
