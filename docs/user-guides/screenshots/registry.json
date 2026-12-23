@@ -10,8 +10,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/audit/CompanyActivity.tsx",
         "ui/src/pages/audit/AuditFeed.tsx"
@@ -22,8 +22,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/audit/CompanyActivity.tsx",
         "ui/src/pages/audit/AuditFeed.tsx"
@@ -34,8 +34,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/audit/CompanyActivity.tsx",
         "ui/src/pages/audit/AuditFeed.tsx"
@@ -121,8 +121,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/{claudeAgentId}/runtime",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/AgentConfigForm.tsx"
       ]
@@ -132,8 +132,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/adapters",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AdapterManager.tsx"
       ]
@@ -143,8 +143,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/adapters",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AdapterManager.tsx"
       ]
@@ -154,8 +154,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/new",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/new-agent/AgentBasicsDialog.tsx"
       ]
@@ -176,8 +176,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/runs?agentId={managerAgentId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -198,8 +198,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/{budgetMaxAgentId}/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -209,8 +209,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/{claudeAgentId}/runtime",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/AgentConfigForm.tsx",
         "ui/src/adapters/claude-local/config-fields.tsx"
@@ -221,8 +221,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/{codexAgentId}/runtime",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/AgentConfigForm.tsx",
         "ui/src/adapters/codex-local/config-fields.tsx"
@@ -233,8 +233,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/{claudeAgentId}/runtime",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -244,8 +244,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/{claudeAgentId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -255,8 +255,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/felix/activity",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -266,8 +266,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/{claudeAgentId}/identity",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -277,8 +277,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/all",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Agents.tsx"
       ]
@@ -288,8 +288,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/new",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/new-agent/AgentBasicsDialog.tsx"
       ]
@@ -299,8 +299,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/all",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Agents.tsx"
       ]
@@ -333,8 +333,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/{claudeAgentId}/runs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -344,8 +344,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/{claudeAgentId}/skills",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -355,8 +355,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/rosa/runtime",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/RuntimeTestCard.tsx",
         "ui/src/components/AgentConfigForm.tsx"
@@ -367,8 +367,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/approvals/pending",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Approvals.tsx",
         "ui/src/components/ApprovalCard.tsx"
@@ -402,8 +402,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/approvals/{hireApprovalId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ApprovalDetail.tsx"
       ]
@@ -413,8 +413,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/approvals/{approvedApprovalId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ApprovalDetail.tsx"
       ]
@@ -424,8 +424,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/approvals/{hireApprovalId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/ApprovalPayload.tsx",
         "ui/src/pages/ApprovalDetail.tsx"
@@ -436,8 +436,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/approvals/pending",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Approvals.tsx"
       ]
@@ -470,8 +470,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/apps",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/apps/Browse.tsx"
       ]
@@ -481,8 +481,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-24",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/DocumentAnnotationPanel.tsx"
       ]
@@ -492,8 +492,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-25",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/HtmlArtifactPreview.tsx"
       ]
@@ -503,8 +503,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/artifacts",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Artifacts.tsx"
       ]
@@ -514,8 +514,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/chats/mira",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Chats.tsx"
       ]
@@ -537,8 +537,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/CommandPalette.tsx"
       ]
@@ -548,8 +548,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/members",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanyAccess.tsx"
       ]
@@ -559,8 +559,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/export",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanyExport.tsx"
       ]
@@ -570,8 +570,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/import",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanyImport.tsx"
       ]
@@ -581,8 +581,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/members?tab=invites",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanyInvites.tsx",
         "ui/src/components/access/InvitesSection.tsx"
@@ -593,8 +593,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/inbox/requests",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Inbox.tsx"
       ]
@@ -604,8 +604,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanySettings.tsx"
       ]
@@ -615,8 +615,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/mcp-connect/:requestId",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/McpConnect.tsx"
       ]
@@ -626,8 +626,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/ROB/apps/byo",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/features/connections/ConnectionSetupFlow.tsx"
       ]
@@ -637,8 +637,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/ROB/apps/:connectionId/permissions",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/apps/AppDetail.tsx",
         "ui/src/features/connections/ConnectionInstructions.tsx",
@@ -650,8 +650,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/ROB/apps/byo",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/features/connections/ConnectionSetupFlow.tsx"
       ]
@@ -661,8 +661,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/ACM/apps/assistant-connection",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/apps/AssistantConnection.tsx"
       ]
@@ -672,8 +672,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/ACM/issues/ACM-1",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx"
       ]
@@ -683,8 +683,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/Sidebar.tsx",
         "ui/src/pages/Dashboard.tsx"
@@ -695,8 +695,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/CoordinatorSidebar.tsx"
       ]
@@ -706,8 +706,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CoordinatorTasks.tsx"
       ]
@@ -717,8 +717,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/BudgetPolicyCard.tsx"
       ]
@@ -728,8 +728,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/BudgetPolicyCard.tsx"
       ]
@@ -739,8 +739,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/BudgetPolicyCard.tsx"
       ]
@@ -750,8 +750,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -761,8 +761,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/costs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -772,8 +772,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -783,8 +783,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx",
         "ui/src/components/BudgetPolicyCard.tsx"
@@ -795,8 +795,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/costs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -806,8 +806,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/costs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -817,8 +817,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/BudgetIncidentCard.tsx"
       ]
@@ -828,8 +828,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/costs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -839,8 +839,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/costs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -850,8 +850,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/costs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -861,8 +861,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Dashboard.tsx"
       ]
@@ -872,8 +872,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Dashboard.tsx"
       ]
@@ -883,8 +883,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Dashboard.tsx"
       ]
@@ -904,8 +904,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Dashboard.tsx"
       ]
@@ -915,8 +915,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Dashboard.tsx"
       ]
@@ -926,8 +926,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/decisions",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/DecisionCard.tsx",
         "ui/src/components/DecisionResolver.tsx",
@@ -950,8 +950,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/decisions",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/DecisionHistoryPanel.tsx",
         "ui/src/pages/WhatNeedsMe.tsx"
@@ -962,8 +962,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/decisions/queues/{decisionQueueKey}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/DecisionQueuePage.tsx",
         "ui/src/components/DecisionQueueRail.tsx"
@@ -974,8 +974,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/decisions",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/WhatNeedsMe.tsx",
         "ui/src/components/AttentionQueueRow.tsx"
@@ -986,8 +986,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/decisions/queues/{decisionQueueKey}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/DecisionsToolbar.tsx",
         "ui/src/components/DecisionDateChips.tsx"
@@ -998,8 +998,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/decisions/queues/{decisionQueueKey}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/DecisionTriageStrip.tsx",
         "ui/src/components/DecisionDateChips.tsx"
@@ -1010,10 +1010,11 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-25",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
-        "ui/src/components/task-chat/TaskChatThreadView.tsx"
+        "ui/src/components/task-chat/TaskChatThreadView.tsx",
+        "ui/src/components/task-chat/TaskChatRunnerTimeline.tsx"
       ]
     },
     {
@@ -1021,8 +1022,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/cloud-upstream",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/App.tsx",
         "ui/src/pages/CompanyExport.tsx"
@@ -1033,8 +1034,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/environments",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanyEnvironments.tsx"
       ]
@@ -1044,8 +1045,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/{externalObjectIssueId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/ExternalObjectPill.tsx",
         "ui/src/components/IssueRelatedWorkPanel.tsx"
@@ -1056,8 +1057,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/{issueId}?file=README.md&workspace=execution&workspaceId={executionWorkspaceId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/task-side-panel/TaskWorkspaceFilePanel.tsx",
         "ui/src/components/WorkspaceFileBrowser.tsx"
@@ -1068,8 +1069,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/SidebarServerInfo.tsx",
         "ui/src/components/SidebarAccountMenu.tsx"
@@ -1080,8 +1081,8 @@
       "theme": "dark",
       "viewport": "1920x1080",
       "route": "/LAR/apps/chat/github-review-docs-demo/settings",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/apps/chat/GitHubChatSetup.tsx",
         "ui/src/pages/apps/chat/GitHubBotManagement.tsx",
@@ -1107,8 +1108,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/apps/chat/connect?provider=github&resume=github-review-docs-demo",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/apps/chat/GitHubChatSetup.tsx",
         "ui/src/pages/apps/chat/GitHubBotManagement.tsx",
@@ -1236,8 +1237,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/goals",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/GoalDetail.tsx"
       ]
@@ -1247,8 +1248,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/goals",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Goals.tsx"
       ]
@@ -1258,8 +1259,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/{checkboxIssueId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx",
         "ui/src/components/IssueThreadInteractionCard.tsx"
@@ -1270,8 +1271,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-36",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/IssueProperties.tsx"
       ]
@@ -1281,8 +1282,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/{issueId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx"
       ]
@@ -1292,8 +1293,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/{issueId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx"
       ]
@@ -1303,8 +1304,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-25",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx",
         "ui/src/components/IssueProperties.tsx"
@@ -1315,8 +1316,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues?view=blocked",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Inbox.tsx",
         "ui/src/components/BlockedInboxView.tsx"
@@ -1327,8 +1328,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues?view=mine",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Inbox.tsx"
       ]
@@ -1338,8 +1339,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx"
       ]
@@ -1349,8 +1350,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-29",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/IssueMonitorBanner.tsx"
       ]
@@ -1360,10 +1361,11 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-28",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
-        "ui/src/components/ProviderFailureNotice.tsx"
+        "ui/src/components/ProviderFailureNotice.tsx",
+        "ui/src/components/ExecutionBlockerNotice.tsx"
       ]
     },
     {
@@ -1371,8 +1373,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-4",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/task-chat/TaskChatThreadView.tsx"
       ]
@@ -1393,8 +1395,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/SidebarCompanyMenu.tsx"
       ]
@@ -1404,8 +1406,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/all",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/OrgChart.tsx"
       ]
@@ -1415,8 +1417,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/all",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/OrgChart.tsx",
         "ui/src/pages/Agents.tsx"
@@ -1427,8 +1429,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/skills",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanySkills.tsx"
       ]
@@ -1438,8 +1440,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/plugins/{pluginId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/PluginSettings.tsx"
       ]
@@ -1449,8 +1451,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/plugins",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/PluginManager.tsx"
       ]
@@ -1460,8 +1462,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/plugins/{pluginId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/PluginSettings.tsx"
       ]
@@ -1471,8 +1473,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/plugins",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/PluginManager.tsx"
       ]
@@ -1482,8 +1484,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/plugins/{pluginId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/PluginSettings.tsx"
       ]
@@ -1493,8 +1495,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/projects/launch-campaign/budget",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ProjectDetail.tsx"
       ]
@@ -1504,8 +1506,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/projects/{projectId}/configuration",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ProjectDetail.tsx"
       ]
@@ -1515,8 +1517,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/projects/{projectId}/issues",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ProjectDetail.tsx"
       ]
@@ -1526,8 +1528,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/projects",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Projects.tsx"
       ]
@@ -1537,8 +1539,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/projects/{projectId}/workspaces",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ProjectDetail.tsx"
       ]
@@ -1548,8 +1550,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/responsibilities",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Responsibilities.tsx",
         "ui/src/components/responsibilities/DashboardOutlineV2.tsx"
@@ -1560,8 +1562,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/responsibilities",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ResponsibilityDetail.tsx"
       ]
@@ -1571,8 +1573,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/routines",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/RoutineDetail.tsx"
       ]
@@ -1582,8 +1584,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/routines",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/RoutineDetail.tsx"
       ]
@@ -1593,8 +1595,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/routines",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/RoutineDetail.tsx"
       ]
@@ -1604,8 +1606,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/routines",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Routines.tsx"
       ]
@@ -1615,8 +1617,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/routines",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/RoutineDetail.tsx"
       ]
@@ -1626,8 +1628,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/agents/pip",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/secrets/MissingUserSecretsBanner.tsx",
         "ui/src/components/NewIssueDialog.tsx"
@@ -1638,8 +1640,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/secrets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Secrets.tsx",
         "ui/src/pages/secrets/SetMyUserSecretDialog.tsx",
@@ -1651,8 +1653,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/secrets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/secrets/ProposalsTab.tsx"
       ]
@@ -1662,8 +1664,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/secrets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Secrets.tsx",
         "ui/src/pages/secrets/UserSecretDefinitionsTab.tsx"
@@ -1674,8 +1676,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/experimental",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/InstanceExperimentalSettings.tsx"
       ]
@@ -1685,8 +1687,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/access",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/InstanceAccess.tsx"
       ]
@@ -1696,8 +1698,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/adapters",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AdapterManager.tsx"
       ]
@@ -1707,8 +1709,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/InstanceGeneralSettings.tsx",
         "ui/src/pages/CompanySettings.tsx"
@@ -1719,8 +1721,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/profile",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ProfileSettings.tsx"
       ]
@@ -1730,8 +1732,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/skills",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanySkills.tsx"
       ]
@@ -1741,8 +1743,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/skills/{skillId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanySkills.tsx"
       ]
@@ -1752,8 +1754,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/skills/{skillId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanySkills.tsx"
       ]
@@ -1906,8 +1908,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/status",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/StatusCards/index.tsx",
         "ui/src/pages/StatusCards/StatusCardTile.tsx"
@@ -1918,8 +1920,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/status/{statusCardId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/StatusCards/StatusCardDetailDrawer.tsx"
       ]
@@ -1929,8 +1931,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/status/{statusCardId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/StatusCards/StatusCardSettingsForm.tsx"
       ]
@@ -1940,8 +1942,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/status/{statusCardId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/StatusCards/StatusCardDetailDrawer.tsx"
       ]
@@ -1951,8 +1953,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/status/{statusCardId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/StatusCards/StatusCardDetailDrawer.tsx"
       ]
@@ -1962,8 +1964,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/status",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/StatusCards"
       ]
@@ -1973,8 +1975,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/status",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/StatusCards/CreateStatusCardDialog.tsx"
       ]
@@ -1984,8 +1986,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-39",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/task-chat/TaskChatComposer.tsx"
       ]
@@ -1995,8 +1997,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-24",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/task-chat/QuestionForm.tsx"
       ]
@@ -2006,8 +2008,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-25",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/IssueProperties.tsx"
       ]
@@ -2028,8 +2030,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/issues?view=all",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Issues.tsx",
         "ui/src/components/IssuesList.tsx",
@@ -2052,8 +2054,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/timeline",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Timeline.tsx",
         "server/src/services/work-timeline.ts"
@@ -2064,8 +2066,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/activity/timeline",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Timeline.tsx",
         "ui/src/api/workTimeline.ts",
@@ -2077,8 +2079,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/execution-workspaces/{executionWorkspaceId}/configuration",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ExecutionWorkspaceDetail.tsx"
       ]
@@ -2088,8 +2090,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/execution-workspaces/{executionWorkspaceId}/issues",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ExecutionWorkspaceDetail.tsx"
       ]
@@ -2099,8 +2101,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/workspaces",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Workspaces.tsx"
       ]
@@ -2110,8 +2112,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/execution-workspaces/{executionWorkspaceId}/runtime-logs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ExecutionWorkspaceDetail.tsx"
       ]
@@ -2121,8 +2123,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/LAR/execution-workspaces/{executionWorkspaceId}/services",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ExecutionWorkspaceDetail.tsx"
       ]
@@ -2132,8 +2134,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/audit/CompanyActivity.tsx",
         "ui/src/pages/audit/AuditFeed.tsx"
@@ -2144,8 +2146,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/audit/CompanyActivity.tsx",
         "ui/src/pages/audit/AuditFeed.tsx"
@@ -2156,8 +2158,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/audit/CompanyActivity.tsx",
         "ui/src/pages/audit/AuditFeed.tsx"
@@ -2243,8 +2245,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/{claudeAgentId}/runtime",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/AgentConfigForm.tsx"
       ]
@@ -2254,8 +2256,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/adapters",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AdapterManager.tsx"
       ]
@@ -2265,8 +2267,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/adapters",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AdapterManager.tsx"
       ]
@@ -2276,8 +2278,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/new",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/new-agent/AgentBasicsDialog.tsx"
       ]
@@ -2298,8 +2300,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/runs?agentId={managerAgentId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -2320,8 +2322,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/{budgetMaxAgentId}/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -2331,8 +2333,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/{claudeAgentId}/runtime",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/AgentConfigForm.tsx",
         "ui/src/adapters/claude-local/config-fields.tsx"
@@ -2343,8 +2345,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/{codexAgentId}/runtime",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/AgentConfigForm.tsx",
         "ui/src/adapters/codex-local/config-fields.tsx"
@@ -2355,8 +2357,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/{claudeAgentId}/runtime",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -2366,8 +2368,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/{claudeAgentId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -2377,8 +2379,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/felix/activity",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -2388,8 +2390,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/{claudeAgentId}/identity",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -2399,8 +2401,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/all",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Agents.tsx"
       ]
@@ -2410,8 +2412,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/new",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/new-agent/AgentBasicsDialog.tsx"
       ]
@@ -2421,8 +2423,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/all",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Agents.tsx"
       ]
@@ -2455,8 +2457,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/{claudeAgentId}/runs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -2466,8 +2468,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/{claudeAgentId}/skills",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -2477,8 +2479,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/rosa/runtime",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/RuntimeTestCard.tsx",
         "ui/src/components/AgentConfigForm.tsx"
@@ -2489,8 +2491,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/approvals/pending",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Approvals.tsx",
         "ui/src/components/ApprovalCard.tsx"
@@ -2524,8 +2526,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/approvals/{hireApprovalId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ApprovalDetail.tsx"
       ]
@@ -2535,8 +2537,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/approvals/{approvedApprovalId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ApprovalDetail.tsx"
       ]
@@ -2546,8 +2548,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/approvals/{hireApprovalId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/ApprovalPayload.tsx",
         "ui/src/pages/ApprovalDetail.tsx"
@@ -2558,8 +2560,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/approvals/pending",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Approvals.tsx"
       ]
@@ -2592,8 +2594,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/apps",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/apps/Browse.tsx"
       ]
@@ -2603,8 +2605,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-24",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/DocumentAnnotationPanel.tsx"
       ]
@@ -2614,8 +2616,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-25",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/HtmlArtifactPreview.tsx"
       ]
@@ -2625,8 +2627,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/artifacts",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Artifacts.tsx"
       ]
@@ -2636,8 +2638,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/chats/mira",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Chats.tsx"
       ]
@@ -2659,8 +2661,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/CommandPalette.tsx"
       ]
@@ -2670,8 +2672,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/members",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanyAccess.tsx"
       ]
@@ -2681,8 +2683,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/export",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanyExport.tsx"
       ]
@@ -2692,8 +2694,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/import",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanyImport.tsx"
       ]
@@ -2703,8 +2705,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/members?tab=invites",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanyInvites.tsx",
         "ui/src/components/access/InvitesSection.tsx"
@@ -2715,8 +2717,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/inbox/requests",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Inbox.tsx"
       ]
@@ -2726,8 +2728,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanySettings.tsx"
       ]
@@ -2737,8 +2739,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/mcp-connect/:requestId",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/McpConnect.tsx"
       ]
@@ -2748,8 +2750,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/ROB/apps/byo",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/features/connections/ConnectionSetupFlow.tsx"
       ]
@@ -2759,8 +2761,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/ROB/apps/:connectionId/permissions",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/apps/AppDetail.tsx",
         "ui/src/features/connections/ConnectionInstructions.tsx",
@@ -2772,8 +2774,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/ROB/apps/byo",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/features/connections/ConnectionSetupFlow.tsx"
       ]
@@ -2783,8 +2785,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/ACM/apps/assistant-connection",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/apps/AssistantConnection.tsx"
       ]
@@ -2794,8 +2796,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/ACM/issues/ACM-1",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx"
       ]
@@ -2805,8 +2807,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/Sidebar.tsx",
         "ui/src/pages/Dashboard.tsx"
@@ -2817,8 +2819,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/CoordinatorSidebar.tsx"
       ]
@@ -2828,8 +2830,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CoordinatorTasks.tsx"
       ]
@@ -2839,8 +2841,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/BudgetPolicyCard.tsx"
       ]
@@ -2850,8 +2852,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/BudgetPolicyCard.tsx"
       ]
@@ -2861,8 +2863,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/BudgetPolicyCard.tsx"
       ]
@@ -2872,8 +2874,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -2883,8 +2885,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/costs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -2894,8 +2896,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -2905,8 +2907,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx",
         "ui/src/components/BudgetPolicyCard.tsx"
@@ -2917,8 +2919,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/costs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -2928,8 +2930,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/costs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -2939,8 +2941,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/budgets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/BudgetIncidentCard.tsx"
       ]
@@ -2950,8 +2952,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/costs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -2961,8 +2963,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/costs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -2972,8 +2974,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/costs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Costs.tsx"
       ]
@@ -2983,8 +2985,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Dashboard.tsx"
       ]
@@ -2994,8 +2996,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Dashboard.tsx"
       ]
@@ -3005,8 +3007,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Dashboard.tsx"
       ]
@@ -3026,8 +3028,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Dashboard.tsx"
       ]
@@ -3037,8 +3039,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Dashboard.tsx"
       ]
@@ -3048,8 +3050,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/decisions",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/DecisionCard.tsx",
         "ui/src/components/DecisionResolver.tsx",
@@ -3072,8 +3074,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/decisions",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/DecisionHistoryPanel.tsx",
         "ui/src/pages/WhatNeedsMe.tsx"
@@ -3084,8 +3086,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/decisions/queues/{decisionQueueKey}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/DecisionQueuePage.tsx",
         "ui/src/components/DecisionQueueRail.tsx"
@@ -3096,8 +3098,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/decisions",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/WhatNeedsMe.tsx",
         "ui/src/components/AttentionQueueRow.tsx"
@@ -3108,8 +3110,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/decisions/queues/{decisionQueueKey}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/DecisionsToolbar.tsx",
         "ui/src/components/DecisionDateChips.tsx"
@@ -3120,8 +3122,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/decisions/queues/{decisionQueueKey}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/DecisionTriageStrip.tsx",
         "ui/src/components/DecisionDateChips.tsx"
@@ -3132,10 +3134,11 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-25",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
-        "ui/src/components/task-chat/TaskChatThreadView.tsx"
+        "ui/src/components/task-chat/TaskChatThreadView.tsx",
+        "ui/src/components/task-chat/TaskChatRunnerTimeline.tsx"
       ]
     },
     {
@@ -3143,8 +3146,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/cloud-upstream",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/App.tsx",
         "ui/src/pages/CompanyExport.tsx"
@@ -3155,8 +3158,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/environments",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanyEnvironments.tsx"
       ]
@@ -3166,8 +3169,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/{externalObjectIssueId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/ExternalObjectPill.tsx",
         "ui/src/components/IssueRelatedWorkPanel.tsx"
@@ -3178,8 +3181,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/{issueId}?file=README.md&workspace=execution&workspaceId={executionWorkspaceId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/task-side-panel/TaskWorkspaceFilePanel.tsx",
         "ui/src/components/WorkspaceFileBrowser.tsx"
@@ -3190,8 +3193,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/SidebarServerInfo.tsx",
         "ui/src/components/SidebarAccountMenu.tsx"
@@ -3202,8 +3205,8 @@
       "theme": "light",
       "viewport": "1920x1080",
       "route": "/LAR/apps/chat/github-review-docs-demo/settings",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/apps/chat/GitHubChatSetup.tsx",
         "ui/src/pages/apps/chat/GitHubBotManagement.tsx",
@@ -3229,8 +3232,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/apps/chat/connect?provider=github&resume=github-review-docs-demo",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/apps/chat/GitHubChatSetup.tsx",
         "ui/src/pages/apps/chat/GitHubBotManagement.tsx",
@@ -3358,8 +3361,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/goals",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/GoalDetail.tsx"
       ]
@@ -3369,8 +3372,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/goals",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Goals.tsx"
       ]
@@ -3380,8 +3383,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/{checkboxIssueId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx",
         "ui/src/components/IssueThreadInteractionCard.tsx"
@@ -3392,8 +3395,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-36",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/IssueProperties.tsx"
       ]
@@ -3403,8 +3406,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/{issueId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx"
       ]
@@ -3414,8 +3417,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/{issueId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx"
       ]
@@ -3425,8 +3428,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-25",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx",
         "ui/src/components/IssueProperties.tsx"
@@ -3437,8 +3440,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues?view=blocked",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Inbox.tsx",
         "ui/src/components/BlockedInboxView.tsx"
@@ -3449,8 +3452,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues?view=mine",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Inbox.tsx"
       ]
@@ -3460,8 +3463,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx"
       ]
@@ -3471,8 +3474,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-29",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/IssueMonitorBanner.tsx"
       ]
@@ -3482,10 +3485,11 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-28",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
-        "ui/src/components/ProviderFailureNotice.tsx"
+        "ui/src/components/ProviderFailureNotice.tsx",
+        "ui/src/components/ExecutionBlockerNotice.tsx"
       ]
     },
     {
@@ -3493,8 +3497,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-4",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/task-chat/TaskChatThreadView.tsx"
       ]
@@ -3515,8 +3519,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/dashboard",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/SidebarCompanyMenu.tsx"
       ]
@@ -3526,8 +3530,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/all",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/OrgChart.tsx"
       ]
@@ -3537,8 +3541,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/all",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/OrgChart.tsx",
         "ui/src/pages/Agents.tsx"
@@ -3549,8 +3553,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/skills",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanySkills.tsx"
       ]
@@ -3560,8 +3564,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/plugins/{pluginId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/PluginSettings.tsx"
       ]
@@ -3571,8 +3575,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/plugins",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/PluginManager.tsx"
       ]
@@ -3582,8 +3586,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/plugins/{pluginId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/PluginSettings.tsx"
       ]
@@ -3593,8 +3597,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/plugins",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/PluginManager.tsx"
       ]
@@ -3604,8 +3608,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/plugins/{pluginId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/PluginSettings.tsx"
       ]
@@ -3615,8 +3619,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/projects/launch-campaign/budget",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ProjectDetail.tsx"
       ]
@@ -3626,8 +3630,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/projects/{projectId}/configuration",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ProjectDetail.tsx"
       ]
@@ -3637,8 +3641,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/projects/{projectId}/issues",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ProjectDetail.tsx"
       ]
@@ -3648,8 +3652,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/projects",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Projects.tsx"
       ]
@@ -3659,8 +3663,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/projects/{projectId}/workspaces",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ProjectDetail.tsx"
       ]
@@ -3670,8 +3674,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/responsibilities",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Responsibilities.tsx",
         "ui/src/components/responsibilities/DashboardOutlineV2.tsx"
@@ -3682,8 +3686,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/responsibilities",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ResponsibilityDetail.tsx"
       ]
@@ -3693,8 +3697,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/routines",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/RoutineDetail.tsx"
       ]
@@ -3704,8 +3708,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/routines",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/RoutineDetail.tsx"
       ]
@@ -3715,8 +3719,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/routines",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/RoutineDetail.tsx"
       ]
@@ -3726,8 +3730,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/routines",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Routines.tsx"
       ]
@@ -3737,8 +3741,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/routines",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/RoutineDetail.tsx"
       ]
@@ -3748,8 +3752,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/agents/pip",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/secrets/MissingUserSecretsBanner.tsx",
         "ui/src/components/NewIssueDialog.tsx"
@@ -3760,8 +3764,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/secrets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Secrets.tsx",
         "ui/src/pages/secrets/SetMyUserSecretDialog.tsx",
@@ -3773,8 +3777,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/secrets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/secrets/ProposalsTab.tsx"
       ]
@@ -3784,8 +3788,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/secrets",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Secrets.tsx",
         "ui/src/pages/secrets/UserSecretDefinitionsTab.tsx"
@@ -3796,8 +3800,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/experimental",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/InstanceExperimentalSettings.tsx"
       ]
@@ -3807,8 +3811,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/access",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/InstanceAccess.tsx"
       ]
@@ -3818,8 +3822,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/adapters",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AdapterManager.tsx"
       ]
@@ -3829,8 +3833,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/InstanceGeneralSettings.tsx",
         "ui/src/pages/CompanySettings.tsx"
@@ -3841,8 +3845,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/company/settings/instance/profile",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ProfileSettings.tsx"
       ]
@@ -3852,8 +3856,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/skills",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanySkills.tsx"
       ]
@@ -3863,8 +3867,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/skills/{skillId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanySkills.tsx"
       ]
@@ -3874,8 +3878,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/skills/{skillId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanySkills.tsx"
       ]
@@ -4028,8 +4032,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/status",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/StatusCards/index.tsx",
         "ui/src/pages/StatusCards/StatusCardTile.tsx"
@@ -4040,8 +4044,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/status/{statusCardId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/StatusCards/StatusCardDetailDrawer.tsx"
       ]
@@ -4051,8 +4055,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/status/{statusCardId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/StatusCards/StatusCardSettingsForm.tsx"
       ]
@@ -4062,8 +4066,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/status/{statusCardId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/StatusCards/StatusCardDetailDrawer.tsx"
       ]
@@ -4073,8 +4077,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/status/{statusCardId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/StatusCards/StatusCardDetailDrawer.tsx"
       ]
@@ -4084,8 +4088,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/status",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/StatusCards"
       ]
@@ -4095,8 +4099,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/status",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/StatusCards/CreateStatusCardDialog.tsx"
       ]
@@ -4106,8 +4110,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-39",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/task-chat/TaskChatComposer.tsx"
       ]
@@ -4117,8 +4121,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-24",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/task-chat/QuestionForm.tsx"
       ]
@@ -4128,8 +4132,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues/LAR-25",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/IssueProperties.tsx"
       ]
@@ -4150,8 +4154,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/issues?view=all",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Issues.tsx",
         "ui/src/components/IssuesList.tsx",
@@ -4174,8 +4178,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/timeline",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Timeline.tsx",
         "server/src/services/work-timeline.ts"
@@ -4186,8 +4190,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/activity/timeline",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Timeline.tsx",
         "ui/src/api/workTimeline.ts",
@@ -4199,8 +4203,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/execution-workspaces/{executionWorkspaceId}/configuration",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ExecutionWorkspaceDetail.tsx"
       ]
@@ -4210,8 +4214,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/execution-workspaces/{executionWorkspaceId}/issues",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ExecutionWorkspaceDetail.tsx"
       ]
@@ -4221,8 +4225,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/workspaces",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Workspaces.tsx"
       ]
@@ -4232,8 +4236,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/execution-workspaces/{executionWorkspaceId}/runtime-logs",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ExecutionWorkspaceDetail.tsx"
       ]
@@ -4243,8 +4247,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/LAR/execution-workspaces/{executionWorkspaceId}/services",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ExecutionWorkspaceDetail.tsx"
       ]
