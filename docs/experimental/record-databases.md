@@ -51,7 +51,7 @@ In Table view, an empty database says **No records yet** — *"Records appear he
 By default, clicking a record opens it in a side drawer; **Open full page** gives it its own page. A record shows:
 
 - Its **title** and **properties** — the values for each column.
-- **Tasks** — the tasks linked to this record. Choose **Link task**, type a task identifier such as `PAP-142`, and choose **Link** to add one.
+- **Tasks** — the tasks linked to this record. If you can edit the record, choose **Link task**, type a task identifier such as `PAP-142`, and choose **Link** to add one.
 - The record's **Markdown page**, for notes. If you can edit the record, choose **Edit** (or **Add notes…** on an empty page) to change it; the editor invites you to *"Write notes, or drop images, videos, and files…"*. Attached files can be previewed or downloaded.
 
 ## Sharing and private databases

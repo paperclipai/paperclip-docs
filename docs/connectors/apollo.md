@@ -5,7 +5,7 @@ seo_description: Connect Apollo with an API key or browser sign-in so agents can
 
 # Apollo
 
-Agents can work with Apollo: search and enrich B2B contacts and companies, manage accounts and lists, and inspect sequences.
+Agents can work with Apollo: search and enrich B2B contacts and companies, and create contacts and accounts.
 
 ## Before you connect
 

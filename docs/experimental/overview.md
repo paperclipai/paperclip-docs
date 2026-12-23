@@ -49,7 +49,7 @@ That's not a permission problem with your account. Paperclip Cloud sets those va
 
 Only some features are managed this way. Anything without the badge is still yours to turn on and off exactly as described above, and the two kinds sit side by side in the same list — so the badge is what tells you which is which, on any given release.
 
-One default differs on Paperclip Cloud too. **Chat connectors** is on by default there and off by default on self-hosted instances. A value someone saved on the instance, or a value Cloud manages, still takes precedence.
+On Paperclip Cloud, **Chat connectors** is on by default; on self-hosted instances it's off. A value someone saved on the instance, or a value Cloud manages, still takes precedence.
 
 **Chat connectors** also covers [iMessage Photon](../connectors/imessage-photon.md), not only the four chat apps its description names.
 
@@ -61,7 +61,7 @@ On a Cloud staging instance (an address ending in `.staging.paperclip.app`), you
 
 ## The features
 
-The tables follow the page's own sections and list each section's features alphabetically. Where a feature has a page in these docs, its name links there.
+The tables follow the page's own sections and list features alphabetically. Where a feature has a page in these docs, its name links there.
 
 ### Your workspace
 
