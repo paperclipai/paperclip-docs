@@ -235,7 +235,7 @@ When someone else answers, withdraws, or transfers a card that was meant for you
 
 **You're caught up.** (in the Classic workspace, **You're all caught up**) means Paperclip has no visible item that needs a decision from you. The other tabs have their own empty messages, such as *No cards need an owner.* on **Unassigned**. If you've typed a search or turned on filters, **No decisions match your search or filters.** means the work may still exist — clear your search and broaden the filters before assuming nothing needs attention.
 
-![Saltmarsh Studio's empty Inbox on the Needs you tab, reading You're caught up.](../../user-guides/screenshots/light/decisions/empty-state.png)
+![Saltmarsh Studio's empty Inbox on the Needs attention tab, reading You're caught up.](../../user-guides/screenshots/light/decisions/empty-state.png)
 
 ---
 

@@ -80,7 +80,7 @@ Want to limit how many runs can start, whatever they cost? Send `"metric": "atte
 
 At 80% (or whatever `warnPercent` you set) Paperclip records a **soft incident** against the policy. At 100% it records a **hard incident** and pauses the scope. In the UI, open **Audit** in the sidebar and switch to the **Budgets** tab. Open incidents appear there as cards above the policy list:
 
-![Active incidents on Audit → Budgets: Felix's agent hard stop with Raise budget & resume and Keep paused, and Pip's budget warning with Raise budget and Dismiss warning, above the Larkspoon organization budget card](../user-guides/screenshots/light/costs/budgets.png)
+![Active incidents on Audit → Budgets: Felix's agent hard stop with Raise budget & resume and Keep paused, and Pip's budget warning with Raise budget and Dismiss warning, above Organization Budgets with Larkspoon's Monthly UTC budget card and its Rolling 72 hours attempted-run cap card](../user-guides/screenshots/light/costs/budgets.png)
 
 A warning shows as an amber **… budget warning** card that reads *… of … spent · work continues.*, with **Raise budget** and **Dismiss warning**. A hard stop shows as a red **… hard stop** card that reads *… of … spent · paused.*, with **Raise budget & resume** and **Keep paused**, unless unpriced or pending usage caused it. Only a hard stop pauses work.
 

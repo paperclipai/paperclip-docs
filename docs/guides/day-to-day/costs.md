@@ -339,7 +339,7 @@ Not every acknowledgement costs a model call. Some messages, such as asking whet
 
 ## Budgets Tab
 
-![The Budgets tab's Active incidents, with Felix's hard-stop card (paused, pending approval, Raise budget & resume) and Pip's budget warning (Raise budget, Dismiss warning), followed by Larkspoon's organization budget card](../../user-guides/screenshots/light/costs/budgets.png)
+![The Budgets tab's Active incidents, with Felix's hard-stop card (paused, pending approval, Raise budget & resume) and Pip's budget warning (Raise budget, Dismiss warning), followed by Organization Budgets with Larkspoon's Monthly UTC budget card and its Rolling 72 hours attempted-run cap card](../../user-guides/screenshots/light/costs/budgets.png)
 
 Open **Audit** in the sidebar and click the **Budgets** tab. This is where you configure the spend ceilings that protect your company. It's a peer of the Costs tab rather than part of it, and it doesn't use the date-range selector — budgets always work on their own windows. Think of it as the control plane for hard stops — the place where you decide, in dollars, how much any given scope is allowed to spend before Paperclip pulls the emergency brake.
 

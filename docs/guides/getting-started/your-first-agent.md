@@ -109,7 +109,7 @@ You'll need:
 
    If the test succeeds, the card reads **Connection successful** and you're ready. If it fails, the card says **Couldn't connect** or **Connection needs attention**. Open **Test details** underneath to see the checks it ran:
 
-   ![The Test your agent card reading Couldn't connect, with a Retry test button and a closed Test details row underneath](../../user-guides/screenshots/light/agents/test-environment-fail.png)
+   ![The Test your agent card reading Couldn't connect, with a Retry test button and the open Test details list underneath: three passed checks and a failed Cursor version probe](../../user-guides/screenshots/light/agents/test-environment-fail.png)
 
    See the troubleshooting section below.
 

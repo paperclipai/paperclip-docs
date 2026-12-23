@@ -50,7 +50,7 @@ The CEO cannot create tasks or assign work until you approve its strategy. This 
 
    You can watch this happen in real time. Click **Runs** under **Audit** in the agent's side menu (or the **Runs** tile on its **Overview**). The CEO's runs open right there on its page, newest first, so the run in progress is at the top. Click it to follow the transcript live. The company's **Audit** page lists the same runs on its **Runs** tab when you pick the CEO under **Agent**:
 
-   ![The Runs tab on the Audit page filtered to Saltmarsh Studio's CEO, with a running timer run at the top and the finished assignment run below it](../../user-guides/screenshots/light/agents/run-history-in-progress.png)
+   ![The Runs tab on the Audit page filtered to Saltmarsh Studio's CEO, with a running Timer run at the top and the finished Assignment run below it](../../user-guides/screenshots/light/agents/run-history-in-progress.png)
 
    The first heartbeat typically takes a few minutes to complete — the CEO is reading your goal, reasoning about strategy, and composing a proposal. Subsequent heartbeats on routine tasks are usually faster.
 
