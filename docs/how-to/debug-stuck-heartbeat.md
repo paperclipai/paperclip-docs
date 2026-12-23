@@ -108,7 +108,7 @@ Pull requests work the same way. When a Runner agent registers a pull request as
 
 **Symptom.** A task or run on [Paperclip Runner](../reference/adapters/paperclip-runner.md) shows a red notice such as **Claude: Rate limit reached** instead of a generic failure.
 
-**Cause.** The model provider reported a problem. The title gives the provider and one of these reasons: *Rate limit reached*, *Usage allowance exhausted*, *Sign-in required*, *Access denied*, *Model unavailable*, *Request rejected*, *Provider at capacity*, *Provider timed out*, or *Provider error*. Below that you get the provider's own message, *Failed before work started* or *Failed during work*, and the HTTP status, provider code, and request ID when they're available.
+**Cause.** The title gives the provider and one of these reasons: *Rate limit reached*, *Usage allowance exhausted*, *Sign-in required*, *Access denied*, *Model unavailable*, *Request rejected*, *Provider at capacity*, *Provider timed out*, or *Provider error*.
 
 **Fix.** Act on the message: wait out a rate limit, add allowance, reconnect the account, or pick another model. Separately, when a run fails during startup and the provider reported a rate limit, or a usage limit with a reset time, Paperclip waits that out, for at most 24 hours, before its next attempt. If it says *Paperclip will retry automatically.*, you can leave it alone. If **Retry** is there, click it once you've fixed the cause.
 
