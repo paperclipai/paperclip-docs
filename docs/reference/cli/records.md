@@ -1,7 +1,7 @@
 ---
 paperclip_version: v2026.1221.0
 seo_title: CLI Record Database Commands
-seo_description: Create Record Databases from your terminal, add and evolve their columns, and create, upsert, filter, link, and attach files to records with paperclipai records.
+seo_description: Create Record Databases from your terminal, evolve their columns, and create, upsert, filter, link, and attach files to records with paperclipai records.
 ---
 
 # Record Database Commands

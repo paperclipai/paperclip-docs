@@ -1,7 +1,7 @@
 ---
 paperclip_version: v2026.1221.0
 seo_title: Records API
-seo_description: Create record databases, evolve their columns, and create, upsert, query, and link records over the Paperclip REST API, with per-database sharing and concurrency checks.
+seo_description: Create record databases, evolve their columns, and create, upsert, query, and link records over the Paperclip REST API, with concurrency checks.
 ---
 
 # Records

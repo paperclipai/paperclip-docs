@@ -1,7 +1,7 @@
 ---
 paperclip_version: v2026.1221.0
 seo_title: Record Databases (Experimental)
-seo_description: Turn on Record Databases, browse the typed tables your agents keep under /records, switch between Table and Board views, and share a database with people or agents.
+seo_description: Turn on Record Databases, browse the typed tables your agents keep under /records, switch between Table and Board views, and share a database.
 ---
 
 # Record Databases
