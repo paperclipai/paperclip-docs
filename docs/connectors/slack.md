@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Connect Any Paperclip Agent to Slack
 seo_description: Connect Paperclip agents across Claude Code, Codex, OpenCode, and Antigravity as dedicated Slack bots with threads, interactive buttons, and governance.
 ---
@@ -10,7 +10,7 @@ seo_description: Connect Paperclip agents across Claude Code, Codex, OpenCode, a
 
 Connect any Paperclip agent—running on Claude Code, Codex, OpenCode, Antigravity, or any other Paperclip-supported harness—to Slack as its own dedicated bot teammate. Someone mentions the agent in a channel or sends it a DM, Paperclip turns that into a task, and the reply lands back in the thread with full approvals, per-person permissions, and run traces underneath.
 
-There are two separate Slack connections in Paperclip, with separate credentials. For most teams, **Chat with an agent** is the one you want.
+Paperclip's own Slack support comes as two separate entries under **Plugins**, with separate credentials: **Slackbot**, the chat bot, and **Slack**, the agent tool. For most teams, **Slackbot** is the one you want.
 
 > **Note:** On qualified Paperclip Cloud deployments, **Chat connectors** is enabled by default. On self-hosted instances, enable **Settings → Experimental → Chat connectors** first (and configure a public HTTPS address). The separate agent-tool route needs a Slack app you set up for Slack's MCP server.
 
@@ -18,10 +18,10 @@ There are two separate Slack connections in Paperclip, with separate credentials
 
 | If you want | Set up | What it gives you |
 | --- | --- | --- |
-| People to start and continue work by talking to an agent in Slack, and that agent to read and post in Slack while it works | **Chat with an agent** | A Slack bot for one agent: mentions and DMs become Paperclip tasks, and the agent gets governed Slack tools |
-| An agent to use Slack's own hosted MCP server with a personal Slack authorization | **Use this connection as an agent tool** | Slack's MCP actions, governed by action permissions |
+| People to start and continue work by talking to an agent in Slack, and that agent to read and post in Slack while it works | **Slackbot** | A Slack bot for one agent: mentions and DMs become Paperclip tasks, and the agent gets governed Slack tools |
+| An agent to use Slack's own hosted MCP server with a personal Slack authorization | **Slack** | Slack's MCP actions, governed by action permissions |
 
-Connecting one does not connect the other. When **Chat connectors** is on and you pick **Slack** under **Plugins** and select **Connect**, Paperclip asks **Choose how to connect** and offers both options.
+Connecting one does not connect the other. Each entry has its own **Connect** button: on **Slackbot** it opens the chat bot setup, and on **Slack** it opens the agent-tool setup. **Slackbot** shows up under **Plugins** only when **Chat connectors** is on.
 
 ---
 
@@ -38,7 +38,7 @@ People mention the agent in a channel or send it a direct message, and Paperclip
 
 ### Connect it
 
-Open **Plugins**, select **Slack**, select **Connect**, then **Chat with an agent**. The first screen asks **Which agent do you want to chat with?** Pick the agent people will talk to. This agent is permanent for the connection; to represent a different agent, connect another Slack app.
+Open **Plugins**, find **Slackbot**, and select **Connect**. The first screen asks **Which agent do you want to chat with?** Pick the agent people will talk to. This agent is permanent for the connection; to represent a different agent, connect another Slack app.
 
 Every agent gets its own Slack app, so it shows up in Slack with its own name and avatar. Because the harness lives on the Paperclip side, you can switch an agent's model or harness in Paperclip anytime without touching Slack. How Paperclip creates that app depends on where you run Paperclip:
 
@@ -230,7 +230,7 @@ On the **Access** tab, **Personal Slack search** → **Your Slack search access*
 
 This route connects an agent to Slack's own hosted MCP server, using a personal Slack authorization instead of a bot.
 
-On Paperclip Cloud, this route needs a Slack OAuth app you create yourself, so new setup skips it when **Chat connectors** is off. Use the **Composio** or **Arcade** tab on the **Plugins** page to connect Slack through one of those providers instead. An agent that needs Slack asks you which provider to use. See [Connect apps through an MCP aggregator](mcp-aggregators.md). You keep the native route if you run Paperclip yourself, if **Chat connectors** is on, or if you already have a saved Slack connection.
+To set it up, open **Plugins**, find **Slack**, and select **Connect**. This route needs a Slack OAuth app you create yourself, on Paperclip Cloud as well as on your own instance. On Paperclip Cloud, new Slack setup stays on this native route by default instead of moving to an MCP aggregator, whether or not **Chat connectors** is on.
 
 If what you want is an agent that reads and posts in Slack, the chat connection above already gives its agent governed Slack tools. You don't need this route as well for that.
 
@@ -268,7 +268,7 @@ A read confirms the credential without putting a message in front of colleagues.
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| **Chat with an agent** is not offered | **Chat connectors** is off for the instance | Ask an administrator to enable it |
+| **Slackbot** isn't listed under **Plugins** | **Chat connectors** is off for the instance | Ask an administrator to enable it |
 | **Public HTTPS URL required** appears | Slack can't reach the instance | Put the instance behind a public HTTPS address, then continue |
 | Slack refuses to install the app | The workspace restricts app installation or requires approval | Ask a workspace administrator, then resume with **Finish setup** |
 | **Managed Slack setup is unavailable. Try again later.** | Managed setup isn't available on this instance right now | Click **Retry**, or open **Advanced** → **Use your own app** on the agent step |

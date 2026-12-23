@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Settings: Profile and Instance
 seo_description: Two settings surfaces and why the difference matters. Covers your profile plus instance general, access, adapters, and experimental flags.
 ---
@@ -33,7 +33,7 @@ To get here, click your avatar at the bottom of the sidebar to open the account 
 The profile page includes:
 
 - **Avatar** — click the round image (or the **Upload photo** button) to pick a new image from disk. It's uploaded into Paperclip's file storage under the currently selected company's asset space. If no company is selected you can't upload — the page will tell you to select one first. Once an image is set, a **Remove** button appears next to the upload control.
-- **Display name** — the name shown in the sidebar account footer and as the author on any comments you post. It falls back to "Board" if left blank. The field is capped at 120 characters.
+- **Display name** — the name shown in the sidebar account footer, and the name other people see on your comments (you see your own as "You"). When no name is set, the account menu shows "User". The field is capped at 120 characters.
 - **Email** — read-only. Your email is managed by the auth session (the login provider), not by this page. If you need to change it, update it wherever you signed in from.
 
 Click **Save profile** to persist name or avatar changes. The button is disabled while the name is empty or a save is in flight.
@@ -244,6 +244,7 @@ Above those sections, and above the warning, sits one personal card. **[Classic 
 - **[Muse — Personal agent](../experimental/external-agents.md)** — connect your personal Meta Muse: pair it, detect its receiver, and verify a background reply before assigning tasks. Needs Paperclip Runner and an authenticated instance with a public HTTPS URL. Provider usage and cost aren't available. Turning it off blocks new work.
 - **[OpenAI Dot](../experimental/external-agents.md)** — adds OpenAI Dot as a standalone agent choice. Pair your Dot and verify event delivery before assigning work. Needs an authenticated instance with a public HTTPS URL. Turning it off blocks Dot calls and new work, but saved connections are kept.
 - **[Paperclip Runner](../reference/adapters/paperclip-runner.md)** — lets agents select the experimental Rust Paperclip Runner. On by default on self-hosted instances and off by default on Cloud unless managed configuration changes it. Turning it off hides the choice without affecting existing native runs. Codex, Claude Code, OpenCode, and Pi are the exceptions: the server resolves new agents on those harnesses to the Runner on supported macOS and Linux hosts whether or not this card is on (OpenCode and Pi stay on the Legacy runner on Linux ARM64), unless you create the agent through the API or CLI with the `legacy` runner. The card still gates the Runner's other providers, such as Muse and Grok Bot.
+- **[Record Databases](../experimental/record-databases.md)** — shows the Databases web UI at `/records` for browsing and editing typed company databases. Once it's on, the card has an **Open Databases** button. Turning it off hides the web UI only; agent APIs, CLI commands, and existing data stay active.
 - **[Simplified English Interactions](../reference/skills/optional/content/simplified-english.md)** — tells agents to write confirmations, questions, suggested tasks, and checkbox prompts in ASD-STE100 Simplified Technical English, with brief context on what each decision needs.
 - **[Status Cards](../experimental/status-cards.md)** — the shared status-card board and its gated API. Enabling Status Cards also enables Summaries.
 - **Streamlined UI** — **on by default**. The simplified main sidebar, shared Tasks and Inbox presentation, focused task detail layout, and contextual navigation across Agents, Routines, Skills, and Settings. Turning it off restores the legacy shell and navigation for people in the Classic workspace; task and page data are unchanged. Coordinator always uses the streamlined shell, though a few page layouts still follow this setting there.

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Experimental Features
 seo_description: Real, working features shipped behind opt-in flags while they are evaluated against live usage. What lives here, and what turning one on commits you to.
 ---
@@ -96,6 +96,7 @@ This card sits above the instance-wide sections, and only affects you.
 | [Muse — Personal agent](external-agents.md) | Connect your personal Meta Muse and verify a background reply before assigning tasks. Needs Paperclip Runner and an authenticated instance with a public HTTPS URL. |
 | [OpenAI Dot](external-agents.md) | Adds OpenAI Dot as a standalone agent choice. Needs an authenticated instance with a public HTTPS URL. |
 | [Paperclip Runner](../reference/adapters/paperclip-runner.md) | Native agent execution, on by default for self-hosted instances and off by default on Cloud. The switch controls the Runner's other providers (Muse and Grok Bot need it, for example). New Codex, Claude Code, OpenCode, and Pi agents resolve to the Runner on supported macOS and Linux hosts even when it's off (OpenCode and Pi stay on the Legacy runner on Linux ARM64, and a Claude Code agent on a macOS SSH host defaults to the Legacy runner), unless you create them with the `legacy` runner through the API or CLI. GitHub Copilot and Google Antigravity agents keep running when the switch is off, and both stay in the agent form's **Harness** list; turning it off hides the **Paperclip Runner** choice. See [GitHub Copilot](../connectors/github-copilot.md) and [Experimental external providers](../reference/adapters/paperclip-runner.md#experimental-external-providers). |
+| [Record Databases](record-databases.md) | **Off by default.** Typed company databases under `/records`, with Table and Board views, relations, files, and Markdown record pages; agents create and fill them. Turning it off hides only the web UI: the API, CLI commands, and stored data stay. |
 | [Simplified English Interactions](../reference/skills/optional/content/simplified-english.md) | Agents write confirmations, questions, and suggested tasks in ASD-STE100 Simplified Technical English. |
 | [Status Cards](status-cards.md) | A shared board of living summaries, kept current by the Summarizer. Enabling it also enables Summaries. |
 | Streamlined UI | **On by default.** The simplified sidebar, focused task detail layout, and contextual navigation. Turning it off restores the legacy shell and navigation for people in Classic. Coordinator always uses the streamlined shell, but a few page layouts, such as the Routines **Runs** tab, the Skills browse rails, and the Agents view, still follow this setting there. |

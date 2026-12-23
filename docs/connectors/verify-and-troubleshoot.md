@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Verify and Fix a Connector
 seo_description: Confirm a new connector works using a read-only test call, read the status words in the connector list, and fix the common failure modes.
 ---
@@ -110,6 +110,8 @@ When a sign-in fails, the setup screen tells you why when it can. That works whe
 If you declined at the provider, the screen says *"Authorization was cancelled or declined. Your saved connection was not changed."*, or *"Authorization was cancelled. You can try again."* on a connection request. Other failed sign-ins show a message for the reason when Paperclip recognizes it, or else a general one, such as *"Authorization did not complete. Try again when you’re ready."*
 
 Provider sign-in opens in its own tab or window. If you close it early, Paperclip usually tells you the sign-in window closed, and you can try again. If your browser blocks it, Paperclip offers a sign-in link instead, usually **Open sign-in in a new tab**, sometimes with a message such as *"Paperclip couldn’t open the sign-in window. Open sign-in in a new tab to continue."* Click the link, or allow pop-ups for your Paperclip address and try again.
+
+If you finished signing in but it didn't come back to Paperclip, for example because you signed in from another browser, look under the buttons on the sign-in screen for **Have an authorization code or callback URL?**. It can appear while Paperclip waits for the sign-in, or after a failed sign-in that still has a sign-in link. Open it, paste the authorization code or the full callback URL, and select **Complete sign-in**.
 
 ### The action is refused
 

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Connect Apps Through an MCP Aggregator
 seo_description: Reach apps that have no native Paperclip connector through Arcade, Composio, Executor, or Zapier, and pick the provider when an agent asks you to.
 ---
@@ -17,7 +17,7 @@ If Paperclip has its own connector for an app, use that. It is the path Papercli
 Two exceptions send new setup to the aggregators, and a saved native connection keeps its own row in both:
 
 - **Google apps**, while the [built-in Google Workspace connector](google-workspace.md#turn-on-the-built-in-connector) is off, which is the default.
-- **Apps on Paperclip Cloud whose native connector would need an OAuth app you create yourself**, such as [Slack as an agent tool](slack.md#slack-as-an-agent-tool) while **Chat connectors** is off. Agents get the provider choice for these too.
+- **Some apps on Paperclip Cloud whose native connector would need an OAuth app you create yourself.** Agents get the provider choice for these too.
 
 ## The four providers
 

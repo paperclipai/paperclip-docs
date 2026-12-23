@@ -287,6 +287,10 @@
               "file": "../docs/connectors/browser-use-cloud.md"
             },
             {
+              "title": "Buffer",
+              "file": "../docs/connectors/buffer.md"
+            },
+            {
               "title": "Calendly",
               "file": "../docs/connectors/calendly.md"
             },
@@ -782,6 +786,10 @@
           "file": "../docs/experimental/task-chat.md"
         },
         {
+          "title": "Record Databases",
+          "file": "../docs/experimental/record-databases.md"
+        },
+        {
           "title": "Cases",
           "file": "../docs/experimental/cases.md"
         },
@@ -1056,6 +1064,10 @@
           "file": "../docs/reference/api/folders.md"
         },
         {
+          "title": "Records",
+          "file": "../docs/reference/api/records.md"
+        },
+        {
           "title": "Computer Transfers",
           "file": "../docs/reference/api/computer-transfers.md"
         },
@@ -1290,6 +1302,10 @@
         {
           "title": "Asset",
           "file": "../docs/reference/cli/asset.md"
+        },
+        {
+          "title": "Records",
+          "file": "../docs/reference/cli/records.md"
         },
         {
           "title": "Computer",

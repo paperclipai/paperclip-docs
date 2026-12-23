@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Audit Activity Log
 seo_description: The Activity tab under Audit is a permanent, timestamped record of every status change, comment, hire, and approval — for accountability and debugging.
 ---
@@ -72,7 +72,7 @@ Some removals add a line underneath that says what happened next. When the last 
 
 When you're looking for something specific, use the filters at the top of the Activity tab.
 
-![The Action filter on the Audit Activity tab, open on its list of event categories: Tasks, Cases, Agents, Runs, Approvals, Projects, Goals, Apps & tools, Costs and Organization](../../user-guides/screenshots/light/activity/activity-filters.png)
+![The Action filter on the Audit Activity tab, open on its list of event categories: Tasks, Agents, Runs, Approvals, Projects, Goals, Apps & tools, Costs and Organization](../../user-guides/screenshots/light/activity/activity-filters.png)
 
 Start with the **scope toggle**. It switches between two views of the same feed:
 
