@@ -21,7 +21,7 @@ Paperclip's own Slack support comes as two separate entries under **Plugins**, w
 | People to start and continue work by talking to an agent in Slack, and that agent to read and post in Slack while it works | **Slackbot** | A Slack bot for one agent: mentions and DMs become Paperclip tasks, and the agent gets governed Slack tools |
 | An agent to use Slack's own hosted MCP server with a personal Slack authorization | **Slack** | Slack's MCP actions, governed by action permissions |
 
-Connecting one does not connect the other. Each entry has its own **Connect** button: on **Slackbot** it opens the chat bot setup, and on **Slack** it opens the agent-tool setup. **Slackbot** shows up under **Plugins** only when **Chat connectors** is on.
+Connecting one does not connect the other. Each entry has its own button: on **Slackbot** it opens the chat bot setup, and on **Slack** it opens the agent-tool setup. **Slackbot** shows up under **Plugins** only when **Chat connectors** is on.
 
 ---
 
@@ -120,7 +120,7 @@ On the manual path, use the generated manifest rather than configuring scopes by
 
 Paperclip acknowledges with a reaction so people can see a message was picked up before the agent has finished thinking. This works in direct messages too.
 
-You can forward a Slack message to the agent, with or without a note of your own. The task comment then includes the forwarded message after your note: a line starting **Forwarded Slack message** that names its author and source channel when known, followed by its text and a list of its files. Up to 20 forwarded messages come through; more are noted as omitted. The forwarded message's files are attached to the task when the file is shared in the conversation you forwarded into, or in another channel that both the bot and you can read. When that other channel is private, this works only when you forward in your DM with the bot. Otherwise the file is left out, and the text still arrives.
+You can forward a Slack message to the agent in a DM or a thread, with or without a note of your own. The task comment then includes the forwarded message after your note: a line starting **Forwarded Slack message** that names its author and source channel when known, followed by its text and a list of its files. Up to 20 forwarded messages come through; more are noted as omitted. The forwarded message's files are attached to the task when the file is shared in the conversation you forwarded into, or in another channel that both the bot and you can read. When that other channel is private, this works only when you forward in your DM with the bot. Otherwise the file is left out, and the text still arrives.
 
 While the agent works, the thread shows what it's actually doing. When an agent running on [Paperclip Runner](../reference/adapters/paperclip-runner.md) writes a short progress note, such as what it's checking or what it found, Paperclip posts the latest one in a single progress message and edits that message as new notes arrive, instead of posting one message per step. The first update waits 10 seconds, and later ones come at most every 30 seconds, so the thread stays short. When the agent finishes, its answer arrives as a new reply, not as an edit of the progress message. Pending updates pick up again after a server restart.
 

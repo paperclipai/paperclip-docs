@@ -704,7 +704,7 @@ When you want to see what the agent actually did — and whether it worked — o
 A **Status** filter sits above the list — pick a run status, or **All statuses**. **Clear filters** appears once you've picked one and puts it back. Each entry shows:
 
 - The title of the task the run worked on. A run without a task reads **Agent run**, and one whose task you can't open reads **Task unavailable**.
-- The task's ID and **Run** with a short run ID, each linking to its page when you can open it, plus a status badge
+- The task's ID, when you can open the task, and **Run** with a short run ID, each linking to its page, plus a status badge
 - **Runtime** (how long the run took), **When** (how long ago it started, or was created if it hasn't started), and **Source** (Timer, Assignment, On-demand, or Automation)
 
 A run a routine dispatched shows **Automation** as its source, and when its task came from a routine, that label opens the routine. An **Assignment** source opens the task when you can open it. In a narrow window each value carries its label; in a wide one the labels sit in a header row above the list.

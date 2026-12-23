@@ -492,7 +492,7 @@ Set `metric` to `attempted_runs` to cap how many runs may start, instead of how 
 - `windowKind` can be `rolling_24h`, `rolling_72h`, `rolling_7d`, `calendar_month_utc`, or `lifetime`. The rolling windows work only with `attempted_runs`; sending one with `billed_cents` returns `422` with `Rolling time windows are only supported for attempted_runs policies`.
 - A scope has one attempted-run cap. Sending a different `windowKind` for the same scope updates that cap rather than adding a second one.
 - Paperclip counts a run just before it starts. Runs the cap refused aren't counted.
-- When the count has reached the cap and `hardStopEnabled` is on, the next run is cancelled before it starts with a reason such as `Company reached its attempted-run cap (50/50 in rolling_24h).` (`Agent` or `Project` for those scopes), the activity log records `budget.run_attempt_blocked`, and the scope is paused. Running work isn't sent a stop.
+- When the count has reached the cap and `hardStopEnabled` is on, the next run is cancelled before it starts. Running work isn't sent a stop.
 - To lift it, resolve the incident with `raise_budget_and_resume` and an `amount` above the current count, or the request fails with `422` and `New budget must exceed current observed spend`.
 - An attempted-run cap doesn't change `budgetMonthlyCents` on the company or agent, and `reservationCents` doesn't apply to it.
 

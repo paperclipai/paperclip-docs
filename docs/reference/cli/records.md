@@ -295,7 +295,7 @@ paperclipai records upsert <db-path-or-id> --title <title> [flags]
 | Flag | Use |
 |---|---|
 | `--id <uuid>` | Explicit record UUID to match. |
-| `--expected-generation <n>` | Only write if the record is still at this generation. See [Concurrency](../api/records.md#concurrency). |
+| `--expected-generation <n>` | When an existing record matches, only write if it is still at this generation. See [Concurrency](../api/records.md#concurrency). |
 
 How Paperclip finds the matching record is described under [Upsert a record](../api/records.md#upsert-a-record). The output starts with `Created` or `Updated` to tell you which happened.
 

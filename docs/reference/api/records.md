@@ -33,7 +33,7 @@ The `paperclipai records` CLI and the [Record Databases](../../experimental/reco
 | `POST /api/companies/:companyId/record-databases/:dbRef/records` | Create a record | `create` |
 | `POST /api/companies/:companyId/record-databases/:dbRef/records/upsert` | Create or update a matching record | `create` or `update` |
 | `GET /api/companies/:companyId/record-databases/:dbRef/records/:recordRef` | Read a record by key or id | `read` |
-| `GET`, `PATCH /api/companies/:companyId/records/:recordId` | Read or update a record by id | `read` / `update` |
+| `GET`, `PATCH /api/companies/:companyId/records/:recordId` | Read or update a record by id | `read` / `update` (`delete` to archive or restore) |
 | `PUT /api/companies/:companyId/records/:recordId/document` | Replace the record's Markdown page | `update` |
 | `POST`, `DELETE /api/companies/:companyId/records/:recordId/relations` | Link or unlink related records | `update` |
 | `POST /api/companies/:companyId/records/:recordId/issues` | Link a task | `update` |
@@ -61,7 +61,7 @@ A grant (`PUT …/permissions`) names a `principalType` (`user`, `agent`, or `ro
 
 A missing permission returns `403` with `code: "record_database_permission_denied"` and the message *Permission denied: missing "&lt;action&gt;" permission on record database "&lt;path&gt;"*. A viewer creating a database gets *"Permission denied: company viewers cannot create record databases"*.
 
-Database responses include `effectivePermissions`, which says which of `read`, `create`, `update`, `delete`, and `manage_schema` you hold on that database.
+Database detail and list responses include `effectivePermissions`, which says which of `read`, `create`, `update`, `delete`, and `manage_schema` you hold on that database.
 
 ---
 
@@ -85,7 +85,7 @@ Returns `{ databases, folders }`. Only databases you can read are listed. `folde
 
 | Field | Required | Notes |
 |---|---|---|
-| `path` | yes | Lowercase segments of letters, digits, `-`, and `_`, separated by `/`. At most 4 segments. The root segment `item` is reserved. |
+| `path` | yes | Lowercase segments of letters, digits, `-`, and `_`, each starting with a letter or digit, separated by `/`. At most 4 segments. The root segment `item` is reserved. |
 | `name` | yes | 1–200 characters. |
 | `singularName` | no | What one record is called. |
 | `description` | no | Up to 4,000 characters. |
@@ -240,7 +240,7 @@ returned as `409 Conflict`. Re-read `record`, apply your change to it, and try a
 | `400` | `{ "error": "Validation error", "details": [...] }` | The body or query failed validation. |
 | `400` | `{ "error": "invalid_record_properties", "code": "invalid_record_properties", "message", "errors" }` | A property value doesn't fit its column. |
 | `403` | `code: "record_scope_denied"` or `"record_database_permission_denied"` | See [Who can call](#who-can-call). |
-| `404` | *Record database "&lt;ref&gt;" not found*, *"Record not found"* | The database or record doesn't exist in this company, or is archived. Pass `includeArchived=true` to read an archived record. |
+| `404` | *Record database "&lt;ref&gt;" not found*, *"Record not found"*, or *Record "&lt;ref&gt;" not found in database "&lt;path&gt;"* | The database or record doesn't exist in this company, or is archived. Pass `includeArchived=true` to read an archived record. |
 | `409` | `record_generation_conflict`, `record_database_path_collision`, `record_key_conflict`, and other conflict codes | See above. |
 
 Changes made through these routes are written to the company's activity log.

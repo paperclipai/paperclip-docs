@@ -109,7 +109,7 @@ On your own Paperclip server, the step where you enter your Google client leads 
 3. Get the client back into Paperclip. When live progress is on, the prompt includes a short-lived link for this setup, so don't share it. The agent reports its steps on the setup screen and sends the client to Paperclip itself, and the screen then reads *"Your agent configured the Google OAuth client. Click Continue to sign in."* Otherwise the agent gives you the **Client ID** and **Client secret**, and you paste them under **Advanced**.
 4. Select **Continue to sign in**.
 
-If live progress can't start, a **Live progress isn’t available** warning appears. The prompt still works; your agent just won't show its steps on the screen. **Advanced** opens by itself when its fields already hold a client or when there's an error.
+If live progress can't start, a **Live progress isn’t available** warning appears. The prompt still works; your agent just won't show its steps on the screen. **Advanced** opens by itself when its fields already hold a client that didn't come from your agent, or when there's an error.
 
 You can also skip the agent and open **Advanced** to enter the client from [step 3](#3-create-the-oauth-client-and-register-paperclips-callback) yourself.
 

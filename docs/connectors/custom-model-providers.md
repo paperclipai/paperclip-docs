@@ -42,7 +42,7 @@ The general model-provider setup also groups **Custom gateway** and **Local endp
 | **API key · x-api-key** | Messages only |
 | **No authentication** | Gateway and local routes that do not require a key |
 
-Remote gateway URLs require HTTPS. Gateway and local URLs cannot contain embedded credentials, query parameters, or a fragment. A local endpoint may use HTTP, for example `http://localhost:11434/v1` or `http://192.168.1.20:11434/v1`. Its host must be `localhost`, a loopback address (`127.x.x.x` or `[::1]`), or a private network address: `10.x.x.x`, `172.16.x.x` to `172.31.x.x`, `192.168.x.x`, or an IPv6 address whose first group starts with `fc` or `fd` (except `[fd00:ec2::254]`). Other host names aren't accepted, so use the address rather than a name.
+Remote gateway URLs require HTTPS. Gateway and local URLs cannot contain embedded credentials, query parameters, or a fragment. A local endpoint may use HTTP, for example `http://localhost:11434/v1` or `http://192.168.1.20:11434/v1`. Its host must be `localhost`, a loopback address (`127.x.x.x` or `[::1]`), or a private network address: `10.x.x.x`, `172.16.x.x` to `172.31.x.x`, `192.168.x.x`, or an IPv6 address whose first group is `fc00` to `fdff` (except `[fd00:ec2::254]`). Other host names aren't accepted, so use the address rather than a name.
 
 A local address is relative to the agent's execution environment. If your agent runs in a sandbox, `localhost` means that sandbox, not your laptop or the Paperclip server. Make the model service available there before running the agent.
 

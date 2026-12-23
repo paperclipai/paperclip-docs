@@ -142,7 +142,7 @@ So "anyone can message the bot" is true, and "anyone can make an agent do arbitr
 
 In groups, Telegram's default privacy mode means a bot only receives messages that address it directly. Turning that off in BotFather would give the bot every group message; leave it alone unless you have decided you want that.
 
-The connection's identity and agent settings work as for any connector; see [How connector access works](access-model.md). The answering agent is chosen when you create the connection and cannot be changed afterwards.
+The answering agent is chosen when you create the connection and cannot be changed afterwards.
 
 ## Try it
 

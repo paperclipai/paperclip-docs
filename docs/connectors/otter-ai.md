@@ -16,7 +16,7 @@ Agents can work with Otter.ai: search and read your meeting conversations, trans
 ## Connect Otter.ai
 
 1. Open **Plugins**, select **Otter.ai**, then select **Connect**.
-2. Sign in to Otter.ai in the browser and approve access.
+2. Select **Continue to sign in**, then sign in to Otter.ai in the browser and approve access.
 
 Browser sign-in is the only method.
 
