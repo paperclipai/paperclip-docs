@@ -1143,32 +1143,6 @@
       "_note": "Campaign docs screenshot (PAP-10426): OpenRouter connection with DeepSeek and GLM review bots side by side."
     },
     {
-      "file": "dark/github-review/pr-artifacts-prompt-instructions.png",
-      "theme": "dark",
-      "viewport": "1344x756",
-      "route": "/apps/chat/:id/settings",
-      "captured_against": "master",
-      "captured_sha": "8e765dd96c",
-      "depends_on": [
-        "ui/src/pages/apps/chat/GitHubBotConfiguration.tsx",
-        "server/src/services/chat-channels/github/pr-artifacts.ts"
-      ],
-      "_note": "Campaign docs screenshot (PAP-10879): GitHub Review Bot Settings showing plain-English PR Artifacts instructions and built-in read_artifacts/publish_artifact tools."
-    },
-    {
-      "file": "dark/github-review/pr-artifacts-tab-github.png",
-      "theme": "dark",
-      "viewport": "1344x756",
-      "route": "https://github.com/acme/storefront/pull/422",
-      "captured_against": "master",
-      "captured_sha": "8e765dd96c",
-      "depends_on": [
-        "server/src/services/chat-channels/github/pr-artifacts.ts",
-        "server/src/services/chat-github-tools.ts"
-      ],
-      "_note": "Campaign docs screenshot (PAP-10879): GitHub PR #422 Artifacts tab rendering a commit-pinned static HTML visual diff report."
-    },
-    {
       "file": "dark/github-review/pr-review-check.png",
       "theme": "dark",
       "viewport": "1920x1080",
@@ -1218,19 +1192,6 @@
         "server/src/services/chat-github-reviews.ts"
       ],
       "_note": "Campaign docs screenshot (PAP-10879): GitHub PR #422 review comment linking to the visual-diff-report PR Artifact alongside a 3/5 Paperclip Review check."
-    },
-    {
-      "file": "dark/github-review/visual-diff-run-trace-artifact.png",
-      "theme": "dark",
-      "viewport": "1344x756",
-      "route": "/agents/:id/runs/:runId",
-      "captured_against": "master",
-      "captured_sha": "8e765dd96c",
-      "depends_on": [
-        "server/src/services/chat-channels/github/pr-artifacts.ts",
-        "ui/src/components/RunDetail.tsx"
-      ],
-      "_note": "Campaign docs screenshot (PAP-10879): Paperclip Run Inspector showing Playwright capture, HTML attachment upload, and github_bot:publish_artifact with attachmentId."
     },
     {
       "file": "dark/goals/detail.png",
@@ -3267,32 +3228,6 @@
       "_note": "Campaign docs screenshot (PAP-10426): OpenRouter connection with DeepSeek and GLM review bots side by side."
     },
     {
-      "file": "light/github-review/pr-artifacts-prompt-instructions.png",
-      "theme": "light",
-      "viewport": "1344x756",
-      "route": "/apps/chat/:id/settings",
-      "captured_against": "master",
-      "captured_sha": "8e765dd96c",
-      "depends_on": [
-        "ui/src/pages/apps/chat/GitHubBotConfiguration.tsx",
-        "server/src/services/chat-channels/github/pr-artifacts.ts"
-      ],
-      "_note": "Campaign docs screenshot (PAP-10879): GitHub Review Bot Settings showing plain-English PR Artifacts instructions and built-in read_artifacts/publish_artifact tools."
-    },
-    {
-      "file": "light/github-review/pr-artifacts-tab-github.png",
-      "theme": "light",
-      "viewport": "1344x756",
-      "route": "https://github.com/acme/storefront/pull/422",
-      "captured_against": "master",
-      "captured_sha": "8e765dd96c",
-      "depends_on": [
-        "server/src/services/chat-channels/github/pr-artifacts.ts",
-        "server/src/services/chat-github-tools.ts"
-      ],
-      "_note": "Campaign docs screenshot (PAP-10879): GitHub PR #422 Artifacts tab rendering a commit-pinned static HTML visual diff report."
-    },
-    {
       "file": "light/github-review/pr-review-check.png",
       "theme": "light",
       "viewport": "1920x1080",
@@ -3342,19 +3277,6 @@
         "server/src/services/chat-github-reviews.ts"
       ],
       "_note": "Campaign docs screenshot (PAP-10879): GitHub PR #422 review comment linking to the visual-diff-report PR Artifact alongside a 3/5 Paperclip Review check."
-    },
-    {
-      "file": "light/github-review/visual-diff-run-trace-artifact.png",
-      "theme": "light",
-      "viewport": "1344x756",
-      "route": "/agents/:id/runs/:runId",
-      "captured_against": "master",
-      "captured_sha": "8e765dd96c",
-      "depends_on": [
-        "server/src/services/chat-channels/github/pr-artifacts.ts",
-        "ui/src/components/RunDetail.tsx"
-      ],
-      "_note": "Campaign docs screenshot (PAP-10879): Paperclip Run Inspector showing Playwright capture, HTML attachment upload, and github_bot:publish_artifact with attachmentId."
     },
     {
       "file": "light/goals/detail.png",
