@@ -16,7 +16,7 @@ The docs track Paperclip's [calendar-versioned](https://github.com/paperclipai/p
 <summary>Docs for v2026.1221.0 <span class="accordion-meta">December 21, 2026</span></summary>
 <div class="accordion-body">
 
-This release brings Record Databases, an experimental place for agents to keep typed tables of records, and twelve new connector guides. Slack is now two catalog entries, **Slack** for agent tools and **Slackbot** for chat, Cases are gone, and budgets gain an attempted-run cap next to the spend limit. Every screenshot was taken again from this release.
+This release brings Record Databases, an experimental place for agents to keep typed tables of records, and twelve new connector guides. Slack is now two catalog entries, **Slack** for agent tools and **Slackbot** for chat, Cases are gone, and budgets gain an attempted-run cap next to the spend limit.
 
 **New pages**
 
