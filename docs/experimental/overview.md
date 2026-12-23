@@ -61,7 +61,7 @@ On a Cloud staging instance (an address ending in `.staging.paperclip.app`), you
 
 ## The features
 
-The tables follow the page's own sections and list features alphabetically. Where a feature has a page in these docs, its name links there.
+Where a feature has a page in these docs, its name links there.
 
 ### Your workspace
 
