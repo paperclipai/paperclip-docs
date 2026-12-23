@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Enable Multi-User Login
 seo_description: Move off loopback-only trusted mode so teammates can actually sign in. What to change, and what the switch means for your existing single-operator setup.
 ---

@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1221.0
 seo_title: Apollo Sales Prospecting Connector
 seo_description: Connect Apollo with an API key or browser sign-in so agents can search and enrich contacts and companies, with each action's access set by you.
 ---

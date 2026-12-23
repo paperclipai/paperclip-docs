@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Gate Merges on 5/5 Reviews With Rulesets
 seo_description: Turn structured 1-5 Paperclip agent assessments into a commit-bound Paperclip Review required check on main using opt-in GitHub Branch Rulesets.
 ---

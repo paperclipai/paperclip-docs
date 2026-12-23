@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.609.0
+paperclip_version: v2026.1221.0
 seo_title: The connect Command
 seo_description: The friendly front door for a fresh terminal — walks you through pointing the CLI at a running Paperclip instance in one guided flow.
 ---

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Review PRs With Open Models on OpenRouter
 seo_description: Connect Paperclip GitHub Review Bots backed by DeepSeek and GLM through OpenRouter with full run traces, custom skills, and per-PR cost visibility.
 ---

@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1202.0
+paperclip_version: v2026.1221.0
 seo_title: Cases Experiment Removed
 seo_description: Find out what happened to the Cases experiment, what it means for your saved case data, and which experimental features you can still turn on.
 ---

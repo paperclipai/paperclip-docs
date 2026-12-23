@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1221.0
 seo_title: HubSpot CRM Connector
 seo_description: Connect HubSpot with a Service Key or private app token so agents can look up contacts, companies, and deals and add CRM records and notes.
 ---

@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1221.0
 seo_title: Trello Boards Connector
 seo_description: Connect Trello with a Power-Up API key and token so agents can read boards, lists, and cards, and create, move, and comment on cards for you.
 ---

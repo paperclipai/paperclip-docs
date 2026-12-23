@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Responsibilities API
 seo_description: Routes behind the experimental Areas & Responsibilities dashboard: areas, responsibilities, bars, dashboard conversations, and routine offers.
 ---

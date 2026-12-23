@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1221.0
 seo_title: Dropbox Files Connector
 seo_description: Connect Dropbox with an app access token so agents can browse, search, organize, and share your files and folders, with each action set by you.
 ---

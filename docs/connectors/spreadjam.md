@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: SpreadJam Connector
 seo_description: Let agents read SpreadJam AI search visibility, prompts, and citations, connect with sign-in or an API key, and keep credit-spending actions on Ask first.
 ---

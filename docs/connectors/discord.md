@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Discord Connector
 seo_description: Let people start Paperclip work by mentioning an agent in Discord. Bot setup, required intent and permissions, routing, and fixing a silent bot.
 ---

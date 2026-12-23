@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1221.0
 seo_title: 21st Dev UI Components Connector
 seo_description: Connect 21st Dev with an API key so agents can search UI components, retrieve their code, and generate designs, with each action's access set by you.
 ---

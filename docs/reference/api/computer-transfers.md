@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1221.0
 seo_title: Computer Transfers API
 seo_description: Send a large file to an agent's Paperclip Computer over the API: open an upload session, upload the bytes, then commit so the file lands in the agent's home.
 ---

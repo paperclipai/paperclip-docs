@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Own Agentic Reviews on Paperclip Cloud
 seo_description: Run managed, sandbox-isolated GitHub PR review bots on Paperclip Cloud while keeping full ownership of your agents, models, skills, traces, and costs.
 ---

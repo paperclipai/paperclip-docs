@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1221.0
 seo_title: Otter.ai Meeting Transcripts Connector
 seo_description: Connect Otter.ai with browser sign-in so agents can search your meeting conversations and read transcripts, summaries, and action items.
 ---
