@@ -27,6 +27,17 @@
 - `888ee99d..e77fbbee` (#233): secret delete detaches settings, Claude Code version hold, breadcrumb status.
 
 ## Cut in review
+- Release v2026.1221.0 review (2026-12-23):
+  - `guides/day-to-day/costs.md`: "The cap doesn't send a stop to runs that are already going." — saving a cap at or below the current count does cancel running work (`server/src/services/budgets.ts:1050-1058`).
+  - `reference/api/costs.md`: the run-cap block's reason text, `budget.run_attempt_blocked` and the pause — usually the admission check cancels the run first with the budget hard-stop reason (`server/src/services/budgets.ts:906-910`).
+  - `connectors/telegram.md`: "The connection's identity and agent settings work as for any connector" — the Telegram Access tab has only People and Guest access (`ui/src/pages/apps/chat/ChatEndpointDetail.tsx:438-443`).
+  - `reference/api/tool-gateway.md`: when `probe-mcp` returns `mcp_endpoint_invalid` — it depends on the protocol path and whether `initialize` succeeded (`server/src/services/tool-access/connections/probe-mcp.ts:293-352`).
+  - `guides/day-to-day/issues.md`: "Tasks you can't read aren't listed" — stalled dependencies are listed without a read check (`server/src/services/recovery/blocker-stall-wakeups.ts:260-268`).
+  - `experimental/overview.md`: "The tables follow the page's own sections and list features alphabetically." — the "Not on the page" table isn't a section or alphabetical (`ui/src/pages/InstanceExperimentalSettings.tsx:362-373`).
+  - `connectors/otter-ai.md`: the sign-in step — reviewers disagreed on whether **Continue to sign in** shows; it depends on the one-click path (`ui/src/features/connections/ConnectionSetupFlow.tsx:953-961,4552-4557`).
+  - `reference/api/records.md`: the `404` row — more causes and messages than it listed (`server/src/services/records.ts:152`).
+  - `how-to/debug-stuck-heartbeat.md`: "The model provider reported a problem" and the line on the provider message, HTTP status and provider code — the notice also covers sandbox providers and never shows status or code (`ui/src/components/ProviderFailureNotice.tsx:15-24`).
+  - Antigravity pages (author cuts): the "No Orchestrator model" note, the free-tier quota claims, two Retry/recovery sentences — nothing at the tag encodes them.
 - `connectors/speko.md`: "Calls from an allowed caller number can be approved automatically." — traced to `server/src/services/voice/voice-inbound-service.ts:149-213`; true, but it sat in the list of what the **Access** tab explains, and that tab doesn't mention allowed numbers (`ui/src/pages/apps/chat/ChatEndpointDetail.tsx:434`). The incoming-call section still describes the allowlist.
 - `guides/day-to-day/costs.md`: "The run fails with the code `ai_billing_policy_subscription_only`." — runs blocked by the policy end as `configuration_incomplete` or `setup_failed` (`server/src/services/heartbeat/execution-configuration.ts:274-278`); the code is only on the API's `422`.
 - `reference/api/companies.md`: "A company that doesn't exist returns `404` with `Company not found`." — signed-in callers get `403` from the company access check first (`server/src/routes/authz.ts:261-264`); only local trusted mode reaches the `404`.
@@ -78,6 +89,18 @@
 - needs decision: **Docs section name "Connectors" vs the product's "Plugins".** The sidebar item, page title and breadcrumbs read **Plugins** at the pin (`ui/src/components/Sidebar.tsx:279`); the docs keep "Connectors" as the section name and describe the UI label. Decide whether to rename the docs section. (2026-11-29)
 
 ## Follow-ups
+- rewrite: `connectors/otter-ai.md`: the sign-in step was cut in release review round 3; write it from `ConnectionSetupFlow.tsx` (one-click vs **Continue to sign in**). (2026-12-23)
+- rewrite: `reference/api/tool-gateway.md` → `probe-mcp`: say when it returns `mcp_endpoint_invalid` (cut in release review round 2; `probe-mcp.ts:190-215,293-352`). (2026-12-23)
+- `connectors/telegram.md` (~lines 99 and 112): "exercises webhook delivery", "re-registers the webhook" and the Limitations wording assume webhook mode; long polling is also possible. (2026-12-23)
+- `reference/api/costs.md` (~478) and `how-to/set-monthly-budget.md` (65, 71): a project policy's `lifetime` default never applies through the API; the validator fills `windowKind` with `calendar_month_utc`, so an update without it resets the window (`packages/shared/src/validators/budget.ts:14`). (2026-12-23)
+- `reference/api/built-in-agents.md:64`: "require board approval for new agents"; the setting is **Require approval for new hires** (`ui/src/pages/CompanySettings.tsx:427`). (2026-12-23)
+- `reference/cli/token.md:24`: `token board create` / `list` say "board API key"; the CLI help says "user API key" (`cli/src/commands/client/token.ts:140-172`). (2026-12-23)
+- `connectors/slack.md:15`: the Note says Chat connectors is on by default only on "qualified" Cloud deployments; it is on by default on every Cloud instance unless overridden (`packages/shared/src/feature-catalog.ts:158-165`). (2026-12-23)
+- `connectors.md:209`: names only the GitHub Code Review Bot and Speko as exempt from Chat connectors; AgentMail is exempt too (`packages/shared/src/connector-availability.ts:20`). (2026-12-23)
+- `reference/adapters/antigravity.md` first troubleshooting row: still suggests `gemini-3.8-flash-high` and calls free-tier API-key inference unverified; the API-key default is `gemini-3.1-pro-low`. `how-to/antigravity-auth-and-models.md:22`: "Account catalog order" for the sign-in default is loose (`packages/paperclip-runner/src/drivers/acpx/antigravity-models.ts:82`). (2026-12-23)
+- `experimental/overview.md`: the swarm card text ("Local computers with a Google sign-in only", `packages/shared/src/feature-catalog.ts:423`) disagrees with the code, which doesn't refuse remote runs; the table has no rows for Cloud starter inference, Conference Room Chat and Google Workspace Paperclip Closed Beta. (2026-12-23)
+- `reference/api/computer-transfers.md`: the error tables leave out `410` `transfer_expired`; on create, a bad body returns `400` before the auth checks. (2026-12-23)
+- `reference/cli/records.md` (new in v2026.1221.0): whether Runner record tools are offered to every agent, and a sidebar entry for Databases (none found at the tag). (2026-12-23)
 - `administration/cli-auth.md` (~line 49): says the claim's three steps run "in a single transaction", but the owner role's default permission grants that step 3 mentions are added after the transaction commits (`server/src/board-claim.ts:151-159`). (2026-12-15)
 - `deploy/environment-variables.md` → `PAPERCLIP_ALLOWED_ATTACHMENT_TYPES`: at nightly's pin record attachment uploads (`POST /api/companies/{companyId}/records/{recordId}/attachments`) are also checked against the list (`server/src/routes/records.ts:606-611`); add them to the row. Records are post-tag. (2026-12-15)
 - `deploy/environment-variables.md` → `PAPERCLIP_ONBOARDING_MODELS` intro (~line 657): says it applies to a new Claude Code or Codex agent; at nightly's pin onboarding also reads `grok_local` and `antigravity_runtime` entries, the latter in API-key mode too (`ui/src/components/OnboardingWizard.tsx:239,2536,2815`). (2026-12-15)
