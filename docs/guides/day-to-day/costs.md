@@ -508,7 +508,7 @@ The cap lives on its own card under **Organization Budgets**, next to the compan
 
 Paperclip counts a run just before it starts. The card shows the count under **Attempted starts**, followed by the window, for example **Attempted starts (24h)**. Below the bar, it splits the count into **Manual**, **Scheduled**, **Delegated**, **Webhook**, **Retried**, and **Pre-lease failed**. A run the cap refused doesn't count.
 
-When the count reaches the cap, the next run that tries to start is cancelled instead, with a reason such as *Company reached its attempted-run cap (50/50 in rolling_24h).*, and the company is paused for budget. The cap doesn't send a stop to runs that are already going. A hard-stop card appears under **Active incidents**, reading *… of … attempted · paused pre-lease.* To lift it, enter a higher number in **New run cap (attempted runs)** and click **Raise cap & resume**. The new cap must be higher than the current count. Or click **Keep paused**.
+When the count reaches the cap, the next run that tries to start is cancelled instead, with a reason such as *Company reached its attempted-run cap (50/50 in rolling_24h).*, and the company is paused for budget. A hard-stop card appears under **Active incidents**, reading *… of … attempted · paused pre-lease.* To lift it, enter a higher number in **New run cap (attempted runs)** and click **Raise cap & resume**. The new cap must be higher than the current count. Or click **Keep paused**.
 
 When the count reaches the warning threshold (80% of the cap unless you set another `warnPercent`), a warning card reads *… of … attempted · work continues.* and offers **Raise run cap** and **Dismiss warning**.
 

@@ -37,7 +37,7 @@ Using Buffer, list my connected channels and the drafts scheduled for next week.
 ## Related guides
 
 - [LinkedIn](linkedin.md) — publish posts on your personal LinkedIn profile.
-- [Composio](composio.md) — Buffer through Composio points you back to this connector.
+- [Composio](composio.md)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Buffer MCP documentation](https://developers.buffer.com/guides/integrations/mcp.html)

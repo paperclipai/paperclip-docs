@@ -92,7 +92,7 @@ Antigravity model IDs combine a model family and a thinking level (`<family>-<le
 | **Antigravity sign-in** (Google OAuth) | Live discovery from the signed-in Google account | Account catalog order | All models enabled on that Google account, including **Gemini 4 Neon** (`Low`, `Medium`, `High`, `Extra high`), **Gemini 4 Hydrogen** (`Low`, `Medium`, `High`, `Extra high`), **Gemini 4 Carbon** (`Low`, `Medium`, `High`), **Gemini 4 Argon** (`Low`, `Medium`, `High`), **Gemini 3.8–3.5 Flash**, and **Gemini 3.1 Pro**. |
 | **Gemini API key** (`GEMINI_API_KEY`) | Static catalog from the pinned `1.5.19` runtime (suggestions, not an allowlist) | `gemini-3.1-pro-low` | 11 Gemini 3 variants (**Gemini 3.8 / 3.7 / 3.6 Flash** at `High`/`Medium`/`Low`; **Gemini 3.1 Pro** at `High`/`Low`) plus 14 Gemini 4 variants labeled **`needs a paid Gemini API plan`**. |
 
-> **Gemini API-key quota note:** On the `GEMINI_API_KEY` route, the pinned runtime's catalog lists Gemini 4 model IDs, but Paperclip labels them **`needs a paid Gemini API plan`**: Gemini 4 needs a Gemini API plan with Gemini 4 quota. Use a paid Gemini API key, pick a Gemini 3 model such as the default suggestion `gemini-3.1-pro-low`, or connect a Google subscription via **Antigravity sign-in**.
+> **Gemini API-key quota note:** On the `GEMINI_API_KEY` route, the pinned runtime's catalog lists Gemini 4 model IDs, but Paperclip labels them **`needs a paid Gemini API plan`**. Use a paid Gemini API key, pick a Gemini 3 model such as the default suggestion `gemini-3.1-pro-low`, or connect a Google subscription via **Antigravity sign-in**.
 
 ### Paid AI credits (Antigravity sign-in)
 

@@ -126,7 +126,7 @@ paperclipai records db rename-folder <from-prefix> <to-prefix>
 paperclipai records db rename-folder aeo growth
 ```
 
-Moves every database under `<from-prefix>` to `<to-prefix>` in one step, and prints how many it moved.
+Moves every active database under `<from-prefix>` to `<to-prefix>` in one step, and prints how many it moved.
 
 ### Add a column
 
@@ -202,7 +202,7 @@ What each mode and flag allows is explained under [Who can call](../api/records.
 
 ## Column specs
 
-`db create --column`, `db add-column`, and `db update-column --add-option` describe columns in one string:
+`db create --column` and `db add-column` describe columns in one string:
 
 ```txt
 <key>[!]:<kind>[=<modifier>]
@@ -226,7 +226,7 @@ The modifier after `=` depends on the kind:
 
 Any other kind takes no modifier.
 
-Each option is a key, optionally followed by `|` and a label (`smb|Small business`). Without a label, the CLI keeps what you typed as the label when it has capitals or spaces, and humanizes it otherwise. On a `status` column an option can end in `@<group>`, one of `not_started`, `active`, `done`, or `cancelled` (`shipped@done`); without one, the CLI picks a group from the option's name. The CLI makes the first option of a new `status` column its default.
+Each option is a key, optionally followed by `|` and a label (`smb|Small business`). Without a label, the CLI keeps what you typed as the label when it has capitals or spaces, and humanizes it otherwise. On a `status` column an option can end in `@<group>`, one of `not_started`, `active`, `done`, or `cancelled` (`shipped@done`); without one, the CLI picks a group for it. The CLI makes the first option of a new `status` column its default.
 
 ---
 

@@ -168,7 +168,7 @@ Errors come back with an `error` message, and most also carry a `code`.
 | `422` | `checksum_mismatch` | The delivered file's SHA-256 doesn't match `sha256`. |
 | `422` | `size_mismatch` | The delivered file's size doesn't match `sizeBytes`. |
 | `422` | `invalid_gzip_stream` | `contentEncoding` is `gzip` but the bytes could not be decompressed. |
-| `502` | `staging_download_failed` | The computer couldn't download the staged file. |
+| `502` | `staging_download_failed` | The computer's download of the staged file returned an error status. |
 | `502` | `computer_delivery_failed`, `computer_delivery_invalid_response` | Delivery failed on the computer, or it didn't confirm the file. |
 | `504` | `computer_delivery_timeout` | `Timed out delivering file to agent computer`. |
 

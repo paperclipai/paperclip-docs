@@ -14,7 +14,7 @@ Agents can work with HubSpot: list, search, create, and update CRM contacts, lis
 
 ## Connect HubSpot
 
-1. Open **Plugins** and select **HubSpot**.
+1. Open **Plugins**, select **HubSpot**, then select **Add key**.
 2. Paste the token into the **Your HubSpot key** field. **Where do I find this?** opens HubSpot's private apps page.
 3. Select **Connect**.
 

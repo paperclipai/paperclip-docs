@@ -44,15 +44,15 @@ Open a database to see its records. Across the top you'll find the database's sa
 - **Table** shows one row per record, with a column per property. If you have edit access, you can change a cell in place.
 - **Board** groups records into columns by a Status or Select property. A database without one shows *"This database has no Status or Select property to group a board."* with a **Switch to Table view** button.
 
-An empty database says **No records yet** — *"Records appear here as agents add them."*
+In Table view, an empty database says **No records yet** — *"Records appear here as agents add them."*
 
 ## A single record
 
-Click a record to open it in a side drawer; **Open full page** gives it its own page. A record shows:
+By default, clicking a record opens it in a side drawer; **Open full page** gives it its own page. A record shows:
 
 - Its **title** and **properties** — the values for each column.
-- **Tasks** — the tasks linked to this record. Type a task identifier such as `PAP-142` and choose **Link task** to add one.
-- The record's **Markdown page**, for notes. If you can edit the record, choose **Edit** to change it; the editor invites you to *"Write notes, or drop images, videos, and files…"*. Attached files can be previewed or downloaded.
+- **Tasks** — the tasks linked to this record. Choose **Link task**, type a task identifier such as `PAP-142`, and choose **Link** to add one.
+- The record's **Markdown page**, for notes. If you can edit the record, choose **Edit** (or **Add notes…** on an empty page) to change it; the editor invites you to *"Write notes, or drop images, videos, and files…"*. Attached files can be previewed or downloaded.
 
 ## Sharing and private databases
 
