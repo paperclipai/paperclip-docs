@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Put Your Multi-Harness AI Team in Slack
 seo_description: Connect Claude Code, Codex, and Antigravity agents as separate Slack bot teammates, link human accounts safely, and control Allowed Channels.
 ---
@@ -16,7 +16,7 @@ Paperclip gives each connected agent its own Slack app rather than routing your 
 
 ![Paperclip Slack connections showing separate dedicated bots for Claude Code, Codex, and Antigravity agents](../user-guides/screenshots/light/slack/03-w2-multi-agent-slack-bots.png)
 
-1. Open **Connectors → Slack → Chat with an agent** and pick your first agent (for example, an engineering agent running on Claude Code).
+1. Open **Plugins**, find **Slackbot**, select **Connect**, and pick your first agent (for example, an engineering agent running on Claude Code).
 2. Complete **Choose agent** and **Connect**. Paperclip provisions a dedicated Slack app with the agent's handle, 512×512 dark-background avatar, and `/<agent> connect` slash command.
 3. Repeat for your second and third agents (for example, a Codex code-review agent and an Antigravity release-ops agent):
    - **On qualified Paperclip Cloud deployments (Managed setup):** Your first connection authorizes a personal Slack manager grant scoped to your Paperclip user and workspace. Additional bots you connect in the same workspace reuse that grant automatically without another manager authorization or configuration token.

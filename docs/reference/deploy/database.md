@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Database Configuration
 seo_description: Paperclip runs PostgreSQL through Drizzle ORM. One schema across every supported mode — what differs is where Postgres runs and how it is reached.
 ---
@@ -184,6 +184,8 @@ The Drizzle schema under `packages/db/src/schema/` stays the same in every case.
 Upgrading to v2026.1106.0 can take longer on instances with large run histories, because migration `0343` backfills who created each agent from the activity log, and `0345` and `0369` build indexes on large tables. Those index builds run `CONCURRENTLY`, outside a transaction, and are safe to rerun if interrupted.
 
 Upgrading to v2026.1214.0 can also take longer on instances with a lot of history, because migrations `0516`, `0517`, `0519`, and `0520` build new indexes on tables such as `heartbeat_runs`, `issues`, `issue_comments`, `activity_log`, `agent_wakeup_requests`, and `chat_actions`. Those index builds run `CONCURRENTLY`.
+
+Upgrading to v2026.1221.0 can take longer for the same reason: migrations `0521`, `0522`, `0524`, `0531`, and `0532` build new indexes on `heartbeat_run_events`, `activity_log`, `issue_comments`, `issues`, `heartbeat_runs`, and `native_run_results`. Those index builds run `CONCURRENTLY` too.
 
 ## What a database backup preserves
 

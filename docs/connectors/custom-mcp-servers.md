@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Connect a Custom MCP Server
 seo_description: Add an MCP server that is not in the Paperclip catalog by URL, by pasting a config, or with a provider-generated URL, and govern it like any connector.
 ---
@@ -27,7 +27,7 @@ If the check can't tell, the line reads *"Paperclip asks the server how to sign 
 
 What happens next depends on the server:
 
-- **It advertises OAuth.** Paperclip registers a client and takes you through browser sign-in. If the authorization server supports neither Client ID Metadata Documents nor dynamic registration, Paperclip keeps the draft connection and tells you to register Paperclip with the provider, then add the client ID and secret it gives you.
+- **It advertises OAuth.** Paperclip registers a client and takes you through browser sign-in. If the sign-in doesn't redirect back to Paperclip, you can paste the authorization code or callback URL instead; see [Authorization never completes](verify-and-troubleshoot.md#authorization-never-completes). If the authorization server supports neither Client ID Metadata Documents nor dynamic registration, Paperclip keeps the draft connection and tells you to register Paperclip with the provider, then add the client ID and secret it gives you.
 - **It wants a key.** Paperclip asks for it, and states where it goes: *"Paperclip sends your key as an Authorization header."* Custom headers are available for servers that expect something else.
 - **It wants nothing.** Paperclip says so plainly: *"The server is open to anyone with the address."* Treat that address as the credential.
 
