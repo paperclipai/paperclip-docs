@@ -31,7 +31,7 @@ To get here, click your avatar at the bottom of the sidebar to open the account 
 The profile page includes:
 
 - **Avatar** — click the round image (or the **Upload photo** button) to pick a new image from disk. It's uploaded into Paperclip's file storage under the currently selected company's asset space. If no company is selected you can't upload — the page will tell you to select one first. Once an image is set, a **Remove** button appears next to the upload control.
-- **Display name** — the name shown in the sidebar account footer, and the name other people see on your comments (you see your own as "You"). When no name is set, the account menu shows "User". The field is capped at 120 characters.
+- **Display name** — the name shown in the sidebar account footer, and the name other people see on your comments. When no name is set, the account menu shows "User". The field is capped at 120 characters.
 - **Email** — read-only. Your email is managed by the auth session (the login provider), not by this page. If you need to change it, update it wherever you signed in from.
 
 Click **Save profile** to persist name or avatar changes. The button is disabled while the name is empty or a save is in flight.

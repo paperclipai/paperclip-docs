@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Paperclip Connectors
 seo_description: Every service Paperclip can connect, grouped by what it is for, with the access model, action permissions, and a setup guide behind each one.
 ---
@@ -76,7 +76,7 @@ Some app integrations give you more than an action list. An app can draw its res
 
 **Chat channels — Experimental** let people talk to your agents from a messaging app. Except for AgentMail, the GitHub Code Review Bot, and Speko, they need the **Chat connectors** setting, which is on by default on Paperclip Cloud. On a self-hosted instance it's off by default, and an administrator turns it on. Setup connects a provider app or bot to Paperclip; eligible messages can start or continue agent tasks.
 
-One service can do more than one of these. Slack offers an app integration and an experimental chat channel, configured separately with separate credentials. Google Chat is an app integration: agents read and post in it, but people cannot use it to talk to an agent. **GitHub** for repository tools and **GitHub Code Review Bot** for the review bot are separate entries, both under Developer tools. The review bot is not experimental and needs no setting: it's available on every instance, whether **Chat connectors** is on or off.
+One service can have more than one catalog entry. For Slack, **Slack** is the app integration agents use, and **Slackbot** is the experimental chat channel; you set them up separately, with separate credentials. Google Chat is an app integration only: agents read and post in it, and it has no chat channel entry. **GitHub** for repository tools and **GitHub Code Review Bot** for the review bot are separate entries, both under Developer tools. The review bot is not experimental and needs no setting: it's available on every instance, whether **Chat connectors** is on or off.
 
 ## Connection methods
 
@@ -210,7 +210,7 @@ Services that connect to many apps for you and hand them to Paperclip through on
 | OneSignal | Apps, notifications, segments, templates, and outcomes. Agents send and cancel notifications. | REST API key |
 | Plain | Customer support threads, customers, companies, labels, and help center content. | Sign in with Plain |
 | [Resend](connectors/resend.md) | Transactional email delivery for developers. Agents work with the sending domains and delivery records of the Resend team you sign in to. The grant is full access, including sending and deletion, so set actions deliberately. | Sign in with Resend |
-| [Slack](connectors/slack.md) | Team messaging. As an app integration, agents read and post within the authorizing account's access. Its separate **experimental** chat channel lets people work with one agent from Slack. | Agent-tool setup: see compatibility notice · Provider app registration for chat |
+| [Slack](connectors/slack.md#slack-as-an-agent-tool) | Team messaging. Agents read and post within the access of the Slack account that signs in. To let people talk to an agent from Slack, use [Slackbot](#chat-channels) under Chat channels instead. | Your own OAuth app |
 | Smartlead | Cold email campaigns, leads, mailboxes, deliverability checks, and inbox replies. | API key |
 | Typebot | Chatbot workspaces, typebots, results, and analytics. Agents create and publish typebots. | API token |
 
@@ -397,7 +397,7 @@ Google Sheets is the other common home for tabular data; it sits under [Google W
 | --- | --- | --- |
 | Adobe Creative Cloud | Creative Cloud assets and brand kits. Agents search assets, upload and organize files, license Adobe Stock, create Firefly boards, and render layouts. Stock licensing and generative tools can use plan credits. | Sign in with Adobe |
 | [Box](connectors/box.md) | Enterprise file storage and sharing. Agents work with the files and folders your Box integration can reach. | Your own OAuth app |
-| Buffer | Social media scheduling. Agents read channels, posts, ideas, templates, tags, and post metrics, and create and edit posts. | API key |
+| [Buffer](connectors/buffer.md) | Social media scheduling. Agents inspect connected channels, draft and schedule posts, capture ideas, and review post performance. A post can go out immediately and deletes can't be undone, so set those actions to **Ask first**. | API key |
 | [Canva](connectors/canva.md) | Designs, folders, and assets. Agents search, create, export, and comment on designs. | Sign in with Canva |
 | [Cloudinary](connectors/cloudinary.md) | Image and video hosting with on-the-fly transformation. Agents work with the assets your Cloudinary roles allow. | Sign in with Cloudinary |
 | Creative Claw | AI media. Agents generate and edit images, video, and audio, and manage characters, themes, films, and library assets. Generation spends Creative Claw credits; buying credits and deleting assets, characters, or themes are marked destructive. | Sign in with Creative Claw |
@@ -517,7 +517,7 @@ These give people a place to talk to an agent. They require the **Chat connector
 | [Discord](connectors/discord.md) | Mention the agent in a server channel and Paperclip opens a thread, keeping it tied to one task. | Provider app registration |
 | [iMessage Photon](connectors/imessage-photon.md) | Message the agent from Apple Messages through a Photon Cloud project. Shared Pro lines carry direct messages; a dedicated line also carries groups you enable. | Provider app registration |
 | [Microsoft Teams](connectors/microsoft-teams.md) | Message the agent in a chat, a team channel, or a group chat. Needs a work or school Microsoft 365 organization; personal Teams accounts cannot complete the setup. | Provider app registration |
-| [Slack](connectors/slack.md) | Message the agent directly, or mention it in a channel to start a task from that thread. Set up separately from the Slack agent tool on the same page. | Provider app registration |
+| [Slackbot](connectors/slack.md#slack-as-a-channel) | Message the agent directly, or mention it in a channel to start a task from that thread. A separate entry from the **Slack** agent tool, with its own credentials. | Provider app registration |
 | [Speko](connectors/speko.md) | Talk to an agent by voice from a task, and optionally by phone. Available on every instance, without **Chat connectors**. | Provider API key |
 | [Telegram](connectors/telegram.md) | Message the agent through a bot you create with BotFather. | Provider app registration |
 

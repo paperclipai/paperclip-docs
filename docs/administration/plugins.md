@@ -156,7 +156,7 @@ To take a bundled plugin off a managed instance, list its catalog key under `plu
 
 The keys are the same catalog keys `plugins.autoInstall` uses, from the table above or the image's distribution catalog. A key can't be in both lists. A key listed twice, an entry that isn't a non-empty string without surrounding whitespace, or a `plugins.uninstall` that isn't an array makes the instance refuse to start. A key that isn't in either catalog is logged and skipped.
 
-On each boot, before bundled plugins are provisioned, Paperclip uninstalls each listed plugin that is installed. Its data is not deleted, so moving the key back to `plugins.autoInstall` installs it again on the next boot.
+On each boot, before bundled plugins are provisioned, Paperclip uninstalls each listed plugin that is installed. Moving the key back to `plugins.autoInstall` installs it again on the next boot.
 
 After plugins load, Paperclip archives the active environments an uninstalled plugin served: plugin environments that use it, and sandbox environments for its sandbox providers unless another installed plugin still provides them. Agents then move off those environments:
 
@@ -258,7 +258,7 @@ When a plugin is upgraded to a new version, Paperclip compares the capabilities 
 - If the new version asks for the same capabilities or fewer, Paperclip upgrades it in place and the plugin returns to `ready` on the new version.
 - If the new version asks for **new** capabilities that weren't there before — access to a new data surface, a new integration point — Paperclip parks the plugin in `upgrade_pending`. The worker stays stopped until an operator looks at what changed.
 
-To apply an upgrade pending approval, open the plugin's detail page and review the new capabilities under **Permissions**. Then, under **Installed system plugins**, click the plugin's power button (**Enable**). That moves the plugin back to `ready` on the new version. If you're not happy with the new capabilities, you can leave the plugin in `upgrade_pending` indefinitely, or uninstall it.
+To apply an upgrade pending approval, open the plugin's detail page and, on its **Status** tab, review the capabilities listed under **Permissions**. Then, under **Installed system plugins** on the **System plugins** page, click the plugin's power button (**Enable**). That moves the plugin back to `ready` on the new version. If you're not happy with the new capabilities, you can leave the plugin in `upgrade_pending` indefinitely, or uninstall it.
 
 Plugins shipped inside the image of a cloud-managed instance don't go through this step: see [Plugins shipped inside a custom image](#plugins-shipped-inside-a-custom-image).
 
