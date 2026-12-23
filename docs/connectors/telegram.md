@@ -42,7 +42,7 @@ Create a dedicated bot for this connection rather than reusing one that another 
 
 In webhook mode, Paperclip registers the webhook with Telegram for you, using a generated secret so it can reject forged deliveries. There is no URL for you to paste into BotFather. Paperclip also sets the bot's command menu.
 
-This step tells you when Paperclip will use long-polling, or when it cannot use the configured URL. With no public URL, a note says Paperclip will connect over **Telegram long-polling**. With a URL that is neither HTTPS on a permitted port nor a local `http://localhost` address, you see **Unsupported public webhook URL** and **Connect bot** stays disabled until an administrator fixes it.
+This step tells you when Paperclip will use long-polling, or when it cannot use the configured URL. With no public URL, a note says Paperclip will connect over **Telegram long-polling**. With an HTTPS URL on a port Telegram does not permit, you see **Unsupported public webhook URL** and **Connect bot** stays disabled until an administrator fixes it.
 
 ### 3. Set the bot's avatar (optional)
 

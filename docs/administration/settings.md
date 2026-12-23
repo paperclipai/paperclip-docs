@@ -26,14 +26,14 @@ This guide walks through both, section by section.
 
 To get here, click your avatar at the bottom of the sidebar to open the account menu, then click your picture and name at the top of the menu. That opens your public profile page; click **Edit profile** there to land on this page. It's scoped to you — nobody else's profile changes when you edit yours.
 
-> **Tip:** The account menu also has an **Invite** row when you're allowed to invite people. On a self-hosted instance it opens the **Members** page on its **Invites** tab, and it shows for company owners, admins, operators, and members, instance admins, and local boards. On Paperclip Cloud it opens the People settings for your stack instead, and shows only to the stack's owner or admins.
+> **Tip:** The account menu also has an **Invite** row when you're allowed to invite people. On a self-hosted instance it opens the **Members** page on its **Invites** tab, and it shows for company owners, admins, and operators, instance admins, and local boards. On Paperclip Cloud it opens the People settings for your stack instead, and shows only to the stack's owner or admins.
 >
 > On Paperclip Cloud you may also see a Slack button next to your avatar in the sidebar footer. Hover it for **Slack the Paperclip team**, and click it to open **Your private Slack channel**. If Cloud has a link to the channel, click **Open Slack channel** to go there. Otherwise the dialog shows a message from Cloud instead, and **Got it** closes it.
 
 The profile page includes:
 
 - **Avatar** — click the round image (or the **Upload photo** button) to pick a new image from disk. It's uploaded into Paperclip's file storage under the currently selected company's asset space. If no company is selected you can't upload — the page will tell you to select one first. Once an image is set, a **Remove** button appears next to the upload control.
-- **Display name** — the name shown in the sidebar account footer, and the name other people see on your comments (you see your own as "You"). When no name is set, the account menu shows "User". The field is capped at 120 characters.
+- **Display name** — the name shown in the sidebar account footer, and the name other people see on your comments. When no name is set, the account menu shows "User". The field is capped at 120 characters.
 - **Email** — read-only. Your email is managed by the auth session (the login provider), not by this page. If you need to change it, update it wherever you signed in from.
 
 Click **Save profile** to persist name or avatar changes. The button is disabled while the name is empty or a save is in flight.

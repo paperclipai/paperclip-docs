@@ -121,7 +121,7 @@ Auto-provisioning is deliberately careful about decisions you've already made:
 
 - **Already installed?** Skipped. Any state other than uninstalled counts — including `disabled`. Turning a provisioned provider off and restarting the server does not quietly turn it back on.
 - **Uninstalled it on purpose?** On a self-hosted instance that sticks: restarts won't bring it back, so uninstalling is a real decision rather than a temporary one. On a cloud-managed instance the fleet owns provisioning, so an uninstalled bundled plugin comes back on the next boot — disable it instead if you want it out of the way for good.
-- **Dropping a key doesn't uninstall.** Removing a key from an instance's provisioning list stops future installs; it doesn't remove a plugin that's already there. On a self-hosted instance, an instance admin removes it by uninstalling it. On a cloud-managed instance, the fleet can name the plugin to remove instead: see [Removing a bundled plugin from a managed instance](#removing-a-bundled-plugin-from-a-managed-instance).
+- **Dropping a key doesn't uninstall.** Taking a plugin's key off an instance's provisioning list means later boots won't install it; a copy that's already installed stays. On a self-hosted instance, an instance admin removes it by uninstalling it. On a cloud-managed instance, the fleet can name the plugin to remove instead: see [Removing a bundled plugin from a managed instance](#removing-a-bundled-plugin-from-a-managed-instance).
 
 ### If you self-host
 
@@ -154,7 +154,7 @@ To take a bundled plugin off a managed instance, list its catalog key under `plu
 
 The keys are the same catalog keys `plugins.autoInstall` uses, from the table above or the image's distribution catalog. A key can't be in both lists. A key listed twice, an entry that isn't a non-empty string without surrounding whitespace, or a `plugins.uninstall` that isn't an array makes the instance refuse to start. A key that isn't in either catalog is logged and skipped.
 
-On each boot, before bundled plugins are provisioned, Paperclip uninstalls each listed plugin that is installed. Its data is not deleted, so moving the key back to `plugins.autoInstall` installs it again on the next boot.
+On each boot, before bundled plugins are provisioned, Paperclip uninstalls each listed plugin that is installed. Moving the key back to `plugins.autoInstall` installs it again on the next boot.
 
 After plugins load, Paperclip archives the active environments an uninstalled plugin served: plugin environments that use it, and sandbox environments for its sandbox providers unless another installed plugin still provides them. Agents then move off those environments:
 
@@ -256,7 +256,7 @@ When a plugin is upgraded to a new version, Paperclip compares the capabilities 
 - If the new version asks for the same capabilities or fewer, Paperclip upgrades it in place and the plugin returns to `ready` on the new version.
 - If the new version asks for **new** capabilities that weren't there before — access to a new data surface, a new integration point — Paperclip parks the plugin in `upgrade_pending`. The worker stays stopped until an operator looks at what changed.
 
-To apply an upgrade pending approval, open the plugin's detail page and review the new capabilities under **Permissions**. Then, under **Installed system plugins** on the **System plugins** page, click the plugin's power button (**Enable**). That moves the plugin back to `ready` on the new version. If you're not happy with the new capabilities, you can leave the plugin in `upgrade_pending` indefinitely, or uninstall it.
+To apply an upgrade pending approval, open the plugin's detail page and, on its **Status** tab, review the capabilities listed under **Permissions**. Then, under **Installed system plugins** on the **System plugins** page, click the plugin's power button (**Enable**). That moves the plugin back to `ready` on the new version. If you're not happy with the new capabilities, you can leave the plugin in `upgrade_pending` indefinitely, or uninstall it.
 
 This gate exists so plugins can't quietly grow permissions on you between versions. The first time a capability is requested is always a deliberate action you took.
 

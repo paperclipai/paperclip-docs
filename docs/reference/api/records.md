@@ -20,7 +20,7 @@ The `paperclipai records` CLI and the [Record Databases](../../experimental/reco
 |---|---|---|
 | `GET /api/companies/:companyId/record-databases` | List databases and their folders | read (per database) |
 | `POST /api/companies/:companyId/record-databases` | Create a database | company access, not a viewer |
-| `POST /api/companies/:companyId/record-databases/folders/rename` | Move every database under a folder prefix | `manage_schema` on each one moved |
+| `POST /api/companies/:companyId/record-databases/folders/rename` | Move every active database under a folder prefix | `manage_schema` on each one moved |
 | `GET /api/companies/:companyId/record-databases/:dbRef` | Read a database with its columns and views | `read` |
 | `PATCH /api/companies/:companyId/record-databases/:dbRef` | Update or archive a database | `manage_schema` |
 | `POST /api/companies/:companyId/record-databases/:dbRef/columns` | Add a column | `manage_schema` |
@@ -105,7 +105,7 @@ A path can't equal another active database's path, and one can't sit inside anot
 
 ### Rename a folder
 
-`POST …/record-databases/folders/rename` with `{ "fromPrefix": "aeo", "toPrefix": "growth" }` moves every database under the prefix. The two prefixes must differ. The response lists `fromPrefix`, `toPrefix`, `movedCount`, and the moved `databases`.
+`POST …/record-databases/folders/rename` with `{ "fromPrefix": "aeo", "toPrefix": "growth" }` moves every active database under the prefix. The two prefixes must differ. The response lists `fromPrefix`, `toPrefix`, `movedCount`, and the moved `databases`.
 
 ---
 
@@ -163,7 +163,7 @@ The detail routes add `body`, `document`, `linkedIssues`, and `attachments`.
 | `includeBody`, `includeArchived` | Booleans, default `false`. |
 | `limit`, `cursor` | As above. |
 
-`field` is a column key or id, or one of `title`, `recordKey`, `createdAt`, `updatedAt`, and `hasLinkedTasks`. Operators are `eq`, `neq`, `in`, `not_in`, `contains`, `not_contains`, `gt`, `gte`, `lt`, `lte`, `is_empty`, and `is_not_empty`. Every operator except `is_empty` and `is_not_empty` needs a `value`, and `in` and `not_in` need an array.
+In a filter, `field` is a column key or id, or one of `title`, `recordKey`, `createdAt`, `updatedAt`, and `hasLinkedTasks`. Operators are `eq`, `neq`, `in`, `not_in`, `contains`, `not_contains`, `gt`, `gte`, `lt`, `lte`, `is_empty`, and `is_not_empty`. Every operator except `is_empty` and `is_not_empty` needs a `value`, and `in` and `not_in` need an array.
 
 Both return `{ records, nextCursor, totalCount }`. Pass `nextCursor` back as `cursor` for the next page.
 
@@ -215,7 +215,7 @@ If it finds one, it updates it and answers `200`; otherwise it creates one and a
 | Status | When |
 |---|---|
 | `400` | *"Missing file field 'file'"*. |
-| `422` | The file is too large, empty, of an unsupported type, or an SVG that can't be sanitized, or the server has no file storage configured. |
+| `422` | The file is too large, empty, of an unsupported type, or an SVG that can't be sanitized, the `column` isn't a `files` column, or the server has no file storage configured. |
 
 `DELETE …/records/:recordId/attachments/:assetId` removes a file. `column` and `expectedGeneration` can go in the query string or the body.
 

@@ -223,7 +223,7 @@ The selector argument is either a company ID (UUID) or an issue prefix/shortname
 
 ### Guard rails
 
-Deletion has to clear three separate checks, by design:
+Before it calls the API, the CLI makes three separate checks, by design:
 
 1. **`--yes`.** Without it the command errors immediately — no API call is made.
 2. **`--confirm <value>`.** The value must match the resolved company's ID or its issue prefix (prefix match is case-insensitive). A mismatch errors with the expected ID and prefix so you can correct it.

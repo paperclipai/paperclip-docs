@@ -571,7 +571,7 @@ In headless form, the update applies these fields:
 
 Other fields in the body, including `comment`, are not applied.
 
-- You need the `tasks.create` action (see [Who can call these routes](./headless-board.md#who-can-call-these-routes)) and permission to update the task. A task you can't read returns `404`.
+- You need the `tasks.create` action (see [Who can call these routes](./headless-board.md#who-can-call-these-routes)) and permission to update the task. A task in your company that you can't read returns `404`.
 - On a claimed task, an agent that changes the status or the assignee must send the task's claim token, or it gets `409` with code `claim_lost`. A change to any status other than `in_progress`, or to another assignee than the claim holder, ends the claim.
 - Moving the task to `in_progress` or `done` while its task tree is paused returns `409` with code `issue_paused`.
 - An agent can't change `scope` (`403`, `Agents cannot change issue scope`). A conversation must keep `chat`, and any other task can't take it; both return `422`.
@@ -963,7 +963,7 @@ Scripts and CLIs that drive the [headless board](./headless-board.md) post throu
 
 `reopen`, `resume`, `interrupt`, and `schemaBlocks` are not applied in headless form.
 
-- You need the `post` action (see [Who can call these routes](./headless-board.md#who-can-call-these-routes)) and permission to comment on the task. A task you can't read returns `404`.
+- You need the `post` action (see [Who can call these routes](./headless-board.md#who-can-call-these-routes)) and permission to comment on the task. A task in your company that you can't read returns `404`.
 - A comment with no text and no blocks returns `400` with `Comment body or blocks required`. A `schema` object without a valid `ref` and an object `data` returns `400` with `Invalid 'schema' block input`. A block that fails its schema returns `422` with code `schema_validation_failed`.
 - A new comment returns `201` with `id`, `issueId`, `identifier`, `body`, `authorType`, `authorUserId`, `authorAgentId`, `actorProfile`, `kvLabels`, `blocks`, `internal`, `cursor`, and `createdAt`.
 
