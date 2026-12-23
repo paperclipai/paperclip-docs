@@ -240,7 +240,6 @@ returned as `409 Conflict`. Re-read `record`, apply your change to it, and try a
 | `400` | `{ "error": "Validation error", "details": [...] }` | The body or query failed validation. |
 | `400` | `{ "error": "invalid_record_properties", "code": "invalid_record_properties", "message", "errors" }` | A property value doesn't fit its column. |
 | `403` | `code: "record_scope_denied"` or `"record_database_permission_denied"` | See [Who can call](#who-can-call). |
-| `404` | *Record database "&lt;ref&gt;" not found*, *"Record not found"*, or *Record "&lt;ref&gt;" not found in database "&lt;path&gt;"* | The database or record doesn't exist in this company, or is archived. Pass `includeArchived=true` to read an archived record. |
 | `409` | `record_generation_conflict`, `record_database_path_collision`, `record_key_conflict`, and other conflict codes | See above. |
 
 Changes made through these routes are written to the company's activity log.
