@@ -256,7 +256,7 @@ When a plugin is upgraded to a new version, Paperclip compares the capabilities 
 - If the new version asks for the same capabilities or fewer, Paperclip upgrades it in place and the plugin returns to `ready` on the new version.
 - If the new version asks for **new** capabilities that weren't there before — access to a new data surface, a new integration point — Paperclip parks the plugin in `upgrade_pending`. The worker stays stopped until an operator looks at what changed.
 
-To apply an upgrade pending approval, open the plugin's detail page, review the updated capabilities and description, and click **Enable**. That moves the plugin back to `ready` on the new version. If you're not happy with the new capabilities, you can leave the plugin in `upgrade_pending` indefinitely, or uninstall it.
+To apply an upgrade pending approval, open the plugin's detail page and review the new capabilities under **Permissions**. Then, under **Installed system plugins** on the **System plugins** page, click the plugin's power button (**Enable**). That moves the plugin back to `ready` on the new version. If you're not happy with the new capabilities, you can leave the plugin in `upgrade_pending` indefinitely, or uninstall it.
 
 This gate exists so plugins can't quietly grow permissions on you between versions. The first time a capability is requested is always a deliberate action you took.
 

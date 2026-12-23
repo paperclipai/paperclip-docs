@@ -35,7 +35,7 @@ Changes take effect immediately — no restart, no migration. Each feature page 
 
 One card works differently. **Classic workspace**, at the top of the page above the warning, is a personal preference rather than an instance flag. It swaps the standard Coordinator workspace for the previous interface, only for you, across every company on the instance, and it's off until you turn it on. See [Use the Classic workspace instead](coordinator-workspace.md#use-the-classic-workspace-instead).
 
-The page groups its toggles into up to three sections — **Experimental features**, **Paperclip Developer Mode**, and **Legacy** — and lists the cards alphabetically within each one, so you can scan for a name. If every toggle in the developer or legacy section is hidden, that section heading disappears too.
+The page groups its toggles into up to three sections — **Experimental features**, **Paperclip Developer Mode**, and **Legacy** — and lists most of the cards alphabetically within each one. A few sit out of order, such as **Google Antigravity swarm** after **Durable app actions (MCP Tasks)**, so scan the whole section if you don't spot a name. If every toggle in the developer or legacy section is hidden, that section heading disappears too.
 
 ## If a toggle is missing
 
@@ -61,7 +61,7 @@ On a Cloud staging instance (an address ending in `.staging.paperclip.app`), you
 
 ## The features
 
-The tables follow the page's own sections and order. Where a feature has a page in these docs, its name links there.
+The tables follow the page's own sections and list each section's features alphabetically. Where a feature has a page in these docs, its name links there.
 
 ### Your workspace
 

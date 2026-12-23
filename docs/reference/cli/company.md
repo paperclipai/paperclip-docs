@@ -18,7 +18,7 @@ A board operator sees and manages every company on the instance. An agent person
 
 Every command on this page accepts the standard client options: `--data-dir <path>`, `--api-base <url>`, `--api-key <token>`, `--context <path>`, `--profile <name>`, and `--json`. See [Common Options](./common-options.md) for how the API base and credentials are resolved.
 
-Three commands — `current`, `feedback:list`, and `feedback:export` — take the company from the `-C, --company-id <id>` flag (or from `PAPERCLIP_COMPANY_ID` or your context profile) rather than a positional argument. The `import` command also accepts `-C, --company-id <id>` to name an existing target company. `get`, `update`, `branding:update`, `archive`, and `export` take the company ID as a positional `<companyId>` argument.
+Three commands — `current`, `feedback:list`, and `feedback:export` — take the company from the `-C, --company-id <id>` flag (or from `PAPERCLIP_COMPANY_ID` or your context profile) rather than a positional argument. The `import` command also accepts `-C, --company-id <id>` to name an existing target company. `get`, `update`, `branding:update`, `archive`, `export`, `export:preview`, `export:api`, `import:preview`, and `import:apply` take the company ID as a positional `<companyId>` argument, and `delete` takes a positional company ID or issue prefix.
 
 ---
 
@@ -223,14 +223,13 @@ The selector argument is either a company ID (UUID) or an issue prefix/shortname
 
 ### Guard rails
 
-Deletion has to clear four separate checks, by design:
+Deletion has to clear three separate checks, by design:
 
-1. **Server policy.** The instance must have `PAPERCLIP_ENABLE_COMPANY_DELETION` enabled. If it is off, the API rejects the delete regardless of your flags.
-2. **`--yes`.** Without it the command errors immediately — no API call is made.
-3. **`--confirm <value>`.** The value must match the resolved company's ID or its issue prefix (prefix match is case-insensitive). A mismatch errors with the expected ID and prefix so you can correct it.
-4. **Unambiguous resolution.** In `auto` mode, a selector that matches both a different company's ID and another's prefix is rejected as ambiguous — re-run with `--by id` or `--by prefix`.
+1. **`--yes`.** Without it the command errors immediately — no API call is made.
+2. **`--confirm <value>`.** The value must match the resolved company's ID or its issue prefix (prefix match is case-insensitive). A mismatch errors with the expected ID and prefix so you can correct it.
+3. **Unambiguous resolution.** In `auto` mode, a selector that matches both a different company's ID and another's prefix is rejected as ambiguous — re-run with `--by id` or `--by prefix`.
 
-Resolution order: the CLI tries an ID lookup when the selector looks like a UUID (or `--by id`), then your scoped company from context, then a board-wide company list. With an agent credential, the board-wide lookup is unavailable — deletion is company-scoped, so use the current company's ID or prefix (via `--company-id` or `PAPERCLIP_COMPANY_ID`), not another company's.
+Resolution order: the CLI tries an ID lookup when the selector looks like a UUID (or `--by id`), then your scoped company from context, then a board-wide company list. Run the command with your own user credentials: the API refuses to delete a company for an agent credential.
 
 > **Warning:** There is no undo. If you only need to take a company out of rotation, use [`company archive`](#archive) instead.
 

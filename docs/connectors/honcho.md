@@ -18,7 +18,7 @@ You can let agents recall and save conversation context in Honcho. Choose the wo
 
 1. Open **Plugins**, select **Honcho**, then select **Connect**.
 2. Read the access line above the main button. Select **Change** to choose a personal credential or narrow which agents can use it.
-3. Enter the **Honcho API key** and required **Honcho workspace**, then complete setup.
+3. Enter the key in **Your Honcho key** and the required **Honcho workspace**, then select **Connect**.
 4. Open **Permissions** and review the exposed actions and **Agent instructions**.
 
 Paperclip connects to `https://mcp.honcho.dev`. For tools that declare a `workspace_id` argument, Paperclip supplies your configured workspace rather than letting the agent replace it.

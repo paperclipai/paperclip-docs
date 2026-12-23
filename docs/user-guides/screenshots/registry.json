@@ -165,8 +165,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/{salPrefix}/agents/{salCeoAgentId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -187,8 +187,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/{salPrefix}/agents/all",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Agents.tsx"
       ]
@@ -310,8 +310,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/{salPrefix}/activity/runs?agentId={salCeoAgentId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -321,8 +321,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/{salPrefix}/agents/{salCeoAgentId}/runs/{salFirstRunId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/transcript/RunTranscriptView.tsx",
         "ui/src/pages/AgentDetail.tsx"
@@ -379,8 +379,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/{salPrefix}/approvals/pending",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Approvals.tsx",
         "ui/src/components/ApprovalPayload.tsx"
@@ -391,8 +391,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/{salPrefix}/approvals/{salStrategyApprovalId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ApprovalDetail.tsx"
       ]
@@ -447,8 +447,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/{salPrefix}/approvals/{salStrategyApprovalId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ApprovalDetail.tsx"
       ]
@@ -458,8 +458,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/{salPrefix}/approvals/{salStrategyApprovalId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/ApprovalPayload.tsx",
         "ui/src/pages/ApprovalDetail.tsx"
@@ -525,8 +525,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/{salPrefix}/chats/{salCeoAgentId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentChat.tsx",
         "ui/src/components/task-chat/TaskChatInteractionCard.tsx"
@@ -939,8 +939,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/{salPrefix}/decisions",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/coordinator/CoordinatorNeedsYou.tsx"
       ]
@@ -1382,8 +1382,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/onboarding",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/OnboardingWizard.tsx"
       ]
@@ -2017,8 +2017,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/{salPrefix}/issues",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Issues.tsx"
       ]
@@ -2041,8 +2041,8 @@
       "theme": "dark",
       "viewport": "1440x900",
       "route": "/{salPrefix}/issues/{salTask1Id}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx"
       ]
@@ -2287,8 +2287,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/{salPrefix}/agents/{salCeoAgentId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -2309,8 +2309,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/{salPrefix}/agents/all",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Agents.tsx"
       ]
@@ -2432,8 +2432,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/{salPrefix}/activity/runs?agentId={salCeoAgentId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentDetail.tsx"
       ]
@@ -2443,8 +2443,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/{salPrefix}/agents/{salCeoAgentId}/runs/{salFirstRunId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/transcript/RunTranscriptView.tsx",
         "ui/src/pages/AgentDetail.tsx"
@@ -2501,8 +2501,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/{salPrefix}/approvals/pending",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Approvals.tsx",
         "ui/src/components/ApprovalPayload.tsx"
@@ -2513,8 +2513,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/{salPrefix}/approvals/{salStrategyApprovalId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ApprovalDetail.tsx"
       ]
@@ -2569,8 +2569,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/{salPrefix}/approvals/{salStrategyApprovalId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ApprovalDetail.tsx"
       ]
@@ -2580,8 +2580,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/{salPrefix}/approvals/{salStrategyApprovalId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/ApprovalPayload.tsx",
         "ui/src/pages/ApprovalDetail.tsx"
@@ -2647,8 +2647,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/{salPrefix}/chats/{salCeoAgentId}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/AgentChat.tsx",
         "ui/src/components/task-chat/TaskChatInteractionCard.tsx"
@@ -3061,8 +3061,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/{salPrefix}/decisions",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/coordinator/CoordinatorNeedsYou.tsx"
       ]
@@ -3504,8 +3504,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/onboarding",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/components/OnboardingWizard.tsx"
       ]
@@ -4139,8 +4139,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/{salPrefix}/issues",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/Issues.tsx"
       ]
@@ -4163,8 +4163,8 @@
       "theme": "light",
       "viewport": "1440x900",
       "route": "/{salPrefix}/issues/{salTask1Id}",
-      "captured_against": "v2026.1214.0",
-      "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/IssueDetail.tsx"
       ]

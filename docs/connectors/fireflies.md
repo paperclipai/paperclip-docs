@@ -20,7 +20,7 @@ Fireflies gives agents access to meeting transcripts, summaries, and action item
 1. **Unverified:** Open **Plugins**, select **Fireflies**, then select **Connect**.
 2. **Unverified:** Choose **Sign in with Fireflies** for browser authorization, or **Use an API key** for a key you control.
 3. **Unverified:** On **Access**, choose the identity and the agents that may use it.
-4. **Unverified:** Complete browser sign-in, or paste the key in **Fireflies API key**. Both methods use `https://api.fireflies.ai/mcp`; Paperclip sends the key as an `Authorization: Bearer` header.
+4. **Unverified:** Complete browser sign-in, or paste the key into **Your Fireflies key**. Both methods use `https://api.fireflies.ai/mcp`; Paperclip sends the key as an `Authorization: Bearer` header.
 5. **Unverified:** Finish the connection check and inspect the action list before asking an agent to read a meeting.
 
 ## Choose access
