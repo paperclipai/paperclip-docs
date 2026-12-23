@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1214.0
+paperclip_version: v2026.1221.0
 seo_title: Documentation Changelog
 seo_description: What changed in these docs — pages added, rewritten, or expanded — with every documentation update. For product releases, see the Paperclip changelog.
 ---
@@ -13,6 +13,40 @@ The docs track Paperclip's [calendar-versioned](https://github.com/paperclipai/p
 ---
 
 <details class="accordion" open>
+<summary>Docs for v2026.1221.0 <span class="accordion-meta">December 21, 2026</span></summary>
+<div class="accordion-body">
+
+This release brings Record Databases, an experimental place for agents to keep typed tables of records, and twelve new connector guides. Slack is now two catalog entries, **Slack** for agent tools and **Slackbot** for chat, Cases are gone, and budgets gain an attempted-run cap next to the spend limit. Every screenshot was taken again from this release.
+
+**New pages**
+
+- [Record Databases](../experimental/record-databases.md): turn the feature on, browse the databases your agents keep under `/records`, and link records to tasks.
+- [Records](api/records.md): the REST routes for record databases, their columns, views and permissions, and the records in them.
+- [Record Database Commands](cli/records.md): `paperclipai records` and `paperclipai records db` from your terminal.
+- [Computer Transfers](api/computer-transfers.md) and [Computer Commands](cli/computer.md): send a large file to an agent's Paperclip Computer.
+- Connector guides for [21st Dev](../connectors/21st-dev.md), [Apollo](../connectors/apollo.md), [Attio](../connectors/attio.md), [Buffer](../connectors/buffer.md), [Canva](../connectors/canva.md), [Customer.io](../connectors/customer-io.md), [Dropbox](../connectors/dropbox.md), [Figma](../connectors/figma.md), [HubSpot](../connectors/hubspot.md), [Kitful](../connectors/kitful.md), [Otter.ai](../connectors/otter-ai.md) and [Trello](../connectors/trello.md).
+
+**Updated pages**
+
+- [Slack](../connectors/slack.md), the three Slack tutorials and [Connectors](../connectors.md): Slack and Slackbot are separate entries, each with its own setup.
+- [Costs](../guides/day-to-day/costs.md), [Set a monthly budget](../how-to/set-monthly-budget.md), [Costs API](api/costs.md) and [Companies API](api/companies.md): the attempted-run cap, **Emergency STOP** and the AI billing policy.
+- [Google Antigravity](adapters/antigravity.md), [Google sign-in vs. Gemini API key for Antigravity](../how-to/antigravity-auth-and-models.md) and [Antigravity `/plan` mode](../how-to/antigravity-plan-mode.md): the runtime this release pins and the API-key default model `gemini-3.1-pro-low`.
+- [Cases](../experimental/cases.md) and the [Cases API](api/cases.md): Cases has been removed; the pages say what happened to existing case records.
+- [Issues API](api/issues.md), [Agents API](api/agents.md), [Goals and Projects API](api/goals-and-projects.md) and [Projects](../guides/projects-workflow/projects.md): task visibility errors, label filters, budgets set when you hire, and background GitHub authorization for projects.
+- [Telegram](../connectors/telegram.md), [iMessage Photon](../connectors/imessage-photon.md) and [Speko](../connectors/speko.md): webhook or long-polling setup for Telegram, sender linking for iMessage, and allowlisted callers for Speko.
+- [Understanding GitHub PR review bots](../connectors/understanding-github-review-bots.md), [Set up a GitHub review bot](../connectors/github-review-bot-setup.md) and [Gate merges with GitHub Rulesets](../connectors/github-review-bots-required-checks.md): give each bot its own **Check name**.
+- [Composio](../connectors/composio.md), [Set up your own Google OAuth app](../connectors/google-setup.md), [Verify a connector and fix a broken one](../connectors/verify-and-troubleshoot.md) and [Tool Gateway](api/tool-gateway.md): Buffer is a built-in connector, letting an agent set up your Google OAuth client, and pasting an authorization code when sign-in doesn't return to Paperclip.
+- [Environment Variables](deploy/environment-variables.md) and [Database](deploy/database.md): `PAPERCLIP_MEMBERSHIP_READ_CACHE_TTL_MS`, `PAPERCLIP_NATIVE_CONNECTOR_YIELD_OVERRIDES`, and a note on the index migrations built concurrently in this upgrade.
+- Smaller corrections on more pages, among them [Artifacts](../guides/day-to-day/artifacts.md) (the Grid, Compact grid and List layouts), [Plugins](../administration/plugins.md), [Settings](../administration/settings.md), [Execution Policy](../guides/power/execution-policy.md), [Plugin SDK](plugins/sdk.md) and [Decisions](../guides/day-to-day/decisions.md).
+
+**Screenshots**
+
+- Every screenshot from the demo companies was taken again from this release, in light and dark.
+
+</div>
+</details>
+
+<details class="accordion">
 <summary>Docs for v2026.1214.0 <span class="accordion-meta">December 14, 2026</span></summary>
 <div class="accordion-body">
 
