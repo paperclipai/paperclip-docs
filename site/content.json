@@ -382,24 +382,12 @@
                   "file": "../docs/connectors/github-setup.md"
                 },
                 {
-                  "title": "GitHub App (Bot Identity)",
-                  "file": "../docs/connectors/github-app-bot-identity.md"
-                },
-                {
-                  "title": "Set Up a Bot Identity",
-                  "file": "../docs/connectors/github-app-bot-identity-tutorial.md"
-                },
-                {
                   "title": "Understanding Review Bots",
                   "file": "../docs/connectors/understanding-github-review-bots.md"
                 },
                 {
                   "title": "Set Up a Review Bot",
                   "file": "../docs/connectors/github-review-bot-setup.md"
-                },
-                {
-                  "title": "Visual Diff Review Bot",
-                  "file": "../docs/connectors/github-review-bots-visual-diff.md"
                 },
                 {
                   "title": "Review PRs With Open Models",

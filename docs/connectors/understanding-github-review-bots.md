@@ -380,19 +380,6 @@ post a duplicate comment or check.
 
 See [GitHub status checks](https://docs.github.com/en/pull-requests/reference/status-checks).
 
-## Pull request artifacts are commit-pinned and opt-in
-
-In addition to summary comments, inline findings, and `Paperclip Review` checks, GitHub review bots can publish and read **GitHub Pull Request Artifacts** in a PR's **Artifacts** tab using two built-in governed tools:
-
-- **`publish_artifact`:** Publishes a Markdown (`generic`) or self-contained static HTML (`embedded_html`) report pinned to the exact PR head commit (`reviewedCommit`). Publishing with the same artifact `name` replaces the bot's previous artifact of that name.
-- **`read_artifacts`:** Lists artifacts on the PR (optionally filtered by commit) or reads a single artifact and its version history, with all provider content marked untrusted.
-
-Artifact publication is **opt-in per bot**—Paperclip never forces an artifact on every review. To use it, simply ask the agent in its review instructions or via an `@bot` mention on a PR. For HTML reports with embedded screenshots, the agent can attach the generated HTML file to its Paperclip task and pass `attachmentId` to `publish_artifact` so bytes are uploaded verbatim without LLM transcription errors, using CSS-only interactivity because GitHub's `embedded_html` preview does not execute `<script>` tags.
-
-![GitHub Pull Request Artifacts tab showing a commit-pinned HTML visual diff report published by a Paperclip review bot](../user-guides/screenshots/light/github-review/pr-artifacts-tab-github.png)
-
-*Commit-pinned HTML artifacts keep rich visual diffs and long reports in GitHub's **Artifacts** tab instead of cluttering PR comments.*
-
 ## Formal Approve and Request changes reviews are separate
 
 GitHub also supports formal PR reviews: **Approve**, **Request changes**, and
@@ -449,7 +436,6 @@ shows the optional GitHub rule that makes the result a merge requirement.
 
 For focused next steps, see:
 
-- [Make a visual diff code review bot with Paperclip](github-review-bots-visual-diff.md)
 - [Review your PRs with open models on OpenRouter](github-review-bots-open-models.md)
 - [Gate merges on 5/5 Paperclip reviews with GitHub Rulesets](github-review-bots-required-checks.md)
 - [Own your agentic code reviews on Paperclip Cloud](github-review-bots-cloud.md)

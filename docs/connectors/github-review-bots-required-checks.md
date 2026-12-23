@@ -102,6 +102,5 @@ A `5/5` score and a green **Paperclip Review** check do **not** submit a formal 
 
 - [Understanding GitHub PR review bots](understanding-github-review-bots.md)
 - [Set up a GitHub review bot](github-review-bot-setup.md)
-- [Make a visual diff code review bot with Paperclip](github-review-bots-visual-diff.md)
 - [Review your PRs with open models on OpenRouter](github-review-bots-open-models.md)
 - [Own your agentic code reviews on Paperclip Cloud](github-review-bots-cloud.md)
