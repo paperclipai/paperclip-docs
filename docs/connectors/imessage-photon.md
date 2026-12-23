@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: iMessage Photon Connector
 seo_description: Let people message a Paperclip agent from Apple Messages using Photon Cloud. Line types, sender enrollment, group support, and troubleshooting.
 ---

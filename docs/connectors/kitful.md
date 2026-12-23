@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1221.0
 seo_title: Kitful SEO Articles Connector
 seo_description: Let agents read your Kitful sites, articles, and Search Console data, connect with browser sign-in, and keep article writing and publishing on Ask first.
 ---

@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1221.0
 seo_title: Canva Design Connector
 seo_description: Connect Canva with browser sign-in so agents can search, create, export, and comment on designs, and organize your folders and assets.
 ---

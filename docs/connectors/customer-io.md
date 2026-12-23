@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1221.0
 seo_title: Customer.io Messaging Connector
 seo_description: Connect Customer.io with browser sign-in so agents can inspect and manage people, segments, campaigns, and broadcasts in your workspace.
 ---

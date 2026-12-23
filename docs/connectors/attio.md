@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1221.0
 seo_title: Attio CRM Connector
 seo_description: Connect Attio with browser sign-in so agents can search and manage CRM records, companies, people, deals, lists, and notes in your workspace.
 ---

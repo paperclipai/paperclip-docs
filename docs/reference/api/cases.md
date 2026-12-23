@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Cases API Removed
 seo_description: Check which Cases, case handoff and case workflow API routes were removed from Paperclip, and what happens to case records already in your database.
 ---

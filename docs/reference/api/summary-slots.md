@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.720.0
+paperclip_version: v2026.1221.0
 seo_title: Summary Slots API
 seo_description: Places in the UI that always hold a short, current summary of what is happening on a project or workspace, written by agents rather than by hand.
 ---

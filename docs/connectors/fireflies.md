@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1207.0
+paperclip_version: v2026.1221.0
 seo_title: Fireflies Connector
 seo_description: Connect Fireflies by browser sign-in or API key to read meeting data. Includes access limits, separate routine webhooks, and unverified setup.
 ---

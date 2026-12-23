@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1221.0
 seo_title: CLI Computer Upload Command
 seo_description: Copy a large local file from your terminal onto an agent's Paperclip Computer, with optional gzip compression and a switch to replace an existing file.
 ---

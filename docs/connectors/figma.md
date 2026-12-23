@@ -1,4 +1,5 @@
 ---
+paperclip_version: v2026.1221.0
 seo_title: Figma Design Files Connector
 seo_description: Connect Figma with a personal access token so agents can inspect files, nodes, versions, rendered images, and comments, and post new comments.
 ---
