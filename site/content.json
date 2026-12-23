@@ -382,6 +382,14 @@
                   "file": "../docs/connectors/github-setup.md"
                 },
                 {
+                  "title": "GitHub App (Bot Identity)",
+                  "file": "../docs/connectors/github-app-bot-identity.md"
+                },
+                {
+                  "title": "Set Up a Bot Identity",
+                  "file": "../docs/connectors/github-app-bot-identity-tutorial.md"
+                },
+                {
                   "title": "Understanding Review Bots",
                   "file": "../docs/connectors/understanding-github-review-bots.md"
                 },
@@ -578,6 +586,18 @@
             {
               "title": "Slack",
               "file": "../docs/connectors/slack.md"
+            },
+            {
+              "title": "Slack: Triage Bugs & Interactive Questions",
+              "file": "../docs/connectors/slack-thread-triage.md"
+            },
+            {
+              "title": "Slack: Multi-Harness AI Team",
+              "file": "../docs/connectors/slack-ai-team.md"
+            },
+            {
+              "title": "Slack: Scheduled DM Briefings",
+              "file": "../docs/connectors/slack-scheduled-briefings.md"
             },
             {
               "title": "Speko",

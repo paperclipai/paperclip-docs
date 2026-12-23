@@ -48,7 +48,7 @@ The 7 `sync:verify-screenshots` gaps inherited from merged PRs #45/#47/#48 are n
 - **Registered as capture targets** in `scripts/screenshots/routes.mjs` with code-verified routes + `dependsOn`: `work-timeline/*` (`/{prefix}/timeline` → `Timeline.tsx`), `secrets/user-secret-definition` / `secrets/per-user-value-entry` / `secrets/dispatch-check` (`/{prefix}/company/settings/secrets` → `Secrets.tsx` + `ui/src/pages/secrets/*`), and `watchdogs/watchdog-thread-outcome` (`/{prefix}/issues/{issueId}`). Registry entries with `depends_on` added for all 12 (light+dark), so staleness now fires when the surface moves.
 - **`secrets/secret-scope-dispatch-flow`** is a hand-authored diagram, not a UI capture. Added a `STATIC_DIAGRAMS` allowlist to `routes.mjs` and taught `verify-screenshots.mjs` to skip it (same rationale as the intentionally-untracked `index.css`).
 
-**Still pending — seed + interaction steps for the stateful shots.** The targets are route-accurate, but automated capture of the *specific states* needs work in `scripts/screenshots/seed.mjs` and `steps`:
+**Still pending — seed + interaction steps for the stateful shots.** The targets are route-accurate, but automated capture of the *specific states* needs work in `scripts/screenshots/seed/` and `steps`:
 - `work-timeline-handoff` — multi-agent handoff/overlap state on the timeline.
 - `secrets/user-secret-definition` + `per-user-value-entry` — a seeded user-secret definition and a per-user value, plus the tab/dialog `steps` to reach them.
 - `secrets/dispatch-check` — a run blocked on a missing user secret (the `MissingUserSecretsBanner`).

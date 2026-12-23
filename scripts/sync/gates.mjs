@@ -10,13 +10,15 @@
 //
 // Usage:
 //   node scripts/sync/gates.mjs --against <parent-sha-or-tag>
-//        [--base REF] [--waivers FILE] [--skip a,b] [--only a,b] [--json]
+//        [--base REF] [--release] [--waivers FILE] [--skip a,b] [--only a,b] [--json]
 //
 //   --against  the parent commit the docs were written from (the pin, or the
 //              release tag). Required: checking against a moving branch is how
 //              new env vars showed up as "missing".
 //   --base     docs ref the change is measured against (default origin/nightly;
 //              use origin/main for a release branch).
+//   --release  this is a release branch: also require every pipeline image to
+//              have been captured from --against (the screenshots-current gate).
 //   --waivers  JSON file: [{ "doc": "...md", "kind": "env-var", "value": "X",
 //              "reason": "...", "evidence": "path:line in parent" }]. A waiver
 //              turns one verify-edit finding on an added line from blocking
@@ -28,7 +30,10 @@
 //   docs-test:*    every docs:test:<name> script, one process each
 //   lint-links     broken internal links and images
 //   verify-nav     dangling nav entries (orphans are reported, not blocking)
-//   screenshots    every referenced screenshot is tracked
+//   screenshots    every referenced screenshot is tracked, and no hand-made
+//                  image was added since --base
+//   screenshots-current  (with --release) every pipeline image was captured
+//                  from --against and has a text fingerprint
 //   duplicates     no new duplicated heading or block in a changed page
 //   verify-edit    identifiers on ADDED lines exist in parent code at --against
 //                  (high-confidence kinds block; others are reported)
@@ -58,11 +63,12 @@ const BIG = 1024 * 1024 * 512;
 const HIGH_CONFIDENCE = new Set(["cli-command", "cli-flag", "env-var", "file-path"]);
 
 function parseArgs(argv) {
-  const out = { against: null, base: "origin/nightly", waivers: null, skip: [], only: [], json: false, help: false };
+  const out = { against: null, base: "origin/nightly", release: false, waivers: null, skip: [], only: [], json: false, help: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--against") out.against = argv[++i];
     else if (a === "--base") out.base = argv[++i];
+    else if (a === "--release") out.release = true;
     else if (a === "--waivers") out.waivers = argv[++i];
     else if (a === "--skip") out.skip = argv[++i].split(",");
     else if (a === "--only") out.only = argv[++i].split(",");
@@ -74,7 +80,7 @@ function parseArgs(argv) {
 
 const args = parseArgs(process.argv.slice(2));
 if (args.help || !args.against) {
-  process.stdout.write("usage: gates.mjs --against <parent-sha-or-tag> [--base REF] [--waivers FILE] [--skip a,b] [--only a,b] [--json]\n");
+  process.stdout.write("usage: gates.mjs --against <parent-sha-or-tag> [--base REF] [--release] [--waivers FILE] [--skip a,b] [--only a,b] [--json]\n");
   process.exit(args.help ? 0 : 2);
 }
 
@@ -147,7 +153,8 @@ for (const m of docsTestChain.matchAll(/npm run (docs:test:[a-z0-9-]+)/g)) {
 
 simple("lint-links", process.execPath, [join(SELF_DIR, "lint-links.mjs")]);
 simple("verify-nav", process.execPath, [join(SELF_DIR, "verify-nav.mjs")]);
-simple("screenshots", process.execPath, [join(SELF_DIR, "verify-screenshots.mjs")]);
+simple("screenshots", process.execPath, [join(SELF_DIR, "verify-screenshots.mjs"), "--base", args.base]);
+if (args.release) simple("screenshots-current", process.execPath, [join(SELF_DIR, "verify-screenshots-current.mjs"), "--against", against]);
 simple("duplicates", process.execPath, [join(SELF_DIR, "lint-duplicates.mjs"), "--base", args.base]);
 
 if (wanted("verify-edit")) {

@@ -18,12 +18,12 @@ A plugin is a self-contained package that installs into Paperclip, runs its own 
 
 The Plugin Manager lives under **Settings → System plugins**. It's the single place where you install, enable, disable, configure, and uninstall plugins.
 
-![Plugin list](../user-guides/screenshots/light/plugins/list.png)
+![The Installed system plugins section, with LLM Wiki and File Browser (Example) both ready, each with its package and version, power and delete buttons, and a Configure button](../user-guides/screenshots/light/plugins/list.png)
 
 The page has two sections:
 
-- **Available Plugins** — the plugins bundled with your Paperclip checkout, discovered automatically from the packages on disk. This includes the reference example plugins *and* first-party plugins like the LLM Wiki when they're part of your checkout. Each is labelled **Bundled**, and ones that aren't production-ready yet carry an **Experimental** badge. Useful for seeing what plugins can do and for smoke-testing the plugin runtime on a fresh instance.
-- **Installed Plugins** — everything you've installed on this Paperclip instance. Each row shows the plugin name, its package and version, a short description, a status badge, and quick actions.
+- **Available system plugins** — the plugins bundled with your Paperclip checkout, discovered automatically from the packages on disk. This includes the reference example plugins *and* first-party plugins like the LLM Wiki when they're part of your checkout. The section carries a **Bundled** badge, each plugin is labelled **Example** or **First-party**, and ones that aren't production-ready yet carry an **Experimental** badge. Useful for seeing what plugins can do and for smoke-testing the plugin runtime on a fresh instance.
+- **Installed system plugins** — everything you've installed on this Paperclip instance. Each row shows the plugin name, its package and version, a short description, a status badge, and quick actions.
 
 ### Status badges
 
@@ -57,11 +57,11 @@ An errored plugin stays installed — you don't need to uninstall and reinstall 
 
 ## Installing a plugin
 
-![The Plugin Manager, with the Install Plugin button in the top right and the Available Plugins list below](../user-guides/screenshots/light/plugins/install.png)
+![The Install system plugin dialog, with the npm Package Name field and the Cancel and Install buttons](../user-guides/screenshots/light/plugins/install.png)
 
 There are two ways to install a plugin yourself. (A small set of sandbox provider plugins also arrives on its own at startup — see *Plugins that install themselves* below.)
 
-**From the Available Plugins list.** Bundled plugins ship inside the Paperclip repository. On the Plugin Manager page, scroll to the **Available Plugins** section and click **Install** next to the one you want. Paperclip installs it straight from the local checkout — no registry round trip.
+**From the Available system plugins list.** Bundled plugins ship inside the Paperclip repository. On the Plugin Manager page, scroll to the **Available system plugins** section and click **Install** next to the one you want. Paperclip installs it straight from the local checkout — no registry round trip.
 
 Paperclip builds this list by scanning the plugin packages in your checkout, so what you see depends on what's bundled. Two kinds of plugin show up here:
 
@@ -78,7 +78,7 @@ The reference examples that ship today:
 - **plugin-authoring-smoke-example** — a thin smoke test for the plugin authoring workflow. Useful if you're working on a plugin of your own and want to confirm the runtime picks it up.
 - **plugin-orchestration-smoke-example** — a smoke plugin that exercises Paperclip's orchestration-grade plugin APIs (scheduled jobs, webhooks, plugin-driven agent interactions). Useful as a reference when you're building a plugin that needs to coordinate work over time, not just render a widget.
 
-**By npm package name.** Click the **Install Plugin** button at the top right of the Plugin Manager. Paperclip asks for an npm package name (for example, `@paperclipai/plugin-example`). Submit it and Paperclip fetches, installs, and loads the package. Success or failure appears as a toast, and the plugin shows up in the installed list with its current status.
+**By npm package name.** Click the **Install system plugin** button at the top right of the Plugin Manager. Paperclip asks for an npm package name (for example, `@paperclipai/plugin-example`). Submit it and Paperclip fetches, installs, and loads the package. Success or failure appears as a toast, and the plugin shows up in the installed list with its current status.
 
 In both cases the install flow does the same underlying work: download the package, validate its manifest, persist the plugin record, then attempt to move it through `installed → ready` by starting its worker. If anything in that chain fails, the plugin is parked in `error` with the failure message attached — it stays installed so you can inspect what happened instead of silently disappearing.
 
@@ -86,7 +86,7 @@ In both cases the install flow does the same underlying work: download the packa
 
 ## Plugins that install themselves
 
-A few plugins never wait for you to click **Install**. Sandbox provider plugins — the ones that let an agent run on external compute instead of on the machine hosting Paperclip — need to be present before the first agent run, so Paperclip provisions them while the server is starting up. If you open the Plugin Manager on a fresh instance and find a provider already sitting in **Installed Plugins** that you didn't put there, this is why.
+A few plugins never wait for you to click **Install**. Sandbox provider plugins — the ones that let an agent run on external compute instead of on the machine hosting Paperclip — need to be present before the first agent run, so Paperclip provisions them while the server is starting up. If you open the Plugin Manager on a fresh instance and find a provider already sitting in **Installed system plugins** that you didn't put there, this is why.
 
 This used to be a Kubernetes-only shortcut. It's now a general path with a fixed list of plugins it's allowed to provision:
 
@@ -125,7 +125,7 @@ Auto-provisioning is deliberately careful about decisions you've already made:
 
 ### If you self-host
 
-A self-hosted instance auto-provisions exactly one key: `kubernetes`. Every other provider in the table is yours to install when you actually want it, either from **Available Plugins** or by npm package name. That's unchanged from how Paperclip behaved before this path was generalised.
+A self-hosted instance auto-provisions exactly one key: `kubernetes`. Every other provider in the table is yours to install when you actually want it, either from **Available system plugins** or by npm package name. That's unchanged from how Paperclip behaved before this path was generalised.
 
 Two environment variables let you point provisioning somewhere else on disk, which is mostly useful for development images and tests:
 
@@ -264,9 +264,9 @@ This gate exists so plugins can't quietly grow permissions on you between versio
 
 ## The plugin detail page
 
-Clicking a plugin's name — or the **Configure** button on its row under **Installed Plugins** — opens the plugin detail page. Bundled plugins you've already installed also get an **Open Settings** button in the **Available Plugins** list (it reads **Review** while the plugin isn't `ready`), which goes to the same page. This is where a plugin gets to show you its own surface inside Paperclip.
+Clicking a plugin's name — or the **Configure** button on its row under **Installed system plugins** — opens the plugin detail page. Bundled plugins you've already installed also get an **Open Settings** button in the **Available system plugins** list (it reads **Review** while the plugin isn't `ready`), which goes to the same page. This is where a plugin gets to show you its own surface inside Paperclip.
 
-![A plugin's detail page, with its status and version badges next to the name and the Configuration and Status tabs below](../user-guides/screenshots/light/plugins/detail.png)
+![The LLM Wiki plugin's detail page, with its ready and v0.1.0 badges next to the name, the Configuration and Status tabs, and the About card](../user-guides/screenshots/light/plugins/detail.png)
 
 The detail page has two tabs:
 
@@ -289,7 +289,7 @@ If two plugins happen to contribute a page on the same route, Paperclip refuses 
 
 Most plugins have some configuration: an API key, a base URL, a default folder, a list of watched repositories. Paperclip gives plugins two ways to expose that to you.
 
-![A plugin's Configuration tab, with the About card above the Settings form](../user-guides/screenshots/light/plugins/settings.png)
+![The Local folders section of the LLM Wiki plugin's Configuration tab, with the Wiki root folder set to ~/larkspoon/wiki and its required directories and files present](../user-guides/screenshots/light/plugins/settings.png)
 
 **Auto-generated forms.** If the plugin ships a JSON Schema describing its configuration, Paperclip renders a form automatically on the Configuration tab. You fill in the fields, click **Save Configuration**, and Paperclip stores the values securely. For plugins that support it, a **Test Configuration** button appears alongside save — it sends the current form values to the plugin's worker and reports back whether the config works, without persisting anything.
 
@@ -309,7 +309,7 @@ The **Permissions** card lives on the plugin's **Status** tab, in the right-hand
 
 Plugins don't just sit there. Many of them run scheduled jobs — a sync every 15 minutes, a nightly reconciliation, a cleanup pass every Sunday — or receive webhooks from external services. The **Status** tab on the plugin detail page is where you see that activity.
 
-![A plugin's Status tab, with the Runtime Dashboard showing the worker process, recent job runs, and recent webhook deliveries](../user-guides/screenshots/light/plugins/jobs-log.png)
+![A plugin's Status tab, with the Runtime Dashboard showing a running worker process and empty Recent Job Runs and Recent Webhook Deliveries lists](../user-guides/screenshots/light/plugins/jobs-log.png)
 
 The tab shows the following. The first three sit together in a **Runtime Dashboard** card; health and logs get cards of their own.
 
@@ -344,7 +344,7 @@ The full authoring path lives outside this guide:
 - The `paperclip-create-plugin` skill scaffolds a new plugin package, including the manifest, worker, and a minimal UI surface.
 - The Paperclip CLI (`paperclipai`) wraps common authoring tasks — scaffolding, dev serving, building, and publishing. See the [CLI overview](../guides/getting-started/your-first-agent.md) and the plugin adapter documentation in the main Paperclip repository for details.
 
-Once your plugin builds, install it with **Install Plugin** on the Plugin Manager page the same way you'd install anything else. During development you can also point the installer at a local path — the bundled **Install** flow is the same mechanism, just targeted at a package inside your checkout.
+Once your plugin builds, install it with **Install system plugin** on the Plugin Manager page the same way you'd install anything else. During development you can also point the installer at a local path — the bundled **Install** flow is the same mechanism, just targeted at a package inside your checkout.
 
 ### Developing plugins locally
 
@@ -368,8 +368,8 @@ A cheat sheet for operating the Plugin Manager day-to-day:
 
 | Goal | Action |
 |---|---|
-| Try a bundled plugin | Plugin Manager → Available Plugins → **Install** |
-| Install a third-party plugin | Plugin Manager → **Install Plugin** → enter npm package name |
+| Try a bundled plugin | Plugin Manager → Available system plugins → **Install** |
+| Install a third-party plugin | Plugin Manager → **Install system plugin** → enter npm package name |
 | Temporarily stop a plugin's jobs | Click the power button on the plugin row (green to grey) |
 | Bring a plugin back online | Click the power button again, or **Enable** from the detail page |
 | Fix a plugin stuck in `error` | Detail page → Status tab → read the log, then re-enable |

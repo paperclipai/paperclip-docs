@@ -25,7 +25,7 @@ You can suspend first and archive later; there's no rule that says you must jump
 
 ## 2. Suspend a member (reversible)
 
-![Members page](../user-guides/screenshots/light/company/access.png)
+![The Members list, with an Edit button on each member's row](../user-guides/screenshots/light/company/access.png)
 
 Open **Settings → Members** and click **Edit** on the member's row. In the **Edit member** dialog, set **Membership status** to **Suspended** and save. The row stays visible with a `suspended` badge — the history is preserved — and their access to the company is cut immediately.
 
@@ -59,11 +59,11 @@ So suspending or archiving the membership is the durable control. Their personal
 
 Company offboarding does **not** touch instance admin. If the person was an instance admin, or you granted them company access at the instance level, clean that up separately on **Settings → Instance: Access** (instance admin required):
 
-![Instance Access page](../user-guides/screenshots/light/settings/instance-access.png)
+![The Instance Access page, with users listed in the left pane and the selected user's organization access and memberships on the right](../user-guides/screenshots/light/settings/instance-access.png)
 
 1. Search for the user in the left pane and click them to open their detail view.
 2. If they carry the green instance-admin shield, click **Remove instance admin**.
-3. In the **Company access** grid below, untick every company they should no longer reach and click **Save company access**. Check **Current memberships** underneath to confirm the result.
+3. In the **Organization access** grid below, untick every company they should no longer reach and click **Save organization access**. Check **Current memberships** underneath to confirm the result.
 
 An instance admin can reach *every* company regardless of individual memberships, so this step matters if it applies. See [Settings → Instance: Access](../administration/settings.md#instance-access) and [Roles & Permissions](../administration/roles-and-permissions.md#instance-admin-the-layer-above-companies).
 

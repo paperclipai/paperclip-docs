@@ -115,9 +115,9 @@ A mention in an ordinary issue starts a task conversation; a PR rating check
 concerns a particular PR commit. Ordinary follow-up discussion does not change
 the rating. Repeat review requests continue the PR's existing Paperclip task.
 
-![Paperclip GitHub review bot Settings showing When to run automatic PR triggers and 5/5 passing score threshold](../user-guides/screenshots/light/github-review/bot-settings-triggers.png)
+![Paperclip GitHub review bot Settings showing When mentioned, Run automatically with four PR events checked, Review results, and a 5 out of 5 passing score](../user-guides/screenshots/light/github-review/bot-settings-triggers.png)
 
-*Paperclip's **Settings** page separates mention triggers, automatic PR events, passing score thresholds, and formal approval permissions.*
+*Paperclip's **Settings** page separates mention triggers, automatic PR events, review results, and the passing score threshold.*
 
 ## 3. The agent's score becomes a GitHub check result
 

@@ -46,6 +46,7 @@ Everything on the branch must be true at the tag. Find what is not:
 - If you cut after the straddling commit: its window past the tag (`parent_commits_after_release` commits). List them with `git -C <parent_git> log --first-parent <release.merge_base_with_default>..<that commit's pin>` and find what the docs say about each.
 - Hot-fixes on `main` that documented something unreleased (it has happened: a how-to written from `master`).
 - Give agents the pages in clusters and the question "does the code at the tag do this?" The identifier check in `sync:gates` catches a missing route or env var; it cannot catch prose about a redesigned screen, so read.
+- Capture targets and demo data for a post-tag screen (`scripts/screenshots/routes.mjs`, `content/`, `seed/`), and the image that came with them. A nightly run adds these when it documents a new screen; the tag does not have the screen, so the capture in section 5 fails on the target. Take them out in the same `quarantine:` commit as the page they illustrate.
 
 Remove sentences and sections by editing. Remove whole pages with exactly this form, from the repo root, on the `release/*` branch (the deletion hook allows nothing looser):
 
@@ -121,23 +122,30 @@ One or two sentences on what this release's docs are about.
 - Bump the changelog page's own `paperclip_version`.
 - Count what you list against `git diff origin/main --stat`; a wrong count has shipped before.
 
-**Screenshots** (`fix:`). Recapture on this frozen branch, never on nightly:
+**Screenshots** (`fix:`). Required: a release does not ship with images of an older version. The `screenshots-current` gate in section 6 fails until every image the pipeline owns was taken from the tag. (This step used to be "try it once, ship the text if it fails", and four releases in a row shipped without it.) Recapture on this frozen branch, never on nightly:
 
 ```sh
-npm run screenshots:refresh
+npm run --silent screenshots:refresh -- --at <tag> --all     # about 45 minutes
+npm run --silent screenshots:peer -- --at <tag>              # about 10 minutes; start it after the first has finished
 ```
 
-It needs the prerequisites in `scripts/screenshots/README.md` (a recent Node, the parent checkout at the tag). Try it once. If the pipeline fails for environmental reasons, do not block the release on it: ship the text, and put the stale count and the failure in the hand-off. If it succeeds, look at the images for the pages this release rewrote before committing them.
+- `--at` prepares the pipeline's own checkout of the tag (clone, install, plugin builds), so no checkout is set up by hand. What this machine needs besides (a Node 24.11 or newer for the server, a Chromium) is in `scripts/screenshots/README.md` → "Prerequisites".
+- **Capture window.** The run refuses to start outside 09:40–24:00 UTC and is best started soon after 09:40. If the window opens within three hours, do the stamp and the changelog first and wait for it. Never pass `--any-time` for a release: charts and today's figures would be a day off.
+- **A target that fails** means the product moved and the target, or the demo data it needs, did not follow. Fix it against the tag as `nightly.md` step 5 describes ("Targets fail"), and shoot it again with `--only <name>`. A target whose screen is not in the tag at all belongs to a post-tag feature: section 2.
+- **Look before you commit.** `node scripts/screenshots/compare.mjs --since origin/main` lists the screenshots whose visible text changed in this capture, with the labels that went and the ones that came. Open those images in both themes, and the images on pages this release rewrote. A label in that list that a page still uses is a defect on the page: correct it as a `fix:` commit, and give the changed sentence its two reviewers (`review.md` → "After the loop").
+- Commit the images, `docs/user-guides/screenshots/registry.json` and `scripts/screenshots/baseline-text.json` together, with any target you fixed, as `fix: screenshots recaptured at <tag>`.
+
+If the capture cannot run at all (no suitable Node, the checkout will not install, the window is more than three hours away), stop: `SYNC FAILED: release screenshots could not be captured`, with the command's last lines, the branch as it stands, and the one thing the maintainer has to make work. Do not open the PR without the images, and do not weaken or skip the gate.
 
 **State** (`state:`). Write `next_state` from `prepare.json` to `.sync-state.json`.
 
 ## 6. Gates
 
 ```sh
-npm run --silent sync:gates -- --against <tag> --base origin/main
+npm run --silent sync:gates -- --against <tag> --base origin/main --release
 ```
 
-Same rules as nightly: commit first, fix the page not the check, re-run until it exits 0. Prose changed to fix a gate fails the `review` gate until it has had its two reviewers (`review.md` → "After the loop"); commit it as `fix:`.
+`--release` adds the `screenshots-current` gate: every image the pipeline owns is stamped with the tag's commit and has a text fingerprint. Otherwise the same rules as nightly: commit first, fix the page not the check, re-run until it exits 0. Prose changed to fix a gate fails the `review` gate until it has had its two reviewers (`review.md` → "After the loop"); commit it as `fix:`.
 
 `scripts/sync/check-tag-accuracy.mjs` still exists and may be run for a second opinion, but it is advisory: it only sees identifiers, and in every release so far its flags were name fragments in prose. The verify-edit gate above covers the same ground on added lines.
 
@@ -159,7 +167,7 @@ PR body, omitting empty sections:
 - **Audit coverage** — pending findings applied here (per finding: corrected, cut, settled, not applied), and the sync commits in this release that were never audited.
 - **Merge of `main`** — conflict hunks and how each was resolved.
 - **Drift** — records against the tag.
-- **Screenshots** — recaptured, or stale count and why.
+- **Screenshots** — recaptured at the tag: how many images, which screenshots show different text than on `main` (the `--since` list), targets fixed, targets quarantined.
 - **Open nightly-draft PRs**, if any.
 - **After merge** — the steps in section 8, so the reviewer knows the run continues.
 

@@ -20,7 +20,7 @@ This guide walks through the page itself. For the per-adapter config fields (wor
 
 The Adapter Manager lives under **Settings → Adapters**. The breadcrumb reads _Company_ → _Settings_ → _Adapters_, and the page header shows a CPU icon, the page title, and an **Alpha** badge.
 
-![Adapter Manager list](../../user-guides/screenshots/light/adapters/list.png)
+![The Adapter Manager page with its Alpha badge, the amber notice about external adapters, an empty external adapters list, and the Built-in Adapters list below](../../user-guides/screenshots/light/adapters/list.png)
 
 Below the header there's a persistent amber notice reminding you that external adapters are alpha, and that the power icon on each row hides an adapter from the agent menus without removing it.
 
@@ -130,7 +130,7 @@ To configure a built-in adapter, open the agent you want to change, click **Harn
 
 To configure an external adapter, the same pattern applies — the agent's **Harness / Runtime** page renders the form fields the external adapter's `createServerAdapter()` reports through its UI schema, including any custom widgets the adapter ships.
 
-![The Adapter and Configuration cards on an agent's Harness / Runtime page, where per-agent adapter settings live](../../user-guides/screenshots/light/adapters/detail.png)
+![The Harness card on an agent's Harness / Runtime page, where per-agent adapter settings live: the Claude Code harness, its authentication note, Model and Thinking effort](../../user-guides/screenshots/light/adapters/detail.png)
 
 For field-by-field walkthroughs of the common built-ins, see [Agent Adapters](./agent-adapters.md). For the technical contract that adapters implement (including the UI parser schema), see [Adapter UI Parser](../../reference/adapters/adapter-ui-parser.md).
 
@@ -140,7 +140,7 @@ For field-by-field walkthroughs of the common built-ins, see [Agent Adapters](./
 
 Adapters are simpler than plugins — there's no background worker, no scheduled jobs, and no long-running state to go wrong. "Health" for an adapter mostly comes down to: _did the module load, and does it report any models?_
 
-![The Built-in Adapters list, with each row's meta line showing the adapter type and model count](../../user-guides/screenshots/light/adapters/health.png)
+![The Built-in Adapters list, from ACPX (retired) to Process, with each row's meta line showing the adapter type and model count and a power toggle](../../user-guides/screenshots/light/adapters/health.png)
 
 The meta line under each row's name is your first signal. It shows the adapter `type` and how many models it reports — for example `claude_local · 13 models`. External adapters whose npm package name differs from their type also show the package in between (`type · package · N models`).
 

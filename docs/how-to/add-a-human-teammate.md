@@ -29,8 +29,6 @@ You can always change this after they're in (step 5), so don't overthink it. The
 
 ## 2. Create the invite link
 
-![The Invites tab of the Members page, with the Invite a person card](../user-guides/screenshots/light/company/invites.png)
-
 Open **Settings → Members** and switch to the **Invites** tab. In the **Invite a person** card, pick the role from step 1 under **Choose a role** — each option shows a short description of what that role gets — and click **Create invite**. Paperclip does three things at once:
 
 1. generates a fresh, single-use invite link against your current Paperclip domain;
@@ -44,6 +42,8 @@ Use the **Copy link** button next to the URL if you need to copy it again. The l
 ## 3. Share the link
 
 Send the URL however you normally share a secret — a DM, your password manager, a private channel. Whoever accepts an active link joins your company with the role it carries, so treat it like a short-lived password and don't post it anywhere public. Changed your mind about one that's still outstanding? Hit **Revoke** on its row in the **Invite history** table.
+
+![The Invite history table on the Invites tab: an accepted agent invite with a Review request link, and an active operator invite with a Revoke button](../user-guides/screenshots/light/company/invites.png)
 
 Paperclip keeps the secret part of the link out of its own logs. In the server's HTTP request log, the token part of an invite URL is replaced with a placeholder; method and status are still logged. An agent's run log replaces invite tokens the same way, including when an agent creates an invite and shares the link in chat. The person the agent is talking to still gets the full, working link in the reply.
 
@@ -65,7 +65,7 @@ Your teammate is already an **active** member with the invite's role. To adjust 
 
 > **Seeing a pending request anyway?** Requests filed before human invites started joining people instantly can still be waiting. If you hold `joins:approve`, a **Pending human joins** card sits above the members list with **Approve human** / **Reject human** buttons. The full **Join Request Queue** (`/inbox/requests`) covers both human and agent requests, with **Status** and **Request type** filters — today it's mostly where agent requests land.
 
-![The Join Request Queue with its Status and Request type filters; the list is empty when nothing is waiting](../user-guides/screenshots/light/company/join-requests.png)
+![A pending agent join request in the Join Request Queue, with Reject and Approve buttons](../user-guides/screenshots/light/company/join-requests.png)
 
 ---
 

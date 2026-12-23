@@ -6,7 +6,7 @@ Scripts, config and state for the **`/sync-docs`** skill (`skills/sync-docs/SKIL
 
 | Command | Script | What it does |
 |---|---|---|
-| `npm run sync:prepare` | `prepare.mjs` | Start of every run. Fetches, picks the mode, finds the quarantine pin (or the release tag and cut point), extracts the parent code at that commit, diffs the window, buckets changed files by watcher, runs drift, lists stale screenshots. Writes `/tmp/paperclip-sync/run-<short>/prepare.json`. Read-only for this repo. Exit 2 when blocked. |
+| `npm run sync:prepare` | `prepare.mjs` | Start of every run. Fetches, picks the mode, finds the quarantine pin (or the release tag and cut point), extracts the parent code at that commit, diffs the window, buckets changed files by watcher, runs drift, and reports on screenshots (the newest dry capture, product pages with no screenshot, images with a changed source file). Writes `/tmp/paperclip-sync/run-<short>/prepare.json`. Read-only for this repo. Exit 2 when blocked. |
 | `npm run sync:review -- plan\|record\|settle\|status` | `review.mjs` | The books of the review loop (see `skills/sync-docs/review.md`). `plan` lists every statement the change puts on a page (each sentence, table row and code sample on an added or rewritten line) and writes the reviewer batches for a round. `record` checks a reviewer's reply (a verdict and a line of parent code for every statement) and adds it to the ledger. `settle` sets aside one finding the run has checked against the code. `status` says which statements still lack two OKs. `statements` and `claims` are the same list for an author to prove its own pages. |
 | `npm run sync:gates -- --against <sha>` | `gates.mjs` | Every pre-merge check in one call with one exit code: build, each `docs:test:*`, links, nav, screenshots, duplicated blocks, identifiers on added lines, the review ledger (every statement in the commit has two OKs), drift. Logs in the run directory. |
 | `npm run sync:realign -- release/<tag>` | `realign-nightly.mjs` | After a release PR is squash-merged: ports the release's corrections to `nightly` by cherry-pick, records `main` as merged, resets nightly's state. Lists conflicts and unported commits. |
@@ -19,7 +19,9 @@ Scripts, config and state for the **`/sync-docs`** skill (`skills/sync-docs/SKIL
 | `check-drift.mjs` | Things the docs mention that the parent no longer has: paths, CLI commands, env vars, REST routes, permission keys. |
 | `verify-edit.mjs` | Every identifier one page claims, against parent code. `gates.mjs` filters its findings to added lines. |
 | `lint-duplicates.mjs` | A heading or block that appears twice in one page and did not before. |
-| `lint-links.mjs`, `verify-nav.mjs`, `verify-screenshots.mjs` | Broken links, dangling nav entries, untracked screenshots. |
+| `lint-links.mjs`, `verify-nav.mjs`, `verify-screenshots.mjs` | Broken links, dangling nav entries, untracked screenshots; with `--base <ref>`, a hand-made image added to the closed `MANUAL_CAPTURES` list. |
+| `verify-screenshots-current.mjs` | Release only (`sync:gates --release`): every image the pipeline owns was captured from the tag and has a text fingerprint. |
+| `screenshots-pending.mjs` (`npm run sync:screenshots-pending -- --prepare <prepare.json>`) | Rewrites `SCREENSHOTS_PENDING.md` once the run's dry capture (`npm run screenshots:check`) has finished: what it measured first, then screens with no screenshot, then images with a changed source file. |
 | `check-tag-accuracy.mjs` | Advisory second opinion in release mode. |
 | `compare-window.mjs`, `detect-renames.mjs` | GitHub-API diff helpers from before the local parent clone; kept for ad-hoc use. |
 
@@ -33,7 +35,8 @@ Everything reads the parent at one pinned commit, from disk:
 |---|---|---|
 | `~/.cache/paperclip-sync/paperclip.git` | Persistent bare clone (branches plus stable `v*` tags). Override with `PAPERCLIP_SYNC_PARENT_GIT`. | `prepare.mjs` |
 | `/tmp/paperclip-sync/src-<sha>/` | Plain extract of one commit. The four newest are kept. | `prepare.mjs` (from the clone) or the checkers (tarball download) |
-| `/tmp/paperclip-sync/run-<short>/` | One run's files: `prepare.json`, increment lists, generated `SCREENSHOTS_PENDING.md`, gate logs. | `prepare.mjs`, `gates.mjs` |
+| `/tmp/paperclip-sync/run-<short>/` | One run's files: `prepare.json`, increment lists, `screenshots.json`, generated `SCREENSHOTS_PENDING.md`, gate logs. | `prepare.mjs`, `gates.mjs` |
+| `/tmp/paperclip-sync/screenshots-dry/` | One directory per dry capture (images, logs, `check.json`, `check.md`), `latest.json` naming the newest full one, `last-attempt.json`. | `scripts/screenshots/check.mjs` |
 | `/tmp/paperclip-sync/run-<short>/review/` | The review ledger (`ledger.json`: every statement, every verdict) and each round's reviewer batches and replies. | `review.mjs` |
 | `/tmp/paperclip-sync/audit-claims/<docs-sha>.json` | Which commit an audit session has taken; a second session leaves it alone for four hours. | `audit.mjs target` |
 | `/tmp/paperclip-sync/audit-<docs-short>/` | One audit's files: `target.json`, reviewer batch diffs, `findings.json`. | `audit.mjs target` |

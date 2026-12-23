@@ -24,17 +24,17 @@ Make sure Paperclip is installed and running. If you haven't done that yet, star
 
    When you first open Paperclip, it drops you straight into the setup wizard. If you're adding another one later, open the organization switcher at the top of the sidebar and choose **Create organization**.
 
-   ![The sidebar organization switcher open, listing your organizations with the Create organization option below them](../../user-guides/screenshots/light/onboarding/sidebar-new-company-button.png)
+   ![The sidebar organization switcher open, listing the Saltmarsh Studio and Larkspoon organizations, with Create organization below them](../../user-guides/screenshots/light/onboarding/sidebar-new-company-button.png)
 
    > **Heads up:** In the app, a company is now labelled an **organization** — same container, newer name. This guide says "company" to match the rest of the docs; the buttons you click say "organization".
 
-   The wizard is a single card that walks you through three quick screens: naming your organization, hiring your first agent, and connecting a model. A brand pill sits at the top of the card, dormant while you set things up and coming to life once you reach the review screen.
+   The wizard is a single card that walks you through three quick screens — naming your organization, hiring your first agent, and connecting a model — followed by a review screen. Dots at the top of the card show which of the four you're on. A brand pill sits at the top of the card, dormant while you set things up and coming to life once you reach the review screen.
 
 2. **Name your organization**
 
    The first screen asks **"What is the name of your organization?"** Type a name and that's all it needs — no goal, no mission, nothing else to fill in.
 
-   ![The setup wizard's first screen asking for the organization name](../../user-guides/screenshots/light/onboarding/new-company-modal-empty.png)
+   ![The setup wizard's first screen, the first of four progress dots, asking "What is the name of your organization?" with a Name field and a Continue button](../../user-guides/screenshots/light/onboarding/new-company-modal-empty.png)
 
    This is just a label for your own reference — it doesn't affect how agents work. Pick something that describes the purpose of this particular AI company.
 
@@ -75,7 +75,9 @@ Want a different account after you've reached the review screen? Go **Back** to 
 
 The review screen announces that your agent is ready to work. Click **Get started**, and the wizard opens your [chat](../../experimental/agent-chat.md) with the new agent. It doesn't create a task or a project for you: no work starts until you've agreed what it is.
 
-Once the chat is on screen, your agent welcomes you and a card asks *What would you like to do first?* Pick **Interview me about my goals**, **Tell me what Paperclip can do**, or **Help me accomplish a task** (with a box to describe the task), then click **Continue**. The agent doesn't start working until you answer the card or write to it. It already knows your organization's name and any company goals, so you don't have to repeat them. If the welcome can't start, the chat says so and offers **Retry welcome**.
+Once the chat is on screen, your agent welcomes you and a card asks *What would you like to do first?* Pick **Interview me about my goals**, **Tell me what Paperclip can do**, or **Help me accomplish a task** (choosing it opens a box to describe the task), then click **Continue**. The agent doesn't start working until you answer the card or write to it. It already knows your organization's name and any company goals, so you don't have to repeat them. If the welcome can't start, the chat says so and offers **Retry welcome**.
+
+![Saltmarsh Studio's chat with its CEO agent right after setup: the welcome message and the "Choose a starting point" card asking What would you like to do first?, with three options and Cancel and Continue buttons](../../user-guides/screenshots/light/chat/onboarding-welcome.png)
 
 From there, talk it through however suits you:
 

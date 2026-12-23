@@ -18,7 +18,7 @@ This guide walks through the project list, then the tabs you see when you open a
 
 The Projects page lists every active (non-archived) project in the currently selected company. A toolbar across the top holds a **Search projects…** box, a **Sort: Name** control, and a **Create project** button.
 
-![The Projects page with the Sort: Name control, a My Projects section listing two projects, and the create button under its earlier name (screenshot from an earlier label)](../../user-guides/screenshots/light/projects/list.png)
+![The Projects page with the search box, the Sort: Name control and the Create project button, above a My Projects section listing Larkspoon's five projects with their task counts, target dates and status](../../user-guides/screenshots/light/projects/list.png)
 
 Projects are grouped into **My Projects** and, if you've left any, **Other Projects** (shown dimmed). Each section header shows how many projects it holds.
 
@@ -90,7 +90,7 @@ Plugins can add their own tabs after **Budget**. For example, the example File B
 
 The Tasks tab is the project's task board. It's the same task list you see on the global Tasks page, pre-filtered to this project. For most day-to-day work this is the tab you'll spend the most time on, and it's where a project opens by default.
 
-![Tasks tab](../../user-guides/screenshots/light/projects/issues.png)
+![The Family Plans project's Tasks tab, listing the project's tasks](../../user-guides/screenshots/light/projects/issues.png)
 
 ### What is shown
 
@@ -120,7 +120,7 @@ Each task may be tied to an execution workspace — a specific working copy of t
 
 The Workspaces tab shows the workspaces attached to the project: the project's own checkout plus any execution workspaces agents have created. It only appears when the **isolated workspaces** experimental setting is enabled for your instance. Without it, Paperclip sends you to the Tasks tab instead.
 
-![Workspaces tab](../../user-guides/screenshots/light/projects/workspaces.png)
+![The Family Plans project's Workspaces tab, with the LAR-32 list dedupe execution workspace and its running service, the project's main workspace, and the LAR-22 family billing workspace](../../user-guides/screenshots/light/projects/workspaces.png)
 
 ### What a workspace card shows
 
@@ -147,7 +147,7 @@ Agents create isolated workspaces when they pick up a task that's configured to 
 
 The Configuration tab is where the project's editable properties live. Most fields save as you edit: you'll see a small **Saving** / **Saved** indicator next to the field label. The one exception is the source repositories section, which has its own **Save changes** button (described below).
 
-![Configuration tab](../../user-guides/screenshots/light/projects/configuration.png)
+![The Family Plans project's Configuration tab, with its name, description, visibility, decision owner and source repository](../../user-guides/screenshots/light/projects/configuration.png)
 
 ### Basic properties
 
@@ -266,7 +266,7 @@ The Budget tab is where the project-scoped budget policy lives. This is a projec
 
 Project budgets are useful when a single project needs a hard spending ceiling independent of the agent doing the work. For a first principles tour of budgeting, see [Costs & Budgets](../day-to-day/costs.md).
 
-![Budget tab](../../user-guides/screenshots/light/projects/budget.png)
+![The Launch Campaign project's Budget tab, showing a lifetime budget of $100.00 with $65.42 observed, the remaining amount, a Healthy badge and the Budget (USD) field](../../user-guides/screenshots/light/projects/budget.png)
 
 ### Reading the budget card
 

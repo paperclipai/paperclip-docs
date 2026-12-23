@@ -31,6 +31,18 @@ git merge origin/main
 
 If the merge fails with add/add conflicts on dozens of pages, the post-release realign was skipped. Stop: `troubleshooting.md` → "Release was squashed and nightly was not realigned".
 
+## 1a. Start the dry capture
+
+```sh
+npm run --silent screenshots:check -- --at <window.pin>
+```
+
+Do this with `--rehearse` too. Start it as a background command and go on to step 2. It takes about 50 minutes and needs nothing from you until step 5. It shoots every capture target against the product at the pin, into a scratch directory, and compares the result with the committed images. Nothing in the repository changes, and it runs from a copy of the pipeline taken when it starts, so switching branches or editing files afterwards does not disturb it. That is why it starts here, after the merge of `main`: it measures the tree the run builds on.
+
+Skip it when `prepare` printed counts on its `dry capture:` line: this pin has been measured already, as in most audit-only runs.
+
+This is the one check that tells an image that is out of date from an image whose source file merely changed, and the one that finds a capture target the product has outgrown before a release needs it. The images once fell four releases behind while a list of "stale" files was regenerated every night; it named nearly every image, so nobody could act on it.
+
 ## 2. Triage the window
 
 The window is `increment.range`: only the commits since the last run. Earlier windows are already on `nightly`. An audit-only run has no window: skip to "Rules for triage" and apply the three rules about audit findings, open questions and `drift`.
@@ -62,6 +74,7 @@ Rules for triage:
   - count the pages that use the old name for that screen (`grep -rln -- '**<old>**' docs`). A handful: replace it there as a mechanical edit of this run. More than a run can review: log one entry under "Follow-ups" as `rename: <old> → <new>, N pages` with the component that renders the new label, and take it as a surface of its own in the next run.
 
   A rehearsal of one window wrote "you'll find it on the **Connectors** page" on three pages in a window that had renamed that page to Plugins; the redesign was deferred, the authors were not told, and two rounds of reviewers passed it because every other page still said Connectors.
+- **New screens.** `screenshots.coverage.new_this_window` in `prepare.json` lists the pages this window added to the product's route table. Sort each like any other surface. When one is documented in this run and a page describes what is on that screen, the page gets a real screenshot of it: a capture target with the demo data it needs (step 3, "A screenshot for a new screen"). Never a hand-made image or a mock-up; `sync:gates` fails when one is added.
 - **What the reader sees is decided by the screen, not the server.** A new error message or status in server code is only worth documenting as something the user reads if the UI renders it. Trace it to the component: transient failures (`429`, `503`) and many API errors are replaced by generic copy on the way. A message only API callers see belongs in the API reference, or nowhere.
 - **A missing audit.** `audit.unaudited` in `prepare.json` lists earlier sync commits that are old enough to have been audited and carry no audit comment (`prepare` prints `audit: MISSING`). The audit did not run, or did not finish. That is not a clean audit: never write "no findings" or "none pending" for such a commit. Name each one in the PR body under **Audit findings** ("No audit was published for #N") and in the summary, and add `audit missing for #N` to the notification. Carry on with the run; the next audit takes the oldest unaudited commit first.
 - **Audit findings.** `audit.audits` in `prepare.json` holds what the next-day audit found in an earlier sync commit and no run has applied yet. Handle **every** finding in this run; they do not count against the five carried questions below.
@@ -105,6 +118,21 @@ With `--rehearse`, create no branch: stay where you are, and note `git rev-parse
 
 Do not add `paperclip_version` to pages in nightly mode.
 
+**A screenshot for a new screen.** At most one per run; a second waits under "Follow-ups" as `screenshot: <route>, <page>`. You do this yourself, not an author:
+
+1. Add the target to `CAPTURE_TARGETS` in `scripts/screenshots/routes.mjs`. When the screen needs data the demo company does not have, add that too: the text in `scripts/screenshots/content/`, the write in the seed phase that owns that kind of data (`scripts/screenshots/README.md` → "Adding a target"). Wait texts and selectors come from the code at the pin, like any label on a page, and never contain a date or a weekday.
+2. Shoot it, and only it, against the pin:
+
+   ```sh
+   npm run --silent screenshots:check -- --at <window.pin> --only <target name> --adopt-new
+   ```
+
+   About eight minutes; it can run while step 1a's capture is still going. When the target shoots cleanly, `--adopt-new` copies its two images into `docs/user-guides/screenshots/` with a registry entry and a text fingerprint. It never replaces an image that exists.
+3. Open both images. Embed the light one on the page, with alt text that says what the image shows; the reviewers read it with the rest of the page.
+4. If the target does not shoot cleanly after one fix, take the target and its data out again and log the follow-up. Embed nothing.
+
+Images that already exist are never recaptured here, whatever the dry capture says about them. They change on the release branch, where every image is taken from the tag.
+
 ## 4. Review
 
 Run the loop in `review.md` → "Review loop" until `review.mjs status` exits 0. This is not optional and not shortened for small diffs: on a one-page change it is one reviewer in each of two rounds and takes minutes.
@@ -115,7 +143,26 @@ If no page changed (an audit-only run where every finding was settled or not app
 
 ## 5. Bookkeeping
 
-**`SCREENSHOTS_PENDING.md`** — copy `screenshots.generated_pending` over it. The generated file already carries the `## Visibly changed` section over from the current one. That section is the one part written by hand: add one bullet there for this window if authors or reviewers saw UI changes a screenshot would show, in the form the bullets already there use (range first, then what changed and which screenshots).
+**The dry capture** (step 1a). Wait for it if it is still running, then write its result into `SCREENSHOTS_PENDING.md`:
+
+```sh
+npm run --silent sync:screenshots-pending -- --prepare <run_dir>/prepare.json
+```
+
+It rewrites the file in place and prints the state of the measurement; `--json` gives the names. Read the file's `## Measured by a dry capture` section, then:
+
+- **It could not run** (`screenshots:check` exited 2: no Node 24.11, outside the capture window of 09:40–24:00 UTC, the checkout would not install). Nothing was measured. Run it again once if the cause has passed; otherwise do not debug the machine. Log it under "Tooling" in `PENDING.md` with the reason it printed, and put `dry capture did not run` in the summary and the notification. When `sync:screenshots-pending` says nothing has been measured for 3 days or more, say that first on the summary's screenshot line: this check is how drift gets noticed, so its own silence has to be noticed too.
+- **Targets fail, or demo data no longer seeds** (`### Targets that fail`, `### Demo data that no longer seeds`). The product moved and a target, or the demo company, did not follow. Take the rows marked `(new)`, at most five a run; the rest stay in the file by themselves, since it is written again every run.
+  1. Read the error and find what changed in the code at the pin (`parent.parent_src`): a wait text that was renamed, a control that moved, an API call of the seed that changed.
+  2. Change the target in `scripts/screenshots/routes.mjs`, or the demo data in `scripts/screenshots/content/` and `seed/`, to match. These files describe the product, like pages do. The engine beside them (`capture.mjs`, `run.mjs`, `lib/`) is a script under rule 9: a fault there is reported under "Tooling", not patched in a run.
+  3. Never make a target pass by weakening it. Do not remove a `readyText` or `requiredText` without putting the new text in its place, do not mark a failing step `optional`, do not lower `minContent`.
+  4. Prove the fix: `npm run --silent screenshots:check -- --at <window.pin> --only <names, comma-separated>`. The targets must shoot. That their images differ from the committed ones is expected.
+  5. A target whose screen is gone from the product is not deleted here. Log it under "Follow-ups" as `screenshot retired upstream: <name>`, with the pages that embed it, so the next run's triage takes it as a removal.
+
+  The changes travel in this run's commit. What one attempt did not fix is named in the summary.
+- **Images differ** (`### Images that no longer match the product`). Nothing is recaptured on nightly; the release does that. The rows marked `(new)` are leads for the pages: a `gone:` line is a label or a heading the product no longer shows on that screen. For each, search the pages that embed the screenshot (`grep -rln -- '<screenshot name>' docs`) for the old label. A page that still uses it is wrong at the pin: log it under "Follow-ups" as `label gone: "<old>" on <screenshot>: <pages>`, with today's date, for the next run's triage. Do not edit a page now; the review loop is over.
+
+**`SCREENSHOTS_PENDING.md`** — the command above has written it, and carried the `## Visibly changed` section over from the current one. That section is the one part written by hand: add one bullet there for this window if authors or reviewers saw UI changes a screenshot would show, in the form the bullets already there use (range first, then what changed and which screenshots). If the dry capture was skipped in step 1a (the pin was already measured), run the command anyway: it is what writes the file.
 
 **`.sync-state.json`** — write `next_state` from `prepare.json` exactly.
 
@@ -128,6 +175,7 @@ If no page changed (an audit-only run where every finding was settled or not app
 - **Merge of `main`:** nothing to merge | merged, N hunks resolved (see PR) | skipped (rehearsal).
 - **Review:** rounds and findings per round; N of N statements confirmed by two reviewers; N findings settled from the code; N claims cut.
 - **Drift:** count from `prepare.json`, and what was done about each record.
+- **Screenshots:** dry capture at `<pin_short>`: N targets fail (n fixed this run), N images differ; or "did not run: <reason>". A screenshot added for a new screen, if any.
 
 ## Applied this run (`<range>`)
 - **<Surface>** (#PR, #PR): what the docs now say, and on which pages. A commit with no PR number is cited by its short SHA.
@@ -160,6 +208,9 @@ If no page changed (an audit-only run where every finding was settled or not app
 - <a known gap on an existing page that no window has covered>, with the date it was first logged.
 - rewrite: <a page that is stale throughout and waits for its own author>, with the date.
 - rewrite: <page>: <a surface review cut because it did not hold after three rounds>, with the date. The next run writes it fresh from the code.
+- label gone: "<old label>" on <screenshot>: <pages that still use it>, with the date.
+- screenshot: <route>, <page that describes the screen and has no image of it>, with the date.
+- screenshot retired upstream: <name>, <pages that embed it>, with the date.
 
 ## Tooling
 - <a checker or script that got something wrong this run>, with the command and what it reported.
@@ -210,6 +261,7 @@ PR body, omitting empty sections:
 - **Merge of `main`** — every conflict hunk and how it was resolved.
 - **Audit findings** — which audit, and per finding: corrected, cut, already settled, or not applied (with the code that supports the sentence). One line for every commit in `audit.unaudited`: "No audit was published for #N (<short>)". Write "none pending" only when `audit.unaudited` is empty.
 - **Drift** — records acted on, records left as open questions.
+- **Screenshots** — the dry capture's result (targets failing, images differing), targets fixed in this run, a screenshot added for a new screen; or that it did not run, and why.
 - **Carried questions answered** — the answer and the code that settles it.
 - **Checker findings waived** — each with the evidence (see `troubleshooting.md`).
 - **Not documented / deferred** — one line each.

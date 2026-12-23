@@ -18,7 +18,7 @@ This guide walks through the entire agent surface in Paperclip: the list page yo
 
 The agent list is the front door. Open **Agents** in the sidebar and you land on `/agents/all`.
 
-![Agent list](../../user-guides/screenshots/light/agents/list.png)
+![Larkspoon's Agents page in list view, with thirteen agents, Ada, Hal and Otto running and Felix paused, and each agent's harness and model](../../user-guides/screenshots/light/agents/list.png)
 
 ### Search and filter
 
@@ -98,7 +98,7 @@ Paperclip has two paths for adding an agent to the company:
 
 This section is about the direct path — clicking **New Agent** yourself.
 
-![The "Meet your next agent" dialog, step 1 of 2, asking for the agent's name](../../user-guides/screenshots/light/agents/new.png)
+![The "Meet your next agent" dialog, step 1 of 2, asking for the agent's name, with Invite an external agent and Choose adapter](../../user-guides/screenshots/light/agents/new.png)
 
 ### Step 1: Name
 
@@ -309,7 +309,7 @@ This is worth checking after an instance import, which pauses every agent by def
 
 **Overview** is the agent's home page — the one you open when you want to know "who is this agent, and what has it been doing?"
 
-![An agent's Overview page (screenshot from an earlier layout, before the metric tiles)](../../user-guides/screenshots/light/agents/dashboard.png)
+![Ada's Overview page with the four metric tiles for activity, runs, costs and budget used, her Profile and Skills panels, and her recent tasks](../../user-guides/screenshots/light/agents/dashboard.png)
 
 ### The four metric tiles
 
@@ -348,7 +348,7 @@ To see the agent's current or latest run, open **Runs** under **Audit**, or clic
 
 The **Identity** page is where you edit what the agent *is* — its role description and any other files it should keep. For most agents it is also the agent's own folder: a place it can keep notes and working material from one task to the next. It lives at `/agents/<agent>/identity`; older `/instructions` links still bring you here.
 
-![An agent's Identity page with the file list and the AGENTS.md file open (screenshot from an earlier layout)](../../user-guides/screenshots/light/agents/instructions.png)
+![Ada's Identity page with the file list and her AGENTS.md open, describing her role as Larkspoon's backend engineer and how she works](../../user-guides/screenshots/light/agents/instructions.png)
 
 ### Managed vs external bundles
 
@@ -502,7 +502,7 @@ The **Skills** page controls which company skills are attached to this specific 
 
 The Skills page isn't in the agent's side menu. To open it, change the last part of the agent page's address to `skills` — for example, from `…/agents/ada/overview` to `…/agents/ada/skills`. You can see which skills are on at a glance in the **Skills** panel on the agent's [Overview](#overview).
 
-![An agent's Skills page with toggle switches, grouped into "Enabled on this agent" and "Available from the library"](../../user-guides/screenshots/light/agents/skills.png)
+![Ada's Skills page reading 1 of 16 enabled, Applied on next run, with Code Review switched on under Enabled on this agent, next to the Search skills box and Browse skills store](../../user-guides/screenshots/light/agents/skills.png)
 
 ### The header
 
@@ -542,7 +542,7 @@ For a deeper discussion of what skills are, how to write good ones, and how they
 
 The **Harness / Runtime** page is where you change how the agent is *wired* — which harness and model it uses, where it runs, and its environment variables. It is *not* where you change what the agent *does* (that's [Identity](#identity)) or what it knows (that's [Skills](#skills)).
 
-![An agent's Harness / Runtime page showing the Agent identity and Adapter cards](../../user-guides/screenshots/light/agents/configuration.png)
+![Ada's Harness / Runtime page with the Harness, Model and Thinking effort fields, the Permission mode and Environment panels, and the Test your agent card](../../user-guides/screenshots/light/agents/configuration.png)
 
 ### The panels on the page
 
@@ -671,7 +671,7 @@ See [Edit an agent as YAML](agent-configuration-yaml.md) for the document format
 
 When you want to see what the agent actually did — and whether it worked — open its runs. Click **Runs** under **Audit** in the agent's side menu, or click the **Runs** tile on [Overview](#overview). The list opens right inside the agent's page and only ever shows this agent's runs: every execution, newest first.
 
-![An agent's runs listed with status, trigger, and timing (screenshot from an earlier layout, on the company Audit page)](../../user-guides/screenshots/light/agents/runs.png)
+![Ada's Runs page inside her agent page, listing every run newest first, with her running assignment run at the top and each run's status, trigger, and timing](../../user-guides/screenshots/light/agents/runs.png)
 
 ### The run list
 
@@ -719,6 +719,8 @@ The other two **Audit** pages also open inside the agent and only show this agen
 
 **Activity** is the agent's audit trail: everything the agent did, and everything done to it, newest first. Click the **Activity** tile on [Overview](#overview) to jump straight here.
 
+![Felix's Activity page, scoped to one agent, with the filters and Export CSV above rows such as Felix being paused, commenting on LAR-26, and creating LAR-37](../../user-guides/screenshots/light/agents/detail-audit.png)
+
 **Costs** shows what the agent spent. Pick a period along the top — **Month to Date**, **7 Days**, **30 Days**, **Year to Date**, **All Time**, or **Custom** (then choose a start and end date). For that period you'll see:
 
 - **Spend** — the total cost, with how many ledger events it came from
@@ -736,7 +738,7 @@ If the agent spent nothing in that period, the page says so. For how costs are w
 
 Every agent can have its own monthly budget, so one busy agent can't run away with your spending. Click **Budgets** under **Audit** in the agent's side menu, or the **Budget used** tile on [Overview](#overview). The page opens inside the agent and shows only this agent's budget.
 
-![Budget incidents and the budget summary (screenshot from an earlier layout, on the company Audit page)](../../user-guides/screenshots/light/agents/budget.png)
+![Felix's budget card, paused at 100.3% of his $40.00 monthly budget, with the Remaining bar, the heartbeats-paused notice, and the Budget (USD) field](../../user-guides/screenshots/light/agents/budget.png)
 
 ### What's on the Budgets page
 

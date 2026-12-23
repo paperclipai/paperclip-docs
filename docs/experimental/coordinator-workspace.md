@@ -35,11 +35,15 @@ A few things to know about it:
 
 Chat is still there in Classic; see [Opening a chat](agent-chat.md#opening-a-chat) for where it sits.
 
+![Larkspoon in the Classic workspace: the sidebar has New Task, Search, Dashboard, Inbox, Decisions, and Status at the top and the other pages grouped under Work and Org, beside the Dashboard](../user-guides/screenshots/light/coordinator/classic-comparison.png)
+
 Coordinator always uses the streamlined shell and the chat-style task page. That means **Combined Inbox + Task List**, **Decisions**, and **Goals Sidebar Link** on the [Experimental page](overview.md) only make a difference for people in the Classic workspace. **Streamlined UI** mostly does too, though a few page layouts still follow it in Coordinator. **Classic Task Interface** doesn't change the task page in Coordinator, though the properties panel loses its streamlined layout.
 
 ## The sidebar
 
 Your three main destinations sit together in one group, between the **New task** button and **More**:
+
+![The Coordinator sidebar with New task, Chat, Tasks, Inbox, and the pinned Plugins link, the More menu open on the other pages, and Recents listing agents and tasks, with unread tasks in bold](../user-guides/screenshots/light/coordinator/sidebar.png)
 
 - **Chat** opens your conversations with agents. Its badge counts chats with unread agent messages.
 - **Tasks** opens the company task list. Hover the row for a **New task** shortcut.
@@ -82,7 +86,9 @@ You still get [one conversation per agent](agent-chat.md#one-conversation-per-ag
 
 ## Turning a conversation into tasks
 
-In the Coordinator workspace, the agent can suggest work before it starts any, so you stay in charge of what gets created. When an agent running on [Paperclip Runner](../reference/adapters/paperclip-runner.md) has a clear outcome and success criteria, it can post a **task proposal**: a card with one or more draft tasks. Pick the drafts you want and click **Accept drafts** (or **Accept selected drafts**), or **Reject** them.
+In the Coordinator workspace, the agent can suggest work before it starts any, so you stay in charge of what gets created. When an agent running on [Paperclip Runner](../reference/adapters/paperclip-runner.md) has a clear outcome and success criteria, it can post a **task proposal**: a **Suggested Task** card with one or more draft tasks. Pick the drafts you want and click **Create**, click **Revise…** to tell the agent what to change, or **Reject** them.
+
+![A chat with Mira: after a short exchange, a Suggested Task card lists two draft tasks, both selected, with Reject, Revise…, and Create buttons](../user-guides/screenshots/light/chat/conversation-proposal.png)
 
 A proposal isn't a task. Nothing exists until you accept it. When you do, the card changes in place into compact links to the new tasks, each showing its status, its ID, and **Created**. If you've already told the agent to go ahead and create the task, it can skip the proposal and create it directly. That task shows up in the conversation as the same kind of compact card.
 
@@ -105,6 +111,8 @@ Documents an agent writes don't take over the thread. A saved plan shows as a co
 ## The Tasks page
 
 **Tasks** is one place for your own work and the company's. The view menu at the start of the toolbar switches between two groups of views.
+
+![The Tasks view menu open, with the My work views (Mine, Unread, Blocked, Recent, Everything, Archived) above the Organization views (Needs attention, All tasks, Active, Backlog, Done), All tasks checked](../user-guides/screenshots/light/coordinator/tasks-view-menu.png)
 
 **My work** — your personal views. All but **Archived** are the same triage views described in [The Inbox](../guides/day-to-day/issues.md#the-inbox), with their bold unread titles, keyboard shortcuts, grouping, and saved columns. **Archived** uses the same task list as the organization views instead:
 

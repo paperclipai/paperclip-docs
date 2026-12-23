@@ -53,11 +53,11 @@ With `requireBoardApprovalForNewAgents` on, this body lands as `pending_approval
 
 Open **Approvals**. Hire requests show up in the **Pending** tab as **Hire Agent** cards. You can **Approve** or **Reject** straight from the card, but click **View details** to read the whole proposal first.
 
-![Hire approval detail showing the proposed agent's name, role, title, icon, capabilities, and adapter type](../user-guides/screenshots/light/approvals/hire-approval-detail.png)
+![Hire approval detail for Wren's request to hire Juno as Partnerships Lead, showing the name, role, title, icon, capabilities, and adapter, with the decision buttons and an empty Comments box](../user-guides/screenshots/light/approvals/hire-approval-detail.png)
 
 The detail page summarises the proposal — **Name**, **Role**, **Title**, **Icon**, **Capabilities**, **Adapter**, and any requested **Skills**. The reporting line (`reportsTo`), the monthly budget (`budgetMonthlyCents`), and the adapter config aren't in the summary, so open **See full request** to check them in the raw payload. Three buttons sit below:
 
-![Approve, Reject, and Request revision buttons](../user-guides/screenshots/light/approvals/approve-reject-revision-buttons.png)
+![The pending Partnerships Lead hire request with its Approve, Reject, and Request revision buttons](../user-guides/screenshots/light/approvals/approve-reject-revision-buttons.png)
 
 - **Approve** — activates the pending agent, creates a monthly budget policy when `budgetMonthlyCents > 0`, and queues the requesting manager to wake.
 - **Reject** — terminates the draft agent and notifies the requester; it will not retry on its own.

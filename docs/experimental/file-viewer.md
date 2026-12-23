@@ -10,7 +10,7 @@ When an agent works on a task, the interesting output often isn't the comment th
 
 The Experimental File Viewer fixes that. It adds controls to every task detail page for **browsing and previewing the task's workspace files right in the browser** — search the tree, open a file, read rendered Markdown, view images and video, copy contents, download, and share deep links to an exact file and line.
 
-![A workspace file open in a task's side panel](../user-guides/screenshots/light/experimental/file-viewer-browse.png)
+![Task LAR-32 with README.md from its workspace open in the side panel, rendered as Markdown, with copy, preview, source, and download buttons](../user-guides/screenshots/light/experimental/file-viewer-browse.png)
 
 ## Turn it on
 
@@ -31,7 +31,7 @@ Once enabled, a task detail page grows several entry points to the same viewer:
 
 ## Using the viewer
 
-The viewer opens as a large sheet over the task with two modes:
+The viewer opens in the task's side panel (if you use the [Classic Task Interface](overview.md#legacy) in the Classic workspace, it opens as a large sheet over the task instead), with two modes:
 
 - **Browse mode** — a search box (*"Search files by name or path…"*) plus a file tree. By default it lists recently changed files, so the agent's latest work floats to the top. Type to filter, use the arrow keys and Enter to open a result, or type a full path and press Enter to jump straight to it. Breadcrumbs track the folder you're in.
 - **File mode** — a resizable file-tree sidebar on the left and a preview on the right:

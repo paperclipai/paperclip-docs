@@ -80,13 +80,13 @@ Manager-level agents (CTO, CMO, Head of Design, etc.) report directly to the CEO
 
    From your company dashboard, click **Agents** in the left sidebar, then click the **New Agent** button in the top right.
 
-   ![Agents list page showing the New Agent button](../../user-guides/screenshots/light/agents/agents-list-empty.png)
+   ![The Agents page of a company with no agents yet, with the New Agent button in the toolbar and in the empty state](../../user-guides/screenshots/light/agents/agents-list-empty.png)
 
 2. **Name the agent and pick an adapter**
 
    The **Meet your next agent** dialog asks for an **Agent name** (e.g. "Sam"). Click **Choose adapter**, pick an adapter, then click **Configure agent**.
 
-   ![The "Meet your next agent" dialog asking for the new agent's name](../../user-guides/screenshots/light/agents/new-agent-name-role.png)
+   ![The "Meet your next agent" dialog with a name typed into Agent name and the Choose adapter button](../../user-guides/screenshots/light/agents/new-agent-name-role.png)
 
 3. **Finish setup**
 
@@ -151,9 +151,9 @@ If you'd rather script it, send the same field to the API: `PATCH /api/agents/{a
 
 ## Viewing the org chart
 
-Click **Agents** in the left sidebar, then click the **Org chart view** button (next to **New Agent**). You'll see a visual tree of all your agents with their current status shown inline. Click **List view** to switch back.
+Click **Agents** in the left sidebar, then click the **Org chart view** button (beside the **Search agents…** box at the top of the page). You'll see a visual tree of all your agents with their current status shown inline. Click **List view** to switch back.
 
-![The Agents page in Org chart view, showing the full reporting hierarchy with agent status indicators](../../user-guides/screenshots/light/org/org-chart-small-team.png)
+![Larkspoon's Agents page in Org chart view: Wren, the Chief Executive, at the top; Felix (paused), Mira and Otto (running) as managers with their reports below; and Hal, Iris and the Summarizer as compact cards on the right](../../user-guides/screenshots/light/org/org-chart-small-team.png)
 
 ---
 
@@ -171,7 +171,7 @@ Every card shows the agent's **name** and **title** (or a humanised role label w
 
 The **Search agents…** box and the filter button work here too, but the chart doesn't rearrange itself: every agent stays in its place, and the ones that don't match are dimmed, along with their reporting lines. You can still click a dimmed card to open that agent. If there's nothing to chart at all, it says *"No organizational hierarchy defined."* To share or clone an org, use **Export** and **Import** in company settings — see [Export & import](../power/export-import.md).
 
-![Interactive org chart showing the CEO at the top with managers and workers connected by reporting lines](../../user-guides/screenshots/light/org/chart.png)
+![Otto's branch of the org chart: his manager card with title, status and model, and compact cards for his three reports, Ada, Kai and Rosa](../../user-guides/screenshots/light/org/chart.png)
 
 ### Navigating the chart
 

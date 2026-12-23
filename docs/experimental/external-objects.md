@@ -10,7 +10,7 @@ Issues constantly reference work that lives somewhere else — a GitHub pull req
 
 With **External Objects** on, Paperclip detects external URLs anywhere in an issue — title, description, comments, documents — and shows their live status instead of leaving them as plain links. A referenced GitHub pull request gets a small status icon right where it's mentioned, and a row in the issue's **Properties** panel that reads like *PR 8512 - Merged*.
 
-![A task whose comment links a GitHub pull request and issue with inline status icons, and a Properties panel listing them as PR 8512 - Merged and Issue 4419 - Closed](../user-guides/screenshots/light/experimental/external-objects.png)
+![Ada's message on task LAR-32, linking the draft pull request larkspoon/app#418 with a pull-request icon in front of the link](../user-guides/screenshots/light/experimental/external-objects.png)
 
 ## Turn it on
 

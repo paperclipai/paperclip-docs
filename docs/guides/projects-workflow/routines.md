@@ -97,7 +97,7 @@ Two policies control what happens when schedules overlap or the scheduler has be
 
 ## The Routines list
 
-![Routines list](../../user-guides/screenshots/light/routines/list.png)
+![Larkspoon's Routines list with six routines and the built-in Refresh stale summary slots routine, which is paused](../../user-guides/screenshots/light/routines/list.png)
 
 The Routines page is reached from **Routines** in the sidebar. There are no tabs: a single toolbar runs across the top. **New routine** sits on the left. On the right, in this order, you'll find a **Search routines…** box, then icon buttons for **Sort**, **Filter**, **Group**, and **Columns**, and finally a **View all tasks** button. The routine list sits right below.
 
@@ -168,7 +168,7 @@ If **Streamlined UI** is turned off in Experimental settings, the Routines page 
 
 ## The routine page
 
-![Routine detail](../../user-guides/screenshots/light/routines/detail.png)
+![The Weekly plan routine page, with its schedule and API triggers under Repeats, the next run, and History listing the tasks it created](../../user-guides/screenshots/light/routines/detail.png)
 
 Opening a routine takes you to its page at `/routines/<routine-id>`. The page is in two columns: what it is and when it runs on the left, its instructions and the tasks it made on the right. On a narrow screen the columns stack. Older links to the routine's sections, and old `?tab=` links, still work: they open this page, or its Version history or Audit log view for those two.
 
@@ -211,6 +211,8 @@ New comments need a saved revision of the instructions to anchor to; until there
 Below the instructions, **History** lists the tasks this routine created, newest first, 20 at a time. Click **Load more** to see older ones. Click a task to open it; the breadcrumb brings you back to the routine when you're done. If the routine hasn't created a task yet, History says when the first one starts, or *No tasks yet. Each run creates a task here.*
 
 Runs that didn't create a task have no row here. When some of the routine's 25 most recent runs were folded into a task that was still open (the default concurrency policy), a note under the list counts them, for example *2 runs were folded into a task that was still in progress.* Other skipped ticks, such as ones stopped by the activity gate, aren't shown on the page; the API's [List Runs](../../reference/api/routines.md#list-runs) endpoint gives the full record, including `failureReason`.
+
+![The History section of the Sentry alert triage routine: LAR-33 (cancelled) and LAR-17 (done), with a note that 2 runs were folded into a task that was still in progress](../../user-guides/screenshots/light/routines/run-history.png)
 
 Going the other way works too. Every task a routine creates shows a **Routine** row in its **Properties** panel, just below **Parent**. It names the routine that made it and links straight back to the routine page, so you don't have to hunt for it by hand. If that routine has since been deleted, the row simply doesn't appear.
 
@@ -267,7 +269,7 @@ The `⋯` menu opens two views of the routine's past. Each one has a back button
 
 ## Cron picker
 
-![Cron picker](../../user-guides/screenshots/light/routines/cron-picker.png)
+![The schedule editor for the Weekly plan routine, set to Weekly at 8 AM on one day, with a note that times are in UTC and the Remove schedule, Pause and Save schedule buttons](../../user-guides/screenshots/light/routines/cron-picker.png)
 
 When you add or change a schedule — in the Edit dialog's **Repeats**, or by clicking a schedule row on the routine page — Paperclip gives you a schedule editor instead of a raw cron input. The editor is a small form with a preset dropdown plus follow-up fields that appear based on what you picked:
 

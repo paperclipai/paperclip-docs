@@ -4,6 +4,7 @@
  * All other scripts in this directory import from here so values stay in one place.
  */
 
+import "./lib/local-env.mjs"; // this machine's settings, before anything below reads the environment
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { createRequire } from "node:module";
@@ -23,8 +24,8 @@ export const DEVICE_SCALE = 2;
 // ── Demo company ─────────────────────────────────────────────────────────────
 
 /** issuePrefix used in /:companyPrefix/ route segments */
-export const COMPANY_PREFIX = "ACME";
-export const COMPANY_NAME = "Acme Robotics";
+export const COMPANY_PREFIX = "LAR";
+export const COMPANY_NAME = "Larkspoon";
 
 /**
  * PAPERCLIP_INSTANCE_ID for the throw-away screenshot instance. Shared by
@@ -34,12 +35,11 @@ export const COMPANY_NAME = "Acme Robotics";
 export const INSTANCE_ID = "docs-screenshots";
 
 /**
- * Compiled-in default embedded-postgres port (server/src/config.ts →
- * embeddedPostgresPort). This is only the *starting point* for the free-port
- * scan in `findFreeEmbeddedPostgresPort()` — the screenshot instance never
- * assumes 54329 is free, because a developer's real local Paperclip uses it too.
+ * Where the free-port scan in `findFreeEmbeddedPostgresPort()` starts: one above the product's
+ * compiled-in default (54329, server/src/config.ts embeddedPostgresPort). The screenshot instance never
+ * takes 54329, even when it is free, so a real local Paperclip started later still gets its port.
  */
-export const EMBEDDED_POSTGRES_PORT = 54329;
+export const EMBEDDED_POSTGRES_PORT = 54330;
 
 // ── Paths ────────────────────────────────────────────────────────────────────
 
@@ -55,10 +55,11 @@ export const SHOTS_DIR = resolve(REPO_ROOT, "docs/user-guides/screenshots");
 export const REGISTRY_PATH = resolve(SHOTS_DIR, "registry.json");
 
 /**
- * Gitignored JSON file written by seed.mjs containing the entity IDs created on
- * the demo instance (company, agents, project, …).
+ * Gitignored JSON file written by the seed (seed/route-ids.mjs) containing the entity IDs created on
+ * the demo instance (company, agents, project, …). One instance, one file: a second run at the same time
+ * must name its own with PAPERCLIP_SCREENSHOT_SEED_IDS (check.mjs does), or each would read the other's ids.
  */
-export const SEED_IDS_PATH = resolve(__dirname, ".seed-ids.json");
+export const SEED_IDS_PATH = resolve(process.env.PAPERCLIP_SCREENSHOT_SEED_IDS || resolve(__dirname, ".seed-ids.json"));
 
 /**
  * Absolute path to the parent Paperclip repo.
@@ -97,8 +98,14 @@ const PASSTHROUGH_ENV_KEYS = [
  * Used as PAPERCLIP_HOME so the real ~/.paperclip is never touched.
  */
 export function scratchHome() {
-  return resolve(os.tmpdir(), "paperclip-docs-shots-home");
+  return resolve(process.env.PAPERCLIP_SCREENSHOT_HOME || resolve(os.tmpdir(), "paperclip-docs-shots-home"));
 }
+
+/**
+ * Chromium for capture. Default: Playwright's own resolution. Set
+ * PAPERCLIP_SCREENSHOT_CHROMIUM to an executable to use an installed build.
+ */
+export const CHROMIUM_EXECUTABLE = process.env.PAPERCLIP_SCREENSHOT_CHROMIUM || undefined;
 
 /**
  * Returns an env object suitable for spawning the onboard process in full
@@ -168,7 +175,7 @@ export function instanceConfigPath(home = scratchHome()) {
 }
 
 /** Resolve true if nothing is listening on 127.0.0.1:<port>. */
-function isPortFree(port) {
+export function isPortFree(port) {
   return new Promise((res) => {
     const srv = net.createServer();
     srv.once("error", () => res(false));

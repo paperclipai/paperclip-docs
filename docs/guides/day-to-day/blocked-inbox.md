@@ -10,7 +10,7 @@ seo_description: The Blocked tab surfaces issues waiting on a decision, a recove
 
 If you've ever had an agent quietly sitting on `status = blocked` while you wondered why nothing was moving, this is the view that calls it out.
 
-![The Inbox Blocked tab listing blocked tasks and why each is waiting](../../user-guides/screenshots/light/issues/inbox-blocked.png)
+![The Blocked view under Tasks listing five stopped Larkspoon tasks, such as LAR-24 and LAR-36 with a Needs decision chip and LAR-35 with Blocked chain stalled, each with how long it has been stopped](../../user-guides/screenshots/light/issues/inbox-blocked.png)
 
 ---
 
@@ -161,6 +161,10 @@ The chip is a triage hint, not a verdict. Here's how to clear each variant:
 - **Recovery required.** A *Recovery in progress* row points at an open recovery issue. Resolve that one and the parent will become runnable again.
 - **External wait.** Someone outside the system owes you action. Use the owner column to chase them, or take the work on yourself.
 - **Owner paused.** The assigned agent has been paused or otherwise made uninvokable. Resume the agent or reassign.
+
+The **Blocked by** row in a task's properties is where you start walking a chain. Each linked task shows its own status icon, so you can see which one is still open:
+
+![The Relationships section for LAR-36, "Launch checklist: Family Plans", blocked by LAR-25 (in review) and LAR-32 (in progress)](../../user-guides/screenshots/light/issues/blocked-chain.png)
 
 ---
 

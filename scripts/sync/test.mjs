@@ -55,6 +55,16 @@ import {
   uiStringsOf,
 } from "./lib/review.mjs";
 
+import { deflateSync } from "node:zlib";
+import { comparePng, decodePng, pngSize } from "../screenshots/lib/png.mjs";
+import { diffLines, normalizeLine, normalizeLines, readBaseline, updateBaseline } from "../screenshots/lib/fingerprint.mjs";
+import { parseLocalEnv } from "../screenshots/lib/local-env.mjs";
+import { liveUsers } from "../screenshots/lib/checkout.mjs";
+import { compareDryRun, fingerprintChangesSince, renderMeasured } from "../screenshots/compare.mjs";
+import { addedRoutes, parseUiRoutes, routeCoverage, routeCovers } from "./lib/ui-routes.mjs";
+import { capturesNotAt, manualCapturesIn, newManualCaptures, shotNames } from "./lib/screenshots.mjs";
+import { dryCaptureStatus, renderScreenshotsPending } from "./lib/screenshots-pending.mjs";
+
 const SELF_DIR = dirname(fileURLToPath(import.meta.url));
 const SCRIPTS = {
   lint: join(SELF_DIR, "lint-links.mjs"),
@@ -2157,6 +2167,288 @@ test("review.mjs: plan, record, settle and status drive a change to two OKs per 
   assert(after.status === 3 && after.stdout.includes("2 of 3"), `prose changed after the loop is caught: ${after.stdout}`);
   rmSync(dir, { recursive: true, force: true });
   rmSync(parent, { recursive: true, force: true });
+});
+
+// ----------------------------------------------------------------------------
+// Screenshots: fingerprints, image comparison, dry capture, coverage, gates
+// ----------------------------------------------------------------------------
+
+/** A PNG with one filter type per row (0-4 in turn), so decoding exercises every un-filter path. */
+function encodePng(width, height, pixel, channels = 4) {
+  const stride = width * channels;
+  const raw = Buffer.alloc(stride * height);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const px = pixel(x, y);
+    for (let c = 0; c < channels; c++) raw[y * stride + x * channels + c] = px[c] ?? 255;
+  }
+  const filtered = Buffer.alloc((stride + 1) * height);
+  for (let y = 0; y < height; y++) {
+    const f = y % 5;
+    filtered[y * (stride + 1)] = f;
+    for (let x = 0; x < stride; x++) {
+      const a = x >= channels ? raw[y * stride + x - channels] : 0;
+      const b = y > 0 ? raw[(y - 1) * stride + x] : 0;
+      const c = x >= channels && y > 0 ? raw[(y - 1) * stride + x - channels] : 0;
+      const p = a + b - c;
+      const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+      const predicted = [0, a, b, (a + b) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? b : c][f];
+      filtered[y * (stride + 1) + 1 + x] = (raw[y * stride + x] - predicted) & 0xff;
+    }
+  }
+  const chunk = (type, body) => {
+    const head = Buffer.alloc(8);
+    head.writeUInt32BE(body.length, 0);
+    head.write(type, 4, "latin1");
+    return Buffer.concat([head, body, Buffer.alloc(4)]); // the reader does not check the CRC
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8;
+  ihdr[9] = channels === 4 ? 6 : 2;
+  return { png: Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", ihdr), chunk("IDAT", deflateSync(filtered)), chunk("IEND", Buffer.alloc(0))]), raw };
+}
+
+test("screenshots/png: decodes every row filter, RGB and RGBA", () => {
+  for (const channels of [3, 4]) {
+    const { png, raw } = encodePng(17, 11, (x, y) => [(x * 37 + y * 11) & 255, (x * x + y) & 255, (x ^ (y * 7)) & 255, 255], channels);
+    const size = pngSize(png);
+    assert(size.width === 17 && size.height === 11, `size ${JSON.stringify(size)}`);
+    const d = decodePng(png);
+    assert(d.channels === channels && Buffer.from(d.data).equals(raw), `decoded pixels differ from the source (${channels} channels)`);
+  }
+  let threw = false;
+  try { decodePng(Buffer.from("not a png at all, just some bytes")); } catch { threw = true; }
+  assert(threw, "a non-PNG must throw, never compare as identical");
+});
+
+test("screenshots/png: comparePng reports size changes and the share of differing pixels", () => {
+  const dir = mkdtempSync(join(tmpdir(), "png-test-"));
+  const grey = () => [200, 200, 200, 255];
+  writeFileSync(join(dir, "a.png"), encodePng(20, 10, grey).png);
+  writeFileSync(join(dir, "same.png"), encodePng(20, 10, grey).png);
+  writeFileSync(join(dir, "noise.png"), encodePng(20, 10, () => [210, 195, 205, 255]).png); // within tolerance
+  writeFileSync(join(dir, "quarter.png"), encodePng(20, 10, (x) => (x < 5 ? [0, 0, 0, 255] : grey())).png);
+  writeFileSync(join(dir, "taller.png"), encodePng(20, 12, grey).png);
+  assert(comparePng(join(dir, "a.png"), join(dir, "same.png")).differing === 0, "identical images");
+  assert(comparePng(join(dir, "a.png"), join(dir, "noise.png")).differing === 0, "antialiasing-sized differences are ignored");
+  const q = comparePng(join(dir, "a.png"), join(dir, "quarter.png"));
+  assert(q.same_size && q.differing === 0.25 && q.rows === 1, `quarter: ${JSON.stringify(q)}`);
+  const t = comparePng(join(dir, "a.png"), join(dir, "taller.png"));
+  assert(t.same_size === false && t.was.join() === "20,10" && t.now.join() === "20,12", `taller: ${JSON.stringify(t)}`);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test("screenshots/fingerprint: dates, weekdays, numbers and ids are placeholders; words stay", () => {
+  const cases = [
+    ["Dec 18, 2026 9:40 AM", "<date> # AM"],
+    ["18 December 2026", "<date>"],
+    ["Launch moves to Saturday", "Launch moves to <day>"],
+    ["Mondays and Fridays", "<day> and <day>"],
+    ["Every Tue at 8:00 AM", "Every <day> at # AM"],
+    ["$220.00 of $400.00 spent", "$# of $# spent"],
+    ["LAR-25 · 2h ago", "LAR-# · #h ago"],
+    ["348.9k tok", "# tok"],
+    ["2.7M of 10M", "# of #"],
+    ["run 3f9a2c1b finished", "run <id> finished"],
+    ["id 0f8fad5b-d9cb-469f-a165-70867728950e", "id <id>"],
+    ["You may edit this decade", "You may edit this decade"], // "May" and "decade" are words, not a date or an id
+    ["Budget", "Budget"],
+  ];
+  for (const [input, want] of cases) assert(normalizeLine(input) === want, `${JSON.stringify(input)} → ${JSON.stringify(normalizeLine(input))}, wanted ${JSON.stringify(want)}`);
+  assert(normalizeLines(["12/18", "$5", "Budget", "Dec 3"]).join("|") === "Budget", "lines with nothing but placeholders are dropped");
+  // Two capture days of one screen compare equal; a renamed label does not.
+  const thursday = ["Dashboard", "Dec 17", "Launch is Saturday", "$220.00", "Budget"];
+  const friday = ["Dashboard", "Dec 18", "Launch is Sunday", "$221.40", "Budget"];
+  assert(!diffLines(normalizeLines(thursday), normalizeLines(friday)).changed, "a different capture day is not a change");
+  const renamed = diffLines(normalizeLines(thursday), normalizeLines([...friday.slice(0, 4), "Spending limit"]));
+  assert(renamed.changed && renamed.removed.join() === "Budget" && renamed.added.join() === "Spending limit", JSON.stringify(renamed));
+  // Neither order nor repetition counts: a list one row shorter is the time of day, not the product.
+  assert(!diffLines(["a", "b", "a"], ["a", "a", "b"]).changed, "order is ignored");
+  assert(!diffLines(["a", "a", "b"], ["a", "b"]).changed, "one row fewer of a repeated line is not a change");
+  assert(diffLines(["a", "b"], ["a"]).removed.join() === "b", "a line that is gone altogether is a change");
+});
+
+test("screenshots/fingerprint: updateBaseline merges, normalizes and prunes", () => {
+  const dir = mkdtempSync(join(tmpdir(), "baseline-test-"));
+  const path = join(dir, "baseline-text.json");
+  updateBaseline({ "a/one": ["Budget", "Dec 3"], "a/two": ["Agents"] }, { path });
+  updateBaseline({ "a/one": ["Spending limit"] }, { path });
+  let b = readBaseline(path).targets;
+  assert(b["a/one"].join() === "Spending limit" && b["a/two"].join() === "Agents", JSON.stringify(b));
+  updateBaseline({}, { path, keep: new Set(["a/two"]) });
+  b = readBaseline(path).targets;
+  assert(Object.keys(b).join() === "a/two", `pruned: ${Object.keys(b)}`);
+  const changes = fingerprintChangesSince({ "a/one": ["Budget"], "a/gone": ["x"] }, { "a/one": ["Spending limit"], "a/new": ["y"] });
+  assert(changes.map((c) => c.name).join() === "a/gone,a/new,a/one" && changes[2].removed.join() === "Budget", JSON.stringify(changes));
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test("screenshots/local-env: only the pipeline's own variables are read", () => {
+  const got = parseLocalEnv(['# comment', 'PAPERCLIP_SCREENSHOT_NODE="/opt/node 24/bin/node"', "export PAPERCLIP_REPO=/src/paperclip", "PEER_SENDER_PORT=3302", "ANTHROPIC_API_KEY=secret", "PATH=/evil", "garbage"].join("\n"));
+  assert(JSON.stringify(got) === JSON.stringify([["PAPERCLIP_SCREENSHOT_NODE", "/opt/node 24/bin/node"], ["PAPERCLIP_REPO", "/src/paperclip"], ["PEER_SENDER_PORT", "3302"]]), JSON.stringify(got));
+});
+
+test("screenshots/checkout: a capture that is still running holds the checkout", () => {
+  const dead = spawnSync(process.execPath, ["-e", ""]).pid;
+  const users = liveUsers({ in_use: [{ pid: process.pid, sha: "a" }, { pid: process.ppid, sha: "b" }, { pid: dead, sha: "c" }] });
+  assert(users.length === 1 && users[0].sha === "b", `the caller and finished processes do not count: ${JSON.stringify(users)}`);
+  assert(liveUsers({}).length === 0, "a marker without the list has no users");
+});
+
+test("screenshots/compare: a dry run is sorted into failed, changed (text, size, pixels, new) and unchanged", () => {
+  const dir = mkdtempSync(join(tmpdir(), "dry-test-"));
+  const dry = join(dir, "dry"), shots = join(dir, "committed");
+  const put = (root, file, png) => { mkdirSync(dirname(join(root, file)), { recursive: true }); writeFileSync(join(root, file), png); };
+  const grey = encodePng(20, 10, () => [200, 200, 200, 255]).png;
+  const dated = encodePng(20, 10, (x, y) => (x < 1 && y < 10 ? [0, 0, 0, 255] : [200, 200, 200, 255])).png; // 5% differ: a date moved
+  const repainted = encodePng(20, 10, (x) => (x < 10 ? [0, 0, 0, 255] : [200, 200, 200, 255])).png; // 50% differ
+  const taller = encodePng(20, 14, () => [200, 200, 200, 255]).png;
+  const names = ["g/same", "g/dated", "g/renamed", "g/resized", "g/restyled", "g/broken", "g/brand-new", "g/never-reached"];
+  const targets = names.map((name) => ({ name, route: `/x/${name}` }));
+  const captured = [];
+  for (const name of names) {
+    if (name === "g/broken" || name === "g/never-reached") continue;
+    for (const theme of ["light", "dark"]) {
+      const file = `${theme}/${name}.png`;
+      captured.push(file);
+      put(dry, file, { "g/dated": dated, "g/resized": taller, "g/restyled": repainted }[name] ?? grey);
+      if (name !== "g/brand-new") put(shots, file, grey);
+    }
+  }
+  writeFileSync(join(dry, "result.json"), JSON.stringify({
+    parent_sha: "a".repeat(40), parent_ref: "master", story_day: "2026-12-19", finished_at: "2026-12-19T11:00:00Z", seconds: 10, only: null, theme: "both",
+    captured, failures: [{ file: "light/g/broken.png", error: 'readyText "Budget" never appeared' }, { file: "dark/g/broken.png", error: 'readyText "Budget" never appeared' }],
+    retried: [], seed_failures: [],
+  }));
+  const text = { "g/same": ["Budget", "Dec 19"], "g/dated": ["Budget", "Dec 19"], "g/renamed": ["Spending limit"], "g/resized": ["Budget"], "g/restyled": ["Budget"], "g/brand-new": ["Gateways"] };
+  writeFileSync(join(dry, "text.json"), JSON.stringify(text));
+  const baseline = { targets: Object.fromEntries(names.filter((n) => n !== "g/brand-new").map((n) => [n, ["Budget"]])) };
+  const r = compareDryRun(dry, { shotsDir: shots, baseline, targets, peerShots: [] });
+  const reasons = Object.fromEntries(r.changed.map((c) => [c.name, c.reasons.join("+")]));
+  assert(r.unchanged.join() === "g/same,g/dated", `unchanged: ${r.unchanged} (a moved date is not a change)`);
+  assert(JSON.stringify(reasons) === JSON.stringify({ "g/renamed": "text", "g/resized": "size", "g/restyled": "pixels", "g/brand-new": "new" }), JSON.stringify(reasons));
+  assert(r.changed[0].text.removed.join() === "Budget" && r.changed[0].text.added.join() === "Spending limit", JSON.stringify(r.changed[0]));
+  assert(r.failed.length === 1 && r.failed[0].name === "g/broken" && r.failed[0].themes.length === 2, JSON.stringify(r.failed));
+  assert(r.not_shot.join() === "g/never-reached" && r.clean === false, `not shot: ${r.not_shot}`);
+  const md = renderMeasured(r);
+  assert(md.includes("`g/broken`") && md.includes('gone: "Budget"') && md.includes("size 20×10 → 20×14") && md.includes("50% of pixels differ"), md);
+
+  // The two-instance flow stopped before its last shot: that shot failed with the flow.
+  writeFileSync(join(dry, "peer-result.json"), JSON.stringify({ captured: ["light/p/one.png", "dark/p/one.png"], failures: [], error: "the sent task did not arrive" }));
+  writeFileSync(join(dry, "peer-text.json"), "{}");
+  for (const theme of ["light", "dark"]) { put(dry, `${theme}/p/one.png`, grey); put(shots, `${theme}/p/one.png`, grey); }
+  const withPeer = compareDryRun(dry, { shotsDir: shots, baseline, targets: targets.slice(0, 1), peerShots: ["p/one", "p/two"] });
+  assert(withPeer.unchanged.includes("p/one") && withPeer.failed.some((f) => f.name === "p/two" && /flow stopped/.test(f.error)), JSON.stringify(withPeer.failed));
+
+  // Everything shot and matching is the only clean result.
+  writeFileSync(join(dry, "result.json"), JSON.stringify({ parent_sha: "a".repeat(40), finished_at: "2026-12-19T11:00:00Z", only: "g/same", theme: "both", captured: ["light/g/same.png", "dark/g/same.png"], failures: [], retried: [], seed_failures: [] }));
+  rmSync(join(dry, "peer-result.json"));
+  assert(compareDryRun(dry, { shotsDir: shots, baseline, targets, peerShots: [] }).clean === true, "a matching --only run is clean");
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test("screenshots/ui-routes: nested routes, redirects and multi-line elements are read from the route table", () => {
+  const source = `
+    import { Dashboard } from "./pages/Dashboard";
+    import { Gate } from "./components/Gate";
+    const GatewayDetail = lazy(() => import("./pages/apps/gateways/GatewayDetail").then((m) => ({ default: m.GatewayDetail })));
+    const Secrets = lazy(() => import("./pages/Secrets"));
+    function boardRoutes() { return (<>
+      <Route index element={<Home />} />
+      <Route path="dashboard" element={<Dashboard />} />
+      <Route element={<Gate pageKey="x" />}>
+        <Route path="company/settings/secrets" element={<Secrets />} />
+      </Route>
+      <Route path="agents/:agentId" element={<AgentDetail />}>
+        <Route path="runs" element={<AgentRuns tab="a > b" />} />
+      </Route>
+      <Route path="tools" element={<Navigate to="/apps" replace />} />
+      <Route path="old" element={<LegacyToolsRedirect />} />
+      <Route
+        path="apps/gateways/:gatewayId/:tab"
+        element={
+          <Suspense fallback={<Loading />}><GatewayDetail /></Suspense>
+        }
+      />
+      <Route path="activity" element={flag ? <CompanyActivity /> : <Old />} />
+      <Route path="*" element={<NotFound />} />
+    </>); }`;
+  const routes = parseUiRoutes(source);
+  const byPath = Object.fromEntries(routes.map((r) => [r.path, r]));
+  assert(byPath["dashboard"]?.component === "Dashboard", JSON.stringify(routes));
+  assert(byPath["company/settings/secrets"]?.component === "Secrets", "a pathless wrapper adds no segment");
+  assert(byPath["agents/:agentId/runs"]?.component === "AgentRuns", `nested path joined: ${Object.keys(byPath)}`);
+  assert(byPath["tools"].redirect && byPath["old"].redirect, "Navigate and *Redirect are redirects");
+  assert(byPath["apps/gateways/:gatewayId/:tab"]?.component === "GatewayDetail", `a multi-line element is read through its wrapper: ${byPath["apps/gateways/:gatewayId/:tab"]?.component}`);
+  assert(byPath["apps/gateways/:gatewayId/:tab"].file === "ui/src/pages/apps/gateways/GatewayDetail.tsx" && byPath["dashboard"].file === "ui/src/pages/Dashboard.tsx", "page files come from the imports");
+  assert(!("activity" in byPath), "an element that is not a JSX tag is skipped, not guessed");
+
+  assert(routeCovers("/{prefix}/agents/{agentId}/runs", "agents/:agentId/runs"), "token route covers param route");
+  assert(routeCovers("/LAR/dashboard?tab=x", "dashboard"), "literal prefix and query string");
+  assert(routeCovers("/instance/settings/general", "instance/settings/general"), "instance route without a prefix");
+  assert(!routeCovers("/{prefix}/agents", "agents/:agentId"), "a list page does not cover the detail page");
+  assert(!routeCovers("/{prefix}/apps/gateways", "apps/advanced"), "different literal");
+  const cov = routeCoverage(routes, ["/{prefix}/dashboard", "/{prefix}/agents/{agentId}/runs"]);
+  assert(cov.pages === 5 && cov.uncovered.map((r) => r.path).join() === "company/settings/secrets,agents/:agentId,apps/gateways/:gatewayId/:tab", JSON.stringify(cov.uncovered));
+  // A page a target reaches by clicking counts when the target depends on the page's file.
+  const byFile = routeCoverage(routes, ["/{prefix}/dashboard"], ["ui/src/pages/Secrets.tsx"]);
+  assert(!byFile.uncovered.some((r) => r.path === "company/settings/secrets"), "dependsOn covers a page");
+  const lab = [{ path: "ux-lab/thing", component: "Lab", file: null, redirect: false }, { path: "dev/task-chat-lab", component: "Lab", file: null, redirect: false }];
+  assert(routeCoverage(lab, []).pages === 0 && addedRoutes([], lab).length === 0, "internal harness routes are not counted");
+  const added = addedRoutes(parseUiRoutes(source.replace(/<Route path="dashboard"[^\n]*\n/, "")), routes);
+  assert(added.map((r) => r.path).join() === "dashboard", `added: ${JSON.stringify(added)}`);
+});
+
+test("screenshots/gates: the hand-made list is closed, and release images must come from the tag", () => {
+  const base = `export const X = 1;\nexport const MANUAL_CAPTURES = new Set([\n  "slack/01-old", // a comment with "quotes"\n  'github-review/old',\n]);\n`;
+  assert([...manualCapturesIn(base)].join() === "slack/01-old,github-review/old", [...manualCapturesIn(base)].join());
+  assert(manualCapturesIn("export const OTHER = 1;") === null, "no list in the source");
+  assert(newManualCaptures(base, new Set(["slack/01-old", "apps/mockup"])).join() === "apps/mockup", "an added name is reported");
+  assert(newManualCaptures(base, new Set(["slack/01-old"])).length === 0, "removing a name is fine");
+  assert(newManualCaptures("export const OTHER = 1;", new Set(["a/b"])).length === 0, "a base without the list is not compared");
+
+  const sha = "39ab339c76103f7731d7c6a9e81910985f3516a5";
+  const entries = [
+    { file: "light/a/ok.png", captured_sha: "39ab339c76", captured_against: "v2026.1214.0" },
+    { file: "dark/a/ok.png", captured_sha: sha },
+    { file: "light/a/old.png", captured_sha: "aaaaaaaaaa", captured_against: "v2026.1106.0" },
+    { file: "light/a/never.png", captured_sha: null },
+    { file: "light/a/missing.png", captured_sha: "39ab339c76" },
+  ];
+  const stale = capturesNotAt({ entries, files: [...entries.map((e) => e.file), "dark/a/unlisted.png"], sha, exists: (f) => f !== "light/a/missing.png" });
+  assert(stale.map((s) => s.file).join() === "light/a/old.png,light/a/never.png,light/a/missing.png,dark/a/unlisted.png", JSON.stringify(stale));
+  assert(/v2026\.1106\.0/.test(stale[0].problem) && stale[3].problem === "no registry entry", JSON.stringify(stale));
+  assert(shotNames(["light/a/b.png", "dark/a/b.png", "light/c.png"]).join() === "a/b,c", "names without theme");
+});
+
+test("screenshots/pending: the file leads with what was measured, and says when nothing was", () => {
+  const pin = "b".repeat(40);
+  const shots = { registry_entries: 4, stale_entries: 4, stale_screenshots: 2, new_this_window: ["agents/list"], stale: [
+    { name: "agents/list", changed_paths: ["ui/src/pages/Agents.tsx"] }, { name: "slack/01-old", changed_paths: ["ui/src/pages/Chat.tsx"] }] };
+  const coverage = { pages: 10, uncovered: [{ path: "apps/gateways", component: "GatewaysList" }], added: [{ path: "apps/gateways", component: "GatewaysList", covered: false }] };
+  const measured = { parent_sha: pin, parent_ref: "master", finished_at: "2026-12-19T11:00:00Z", targets: 3, only: null, window_problem: null, run_error: null, seed_failures: [],
+    failed: [{ name: "agents/new", error: 'readyText "Create agent" never appeared', themes: ["light", "dark"], new: true }],
+    changed: [{ name: "costs/budgets", reasons: ["text"], text: { removed: ["Budget"], added: ["Spending limit"] }, pixels: 0.01 }], unchanged: ["agents/list"], not_shot: [], no_baseline: [], retried: [] };
+  const ctx = { mode: "nightly", baseTag: "v2026.1214.0", target: pin, now: "2026-12-19T12:00:00Z" };
+  const existing = "# Screenshots Pending\n\nold body\n\n## Visibly changed\n\n- `aaaaaaaa..bbbbbbbb`: the sidebar lost its Tools item.\n";
+
+  const fresh = renderScreenshotsPending({ shots, coverage, measured, ctx, existing, handMade: ["slack/01-old"] });
+  assert(fresh.indexOf("## Measured by a dry capture") < fresh.indexOf("## Screens with no screenshot") && fresh.indexOf("## Screens with no screenshot") < fresh.indexOf("## Source files changed since capture"), "measured first, then coverage, then the file list");
+  assert(fresh.includes("`agents/new` (new)") && fresh.includes('gone: "Budget"') && fresh.includes("`/apps/gateways` (`GatewaysList`)"), fresh);
+  assert(fresh.includes("| `slack/01-old` |") && !fresh.includes("| `agents/list` |"), "once measured, the file table lists only hand-made images");
+  assert(fresh.trimEnd().endsWith("the sidebar lost its Tools item."), "the hand-written section is carried over");
+  assert(dryCaptureStatus({ measured, target: pin, now: ctx.now }).state === "measured", "measured for this pin");
+
+  const older = renderScreenshotsPending({ shots, coverage, measured: { ...measured, parent_sha: "c".repeat(40), finished_at: "2026-12-15T11:00:00Z" }, attempt: { at: pin, when: "2026-12-19T10:00:00Z", ok: false, reason: "Paperclip needs Node >= 24.11" }, ctx, existing: "" });
+  assert(older.includes("**No dry capture for this pin.**") && older.includes("4 day(s) ago") && older.includes("could not run: Paperclip needs Node >= 24.11"), older);
+  assert(older.includes("| `agents/list` |"), "not measured: the full file table is kept");
+  const status = dryCaptureStatus({ measured: { ...measured, parent_sha: "c".repeat(40), finished_at: "2026-12-15T11:00:00Z" }, target: pin, now: ctx.now });
+  assert(status.state === "not-measured" && status.stale_days === 4, JSON.stringify(status));
+
+  const never = renderScreenshotsPending({ shots, ctx, existing: "" });
+  assert(never.includes("**No dry capture has run.**") && never.includes("## Visibly changed"), never);
+  assert(dryCaptureStatus({ measured: null, target: pin }).stale_days === null, "never measured");
 });
 
 // ----------------------------------------------------------------------------
