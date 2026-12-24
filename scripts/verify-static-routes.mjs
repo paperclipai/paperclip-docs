@@ -318,7 +318,7 @@ try {
     "the held costs page must stay indexable",
   );
   const sitemapLocs = sitemap.match(/<loc>/g) || [];
-  assert(sitemapLocs.length === 348, `sitemap URL count should be 348 after the cleanup, found ${sitemapLocs.length}`);
+  assert(sitemapLocs.length === 349, `sitemap URL count should be 349 after adding Boundless connector docs, found ${sitemapLocs.length}`);
 
   const indexNowKey = "2448bd8ce3ff800337f23df7b82191f0";
   assert(read(`${indexNowKey}.txt`).trim() === indexNowKey, "IndexNow key file must be copied to the site root");

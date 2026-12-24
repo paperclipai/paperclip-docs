@@ -611,6 +611,41 @@
       ]
     },
     {
+      "file": "dark/connectors/boundless-agent-model-picker.png",
+      "theme": "dark",
+      "viewport": "1440x900",
+      "route": "/LAR/agents/{agentId}",
+      "captured_against": null,
+      "captured_sha": null,
+      "depends_on": [
+        "server/src/services/boundless-models.ts",
+        "ui/src/components/AgentConfigForm.tsx"
+      ]
+    },
+    {
+      "file": "dark/connectors/boundless-connectors-setup.png",
+      "theme": "dark",
+      "viewport": "1440x900",
+      "route": "/LAR/apps/boundless",
+      "captured_against": null,
+      "captured_sha": null,
+      "depends_on": [
+        "packages/shared/src/app-definitions/boundless.json",
+        "ui/src/pages/Apps.tsx"
+      ]
+    },
+    {
+      "file": "dark/connectors/boundless-redteam-run-trace.png",
+      "theme": "dark",
+      "viewport": "1440x900",
+      "route": "/LAR/issues/{issueId}",
+      "captured_against": null,
+      "captured_sha": null,
+      "depends_on": [
+        "ui/src/components/task-chat/TaskChatThreadView.tsx"
+      ]
+    },
+    {
       "file": "dark/connectors/paperclip-peer-approve.png",
       "theme": "dark",
       "viewport": "1440x900",
@@ -2693,6 +2728,41 @@
       "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/CompanySettings.tsx"
+      ]
+    },
+    {
+      "file": "light/connectors/boundless-agent-model-picker.png",
+      "theme": "light",
+      "viewport": "1440x900",
+      "route": "/LAR/agents/{agentId}",
+      "captured_against": null,
+      "captured_sha": null,
+      "depends_on": [
+        "server/src/services/boundless-models.ts",
+        "ui/src/components/AgentConfigForm.tsx"
+      ]
+    },
+    {
+      "file": "light/connectors/boundless-connectors-setup.png",
+      "theme": "light",
+      "viewport": "1440x900",
+      "route": "/LAR/apps/boundless",
+      "captured_against": null,
+      "captured_sha": null,
+      "depends_on": [
+        "packages/shared/src/app-definitions/boundless.json",
+        "ui/src/pages/Apps.tsx"
+      ]
+    },
+    {
+      "file": "light/connectors/boundless-redteam-run-trace.png",
+      "theme": "light",
+      "viewport": "1440x900",
+      "route": "/LAR/issues/{issueId}",
+      "captured_against": null,
+      "captured_sha": null,
+      "depends_on": [
+        "ui/src/components/task-chat/TaskChatThreadView.tsx"
       ]
     },
     {

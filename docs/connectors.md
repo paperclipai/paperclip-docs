@@ -272,6 +272,7 @@ These hold the credential Paperclip uses to run models. They publish no actions 
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
 | [Anthropic](connectors/anthropic.md) | Run Claude models. A subscription signs in with your Claude plan; an API key can be scoped and rotated separately. | Claude subscription · API key |
+| [Boundless](connectors/boundless.md) | Run abliterated models like DeepSeek Abliterated across Claude, Codex, OpenCode, and Hermes to red-team your own architecture. | Boundless account · US/EU origin |
 | [OpenAI](connectors/openai.md) | Run OpenAI models. | OpenAI subscription · API key |
 | [OpenRouter](connectors/openrouter.md) | Run models from many vendors through one credential and one bill. | API key |
 | [GitHub Copilot](connectors/github-copilot.md) | Run agents on your Copilot plan through Paperclip Runner. Model access only, with its own card separate from **GitHub**. | Personal access token |

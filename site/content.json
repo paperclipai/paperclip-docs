@@ -275,6 +275,10 @@
               "file": "../docs/connectors/bitly.md"
             },
             {
+              "title": "Boundless",
+              "file": "../docs/connectors/boundless.md"
+            },
+            {
               "title": "Box",
               "file": "../docs/connectors/box.md"
             },
