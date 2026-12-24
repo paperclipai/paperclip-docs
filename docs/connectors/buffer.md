@@ -36,6 +36,7 @@ Using Buffer, list my connected channels and the drafts scheduled for next week.
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/buffer/)
 - [LinkedIn](linkedin.md) — publish posts on your personal LinkedIn profile.
 - [Composio](composio.md)
 - [How connector access works](access-model.md)

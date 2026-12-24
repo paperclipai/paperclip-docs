@@ -47,6 +47,7 @@ Using Polygon.io, fetch the latest public summary data for a ticker or symbol an
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/polygon-io/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

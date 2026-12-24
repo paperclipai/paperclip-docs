@@ -73,3 +73,7 @@ Other adapters (such as Pi, Gemini CLI, and Grok) use their own supported connec
 - **Insufficient credits on a Team account:** Team accounts draw exclusively from Team credits. If an agent run fails with a budget or credit error even though your personal plan has remaining allowance, add Team credits in Boundless and check **Usage** in Paperclip to verify.
 - **Model requires approval (`access: "apply"`):** Some catalog models require explicit approval on Boundless. Request access in your Boundless dashboard before assigning that model to an agent.
 - **Catalog temporarily unreachable:** If Boundless's public catalog cannot be reached, Paperclip serves cached models when available or lets you retry or enter a valid Boundless model ID manually.
+
+## Related guides
+
+- [Connector overview](https://paperclip.ing/product/connectors/boundless/)

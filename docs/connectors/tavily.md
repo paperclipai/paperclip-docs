@@ -58,6 +58,7 @@ Limitations: one Tavily account per connection, browser sign-in only, and public
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/tavily/)
 - [Exa](exa.md) and [Parallel Search](parallel-search.md) — keyless web search connectors.
 - [Telem.AI](telem.md) — search across many providers with one key.
 - [How connector access works](access-model.md)

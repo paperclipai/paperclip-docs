@@ -88,6 +88,7 @@ Limitations: one region per connection. Paperclip has no project filter for Brai
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/braintrust/)
 - [Enterpret](enterpret.md) and [PostHog](posthog.md) — other data and analytics connectors.
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)

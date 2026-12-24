@@ -87,6 +87,7 @@ Limitations: one server and one agent per connection. Private channels the bot's
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/discord/)
 - [Slack](slack.md), [Microsoft Teams](microsoft-teams.md), [Telegram](telegram.md) — other conversation channels.
 - [How connector access works](access-model.md)
 - [Discord bot getting started](https://discord.com/developers/docs/quick-start/getting-started)

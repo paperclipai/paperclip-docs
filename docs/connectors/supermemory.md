@@ -52,6 +52,7 @@ Turning off the experimental setting leaves saved connections running and allows
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/supermemory/)
 - [Memory connectors](memory-connectors.md)
 - [Set action permissions](action-permissions.md)
 - [Supermemory MCP documentation](https://supermemory.ai/docs/supermemory-mcp/mcp)

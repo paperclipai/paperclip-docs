@@ -45,6 +45,7 @@ Using Pixabay, fetch the latest public summary data for a ticker or symbol and r
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/pixabay/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

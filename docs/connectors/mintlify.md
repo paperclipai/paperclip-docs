@@ -49,6 +49,7 @@ Using Mintlify, list the available saved reports or dashboards in my account and
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/mintlify/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

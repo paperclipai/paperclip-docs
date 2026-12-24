@@ -572,3 +572,7 @@ Use these guides for the controls your connector exposes. Action permissions and
 - [Add an MCP server to an agent](how-to/add-mcp-server-to-agent.md) — the adapter-level path, which is separate from connectors.
 - [Connect an agent to a GitHub repo](how-to/connect-agent-to-github.md) — git and `gh` inside a workspace, which is not the same thing as the GitHub connector.
 - [Connections v3 (Apps)](experimental/connections-apps.md) — the storage and authorization foundation these connectors are built on.
+
+## Related guides
+
+- [Connectors catalog on paperclip.ing](https://paperclip.ing/product/connectors/)

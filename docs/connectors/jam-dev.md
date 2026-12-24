@@ -48,6 +48,7 @@ Using Jam, list or search for recent items in my workspace and report their titl
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/jam-dev/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

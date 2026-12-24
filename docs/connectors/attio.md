@@ -35,6 +35,7 @@ Using Attio, find the company record for Acme and summarize its open deals. Do n
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/attio/)
 - [HubSpot](hubspot.md) — another CRM.
 - [Apollo](apollo.md) — contact and company search and enrichment.
 - [How connector access works](access-model.md)

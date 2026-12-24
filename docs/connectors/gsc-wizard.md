@@ -54,6 +54,7 @@ Limitations: one GSC Wizard account per connection. A key's permission is fixed 
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/gsc-wizard/)
 - [Windsor.ai](windsor-ai.md) — marketing, analytics, CRM, and warehouse data from many sources.
 - [Set action permissions](action-permissions.md)
 - [GSC Wizard MCP documentation](https://www.gscwizard.com/claude-search-console-mcp.html)

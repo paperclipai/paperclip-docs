@@ -97,6 +97,7 @@ Limitations: the project pin and read-only mode are requests Neon honours, not P
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/neon/)
 - [Supabase](supabase.md) — another hosted Postgres connector.
 - [Set action permissions](action-permissions.md)
 - [How connector access works](access-model.md)

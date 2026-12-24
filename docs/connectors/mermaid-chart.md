@@ -48,6 +48,7 @@ Using Mermaid Chart, run a read-only lookup to list available items in my accoun
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/mermaid-chart/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

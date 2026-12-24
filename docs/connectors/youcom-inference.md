@@ -39,6 +39,7 @@ Reply with the single word: ready
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/youcom-inference/)
 - [How connector access works](access-model.md)
 - [Check AI usage](ai-usage.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

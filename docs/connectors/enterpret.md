@@ -76,6 +76,7 @@ Limitations: one Enterpret organization per token connection. Browser sign-in is
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/enterpret/)
 - [PostHog](posthog.md) and [Mixpanel](mixpanel.md) — product analytics connectors.
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)

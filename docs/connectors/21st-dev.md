@@ -38,6 +38,7 @@ Using 21st Dev, search for a pricing table component and show me its code. Do no
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/21st-dev/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [21st Dev MCP documentation](https://github.com/21st-dev/magic-mcp/blob/main/README.md)

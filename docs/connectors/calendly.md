@@ -67,6 +67,7 @@ Limitations: one Calendly account per connection, and browser sign-in is the onl
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/calendly/)
 - [Google Calendar](google-calendar.md) — read and change events on a Google calendar.
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)

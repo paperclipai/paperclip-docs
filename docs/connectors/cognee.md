@@ -59,6 +59,7 @@ Turning off the experimental setting leaves saved connections running and allows
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/cognee/)
 - [Memory connectors](memory-connectors.md)
 - [Set action permissions](action-permissions.md)
 - [Cognee Cloud documentation](https://docs.cognee.ai/cognee-cloud/connections/cloud-mcp)

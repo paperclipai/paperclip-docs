@@ -42,6 +42,7 @@ Using Figshare, search for recent publications on "agentic workflows" and summar
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/figshare/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

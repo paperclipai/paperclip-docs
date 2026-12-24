@@ -48,6 +48,7 @@ Using Apollo, find five companies in the logistics industry and show me their si
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/apollo/)
 - [Attio](attio.md) and [HubSpot](hubspot.md) — CRM records.
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)

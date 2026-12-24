@@ -65,6 +65,7 @@ To disconnect fully, revoke the key in Superagent, then remove the connection in
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/superagent/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Reauthorize, revoke, or disconnect](reauthorize-and-disconnect.md)

@@ -45,6 +45,7 @@ Using TMDB, list the available databases, tables, or indexes in my account and s
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/tmdb/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

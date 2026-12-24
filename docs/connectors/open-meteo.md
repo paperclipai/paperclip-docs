@@ -44,6 +44,7 @@ Using Open-Meteo, look up the current weather forecast for Seattle and summarize
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/open-meteo/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

@@ -51,6 +51,7 @@ Using Kernel, run a read-only lookup to list available items in my account and s
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/kernel/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

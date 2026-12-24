@@ -47,6 +47,7 @@ Using Kitful, list my sites and summarize the Search Console performance of one 
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/kitful/)
 - [GSC Wizard](gsc-wizard.md) — search performance from Search Console and Bing.
 - [SpreadJam](spreadjam.md) — AI search visibility, prompts, and citations.
 - [How connector access works](access-model.md)

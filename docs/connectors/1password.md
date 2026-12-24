@@ -88,6 +88,7 @@ Limitations: one service account per connection. Vault administration, sharing, 
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/1password/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify a connector and fix a broken one](verify-and-troubleshoot.md)

@@ -45,6 +45,7 @@ Using OpenCage, look up the latest USD to EUR and GBP exchange rates and list th
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/opencage/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)
