@@ -1793,6 +1793,27 @@ export const CAPTURE_TARGETS = [
     viewport: { width: 1240, height: 1500 },
     clip: { css: 'xpath=//*[@data-testid="document-annotation-count-pricing-memo"]/ancestor::*[contains(@class,"rounded") and contains(@class,"border")][1]', pad: 16, padTop: 10 }, // the Documents buttons sit 14 px above
   },
+  {
+    name: "connectors/boundless-connectors-setup",
+    route: "/{prefix}/apps/boundless",
+    dependsOn: ["packages/shared/src/app-definitions/boundless.json", "ui/src/pages/Apps.tsx"],
+    readyText: "Boundless",
+    viewport: { width: 1440, height: 810 },
+  },
+  {
+    name: "connectors/boundless-agent-model-picker",
+    route: "/{prefix}/agents/{agentId}",
+    dependsOn: ["server/src/services/boundless-models.ts", "ui/src/components/AgentConfigForm.tsx"],
+    readyText: "boundless/deepseek-v4.1-flash-1214-abliterated",
+    viewport: { width: 1440, height: 810 },
+  },
+  {
+    name: "connectors/boundless-redteam-run-trace",
+    route: "/{prefix}/issues/{issueId}",
+    dependsOn: ["ui/src/components/task-chat/TaskChatThreadView.tsx"],
+    readyText: "Red-team auth boundaries",
+    viewport: { width: 1440, height: 810 },
+  },
 
 ];
 
@@ -1814,6 +1835,7 @@ export const STATIC_DIAGRAMS = new Set([
   "heroes/github-app-bot-identity-hero",
   "heroes/github-app-bot-identity-tutorial-hero",
   "heroes/slack-hero",
+  "heroes/boundless-connector-hero",
 ]);
 
 /**
