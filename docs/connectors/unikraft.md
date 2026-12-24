@@ -82,6 +82,7 @@ Limitations: one Unikraft organization token per connection. API token only; the
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/unikraft/)
 - [Daytona](daytona.md) — another sandbox platform connector.
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)

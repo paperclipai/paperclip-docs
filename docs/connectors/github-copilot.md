@@ -140,6 +140,7 @@ Limitations: one connection is one GitHub account. It grants no repository acces
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/github-copilot/)
 - [GitHub](github.md) — repository tools and review bots, separate from Copilot.
 - [Paperclip Runner](../reference/adapters/paperclip-runner.md) — providers, permissions, and sessions.
 - [OpenAI](openai.md), [Anthropic](anthropic.md), [OpenRouter](openrouter.md) — the other model providers.

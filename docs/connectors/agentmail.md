@@ -131,6 +131,7 @@ Limitations: one inbox, one owning agent. Paperclip does not enforce who may wri
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/agentmail/)
 - [How connector access works](access-model.md)
 - [Verify a connector and fix a broken one](verify-and-troubleshoot.md)
 - [Gmail](gmail.md) — read your own mailbox instead of giving an agent its own.

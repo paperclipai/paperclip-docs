@@ -49,6 +49,7 @@ Using Dreamdata, list the available saved reports or dashboards in my account an
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/dreamdata/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

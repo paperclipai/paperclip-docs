@@ -48,6 +48,7 @@ Using Adobe Creative Cloud, list or search for recent items in my workspace and 
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/adobe-creative-cloud/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

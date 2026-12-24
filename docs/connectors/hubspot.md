@@ -41,6 +41,7 @@ Using HubSpot, search for contacts at acme.com and list their names and email ad
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/hubspot/)
 - [Attio](attio.md) — another CRM.
 - [Apollo](apollo.md) — contact and company search and enrichment.
 - [How connector access works](access-model.md)

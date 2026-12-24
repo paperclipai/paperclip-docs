@@ -44,6 +44,7 @@ Using Crossref, search for recent publications on "agentic workflows" and summar
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/crossref/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

@@ -35,6 +35,7 @@ Using Canva, search my designs for "launch" and list the five most recent with t
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/canva/)
 - [Figma](figma.md) — design files, versions, and comments.
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)

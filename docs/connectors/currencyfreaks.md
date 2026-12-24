@@ -45,6 +45,7 @@ Using CurrencyFreaks, look up the latest USD to EUR and GBP exchange rates and l
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/currencyfreaks/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

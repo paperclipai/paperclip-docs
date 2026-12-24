@@ -47,6 +47,7 @@ Using Ticket Tailor, list my active projects or open items and summarize the fiv
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/ticket-tailor/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

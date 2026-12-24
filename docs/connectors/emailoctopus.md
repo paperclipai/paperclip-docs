@@ -46,6 +46,7 @@ Using EmailOctopus, list my recent campaigns or subscriber lists and summarize t
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/emailoctopus/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

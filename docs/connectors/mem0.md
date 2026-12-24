@@ -69,6 +69,7 @@ Limitations: one Mem0 project per connection, and the key reaches all of it. Nam
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/mem0/)
 - [Set action permissions](action-permissions.md)
 - [How connector access works](access-model.md)
 - [Mem0 MCP documentation](https://docs.mem0.ai/platform/mem0-mcp)

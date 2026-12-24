@@ -46,6 +46,7 @@ Using SavvyCal, list my active event types and upcoming bookings for this week. 
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/savvycal/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

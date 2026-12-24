@@ -52,6 +52,7 @@ Using SpreadJam, give me the analytics overview for our main project. Do not pub
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/spreadjam/)
 - [GSC Wizard](gsc-wizard.md) — search performance from Search Console and Bing.
 - [Okara](okara.md) — SEO and AI visibility audits.
 - [How connector access works](access-model.md)

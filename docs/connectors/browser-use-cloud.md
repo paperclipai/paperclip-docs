@@ -86,6 +86,7 @@ This connector delegates hosted tasks. It does not expose arbitrary browser-cont
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/browser-use-cloud/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Browser Use Cloud API documentation](https://docs.browser-use.com/cloud/api-v4-overview)

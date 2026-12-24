@@ -52,6 +52,7 @@ Limitations: public web only, and only the two actions the public server exposes
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/exa/)
 - [Parallel Search](parallel-search.md) — another keyless web search connector.
 - [Tavily](tavily.md) — web search with your own Tavily account.
 - [Telem.AI](telem.md) — search across many providers with one key.

@@ -108,6 +108,7 @@ Limitations: one Vercel team per connection, and access token is the only method
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/vercel/)
 - [Netlify](netlify.md) — another hosting and deploy connector.
 - [Supabase](supabase.md) — the backend side of many Vercel apps.
 - [GitHub](github.md) — the repository side of a Git-based deploy.

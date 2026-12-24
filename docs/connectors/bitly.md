@@ -62,6 +62,7 @@ Limitations: one Bitly account per connection. The token and the `mcp.all` grant
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/bitly/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Bitly MCP quickstart](https://dev.bitly.com/bitly-mcp/overview/quickstart/)

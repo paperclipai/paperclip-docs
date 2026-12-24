@@ -62,6 +62,7 @@ Limitations: one Gauge organization per connection. API keys cannot be narrowed.
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/gauge/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Answer a connector review request](review-requests.md) — what you see when an agent waits on an Ask-first publish.

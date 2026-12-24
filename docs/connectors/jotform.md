@@ -44,6 +44,7 @@ Using Jotform, list my active forms and summarize the count of recent submission
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/jotform/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

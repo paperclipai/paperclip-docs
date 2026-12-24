@@ -43,6 +43,7 @@ Using Dropbox, list the files in my /Reports folder and tell me which one change
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/dropbox/)
 - [Box](box.md) — enterprise file storage.
 - [Google Drive](google-drive.md) — Google's file storage.
 - [How connector access works](access-model.md)

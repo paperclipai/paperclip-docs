@@ -63,6 +63,7 @@ Limitations: one Windsor.ai organization per connection. Sign-in always includes
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/windsor-ai/)
 - [GSC Wizard](gsc-wizard.md) — search performance from Search Console and Bing Webmaster.
 - [Set action permissions](action-permissions.md)
 - [Windsor.ai MCP](https://mcp.windsor.ai/)

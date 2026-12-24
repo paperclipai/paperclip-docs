@@ -48,6 +48,7 @@ Using Adspirer, list or search for recent items in my workspace and report their
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/adspirer/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

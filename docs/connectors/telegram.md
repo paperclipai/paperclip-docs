@@ -120,6 +120,7 @@ Limitations: one bot and one agent per connection. No sender allowlist. A Telegr
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/telegram/)
 - [Discord](discord.md), [Slack](slack.md), [Microsoft Teams](microsoft-teams.md) — other conversation channels.
 - [How connector access works](access-model.md)
 - [Telegram bot tutorial](https://core.telegram.org/bots/tutorial)

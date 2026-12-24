@@ -45,6 +45,7 @@ Using ntfy, list the most recent active monitors, alerts, or issues in my accoun
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/ntfy/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

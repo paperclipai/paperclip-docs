@@ -47,6 +47,7 @@ Using Twenty, search for the first five contacts or companies in my workspace an
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/twenty/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

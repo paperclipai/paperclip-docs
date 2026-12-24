@@ -49,6 +49,7 @@ Using Meilisearch, list my active projects or open items and summarize the five 
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/meilisearch/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

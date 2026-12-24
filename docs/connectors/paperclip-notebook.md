@@ -39,6 +39,7 @@ Using Paperclip Notebook, list my five most recently updated pages and summarize
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/paperclip-notebook/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

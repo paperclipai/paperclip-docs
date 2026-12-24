@@ -52,6 +52,7 @@ Turning off the experimental setting leaves saved connections running and allows
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/zep/)
 - [Memory connectors](memory-connectors.md)
 - [How connector access works](access-model.md)
 - [Zep Memory MCP documentation](https://help.getzep.com/memory-mcp-server)

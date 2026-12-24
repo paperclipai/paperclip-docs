@@ -47,6 +47,7 @@ Using Weaviate Cloud, run a read-only lookup to list available items in my accou
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/weaviate/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

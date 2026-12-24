@@ -45,6 +45,7 @@ Using Kickbox, list my recent campaigns or subscriber lists and summarize their 
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/kickbox/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

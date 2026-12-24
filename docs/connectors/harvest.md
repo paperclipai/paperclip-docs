@@ -38,6 +38,7 @@ Using Harvest, inspect my connected workspace and summarize the top five items i
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/harvest/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

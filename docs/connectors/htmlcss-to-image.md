@@ -38,6 +38,7 @@ Using HTML/CSS to Image, inspect my connected workspace and summarize the top fi
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/htmlcss-to-image/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

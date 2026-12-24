@@ -49,6 +49,7 @@ Using Lovable, list the current services, projects, or recent builds in my works
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/lovable/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

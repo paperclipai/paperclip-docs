@@ -45,6 +45,7 @@ Using WeatherAPI, look up the current weather forecast for Seattle and summarize
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/weatherapi/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Verify and troubleshoot](verify-and-troubleshoot.md)

@@ -82,6 +82,7 @@ Limitations: browser sign-in is the only method. The available actions are whate
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/circleback/)
 - [Fireflies](fireflies.md): another meeting-notes connector.
 - [Connect a custom MCP server](custom-mcp-servers.md#cards-and-skills-from-mcp-servers): how cards from other MCP servers work.
 - [How connector access works](access-model.md)

@@ -41,6 +41,7 @@ Using Figma, open the file at this link and list its pages and the open comments
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/figma/)
 - [Canva](canva.md) — create and organize designs.
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
