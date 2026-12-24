@@ -40,6 +40,14 @@ Click **Save profile** to persist name or avatar changes. The button is disabled
 
 > **Note:** The avatar is stored as an asset under the *selected company*, but the profile itself is a user-level record. If you switch which company is selected in the sidebar later, your avatar keeps working — it's just that new uploads go to whichever company is active when you upload.
 
+### Appearance
+
+Want Paperclip light, dark, or matching your computer? Open the account menu, point at **Appearance**, and pick **Light mode**, **Dark mode**, or **System**. A check mark shows your current choice.
+
+**System** follows your operating system's light or dark setting and switches when that setting changes. Your choice is saved in this browser, so another browser or device keeps its own.
+
+If a plugin adds its own actions to the account menu, they sit at the top of its list of actions.
+
 ### Keyboard shortcuts
 
 Keyboard shortcuts are always on for everyone who's signed in — there's nothing to turn on, here or anywhere else. That covers inbox and task-list navigation plus the global shortcuts: `c` to create a task, `/` to search, `?` for the shortcuts cheatsheet, and `[` and `]` to toggle the sidebar and the side panel.

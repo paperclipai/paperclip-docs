@@ -134,7 +134,7 @@ Paperclip keeps a pool of open connections to PostgreSQL and reuses them across 
 
 | Variable | Default | What it does |
 |---|---|---|
-| `DATABASE_POOL_MAX` | `10` | The most connections the pool opens at once. |
+| `DATABASE_POOL_MAX` | `25`, or `10` when `PAPERCLIP_PROCESS_ROLE` is `web` or `worker` or `PAPERCLIP_WORKER_COUNT` is above `1` | The most connections the main pool opens at once, unless `PAPERCLIP_CONTAINER_DB_POOL_MAX` or `PAPERCLIP_PROCESS_DB_POOL_MAX` is set. With several server processes, a value you set is a total that's split among them. |
 | `DATABASE_IDLE_TIMEOUT_SECONDS` | `60` | Closes a connection after it has sat idle this long, so a quiet server gives its connections back. `0` keeps idle connections open indefinitely. |
 | `DATABASE_CONNECT_TIMEOUT_SECONDS` | `30` | How long to wait for a new connection before giving up. |
 | `DATABASE_MAX_LIFETIME_SECONDS` | a random 30–60 minutes | Replaces a pooled connection with a fresh one once it's this old. |
@@ -159,11 +159,11 @@ The server's main pool reports `paperclip:` followed by a boot id, a random id e
 
 - the main pool, up to `DATABASE_POOL_MAX`
 - a second pool of the same size when `DATABASE_MIGRATION_URL` is set
-- 9 connections in small private pools: lease renewals that keep agent runs alive (`paperclip-controller-lease`, `paperclip-legacy-controller-lease`, `paperclip-controller-instance-lease`), Runner checkpoints (`paperclip-runner-checkpoint`), and file storage (`paperclip-file-storage`)
+- 11 connections in small private pools: lease renewals that keep agent runs alive (`paperclip-controller-lease`, `paperclip-legacy-controller-lease`, `paperclip-controller-instance-lease`), Runner checkpoints (`paperclip-runner-checkpoint`), file storage (`paperclip-file-storage`), and health checks (`paperclip-health`)
 - 2 connections that listen for database notifications: one under the main pool's name, and one named `paperclip-deployment-notifications`
 - dedicated lock connections named `paperclip-workspace-finalization-lock`, for work that holds a database lock. `DATABASE_DEDICATED_CONNECTION_MAX` is how many can be in use before new work waits for one; nested work, skill package cache work, and work that waits too long still go over it. A dedicated connection whose work succeeds goes back to an idle set instead of closing, as long as fewer than 4 are already idle or the idle and in-use count together is within `DATABASE_DEDICATED_CONNECTION_MAX`; otherwise it's closed. Idle ones are subject to the same `DATABASE_IDLE_TIMEOUT_SECONDS` limit as the main pool. Budget 2 × `DATABASE_DEDICATED_CONNECTION_MAX` + 4 of them (52 at the default of 24)
 
-Added up at the defaults, that's 73 connections per server process: 10 main pool, 9 private, 2 listener, and 52 dedicated lock connections. If that doesn't fit your plan's `max_connections`, lower `DATABASE_DEDICATED_CONNECTION_MAX`.
+Added up at the defaults, that's 90 connections per server process: 25 main pool, 11 private, 2 listener, and 52 dedicated lock connections. If that doesn't fit your plan's `max_connections`, lower `DATABASE_DEDICATED_CONNECTION_MAX`.
 
 Paperclip closes its pools when the server shuts down, and when startup fails after a pool has opened, so restarts don't leave idle connections behind.
 

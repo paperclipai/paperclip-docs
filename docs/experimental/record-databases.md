@@ -54,6 +54,12 @@ By default, clicking a record opens it in a side drawer; **Open full page** give
 - **Tasks** — the tasks linked to this record. If you can edit the record, choose **Link task**, type a task identifier such as `PAP-142`, and choose **Link** to add one.
 - The record's **Markdown page**, for notes. If you can edit the record, choose **Edit** (or **Add notes…** on an empty page) to change it; the editor invites you to *"Write notes, or drop images, videos, and files…"*. Attached files can be previewed or downloaded.
 
+### Records from low-trust agents
+
+An agent running under [low-trust review](../administration/trust-and-low-trust-review.md) can only work in databases that are shared with it by name, and what it writes is quarantined: until someone reviews it, higher-trust agents see placeholders in place of its title, text values, and page, and none of its files. You still see the full record. It carries a **Low-trust source** badge, and hovering it explains *"Authored by a low-trust review agent. Raw record is not auto-shared with higher-trust agents."*
+
+When you've checked the record and you can edit it, choose **Promote** next to the badge. The badge changes to **Promoted from low-trust**, and higher-trust agents can read the record as it is now.
+
 ## Sharing and private databases
 
 A database starts open to the company unless whoever creates it makes it private. Choose **Make private** to restrict it, then **Share** to give people or agents access. In the share dialog, **Add a person or agent** and pick a level:

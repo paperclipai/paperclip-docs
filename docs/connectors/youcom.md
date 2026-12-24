@@ -35,6 +35,18 @@ A new connection also comes with suggested guidance for agents under **Agent ins
 
 The free profile offers fewer tools than authenticated access. Inspect the connected profile's list rather than assuming that every You.com API is exposed as an action. Provider rate limits and account entitlements apply.
 
+## Run agent models through the You.com Inference Router
+
+The connector above gives agents tools from the server You.com hosts. If you also want an agent's model to run through your You.com account, connect **You.com Inference Router**. It's a separate model provider, so it gets its own connection and API key.
+
+1. Open **Plugins** and select **You.com Inference Router**.
+2. Paste your You.com API key into **API key**. You can get a key at [you.com/platform](https://you.com/platform).
+3. Choose who can use the connection and which agents, then select **Connect**.
+
+Paperclip checks the key with You.com and saves the list of models that key can use. Each key gets its own list. If the key has no models available, the connection isn't saved. To pick up models added to your account later, reconnect the connection.
+
+The connection works with Claude Code, Codex, OpenCode, and Hermes agents. On an environment plugin that runs Paperclip Runner, only OpenCode agents can use it.
+
 ## Try it
 
 ```txt

@@ -82,11 +82,12 @@ You won't see this field when you create a new agent. It only appears when you e
 
 **Model**
 Which Claude model to use. If you leave it blank, Paperclip uses `claude-opus-5-5`. Some common choices:
-- `claude-opus-5-5` or `claude-opus-5` — most capable, best reasoning, highest cost. Good for your CEO or complex strategic agents.
-- `claude-sonnet-5-5` or `claude-sonnet-5` — fast, capable, lower cost. Good for worker agents doing routine tasks. Sonnet 5.5 needs Claude Code `2.1.284` or newer.
+- `claude-opus-5-6`, `claude-opus-5-5`, or `claude-opus-5` — at a higher cost. Good for your CEO or complex strategic agents.
+- `claude-sonnet-5-6`, `claude-sonnet-5-5`, or `claude-sonnet-5` — fast, capable, lower cost. Good for worker agents doing routine tasks. Sonnet 5.5 needs Claude Code `2.1.284` or newer.
+- Claude Opus 5.6 and Claude Sonnet 5.6 need Claude Code `2.1.354` or newer.
 - `claude-fable-5-2` — Claude Fable 5.2, at the top of the picker. It needs Claude Code `2.1.321` or newer.
 
-When in doubt, start with Sonnet for workers and Opus for the CEO. The **effort** options next to the model change with the model you pick — newer Opus, Sonnet 5 and 5.5, and Fable models add `xhigh` and `max`. See [Claude Code — Reasoning Effort](../../reference/adapters/claude-code.md#reasoning-effort).
+When in doubt, start with Sonnet for workers and Opus for the CEO. The **effort** options next to the model change with the model you pick — Opus 4.7, 4.8, 5, 5.5, and 5.6, Sonnet 5, 5.5, and 5.6, Haiku 5.5, and Fable 5, 5.1, and 5.2 add `xhigh` and `max`. See [Claude Code — Reasoning Effort](../../reference/adapters/claude-code.md#reasoning-effort).
 
 **Environment variables**
 The agent form includes an **Environment variables** section. Add `ANTHROPIC_API_KEY` there, either as a plain value or as a secret reference. If you're not sure what key name to use, `ANTHROPIC_API_KEY` is the standard one.

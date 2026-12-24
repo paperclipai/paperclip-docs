@@ -717,6 +717,7 @@ Rules:
 - When a user checks out a task that has no assignee for an agent, the task's `responsibleUserId` becomes that user, with the same exceptions for conversation tasks and personal dashboard conversations as [Update Issue](#update-issue).
 - If the same agent already owns the task, checkout is idempotent.
 - If a previous checkout run crashed and is no longer active, the server can adopt the stale lock when the caller includes the prior checkout status in `expectedStatuses`.
+- If the task was created by a routine and adopting the stale lock would give it the routine's execution slot while another open task from that routine already holds the slot, checkout is rejected with `409 Conflict` and *"Another execution for this routine is already in progress"*, and the task is left as it was.
 
 The common reclaim pattern after a crash is to include `in_progress` in `expectedStatuses` and send the new run id in the `X-Paperclip-Run-Id` header.
 

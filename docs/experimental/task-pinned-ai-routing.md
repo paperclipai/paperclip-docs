@@ -48,7 +48,7 @@ The pool page also shows **Used by**: every agent in the company that's set to u
 
 1. Open the agent's settings and find the **AI connection** field.
 2. Choose the pool. It's listed as *"<pool name> · Experimental pool"*. **Individual account** goes back to a normal single connection.
-3. If Paperclip asks *"Use <pool name>?"*, it is warning you that it will *"Reset existing sessions that use an account outside this pool."* Select **Use pool**, then save the agent.
+3. Save the agent.
 
 You'll see the reminder *"New tasks rotate. Existing tasks keep their account."* An agent can only use a pool that's enabled and that contains at least one account compatible with the agent's harness. Pools aren't offered while you're creating a brand-new agent; set the pool from the agent's settings once it exists.
 

@@ -64,6 +64,24 @@ Want to put your own button, such as an invite flow or a feedback launcher, wher
 
 When a plugin fills `sidebarAccountMenuAction`, its component takes the place of the host's own **Invite** item in the account menu, if the host shows one. While the first component contributed to that slot isn't loaded yet, or if it throws, the host shows its **Invite** item there instead. The Members page header has no host button of its own, so a `companyMembersHeaderAction` component doesn't replace anything there.
 
+#### Showing a badge under the user's name
+
+To add a small piece of information to the top of that same account menu, use the `sidebarAccountMenuHeaderMeta` slot. It also needs `ui.action.register`. Paperclip renders your component in the menu's header, beneath the user's name and email. It gets `PluginSidebarAccountMenuHeaderMetaProps`: `context` with `companyId` and `companyPrefix`, plus `sidebarAccountMenuHeaderMeta.menuOpen`, which tells you whether the menu is open.
+
+### Adding your own chat setup flow
+
+A plugin can take over the managed Slack setup step in the chat endpoint wizard with the `chatSetupMethod` slot. It needs `ui.action.register`, and it must be a React component; a custom-element export isn't supported for this slot. Paperclip shows your component only when the endpoint is set up with the managed Slack method and exactly one `chatSetupMethod` slot is contributed. If no slot or more than one slot is contributed, or if slot discovery fails, the host's built-in managed setup shows instead. The host's setup also shows while your component isn't loaded yet, or if it throws.
+
+Your component gets `PluginChatSetupMethodProps`. Its `chatSetupMethod` object carries:
+
+- `channel` (`"slack"`), `method` (`"managed"`), and `companyId`.
+- `endpoint`, the chat endpoint being set up: `id`, `companyId`, `provider`, `status`, `assignedAgentId`, `assignedAgentName`, and optional `setup`.
+- `agent`, with the assigned agent's `id`, `name`, and `avatarUrl`, or `null`.
+- `disabled`, plus the optional `autoStart` and `reconnect` flags.
+- Callbacks: `saveDetails()` to save pending setup details, `onSaved(endpoint)` to hand the host an updated endpoint, `onBusy(busy)` while you're working, `onSaveExit()` to leave setup, and the optional `onConnected()` and `onBack()`.
+
+`PluginSlotComponentPropsMap`, exported from `@paperclipai/plugin-sdk/ui`, maps 16 slot names to the props their components get; `taskDetailView`, `sidebarPanel`, `globalToolbarButton`, `appShellOverlay`, `toolbarButton`, and `contextMenuItem` aren't in it.
+
 ### Adding a button to an agent run
 
 You can add a button to the toolbar of an agent run, the row that holds **Inspect run**, with a `toolbarButton` slot whose `entityTypes` includes `"run"`. It needs the `ui.action.register` capability. Your component renders after **Inspect run** and gets a `context` with `companyId`, `entityType: "run"`, and `entityId` set to the run's ID.
@@ -348,7 +366,16 @@ Workspace metadata for `ctx.executionWorkspaces`: `PluginExecutionWorkspaceMetad
 
 Agent-session helpers: `AgentSession`, `AgentSessionEvent`, `AgentSessionSendResult`. When you send a message with `ctx.agents.sessions.sendMessage(...)`, the `message` field on the `AgentSessionEvent` you receive with `eventType: "done"` is the canonical final user-facing assistant reply for that run — or `null` when the run produced no reply text. That is the field to relay back to whoever asked; you no longer need to reassemble it from the `"chunk"` events. An `eventType: "error"` event carries a run-status string in `message` instead.
 
-Workspace, event, and scope helpers: `PluginWorkspace`, `PluginProjectSnapshot` (returned by [`ctx.projects.readSnapshots`](#private-per-project-credentials)), `PluginEvent`, `EventFilter`, `ScopeKey`, `PluginJobContext`, `ResourceLifecycleEvent`, `ResourceLifecycleResult`.
+Workspace, event, and scope helpers: `PluginWorkspace`, `PluginWorkspaceRepository`, `PluginProjectSnapshot` (returned by [`ctx.projects.readSnapshots`](#private-per-project-credentials)), `PluginEvent`, `EventFilter`, `ScopeKey`, `PluginJobContext`, `ResourceLifecycleEvent`, `ResourceLifecycleResult`.
+
+Need to know which repository a workspace points at? A `PluginWorkspace` from `ctx.projects.listWorkspaces`, `ctx.projects.getPrimaryWorkspace`, or `ctx.projects.getWorkspaceForIssue` carries an optional `repository` (a `PluginWorkspaceRepository`):
+
+- `host` — the lowercase host name, with a port for an HTTPS URL that names one (`github.com`, `git.example.com:8443`).
+- `path` — the part of the URL after the host, trimmed of slashes at either end and of a trailing `.git`. On `github.com` it's lowercased and has two parts, `<owner>/<repo>`.
+- `canonicalUrl` — built as `https://<host>/<path>`.
+- `hostRepoId` — the GitHub repository ID Paperclip has recorded for the workspace, or `null`.
+
+`repository` is `null` for a workspace whose URL Paperclip can't read as a remote repository, such as a local path.
 
 Agent lifecycle and runtime shapes: `AgentLifecycleRequest`, `AgentLifecycleResult`, `PluginAgentRuntimeState`, `PluginAgentRuntimeSkill`, `PluginAgentConnectionAssignments`.
 
@@ -1171,6 +1198,61 @@ Paperclip waits 30 seconds for a plugin connector tool by default. If your backe
 #### Legacy top-level tools
 
 Top-level `tools` with `ctx.tools.register` still work in a plugin that declares no `apps`. Paperclip now offers them as one implicit connector named after your plugin, with no sign-in, and the tools keep their names. A plugin that was already installed when this change arrived gets, in each company, a connection installed company-wide, so agents that had its tools still have them. A plugin installed after that follows the rules above: an operator connects it on the **Plugins** page and installs it for the agents that should have its tools.
+
+### OAuth brokers
+
+A plugin can act as the OAuth broker behind connector sign-ins: it starts authorization sessions with the provider, then hands Paperclip the resulting credentials. Declare the `oauth.broker.provide` capability and implement the hooks below on your plugin definition. Each one is optional, and each backs one host-to-worker method.
+
+| Hook | Worker method | Takes | Returns |
+|---|---|---|---|
+| `onGetOAuthBrokerStatus` | `getOAuthBrokerStatus` | `OAuthBrokerStatusParams` (optional `companyId`) | `OAuthBrokerStatusResult` |
+| `onStartBrokerAuthorization` | `startBrokerAuthorization` | `OAuthBrokerStartAuthorizationParams` | `OAuthBrokerStartAuthorizationResult` |
+| `onStartMcpOAuthRelaySession` | `startMcpOAuthRelaySession` | `OAuthBrokerStartMcpOAuthRelaySessionParams` | `OAuthBrokerStartMcpOAuthRelaySessionResult` |
+| `onClaimBrokerCredentials` | `claimBrokerCredentials` | `OAuthBrokerClaimCredentialsParams` | `OAuthBrokerClaimCredentialsResult` |
+| `onRefreshBrokerCredentials` | `refreshBrokerCredentials` | `OAuthBrokerRefreshCredentialsParams` | `OAuthBrokerCredentialsPayload` |
+| `onRevokeBrokerToken` | `revokeBrokerToken` | `OAuthBrokerRevokeTokenParams` | `OAuthBrokerRevokeTokenResult` |
+
+What goes in and out:
+
+- **Status.** Return `configured`, a `status` of `"active"`, `"suspended"`, `"removed"`, `"unconfigured"`, or `"unavailable"`, and `capabilities`, the list of connector profile IDs your broker offers. You can add `confirmed`, `transientFailure`, `brokerBaseUrl`, `mcpOAuthRelay` (an `OAuthBrokerMcpRelayConfig` with `callbackUrl` and optional `version` and `clientMetadataUrl`), `slackManagerAppId`, and `instanceIdentity` (`{ instanceId, environment }`).
+- **Starting authorization.** You get `subject`, `companyId`, `profile`, optional `scopes`, `returnUri`, and `returnState`. Return the `authorizationUrl` to open in the user's browser and an `expiresAt` timestamp, plus an optional `handoff` (`OAuthBrokerAuthorizationHandoff`: `kind`, `session`, and optional `handoffPath` and `reauthPath`).
+- **Starting an MCP OAuth relay session.** You get `subject`, `companyId`, `returnUri`, and `returnState`. Return the `state`, `callbackUrl`, and `expiresAt`.
+- **Claiming credentials.** You get `subject`, `companyId`, `profile`, optional `scopes`, `claimId`, and `redemptionId`. Return an `OAuthBrokerCredentialsPayload` (`v: 1`, `accessToken`, `refreshToken`, `tokenType`, `accessTokenExpiresAt`, `refreshTokenExpiresAt`, `scopes`, `subject`, `companyId`, `instanceId`, `environment`, `provider`, `profile`, and optional `kind: "credentials"`, `appSlug`, and `slackManager`). For the `"mcp.oauth_relay"` profile, return an `OAuthBrokerMcpRelayCallbackPayload` (`kind: "mcp_oauth_callback"`) instead.
+- **Refreshing.** You get `subject`, `companyId`, `profile`, and `refreshToken`, and return a fresh `OAuthBrokerCredentialsPayload`.
+- **Revoking.** You get `subject`, `companyId`, `profile`, `token`, and optional `timeoutMs`. Return an optional `outcome` code.
+
+**Errors.** When one of these hooks throws an ordinary error, your error text doesn't reach Paperclip. The message it receives is `OAuth broker error (<code>)` or, without a usable code, `OAuth broker operation failed`. To pass a code, set `brokerErrorCode` (or a string `code`) on the error you throw, made of 2–64 uppercase letters, digits, and underscores. You can add `status` (an HTTP status from 100 to 599), `retryAt` (a number), and `brokerReason`, which follows the same pattern as the code. The SDK exports `oauthBrokerErrorData`, which picks exactly these fields off an error, and the type `OAuthBrokerErrorData`.
+
+### Webhook brokers
+
+A plugin can relay webhook traffic for Paperclip: register provider webhook bindings, hand over batches of pending events, and acknowledge them once they're processed. Declare the `webhooks.broker.provide` capability. You can also add a top-level `webhookBroker` object to the manifest, whose optional `channels` array lists any of `"slack-events"`, `"slack-forms"`, `"github-app"`, and `"photon-receiver"` (the `WEBHOOK_BROKER_CHANNELS` constant, with the type `WebhookBrokerChannel`). The manifest is rejected with "Capability 'webhooks.broker.provide' is required when webhookBroker is declared" if you leave out the capability, and with a duplicate-channels error if a channel appears twice.
+
+| Hook | Worker method | Takes | Returns |
+|---|---|---|---|
+| `onSetWebhookBinding` | `setWebhookBinding` | `PluginWebhookBrokerSetBindingParams`: `subject`, `companyId`, `id`, `installationId`, `connectionId`, `grantId`, `active`, and optional `accessToken` | nothing |
+| `onLeaseBrokerEvents` | `leaseBrokerEvents` | `PluginWebhookBrokerLeaseEventsParams`: `subject`, `companyId`, and optional `eventWakeVersion` (`0` or `1`) | `PluginWebhookBrokerLeaseEventsResult` or `null` |
+| `onAcknowledgeBrokerEvents` | `acknowledgeBrokerEvents` | `PluginWebhookBrokerAckEventsParams`: `subject`, `companyId`, `leaseId`, `deliveryIds`, and optional `includeFormReceipts` | `PluginWebhookBrokerAckEventsResult`: `acknowledged`, plus optional `formReceipts` (`{ deliveryId, receiptJws }`) |
+| `onRunChannelBrokerOperation` | `runChannelBrokerOperation` | `PluginChannelBrokerOperationParams`: `channel`, `subject`, `companyId`, and `operation` | depends on the channel |
+
+A lease result has a `leaseId`, the `events`, and optional `failedEventIds` and `eventWakeVersion`. The hook can also return `null` instead of a result. Each event is a `PluginWebhookBrokerEvent` with `id`, `provider` (`"github"`, `"slack"`, or `"imessage-photon"`), `event`, `action`, `installationId`, `repositoryId`, `payload`, `createdAt`, `bindingIds`, and an optional `brokerEventJws`.
+
+To give Paperclip details when one of these hooks fails, throw an error with a `data` object. Paperclip keeps only its `status` (100–599), `brokerReason`, `brokerErrorCode`, `code`, and `retryAt` fields.
+
+### Plugin availability notices
+
+When someone asks to be told once a plugin or integration becomes available, your plugin can send that message. Declare the `plugin.availability.notify` capability and implement `onPluginAvailabilityNotice(notice)`, which backs the `notifyPluginAvailability` worker method.
+
+The `PluginAvailabilityNotice` carries `companyId`, `issueId`, `pluginName` (the name of what's now available), and `email`, the recipient's address. Return `{ accepted: true }` once you've accepted the message for delivery. Paperclip marks the notice sent only then. If you return `{ accepted: false }` or throw, it stays pending and Paperclip tries again later.
+
+A notice stays pending until Paperclip records it as sent, so the same notice can reach you more than once. Paperclip sends the same `issueId` each time, so you can use it to recognize a notice you've already sent.
+
+Paperclip uses your plugin for a company only while it's `ready` and running, isn't disabled for that company, and has its configuration saved for that company or is enabled there through the instance's managed configuration. The SDK exports the `PluginAvailabilityNotice` and `PluginAvailabilityNotifyResult` types.
+
+### Server telemetry events
+
+To receive the telemetry events Paperclip's server sends, declare the `telemetry.events.subscribe` capability and implement `onTelemetryEvent(event)`, which backs the `emitTelemetryEvent` worker method. Each `TelemetryPluginEvent` has `event` and `distinctId`, plus optional `companyId`, `properties`, `groups`, and `occurredAt`.
+
+Events that belong to a company carry its `companyId`. You receive them only for companies where your plugin isn't disabled, and either has its configuration saved or is enabled through the instance's managed configuration. Events with no company go only to plugins the instance's managed configuration installs for every company.
 
 ### JSON-RPC protocol
 

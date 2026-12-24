@@ -136,7 +136,7 @@ Pi also needs its pinned runtime installed on the execution host before it can r
 | --- | --- |
 | **Codex** (`codex`) | Native Codex app-server route, pinned to Codex `0.177.4`. Configure an OpenAI connection or another compatible Responses route. |
 | **OpenCode** (`opencode`) | Native OpenCode server route, pinned to `1.18.34`. Use a model in `provider/model` form. |
-| **ACP agents → Claude** (`acpx`, `claude`) | Qualified Claude ACP runtime — Claude Agent SDK `0.3.328`, which runs Claude Code `2.1.328`. Configure a Claude-compatible AI connection. |
+| **ACP agents → Claude** (`acpx`, `claude`) | Qualified Claude ACP runtime — Claude Agent SDK `0.3.354`, which runs Claude Code `2.1.354`. Configure a Claude-compatible AI connection. |
 | **Grok Build** (`acpx`, `grok`) | Qualified Grok Build runtime. See [Grok setup](grok-local.md#grok-build-on-paperclip-runner). |
 | **ACP agents → Cursor** (`acpx`, `cursor`) | Pinned Cursor runtime with an explicit model and Agent, Plan, or Ask mode. See [Cursor setup](cursor-local.md#cursor-on-paperclip-runner). |
 | **GitHub Copilot** (`acpx`, `copilot`) | Qualified Copilot runtime, pinned to Copilot CLI `1.0.88` and installed with Paperclip's packages on macOS and Linux x64. Connect a Copilot token through **Plugins → GitHub Copilot** and pick an explicit model. See [GitHub Copilot](../../connectors/github-copilot.md). |
@@ -493,7 +493,7 @@ ACP agents on the Runner use the Claude Code and Codex versions bundled with the
 <model> requires Claude Code <minimum> or newer; this Paperclip Runner bundles Claude Code <bundled version>. Choose another model or use the legacy Claude runner until the Runner is updated.
 ```
 
-The Codex message reads the same way. The versions bundled today, Claude Code `2.1.328` and Codex `0.177.4`, already meet the minimums for Claude Fable 5.2, GPT-6.2, and GPT-6.3 Astra, so none of these models hits this check.
+The Codex message reads the same way. The versions bundled today, Claude Code `2.1.354` and Codex `0.177.4`, already meet the minimums for Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, GPT-6.2, and GPT-6.3 Astra, so none of these models hits this check.
 
 If you build your own sandbox images, keep two things in mind when you upgrade:
 
