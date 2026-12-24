@@ -27,6 +27,8 @@ You have three options, and one of them needs nothing at all:
 
 All three connect to the MCP server You.com hosts, so the search actions your agents see come from that server. The free profile is a good way to try the connector before deciding whether you need a key.
 
+To run an agent's model through your You.com account instead, connect the separate **You.com Inference Router** model provider. See [Run agent models through the You.com Inference Router](youcom.md#run-agent-models-through-the-youcom-inference-router).
+
 ## Choose access
 
 This connector reads from the public web; it does not reach into your own data. That makes it one of the lower-stakes connectors to share.

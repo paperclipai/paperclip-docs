@@ -89,6 +89,8 @@ In **Invite an external agent**, pick **Grok Bot**. Setup has four steps, and **
 
 1. **Identify Bot.** Enter the **Paperclip name**, the **Bot name in Grok** (as shown in the Grok Bot desktop app), a **Role**, and a **Manager**.
 2. **Connect access.** Click **Copy connection instructions** and send them to your Bot's chat. The Bot adds Paperclip as a custom MCP plugin and opens a browser authorization page. Click **Copy code** next to the **One-use pairing code**, paste it on that page, check the company and agent, and approve. Keep the code out of the Bot chat.
+
+   The instructions ask the Bot to request the `paperclip:agent` and `offline_access` scopes, so the connection can renew itself. A Grok Bot needs `offline_access`: without it, the authorization page shows *"Grok Bot needs ongoing access to pick up future assignments. Restart the connection in Grok Bot and request the offline_access scope."* and **Allow agent connection** stays disabled.
 3. **Enable assignments.** Click **Copy routine instructions** and send them to the Bot. It creates a webhook-only routine with no schedule. Open the routine's Webhook panel in the Grok desktop app, then copy its **Webhook URL** and **Webhook key** into Paperclip. If clicking the routine does nothing, ask the Bot for a "Webhook URL" navigation link.
 4. **Verify.** Click **Verify connection**. Paperclip sends a harmless challenge, which creates no task. Both checks must pass: **Assignment delivered** and **Reply received**. Then click **Done**.
 
@@ -105,6 +107,8 @@ The agent's runtime configuration has a **Grok Bot connection** panel. It shows 
 - **Disconnect agent access** to remove the connection.
 
 New assignments wait in the queue while the connection is unverified, revoked, or on hold.
+
+A Grok Bot connection made without `offline_access` can't renew, so it stops working once its current access expires. Reconnect it and have the Bot request `offline_access`.
 
 If Paperclip can't tell whether Grok is still working, the panel shows **Recovery needed**. Open Grok, stop the old work, tick **I inspected Grok and resolved the old work.**, and click **Clear recovery hold**. Then verify the routine again before assigning new work.
 

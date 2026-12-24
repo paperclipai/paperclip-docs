@@ -218,6 +218,8 @@ The five seconds run from the last change to the message, and never start before
 
 **New tasks start with your last model and effort.** When you pick a model or effort for a new task, Paperclip remembers your choice in this browser for that agent. Your next new task for the same agent starts with it.
 
+**Mention a task.** Type `@` and at least two characters of a task's number or title, and the picker searches the company's tasks for a match. The task you're on isn't offered. Until the first matches arrive, the picker reads *Searching tasks…*, and if the search fails, *Couldn’t search tasks. Try typing again.* A mentioned task shows its status icon in the text box. Hover it or tab to it for a preview with the task's number, status, title, and assignee.
+
 **Press Enter to send**, and **Shift+Enter** for a new line. ⌘+Enter (Ctrl+Enter on Windows and Linux) also sends. When an autocomplete menu is open, Enter can pick an item from it rather than sending. If your instance would rather keep plain Enter for new lines, an admin can turn on **Command/Ctrl+Enter to Submit** in **Settings → Experimental**. Enter then adds a new line, and only ⌘+Enter or Ctrl+Enter sends, in task replies and new tasks alike.
 
 **Lists keep going.** In a bulleted or numbered list, **Shift+Enter** starts the next item (plain **Enter** when **Command/Ctrl+Enter to Submit** is on), **Tab** indents the item, and **Shift+Tab** moves it back out. Press the same new-line key on an empty item to move it out a level, or to end the list when it's already at the top level. Outside a list, Shift+Tab still switches modes.
@@ -241,9 +243,11 @@ Resume releases the hold. You can optionally wake eligible agents. **Wake affect
 - *Trying again in 30s…* (or in minutes, for a longer wait) while Paperclip has an automatic retry lined up. Your saved work and messages are kept while it repairs things.
 - *Couldn’t finish this attempt. Your message is saved.* once Paperclip has stopped retrying on its own.
 
-The retry countdown stays quiet. When Paperclip has stopped retrying, the line gets a lightly tinted panel with an error icon, so you can spot that it needs you. A failure the model provider reports (a rate limit, a sign-in problem, an unavailable model and so on) shows as a red banner naming the provider and the reason instead, even while a retry is lined up.
+The retry countdown stays quiet. When Paperclip has stopped retrying, the line gets a lightly tinted panel with an error icon, so you can spot that it needs you. A failure the model provider reports (a rate limit, a sign-in problem, an unavailable model and so on) shows as a banner naming the provider and the reason instead, even while a retry is lined up. The banner is red unless Paperclip is retrying on its own.
 
 ![A red banner on LAR-28: cursor: Sign-in required, saying the Cursor API key was rejected and to reconnect Cursor or update CURSOR_API_KEY, with Failed before work started and the buttons Sign in to AI account and Retry](../user-guides/screenshots/light/issues/run-failure.png)
+
+When the provider's message gives a reset time in UTC, such as *resets 3pm (UTC)*, the banner shows that time in your own time zone instead.
 
 If you can manage recovery on the board, the line also has a **Retry** button. Click it to have Paperclip try the task again, picking up the saved messages and the work the agent already preserved. Each click counts as a new request, so if the automatic retries had run out, Retry gives recovery a fresh set of attempts. If nothing seems to happen, the line changes to *Taking longer than usual…*. Your request is still saved, so clicking **Retry** again won't start a second attempt. Retry also won't start anything extra if the task has already moved on since you looked, for example because a newer run started or the task is done. Then the line says *This attempt was already replaced, so Retry did not start new work. The task now shows its current state.* When **Retry** is offered during a countdown, clicking it starts the lined-up attempt straight away, and if it can't start yet, the line says why. When Paperclip refuses a **Retry**, the line shows why.
 

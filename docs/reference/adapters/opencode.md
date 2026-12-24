@@ -182,6 +182,7 @@ If your agent landed on the Runner, it keeps its model, connection, instructions
 - **Model:** use a full `provider/model` id. You can save a setup draft first, but testing the environment and finishing the hire both need a complete model.
 - **Permissions:** `opencodePermissionMode` (`allow` by default, `ask` or `deny`) replaces `dangerouslySkipPermissions`.
 - **Legacy-only settings:** a custom `command` other than `opencode`, `extraArgs` or `args`, a `variant` and the effort fields `modelReasoningEffort`, `reasoningEffort` and `effort`. Setting one while the Runner is picked fails with `agent_runner_config_incompatible`, naming the fields so you can remove them or create the agent with `runner: "legacy"`.
+- **Thinking effort:** the agent's configuration page hides the **Thinking effort** field for OpenCode on the Runner. It only shows while an effort value is still set, so you can clear it.
 - **Streaming:** replies stream as they're written.
 - **Install:** no install step to run first. The server ships OpenCode as a dependency.
 

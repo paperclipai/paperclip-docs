@@ -268,12 +268,18 @@ The source-trust record carries enough provenance to audit the work later:
 - `preset` — the trust preset that produced the artifact.
 - `disposition` — `quarantined` or `promoted`.
 - `sourceIssueId`, `sourceRunId`, `sourceAgentId` — where the artifact came from.
-- `promotedFrom` — the original artifact a promotion was based on, including its `artifactKind` (`issue`, `comment`, `document`, or `work_product`), `artifactId`, and `issueId`.
+- `promotedFrom` — the original artifact a promotion was based on, including its `artifactKind` (`issue`, `comment`, `document`, `work_product`, or `record`), `artifactId`, and `issueId`.
 - `promotedByActorType` (`agent`, `user`, or `system`), `promotedByActorId`, and `promotedAt` — who promoted it and when.
 
 **Promotion** is the deliberate, reviewed step that turns quarantined output into something a trusted agent can act on. A trusted reviewer inspects the quarantined artifact, and a sanitized version is written with disposition `promoted` and a `promotedFrom` link back to the original. Only then does the content flow into higher-trust context. Nothing is auto-promoted — raw untrusted output never gets silently upgraded.
 
 This source-trust tag lives on the artifact itself: issues, issue comments, documents, and issue work products each carry it, so the quarantine and promotion state travels with the work wherever it is read.
+
+### Record Databases
+
+[Record Databases](../experimental/record-databases.md) follow the same rules. A low-trust agent only reaches the databases that grant it by name, and it can't create databases or change their columns, views, or sharing. Records it creates or updates are tagged `quarantined`, and higher-trust agents see placeholders in place of their titles, text values, and pages.
+
+Records are promoted in place rather than copied. Open the record and choose **Promote**, or call the [promote route](../reference/api/records.md#promote-a-quarantined-record). You need edit access to the database, and a low-trust agent can't promote anything.
 
 ---
 

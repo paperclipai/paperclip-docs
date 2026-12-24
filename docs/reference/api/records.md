@@ -34,6 +34,8 @@ The `paperclipai records` CLI and the [Record Databases](../../experimental/reco
 | `POST /api/companies/:companyId/record-databases/:dbRef/records/upsert` | Create or update a matching record | `create` or `update` |
 | `GET /api/companies/:companyId/record-databases/:dbRef/records/:recordRef` | Read a record by key or id | `read` |
 | `GET`, `PATCH /api/companies/:companyId/records/:recordId` | Read or update a record by id | `read` / `update` (`delete` to archive or restore) |
+| `POST /api/companies/:companyId/records/:recordId/promote` | Promote a quarantined record by id | `update`, and not a low-trust agent or an unverified run |
+| `POST /api/companies/:companyId/record-databases/:dbRef/records/:recordRef/promote` | Promote a quarantined record by id, or by key for board users | `update`, and not a low-trust agent or an unverified run |
 | `PUT /api/companies/:companyId/records/:recordId/document` | Replace the record's Markdown page | `update` |
 | `POST`, `DELETE /api/companies/:companyId/records/:recordId/relations` | Link or unlink related records | `update` |
 | `POST /api/companies/:companyId/records/:recordId/issues` | Link a task | `update` |
@@ -62,6 +64,12 @@ A grant (`PUT …/permissions`) names a `principalType` (`user`, `agent`, or `ro
 A missing permission returns `403` with `code: "record_database_permission_denied"` and the message *Permission denied: missing "&lt;action&gt;" permission on record database "&lt;path&gt;"*. A viewer creating a database gets *"Permission denied: company viewers cannot create record databases"*.
 
 Database detail and list responses include `effectivePermissions`, which says which of `read`, `create`, `update`, `delete`, and `manage_schema` you hold on that database.
+
+### Low-trust agents
+
+An agent working under the [`low_trust_review`](../../administration/trust-and-low-trust-review.md) preset can call these routes too, but only on databases that grant that agent by name: a grant with `principalType: "agent"` and its agent id. A `company_open` database or a `role` grant gives it nothing, and it never holds `manage_schema`. Listing databases shows it only the ones where its grant has `canRead`. Creating a database returns `403` with `code: "record_database_permission_denied"` and *"Permission denied: low-trust agents cannot create record databases"*.
+
+Records a low-trust agent creates or updates are marked quarantined in their `sourceTrust`. When an agent that isn't itself running under `low_trust_review` reads a quarantined record, the `title` and any values in `text`, `url`, `email`, and `json` columns come back as a placeholder, the Markdown page body does too, and `files` columns, `attachments`, `recordKey`, and `externalRef` come back empty. That agent also can't find the record by its `recordKey`, and its upserts don't match the record by `recordKey`, `externalRef`, or natural key. Board users see the full record. To release the content, [promote the record](#promote-a-quarantined-record).
 
 ---
 
@@ -146,6 +154,7 @@ A `relation` column is two-way: adding one also adds the paired reverse column i
 | `generation` | The record's version number. Use it for [concurrency checks](#concurrency). |
 | `position` | Manual order. |
 | `archivedAt` | Set when archived. |
+| `sourceTrust` | Source-trust metadata with a `disposition` of `quarantined` or `promoted` when a low-trust agent, or an agent on an unverified run, wrote the record, or `null`. |
 
 The detail routes add `body`, `document`, `linkedIssues`, and `attachments`.
 
@@ -219,6 +228,23 @@ If it finds one, it updates it and answers `200`; otherwise it creates one and a
 
 `DELETE …/records/:recordId/attachments/:assetId` removes a file. `column` and `expectedGeneration` can go in the query string or the body.
 
+### Promote a quarantined record
+
+When you've reviewed a record a low-trust agent wrote, you can promote it out of quarantine. Call `POST /api/companies/:companyId/records/:recordId/promote`, or `POST …/record-databases/:dbRef/records/:recordRef/promote` to name it by key (board users only; agents pass the id), with the record's current generation:
+
+```json
+{ "expectedGeneration": 4 }
+```
+
+`expectedGeneration` is required and is the only field allowed. The record is promoted in place: its `sourceTrust.disposition` becomes `promoted`, with `promotedFrom.artifactKind: "record"` and who promoted it and when, and its `generation` goes up by one. If its Markdown page is quarantined too, the page is promoted with it. You get `200` with the record detail.
+
+| Status | When |
+|---|---|
+| `403` | `code: "record_promotion_denied"`, *"Low-trust or unverified actors cannot promote quarantined records"*: the caller is a low-trust agent, or an agent whose run id doesn't belong to it. |
+| `403` | `code: "record_database_permission_denied"`: you don't hold `update` on the database. |
+| `409` | `record_generation_conflict`: `expectedGeneration` isn't the record's current generation. See [Concurrency](#concurrency). |
+| `422` | `code: "record_not_quarantined"`, *"Record is not quarantined low-trust output"*. |
+
 ---
 
 ## Concurrency
@@ -240,6 +266,7 @@ returned as `409 Conflict`. Re-read `record`, apply your change to it, and try a
 | `400` | `{ "error": "Validation error", "details": [...] }` | The body or query failed validation. |
 | `400` | `{ "error": "invalid_record_properties", "code": "invalid_record_properties", "message", "errors" }` | A property value doesn't fit its column. |
 | `403` | `code: "record_scope_denied"` or `"record_database_permission_denied"` | See [Who can call](#who-can-call). |
+| `403` | `code: "record_promotion_denied"` | See [Promote a quarantined record](#promote-a-quarantined-record). |
 | `409` | `record_generation_conflict`, `record_database_path_collision`, `record_key_conflict`, and other conflict codes | See above. |
 
 Changes made through these routes are written to the company's activity log.

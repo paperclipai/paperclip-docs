@@ -1595,6 +1595,7 @@ Important notes:
 - Unsupported adapters still return a useful snapshot with warnings.
 - Sync requires update permission on the target agent.
 - Skills must already be installed at the company level. The full company-skill lifecycle (file shape, import, scoping, versioning) is documented in the [Skills reference](../skills.md).
+- A plugin environment can require skills of its own. When you create or hire an agent, or change its `defaultEnvironmentId`, Paperclip tries to install the skills the agent's environment requires into the company. If that fails, the request still succeeds.
 
 ---
 
