@@ -80,7 +80,20 @@ Your component gets `PluginChatSetupMethodProps`. Its `chatSetupMethod` object c
 - `disabled`, plus the optional `autoStart` and `reconnect` flags.
 - Callbacks: `saveDetails()` to save pending setup details, `onSaved(endpoint)` to hand the host an updated endpoint, `onBusy(busy)` while you're working, `onSaveExit()` to leave setup, and the optional `onConnected()` and `onBack()`.
 
-`PluginSlotComponentPropsMap`, exported from `@paperclipai/plugin-sdk/ui`, maps 16 slot names to the props their components get; `taskDetailView`, `sidebarPanel`, `globalToolbarButton`, `appShellOverlay`, `toolbarButton`, and `contextMenuItem` aren't in it.
+### Adding a banner to onboarding
+
+Want to show your own message while someone sets up a company, such as a tip or a handoff to another device? The `onboardingStepBanner` slot puts your component on the onboarding wizard's model step, just above the model provider tiles. It needs the `ui.action.register` capability.
+
+When slot discovery succeeds and at least one plugin contributes this slot, Paperclip renders every contributed component there instead of its own *"Setup is easier on desktop"* banner. If no plugin contributes it, if discovery fails, or if every contributed component fails to load or throws, the host falls back to that banner where it would normally show.
+
+Your component gets `PluginOnboardingStepBannerProps`: `context` with `companyId` and `companyPrefix`, plus an `onboardingStepBanner` object carrying:
+
+- `step`, the wizard's current step number, and `companyId`, the company created during onboarding (or `null`).
+- `isMobile`, whether the wizard is in its mobile layout.
+- `hasSelectedSource`, `hasSetupAgent`, and `hasCreatedAgent`, which tell you how far the user has got: whether they've picked a model source, whether a setup agent exists for this onboarding, and whether the agent has been created.
+- `dismissed`, which is true once someone has closed the banner for the company being set up, and `onDismiss()`, which you call when the user closes yours.
+
+`PluginSlotComponentPropsMap`, exported from `@paperclipai/plugin-sdk/ui`, maps 17 slot names to the props their components get; `taskDetailView`, `sidebarPanel`, `globalToolbarButton`, `appShellOverlay`, `toolbarButton`, and `contextMenuItem` aren't in it.
 
 ### Adding a button to an agent run
 
@@ -1238,6 +1251,24 @@ A lease result has a `leaseId`, the `events`, and optional `failedEventIds` and 
 
 To give Paperclip details when one of these hooks fails, throw an error with a `data` object. Paperclip keeps only its `status` (100–599), `brokerReason`, `brokerErrorCode`, `code`, and `retryAt` fields.
 
+### MCP brokers
+
+A plugin can serve as Paperclip's MCP broker, answering the four `mcp.broker.provide` worker methods below: one returns the broker's identity, two sync the MCP client mirror and the revocation index, and one checks a subscription authority. Declare the `mcp.broker.provide` capability and implement the hooks below on your plugin definition. Each one is optional, and each backs one host-to-worker method.
+
+| Hook | Worker method | Receives | Returns |
+|---|---|---|---|
+| `onGetMcpBrokerIdentity` | `getMcpBrokerIdentity` | `McpBrokerIdentityParams` (optional `companyId`) | `McpBrokerIdentityResult` |
+| `onSyncMcpClientMirror` | `syncMcpClientMirror` | `McpBrokerSyncClientMirrorParams` | `McpBrokerSyncClientMirrorResult`: `mcpClientMirror` |
+| `onSyncMcpRevocationIndex` | `syncMcpRevocationIndex` | `McpBrokerSyncRevocationIndexParams` | `McpBrokerSyncRevocationIndexResult`: `mcpRevocationIndex` |
+| `onVerifyMcpSubscriptionAuthority` | `verifyMcpSubscriptionAuthority` | `McpBrokerVerifySubscriptionAuthorityParams` | `McpBrokerVerifySubscriptionAuthorityResult`: `authority` |
+
+- **Identity.** Return `configured`, plus optional `instanceId`, `environment`, `brokerBaseUrl`, and `credentialGeneration`. Each optional field can also be `null`.
+- **Sync and verify.** The other three hooks each receive `subject`, `companyId`, and `serialized`, the serialized request payload as a non-empty string.
+
+Declaring the capability isn't enough on its own. Paperclip only calls an MCP broker plugin that's `ready`, has a running worker that implements the method, and is auto-installed through the `plugins.autoInstall` list of the instance's managed configuration. For a call that belongs to a company, it also skips a plugin that's disabled for that company, or that has a managed `plugins.enabledCompanies` entry leaving that company out.
+
+**Errors.** When one of these hooks throws, your error text doesn't reach Paperclip. Your worker reports it as `MCP broker error (<code>)` or, without a usable code, `MCP broker operation failed`, and for the sync and verify hooks Paperclip records it as `MCP broker RPC "<method>" failed`, with the code in brackets when there is one. To pass a code, set `brokerErrorCode` (or a string `code`) on the error you throw, or on its `data` object, made of 2–64 uppercase letters, digits, and underscores. You can add `status` (an HTTP status from 100 to 599), `retryAt` (a non-negative number, or a date string, which is turned into a timestamp), and `brokerReason`, which follows the same pattern as the code. The SDK exports `mcpBrokerErrorData`, which picks exactly these fields off an error and adds `mcpBrokerError: true`, and the type `McpBrokerErrorData`.
+
 ### Plugin availability notices
 
 When someone asks to be told once a plugin or integration becomes available, your plugin can send that message. Declare the `plugin.availability.notify` capability and implement `onPluginAvailabilityNotice(notice)`, which backs the `notifyPluginAvailability` worker method.
@@ -1253,6 +1284,8 @@ Paperclip uses your plugin for a company only while it's `ready` and running, is
 To receive the telemetry events Paperclip's server sends, declare the `telemetry.events.subscribe` capability and implement `onTelemetryEvent(event)`, which backs the `emitTelemetryEvent` worker method. Each `TelemetryPluginEvent` has `event` and `distinctId`, plus optional `companyId`, `properties`, `groups`, and `occurredAt`.
 
 Events that belong to a company carry its `companyId`. You receive them only for companies where your plugin isn't disabled, and either has its configuration saved or is enabled through the instance's managed configuration. Events with no company go only to plugins the instance's managed configuration installs for every company.
+
+When Paperclip records a platform problem in an agent run, you also get a `platform.diagnostic` event with the run's `companyId`. Its `properties` include `run_id`, `diagnostic_codes` (a comma-separated list), `diagnostic_count`, `run_status`, `driver_kind`, and `runtime_mode`. The codes are `git_storage_guard_unavailable`, `git_storage_limit`, `github_capability_missing`, `github_capability_rejected`, `github_broker_unavailable`, and `sandbox_disk_full`.
 
 ### JSON-RPC protocol
 

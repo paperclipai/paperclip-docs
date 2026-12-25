@@ -176,6 +176,8 @@ A minimal Codex configuration uses:
 
 The credential binding is configured separately. [Custom model providers](../../connectors/custom-model-providers.md) explains which routes work with each harness.
 
+**Look up Boundless or OpenRouter models.** To see which routed models you can pick, call `GET /api/companies/{companyId}/adapters/paperclip_runner/models?provider=boundless` or `?provider=openrouter`. You get that provider's catalog as a list of `{ id, label }` entries. Add `&refresh=1` (or `true` or `yes`) to skip Paperclip's cached copy and fetch the catalog again. A Boundless entry also carries `access` when Boundless's catalog gives that model a non-empty `access` value. A `provider` that isn't one of these two and isn't a Runner provider returns `422` with *"Unknown Paperclip Runner provider"*.
+
 ## Permissions
 
 | Provider | Configuration | Supported behavior |

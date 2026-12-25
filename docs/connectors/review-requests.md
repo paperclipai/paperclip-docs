@@ -27,7 +27,7 @@ GET /api/companies/{companyId}/tools/action-requests?status=pending
 
 ## What a request shows you
 
-On the **Reviews** page, a request tied to a question on a task shows that question as a card with **Deny** and **Allow once**. Every other request is a card that names the action, plus the app it runs in and the agent that asked when Paperclip knows them. It has **Decline** and **Allow once**. When **Always allow** is offered, it's in the card's **⋯** menu. When the request came from a task, a link at the bottom of the card opens that task.
+On the **Reviews** page, a request tied to a question on a task shows that question as a card with **Deny** and **Allow once**. Every other request is a card that names the action, plus the app it runs in and the agent that asked when Paperclip knows them. It has **Decline** and **Allow once**. When **Always allow** is offered, it's in the card's **⋯** menu, or on a question card in the menu beside **Allow once**. It isn't offered for a destructive action. When a request without a question card came from a task, a link at the bottom of the card opens that task.
 
 Review the action, connection, and request details shown in the card. The available details depend on the request type. If the preview does not establish what will change, inspect the task and ask the agent to clarify before approving.
 
@@ -40,10 +40,12 @@ The buttons on that task card are worded a little differently from the review qu
 | Answer | What happens |
 | --- | --- |
 | **Allow once** | Approves this stored call without creating a rule for future calls. A new call still needs approval unless another policy permits it. |
-| **Always allow** | Approves this call and lets the same agent use the same action with **different arguments** on this connection, within the current project when present. Offered only for eligible requests. |
+| **Always allow** | Approves this call and lets the same agent use the same action with **different arguments** on this connection, within the current project when present. Offered only for eligible requests, and not for destructive actions. |
 | **Decline** | Rejects this request without running its action. The agent must change approach. |
 
 Choose **Allow once** when you only intend to approve the specific request in front of you. **Always allow** is broader than remembering an identical set of arguments.
+
+A destructive action also gets a linked approval. You answer both with one decision: approving the review request approves that linked approval too, and declining it rejects the linked approval if it's still open, so you don't have to decide it again separately.
 
 ### Who can answer
 

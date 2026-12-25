@@ -16,7 +16,7 @@ Agents can work with 21st Dev: search UI components, retrieve their code, and ge
 
 ## Connect 21st Dev
 
-1. Open **Plugins** and select **21st Dev**.
+1. Open **Plugins**, select **21st Dev**, and select **Connect** on its page. The **+** button on the 21st Dev tile opens the same setup; its tooltip reads **Add key 21st Dev**.
 2. Paste the key into the **Your 21st Dev key** field. **Where do I find this?** opens [21st.dev/mcp](https://21st.dev/mcp).
 3. Select **Connect**.
 

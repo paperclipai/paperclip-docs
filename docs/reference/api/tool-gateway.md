@@ -389,7 +389,26 @@ Only a person can decide: a board caller with no user ID is refused `403` with `
 
 The card's other resolver rules apply too, such as a card that asks for someone other than its creator. A request with no task card can be decided by any of those members while it's `pending`. Once it's decided, approving or declining it again answers `404` with `action_request_not_found`, unless you requested or decided it.
 
+### Destructive actions are approved once
+
+A request for a tool classified **destructive** can come with a linked board approval (`request_board_approval`). When it does, you don't have to approve the action twice. Approving the action request marks that approval `approved` in the same step, and declining marks it `rejected` while it's still `pending` or `revision_requested`, with your `reason` as its decision note when you send one.
+
+Deciding a request with a linked approval takes more than the membership check above:
+
+| Status | Code | When |
+| --- | --- | --- |
+| `403` | `formal_approval_forbidden` | You aren't an active company member with a role other than viewer, an instance admin, or the local board (*"You do not have permission to approve this destructive action"*) |
+| `409` | `formal_approval_unavailable` | You approve, and the linked approval is no longer `pending`, `revision_requested`, or `approved` (*"Linked formal approval is no longer approvable"*) |
+
+Approving such a request with `rememberAction: true` answers `409` with *"Destructive actions cannot be remembered for automatic approval"*, and the task card doesn't offer **Always allow** for a destructive tool.
+
+### Several approvals from one run
+
+An agent can queue several calls that need approval in the same run, so you review them together. The agent isn't woken after each decision. While another request with a task card from that run on the same task is still waiting, or the run is still going, Paperclip holds the outcomes back. Once they're all decided and the run has ended, it wakes the agent once with the outcomes, as long as the task isn't done or cancelled, the agent is still assigned to it, and the agent isn't paused, terminated, or awaiting approval. An unrelated open question on the task doesn't hold the wake back.
+
 Each action request stores a `canonicalArgumentsHash` and a redacted `canonicalArgumentsSummary`, so what a person approves is exactly what later runs — approving one call doesn't quietly bless a different set of arguments. Many requests also carry `previewMarkdown`, a readable summary of what the tool is about to do.
+
+The preview Paperclip writes from the arguments starts with the action's name (followed by *This can permanently change or remove data.* for a destructive tool), then lists up to six short fields such as a recipient or a title, and up to two longer text fields, such as a message body, each cut at 2,000 characters. Nested fields get combined labels, like **Recipient Email**. Fields whose names end in an `id`, `key`, `token`, or `hash` word (such as `user_id` or `apiKey`), and similar, are left out, and a redacted value reads *hidden for privacy*.
 
 Once you have approved the same thing a few times, you can promote it into a standing rule:
 
@@ -780,6 +799,8 @@ DELETE /api/companies/{companyId}/tools/policies/{policyId}
 POST   /api/companies/{companyId}/tools/policies/{policyId}/duplicate
 POST   /api/companies/{companyId}/tools/policies/reorder
 ```
+
+Policy names are unique within a company. Creating a policy, or renaming one, to a name another policy already has returns `409` with `A tool policy with that name already exists`. A duplicate picks a free name itself: without a `name` it's called `<name> copy`, and a number is added when that name is taken.
 
 Reordering rewrites `priority` in steps of 100 and must include **every** non-trust policy in the company — a partial list returns `422` with `Reorder must include every non-trust policy for the company`. A duplicated policy is always created **disabled**, so you can edit the copy before it starts affecting anything.
 

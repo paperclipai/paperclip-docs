@@ -911,6 +911,57 @@ In the UI, **History** on the routine page lists the execution issues the routin
 
 ---
 
+## Routine Revisions
+
+A routine's saved versions are numbered revisions. These endpoints use the same access rules as [Update Routine](#update-routine): board users in the company, and agents on routines they run or that the person they act for is responsible for (see [Agent Access Rules](#agent-access-rules)). A routine in another company returns `404`.
+
+### List revisions
+
+```http
+GET /api/routines/{routineId}/revisions
+```
+
+Returns the routine's 100 most recent revisions, newest first.
+
+### Compare a revision with an earlier one
+
+```http
+GET /api/routines/{routineId}/revisions/{revisionId}/diff
+```
+
+Returns one revision next to the revision it changed, which is what the routine edit cards in a task's thread use. Without a query parameter, the base is the revision just before `{revisionId}`. Pass `?baseRevisionId={id}` to compare against a specific revision of the same routine, or `?baseRevisionId=none` to get no base.
+
+The response has:
+
+- `routine` — `id`, `companyId`, `title`, `status`, `latestRevisionId`, `latestRevisionNumber`, and `canRestore`, whether you may restore a revision of this routine.
+- `baseRevision` — the earlier revision, or `null` for a routine's first revision or with `baseRevisionId=none`.
+- `targetRevision` — the revision you asked for.
+- `lookups` — display names for the agents, projects, and secrets either revision refers to, as `agents`, `projects`, and `secrets` maps from ID to name. Secret values are never included.
+
+Plain environment values in both revisions come back as a `sha256:` hash of the value instead of the value itself, so you can tell that a value changed without seeing it.
+
+Errors: `404` with `Routine revision not found` or `Base routine revision not found` when a revision isn't part of this routine, and `400` with `Invalid baseRevisionId` when `baseRevisionId` isn't a revision ID or `none`.
+
+### Restore a revision
+
+```http
+POST /api/routines/{routineId}/revisions/{revisionId}/restore
+```
+
+Saves the chosen revision's settings as a new revision. The response has `routine`, the new `revision`, `restoredFromRevisionId`, `restoredFromRevisionNumber`, and `secretMaterials`, the new URL and secret for each webhook trigger the restore recreated.
+
+Board users need `tasks:assign`. An agent needs the same as for the other changes in [Agent Access Rules](#agent-access-rules), and can only restore a revision in which it runs the routine itself; otherwise it gets `403` (`Agents can only restore routine revisions assigned to themselves`).
+
+To restore only if nobody has changed the routine since you looked, send the revision you expect to be the latest:
+
+```json
+{ "expectedLatestRevisionId": "<revision-id>" }
+```
+
+If the routine's latest revision is a different one, the restore is refused with `409` (`Routine has been updated since this edit. Refresh to review the latest revision before restoring.`). Restoring the revision that is already the latest returns `409` (`Selected revision is already the latest revision`).
+
+---
+
 ## Description Annotations
 
 Want to leave a note on one passage of a routine's description, the way you'd comment in the margin of a shared doc? Annotation threads let you do that. Each thread is anchored to a piece of the description text, holds one or more comments, and can be resolved when the conversation is done.

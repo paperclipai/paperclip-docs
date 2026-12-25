@@ -805,13 +805,21 @@ API keys have their own page. It isn't in the agent's side menu: open any of the
 
 The banner has a show/hide toggle so you can reveal the token to paste it, and a copy-to-clipboard button. When you're done, click **Dismiss**.
 
+If the key can't be created, the reason appears under the **Create** button and in a notification.
+
+Sometimes you can't create a key yet. Then the name field and **Create** are disabled, with a note that says why:
+
+- *Finish agent setup before creating keys.* The agent's setup isn't finished. Click **Configure harness** to go to its [Harness / Runtime](#harness-runtime) page and finish it.
+- *This agent is awaiting approval.* Approve the agent first (see [Approvals when agents hire agents](#approvals-when-agents-hire-agents)).
+- *API keys cannot be created for a terminated agent.*
+
 ### Active keys
 
 Every un-revoked key is listed under **Active Keys**, showing its name and creation date — useful for rotation reviews.
 
 ### Revoking a key
 
-Click **Revoke** next to any active key. The key moves to the **Revoked Keys** section at the bottom of the page and is immediately rejected by the Paperclip API. Revocation is permanent — revoked keys are never reused. To rotate a key, create a new one, swap it in wherever the old one is used, then revoke the old one.
+Click **Revoke** next to any active key. If the revoke fails, the reason appears above the list. Otherwise the key moves to the **Revoked Keys** section at the bottom of the page and is immediately rejected by the Paperclip API. Revocation is permanent — revoked keys are never reused. To rotate a key, create a new one, swap it in wherever the old one is used, then revoke the old one.
 
 ### Where keys flow
 

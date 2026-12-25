@@ -1520,6 +1520,7 @@ Use them when you are choosing a model, auto-detecting a recommended model, or c
 Important notes:
 
 - The adapter type must be known to the server.
+- For `opencode_local` and `paperclip_runner`, add `?provider=openrouter` or `?provider=boundless` to the models route to list that provider's models; add `refresh=true` to skip the cached list. Each entry has an `id` and a `label`, and Boundless entries can also carry an `access` string.
 - The test-environment route needs permission to create agents in the company — the same check as the create and hire routes.
 - The server resolves secrets before running the test.
 - To test a saved agent, pass its `agentId` in the test-environment body. The server fills in any environment values that came back redacted from the saved config, so you don't have to re-enter them. If you're testing a switch to a different adapter, re-enter those values instead — the server won't carry hidden values across to an unrelated adapter.

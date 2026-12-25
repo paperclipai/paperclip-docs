@@ -24,7 +24,7 @@ Click it and Paperclip takes you back to the last agent chat you had open in thi
 
 A contact list sits beside the conversation, so you can switch chats without leaving the page:
 
-- Agents you've pinned come first, in your pin order. Your other conversations follow, most recent on top, then the other agents you can chat with in alphabetical order. Each row shows the agent's avatar, name, and title (or role, if it has no title); a terminated agent shows **Terminated** there instead.
+- Agents you've pinned come first, in your pin order. Your other conversations follow, most recent on top, then the other agents you can chat with in alphabetical order. Each row shows the agent's avatar, name, and title (or role, if it has no title). Terminated agents aren't listed.
 - **Search chats** filters the list by name, title, or role.
 - A number beside a name is how many messages from that agent you haven't read. You'll see a small dot instead when Paperclip knows there's something unread but doesn't have a count.
 - Hover a row and click the pin to add that agent to **Pinned** in the main sidebar, and click it again to remove it. See [The sidebar](coordinator-workspace.md#the-sidebar). You can pin from the **Agents** list too.
@@ -33,6 +33,8 @@ A contact list sits beside the conversation, so you can switch chats without lea
 - **Create a new agent**, at the end of the list, opens the new-agent form.
 
 The **Chat** entry in the main navigation also carries a count of how many of your chats have unread agent messages. A message counts as read once you've scrolled to it at the bottom of the conversation while the window is in focus.
+
+While a chat is open, the browser tab's title starts with the agent's name followed by **Chat** (for example *Ada • Chat*), so you can tell your chat tabs apart.
 
 The contact list and header stay in the same place whether or not you've picked an agent, so switching between conversations doesn't make the page jump around.
 
@@ -67,6 +69,8 @@ If the agent has already used up its daily run limit or daily cost limit, your m
 In a chat, the agent's job is to understand what you want — not to quietly start building. It asks about anything important that's missing, can research and draft a plan with you, and then, when there's substantial work to do, creates ordinary tasks for it, in a suitable project, with the context, any plan you agreed, and what "done" looks like. The conversation itself never turns into the work.
 
 ![A chat with Mira, the Design Lead: she asks one question, gets a one-word answer, and then suggests two tasks in a Suggested Task card with Reject, Revise…, and Create buttons](../user-guides/screenshots/light/chat/conversation-proposal.png)
+
+Want to read a suggested task in full before you decide? Click its title in the card. A dialog opens with the task's title, its whole description, and its initial plan and child tasks when it has them; click a child task to read that one. While the suggestion is waiting for your answer, **Include this task** at the bottom adds it to or removes it from your selection, and **Close** takes you back to the card.
 
 You can still pick **Plan mode** or **Ask mode** in the composer, just like on a task. Ask mode keeps the agent read-only; Plan mode is for clarifying and shaping a plan.
 

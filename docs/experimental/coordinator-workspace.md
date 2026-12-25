@@ -53,7 +53,7 @@ Want to hand off work right away? A **New task** button sits at the top, above *
 
 Looking for something? Click the search icon beside the organization menu, at the very top of the sidebar. It opens the same quick search as ⌘K (Ctrl+K), covering tasks, agents, and projects.
 
-Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas & Responsibilities dashboard** experiment is on), **Projects**, **Routines**, **Artifacts**, **Agents**, **Skills**, **Plugins**, **Audit**, and **Settings**. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. To take one back off, hover it and click its unpin icon.
+Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas & Responsibilities dashboard** experiment is on), **Projects**, **Routines**, **Artifacts**, **Databases** (when the **Record Databases** experiment is on), **Agents**, **Skills**, **Plugins**, **Audit**, and **Settings**. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. A pinned page leaves the **More** menu, and once every page is pinned, **More** disappears. To take one back off, hover its pinned link and click its unpin icon, and it returns to **More**.
 
 **Plugins** starts out pinned. You can unpin it like any other page.
 
@@ -89,6 +89,8 @@ You still get [one conversation per agent](agent-chat.md#one-conversation-per-ag
 ## Turning a conversation into tasks
 
 In the Coordinator workspace, the agent can suggest work before it starts any, so you stay in charge of what gets created. When an agent running on [Paperclip Runner](../reference/adapters/paperclip-runner.md) has a clear outcome and success criteria, it can post a **task proposal**: a **Suggested Task** card with one or more draft tasks. Pick the drafts you want and click **Create**, click **Revise…** to tell the agent what to change, or **Reject** them.
+
+Want to read a draft in full before you decide? Click its title to open it in a dialog with its description, its **Initial plan** when it has one, and its child tasks, which you can click to open in turn. Tick **Include this task** to select it from there, and click **Close** to go back to the card.
 
 ![A chat with Mira: after a short exchange, a Suggested Task card lists two draft tasks, both selected, with Reject, Revise…, and Create buttons](../user-guides/screenshots/light/chat/conversation-proposal.png)
 

@@ -40,7 +40,7 @@ For anything that pushes code, a dedicated account is the better answer. Its act
 | **Connect GitHub** | Paperclip's managed GitHub App authorization | Only when the instance is enrolled with Paperclip Cloud and Cloud advertises the GitHub connector profile |
 | **Personal access token (advanced)** | A fine-grained token you create and control | Always |
 
-**The two branches do not share steps from here.** Follow 3a or 3b, not both.
+**The branches do not share steps from here.** Follow 3a or 3b, not both. To have an agent publish as a GitHub App you own, follow [3c](#3c-your-own-github-app--a-bot-identity) instead.
 
 ### 3a. Managed path — authorize and choose repositories in GitHub
 
@@ -74,6 +74,17 @@ There is no authorization redirect and no GitHub installation screen on this bra
 > **Note:** Because the permissions are the ones you ticked on the token, this path is the easier of the two to audit. What it does not give you is a durable shell identity: for that, use the managed path.
 
 To change repository scope later, edit the token in GitHub or issue a new one and reconnect. **Refresh access** re-reads an installation and does not apply here.
+
+### 3c. Your own GitHub App — a bot identity
+
+Use this when an agent should act on GitHub as its own bot (`my-bot[bot]`) through a GitHub App you created, rather than as a person. The setup screen is titled **GitHub App (Bot identity)**.
+
+1. Copy the prompt under **Set it up with your agent** into a desktop agent such as Claude Code or Codex, and let it walk you through creating the App. Or skip that and open **Advanced — enter App ID & private key manually**.
+2. Under **Advanced**, enter the **GitHub App ID**: the numeric App ID from the App's settings page, not its Client ID or Installation ID. **Installation ID (optional)** can stay blank.
+3. Paste the key into **GitHub App Private Key (PEM)**, or select **Load .pem file**.
+4. Select **Connect**.
+
+Once the field holds a key, Paperclip hides it: the field shows dots and **PEM key loaded**. Select **Show** to read the key, **Hide** to mask it again, or **Clear** to remove it.
 
 ### 4. Set the actions
 
