@@ -68,6 +68,7 @@ Limitations: one Firecrawl team per connection. The available actions are whatev
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/firecrawl/)
 - [Exa](exa.md), [Parallel Search](parallel-search.md), and [Tavily](tavily.md) — web search connectors.
 - [Browser Use Cloud](browser-use-cloud.md) — run full browser tasks instead of scraping.
 - [Set action permissions](action-permissions.md)

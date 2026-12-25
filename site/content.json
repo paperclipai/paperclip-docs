@@ -239,6 +239,30 @@
               "file": "../docs/connectors/21st-dev.md"
             },
             {
+              "title": "Abstract API",
+              "file": "../docs/connectors/abstractapi.md"
+            },
+            {
+              "title": "ActiveCampaign",
+              "file": "../docs/connectors/activecampaign.md"
+            },
+            {
+              "title": "Activepieces",
+              "file": "../docs/connectors/activepieces.md"
+            },
+            {
+              "title": "Adobe Creative Cloud",
+              "file": "../docs/connectors/adobe-creative-cloud.md"
+            },
+            {
+              "title": "Adspirer",
+              "file": "../docs/connectors/adspirer.md"
+            },
+            {
+              "title": "AfterShip",
+              "file": "../docs/connectors/aftership.md"
+            },
+            {
               "title": "AgentMail",
               "file": "../docs/connectors/agentmail.md"
             },
@@ -247,12 +271,32 @@
               "file": "../docs/connectors/airtable.md"
             },
             {
+              "title": "Algolia",
+              "file": "../docs/connectors/algolia.md"
+            },
+            {
+              "title": "Alpha Vantage",
+              "file": "../docs/connectors/alpha-vantage.md"
+            },
+            {
+              "title": "Amplitude",
+              "file": "../docs/connectors/amplitude.md"
+            },
+            {
               "title": "Anthropic",
               "file": "../docs/connectors/anthropic.md"
             },
             {
+              "title": "Apify",
+              "file": "../docs/connectors/apify.md"
+            },
+            {
               "title": "Apollo",
               "file": "../docs/connectors/apollo.md"
+            },
+            {
+              "title": "Appwrite",
+              "file": "../docs/connectors/appwrite.md"
             },
             {
               "title": "Arcade",
@@ -267,8 +311,28 @@
               "file": "../docs/connectors/attio.md"
             },
             {
+              "title": "Auth0",
+              "file": "../docs/connectors/auth0.md"
+            },
+            {
               "title": "AWS",
               "file": "../docs/connectors/aws.md"
+            },
+            {
+              "title": "Axiom",
+              "file": "../docs/connectors/axiom.md"
+            },
+            {
+              "title": "Basecamp",
+              "file": "../docs/connectors/basecamp.md"
+            },
+            {
+              "title": "Baserow",
+              "file": "../docs/connectors/baserow.md"
+            },
+            {
+              "title": "Better Stack",
+              "file": "../docs/connectors/better-stack.md"
             },
             {
               "title": "Bitly",
@@ -287,28 +351,100 @@
               "file": "../docs/connectors/braintrust.md"
             },
             {
+              "title": "Brandfetch",
+              "file": "../docs/connectors/brandfetch.md"
+            },
+            {
+              "title": "Brevo",
+              "file": "../docs/connectors/brevo.md"
+            },
+            {
               "title": "Browser Use Cloud",
               "file": "../docs/connectors/browser-use-cloud.md"
+            },
+            {
+              "title": "Browserbase",
+              "file": "../docs/connectors/browserbase.md"
+            },
+            {
+              "title": "Browserless",
+              "file": "../docs/connectors/browserless.md"
             },
             {
               "title": "Buffer",
               "file": "../docs/connectors/buffer.md"
             },
             {
+              "title": "Bugsnag",
+              "file": "../docs/connectors/bugsnag.md"
+            },
+            {
+              "title": "Buildkite",
+              "file": "../docs/connectors/buildkite.md"
+            },
+            {
+              "title": "Bunny.net",
+              "file": "../docs/connectors/bunny-net.md"
+            },
+            {
+              "title": "Buttondown",
+              "file": "../docs/connectors/buttondown.md"
+            },
+            {
+              "title": "Cal.com",
+              "file": "../docs/connectors/cal-com.md"
+            },
+            {
               "title": "Calendly",
               "file": "../docs/connectors/calendly.md"
+            },
+            {
+              "title": "Canny",
+              "file": "../docs/connectors/canny.md"
             },
             {
               "title": "Canva",
               "file": "../docs/connectors/canva.md"
             },
             {
+              "title": "Capsule CRM",
+              "file": "../docs/connectors/capsule-crm.md"
+            },
+            {
+              "title": "ChartMogul",
+              "file": "../docs/connectors/chartmogul.md"
+            },
+            {
+              "title": "Checkly",
+              "file": "../docs/connectors/checkly.md"
+            },
+            {
               "title": "Circleback",
               "file": "../docs/connectors/circleback.md"
             },
             {
+              "title": "Clay",
+              "file": "../docs/connectors/clay.md"
+            },
+            {
+              "title": "Clerk",
+              "file": "../docs/connectors/clerk.md"
+            },
+            {
               "title": "ClickHouse",
               "file": "../docs/connectors/clickhouse.md"
+            },
+            {
+              "title": "ClinicalTrials.gov",
+              "file": "../docs/connectors/clinicaltrials-gov.md"
+            },
+            {
+              "title": "Clockify",
+              "file": "../docs/connectors/clockify.md"
+            },
+            {
+              "title": "CloudConvert",
+              "file": "../docs/connectors/cloudconvert.md"
             },
             {
               "title": "Cloudflare",
@@ -319,8 +455,20 @@
               "file": "../docs/connectors/cloudinary.md"
             },
             {
+              "title": "Coda",
+              "file": "../docs/connectors/coda.md"
+            },
+            {
               "title": "Cognee",
               "file": "../docs/connectors/cognee.md"
+            },
+            {
+              "title": "CoinGecko",
+              "file": "../docs/connectors/coingecko.md"
+            },
+            {
+              "title": "CoinMarketCap",
+              "file": "../docs/connectors/coinmarketcap.md"
             },
             {
               "title": "Composio",
@@ -331,12 +479,84 @@
               "file": "../docs/connectors/context7.md"
             },
             {
+              "title": "ConvertAPI",
+              "file": "../docs/connectors/convertapi.md"
+            },
+            {
+              "title": "Convex",
+              "file": "../docs/connectors/convex.md"
+            },
+            {
+              "title": "Copper",
+              "file": "../docs/connectors/copper.md"
+            },
+            {
+              "title": "Courier",
+              "file": "../docs/connectors/courier.md"
+            },
+            {
+              "title": "Creative Claw",
+              "file": "../docs/connectors/creative-claw.md"
+            },
+            {
+              "title": "cron-job.org",
+              "file": "../docs/connectors/cron-job-org.md"
+            },
+            {
+              "title": "Cronitor",
+              "file": "../docs/connectors/cronitor.md"
+            },
+            {
+              "title": "Crossref",
+              "file": "../docs/connectors/crossref.md"
+            },
+            {
+              "title": "Crowdin",
+              "file": "../docs/connectors/crowdin.md"
+            },
+            {
+              "title": "CurrencyFreaks",
+              "file": "../docs/connectors/currencyfreaks.md"
+            },
+            {
               "title": "Customer.io",
               "file": "../docs/connectors/customer-io.md"
             },
             {
+              "title": "Datadog",
+              "file": "../docs/connectors/datadog.md"
+            },
+            {
+              "title": "DataForSEO",
+              "file": "../docs/connectors/dataforseo.md"
+            },
+            {
               "title": "Daytona",
               "file": "../docs/connectors/daytona.md"
+            },
+            {
+              "title": "Deepgram",
+              "file": "../docs/connectors/deepgram.md"
+            },
+            {
+              "title": "Deepnote",
+              "file": "../docs/connectors/deepnote.md"
+            },
+            {
+              "title": "Descope",
+              "file": "../docs/connectors/descope.md"
+            },
+            {
+              "title": "Descript",
+              "file": "../docs/connectors/descript.md"
+            },
+            {
+              "title": "DEV.to",
+              "file": "../docs/connectors/dev-to.md"
+            },
+            {
+              "title": "Diffbot",
+              "file": "../docs/connectors/diffbot.md"
             },
             {
               "title": "Discord",
@@ -347,24 +567,76 @@
               "file": "../docs/connectors/ditto.md"
             },
             {
+              "title": "DocuSeal",
+              "file": "../docs/connectors/docuseal.md"
+            },
+            {
+              "title": "Dovetail",
+              "file": "../docs/connectors/dovetail.md"
+            },
+            {
+              "title": "Dreamdata",
+              "file": "../docs/connectors/dreamdata.md"
+            },
+            {
               "title": "Dropbox",
               "file": "../docs/connectors/dropbox.md"
+            },
+            {
+              "title": "Dub",
+              "file": "../docs/connectors/dub.md"
+            },
+            {
+              "title": "E2B",
+              "file": "../docs/connectors/e2b.md"
+            },
+            {
+              "title": "EmailOctopus",
+              "file": "../docs/connectors/emailoctopus.md"
             },
             {
               "title": "Enterpret",
               "file": "../docs/connectors/enterpret.md"
             },
             {
+              "title": "Eventbrite",
+              "file": "../docs/connectors/eventbrite.md"
+            },
+            {
               "title": "Exa",
               "file": "../docs/connectors/exa.md"
+            },
+            {
+              "title": "ExchangeRate-API",
+              "file": "../docs/connectors/exchangerate-api.md"
             },
             {
               "title": "Executor",
               "file": "../docs/connectors/executor.md"
             },
             {
+              "title": "Featurebase",
+              "file": "../docs/connectors/featurebase.md"
+            },
+            {
+              "title": "Fibery",
+              "file": "../docs/connectors/fibery.md"
+            },
+            {
               "title": "Figma",
               "file": "../docs/connectors/figma.md"
+            },
+            {
+              "title": "Figshare",
+              "file": "../docs/connectors/figshare.md"
+            },
+            {
+              "title": "Fillout",
+              "file": "../docs/connectors/fillout.md"
+            },
+            {
+              "title": "Finnhub",
+              "file": "../docs/connectors/finnhub.md"
             },
             {
               "title": "Firecrawl",
@@ -375,8 +647,40 @@
               "file": "../docs/connectors/fireflies.md"
             },
             {
+              "title": "Fixer",
+              "file": "../docs/connectors/fixer.md"
+            },
+            {
+              "title": "Flagsmith",
+              "file": "../docs/connectors/flagsmith.md"
+            },
+            {
+              "title": "Folk",
+              "file": "../docs/connectors/folk.md"
+            },
+            {
+              "title": "Framer",
+              "file": "../docs/connectors/framer.md"
+            },
+            {
+              "title": "Frankfurter",
+              "file": "../docs/connectors/frankfurter.md"
+            },
+            {
+              "title": "Gamma",
+              "file": "../docs/connectors/gamma.md"
+            },
+            {
               "title": "Gauge",
               "file": "../docs/connectors/gauge.md"
+            },
+            {
+              "title": "Geoapify",
+              "file": "../docs/connectors/geoapify.md"
+            },
+            {
+              "title": "GIPHY",
+              "file": "../docs/connectors/giphy.md"
             },
             {
               "title": "GitHub",
@@ -428,6 +732,10 @@
               "file": "../docs/connectors/gmail-setup.md"
             },
             {
+              "title": "GNews",
+              "file": "../docs/connectors/gnews.md"
+            },
+            {
               "title": "Google Calendar",
               "file": "../docs/connectors/google-calendar.md"
             },
@@ -464,16 +772,64 @@
               "file": "../docs/connectors/google-workspace-search.md"
             },
             {
+              "title": "Grafana",
+              "file": "../docs/connectors/grafana.md"
+            },
+            {
+              "title": "Granola",
+              "file": "../docs/connectors/granola.md"
+            },
+            {
+              "title": "Greptile",
+              "file": "../docs/connectors/greptile.md"
+            },
+            {
               "title": "Grok",
               "file": "../docs/connectors/xai.md"
+            },
+            {
+              "title": "GrowthBook",
+              "file": "../docs/connectors/growthbook.md"
             },
             {
               "title": "GSC Wizard",
               "file": "../docs/connectors/gsc-wizard.md"
             },
             {
+              "title": "Gumroad",
+              "file": "../docs/connectors/gumroad.md"
+            },
+            {
+              "title": "Hacker News",
+              "file": "../docs/connectors/hacker-news.md"
+            },
+            {
+              "title": "Harvest",
+              "file": "../docs/connectors/harvest.md"
+            },
+            {
+              "title": "Hashnode",
+              "file": "../docs/connectors/hashnode.md"
+            },
+            {
+              "title": "Healthchecks.io",
+              "file": "../docs/connectors/healthchecks.md"
+            },
+            {
+              "title": "Hightouch",
+              "file": "../docs/connectors/hightouch.md"
+            },
+            {
               "title": "Honcho",
               "file": "../docs/connectors/honcho.md"
+            },
+            {
+              "title": "Honeycomb",
+              "file": "../docs/connectors/honeycomb.md"
+            },
+            {
+              "title": "HTML/CSS to Image",
+              "file": "../docs/connectors/htmlcss-to-image.md"
             },
             {
               "title": "HubSpot",
@@ -484,16 +840,84 @@
               "file": "../docs/connectors/hugging-face.md"
             },
             {
+              "title": "Hunter",
+              "file": "../docs/connectors/hunter.md"
+            },
+            {
+              "title": "Hygraph",
+              "file": "../docs/connectors/hygraph.md"
+            },
+            {
               "title": "iMessage Photon",
               "file": "../docs/connectors/imessage-photon.md"
+            },
+            {
+              "title": "ImgBB",
+              "file": "../docs/connectors/imgbb.md"
+            },
+            {
+              "title": "Inngest",
+              "file": "../docs/connectors/inngest.md"
+            },
+            {
+              "title": "Instantly",
+              "file": "../docs/connectors/instantly.md"
+            },
+            {
+              "title": "Instatus",
+              "file": "../docs/connectors/instatus.md"
+            },
+            {
+              "title": "IPGeolocation",
+              "file": "../docs/connectors/ipgeolocation.md"
+            },
+            {
+              "title": "IPinfo",
+              "file": "../docs/connectors/ipinfo.md"
+            },
+            {
+              "title": "ipstack",
+              "file": "../docs/connectors/ipstack.md"
+            },
+            {
+              "title": "Jam",
+              "file": "../docs/connectors/jam-dev.md"
+            },
+            {
+              "title": "Jina AI",
+              "file": "../docs/connectors/jina.md"
             },
             {
               "title": "Jira",
               "file": "../docs/connectors/jira.md"
             },
             {
+              "title": "Jotform",
+              "file": "../docs/connectors/jotform.md"
+            },
+            {
+              "title": "Kernel",
+              "file": "../docs/connectors/kernel.md"
+            },
+            {
+              "title": "Kickbox",
+              "file": "../docs/connectors/kickbox.md"
+            },
+            {
+              "title": "Kit",
+              "file": "../docs/connectors/kit.md"
+            },
+            {
               "title": "Kitful",
               "file": "../docs/connectors/kitful.md"
+            },
+            {
+              "title": "Knock",
+              "file": "../docs/connectors/knock.md"
+            },
+            {
+              "title": "LaunchDarkly",
+              "file": "../docs/connectors/launch-darkly.md"
             },
             {
               "title": "Linear",
@@ -504,16 +928,84 @@
               "file": "../docs/connectors/linkedin.md"
             },
             {
+              "title": "Liveblocks",
+              "file": "../docs/connectors/liveblocks.md"
+            },
+            {
+              "title": "Local Falcon",
+              "file": "../docs/connectors/local-falcon.md"
+            },
+            {
+              "title": "Loops",
+              "file": "../docs/connectors/loops.md"
+            },
+            {
+              "title": "Lovable",
+              "file": "../docs/connectors/lovable.md"
+            },
+            {
+              "title": "Lusha",
+              "file": "../docs/connectors/lusha.md"
+            },
+            {
+              "title": "MagicPath",
+              "file": "../docs/connectors/magicpath.md"
+            },
+            {
+              "title": "Mailboxlayer",
+              "file": "../docs/connectors/mailboxlayer.md"
+            },
+            {
+              "title": "Mailchimp",
+              "file": "../docs/connectors/mailchimp.md"
+            },
+            {
+              "title": "MailerLite",
+              "file": "../docs/connectors/mailerlite.md"
+            },
+            {
               "title": "Make",
               "file": "../docs/connectors/make.md"
+            },
+            {
+              "title": "Mapbox",
+              "file": "../docs/connectors/mapbox.md"
+            },
+            {
+              "title": "Marketstack",
+              "file": "../docs/connectors/marketstack.md"
+            },
+            {
+              "title": "Mediastack",
+              "file": "../docs/connectors/mediastack.md"
+            },
+            {
+              "title": "Meilisearch",
+              "file": "../docs/connectors/meilisearch.md"
             },
             {
               "title": "Mem0",
               "file": "../docs/connectors/mem0.md"
             },
             {
+              "title": "Mermaid Chart",
+              "file": "../docs/connectors/mermaid-chart.md"
+            },
+            {
+              "title": "Microlink",
+              "file": "../docs/connectors/microlink.md"
+            },
+            {
+              "title": "Microsoft Foundry",
+              "file": "../docs/connectors/microsoft-foundry.md"
+            },
+            {
               "title": "Microsoft Teams",
               "file": "../docs/connectors/microsoft-teams.md"
+            },
+            {
+              "title": "Mintlify",
+              "file": "../docs/connectors/mintlify.md"
             },
             {
               "title": "Miro",
@@ -524,6 +1016,14 @@
               "file": "../docs/connectors/mixpanel.md"
             },
             {
+              "title": "monday.com",
+              "file": "../docs/connectors/monday.md"
+            },
+            {
+              "title": "Mux",
+              "file": "../docs/connectors/mux.md"
+            },
+            {
               "title": "Neon",
               "file": "../docs/connectors/neon.md"
             },
@@ -532,20 +1032,92 @@
               "file": "../docs/connectors/netlify.md"
             },
             {
+              "title": "New Relic",
+              "file": "../docs/connectors/new-relic.md"
+            },
+            {
+              "title": "NewsData.io",
+              "file": "../docs/connectors/newsdata-io.md"
+            },
+            {
+              "title": "ngrok",
+              "file": "../docs/connectors/ngrok.md"
+            },
+            {
+              "title": "Nhost",
+              "file": "../docs/connectors/nhost.md"
+            },
+            {
+              "title": "NocoDB",
+              "file": "../docs/connectors/nocodb.md"
+            },
+            {
               "title": "Notion",
               "file": "../docs/connectors/notion.md"
+            },
+            {
+              "title": "Novu",
+              "file": "../docs/connectors/novu.md"
+            },
+            {
+              "title": "npm Registry",
+              "file": "../docs/connectors/npm-registry.md"
+            },
+            {
+              "title": "ntfy",
+              "file": "../docs/connectors/ntfy.md"
+            },
+            {
+              "title": "Numverify",
+              "file": "../docs/connectors/apilayer-numverify.md"
+            },
+            {
+              "title": "Oh Dear",
+              "file": "../docs/connectors/oh-dear.md"
             },
             {
               "title": "Okara",
               "file": "../docs/connectors/okara.md"
             },
             {
+              "title": "Olostep",
+              "file": "../docs/connectors/olostep.md"
+            },
+            {
+              "title": "OneSignal",
+              "file": "../docs/connectors/onesignal.md"
+            },
+            {
+              "title": "Open Library",
+              "file": "../docs/connectors/open-library.md"
+            },
+            {
+              "title": "Open PageRank",
+              "file": "../docs/connectors/open-pagerank.md"
+            },
+            {
+              "title": "Open-Meteo",
+              "file": "../docs/connectors/open-meteo.md"
+            },
+            {
               "title": "OpenAI",
               "file": "../docs/connectors/openai.md"
             },
             {
+              "title": "OpenAlex",
+              "file": "../docs/connectors/openalex.md"
+            },
+            {
+              "title": "OpenCage",
+              "file": "../docs/connectors/opencage.md"
+            },
+            {
               "title": "OpenRouter",
               "file": "../docs/connectors/openrouter.md"
+            },
+            {
+              "title": "Orshot",
+              "file": "../docs/connectors/orshot.md"
             },
             {
               "title": "Otter.ai",
@@ -556,8 +1128,48 @@
               "file": "../docs/connectors/pagerduty.md"
             },
             {
+              "title": "PandaDoc",
+              "file": "../docs/connectors/pandadoc.md"
+            },
+            {
+              "title": "Paperclip Notebook",
+              "file": "../docs/connectors/paperclip-notebook.md"
+            },
+            {
               "title": "Parallel Search",
               "file": "../docs/connectors/parallel-search.md"
+            },
+            {
+              "title": "PDF4me",
+              "file": "../docs/connectors/pdf4me.md"
+            },
+            {
+              "title": "People Data Labs",
+              "file": "../docs/connectors/peopledatalabs.md"
+            },
+            {
+              "title": "Pinecone",
+              "file": "../docs/connectors/pinecone.md"
+            },
+            {
+              "title": "Pixabay",
+              "file": "../docs/connectors/pixabay.md"
+            },
+            {
+              "title": "Plain",
+              "file": "../docs/connectors/plain.md"
+            },
+            {
+              "title": "Plausible",
+              "file": "../docs/connectors/plausible.md"
+            },
+            {
+              "title": "Polygon.io",
+              "file": "../docs/connectors/polygon-io.md"
+            },
+            {
+              "title": "Positionstack",
+              "file": "../docs/connectors/positionstack.md"
             },
             {
               "title": "PostHog",
@@ -568,28 +1180,136 @@
               "file": "../docs/connectors/postman.md"
             },
             {
+              "title": "Printify",
+              "file": "../docs/connectors/printify.md"
+            },
+            {
+              "title": "Prisma",
+              "file": "../docs/connectors/prisma.md"
+            },
+            {
+              "title": "Prismic",
+              "file": "../docs/connectors/prismic.md"
+            },
+            {
+              "title": "Prospeo",
+              "file": "../docs/connectors/prospeo.md"
+            },
+            {
+              "title": "PubMed",
+              "file": "../docs/connectors/pubmed.md"
+            },
+            {
+              "title": "Pusher",
+              "file": "../docs/connectors/pusher.md"
+            },
+            {
               "title": "Railway",
               "file": "../docs/connectors/railway.md"
+            },
+            {
+              "title": "Rebrandly",
+              "file": "../docs/connectors/rebrandly.md"
+            },
+            {
+              "title": "Refiner",
+              "file": "../docs/connectors/refiner.md"
+            },
+            {
+              "title": "Render",
+              "file": "../docs/connectors/render.md"
+            },
+            {
+              "title": "Replicate",
+              "file": "../docs/connectors/replicate.md"
+            },
+            {
+              "title": "Replit",
+              "file": "../docs/connectors/replit.md"
             },
             {
               "title": "Resend",
               "file": "../docs/connectors/resend.md"
             },
             {
+              "title": "Retool",
+              "file": "../docs/connectors/retool.md"
+            },
+            {
+              "title": "RocketReach",
+              "file": "../docs/connectors/rocket-reach.md"
+            },
+            {
+              "title": "Rollbar",
+              "file": "../docs/connectors/rollbar.md"
+            },
+            {
+              "title": "Rootly",
+              "file": "../docs/connectors/rootly.md"
+            },
+            {
+              "title": "Salesflare",
+              "file": "../docs/connectors/salesflare.md"
+            },
+            {
+              "title": "Sanity",
+              "file": "../docs/connectors/sanity.md"
+            },
+            {
+              "title": "SavvyCal",
+              "file": "../docs/connectors/savvycal.md"
+            },
+            {
+              "title": "ScrapingAnt",
+              "file": "../docs/connectors/scrapingant.md"
+            },
+            {
+              "title": "ScrapingBee",
+              "file": "../docs/connectors/scrapingbee.md"
+            },
+            {
+              "title": "ScreenshotOne",
+              "file": "../docs/connectors/screenshotone.md"
+            },
+            {
+              "title": "SEC EDGAR",
+              "file": "../docs/connectors/sec-edgar.md"
+            },
+            {
+              "title": "Semantic Scholar",
+              "file": "../docs/connectors/semantic-scholar.md"
+            },
+            {
               "title": "Sentry",
               "file": "../docs/connectors/sentry.md"
+            },
+            {
+              "title": "Serper",
+              "file": "../docs/connectors/serper.md"
+            },
+            {
+              "title": "Shippo",
+              "file": "../docs/connectors/shippo.md"
+            },
+            {
+              "title": "Shodan",
+              "file": "../docs/connectors/shodan.md"
             },
             {
               "title": "Shopify",
               "file": "../docs/connectors/shopify.md"
             },
             {
-              "title": "Slack",
-              "file": "../docs/connectors/slack.md"
+              "title": "Short.io",
+              "file": "../docs/connectors/short-io.md"
             },
             {
-              "title": "Slack: Triage Bugs & Interactive Questions",
-              "file": "../docs/connectors/slack-thread-triage.md"
+              "title": "Shortcut",
+              "file": "../docs/connectors/shortcut.md"
+            },
+            {
+              "title": "Slack",
+              "file": "../docs/connectors/slack.md"
             },
             {
               "title": "Slack: Multi-Harness AI Team",
@@ -600,6 +1320,22 @@
               "file": "../docs/connectors/slack-scheduled-briefings.md"
             },
             {
+              "title": "Slack: Triage Bugs & Interactive Questions",
+              "file": "../docs/connectors/slack-thread-triage.md"
+            },
+            {
+              "title": "Slite",
+              "file": "../docs/connectors/slite.md"
+            },
+            {
+              "title": "Smartlead",
+              "file": "../docs/connectors/smartlead.md"
+            },
+            {
+              "title": "Softr",
+              "file": "../docs/connectors/softr.md"
+            },
+            {
               "title": "Speko",
               "file": "../docs/connectors/speko.md"
             },
@@ -608,8 +1344,24 @@
               "file": "../docs/connectors/spreadjam.md"
             },
             {
+              "title": "Statsig",
+              "file": "../docs/connectors/statsig.md"
+            },
+            {
+              "title": "Storyblok",
+              "file": "../docs/connectors/storyblok.md"
+            },
+            {
               "title": "Stripe",
               "file": "../docs/connectors/stripe.md"
+            },
+            {
+              "title": "Stytch",
+              "file": "../docs/connectors/stytch.md"
+            },
+            {
+              "title": "Suno",
+              "file": "../docs/connectors/suno.md"
             },
             {
               "title": "Supabase",
@@ -624,8 +1376,28 @@
               "file": "../docs/connectors/supermemory.md"
             },
             {
+              "title": "Supermetrics",
+              "file": "../docs/connectors/supermetrics.md"
+            },
+            {
+              "title": "SurveyMonkey",
+              "file": "../docs/connectors/survey-monkey.md"
+            },
+            {
+              "title": "Survicate",
+              "file": "../docs/connectors/survicate.md"
+            },
+            {
+              "title": "Svix",
+              "file": "../docs/connectors/svix.md"
+            },
+            {
               "title": "Tailscale",
               "file": "../docs/connectors/tailscale.md"
+            },
+            {
+              "title": "Tally",
+              "file": "../docs/connectors/tally.md"
             },
             {
               "title": "Tavily",
@@ -640,44 +1412,176 @@
               "file": "../docs/connectors/telem.md"
             },
             {
+              "title": "Templated",
+              "file": "../docs/connectors/templated.md"
+            },
+            {
+              "title": "Ticket Tailor",
+              "file": "../docs/connectors/ticket-tailor.md"
+            },
+            {
+              "title": "TickTick",
+              "file": "../docs/connectors/ticktick.md"
+            },
+            {
+              "title": "TinyFish",
+              "file": "../docs/connectors/tinyfish.md"
+            },
+            {
+              "title": "TinyURL",
+              "file": "../docs/connectors/tinyurl.md"
+            },
+            {
+              "title": "TMDB",
+              "file": "../docs/connectors/tmdb.md"
+            },
+            {
               "title": "Todoist",
               "file": "../docs/connectors/todoist.md"
+            },
+            {
+              "title": "Toggl Track",
+              "file": "../docs/connectors/toggl.md"
             },
             {
               "title": "Trello",
               "file": "../docs/connectors/trello.md"
             },
             {
+              "title": "Trigger.dev",
+              "file": "../docs/connectors/trigger-dev.md"
+            },
+            {
+              "title": "Turso",
+              "file": "../docs/connectors/turso.md"
+            },
+            {
+              "title": "Twelve Data",
+              "file": "../docs/connectors/twelve-data.md"
+            },
+            {
+              "title": "Twenty",
+              "file": "../docs/connectors/twenty.md"
+            },
+            {
+              "title": "Typebot",
+              "file": "../docs/connectors/typebot.md"
+            },
+            {
+              "title": "Typeform",
+              "file": "../docs/connectors/typeform.md"
+            },
+            {
+              "title": "Typefully",
+              "file": "../docs/connectors/typefully.md"
+            },
+            {
               "title": "Unikraft",
               "file": "../docs/connectors/unikraft.md"
+            },
+            {
+              "title": "Unsplash",
+              "file": "../docs/connectors/unsplash.md"
+            },
+            {
+              "title": "Upstash",
+              "file": "../docs/connectors/upstash.md"
+            },
+            {
+              "title": "UptimeRobot",
+              "file": "../docs/connectors/uptimerobot.md"
+            },
+            {
+              "title": "Urlbox",
+              "file": "../docs/connectors/urlbox.md"
+            },
+            {
+              "title": "urlscan.io",
+              "file": "../docs/connectors/urlscan.md"
             },
             {
               "title": "Vercel",
               "file": "../docs/connectors/vercel.md"
             },
             {
+              "title": "vidIQ",
+              "file": "../docs/connectors/vidiq.md"
+            },
+            {
+              "title": "Vimeo",
+              "file": "../docs/connectors/vimeo.md"
+            },
+            {
+              "title": "Visualping",
+              "file": "../docs/connectors/visualping.md"
+            },
+            {
+              "title": "WeatherAPI",
+              "file": "../docs/connectors/weatherapi.md"
+            },
+            {
+              "title": "Weaviate Cloud",
+              "file": "../docs/connectors/weaviate.md"
+            },
+            {
               "title": "Webflow",
               "file": "../docs/connectors/webflow.md"
+            },
+            {
+              "title": "WhoisXML API",
+              "file": "../docs/connectors/whoisxml.md"
+            },
+            {
+              "title": "Wikipedia",
+              "file": "../docs/connectors/wikipedia.md"
             },
             {
               "title": "Windsor.ai",
               "file": "../docs/connectors/windsor-ai.md"
             },
             {
+              "title": "Wistia",
+              "file": "../docs/connectors/wistia.md"
+            },
+            {
               "title": "Wix",
               "file": "../docs/connectors/wix.md"
+            },
+            {
+              "title": "WorkOS",
+              "file": "../docs/connectors/workos.md"
+            },
+            {
+              "title": "World Bank",
+              "file": "../docs/connectors/world-bank.md"
             },
             {
               "title": "You.com",
               "file": "../docs/connectors/youcom.md"
             },
             {
+              "title": "You.com Inference Router",
+              "file": "../docs/connectors/youcom-inference.md"
+            },
+            {
               "title": "Zapier",
               "file": "../docs/connectors/zapier.md"
             },
             {
+              "title": "Zenodo",
+              "file": "../docs/connectors/zenodo.md"
+            },
+            {
               "title": "Zep",
               "file": "../docs/connectors/zep.md"
+            },
+            {
+              "title": "Zeplin",
+              "file": "../docs/connectors/zeplin.md"
+            },
+            {
+              "title": "ZeroBounce",
+              "file": "../docs/connectors/zerobounce.md"
             }
           ]
         }

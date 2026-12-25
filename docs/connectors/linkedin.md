@@ -88,6 +88,7 @@ Using LinkedIn, tell me the name on the connected profile. Do not publish or del
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/linkedin/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Reauthorize, revoke, or disconnect](reauthorize-and-disconnect.md)

@@ -165,6 +165,7 @@ Limitations: one connection covers one Google account. No sending mail, no delet
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/google-workspace/)
 - [Set up your own Google OAuth app](google-setup.md)
 - [Gmail](gmail.md), [Google Drive](google-drive.md), [Google Calendar](google-calendar.md) — the single-service connectors, for connections you already have.
 - [How connector access works](access-model.md)

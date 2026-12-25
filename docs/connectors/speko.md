@@ -97,6 +97,7 @@ The team catalog includes an optional **Speko Company Phone Agent**: a voice rec
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/speko/)
 - [Slack](slack.md), [Telegram](telegram.md), [Microsoft Teams](microsoft-teams.md): text conversation channels.
 - [How connector access works](access-model.md)
 - [Isolated workspaces](../experimental/isolated-workspaces.md): needed for low-trust incoming calls.

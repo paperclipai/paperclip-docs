@@ -238,6 +238,7 @@ Each step that changes something writes a `workload_identity.rotation_begin`, `w
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/aws/)
 - [Set action permissions](action-permissions.md)
 - [How connector access works](access-model.md)
 - [Reauthorize, revoke, or disconnect](reauthorize-and-disconnect.md)

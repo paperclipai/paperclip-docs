@@ -67,6 +67,7 @@ Limitations: one Make identity per connection. Which scenarios are available is 
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/make/)
 - [Zapier](zapier.md) — another automation service, where you pick actions on Zapier's side.
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)

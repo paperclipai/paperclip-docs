@@ -80,6 +80,7 @@ Limitations: Paperclip has no project filter for Ditto. Ditto's separate documen
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/ditto/)
 - [Webflow](webflow.md) and [Cloudinary](cloudinary.md) — other content connectors.
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)

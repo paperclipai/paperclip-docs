@@ -43,6 +43,7 @@ Using Okara, list the projects you can see and summarize the latest SEO audit fo
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/okara/)
 - [SpreadJam](spreadjam.md) — AI search visibility, prompts, and citations.
 - [GSC Wizard](gsc-wizard.md) — search performance from Search Console and Bing.
 - [How connector access works](access-model.md)

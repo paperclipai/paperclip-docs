@@ -55,6 +55,7 @@ Limitations: public documentation only. No API key, so rate limits are low and p
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/context7/)
 - [Hugging Face](hugging-face.md) — another public, keyless lookup connector.
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)

@@ -55,6 +55,7 @@ Turning off the experimental setting leaves saved connections running and allows
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/honcho/)
 - [Memory connectors](memory-connectors.md)
 - [How connector access works](access-model.md)
 - [Honcho MCP documentation](https://honcho.dev/docs/v3/guides/integrations/mcp)

@@ -22,7 +22,7 @@ None of these have connector pages, and none can be added from the catalog.
 
 As of Paperclip v2026.1023.0, Bitly, Context7, and Make have left this list and are back in the catalog — see [Bitly](bitly.md), [Context7](context7.md), and [Make](make.md). ClickUp and Klaviyo have joined it: their definitions exist, but they stay out of the list you browse.
 
-monday.com, Coda, Kernel, Local Falcon, Sanity, Ticket Tailor, and TickTick have left the list and are in the [catalog](../connectors.md#the-catalog). monday.com connects there with a monday.com API token.
+[monday.com](monday.md), [Coda](coda.md), [Kernel](kernel.md), [Local Falcon](local-falcon.md), [Sanity](sanity.md), [Ticket Tailor](ticket-tailor.md), and [TickTick](ticktick.md) have left the list and are in the [catalog](../connectors.md#the-catalog). monday.com connects there with a monday.com API token.
 
 | Provider | Slug |
 | --- | --- |
@@ -57,7 +57,7 @@ These are recorded as blocked because of a requirement on the provider's side. T
 | Provider | What the provider requires |
 | --- | --- |
 | G2 (`g2`) | G2 has to enable cross-application token introspection before an independently registered client can connect at all. There is no customer-side application process for this. |
-| monday.com (`monday`) | monday.com's hosted MCP server rejects Paperclip's callback address during automatic client registration. monday.com has to allowlist the callback before MCP sign-in can work; an account administrator may also need to approve. monday.com is in the catalog with its API token method, which does not use this sign-in. |
+| monday.com (`monday`) | monday.com's hosted MCP server rejects Paperclip's callback address during automatic client registration. monday.com has to allowlist the callback before MCP sign-in can work; an account administrator may also need to approve. [monday.com](monday.md) is in the catalog with its API token method, which does not use this sign-in. |
 | Zomato (`zomato`) | Zomato limits third-party clients and requires each redirect URI to be allowlisted. Both steps happen on Zomato's side. |
 
 Vercel's own MCP server is still recorded as blocked, because Vercel approves MCP clients itself. The Vercel [connector](vercel.md) uses an access token rather than Vercel's approved MCP clients, so it is back in the **Plugins** list.

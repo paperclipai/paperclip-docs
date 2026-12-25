@@ -84,6 +84,7 @@ Limitations: one Daytona organization key per connection. API key only; there is
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/daytona/)
 - [Sandbox providers](../reference/adapters/sandbox-providers.md) — running agents inside Daytona, which is separate from this connector.
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)

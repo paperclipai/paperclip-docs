@@ -42,6 +42,7 @@ Using Trello, list the cards in the "Doing" list on my Marketing board. Do not c
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/trello/)
 - [Asana](asana.md) and [Todoist](todoist.md) — other task tools.
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)

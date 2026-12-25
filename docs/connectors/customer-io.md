@@ -35,6 +35,7 @@ Using Customer.io, list my segments. Do not change anything or send any messages
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/customer-io/)
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Customer.io API documentation](https://customer.io/docs/api/)

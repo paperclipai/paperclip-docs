@@ -135,6 +135,7 @@ Limitations: one Photon project and one agent per connection. No group support o
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/imessage-photon/)
 - [Discord](discord.md), [Slack](slack.md), [Telegram](telegram.md), [Microsoft Teams](microsoft-teams.md) — other conversation channels.
 - [How connector access works](access-model.md)
 - [Photon iMessage connection and routing](https://photon.codes/docs/spectrum-ts/providers/imessage/connection-and-routing)

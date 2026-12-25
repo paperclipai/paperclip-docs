@@ -71,6 +71,7 @@ Limitations: one Telem account per connection. The available actions are whateve
 
 ## Related guides
 
+- [Connector overview](https://paperclip.ing/product/connectors/telem/)
 - [You.com](youcom.md) — another web search connector, with a keyless free profile.
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
