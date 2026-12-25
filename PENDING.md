@@ -5,7 +5,7 @@
 - **Review:** round 1 (5 reviewers, 251 verdicts): 14 OVERSTATED, 3 COPIED. Round 2 (6 reviewers, 259 verdicts): 5 OVERSTATED, 1 COPIED. Round 3 (2 reviewers, 12 verdicts): 2 OVERSTATED. 243 of 243 statements confirmed by two reviewers; 25 findings changed the page; 0 settled from the code; 6 claims cut.
 - **Drift:** 0 (`source: snapshot`).
 - **Audit:** no audit was published for #260, #256, #255, #254, #251 or #249.
-- **Screenshots:** @SCREENSHOTS@
+- **Screenshots:** dry capture at `e13b9026`: 13 targets fail (0 new, 0 fixed this run), 92 images differ (9 new), 54 match. No new `gone:` label beyond the logged **Switch to dark mode** one. No screenshot added for a new screen.
 
 ## Applied this run (`347af3a0..e13b9026`)
 - **Tool-action approvals** (#26773, #26770, #26766, #26858, #26878): `reference/api/tool-gateway.md` → "Approvals" (one approval for a destructive request with a linked board approval and its `403`/`409` errors, batched outcomes and one wake per run, the preview Paperclip writes from the arguments, `409` for a duplicate policy name); `experimental/task-chat.md` → working through a batch of approvals (**1 of N**, the numbered strip) and destructive cards without **Always allow**; `connectors/review-requests.md` and `connectors/access-model.md` → **Always allow** isn't offered for a destructive action, and the single approval.
