@@ -241,6 +241,18 @@ When an agent creates a routine, the responsible user is the person the agent is
 
 You can also ask an agent to change the routines you're responsible for, in your chat or a task you made: *"move the weekly report to Monday at 9"*, *"pause the pricing check"*. It can change the title, instructions, agent, project, status, priority, and schedule. Each change is a new revision, which you can put back from [Version history](#version-history-and-audit-log) if you have permission to assign tasks. Changing which agent runs it needs you to have permission to assign tasks. So, on a routine the agent doesn't run, do turning it on, changing its schedule, adding, editing or deleting a trigger, starting a run, and putting back a revision.
 
+#### Seeing the change in the conversation
+
+You don't have to open the routine to check what the agent did. When an agent creates, changes, or restores a routine during a run on a task, including your chat with it, a card for the change appears in that task's thread. A task page that uses the **Classic Task Interface** doesn't show these cards.
+
+- The top of the card says what happened, for example *Routine updated · rev 3 → 4*, with the routine's schedule and status beside it. Back-to-back edits the agent made to the same routine in one run share one card, with a count such as *3 edits*.
+- Each changed setting gets a row with its new value, and the old value struck through beside it when there was one. Changed instructions show as a line-by-line diff; switch between **Changes** and **Full diff** to see the lines around them.
+- The footer names who made the change and when, and links to the routine's **History**. While the change is still the latest, it also reads *Applies starting next run*. **Open routine** at the top takes you to the routine page.
+
+To take the change back, click **Undo**. The card asks *Restore revision 3 as revision 5?* and reminds you that the revisions in between stay in version history. Click **Restore rev 3** to confirm, or **Cancel**. If the restore brings back a webhook, the card shows its new URL and secret once, with **Copy URL** and **Copy secret**; copy them before you dismiss the notice.
+
+**Undo** only appears when you may restore the routine's revisions and the routine hasn't changed since. Once there's a newer revision, the card reads *Superseded by rev 6* instead. If the routine or the revision is gone, the card says *This routine or revision is no longer available.*
+
 ### Editing a routine
 
 Click **Edit routine** to open the **Edit routine** dialog. It's the same form as [New routine](#creating-a-routine-from-the-list), filled in with the routine's current values, plus a **Webhooks** list. Change what you need, then click **Save changes**. The button stays disabled until something has changed. `⌘Enter` / `Ctrl+Enter` in the instructions editor saves too.

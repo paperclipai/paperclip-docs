@@ -196,11 +196,13 @@ The value is a single JSON document:
 }
 ```
 
-Six top-level keys are allowed — `v`, `mode`, `catalogVersion`, `features`, `plugins`, and `environments` — and anything else makes the server refuse to start.
+Seven top-level keys are allowed — `v`, `mode`, `catalogVersion`, `features`, `plugins`, `environments`, and `visibleExperimentalSettings` — and anything else makes the server refuse to start.
 
 Five of them are required: `v`, `mode`, `catalogVersion`, `features`, and `plugins.autoInstall`, though `features` may be `{}` and `plugins.autoInstall` may be `[]`. `mode` is always `"cloud"`, and `catalogVersion` records the feature-catalog version the document was validated against.
 
-`environments` is the one **optional** section. It arrived later than the others, and documents delivered before it existed still have to boot on newer builds — a fleet image roll can't be lockstepped with a config re-delivery — so leaving it out simply means "this instance declares no managed environment". That's different from a missing `features` or `plugins.autoInstall`, where absence would silently drop a control the harness meant to be in force. When the section *is* present, it's validated just as strictly as everything else. [The sandbox environment it provisions](#the-sandbox-environment-it-provisions) and [Plugin environments](#plugin-environments) below have the details.
+`environments` is **optional**: leave it out and the managed configuration provisions no environment. That's different from a missing `features` or `plugins.autoInstall`, which stops the server at startup. If you include it, a malformed entry in it stops the server at startup too. [The sandbox environment it provisions](#the-sandbox-environment-it-provisions) and [Plugin environments](#plugin-environments) below have the details.
+
+`visibleExperimentalSettings` is optional too. It's an array of experimental feature keys, such as `["enableEnvironments"]`, that works like [`PAPERCLIP_VISIBLE_EXPERIMENTAL_SETTINGS`](#operator-settings-controls) and takes its place when present. A flag on the list that `features` sets to `false` isn't locked, so it can be turned on from **Settings → Experimental**.
 
 ### It fails closed
 
@@ -213,6 +215,7 @@ Only an **absent** variable means self-hosted. Everything else is treated as a h
 - naming a feature key this build doesn't have, or one whose feature-catalog tier isn't `managed` (the retired `enableCases` and `enablePipelines` keys are skipped when their value is a boolean)
 - giving a non-boolean value for a feature, or a blank/duplicate plugin key
 - carrying a malformed `plugins.workerEnv` or `plugins.enabledCompanies` section — see [Plugin variables and company access](#plugin-variables-and-company-access)
+- carrying a `visibleExperimentalSettings` value that isn't an array, or an entry that's blank, has surrounding whitespace, isn't a string, or repeats another entry
 - carrying a malformed `environments` section — more than one sandbox entry, a `driver` other than `"sandbox"` or `"plugin"` (an explicit `null` counts), an unknown key inside an entry, a blank or repeated `name`, a blank `provider`, a `provider` that isn't also listed in `plugins.autoInstall`, a `config` that sets `provider` itself, a `config` or `driverConfig` key that looks like a credential, or a plugin entry that breaks the rules in [Plugin environments](#plugin-environments)
 
 ### What it can and can't reach
@@ -534,11 +537,12 @@ Run-failure events also say where the failed work came from, whether or not `PAP
 
 ## Operator Settings Controls
 
-If you host Paperclip for other people, these two variables let you shape which settings surfaces your users see and what the defaults are. Both are read at boot, applied at read time, and **never persisted** — clearing the variable restores stock behavior. With both unset, the UI and API behave exactly as they did before these controls existed. See [Instance Settings](../../administration/settings.md) for the full walkthrough.
+If you host Paperclip for other people, these variables let you shape which settings surfaces your users see and what the defaults are. Paperclip reads their values from the environment and never writes them to the database. See [Instance Settings](../../administration/settings.md) for the full walkthrough.
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `PAPERCLIP_HIDDEN_SETTINGS` | unset | Comma-separated list of settings-surface keys to hide from the UI — instance pages, company pages (Members, Invites, Secrets, Export, Import), individual sections and tabs, and individual experimental flags. Some keys also floor their mutation API with a `403`; the rest hide UI only. Use `instance.experimental.*` to hide every experimental toggle, and add `!instance.experimental.<key>` entries to keep specific ones visible. Unknown keys are warned about and ignored, so one list can roll across a fleet of mixed app versions. |
+| `PAPERCLIP_VISIBLE_EXPERIMENTAL_SETTINGS` | unset | Comma-separated list of experimental feature keys, such as `enableEnvironments,enableRecords`, that stay visible on **Settings → Experimental** even when `PAPERCLIP_HIDDEN_SETTINGS` hides them. The list wins over hidden entries, including a hidden `instance.experimental` page: the page stays visible and shows only the listed toggles. Unknown keys are warned about and ignored, and a list with no known key leaves `PAPERCLIP_HIDDEN_SETTINGS` as written. On a Cloud-managed instance, a `visibleExperimentalSettings` list in [`PAPERCLIP_MANAGED_CONFIG`](#cloud-managed-instances) takes its place when present. |
 | `PAPERCLIP_SETTING_DEFAULTS` | unset | JSON object that replaces the schema default of selected instance settings, e.g. `{"feedbackDataSharingPreference":"allowed"}`. An explicit user choice always wins; only values still sitting at the schema default resolve to yours. Malformed JSON or an invalid value for a known field stops the server from booting; unknown field names are warned about and ignored. |
 
 ---

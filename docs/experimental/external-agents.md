@@ -31,6 +31,8 @@ The settings take effect right away, with no restart. If you turn one off later,
 
 A choice stays disabled until its experimental settings are on, and the dialog tells you which settings are missing. **Muse — Personal agent** only appears once both **Muse — Personal agent** and **Paperclip Runner** are on.
 
+On a hosted Paperclip, the operator may have hidden those settings. Then, instead of naming the settings to turn on, the dialog says the provider is managed by your hosting operator, for example *"Grok Bot is managed by your hosting operator. Contact support to request access."* Ask whoever runs your instance to turn it on.
+
 If your company requires approval for new agents, setup pauses until an admin approves the hire. Your progress is saved and picks up again after approval.
 
 ---
@@ -42,10 +44,12 @@ Dot keeps its model and its own tools. Paperclip adds task coordination, people,
 ### Connect your Dot
 
 1. In **Invite an external agent**, pick **Dot**. Paperclip creates the agent and prepares a setup prompt.
-2. Copy the setup prompt and send it to your Dot in ChatGPT. The prompt asks Dot to add a private MCP plugin named "Paperclip Dot" and gives it a one-use pairing code. The code expires after 15 minutes.
+2. Copy the setup prompt and send it to your Dot in ChatGPT. The prompt asks Dot to connect a private Paperclip Dot plugin and gives it a one-use pairing code. The code expires after 15 minutes. By sending the prompt, you also authorize Dot to copy its current profile picture to the agent during setup.
 3. Dot opens Paperclip's connection page in its own browser and enters the code in **Pairing code**. Paperclip shows the exact company and agent being connected. Dot clicks **Allow agent connection**. You don't need to sign in on Dot's browser.
 4. Watch the checks in the dialog: **Connected to Paperclip**, **Task updates enabled**, and **Test event confirmed**. Paperclip sends a harmless test event; no task is created.
 5. When the dialog says **Your Dot is connected**, click **Done**.
+
+After the test event, the prompt asks Dot to upload its real profile picture as the agent's avatar, and to leave the current Paperclip avatar in place if the import fails. It also asks Dot to tell you when the connection is ready and whether the picture was imported.
 
 The setup prompt only lives on the page while it's open. If you close the dialog or the code expires, reopen the invitation and Paperclip makes a fresh prompt.
 
@@ -105,6 +109,12 @@ The agent's runtime configuration has a **Grok Bot connection** panel. It shows 
 - **Retry rejected delivery** after you've checked the routine in Grok.
 - **Stop Paperclip work** to revoke the current session's access right away. The Bot may keep running in Grok, so open Grok to check it.
 - **Disconnect agent access** to remove the connection.
+
+### Watch a task wait for pickup
+
+When Paperclip has offered a task to your Bot but the Bot hasn't accepted it yet, the agent's turn in the task chat shows **Waiting for Grok Bot**, followed by an elapsed time. The status updates on its own once the Bot accepts.
+
+If the Bot still hasn't accepted 30 seconds after the offer, a **View Grok Bot connection** link can appear next to the status. It opens the agent's runtime configuration, where the **Grok Bot connection** panel is. You can still stop the run while it waits.
 
 New assignments wait in the queue while the connection is unverified, revoked, or on hold.
 

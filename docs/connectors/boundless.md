@@ -71,6 +71,13 @@ Other adapters (such as Pi, Gemini CLI, and Grok) use their own supported connec
 ## Troubleshooting
 
 - **Insufficient credits on a Team account:** Team accounts draw exclusively from Team credits. If an agent run fails with a budget or credit error even though your personal plan has remaining allowance, add Team credits in Boundless and check **Usage** in Paperclip to verify.
+- **Saving the key fails with a budget notice:** When you save a Boundless key, Paperclip also checks whether the key can spend. If it can't, the form shows a notice whose heading names the problem, with what to do below it:
+  - **This Boundless key has reached its spending limit**: raise the key's budget or create a new key in Boundless API keys.
+  - **This Boundless key has no remaining credit**: add credits in Boundless Billing or check your seat plan allowance.
+  - **This Boundless key has no available budget**: Team keys only spend Team credits and won't use a personal seat plan. Add Team credits in Boundless Billing, or create a Member key in Boundless API keys to use your seat plan.
+
+  The notice links to **Open Boundless API keys** and **Open Boundless Billing**. Fix the key or the credits there, then save again.
+- **Key rejected:** If Boundless rejects the key, the form also shows a **Using a Boundless Team key?** tip. Check the key and its region (US or EU), add Team credits in Billing, or create a Member key to use your seat plan.
 - **Model requires approval (`access: "apply"`):** Some catalog models require explicit approval on Boundless. Request access in your Boundless dashboard before assigning that model to an agent.
 - **Catalog temporarily unreachable:** If Boundless's public catalog cannot be reached, Paperclip serves cached models when available or lets you retry or enter a valid Boundless model ID manually.
 

@@ -157,7 +157,7 @@ The chip is a triage hint, not a verdict. Here's how to clear each variant:
 
 - **Needs decision.** Open the issue and make the decision it is waiting on.
 - **Blocked chain stalled.** Follow the `blocked by` links from the Issue Properties sidebar to the leaf issue. Unblock or cancel that one — the chain will clear on the next heartbeat.
-- **Needs attention.** Read the row: an *Unassigned blocker* needs an agent or human owner; a *Parked blocker* needs its status moved out of backlog; a *Cancelled blocker* needs to be replaced or the dependency removed; a *Review without action path* or *Invalid review participant* needs the Reviewers / Approvers fixed on the parent issue.
+- **Needs attention.** The chip only says **Needs attention**, not which cause it is. A blocker with no owner needs an agent or human assigned; a blocker parked in backlog needs its status moved out of backlog; a cancelled blocker needs to be replaced or the dependency removed; a review with no action path or an invalid review participant needs the Reviewers / Approvers fixed on the parent issue. The search box also matches each cause's name, so you can type one to find those rows: *Unassigned blocker*, *Parked blocker*, *Cancelled blocker*, *Review without action path*, or *Invalid review participant*.
 - **Recovery required.** A *Recovery in progress* row points at an open recovery issue. Resolve that one and the parent will become runnable again.
 - **External wait.** Someone outside the system owes you action. Use the owner column to chase them, or take the work on yourself.
 - **Owner paused.** The assigned agent has been paused or otherwise made uninvokable. Resume the agent or reassign.

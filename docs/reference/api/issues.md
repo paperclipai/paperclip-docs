@@ -717,6 +717,7 @@ Rules:
 - When a user checks out a task that has no assignee for an agent, the task's `responsibleUserId` becomes that user, with the same exceptions for conversation tasks and personal dashboard conversations as [Update Issue](#update-issue).
 - If the same agent already owns the task, checkout is idempotent.
 - If a previous checkout run crashed and is no longer active, the server can adopt the stale lock when the caller includes the prior checkout status in `expectedStatuses`.
+- If the run the checkout names no longer exists, checkout is rejected with `409 Conflict`, `Checkout run no longer exists`, and code `checkout_run_not_found` with the `runId`, and the task is left as it was.
 - If the task was created by a routine and adopting the stale lock would give it the routine's execution slot while another open task from that routine already holds the slot, checkout is rejected with `409 Conflict` and *"Another execution for this routine is already in progress"*, and the task is left as it was.
 
 The common reclaim pattern after a crash is to include `in_progress` in `expectedStatuses` and send the new run id in the `X-Paperclip-Run-Id` header.
@@ -1709,6 +1710,8 @@ After a terminal action, the interaction is sealed — further responses are rej
 
 Accepting a card that gates a tool call can fail if the tool or connection changed after the review. You get `409` with `code: "approved_tool_target_changed"` and an `error` such as `Tool definition or connection changed; request a new review`. Other `4xx` rejections from the [tool gateway](./tool-gateway.md) also keep their status, code, and `details`. Gateway server failures still return `500` with `Internal server error`.
 
+On a card for a destructive tool with a linked board approval, accepting the card also approves that approval, and rejecting it rejects the approval, so nobody has to approve the action a second time. See [Destructive actions are approved once](./tool-gateway.md#destructive-actions-are-approved-once).
+
 ### Set a card aside: dismiss
 
 When you don't want to answer a card right now but don't want it nagging you either, a person can **dismiss** it. This is what the task conversation calls when you close a request's form above the composer.
@@ -1961,6 +1964,8 @@ Send the usual [Retry](#retry-a-task) body with `"retryAction": "move_forward"`.
 | `providerFailure` | Present when a model provider reported the failure on a Paperclip Runner run. Holds `schema`, `provider`, `phase` (`startup` or `turn`), `category` (`rate_limit`, `quota_exhausted`, `authentication`, `permission`, `model_unavailable`, `invalid_request`, `overloaded`, `timeout`, or `unknown`), `message`, and `retryability` (`transient`, `requires_action`, or `unknown`), plus `providerCode`, `httpStatus`, `requestId`, and `retryAt` when available. |
 | `workspaceFailure` | Present as `{ "message": "..." }` when the run failed, or is waiting on a retry, with `workspace_validation_failed`. |
 | `setupFailure` | Present when a configured workspace setup command exited non-zero before the agent started (`setup_failed`), including on the scheduled retry that follows. Holds `step` (`workspace_provision`, `workspace_seed`, or `workspace_runtime_provision`), `command` (up to 200 characters), `exitCode` (or `null`), `output` (the last 300 characters, or `null`), and `message`, such as `The project's workspace provision command "bash ./scripts/provision-worktree.sh" failed with exit code 127: …`. |
+
+When a queued run is held because the previous run's cleanup didn't finish automatically, `interruption` can report `state: "failed"` with `canRetry: false` and a `retryWait` with the reason `previous_run_cleanup_required`. Its `message` asks you to inspect or reconcile the previous run before this turn can start.
 
 The `providerFailure` and `workspaceFailure` messages are redacted and limited to 4,000 characters. `setupFailure` is redacted too, with secrets removed from the command and output before they're shortened. If Paperclip can't redact them, it leaves all three fields out.
 

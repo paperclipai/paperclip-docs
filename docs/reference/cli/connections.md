@@ -36,6 +36,8 @@ paperclipai connections search
 
 The result is written to stdout as JSON. Without `--json` it is compact single-line JSON; with `--json` it is pretty-printed.
 
+Searching for an AI provider, such as Boundless or OpenRouter, also lists the saved AI connections for it that you're allowed to read, in the result's `savedConnections`. Reuse an entry whose `status` is `connected` when you hire or configure an agent, instead of asking someone to connect the provider again. The fields are described in [Connection Intents](../api/connection-intents.md).
+
 ### When a service is only reachable through an external provider
 
 Built-in apps come first. If the catalog has a native app for what you searched, that is what comes back, unless the user explicitly asked for a particular provider. When it doesn't, the search can offer the same app **through an external provider** (an MCP aggregator such as Arcade) instead. Those results carry a service slug of the form `via:<provider>:<app>`, and the result's `instruction` tells the agent to ask the user which provider to use, with "None for now" as an option.

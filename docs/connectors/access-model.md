@@ -139,7 +139,7 @@ An agent calling an **Ask first** action does not get an error and does not get 
 You answer it from the **Review** tab on the connection's page, where it shows as **Waiting for your OK**, or from the company-wide **Reviews** page, which opens from the shortcut at the top of **Plugins**. Three answers:
 
 - **Allowed once** — the call runs this time, and nothing else changes.
-- **Always allowed** — the call runs, and Paperclip creates a **trust rule** so matching calls stop asking.
+- **Always allowed** — the call runs, and Paperclip creates a **trust rule** so matching calls stop asking. This answer isn't offered for a destructive action.
 - **Declined** — the call does not run.
 
 Trust rules are visible and revocable afterwards. [Answer a connector review request](review-requests.md) covers the flow from both sides.

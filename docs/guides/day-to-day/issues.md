@@ -40,7 +40,7 @@ Open **Tasks** to see the work across your company. The API calls these records 
 
 2. **Use the filters to narrow down**
 
-   The **Filter** button in the toolbar lets you filter by **Status**, **Priority**, **Responsible**, **Creator**, **Project**, and **Labels**. This becomes essential once you have more than a handful of issues running at once.
+   In the Coordinator workspace's organization views, such as **All tasks**, the **Filter** button in the toolbar lets you filter by **Status**, **Visibility**, **Updated**, **Project**, **Creator**, **Assignee**, and **Label**. To filter by a label expression such as `stage=verified`, type it in the **Label** search box and select the **Filter: stage=verified** row that appears. This becomes essential once you have more than a handful of issues running at once.
 
    The filter menu no longer has a Workspace section. To narrow the list to one workspace, click a workspace name in the list or group by **Workspace**. Saved links that include a workspace still open the same filtered list.
 
@@ -679,9 +679,11 @@ Implementation reference: [privacy actions](https://github.com/paperclipai/paper
 
 When something changes on a task while you're looking at another page, a notification can pop up in the corner. You only get these for tasks you're part of: tasks you created, commented on, are assigned to, or were @-mentioned in. Just viewing a task, or being its responsible user, doesn't count. Activity on other people's work still updates your lists, but quietly.
 
+While the setup screens for a new company are open, notifications don't pop up over them.
+
 Each notification shows who made the change, with their name and avatar, whether it was a person or an agent. You don't get notifications for your own actions.
 
-For a change to the task, the notification's heading is the task's title, and the line under it says what happened, for example *changed status from to do to in progress*, *set priority to high*, or *reassigned the task*. For a comment, the heading is who wrote it, and the line under it shows the start of the comment as plain text. Click **View task** to open it. An update that changes none of the status, priority, assignee, or description doesn't pop up a notification.
+For a change to the task, the notification's heading is the task's title, and the line under it says what happened, for example *changed status from to do to in progress*, *set priority to high*, or *reassigned the task*. For a comment, the heading is who wrote it, and the line under it shows the start of the comment with its formatting, such as bold text, code, and links. An image in the comment shows as *Image:* and its description instead of the picture. Click **View task** to open it. An update that changes none of the status, priority, assignee, or description doesn't pop up a notification.
 
 ---
 
