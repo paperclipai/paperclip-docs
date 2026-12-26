@@ -1,5 +1,5 @@
 ---
-paperclip_version: v2026.1224.0-beta.0
+paperclip_version: v2026.1207.0
 seo_title: Set Up a GitHub App Bot Identity
 seo_description: Create a least-privilege GitHub App for your Paperclip agent in 5 minutes and verify it opens Draft PRs as my-bot[bot] without personal credentials.
 ---
@@ -7,8 +7,6 @@ seo_description: Create a least-privilege GitHub App for your Paperclip agent in
 # Give Your Paperclip Agent Its Own GitHub App Bot Identity
 
 ![5-Minute GitHub App Bot Identity tutorial — two Cliptoon agents completing Create App, Install, and Connect](../user-guides/screenshots/light/heroes/github-app-bot-identity-tutorial-hero.png)
-
-> **Availability:** GitHub App (Bot identity) is available in Paperclip beta and nightly builds and is coming in the next stable release. It isn't in v2026.1221.0 or earlier, so you won't see the option there. To use it now on a self-hosted install, run `paperclipai update --beta`. See [Update Paperclip](../how-to/update-paperclip.md).
 
 In about five minutes, you can give a Paperclip coding agent its own dedicated GitHub App (`my-bot[bot]`) so it opens Draft PRs with 1-hour, single-repo tokens instead of sharing your personal GitHub credentials.
 
