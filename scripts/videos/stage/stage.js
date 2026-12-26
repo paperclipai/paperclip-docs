@@ -48,8 +48,9 @@ export function endCard(root, d, theme, t0) {
 window.load = async (d, theme) => {
   document.documentElement.dataset.theme = theme;
   Object.assign(stage.style, { width: `${d.size[0]}px`, height: `${d.size[1]}px` });
-  const body = await FORMATS[d.format](stage, d, theme);
-  const first = titleCard(stage, d, theme, d.intro - .4), last = endCard(stage, d, theme, d.cut.end);
+  const design = d.design ? await import(`./designs/${d.design}.js`) : null;
+  const body = await (design?.default ?? FORMATS[d.format])(stage, d, theme);
+  const first = design?.ownTitle ? () => {} : titleCard(stage, d, theme, d.intro - .4), last = endCard(stage, d, theme, d.cut.end);
   total = d.cut.end + d.outro;
   draw = async (t) => { await body(t); first(t); last(t); };
   await Promise.all(["600 40px 'Inter Tight'", "400 20px Inter", "500 20px Inter", "400 20px 'JetBrains Mono'", "500 20px 'JetBrains Mono'"].map((f) => document.fonts.load(f)));
