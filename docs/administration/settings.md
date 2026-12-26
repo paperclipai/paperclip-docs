@@ -84,6 +84,10 @@ Three status boxes summarize readiness:
 
 These fields are informational. To change them you change the deployment itself — see [Environment Variables](../reference/deploy/environment-variables.md).
 
+### Grok Bot
+
+Lets organizations on this instance connect an existing Grok Bot as an agent. It's off until you turn it on, and it needs authenticated public HTTPS. Grok doesn't report usage or costs. Turning it off stops new assignments and blocks calls from connected Bots. This switch used to be on the Experimental page. When a hosting operator manages it, the section says *"Managed by your hosting operator."* and the switch is locked; an operator can also hide the section. To connect a Bot, see [External agents](../experimental/external-agents.md#grok-bot).
+
 ### Censor username in logs
 
 Hides the username segment inside home-directory paths and similar operator-visible log output. Useful if you're sharing screen recordings or pasting transcripts. Off by default. Note that bare username mentions outside of path strings are not masked in the live transcript view — this is a best-effort filter, not a guarantee.
@@ -230,36 +234,25 @@ Turning one on is not dangerous in the "this will break your data" sense — but
 
 ### The available flags
 
-Open **Settings → Experimental**. The page groups its toggles into up to three sections and lists the cards alphabetically within each one. Where a flag has its own page in the [Experimental](../experimental/overview.md) section (or elsewhere in these docs), the name links to it.
+Open **Settings → Experimental**. The instance-wide toggles come first, followed by up to two headed sections, and most cards are in alphabetical order. Where a flag has its own page in the [Experimental](../experimental/overview.md) section (or elsewhere in these docs), the name links to it.
 
 Below the warning, before those sections, sit two personal cards. They change things for you only, not for the rest of the instance:
 
 - **Legacy UI** brings back the previous colors, typography and agent portraits. It's off, so you get the refreshed look, until you turn it on. It applies only to the browser you set it in, and flipping it reloads the page. If your browser blocks site storage, the card shows *"Couldn’t save Legacy UI. Allow site storage in your browser and try again."*
 - **[Classic workspace](../experimental/coordinator-workspace.md#use-the-classic-workspace-instead)** swaps the standard Coordinator workspace for the previous interface across every company on the instance. It's off by default, and old Coordinator experiment settings don't turn it on.
 
-**Experimental features** — *"Optional product features that are still being evaluated."*
+The first group of instance-wide toggles has no heading of its own:
 
 - **Beta skills** — lets agents pin beta releases of the Paperclip core skill. Turning it off returns every agent to the default live skill, without removing the pins you saved.
 - **[Built-in Agents](../reference/api/built-in-agents.md)** — shows Paperclip-managed built-in agent surfaces (built-in roster badges and the built-in agent setup controls) and makes the built-in-agent API available. Turn it on before you provision `briefs`, `learning`, or `reflection-coach`; with it off, the built-in-agent routes return `404 Not Found`.
 - **[Chat connectors](../connectors.md#chat-channels-experimental)** — connect agents to Slack, Discord, Microsoft Teams, and Telegram conversations. Turning it off hides chat setup. Existing chat connections are not removed, but Slack tools on a task bound to a Slack thread and Slack search are refused with *"Chat connectors are disabled"*, and a person's board comment is copied to the bound Slack thread only when it wakes the agent. AgentMail, GitHub review bots, and [Speko](../connectors/speko.md) voice are unaffected.
 - **[Combined Inbox + Task List](../experimental/task-chat.md#an-optional-combined-task-list)** — in the Classic workspace, folds Inbox into **Tasks**: one Tasks row carries the unread badge, and a **Views** menu reaches every personal and organization task view. Coordinator always includes personal views in Tasks.
-- **[Decisions](../guides/day-to-day/decisions.md)** — shows the **Decisions** item in the Classic workspace's main sidebar, the attention home that surfaces the tasks awaiting your input. Coordinator always has **Inbox**.
-- **[Enable Environments](../experimental/environments.md)** — environment management in company settings, plus project and agent environment assignment (including custom sandbox images).
-- **[Enable External Objects](../experimental/external-objects.md)** — detects external URLs in issues and shows live status for referenced pull requests, tickets, and other work objects.
 - **[Enable Isolated Workspaces](../experimental/isolated-workspaces.md)** — execution-workspace controls in project configuration and isolated (git-worktree) checkouts for task runs. If you're not using isolated workspaces, leave this off. Once it's on, a **Use Isolated Workspaces By Default** card appears at the bottom of this section.
-- **Experimental fast responses** — allows short acknowledgements while agents begin work. You configure them in **Settings → Connections**; the **Connections** page itself no longer depends on this flag. Fast-response cost history appears under **Audit → Costs → Fast responses** (see [Costs](../guides/day-to-day/costs.md#fast-responses)).
 - **[Experimental File Viewer](../experimental/file-viewer.md)** — task-detail controls for browsing and previewing workspace files.
-- **First task: propose with a plan document** — when someone's first request is a single task, the chief of staff writes a short plan document and a checkbox card instead of a one-card confirmation. Applies to organizations created after you flip it.
-- **[Grok Bot](../experimental/external-agents.md)** — connect an existing Grok Bot as an agent. Needs Paperclip Runner and authenticated public HTTPS. Usage isn't reported. Turning it off blocks Grok calls and new dispatch.
-- **[Memory connectors](../connectors/memory-connectors.md)** — exposes Mem0, Zep, Supermemory, Cognee, and Honcho setup. Hiding setup does not stop saved connections.
-- **[Muse — Personal agent](../experimental/external-agents.md)** — connect your personal Meta Muse: pair it, detect its receiver, and verify a background reply before assigning tasks. Needs Paperclip Runner and an authenticated instance with a public HTTPS URL. Provider usage and cost aren't available. Turning it off blocks new work.
+- **[Muse — Personal agent](../experimental/external-agents.md)** — connect your personal Meta Muse: pair it, detect its receiver, and verify a background reply before assigning tasks. Needs an authenticated instance with a public HTTPS URL. Provider usage and cost aren't available. Turning it off blocks new work.
 - **[OpenAI Dot](../experimental/external-agents.md)** — adds OpenAI Dot as a standalone agent choice. Pair your Dot and verify event delivery before assigning work. Needs an authenticated instance with a public HTTPS URL. Turning it off blocks Dot calls and new work, but saved connections are kept.
-- **[Paperclip Runner](../reference/adapters/paperclip-runner.md)** — lets agents select the experimental Rust Paperclip Runner. On by default on self-hosted instances and off by default on Cloud unless managed configuration changes it. Turning it off hides the choice without affecting existing native runs. Codex, Claude Code, OpenCode, and Pi are the exceptions: the server resolves new agents on those harnesses to the Runner on supported macOS and Linux hosts whether or not this card is on (OpenCode and Pi stay on the Legacy runner on Linux ARM64), unless you create the agent through the API or CLI with the `legacy` runner. The card still gates the Runner's other providers, such as Muse and Grok Bot.
 - **[Record Databases](../experimental/record-databases.md)** — shows the Databases web UI at `/records` for browsing and editing typed company databases. Once it's on, the card has an **Open Databases** button. Turning it off hides the web UI only; agent APIs, CLI commands, and existing data stay active.
 - **[Simplified English Interactions](../reference/skills/optional/content/simplified-english.md)** — tells agents to write confirmations, questions, suggested tasks, and checkbox prompts in ASD-STE100 Simplified Technical English, with brief context on what each decision needs.
-- **[Status Cards](../experimental/status-cards.md)** — the shared status-card board and its gated API. Enabling Status Cards also enables Summaries.
-- **Streamlined UI** — **on by default**. The simplified main sidebar, shared Tasks and Inbox presentation, focused task detail layout, and contextual navigation across Agents, Routines, Skills, and Settings. Turning it off restores the legacy shell and navigation for people in the Classic workspace; task and page data are unchanged. Coordinator always uses the streamlined shell, though a few page layouts still follow this setting there.
-- **[Summaries](../reference/api/summary-slots.md)** — Summarizer-generated status slots on project and workspace pages, with on-demand refresh and revision history. Status Cards requires Summaries, so disabling Summaries also disables Status Cards.
 
 **Chat connectors** is on by default on Paperclip Cloud and off by default on self-hosted instances. A value saved on the instance, or one set by managed configuration, still takes precedence.
 
@@ -291,7 +284,17 @@ If you're coming from an older release, a few toggles you may remember are gone:
 - **[Auto-Create Recovery Tasks](../experimental/auto-create-recovery-tasks.md)** — retired, along with its preview and run actions.
 - **[Cloud Sync](../experimental/cloud-sync.md)** — retired, toggle included. To move a company between instances, use [company Import/Export](../how-to/back-up-and-restore-a-company.md).
 - **Smoke Lab** — retired, toggle included.
-- **Streamlined Left Navigation Bar** — replaced by **Streamlined UI**.
+- **Streamlined Left Navigation Bar** — replaced by **Streamlined UI**, which is now standard too.
+- **[Paperclip Runner](../reference/adapters/paperclip-runner.md)** — no toggle any more. It's available on every instance, Cloud included. `enableNativeRunner` remains as a compatibility key, and stored or managed values are ignored.
+- **[Enable Environments](../experimental/environments.md)** — no toggle any more. Manage environments under **Settings → Environments**. `enableEnvironments` remains as a compatibility key, and stored or managed values are ignored.
+- **[Grok Bot](../experimental/external-agents.md)** — moved to the [General](#grok-bot) page.
+- **Streamlined UI** — no toggle any more. `enableStreamlinedUi` remains as a compatibility key, and stored or managed values are ignored.
+- **[Enable External Objects](../experimental/external-objects.md)**, **Experimental fast responses**, **[Memory connectors](../connectors/memory-connectors.md)**, and the **Dreamdata connector** — no toggles any more. Their keys (`enableExternalObjects`, `enableFastResponses`, `enableMemoryConnectors`, `enableDreamdataConnector`) remain as compatibility keys, and stored or managed values are ignored.
+- **Interactive Decision Views** — no toggle any more. `enableInteractiveDecisionViews` remains as a compatibility key, and stored or managed values are ignored.
+- **Decisions** — retired, toggle included. The Classic workspace's main sidebar no longer has a **Decisions** item.
+- **Status Cards** and **Summaries** — removed, along with their toggles.
+- **First task: propose with a plan document** — removed, toggle included.
+- **Cloud starter inference** — no toggle any more.
 
 Toggles take effect immediately on save. If one misbehaves, flip it back off — no migration is required.
 
@@ -312,12 +315,12 @@ The keys you can list:
 - **Company sub-tabs and sections** — `company.secrets.vaults`, `company.secrets.proposals` (hide one tab while the Secrets page stays up), and `company.connections.fastResponses`, which hides the fast-response section of **Connections** and the **Fast responses** view under **Costs**. That key also floors the fast-response configuration API.
 - **Instance General sections** — `instance.general.deploymentStatus`, `instance.general.censorUsernameInLogs`, `instance.general.backupRetention`, `instance.general.feedbackDataSharingPreference`, `instance.general.signOut`. Field-backed sections also floor writes to that field; `deploymentStatus` and `signOut` are read-only UI. The old `instance.general.keyboardShortcuts` key no longer exists — keyboard shortcuts are always on — so if it's still in your list, Paperclip ignores it and logs a warning.
 - **Experimental flags** — `instance.experimental.<flagKey>` for any individual flag, or hide the whole page with `instance.experimental`.
-- **Every experimental flag, now and later** — `instance.experimental.*`. The wildcard hides every toggle in the server's own feature catalog, so toggles added by a future upgrade arrive hidden too, with no change to your environment. The Experimental page itself stays reachable. To keep a few toggles available, add exceptions prefixed with `!`, such as `!instance.experimental.enableEnvironments`.
+- **Every experimental flag, now and later** — `instance.experimental.*`. The wildcard hides every toggle in the server's own feature catalog, so toggles added by a future upgrade arrive hidden too, with no change to your environment. The Experimental page itself stays reachable. To keep a few toggles available, add exceptions prefixed with `!`, such as `!instance.experimental.enableRecords`.
 
-For example, this leaves only the Environments toggle on the Experimental page and hides the Plugins page:
+For example, this leaves only the Record Databases toggle and the two personal cards on the Experimental page and hides the Plugins page:
 
 ```sh
-PAPERCLIP_HIDDEN_SETTINGS='instance.plugins,instance.experimental.*,!instance.experimental.enableEnvironments'
+PAPERCLIP_HIDDEN_SETTINGS='instance.plugins,instance.experimental.*,!instance.experimental.enableRecords'
 ```
 
 Exceptions only loosen the wildcard. If you also list a toggle explicitly, or hide the whole `instance.experimental` page, that wins no matter what order the entries are in — and an exception without the wildcard does nothing. Hiding a toggle never changes its value: the setting keeps whatever it was set to, and the settings API still lets you read it, but trying to change it returns `403` with `settings_operator_managed`. Images that predate wildcard support ignore the wildcard and its exceptions, so during a rolling upgrade keep any explicit per-toggle entries until every image is on the newer release.

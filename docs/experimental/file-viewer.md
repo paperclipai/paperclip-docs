@@ -37,6 +37,7 @@ The viewer opens in the task's side panel (if you use the [Classic Task Interfac
 - **File mode** — a resizable file-tree sidebar on the left and a preview on the right:
   - **Text and code** render with line numbers. If you arrived via a deep link with a line number, that line is highlighted and scrolled into view.
   - **Markdown** gets a toggle between **Rendered** and **Raw**.
+  - **HTML** pages open rendered, with a **Raw** button for the source. For an HTML file over 512 KB, **Raw** is turned off: *"Raw source view is unavailable for HTML files over 512 KB. Download the file to inspect the source."*
   - **Images and video** preview inline.
 
 Header controls in file mode: **Download**, **Copy file contents**, **Copy link to this file view**, and **Close**. The copied link encodes the file, line, and workspace, so a teammate who opens it lands on exactly what you're looking at. If you opened a file from browse mode, **Back to files** (or Esc) returns to the list.
@@ -49,7 +50,7 @@ The flag is purely a UI gate. Turning it off hides the header button, shortcut, 
 
 - The task needs a **local workspace**, or one kept in [remote workspace storage](../reference/deploy/storage.md#remote-task-workspaces). For those, the file list says whether you're browsing the **Live workspace** or a **Saved copy** and when it was saved. If the live sandbox has unsaved changes and can't be reached, the viewer says so instead of showing an older saved copy as current. Other remote workspaces show *"Remote workspace preview coming soon"*; if an isolated worktree has been cleaned up, the viewer says so instead of previewing.
 - **Large saved copies still open.** Paperclip reads a **Saved copy** one file at a time and checks each file against the copy's recorded fingerprint, so you can list and open files from a big repository's saved workspace without waiting for the whole copy to unpack. The changed-files list is the exception: it still unpacks the copy, so on a very large one it reports `changed_unavailable` while browsing and opening files keep working.
-- **Size caps**: text files up to 512 KB, images/video up to 10 MB. Larger files report *"File is too large to preview"* (you can still download).
+- **Size caps**: text files up to 512 KB, HTML files (`.html`, `.htm`) up to 10 MB, images/video up to 10 MB. Larger files report *"File is too large to preview"* (you can still download).
 - **Sensitive paths are blocked.** The viewer refuses secret-shaped files (`.env`, SSH keys, `.npmrc`, `.netrc`, kubeconfig, anything under `.aws`/`.ssh`/`.docker`/`.kube`) and skips `.git` and `node_modules`. Path traversal outside the workspace is rejected.
 - The viewer is **read-only** — browse, preview, copy, download. No editing.
 - Big folders page 100 items at a time with a *"Load more from this folder"* control.

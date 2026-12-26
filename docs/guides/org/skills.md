@@ -57,7 +57,7 @@ Skills keep the base context small. An agent with 10 skills doesn't load all 10 
 
 ## Adding a skill
 
-Skills are managed from the company-level **Skills** page. Tabs under the toolbar switch between **Installed**, **Discover**, and **My Skills**; **Sources** lives in the **New** menu (see below). If **Streamlined UI** is turned off in Experimental settings, a side menu switches between **Installed**, **Discover**, **Sources**, and (under **Author**) **My Skills** instead. The **Installed skills** view shows every skill in your library as a card, with how many agents use it and where it came from. Click a card to open that skill's detail page.
+Skills are managed from the company-level **Skills** page. Tabs under the toolbar switch between **Installed**, **Discover**, and **My Skills**; **Sources** lives in the **New** menu (see below). The **Installed skills** view shows every skill in your library as a card, with how many agents use it and where it came from. Click a card to open that skill's detail page.
 
 Above the cards you'll find a **Search installed skills…** box, a **Sort** menu, a scan button (the circular arrow), and two buttons: **New folder**, for organizing your library, and **+ New ▾**. Every way of adding a skill starts from the **New** menu:
 
@@ -65,7 +65,7 @@ Above the cards you'll find a **Search installed skills…** box, a **Sort** men
 - **Discover skills** — browse skills from every available source.
 - **Import from GitHub** — link a repository under **Sources**.
 - **Manage sources** — open the **Sources** list.
-- **Import from path or URL** — paste a local path, GitHub URL, or `skills.sh` command.
+- **Import from path or URL** — paste a local path, GitHub URL, or HTTPS URL.
 - **Import skills from project** — scan a project's workspaces for skills.
 
 The sections below walk through each one, depending on where your skill is coming from.
@@ -74,7 +74,7 @@ The sections below walk through each one, depending on where your skill is comin
 
 If your skills live in a GitHub repository, the best home for them is **Skills → Sources**. Choose **New → Import from GitHub**, pick a repository, tick the skills you want, and Paperclip keeps them linked to that repository and up to date as it changes. [Sync skills from a GitHub repository](#sync-skills-from-a-github-repository) below walks through it. If the repository is already attached to one of your projects, its skills are imported for you — see [Skills from your project repositories](#skills-from-your-project-repositories).
 
-You can also choose **New → Import from path or URL**. That opens an **Import a skill** dialog with one field — paste a GitHub URL (or a `skills.sh` install command) and click **Import**. The dialog also links out to **Browse skills.sh** and **Search GitHub** if you're still looking for something. A plain GitHub repository, folder, or `SKILL.md` URL is filed under **Sources** too, so it gets the same refresh controls. GitHub-sourced skills are pinned to a specific commit — you can check for updates and upgrade the pin from the skill detail pane.
+You can also choose **New → Import from path or URL**. That opens an **Import a skill** dialog with one field — paste a GitHub URL and click **Import**. The dialog also links out to **Search GitHub** if you're still looking for something. A plain GitHub repository, folder, or `SKILL.md` URL is filed under **Sources** too, so it gets the same refresh controls. GitHub-sourced skills are pinned to a specific commit — you can check for updates and upgrade the pin from the skill detail pane.
 
 ![The Installed skills view, with the search box, Sort menu, scan button, and the New and New folder buttons above Larkspoon's skill cards, starting with Code Review, Larkspoon Voice and Incident Response](../../user-guides/screenshots/light/skills/add-skill-dialog.png)
 
@@ -88,9 +88,11 @@ You can also paste a local path (Linux, WSL, or Windows) into the **Import from 
 
 For safety, a local path has to sit inside a folder Paperclip already knows about: your company's managed skills folder, one of your project workspaces, or the folder Paperclip cloned a project into for you (a managed checkout). That last one means a project Paperclip checks out on your behalf can import its own skills in place, even if it has no workspace registered. A path anywhere else is refused with *"Local skill source is outside approved company workspace roots"* — add the folder as a project workspace first, or copy the skill somewhere Paperclip manages.
 
-### 4. Import from the skills.sh marketplace
+### 4. Skills from skills.sh
 
-[skills.sh](https://skills.sh) is a community catalog of ready-made skills. Each listing provides a copy-ready install command; paste it into **New → Import from path or URL** and Paperclip imports the skill along with its source metadata (you will see a small skills.sh badge on the skill row).
+Paperclip no longer imports skills from skills.sh. If you paste a `skills.sh` link or an `npx skills add` command into **Import from path or URL**, the import fails and Paperclip asks you to use a GitHub URL, HTTPS URL, or local path instead. When the skill you want lives in a GitHub repository, import that repository as described in [Import from a GitHub repository](#1-import-from-a-github-repository).
+
+Skills you imported from skills.sh earlier stay in your library, read-only as before.
 
 ### 5. Import skills straight from a project
 
@@ -146,7 +148,7 @@ Because these skills come from Paperclip, the app knows exactly which version yo
 
 Plenty of teams already keep their skills in a GitHub repository, reviewed through pull requests like everything else. **Sources** lets you point Paperclip at that repository, choose which skills to bring in, and keep them current as the repository moves on — without retyping URLs or losing track of where each skill came from. The page's tagline sums up the default: *"Skills from your repositories stay up to date automatically."*
 
-You'll find it through **Import from GitHub** and **Manage sources** in the Skills page's **New** menu (or under **Sources** in the Skills side menu if Streamlined UI is turned off).
+You'll find it through **Import from GitHub** and **Manage sources** in the Skills page's **New** menu.
 
 ### Add a repository
 
@@ -258,15 +260,6 @@ Open it from a skill in your library, or from the **My Skills** tab on the Skill
 
 The **My Skills** tab (`/skills/studio`) is headed *"Skills you can open, edit and test in Studio."* It shows the skills in your library as cards, most recently updated first. It has the same toolbar as the other tabs, with a **Search my skills…** box. Click a card and the skill opens straight in Studio rather than on its detail page. If there's nothing there yet, you'll see *"No skills yet. Create a skill to start working in Studio."*
 
-### The landing page
-
-If **Streamlined UI** is turned off, landing on `/skills/studio` without a skill selected gives you two lists to get back to work fast instead:
-
-- **Recently visited** — the skills you opened in Studio on this browser.
-- **Recently updated** — the skills the company changed most recently, each row showing when it was updated and a small avatar of whoever last edited it.
-
-There's a skill picker in the header (searchable by name, slug, or key) and a **New skill** button. If the company has no skills at all yet, you get an empty state with **Create a new skill** instead.
-
 ### Three panes
 
 Once a skill is open, Studio splits into three panes. Drag the dividers to resize them; your layout is remembered for next time. On a narrow screen the three panes become tabs instead.
@@ -347,7 +340,7 @@ After a version conflict, the agent rereads the skill and uses a new retry key f
 
 ## Skills from connected apps
 
-Some apps ship their own skills. When an MCP server you've connected publishes skills, Paperclip picks them up each time it refreshes the connection's actions, and lists them on the **Skills** page under **Skills from connected apps**. The section sits above the skill cards on the **Installed** and **Discover** tabs. If **Streamlined UI** is turned off, the page's tabs are **All**, **Installed**, **Catalog**, and **Bundled** instead, and the section sits above the cards on each of them. It only appears once a connected app has published a skill. See [Cards and skills from MCP servers](../../connectors/custom-mcp-servers.md#cards-and-skills-from-mcp-servers) for which servers can do this.
+Some apps ship their own skills. When an MCP server you've connected publishes skills, Paperclip picks them up each time it refreshes the connection's actions, and lists them on the **Skills** page under **Skills from connected apps**. The section sits above the skill cards on the **Installed** and **Discover** tabs. It only appears once a connected app has published a skill. See [Cards and skills from MCP servers](../../connectors/custom-mcp-servers.md#cards-and-skills-from-mcp-servers) for which servers can do this.
 
 Nothing reaches your agents automatically. The section's header says it plainly: *"Agents that use an app get its skills only after you approve them."*
 

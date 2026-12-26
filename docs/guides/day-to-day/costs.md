@@ -329,7 +329,7 @@ Decision requests count against your budgets like any other spend: the company b
 
 ### Fast responses
 
-**Fast responses** is an experimental feature: when someone sends an agent a message, a small model posts a short acknowledgement while the agent starts work. It's off by default; an instance admin turns it on with **Experimental fast responses** in the instance's experimental settings, and you then configure it under **Company Settings → Connections**.
+With **Fast responses**, a small model can post a short acknowledgement when someone sends an agent a message, while the agent starts work. There's no experimental setting to turn on first: on a self-hosted instance, you set it up in the **Fast response** section under **Settings → Connections**. See [Connections → Fast responses](../../administration/company.md#fast-responses).
 
 The **Fast responses** view on the Costs tab lists those acknowledgements in the same table as **Decisions**, with an extra **Connection** column showing which connection paid for each one.
 

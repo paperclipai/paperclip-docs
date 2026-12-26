@@ -10,7 +10,6 @@ You can let agents recall and save conversation context in Honcho. Choose the wo
 
 ## Before you connect
 
-- Enable **Memory connectors** under **Settings → Experimental**. It is off by default; see [Memory connectors](memory-connectors.md).
 - An organization and API key from the [Honcho dashboard](https://app.honcho.dev).
 - The workspace ID that agents should use.
 
@@ -45,13 +44,10 @@ Give an eligible agent the workspace's intended peer and session context, and as
 
 | Problem | Check |
 | --- | --- |
-| Honcho is absent from the catalog | Enable **Memory connectors**. |
 | New setup will not finish | Enter the required **Honcho workspace** as well as the key. |
 | An older connection has tools but no instructions | Complete its saved workspace configuration. |
 | Retrieval returns the wrong context | Check the configured workspace and the peer or session named in the task. |
 | Calls fail | Check the key and its provider-side access. |
-
-Turning off the experimental setting leaves saved connections running and allows reconnecting. Paperclip does not create an automatic memory scope from an agent's identity or upload conversations in the background.
 
 ## Related guides
 

@@ -6,7 +6,7 @@ seo_description: Install and verify Paperclip's pinned Cursor, Pi, Kimi Code, an
 
 # Runtime Commands
 
-Prepare a host to run Cursor, Pi, Kimi Code, or Google Antigravity through the experimental [Paperclip Runner](../adapters/paperclip-runner.md). Runtime setup downloads and verifies the pinned runtime; it makes no model calls.
+Prepare a host to run Cursor, Pi, Kimi Code, or Google Antigravity through [Paperclip Runner](../adapters/paperclip-runner.md). Runtime setup downloads and verifies the pinned runtime; it makes no model calls.
 
 ```sh
 paperclipai runtime setup cursor
@@ -72,9 +72,9 @@ Paperclip uses this runtime for the experimental **Google Antigravity swarm**, a
 
 ## Configure the agent
 
-After setup, enable **Paperclip Runner** in Experimental settings if required by your deployment. Choose the `paperclip_runner` adapter, **ACP agents**, and **Cursor**, then select an explicit model and a Cursor session mode.
+After setup, choose the `paperclip_runner` adapter, **ACP agents**, and **Cursor**, then select an explicit model and a Cursor session mode.
 
-Setup does not sign you in to Cursor, change an agent's adapter, or migrate a legacy `cursor` agent. Configure Cursor credentials separately and use **Test Environment** before starting work. See [Cursor on Paperclip Runner](../adapters/cursor-local.md#cursor-on-paperclip-runner).
+Setup does not sign you in to Cursor, change an agent's adapter, or migrate a legacy `cursor` agent. Configure Cursor credentials separately and use **Test** in the agent's adapter settings before starting work. See [Cursor on Paperclip Runner](../adapters/cursor-local.md#cursor-on-paperclip-runner).
 
 ## Troubleshooting
 

@@ -65,7 +65,7 @@ Recognised `metadata` sub-fields (all optional):
 | `metadata.skillKey` / `metadata.canonicalKey` / `metadata.paperclipSkillKey` | Carry a canonical key across imports. |
 | `metadata.paperclip.skillKey` / `metadata.paperclip.key` | Same, nested under a `paperclip` block. |
 | `metadata.sourceKind` | One of `paperclip_bundled`, `github`, `skills_sh`, `url`, `local_path`, `project_scan`, `managed_local`, `catalog`. |
-| `metadata.sources[]` | List of source descriptors written by skills.sh and similar packagers. Each entry can include `kind` (`github-dir`, `github-file`, `url`), `repo`, `path`, `commit`, `trackingRef`, `hostname`, `url`, `rawUrl`. |
+| `metadata.sources[]` | List of source descriptors written by skill packagers. Each entry can include `kind` (`github-dir`, `github-file`, `url`), `repo`, `path`, `commit`, `trackingRef`, `hostname`, `url`, `rawUrl`. |
 | `metadata.owner` / `metadata.repo` / `metadata.ref` / `metadata.trackingRef` | GitHub coordinates used for update checks. |
 
 Anything else under `metadata` is round-tripped untouched.
@@ -247,21 +247,18 @@ Implementation reference: [update tool contract](https://github.com/paperclipai/
 { "source": "https://github.com/paperclipai/paperclip/tree/main/skills/paperclip" }
 { "source": "https://github.com/paperclipai/paperclip/blob/main/skills/paperclip/SKILL.md" }
 { "source": "paperclipai/paperclip" }
-{ "source": "paperclipai/paperclip/paperclip-create-agent" }
-{ "source": "https://skills.sh/paperclipai/paperclip/paperclip-create-agent" }
-{ "source": "npx skills add paperclipai/paperclip --skill paperclip-create-agent" }
 { "source": "https://example.com/raw/SKILL.md" }
 { "source": "/Users/me/code/my-project/skills/code-review" }
 ```
 
 Resolution rules:
 
-- `owner/repo` and `owner/repo/skill` are treated as GitHub references.
-- `https://skills.sh/...` URLs and `npx skills add ...` commands are unwrapped to the underlying GitHub URL — but the skill is recorded with `sourceType: skills_sh` and the original locator preserved.
+- `owner/repo` is treated as a GitHub reference.
+- skills.sh is no longer a supported source. A `skills.sh` URL (including any `*.skills.sh` host) or a command that starts with `npx skills add` is rejected with `422`, code `skill_source_validation_failed`, and the message *"Importing skills from skills.sh is not supported. Use a GitHub URL, HTTPS URL, or local path instead."* Skills you already imported from skills.sh keep their `skills_sh` source type and stay read-only.
 - `tree/<ref>` and `blob/<ref>` URLs pin to whatever ref you pass; bare repo URLs resolve the default branch.
 - Local paths can point at a single `SKILL.md` file, a folder containing one, or a folder containing many — every `SKILL.md` under it is imported.
 - Local paths must resolve (after following symlinks) inside an approved root: the company's managed skills folder, a registered project workspace, or a project's server-managed checkout folder. Anything else is rejected with `403`, code `skill_workspace_boundary_denied`, and the message *"Local skill source is outside approved company workspace roots"*.
-- GitHub repository, `tree/…`, and `blob/…` URLs on `github.com`, plus the `owner/repo` shorthand, are filed under a [GitHub skill source](#github-skill-sources): the import creates the source (or adds to the existing one for that repository and branch) and selects the matching skills. These imports return `imported` and `warnings` only and are logged as `company.skill_source_refreshed`. `skills.sh` forms (including `owner/repo/skill`), gists, and other URLs keep the behaviour described below.
+- GitHub repository, `tree/…`, and `blob/…` URLs on `github.com`, plus the `owner/repo` shorthand, are filed under a [GitHub skill source](#github-skill-sources): the import creates the source (or adds to the existing one for that repository and branch) and selects the matching skills. These imports return `imported` and `warnings` only and are logged as `company.skill_source_refreshed`. Gists and other URLs keep the behaviour described below.
 
 ### What happens during import
 
@@ -413,20 +410,16 @@ The file route serves an approved skill's files to an agent with a live run, as 
 
 ## 3. App-shipped catalog
 
-Beyond importing skills from GitHub, skills.sh, URLs, or local folders, Paperclip ships its own **catalog** of ready-made skills inside the app. You browse the catalog, install the skill you want into a company, and from then on Paperclip can keep that copy in step with the version it shipped — checking for updates, auditing the bytes, and resetting back to the pinned origin if needed.
+Beyond importing skills from GitHub, URLs, or local folders, Paperclip ships its own **catalog** of ready-made skills inside the app. You browse the catalog, install the skill you want into a company, and from then on Paperclip can keep that copy in step with the version it shipped — checking for updates, auditing the bytes, and resetting back to the pinned origin if needed.
 
 Catalog skills are split into two **kinds** (`CatalogSkillKind`):
 
 | Kind | Meaning | Examples |
 |---|---|---|
-| `bundled` | Core skills the app considers part of the baseline kit. | `doc-maintenance`, `issue-triage`, `task-planning`, `qa-acceptance`, `github-pr-workflow`, `wireframe`, `summarize-status`, `status-card-query` |
+| `bundled` | Core skills the app considers part of the baseline kit. | `doc-maintenance`, `issue-triage`, `task-planning`, `qa-acceptance`, `github-pr-workflow`, `wireframe` |
 | `optional` | Extra skills you opt into when you need them. | `agent-browser`, `release-announcement`, `simplified-english`, `design-critique`, `last30days`, `prepare-mcp-integration` |
 
 Each catalog skill also carries a `category` you can filter on. Most of the baseline kit is coding- and process-oriented, but the catalog is not limited to engineering work — for example, the `product`-category **`wireframe`** skill teaches an agent to produce low-fidelity, black-and-white UI wireframes as standalone SVG files (recommended for `designer`, `product`, and `engineer` roles), and the `research`-category **`last30days`** skill (recommended for `researcher`, `marketer`, `product-manager`, and `analyst` roles) researches what people have said about a topic across Reddit, X, YouTube, and the rest of the web in the last 30 days. A bundled skill is not the same as a *required* one: `wireframe` ships in the baseline kit but installs only when you choose it (its `defaultInstall` is `false`), so designers and product folks can pull it in without it being forced on every agent.
-
-Managers get their own entry in the baseline kit: the `paperclip-operations`-category **`summarize-status`** skill (recommended for the `general` and `manager` roles) turns the current state of a scope — a project, the workspaces overview, or a single project workspace — into a short written summary and writes it back to that scope's summary slot as a new revision. It is deliberately not a task list, and it is deliberately actions-first. Every summary opens with the 1–3 specific, concrete actions you need to take right now to unblock the work — "merge the install PR", "answer the org-accounts question", "approve the OAuth plan" — each saying what to do, why it is the thing holding up progress, and linking the issue inline. After the actions comes a brief paragraph or two of plain conversational status on where things stand, written for someone who has not memorised every issue id. If genuinely nothing needs you, you get one honest line saying so plus the next thing worth watching, rather than padding with filler actions. Like `wireframe`, its `defaultInstall` is `false`, so it arrives only when you pick it.
-
-Sitting alongside it is the `paperclip-operations`-category **`status-card-query`** skill (also recommended for the `general` and `manager` roles), which backs the experimental [Status Cards](../experimental/status-cards.md) feature. A status card starts as a sentence you write in plain English — "blocked or in-review launch work updated this week" — and this skill covers both halves of turning that into a live card. In its authoring mode an agent creates and refines its own cards through the public API, capped at 20 cards each and 4,000 characters of prompt. In its compilation mode the Summarizer translates that prose into bounded `CompanySearchQuery` objects — structured filters for status, priority, assignee, project, label, and recency rather than a keyword blob — and then writes the card's first summary back from the same assigned run. It is available only when `enableStatusCards` is turned on, and like the rest of the baseline kit its `defaultInstall` is `false`. Full details are on the [Status Card Query](./skills/bundled/paperclip-operations/status-card-query.md) page.
 
 **Where a catalog skill's bytes come from.** Most catalog skills are shipped inside the app itself. A few are **referenced** instead — they point at an external GitHub repository pinned to a single commit, and the app fetches their files for you. `last30days`, for example, is sourced from `github.com/mvanhorn/last30days-skill` at a pinned commit. You install and manage a referenced skill exactly like any other catalog skill; the only difference is that its `source` field tells you where it originally came from (owner, repo, the `ref`/`commit` it is pinned to, and a browseable `url`). Because the pin is a specific commit, you still get the same byte-exact, version-tracked guarantees as a fully bundled skill.
 
@@ -632,7 +625,7 @@ These three extension points are easy to confuse. They sit at different layers:
 | **Lives at** | Company level, in the company skill library | Instance level, in `~/.paperclip/adapter-plugins/` | Built into the server or registered as an external adapter |
 | **Loaded** | At the start of an agent run, when the routing description matches | On server start; mounted into the API and UI | Per-run, when an agent's `adapterType` matches |
 | **Authored by** | Anyone who can edit the company skill library | Plugin authors (use the [`paperclip-create-plugin` skill](https://github.com/paperclipai/paperclip/blob/master/.agents/skills/paperclip-create-plugin/SKILL.md)) | Adapter authors (see [Creating an Adapter](./adapters/creating-an-adapter.md)) |
-| **Versioning** | Pinned to a git commit (GitHub/skills.sh) or live (local) | Pinned by the plugin's package version | Pinned by the Paperclip release |
+| **Versioning** | Pinned to a git commit (GitHub) or live (local) | Pinned by the plugin's package version | Pinned by the Paperclip release |
 | **Failure mode if wrong** | Agent reads bad instructions, produces bad output | API surface does not load | Runs fail to start |
 
 Rule of thumb: **a skill is something a smart human could follow if you handed them the file**; a plugin is server code; an adapter is the wire protocol to a runtime.
@@ -648,12 +641,12 @@ Every persisted skill has a `key` field — the unique identifier for that skill
 | Source | Key form | Example |
 |---|---|---|
 | Bundled with Paperclip | `paperclipai/paperclip/{slug}` | `paperclipai/paperclip/paperclip` |
-| GitHub / skills.sh | `{owner}/{repo}/{slug}` | `paperclipai/paperclip/paperclip-create-agent` |
+| GitHub (outside a skill source) | `{owner}/{repo}/{slug}` | `paperclipai/paperclip/paperclip-create-agent` |
 | URL | `url/{host}/{hash}/{slug}` | `url/example.com/9f2a3b1c4d/code-review` |
 | Local path (project scan, raw folder) | `local/{hash}/{slug}` | `local/4e8a91c2d3/code-review` |
 | Paperclip-managed (created from the UI) | `company/{companyId}/{slug}` | `company/5cbe79ee.../delegation-checklist` |
 
-If the source provides an explicit `key` / `metadata.skillKey`, that value wins — this is how skills.sh-published skills keep a stable identity across mirrors.
+If the source provides an explicit `key` / `metadata.skillKey`, that value wins, except for skills synced from a GitHub skill source, which always get a `github/…` key.
 
 ### Reference resolution
 
@@ -695,7 +688,7 @@ Behaviour depends on the source:
 |---|---|---|---|
 | `github` | Yes — `sourceRef` stores the resolved commit SHA | `GET /skills/{id}/update-status` → `POST /skills/{id}/install-update` | `metadata.trackingRef` records the branch or tag; updates compare the latest commit on that ref against the pinned SHA. |
 | `github` (synced source) | Yes — snapshot of the last scanned commit | Automatic (about every five minutes while `automaticUpdates` is on), `POST /skill-sources/{sourceId}/refresh`, or `install-update` on any of its skills | Belongs to a [GitHub skill source](#github-skill-sources). `update-status` compares the branch's latest commit with the source's last scanned commit; `install-update` refreshes the whole source. |
-| `skills_sh` | Yes (resolves to GitHub under the hood) | Same as `github` | The original `skills.sh/...` URL is preserved in `sourceLocator` so the badge and label stay correct. |
+| `skills_sh` | Yes — pinned to a Git commit | `GET /skills/{id}/update-status` checks the GitHub repository, as for `github` | Only skills imported from skills.sh before Paperclip stopped accepting it; new skills.sh imports are rejected (see [Import: accepted sources](#import-accepted-sources)). |
 | `url` | No | None | Treat as a point-in-time snapshot. Re-import the URL to refresh. |
 | `local_path` (managed) | Live | None — files refresh on read | Stored under `<paperclipInstanceRoot>/skills/{companyId}/`. Edited via `PATCH /skills/{id}/files`. |
 | `local_path` (project scan) | Live | Re-run the scan endpoint | Skills whose `SKILL.md` disappears are pruned automatically (`pruneMissingLocalPathSkills`). |

@@ -98,7 +98,7 @@ grok, kimi-k2.5
 
 ## Cursor On Paperclip Runner
 
-Choose this experimental route when you want the native Runner lifecycle and Paperclip task tools with Cursor. It uses the `paperclip_runner` adapter and a pinned ACP runtime, rather than the `agent` executable on your `PATH`.
+Choose this route when you want the native Runner lifecycle and Paperclip task tools with Cursor. It uses the `paperclip_runner` adapter and a pinned ACP runtime, rather than the `agent` executable on your `PATH`.
 
 ### Prepare the execution host
 
@@ -114,11 +114,10 @@ Runtime installation does not authenticate Cursor. Supply `CURSOR_API_KEY` or `C
 
 ### Configure the agent
 
-1. Enable **Paperclip Runner** in Experimental settings if it is disabled on your instance.
-2. Choose **Paperclip Runner**, set **Harness** to **ACP agents**, and select **Cursor** as the **ACP agent**.
-3. Enter an explicit Cursor model ID; this route has no default model.
-4. Select **Cursor mode**, review the ACP permissions, and save.
-5. Use **Test Environment** to check readiness before assigning work.
+1. Choose **Paperclip Runner**, set **Harness** to **ACP agents**, and select **Cursor** as the **ACP agent**.
+2. Enter an explicit Cursor model ID; this route has no default model.
+3. Select **Cursor mode**, review the ACP permissions, and save.
+4. Use **Test** to check readiness before assigning work.
 
 ```json
 {

@@ -87,7 +87,7 @@ paperclipai teams preview product-engineering \
 | `--collision-strategy <strategy>` | How to handle existing matches: `rename`, `skip`, or `replace`. |
 | `--name-override <slug=name>` | Override an imported entity's name. Repeat for several. |
 | `--selected-file <path>` | Restrict the preview to a selected portable file. Repeat for several. |
-| `--allow-external-sources` | Allow GitHub, URL, or skills.sh skill sources declared by the catalog team. |
+| `--allow-external-sources` | Allow GitHub or URL skill sources declared by the catalog team. |
 | `--allow-unpinned-optional-sources` | Allow optional-team external skill sources that are not pinned to a commit. |
 | `--allow-local-path-sources` | Development only: allow local-path skill sources declared by the catalog team. |
 

@@ -26,18 +26,17 @@ Because they are registry-owned, built-ins come with sensible defaults baked in 
 
 ## The Shipped Built-ins
 
-Four built-in agents ship with Paperclip today. Each row below comes straight from the registry.
+Three built-in agents ship with Paperclip today. Each row below comes straight from the registry.
 
 | Key | Display name | What it does | Default role | Allowed adapter types |
 |---|---|---|---|---|
 | `briefs` | Briefs Agent | Prepares concise operational briefs for users and agents in the organization. | `general` | `codex_local`, `claude_local`, `gemini_local`, `opencode_local`, `process` |
 | `learning` | Learning Agent | Maintains reusable company learning from completed work and recurring patterns. | `general` | `codex_local`, `claude_local`, `gemini_local`, `opencode_local`, `process` |
 | `reflection-coach` | Reflection Coach | Runs evidence-backed reflection loops on recent agent work, proposes small instruction and skill improvements, and requests approval before changes are applied. | `general` | `claude_local`, `codex_local`, `gemini_local`, `opencode_local`, `process` |
-| `summarizer` | Summarizer | Writes short, human-readable Markdown status summaries into project, workspaces-overview, project-workspace, and execution-workspace summary slots on demand. | `general` | `claude_local`, `codex_local`, `gemini_local`, `opencode_local`, `process` |
 
-For the Briefs, Learning, and Summarizer agents, the first adapter type in the list is the default the server picks if you provision without naming one. The Reflection Coach and the Summarizer are a little different from the other two — each ships as a **bundle** and starts life paused. More on the Reflection Coach [below](#the-reflection-coach).
+For the Briefs and Learning agents, the first adapter type in the list is the default the server picks if you provision without naming one. The Reflection Coach is a little different from the other two — it ships as a **bundle** and starts life paused. More on the Reflection Coach [below](#the-reflection-coach).
 
-The Summarizer also comes with a concurrency default of one run: when you provision it, its `runtimeConfig.heartbeat.maxConcurrentRuns` is set to `1`.
+The Summarizer built-in was removed along with the Summaries experiment. If a company still has the Summarizer's stale-summary refresh routine, the server pauses it on startup and turns off its schedule.
 
 ---
 

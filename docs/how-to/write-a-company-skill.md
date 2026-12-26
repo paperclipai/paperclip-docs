@@ -128,7 +128,7 @@ The response includes `imported[]` (one entry per `SKILL.md` it found), `warning
 
 > **Local paths are live.** Edits to the file on disk show up the next time the skill is read; you don't have to re-import. Useful while you're tuning the description. Switch to a GitHub source (below) before promoting the skill to a real agent — see [Versioning](#7-versioning-and-updates).
 
-### From a GitHub repo or skills.sh
+### From a GitHub repo
 
 Once the skill is in a repo, prefer that source so it's pinned to a commit and your team can review changes through PRs:
 
@@ -144,17 +144,13 @@ curl -X POST "$PAPERCLIP_API_URL/api/companies/$COMPANY_ID/skills/import" \
   -H "Authorization: Bearer $PAPERCLIP_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{ "source": "https://github.com/acme/agent-skills/tree/main/release-note-writer" }'
-
-# skills.sh shorthand — same skill, managed registry
-curl -X POST "$PAPERCLIP_API_URL/api/companies/$COMPANY_ID/skills/import" \
-  -H "Authorization: Bearer $PAPERCLIP_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{ "source": "https://skills.sh/acme/agent-skills/release-note-writer" }'
 ```
+
+skills.sh links and `npx skills add` commands are no longer accepted: the import returns `422` and asks you to use a GitHub URL, HTTPS URL, or local path instead.
 
 Each `github.com` import is filed under **Skills → Sources** as a GitHub skill source, so you can later refresh it, pick up new skills from the same repository, or stop syncing from one place. If you'd rather browse the repository and tick skills by hand, use **Skills → Sources → Import from GitHub** in the UI instead — see [Sync skills from a GitHub repository](../guides/org/skills.md#sync-skills-from-a-github-repository).
 
-The full list of accepted source forms (npx commands, gist URLs, raw URLs, `owner/repo/skill` shorthand) is in [Company Skills → Source types](../reference/skills.md#import-accepted-sources).
+The full list of accepted source forms (gist URLs, raw URLs, `owner/repo` shorthand) is in [Company Skills → Source types](../reference/skills.md#import-accepted-sources).
 
 ### Verify the install
 
@@ -165,7 +161,7 @@ curl "$PAPERCLIP_API_URL/api/companies/$COMPANY_ID/skills" \
 
 Find the row whose `slug` is `release-note-writer`. Note its `key` and its `id`. Either is a valid handle for assignment.
 
-You can also browse the result in the UI under **Skills** — the new row shows up with its source (a folder, GitHub, or skills.sh icon with the path or repository it came from) and the file inventory you wrote.
+You can also browse the result in the UI under **Skills** — the new card shows its source (a folder or GitHub icon with the path or repository it came from); open it to see the file inventory you wrote.
 
 ![The Installed tab of the Skills page with 18 skills, starting with Larkspoon's own skills such as Code Review and Larkspoon Voice, each with its description and how many agents it is enabled for](../user-guides/screenshots/light/org/skills-list.png)
 
@@ -290,7 +286,6 @@ Behaviour depends on where the skill came from.
 | **Local path** (`/Users/.../release-note-writer`) | No — live | Edit the file on disk. The next read picks it up. Re-import only if you change the source location. |
 | **Paperclip-managed** (created from the UI's **+** button) | No — live | Edit in the Markdown editor on the Skills page. |
 | **GitHub** | Yes — pinned to a commit SHA | Sources update automatically about every five minutes while **Automatic updates** is on. To update now, use **Refresh** on **Skills → Sources**, or `GET /skills/{id}/update-status` to see the latest commit on the tracked ref and `POST /skills/{id}/install-update` to refresh its source. |
-| **skills.sh** | Yes — resolves to GitHub under the hood | Same as GitHub. |
 | **URL / raw file** | No | Re-import the URL to refresh. |
 | **Bundled with Paperclip** | Pinned to the Paperclip release | Upgrade Paperclip itself; bundled skills can't be edited. |
 
