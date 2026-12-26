@@ -8,17 +8,17 @@ seo_description: Bring OpenAI Dot, a Grok Bot, or your personal Muse into Paperc
 
 You may already have an assistant that knows your work: a Dot in ChatGPT, a Bot in Grok, or your personal Muse. Instead of rebuilding it in Paperclip, you can invite it in as an agent. It keeps its own model, apps, and memory. Paperclip gives it tasks, people, approvals, and a place to save results.
 
-All three are experimental and off by default. They run outside Paperclip, so Paperclip can't see their token usage or cost, and stopping work in Paperclip doesn't guarantee the remote assistant stops too.
+All three are off by default. They run outside Paperclip, so Paperclip can't see their token usage or cost, and stopping work in Paperclip doesn't guarantee the remote assistant stops too.
 
 ## Before you start
 
-Each provider has its own setting under **Instance settings → Experimental**, plus a few shared requirements. An instance administrator turns them on.
+Each provider has its own setting, plus a few shared requirements. An instance administrator turns them on.
 
-| Provider | Turn on | Also needs |
+| Provider | Turn on | Where |
 | --- | --- | --- |
-| OpenAI Dot | **OpenAI Dot** | Nothing else |
-| Grok Bot | **Grok Bot** | **Paperclip Runner** |
-| Muse | **Muse — Personal agent** | **Paperclip Runner** |
+| OpenAI Dot | **OpenAI Dot** | **Settings → Experimental** |
+| Grok Bot | **Grok Bot** | **Settings → General** |
+| Muse | **Muse — Personal agent** | **Settings → Experimental** |
 
 All three also need an instance with authenticated sign-in and a stable public HTTPS address, because the remote assistant has to reach Paperclip over the internet. A local-only or tailnet-only address isn't enough. Paperclip Cloud already meets this requirement. If you self-host, set `PAPERCLIP_PUBLIC_URL` to your public HTTPS address.
 
@@ -29,7 +29,7 @@ The settings take effect right away, with no restart. If you turn one off later,
 1. Start a new agent. In the **Meet your next agent** dialog, click **Invite an external agent**.
 2. Pick **Dot**, **Grok Bot**, or **Muse — Personal agent**. **Hermes** and **Other** use the regular invite flow described in [Bring your own agent](../how-to/bring-your-own-agent.md).
 
-A choice stays disabled until its experimental settings are on, and the dialog tells you which settings are missing. **Muse — Personal agent** only appears once both **Muse — Personal agent** and **Paperclip Runner** are on.
+**Dot** and **Grok Bot** stay disabled until their settings are on. Hover over one to see which setting to turn on, for example *"Enable Grok Bot in Settings → General."* **Muse — Personal agent** only appears once its own setting is on.
 
 On a hosted Paperclip, the operator may have hidden those settings. Then, instead of naming the settings to turn on, the dialog says the provider is managed by your hosting operator, for example *"Grok Bot is managed by your hosting operator. Contact support to request access."* Ask whoever runs your instance to turn it on.
 
@@ -86,6 +86,8 @@ If a task reaches Dot after its event subscription expired, Paperclip stops befo
 ## Grok Bot
 
 A Grok Bot keeps its own apps and persistent context in Grok. Paperclip wakes it through a Grok routine whenever there's work. This is separate from the Grok coding runtime described in [Grok](../connectors/xai.md).
+
+The **Grok Bot** setting is on the **General** settings page, not on **Experimental**. Its card reads *"Allow organizations on this instance to connect an existing Grok Bot. Requires authenticated public HTTPS. Grok does not report usage or costs. Turning this off stops new assignments and blocks calls from connected Bots."* On a hosted instance where the operator manages it, the card says *"Managed by your hosting operator."* and the switch is locked.
 
 ### Connect your Grok Bot
 

@@ -8,14 +8,13 @@ seo_description: Turn dead references to pull requests, tickets, and deployments
 
 Issues constantly reference work that lives somewhere else — a GitHub pull request, a ticket in another tracker, a deployment. Normally those are dead links: to know whether that PR merged, you leave Paperclip and go look.
 
-With **External Objects** on, Paperclip detects external URLs anywhere in an issue — title, description, comments, documents — and shows their live status instead of leaving them as plain links. A referenced GitHub pull request gets a small status icon right where it's mentioned, and a row in the issue's **Properties** panel that reads like *PR 8512 - Merged*.
+Paperclip detects external URLs anywhere in an issue — title, description, comments, documents — and shows their live status instead of leaving them as plain links. A referenced GitHub pull request gets a small status icon right where it's mentioned, and a row in the issue's **Properties** panel that reads like *PR 8512 - Merged*.
 
 ![Ada's message on task LAR-32, linking the draft pull request larkspoon/app#418 with a pull-request icon in front of the link](../user-guides/screenshots/light/experimental/external-objects.png)
 
-## Turn it on
+## It's always on
 
-1. Go to **Settings → Experimental**.
-2. Turn on **Enable External Objects** — *"Detect external URLs in issues and show resolved status for pull requests, tickets, and other referenced work objects."*
+External Objects used to be an experiment you switched on. It's now a standard part of every instance, so there's no **Enable External Objects** card under **Settings → Experimental** anymore. If your instance had it switched off, that saved value is now ignored.
 
 ## Using it
 
@@ -30,10 +29,6 @@ There's nothing to configure per issue — just paste URLs where you'd naturally
 ## GitHub access
 
 Public repositories resolve without setup. For private repos (and friendlier rate limits), add a company **secret** named `GITHUB_TOKEN`, `GH_TOKEN`, or `PAPERCLIP_GITHUB_TOKEN`. Without access, private objects show *"Requires auth"*.
-
-## When it's off
-
-Hidden and inert: detection stops, links go back to plain links, and the Properties rows, panel, and filters disappear. Already-detected objects are kept and reappear if you re-enable.
 
 ## Caveats
 

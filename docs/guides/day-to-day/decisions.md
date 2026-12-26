@@ -8,7 +8,7 @@ seo_description: Approvals, blocked issues, failed runs, and budget warnings in 
 
 The **Decisions** page gives you one place to see work that needs a human call. Instead of checking approvals, blocked issues, failed runs, and budget warnings separately, you can start here and work through a ranked queue.
 
-In the standard Coordinator workspace, this queue is called **Inbox**: click **Inbox** in the sidebar. See [Inbox](../../experimental/coordinator-workspace.md#inbox) for how it works there. In the [Classic workspace](../../experimental/coordinator-workspace.md#use-the-classic-workspace-instead), the sidebar item is **Decisions**, and it appears once you turn on **Decisions** under **Settings → Experimental**. Either way, you can go directly to `/decisions`.
+In the standard Coordinator workspace, this queue is called **Inbox**: click **Inbox** in the sidebar. See [Inbox](../../experimental/coordinator-workspace.md#inbox) for how it works there. In the [Classic workspace](../../experimental/coordinator-workspace.md#use-the-classic-workspace-instead), the sidebar has no **Decisions** item, so go directly to `/decisions`. That address works in both workspaces.
 
 ![The Inbox in Coordinator showing All assignees: Hal's question about giving 14 families a free month, his Stripe refund to confirm or decline, Juniper's join request and the Partnerships Lead hire, each with its own answer buttons](../../user-guides/screenshots/light/decisions/queue-overview.png)
 
@@ -30,7 +30,7 @@ When an ordinary confirmation on a task has been replaced by a newer one to the 
 
 ### Answer an interactive review
 
-With **Interactive Decision Views** turned on under **Settings → Experimental**, an agent can put a small interactive page on a task for you to work through. It shows as a card with the agent's title and an **Interactive review** badge, with the agent's prompt underneath when it differs from the title.
+An agent can put a small interactive page on a task for you to work through. It shows as a card with the agent's title (or *Interactive review* if it gave none), with the agent's prompt underneath when it differs from the title.
 
 1. Make your selections or edits inside the card. The strip at the bottom previews the decision you're about to send. Until there's something to preview, it reads *"Make your selections or edits above to preview your decision."*
 2. Click **Expand** if you want more room. The review opens full screen, and **Exit full screen** brings you back.
@@ -39,8 +39,6 @@ With **Interactive Decision Views** turned on under **Settings → Experimental*
 Once it's settled, the card shrinks to a summary with a badge such as **Decision submitted**, **Cancelled**, or **Superseded by comment**. Click **Inspect review** to open a read-only copy of what you saw.
 
 Your browser needs the Navigation API to show the review. If it doesn't have it, an open review's card says *"This browser cannot safely render interactive decision views. Please use a Chromium-based browser that supports the Navigation API."*
-
-If someone turns **Interactive Decision Views** off later, agents can't add new reviews, but the ones already on tasks stay readable and you can still answer or cancel them.
 
 ---
 

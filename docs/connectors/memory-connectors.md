@@ -1,16 +1,14 @@
 ---
 paperclip_version: v2026.1207.0
 seo_title: Memory Connectors in Paperclip
-seo_description: Choose an experimental memory provider, enable its setup, and help agents recall useful context while keeping access and saved guidance under your control.
+seo_description: Choose a memory provider such as Mem0 or Zep, connect it from Plugins, and help agents recall useful context while you control access and guidance.
 ---
 
 # Memory connectors
 
 You can give agents a place to recall preferences, decisions, and earlier work across tasks. Paperclip connects to **Mem0**, **Zep**, **Supermemory**, **Cognee**, and **Honcho** through the same access and action controls as other tool connectors.
 
-These connectors are experimental and off by default. Open **Settings → Experimental** and enable **Memory connectors**, then find the provider in **Plugins**.
-
-Turning the setting off hides catalog setup and prevents new curated connections. Connections you already saved keep running, and you can reconnect or rotate their credentials without turning the setting back on. Custom MCP servers keep their usual behavior.
+You don't need to turn on an experimental setting for these connectors any more: find the provider in **Plugins** and connect it there.
 
 ## Choose a provider
 
@@ -51,9 +49,8 @@ An empty result may mean the wrong context, an empty store, or indexing that has
 - [How connector access works](access-model.md)
 - [Set action permissions](action-permissions.md)
 - [Saved connection instructions](connection-instructions.md)
-- [Experimental features](../experimental/overview.md)
 
 ## Sources
 
-- [Feature defaults](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/packages/shared/src/feature-catalog.ts) and [connection setup service](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/server/src/services/tool-access.ts) — the off-by-default setting and new-setup gate.
+- [Instance settings](https://github.com/paperclipai/paperclip/blob/5fd5d08503e433ff7c20b2645d8a65554d127701/server/src/services/instance-settings.ts) and [connection setup policy](https://github.com/paperclipai/paperclip/blob/5fd5d08503e433ff7c20b2645d8a65554d127701/server/src/services/tool-access/connections/setup-policy.ts) — memory connectors are always on, with no setup gate.
 - [Memory tool classification](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/server/src/services/tool-access.ts) — reviewed action risks.

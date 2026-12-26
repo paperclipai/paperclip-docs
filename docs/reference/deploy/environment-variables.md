@@ -202,7 +202,7 @@ Five of them are required: `v`, `mode`, `catalogVersion`, `features`, and `plugi
 
 `environments` is **optional**: leave it out and the managed configuration provisions no environment. That's different from a missing `features` or `plugins.autoInstall`, which stops the server at startup. If you include it, a malformed entry in it stops the server at startup too. [The sandbox environment it provisions](#the-sandbox-environment-it-provisions) and [Plugin environments](#plugin-environments) below have the details.
 
-`visibleExperimentalSettings` is optional too. It's an array of experimental feature keys, such as `["enableEnvironments"]`, that works like [`PAPERCLIP_VISIBLE_EXPERIMENTAL_SETTINGS`](#operator-settings-controls) and takes its place when present. A flag on the list that `features` sets to `false` isn't locked, so it can be turned on from **Settings → Experimental**.
+`visibleExperimentalSettings` is optional too. It's an array of experimental feature keys, such as `["enableRecords"]`, that works like [`PAPERCLIP_VISIBLE_EXPERIMENTAL_SETTINGS`](#operator-settings-controls) and takes its place when present. A flag on the list that `features` sets to `false` isn't locked, so it can be turned on from **Settings → Experimental**.
 
 ### It fails closed
 
@@ -463,19 +463,9 @@ On a self-hosted instance, telemetry carries no personal data (Paperclip Cloud w
 
 ### Paperclip Cloud analytics (PostHog)
 
-This section only matters on Paperclip Cloud. On a self-hosted instance these variables don't change where telemetry goes: it keeps sending telemetry the way the section above describes.
+Server telemetry no longer goes straight to PostHog. Paperclip hands its product and onboarding events to the server's active telemetry plugins instead. On a Cloud-managed stack with `PAPERCLIP_CLOUD_STACK_ID` set, each event is grouped under that stack ID.
 
-On a Cloud-managed stack that has a PostHog project token and a stack ID, one thing changes:
-
-- **Server telemetry goes straight to PostHog** instead of through the collector, as long as `PAPERCLIP_POSTHOG_ENVIRONMENT` is also set. On this path, task IDs are sent unhashed, and each event also carries the stack ID and, when known, the company and the acting person.
-
-| Variable | Default | Meaning |
-|---|---|---|
-| `PAPERCLIP_POSTHOG_PROJECT_TOKEN` | unset | PostHog project token. Cloud direct delivery needs it, plus `PAPERCLIP_CLOUD_STACK_ID`. |
-| `PAPERCLIP_CLOUD_STACK_ID` | unset | The Cloud stack's ID, used as the workspace key on every event. |
-| `PAPERCLIP_POSTHOG_HOST` | `https://us.i.posthog.com` | PostHog ingest host. |
-| `PAPERCLIP_POSTHOG_ENVIRONMENT` | unset | `staging` or `production`, added to every event. Server events stay on the collector until it's set. |
-| `PAPERCLIP_POSTHOG_DIRECT` | on | `0` sends server telemetry through the collector again. |
+> **Upgrading from an older release?** The direct PostHog sender is retired, so `PAPERCLIP_POSTHOG_PROJECT_TOKEN`, `PAPERCLIP_POSTHOG_HOST`, `PAPERCLIP_POSTHOG_ENVIRONMENT`, and `PAPERCLIP_POSTHOG_DIRECT` have no effect. You can remove them from your deployment.
 
 Built-in browser analytics is retired: the board no longer gets a PostHog configuration from the server, so `PAPERCLIP_POSTHOG_BROWSER_ENABLED` and `PAPERCLIP_POSTHOG_REPLAY_ENABLED` have no effect. The PostHog proxy is gone too.
 
@@ -542,7 +532,7 @@ If you host Paperclip for other people, these variables let you shape which sett
 | Variable | Default | Meaning |
 |---|---|---|
 | `PAPERCLIP_HIDDEN_SETTINGS` | unset | Comma-separated list of settings-surface keys to hide from the UI — instance pages, company pages (Members, Invites, Secrets, Export, Import), individual sections and tabs, and individual experimental flags. Some keys also floor their mutation API with a `403`; the rest hide UI only. Use `instance.experimental.*` to hide every experimental toggle, and add `!instance.experimental.<key>` entries to keep specific ones visible. Unknown keys are warned about and ignored, so one list can roll across a fleet of mixed app versions. |
-| `PAPERCLIP_VISIBLE_EXPERIMENTAL_SETTINGS` | unset | Comma-separated list of experimental feature keys, such as `enableEnvironments,enableRecords`, that stay visible on **Settings → Experimental** even when `PAPERCLIP_HIDDEN_SETTINGS` hides them. The list wins over hidden entries, including a hidden `instance.experimental` page: the page stays visible and shows only the listed toggles. Unknown keys are warned about and ignored, and a list with no known key leaves `PAPERCLIP_HIDDEN_SETTINGS` as written. On a Cloud-managed instance, a `visibleExperimentalSettings` list in [`PAPERCLIP_MANAGED_CONFIG`](#cloud-managed-instances) takes its place when present. |
+| `PAPERCLIP_VISIBLE_EXPERIMENTAL_SETTINGS` | unset | Comma-separated list of experimental feature keys, such as `enableRecords,enableCodeMode`, that stay visible on **Settings → Experimental** even when `PAPERCLIP_HIDDEN_SETTINGS` hides them. The list wins over hidden entries, including a hidden `instance.experimental` page: the page stays visible and shows only the listed toggles. Unknown keys are warned about and ignored, and a list with no known key leaves `PAPERCLIP_HIDDEN_SETTINGS` as written. On a Cloud-managed instance, a `visibleExperimentalSettings` list in [`PAPERCLIP_MANAGED_CONFIG`](#cloud-managed-instances) takes its place when present. |
 | `PAPERCLIP_SETTING_DEFAULTS` | unset | JSON object that replaces the schema default of selected instance settings, e.g. `{"feedbackDataSharingPreference":"allowed"}`. An explicit user choice always wins; only values still sitting at the schema default resolve to yours. Malformed JSON or an invalid value for a known field stops the server from booting; unknown field names are warned about and ignored. |
 
 ---

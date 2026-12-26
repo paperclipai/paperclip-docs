@@ -59,7 +59,7 @@ Every agent row shows the same pieces of information, just arranged differently 
 
 - **Character** on the far left — the agent's illustrated figure (an amber warning icon replaces it if the agent's reporting chain is broken)
 - **Name, role, and title** (e.g. "Ada" with "Engineer - Backend Engineer" underneath). A small crown next to the name marks [your primary agent](#your-primary-agent).
-- **Chat button** (list view in the streamlined UI) — a **Chat** button that appears when you hover over the row or tab to it, and opens a chat with this agent. Hover it to see *chat with this agent*.
+- **Chat button** (list view) — a **Chat** button that appears when you hover over the row or tab to it, and opens a chat with this agent. Hover it to see *chat with this agent*.
 - **Live run pill** — a pulsing blue "Live" badge when the agent has a run currently in flight; click it to jump straight into the live transcript
 - **Harness**, **Default model**, and **Connection** columns (list view) — which AI runtime powers the agent, the model it uses when a task doesn't ask for another, and which AI connection it signs in with. **Harness default** means no model is pinned, **Local credentials** means no AI connection is assigned, and **Managed externally** means the adapter handles its own connection.
 - **Last heartbeat** — a relative time like "4m ago"

@@ -91,7 +91,7 @@ Every row in the catalog lists the methods that connector supports. The names me
 | Provider app registration | You create an app or bot in the provider's developer console, give it the documented permissions and events, and connect its credentials. Provider-specific channel guides describe exceptions, such as managed inboxes. |
 | No credential | Nothing to sign in to. You identify the target — a store domain, a generated URL, a shared file — and that is the whole setup. |
 
-Which methods you actually see depends on your instance. **Connect with Paperclip** works only when your instance is enrolled with Paperclip Cloud and Cloud advertises a profile for that connector. Google connectors offer it only on Paperclip Cloud: on your own Paperclip server, you connect Google with your own Google OAuth app. Every chat channel is behind the **Chat connectors** instance setting (on by default on Paperclip Cloud, off by default on self-hosted instances), except three that are available on every instance: the GitHub Code Review Bot, AgentMail's email inboxes, and Speko voice. The [memory providers](#memory-experimental) are behind a separate **Memory connectors** setting, which is off by default. Each connector page lists its own prerequisites.
+Which methods you actually see depends on your instance. A method that signs in through Paperclip Cloud, for example, appears only when Paperclip Cloud makes a profile available for that connector. Most chat channels are behind the **Chat connectors** instance setting, which is on by default on Paperclip Cloud and off by default on self-hosted instances; the GitHub Code Review Bot, AgentMail, and Speko are available on every instance. Each connector page lists its own prerequisites.
 
 ### What setup looks like
 
@@ -328,7 +328,7 @@ Services that connect to many apps for you and hand them to Paperclip through on
 | [DataForSEO](connectors/dataforseo.md) | Live Google search rankings, Google Ads search volumes, domain technology stacks, and account balance. | API login and password |
 | [Deepnote](connectors/deepnote.md) | Notebooks, blocks, projects, files, schedules, and data apps. Agents read, edit, and run notebooks. | Sign in with Deepnote · API key |
 | [Diffbot](connectors/diffbot.md) | Knowledge Graph search, organization and person enrichment, and structured extraction from web pages. | API token |
-| [Dreamdata](connectors/dreamdata.md) — **Experimental** | B2B analytics in Dreamdata's Analytics Hub. Agents run saved reports, query audiences, inspect company journeys, and save new reports, audiences, and dashboards. Hidden until the **Dreamdata connector** experimental setting is turned on; it's off by default. | Connect with Paperclip · Sign in with Dreamdata (local OAuth) |
+| [Dreamdata](connectors/dreamdata.md) | B2B analytics in Dreamdata's Analytics Hub. Agents run saved reports, query audiences, inspect company journeys, and save new reports, audiences, and dashboards. | Connect with Paperclip · Sign in with Dreamdata (local OAuth) |
 | [Dub](connectors/dub.md) | Short links, domains, analytics, tags, folders, customers, and partner programs. Agents create links and manage partners and commissions. | API key |
 | [Enterpret](connectors/enterpret.md) | Customer feedback analysis. Agents ask about feedback themes and pull verbatim quotes with citations, through Enterpret's read-only server. Graph queries start on **Ask first**. | API key (auth token) · Sign in with Enterpret |
 | [Figshare](connectors/figshare.md) | Public research articles, collections, and categories. | No credential |
@@ -477,9 +477,9 @@ Services whose subject matter is machine learning, plus the web search and page-
 
 <span id="memory-experimental"></span>
 
-### Memory — Experimental
+### Memory
 
-Long-term memory services that agents can store to and recall from across runs. Setup for all of them is hidden until an administrator turns on **Memory connectors** in the instance's experimental settings; the setting is off by default. Turning it off again hides setup only — existing connections keep running.
+Long-term memory services that agents can store to and recall from across runs.
 
 | Connector | What you can do | Connection methods |
 | --- | --- | --- |
@@ -489,7 +489,7 @@ Long-term memory services that agents can store to and recall from across runs. 
 | [Cognee](connectors/cognee.md) | Build and recall shared graph memory from documents and conversations, using your Cognee Cloud tenant. It runs Cognee's MCP client on Paperclip's runtime host, so a public deployment needs a trusted MCP runtime host. | API key |
 | [Honcho](connectors/honcho.md) | Remember conversations and retrieve context about peers. | API key |
 
-See [Memory connectors](connectors/memory-connectors.md) for the experimental gate, provider differences, and what is shared through a connection.
+See [Memory connectors](connectors/memory-connectors.md) for provider differences and what is shared through a connection.
 
 ### Model providers
 

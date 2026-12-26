@@ -511,6 +511,8 @@ GET  /api/companies/{companyId}/tools/apps/attention
 
 Send `saveDraft: true` to `connect` to save the connection as a `draft` without contacting the provider yet. It's accepted for remote MCP connectors and for methods whose credentials Paperclip makes per connection, such as the AWS role method; any other method gets a validation error, *"Draft saving requires a remote MCP connector or a method with minted credentials"*. The response has an empty `catalog`. Call `connect` again with `resumeConnectionId` set to the draft's ID to finish it. For an AWS role draft, Paperclip drops any `roleArn` you send with the draft; send it in `configValues` on the resume call instead. `finish` then decides `access` and, from it, builds the profile, its entries, its bindings, and the ask-first policies — the response tells you how many of each it made.
 
+An agent's `finish` can't loosen a connection's access either; each refusal is `403`. Unless the request sends `preserveExistingAccess: true`, leaving an action that has an active ask-first rule out of the ask-first list, while the connection still offers that action, is refused with *"Agents cannot relax or remove ask-first approval policies; a board user must make this change."* On a connection that already has an access profile, turning on an action that profile didn't already allow is refused with *"Agents cannot enable previously disabled actions on a configured connection; a board user must make this change."*
+
 `probe-mcp` checks a custom remote MCP server before you connect it, and saves nothing. It needs `connections:configure`. The body is `{ "link": "<url>" }`, a URL of up to 2,000 characters. The response holds `endpointUrl`, `detectedAuth` (`none`, `oauth_auto`, `oauth_manual`, or `bearer`), `registrationMethod` (`cimd`, `dcr`, or `null`), `authorizationHost`, `issuer`, `suggestedName`, `toolCount`, and `oauthCallbackUrl`. A link to this Paperclip instance's own `/mcp/paperclip` endpoint returns `422` with code `paperclip_self_connection`.
 
 If `connect` saves the connection as a `draft` and then fails to start OAuth sign-in, the error's `details` include the draft's `connectionId`, so you can resume it.
@@ -803,6 +805,13 @@ POST   /api/companies/{companyId}/tools/policies/reorder
 Policy names are unique within a company. Creating a policy, or renaming one, to a name another policy already has returns `409` with `A tool policy with that name already exists`. A duplicate picks a free name itself: without a `name` it's called `<name> copy`, and a number is added when that name is taken.
 
 Reordering rewrites `priority` in steps of 100 and must include **every** non-trust policy in the company — a partial list returns `422` with `Reorder must include every non-trust policy for the company`. A duplicated policy is always created **disabled**, so you can edit the copy before it starts affecting anything.
+
+An agent calling these routes can't loosen a stricter rule; a board user has to make that change. Each refusal is `403`:
+
+- `PATCH` or `DELETE` on a `block`, `require_approval`, or `rate_limit` policy: *"Agents cannot modify or remove restrictive tool policies; a board user must make this change."*
+- Creating or updating an enabled `allow` or `require_approval` policy with a `priority` at or below an enabled stricter policy its selectors may overlap (`block` or `rate_limit`, plus `require_approval` for an `allow` policy): *"Agents cannot create or prioritize permissive tool policies ahead of stricter tool policies; a board user must make this change."*
+- Creating or updating an enabled `allow` policy that could match an action a connection's app access leaves off: *"Agents cannot create or enable allow policies that bypass disabled app actions; a board user must make this change."*
+- A reorder that puts an enabled `allow` or `require_approval` policy ahead of an overlapping enabled stricter one: *"Agents cannot reorder tool policies to bypass stricter tool policies; a board user must make this change."*
 
 ---
 

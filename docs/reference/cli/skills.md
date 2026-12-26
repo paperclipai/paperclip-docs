@@ -72,7 +72,7 @@ paperclipai skills install github-pr-workflow --as review-prs --company-id <comp
 
 After install the command reminds you that nothing is attached yet. To make an agent use it, run an [agent attach](#agent-attach-desired-skills) afterward.
 
-> **Note:** Catalog commands are for the app-shipped catalog only. GitHub, skills.sh, local-path, and plain-URL sources go through `skills import` instead.
+> **Note:** Catalog commands are for the app-shipped catalog only. GitHub, local-path, and plain-URL sources go through `skills import` instead.
 
 ---
 
@@ -94,7 +94,7 @@ paperclipai skills scan-projects --project-id <project-id> --company-id <company
 | `list` | List every skill in the company library. |
 | `show <skillRef>` | Show full detail for one company skill. |
 | `file <skillRef>` | Print one skill file. Defaults to `SKILL.md`; pass `--path <path>` for another file. In human mode the raw content is written to stdout so you can pipe it. |
-| `import <source>` | Import skills from a local path, GitHub, skills.sh, or a URL source. Prints the imported skills plus any warnings. |
+| `import <source>` | Import skills from a local path, GitHub, or a URL source. Prints the imported skills plus any warnings. |
 | `create` | Create a managed local skill from flags and an optional markdown body. |
 | `scan-projects` | Scan project workspaces for skills and import or update what it finds. |
 

@@ -18,7 +18,6 @@ Tailscale is a network connector, not a tool connector. It doesn't give agents a
 - **A Tailscale account** that can add devices to the tailnet you want to use.
 - **The Tailscale programs on the Paperclip server.** The official Docker image already includes `tailscale` and `tailscaled`. On other installs, put both on the server's `PATH`, or point Paperclip at them with `PAPERCLIP_TAILSCALE_CLI` and `PAPERCLIP_TAILSCALED` (see [Environment variables](../reference/deploy/environment-variables.md#tailscale-connector)).
 - **SSH running on the target machine.** Paperclip connects with ordinary SSH over the tailnet, so the machine needs an SSH server. The pairing command below also needs the server's host keys in `/etc/ssh`.
-- **Environments turned on.** The machine picker lives in the SSH environment form, which needs **Enable Environments** under **Settings → Experimental**.
 
 You don't need a Tailscale OAuth app, an API key, or an auth key. Paperclip signs in as a new device.
 

@@ -17,7 +17,7 @@ Where a [skill](./skills.md) is one reusable procedure, a *team* is a whole unit
 The catalog comes in two flavours, and the same install flow covers both.
 
 - **Bundled** teams ship inside the app and are the everyday starting points. They lean on skills Paperclip already knows about, so installing one is self-contained. Examples shipping today: a **core executive team** (a CEO, CTO, and QA with a starter project and a recurring CEO heartbeat task), a **product-engineering** pod (CTO, Senior Coder, QA, and a weekly engineering sync), and a **product-design** team (a UX designer with the `wireframe` and `design-critique` skills and a weekly design review).
-- **Optional** teams are extras you reach for when a specific need shows up — for example a content team that brings its own content-calendar skill and a recurring weekly content review. Some optional teams pull skills from external sources (GitHub, a URL, or skills.sh), which is why installing them asks you to opt in to those sources explicitly.
+- **Optional** teams are extras you reach for when a specific need shows up — for example a content team that brings its own content-calendar skill and a recurring weekly content review. An optional team can also declare skills from external sources (GitHub or a URL); installing such a team asks you to opt in to those sources explicitly.
 
 "Bundled" doesn't mean forced on you. You still browse, pick, and install only the teams you want — nothing lands in a company until you install it.
 
@@ -43,7 +43,7 @@ A few choices happen at install time:
 
 - **Who they report to.** You can attach the team's root agents to an existing manager so the new team joins your org chart instead of standing alone.
 - **Which runtime each agent uses.** Catalog teams ship without a fixed adapter per agent on purpose, so the install lets you choose — for example a local Claude or Codex runtime — rather than locking you in.
-- **External skill sources.** If an optional team declares GitHub, URL, or skills.sh skills, you opt in to those sources during install. Bundled teams that only use catalog skills need no opt-in.
+- **External skill sources.** If an optional team declares GitHub or URL skills, you opt in to those sources during install. Bundled teams that only use catalog skills need no opt-in. skills.sh is no longer a supported skill source: a team skill that still points at skills.sh is blocked, with the reason *"skills.sh skill source "<ref>" is not supported. Use a GitHub URL, HTTPS URL, or local path instead."*
 - **Secrets.** If a team's agents need a secret value (an API key, say), the install collects it as a secret env input.
 
 ---

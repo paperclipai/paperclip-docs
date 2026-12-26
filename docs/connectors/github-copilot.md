@@ -94,7 +94,7 @@ A remote check never falls back to the Paperclip server host. If it passes local
 
 ## Run Copilot in a Daytona sandbox
 
-Copilot also runs in [Daytona](daytona.md) sandboxes. Turn on **Enable Environments** under **Settings → Experimental**, install the Daytona provider, and set up an execution environment with your saved Daytona API key and the image that matches your Paperclip release. Then choose that environment for the agent. A successful local check doesn't prove the sandbox is ready. See [Environments](../experimental/environments.md).
+Copilot also runs in [Daytona](daytona.md) sandboxes. Install the Daytona provider, and set up an execution environment with your saved Daytona API key and the image that matches your Paperclip release. Then choose that environment for the agent. A successful local check doesn't prove the sandbox is ready. See [Environments](../experimental/environments.md).
 
 ## How Copilot runs work
 
@@ -110,9 +110,9 @@ Some Copilot features aren't part of this release: detached background work, Cop
 
 Usage is attributed to **GitHub**. Copilot reports AI units and model multipliers, and Paperclip shows them as notices. They aren't dollar receipts. When GitHub doesn't send a dollar amount, the cost shows as unknown rather than as zero.
 
-## Copilot and the Paperclip Runner switch
+## If GitHub Copilot isn't listed
 
-Like Codex and ACP Claude, Copilot agents run even when the **Paperclip Runner** experimental switch is off. Turning the switch off hides **Paperclip Runner** as a choice in the agent form, but **GitHub Copilot** stays in both the form's **Harness** list and the new-agent dialog, and your existing Copilot agents keep running. Copilot leaves those lists when the **Paperclip Runner** adapter itself is disabled on your instance, or, on Paperclip Cloud, when your deployment doesn't offer Copilot. See [Experimental features](../experimental/overview.md).
+**GitHub Copilot** appears in the agent form's **Harness** list and in the new-agent dialog. It leaves those lists when the **Paperclip Runner** adapter is disabled on your instance, or, on Paperclip Cloud, when your deployment doesn't offer Copilot.
 
 ## Try it
 

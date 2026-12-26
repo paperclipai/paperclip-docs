@@ -10,7 +10,6 @@ You can let agents recall decisions and preferences from the Zep identity you co
 
 ## Before you connect
 
-- Enable **Memory connectors** under **Settings → Experimental**. It is off by default; see [Memory connectors](memory-connectors.md).
 - A Zep project with Memory MCP enabled, an available MCP seat, and Google Workspace or enterprise OIDC configured by its administrator.
 - The work identity assigned access to that project and any shared graphs you need.
 
@@ -43,12 +42,9 @@ Ask an eligible agent to find one known decision in the connected identity's mem
 
 | Problem | Check |
 | --- | --- |
-| Zep is absent from the catalog | Enable **Memory connectors**. |
 | Sign-in has no project access | Check the assigned identity, MCP seat, and identity-provider setup with the project administrator. |
 | A shared graph is unavailable | Check that graph's authorization in Zep. |
 | A recent memory is missing | Check the source episode and whether graph processing has finished. |
-
-Turning off the experimental setting leaves saved connections running and allows reconnecting. Paperclip does not automatically upload conversations to Zep.
 
 ## Related guides
 
@@ -60,4 +56,3 @@ Turning off the experimental setting leaves saved connections running and allows
 ## Sources
 
 - [Zep definition](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/packages/shared/src/app-definitions/zep.json) — personal OAuth sign-in, prerequisites, endpoint, and default guidance.
-- [Feature defaults](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/packages/shared/src/feature-catalog.ts) — experimental availability.

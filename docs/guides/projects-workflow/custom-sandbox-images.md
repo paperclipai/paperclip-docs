@@ -12,18 +12,13 @@ Custom sandbox images fix that. You start a throwaway setup sandbox, open a term
 
 The best part is that you never leave the browser. An embedded terminal connects you straight into the setup sandbox, so there's no SSH command to copy into an external terminal and no local key wrangling. You prep the image and capture it entirely from the environment configuration screen.
 
-This guide covers how to turn the feature on, where it lives, how to build and capture an image, and how to manage the captured image over time.
+This guide covers where the feature lives, how to build and capture an image, and how to manage the captured image over time.
 
 ---
 
-## Before you start: turning Environments on
+## Before you start
 
-Custom images are part of sandbox environments, and environments are an **experimental** feature — the whole environments UI is hidden until you opt in.
-
-1. Go to **Settings → Experimental**.
-2. Turn on **Enable Environments**.
-
-That switch is described in the UI as *"Show environment management in company settings and allow project and agent environment assignment controls."* With it on, an **Environments** screen appears under **Settings → Instance settings**, where you create and edit the environments your agents run in.
+Custom images are part of sandbox environments. You create and edit the environments your agents run in under **Settings → Environments**. Environments are no longer experimental, so there's no toggle to turn on first.
 
 > **Note:** Custom images only apply to **sandbox** environments — the kind backed by a sandbox provider plugin (see [Sandbox Providers](../../reference/adapters/sandbox-providers.md)). They don't apply to `local` or `ssh` environments.
 

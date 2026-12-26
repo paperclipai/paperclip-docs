@@ -12,7 +12,6 @@ The question to settle before connecting is *whose* memory an agent is reading a
 
 ## Before you connect
 
-- The **Memory connectors** experimental setting turned on. It's off by default, and Mem0 doesn't appear in **Plugins** until it's on — see [Connections and Apps](../experimental/connections-apps.md). Turning it off later prevents new curated setup; a saved Mem0 connection keeps running and can reconnect or rotate its key. See [Memory connectors](memory-connectors.md) for the full provider family.
 - A Mem0 account and an API key from its dashboard.
 - A decision about how you will namespace memories — per agent, per user, per project — and which identifiers agents should use.
 
@@ -72,6 +71,7 @@ Limitations: one Mem0 project per connection, and the key reaches all of it. Nam
 ## Related guides
 
 - [Connector overview](https://paperclip.ing/product/connectors/mem0/)
+- [Memory connectors](memory-connectors.md)
 - [Set action permissions](action-permissions.md)
 - [How connector access works](access-model.md)
 - [Mem0 MCP documentation](https://docs.mem0.ai/platform/mem0-mcp)
@@ -79,4 +79,3 @@ Limitations: one Mem0 project per connection, and the key reaches all of it. Nam
 ## Sources
 
 - [Mem0 definition](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/packages/shared/src/app-definitions/mem0.json) — API-key setup and default guidance.
-- [Feature defaults](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/packages/shared/src/feature-catalog.ts) — off-by-default experimental setup.

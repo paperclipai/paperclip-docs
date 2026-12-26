@@ -14,12 +14,11 @@ By default, agent runs execute on the Paperclip host itself. **Environments** le
 
 One machine doesn't fit every agent. Some work needs isolation from the host, some needs a beefier box, some needs a prepared toolchain that takes minutes to install. Environments give you a catalog of execution targets to route runs onto — including sandbox images you've prepared once and reuse on every run — instead of every agent sharing the host's setup.
 
-## Turn it on
+## Where to find it
 
-1. Go to **Settings → Experimental**.
-2. Turn on **Enable Environments** — *"Show environment management in company settings and allow project and agent environment assignment controls."*
+Environments are no longer experimental, so there's no toggle to turn on. Open **Settings → Environments** to manage them.
 
-The **Environments** tab in **Settings** is always visible, but until you flip the flag it only asks you to enable Environments in the experimental settings. The flag also reveals the environment picker on agent configuration.
+> **Upgrading from an older release?** The **Enable Environments** card is gone from **Settings → Experimental**. `enableEnvironments` remains as a compatibility key, and stored or managed values are ignored.
 
 ## Set up your first environment
 

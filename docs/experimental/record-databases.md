@@ -33,7 +33,7 @@ On the right, search with **Search databases…** and read the table:
 | **Records** | How many records it holds. |
 | **Updated** | When it last changed. |
 
-The row's actions menu has **Share…**, or **View access** if you can't manage the database. If you can manage it, the menu also has **Make private** or **Open to company…**, **Edit database**, and **Archive database**. **Edit database** lets you change the **Name**, **Folder**, **Description**, and **Agent instructions**.
+The row's actions menu has **Export…** (see [Export a database](#export-a-database)) and **Share…**, or **View access** if you can't manage the database. If you can manage it, the menu also has **Make private** or **Open to company…**, **Edit database**, and **Archive database**. **Edit database** lets you change the **Name**, **Folder**, **Description**, and **Agent instructions**.
 
 There's no button for creating a database here. Until an agent creates one, the page shows **No databases yet** — *"Databases appear here when agents create them."*
 
@@ -45,6 +45,26 @@ Open a database to see its records. Across the top you'll find the database's sa
 - **Board** groups records into columns by a Status or Select property. A database without one shows *"This database has no Status or Select property to group a board."* with a **Switch to Table view** button.
 
 In Table view, an empty database says **No records yet** — *"Records appear here as agents add them."*
+
+## Export a database
+
+To take a copy of a database out of Paperclip, for a spreadsheet, a backup, or to share offline, open the **Export** dialog. There are two ways in:
+
+- On the **Databases** page, open the row's actions menu and choose **Export…**.
+- Inside a database, open **View settings** (the sliders icon next to **Search**, **Filter**, and **Sort**) and choose **Export**.
+
+The dialog offers these options:
+
+| Option | Choices |
+| --- | --- |
+| **Export format** | **Markdown & CSV** — *"ZIP archive with a CSV table, one Markdown page per record, and optional attachments."* **CSV** — *"Single UTF-8 CSV file ready for Excel, Google Sheets, or Numbers."* **JSON** — *"Structured JSON file with schema columns, formatted values, and record pages."* |
+| **Include content** | Shown for **Markdown & CSV** only. **Everything** adds the records' files to the ZIP; **No files or images** leaves them out. |
+| **Include database view** | Shown only when you open the dialog from inside a database. **Current view** exports what the view you're looking at shows: its search, filters, sort order, and visible columns. **Default view** *"Exports all records and columns, ignoring view filters."* |
+| **Include archived records** | Off by default. Turn it on to include records that have been archived. |
+
+Choose **Export** and the file downloads to your computer. A message names the file and says how many records were downloaded.
+
+A few limits apply. An export holds at most 10,000 records and 50 MiB of record text; past either, the dialog asks you to apply filters or narrow the view. In a **Markdown & CSV** export, a file larger than 25 MiB, or one that would take the bundled files past 100 MiB in total, is left out. The message then says how many attachments were skipped instead, and the ZIP includes `_export_notes.txt` listing each one and why.
 
 ## A single record
 
