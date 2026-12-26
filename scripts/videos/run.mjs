@@ -24,7 +24,6 @@ const args = process.argv.slice(2);
 const has = (f) => args.includes(f), flag = (f, d) => (args.includes(f) ? args[args.indexOf(f) + 1] : d);
 const out = resolve(flag("--out", resolve(HERE, "out")));
 const only = flag("--only")?.split(",");
-const INTRO = 2.6;
 
 const { prepareProduct } = await import("./lib/product.mjs");
 const all = await Promise.all(readdirSync(resolve(HERE, "tutorials")).filter((f) => f.endsWith(".mjs")).sort()
@@ -47,7 +46,7 @@ if (!attach) { process.env.PAPERCLIP_SCREENSHOT_HOME = resolve(work, "home"); pr
 
 const { BASE_URL, SEED_IDS_PATH } = await import("../screenshots/config.mjs");
 const { createRecorder } = await import("./lib/recorder.mjs");
-const { cut, vtt, readTime } = await import("./lib/timing.mjs");
+const { cut, vtt, readTime, PACE } = await import("./lib/timing.mjs");
 const { diffLines } = await import("../screenshots/lib/fingerprint.mjs");
 const { render, serveStage } = await import("./lib/render.mjs");
 const { readChapters, pageCut } = await import("./lib/page-cut.mjs");
@@ -91,7 +90,8 @@ const pngSize = (file) => { const b = readFileSync(file); return [b.readUInt32BE
 
 /** Record (or read) one tutorial: returns what the stage draws plus its text, for the change check. */
 async function take(t) {
-  const base = { id: t.id, size: t.size, format: t.format, eyebrow: t.eyebrow, title: t.title, end: t.end, url: t.url, intro: INTRO };
+  const pace = PACE[t.pace ?? "calm"], INTRO = pace.intro;
+  const base = { id: t.id, size: t.size, format: t.format, eyebrow: t.eyebrow, title: t.title, end: t.end, url: t.url, intro: INTRO, outro: pace.outro };
   if (t.format === "page") {
     const chapters = readChapters(resolve(REPO, t.page)).map((c) => {
       const sizes = ["light", "dark"].map((th) => pngSize(resolve(SHOTS, th, c.image)));
@@ -116,7 +116,7 @@ async function take(t) {
   rec.baseUrl = BASE_URL;
   await t.record(rec, { cli });
   const footage = await rec.finish();
-  return { data: { ...base, version: `Recorded on v${product.version}`, viewport: footage.viewport, footage: `/takes/${t.id}`, cut: cut(footage.beats, { start: INTRO }) }, text: footage.text };
+  return { data: { ...base, version: `Recorded on v${product.version}`, viewport: footage.viewport, footage: `/takes/${t.id}`, cut: cut(footage.beats, { start: INTRO, pace }) }, text: footage.text };
 }
 
 let changed = 0;

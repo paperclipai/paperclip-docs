@@ -58,7 +58,8 @@ export async function render(browser, stageUrl, data, theme, out, { fps = 30, po
   }
   ff.stdin.end();
   await done;
-  await page.evaluate((t) => window.seek(t), posterAt ?? data.poster ?? 1.6);
+  // The poster is the title card, before it starts to leave.
+  await page.evaluate((t) => window.seek(t), posterAt ?? Math.min(1.6, data.intro - 0.45));
   writeFileSync(out.replace(/\.mp4$/, ".jpg"), await page.screenshot({ type: "jpeg", quality: 88 }));
   await page.close();
   if (errors.length) throw new Error(`stage: ${errors.join("; ")}`);

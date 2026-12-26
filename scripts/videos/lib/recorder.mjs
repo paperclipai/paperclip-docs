@@ -73,14 +73,14 @@ export async function createRecorder({ browser, baseUrl, ids, outDir, viewport =
       await page.mouse.move(viewport.width - 4, viewport.height - 4);
     },
 
-    /** Hold on the current screen. `focus`: a locator or rectangle the camera frames. */
-    async show({ caption, focus, hold = 0 } = {}) {
-      beats.push({ img: await still(), caption, focus: await box(focus), hold });
+    /** Hold on the current screen. `focus`: what the camera frames; `mark`: what gets an outline. Locators or rectangles. */
+    async show({ caption, focus, mark, hold = 0 } = {}) {
+      beats.push({ img: await still(), caption, focus: await box(focus), mark: await box(mark), hold });
     },
 
-    /** Move the pointer to `target` and click it; the next beat shows the result. */
-    async click(target, { caption, focus, settle = 900, hold = 0 } = {}) {
-      const b = await box(target);
+    /** Move the pointer to `target` and click it; the next beat shows the result. `at`: where to draw the click, when the target is much larger than what the viewer sees. */
+    async click(target, { caption, focus, at, settle = 900, hold = 0 } = {}) {
+      const b = await box(at ?? target);
       beats.push({ img: await still(), caption, focus: await box(focus), hold, pointer: { x: b.x + b.w / 2, y: b.y + b.h / 2 }, click: true });
       await target.click();
       await page.waitForTimeout(settle);

@@ -5,7 +5,7 @@ files come out of one command. Nobody records a screen, edits a timeline or expo
 
 | | Format | Sample | Best for | Length |
 | --- | --- | --- | --- | --- |
-| 1 | Guided walkthrough | Give an agent its first task | First-time users, one job from start to finish | about 40 s |
+| 1 | Guided walkthrough (default) | Give an agent its first task | First-time users, one job from start to finish | about 17 s |
 | 2 | Concept explainer | How work moves through Paperclip | Ideas a screen cannot show, the home page | about 40 s |
 | 3 | Terminal and board | Run your board from the terminal | Developers, CLI and API guides | about 35 s |
 | 4 | Docs page as video | Approvals: staying in control | Covering many guides quickly | about 70 s |
@@ -36,24 +36,24 @@ text edit, so the agent that syncs the docs can propose it the same way it propo
 
 ## Recommendation
 
-Use three of the five, each for what it is good at:
+All five formats have a place. The guided walkthrough is the default, so use it unless another one fits better:
 
-- **Format 4 as the base.** It is the cheapest, and the docs sync already keeps its source true. Put one on every
-  guide that has enough screenshots.
-- **Format 1 for the getting-started path.** Five or six videos, one per step from install to the first approval.
+- **Format 1 for anything a reader does in the product.** Start with the getting-started path: five or six videos,
+  one per step from install to the first approval.
+- **Format 4 for guides that have no walkthrough yet.** It is the cheapest, and the docs sync already keeps its
+  source true.
 - **Format 5 for reach.** One per release, cut from whatever is new.
 
 Keep format 3 for the CLI pages. Make format 2 only once or twice, because each scene is drawn by hand.
 
 ## Decisions to make
 
-1. **Formats.** Which ones go forward, and what to change in them.
-2. **Voice.** The samples are silent with captions on screen, which also suits embeds that play muted. The caption
+1. **Voice.** The samples are silent with captions on screen, which also suits embeds that play muted. The caption
    file is already a timed script, so a synthetic voice can be added to the same run. It needs a voice service and
    a key, and it makes each caption last as long as its spoken line.
-3. **Hosting.** Videos that re-render on every release should not live in git. Object storage or a video service
+2. **Hosting.** Videos that re-render on every release should not live in git. Object storage or a video service
    fits better. Until that is chosen the workflow keeps its results as a build artifact and publishes nothing.
-4. **Player.** The docs site needs a small embed that follows the site's light and dark switch.
+3. **Player.** The docs site needs a small embed that follows the site's light and dark switch.
 
 ## Brand
 

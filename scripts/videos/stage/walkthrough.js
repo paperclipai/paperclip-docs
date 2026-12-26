@@ -1,10 +1,14 @@
-/** Format 1: the product fills the frame; one sentence per step below it. */
-import { el, Screen, Captions, Steps, esc, reveal } from "./kit.js";
+/** Format 1: the product fills the frame and one short line per step sits below it, large. */
+import { el, Screen, Words, Steps, lerp, seg } from "./kit.js";
 export default function (root, d, theme) {
-  const W = 1344, H = 840, X = (1920 - W) / 2, Y = 48;
-  const screen = new Screen(root, { x: X, y: Y, w: W, h: H, viewport: d.viewport, footage: d.footage, theme, tracks: d.cut });
-  const nums = d.cut.captions.map((c, i) => ({ c, e: el(root, "mono", { left: `${X}px`, top: "929px", fontSize: "25px", color: "var(--muted)" }, esc(`${i + 1}/${d.cut.captions.length}`)) }));
-  const caps = new Captions(root, d.cut.captions, { left: `${X + 92}px`, top: "920px", width: `${W - 92}px` }, 38);
-  const steps = new Steps(root, d.cut.captions, { x: X, y: 1040, w: W });
-  return async (t) => { await screen.seek(t); caps.seek(t); steps.seek(t); for (const { c, e } of nums) reveal(e, t, c.t0 + .05, c.t1 + .02, { dur: .4, out: .18 }); };
+  const W = 1376, H = 860, X = (1920 - W) / 2, Y = 40;
+  const lift = el(root, "layer", { inset: 0 }); // the window comes up as the title card goes
+  const screen = new Screen(lift, { x: X, y: Y, w: W, h: H, viewport: d.viewport, footage: d.footage, theme, tracks: d.cut, pad: 1.2 });
+  const cues = d.cut.captions.map((c, i, all) => (i === all.length - 1 ? { ...c, t1: d.cut.end + .4 } : c)); // the last line stays until the end card covers it
+  const caps = new Words(root, cues, { left: `${X}px`, top: "934px", width: `${W}px` }, 56);
+  const steps = new Steps(root, d.cut.captions, { x: X, y: 1036, w: W, h: 6 });
+  return async (t) => {
+    lift.style.transform = `translateY(${Math.round(lerp(150, 0, seg(t, d.intro - .4, .6)))}px)`;
+    await screen.seek(t); caps.seek(t); steps.seek(t);
+  };
 }

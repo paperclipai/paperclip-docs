@@ -42,7 +42,9 @@ Add a file to `tutorials/`. The export has `id`, `format`, `size`, `eyebrow`, `t
 | `explainer` | `scenes`, each naming the docs sentence it rests on, and a drawing in `stage/explainer.js` |
 
 `rec` has `open`, `show`, `click`, `point`, `type`, `press` and `terminal`. Each takes a `caption` and a `focus` for
-the camera. Captions time themselves from their length. A tutorial that creates something deletes it at the end, so
+the camera. `show` also takes a `mark`, which gets an outline. Captions time themselves from their length, and
+`pace: "brisk"` (see `PACE` in `lib/timing.mjs`) moves everything faster. Walkthroughs use it, with lines of ten words
+or fewer. A tutorial that creates something deletes it at the end, so
 tutorials can run in any order.
 
 ## When a run fails

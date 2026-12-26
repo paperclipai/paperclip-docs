@@ -58,6 +58,7 @@ export class Screen {
     this.home = this.frame(home);
     this.pointer = el(this.el, "pointer abs", {}, `<svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 3l14 8.2-6.3 1.5L9.2 19z" fill="#0a0a0a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>`);
     this.click = el(this.el, "click abs");
+    this.marks = (tracks.marks ?? []).map((m) => ({ m, e: el(this.el, "mark abs") }));
   }
   /** Camera state (centre and zoom) that frames a rectangle; null is the whole window. */
   frame(rect) {
@@ -71,7 +72,7 @@ export class Screen {
     let c = { ...this.home };
     const kf = this.tracks.camera;
     for (let i = 0; i < kf.length && kf[i].t <= t; i++) {
-      const until = Math.min(t, kf[i + 1]?.t ?? Infinity), k = glide(clamp((until - kf[i].t) / .9)), to = this.frame(kf[i].rect);
+      const until = Math.min(t, kf[i + 1]?.t ?? Infinity), k = glide(clamp((until - kf[i].t) / (this.tracks.cameraMove ?? .9))), to = this.frame(kf[i].rect);
       c = { cx: lerp(c.cx, to.cx, k), cy: lerp(c.cy, to.cy, k), z: lerp(c.z, to.z, k) };
     }
     return c;
@@ -97,6 +98,24 @@ export class Screen {
     const hit = clicks.findLast((s) => s.t <= t && t < s.t + .45);
     this.click.style.display = hit ? "block" : "none";
     if (hit) { const m = seg(t, hit.t, .45), d = 18 + 58 * m; Object.assign(this.click.style, { width: `${r3(d)}px`, height: `${r3(d)}px`, left: `${r3(px(hit.x) - d / 2)}px`, top: `${r3(py(hit.y) - d / 2)}px`, opacity: r3(1 - m) }); }
+    for (const { m, e } of this.marks) {
+      reveal(e, t, m.t, m.t1, { dy: 0, dur: .3, out: .12 });
+      const g = lerp(16, 4, seg(t, m.t, .35)), { x, y, w, h } = m.rect; // closes in on its target
+      Object.assign(e.style, { left: `${r3(px(x) - g)}px`, top: `${r3(py(y) - g)}px`, width: `${r3(w * c.z + 2 * g)}px`, height: `${r3(h * c.z + 2 * g)}px` });
+    }
+  }
+}
+
+/** Captions that arrive word by word, for a brisk video. Out fast, so the next line is never late. */
+export class Words {
+  constructor(parent, cues, style, size) {
+    this.cues = cues.map((c) => ({ c, e: el(parent, "caption abs", { ...style, fontSize: `${size}px` }, c.text.split(" ").map((w) => `<span class="word">${esc(w)}</span>`).join(" ")) }));
+  }
+  seek(t) {
+    for (const { c, e } of this.cues) {
+      reveal(e, t, c.t0 - .01, c.t1, { dy: 0, dur: .01, out: .1 });
+      [...e.children].forEach((w, i) => reveal(w, t, c.t0 + i * .045, Infinity, { dy: 26, dur: .32 }));
+    }
   }
 }
 

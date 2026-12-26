@@ -50,7 +50,7 @@ window.load = async (d, theme) => {
   Object.assign(stage.style, { width: `${d.size[0]}px`, height: `${d.size[1]}px` });
   const body = await FORMATS[d.format](stage, d, theme);
   const first = titleCard(stage, d, theme, d.intro - .4), last = endCard(stage, d, theme, d.cut.end);
-  total = d.cut.end + 3.4;
+  total = d.cut.end + d.outro;
   draw = async (t) => { await body(t); first(t); last(t); };
   await Promise.all(["600 40px 'Inter Tight'", "400 20px Inter", "500 20px Inter", "400 20px 'JetBrains Mono'", "500 20px 'JetBrains Mono'"].map((f) => document.fonts.load(f)));
   await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r, no) => { i.onload = r; i.onerror = () => no(new Error(`missing image ${i.src}`)); })));
