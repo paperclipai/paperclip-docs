@@ -114,10 +114,9 @@ Runtime installation does not authenticate Cursor. Supply `CURSOR_API_KEY` or `C
 
 ### Configure the agent
 
-1. Choose **Paperclip Runner**, set **Harness** to **ACP agents**, and select **Cursor** as the **ACP agent**.
-2. Enter an explicit Cursor model ID; this route has no default model.
-3. Select **Cursor mode**, review the ACP permissions, and save.
-4. Use **Test** to check readiness before assigning work.
+1. Enter an explicit Cursor model ID; this route has no default model.
+2. Select **Cursor mode**, review the ACP permissions, and save.
+3. Use **Test** to check readiness before assigning work.
 
 ```json
 {

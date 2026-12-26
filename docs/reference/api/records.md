@@ -138,7 +138,7 @@ Two headers report on the result: `X-Export-Record-Count` (records exported) and
 
 | Status | When |
 |---|---|
-| `403` | `code: "record_database_permission_denied"`: you don't hold `read` on the database. |
+| `403` | `code: "record_database_permission_denied"`: you don't hold `read` on the database. On a restricted database owned by a team, you get `404` instead, unless you're a low-trust agent. |
 | `413` | *"Export exceeds the 10,000 record limit. Apply filters or narrow the view and try again."*, or *"Export exceeds the 50 MiB record text limit. Apply filters or narrow the view and try again."* |
 | `429` | *"Too many concurrent database exports in progress. Please wait for an existing export to finish."*: you already have two exports running in this company. |
 

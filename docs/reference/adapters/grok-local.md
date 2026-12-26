@@ -156,9 +156,6 @@ When you change the model or effort for a single task, the choices come from the
 
 ### Setting it up
 
-1. Create or edit an agent and choose **Paperclip Runner** as its adapter.
-2. Set **Harness** to **Grok Build**.
-
 The saved config looks like this. A new Grok runner agent defaults to the `grok-4.7` model:
 
 ```json
