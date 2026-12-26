@@ -393,7 +393,7 @@ The card's other resolver rules apply too, such as a card that asks for someone 
 
 A request for a tool classified **destructive** can come with a linked board approval (`request_board_approval`). When it does, you don't have to approve the action twice. Approving the action request marks that approval `approved` in the same step, and declining marks it `rejected` while it's still `pending` or `revision_requested`, with your `reason` as its decision note when you send one.
 
-Deciding a request with a linked approval takes more than the membership check above:
+Declining a request with a linked approval, or approving one whose linked approval isn't `approved` yet, takes more than the membership check above:
 
 | Status | Code | When |
 | --- | --- | --- |

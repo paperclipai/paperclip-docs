@@ -68,7 +68,7 @@ Installing the runtime doesn't sign you in to Google. You connect a Google accou
 
 `paperclipai runtime setup antigravity-cli` installs and verifies the pinned Google Antigravity CLI for the experimental Antigravity CLI runtime, or verifies an installation that's already there. Run it as the OS user that runs Paperclip. A successful run prints `Installed and verified Google Antigravity CLI <version> (build <build>, <platform>-<architecture>)`, or starts with `Verified` when the installation was already in place, then the runtime folder. If it fails, you see `Antigravity CLI setup did not finish. Review its error above; nothing unverified was installed.`
 
-Paperclip uses this runtime for the experimental **Google Antigravity swarm**, and only when that setting is turned on under **Experimental** and someone starts a comment on a Google Antigravity agent's task with `/swarm`. See [Experimental features](../../experimental/overview.md).
+Paperclip uses this runtime for the experimental **Google Antigravity swarm**, and only when that setting is turned on under **Experimental** and a signed-in user starts a comment on a Google Antigravity agent's task with `/swarm`. See [Experimental features](../../experimental/overview.md).
 
 ## Configure the agent
 
