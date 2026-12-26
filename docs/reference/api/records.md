@@ -23,6 +23,7 @@ The `paperclipai records` CLI and the [Record Databases](../../experimental/reco
 | `POST /api/companies/:companyId/record-databases/folders/rename` | Move every active database under a folder prefix | `manage_schema` on each one moved |
 | `GET /api/companies/:companyId/record-databases/:dbRef` | Read a database with its columns and views | `read` |
 | `PATCH /api/companies/:companyId/record-databases/:dbRef` | Update or archive a database | `manage_schema` |
+| `POST /api/companies/:companyId/record-databases/:dbRef/export` | Download a database as a ZIP, CSV, or JSON file | `read` |
 | `POST /api/companies/:companyId/record-databases/:dbRef/columns` | Add a column | `manage_schema` |
 | `PATCH /api/companies/:companyId/record-databases/:dbRef/columns/:colRef` | Change or archive a column | `manage_schema` |
 | `GET`, `POST /api/companies/:companyId/record-databases/:dbRef/views` | List or create saved views | `read` / `manage_schema` |
@@ -110,6 +111,36 @@ A path can't equal another active database's path, and one can't sit inside anot
 `GET …/record-databases/:dbRef` returns the database with `columns`, `views`, `recordCount`, and `derivedJsonSchema` (a JSON Schema for its record properties). Pass `includeArchivedColumns=true` to see archived columns too.
 
 `PATCH …/record-databases/:dbRef` takes any of the create fields except `columns`, plus `archived: true` or `false`. Send at least one field.
+
+### Export a database
+
+`POST …/record-databases/:dbRef/export` downloads the database as a file. This is what the **Export** dialog in the web UI calls. You need `read` on the database. Every body field is optional, and unknown fields are rejected:
+
+| Field | Notes |
+|---|---|
+| `format` | `markdown_csv` (default), `csv`, or `json`. |
+| `includeContent` | `everything` (default) or `no_files`. With `markdown_csv` and `everything`, the records' files are bundled into the ZIP. |
+| `viewScope` | `all` (default) exports every active column and ignores `search`, `filters`, `sorts`, and `visibleColumnIds`. `current_view` applies them. |
+| `includeArchived` | `true` to include archived records. Default `false`. |
+| `search` | Up to 500 characters. Used with `current_view`. |
+| `filters`, `sorts` | As in [List and query](#list-and-query): up to 50 filters and 20 sorts. Used with `current_view`; without sorts, records come in their manual order. |
+| `visibleColumnIds` | Up to 200 column UUIDs, or `null`. With `current_view`, only these columns are exported, in this order. |
+
+The response is `200` with the file as the body and a `Content-Disposition: attachment` header naming it after the database:
+
+| `format` | `Content-Type` | What you get |
+|---|---|---|
+| `markdown_csv` | `application/zip` | A ZIP with `<Database>.csv` at the root, a Markdown page per record in a `<Database>/` folder, named after the record's title and the first 8 characters of its id, the bundled files in a folder per record, and `_export_notes.txt` when any file was skipped. |
+| `csv` | `text/csv; charset=utf-8` | One CSV table. |
+| `json` | `application/json; charset=utf-8` | A `database` object with the exported `columns`, and `records`, each with formatted `properties`, stored `rawProperties`, and its Markdown `body`. |
+
+Two headers report on the result: `X-Export-Record-Count` (records exported) and `X-Export-Skipped-Attachments` (files skipped because of a limit or a storage problem). Reasons a file is skipped include being over 25 MiB, taking the bundled files past 100 MiB, and the server having no file storage; `_export_notes.txt` gives the reason for each one.
+
+| Status | When |
+|---|---|
+| `403` | `code: "record_database_permission_denied"`: you don't hold `read` on the database. |
+| `413` | *"Export exceeds the 10,000 record limit. Apply filters or narrow the view and try again."*, or *"Export exceeds the 50 MiB record text limit. Apply filters or narrow the view and try again."* |
+| `429` | *"Too many concurrent database exports in progress. Please wait for an existing export to finish."*: you already have two exports running in this company. |
 
 ### Rename a folder
 

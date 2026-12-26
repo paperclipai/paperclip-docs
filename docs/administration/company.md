@@ -108,7 +108,7 @@ The **Prompt Injection Prevention** section lets you add a model-backed check on
 
 ### Fast responses
 
-When an instance admin has turned on **Experimental fast responses**, a fast-response section appears at the bottom of this page so you can pick the connection that posts short acknowledgements. See [Costs and Budgets → Fast responses](../guides/day-to-day/costs.md#fast-responses).
+The **Fast response** section at the bottom of this page is where you pick the shared API connection that posts short acknowledgements while an agent starts work. It isn't shown on an instance managed by Paperclip Cloud, or when the hosting operator has hidden it. See [Costs and Budgets → Fast responses](../guides/day-to-day/costs.md#fast-responses).
 
 ---
 

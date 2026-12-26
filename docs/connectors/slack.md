@@ -174,6 +174,19 @@ Some actions always need approval through Paperclip first: creating channels, in
 
 The agent works with the permissions of the linked person who asked. Only linked people can direct these tools, and the agent can only read channels that both the bot and that person can see. Private-channel material stays in its source channel or in that person's DM with the bot. The bot cannot join channels on its own, invite itself, or read other people's DMs with it.
 
+When Paperclip refuses a Slack write, the agent's failed tool call carries a reason code along with the message. Some of the codes:
+
+| Code | Message |
+| --- | --- |
+| `slack_write_requires_standard_mode` | *"Slack writes require standard work mode (current task mode: …)"* |
+| `slack_approval_required` | *"Slack writes require a governed invocation and any required approval"* |
+| `slack_bot_not_in_channel` | *"Invite this bot to the channel before reading it"* |
+| `slack_channel_responses_disabled` | *"Responses are disabled in this channel. Enable it in connection Settings first."* |
+| `slack_external_channel_not_allowed` | *"Externally shared (Slack Connect) channels are not enabled for bot writes."* |
+| `slack_channel_archived` | *"This Slack channel is archived"* |
+| `slack_dm_disabled` | *"Direct messages are disabled"* |
+| `slack_not_bot_message` | *"Only this bot's own messages can be changed"* |
+
 Open **Slack tools** at the bottom of the connection's **Settings** tab to check whether the app has every permission the tools need. To change which actions need approval, see [Set action permissions](action-permissions.md).
 
 If you connected Slack before these tools existed, **Slack tools** shows **Add permissions to unlock more tools** with the missing scopes. Your connection keeps working. To unlock the rest, open your app in Slack, go to **OAuth & Permissions**, add those Bot Token Scopes, and reinstall the app to your workspace.

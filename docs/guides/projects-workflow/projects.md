@@ -73,7 +73,6 @@ Open a project and the top of the page gives you its identity at a glance:
 - **Icon and color** — click the tile next to the name to pick a different icon or color.
 - **Name** — click it to rename the project inline.
 - **Star** — in the Classic workspace, the star button in the top right pins the project for quick access. In the Coordinator workspace, pin the project from the **Projects** page instead.
-- **Project summary** — a card where Paperclip's built-in Summarizer agent keeps the latest project status, next step, and operator-needed items. Until the Summarizer is configured, the card shows a **Set up Summarizer** button instead.
 
 Below the header sit the tabs. There's no separate Overview tab any more: the project's description lives on the Configuration tab, and its day-to-day progress lives on the Tasks tab.
 

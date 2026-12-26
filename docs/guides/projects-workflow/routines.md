@@ -162,8 +162,6 @@ If the routine is created but a later step doesn't save, such as the schedule, y
 
 To check on executions, click **View all tasks** in the toolbar. It opens the **Tasks** list filtered to the tasks your routines created, newest first (`/issues?view=all&originKind=routine_execution&sortField=created&sortDir=desc`), with the **Routine tasks** filter already ticked. It's the fastest way to answer "did all my morning routines run?" Untick **Routine tasks** under **Visibility** in the filter menu to go back to the full list.
 
-If **Streamlined UI** is turned off in Experimental settings, the Routines page instead shows **Routines** and **Recent Runs** tabs. Recent Runs is a task list filtered to the execution tasks your routines created, with live-run indicators that refresh every few seconds.
-
 ---
 
 ## The routine page
@@ -174,7 +172,7 @@ Opening a routine takes you to its page at `/routines/<routine-id>`. The page is
 
 ### Header actions
 
-Three controls sit at the top of the page. With **Streamlined UI** on and a desktop-sized window they're in the bar next to the breadcrumbs; otherwise they sit above the page on the right.
+Three controls sit at the top of the page. In a desktop-sized window they're in the bar next to the breadcrumbs; on a small screen they sit above the page on the right.
 
 - **Edit routine** — the pencil button. It opens the Edit dialog (see [Editing a routine](#editing-a-routine)).
 - **More routine actions** — the `⋯` menu with **Version history**, **Audit log**, and **Archive routine**. On an archived routine it offers **Restore routine** instead, which brings the routine back paused.

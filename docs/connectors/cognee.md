@@ -10,7 +10,6 @@ You can give agents shared memory in a Cognee Cloud workspace. Paperclip uses a 
 
 ## Before you connect
 
-- Enable **Memory connectors** under **Settings → Experimental**. It is off by default; see [Memory connectors](memory-connectors.md).
 - An active Cognee Cloud workspace with a subscription.
 - Its **API Base URL** and an API key from [Cognee's API Keys page](https://platform.cognee.ai/api-keys).
 
@@ -49,13 +48,10 @@ Ask an eligible agent to use `recall` for a known, harmless fact in a named data
 
 | Problem | Check |
 | --- | --- |
-| Cognee is absent from the catalog | Enable **Memory connectors**. |
 | The tenant URL is rejected | Copy the API Base URL, using only its HTTPS `*.aws.cognee.ai` origin. |
 | Setup fails | Check the workspace subscription and API key. |
 | Recall says indexing is incomplete | Wait for Cognee to finish processing, then retry retrieval. |
 | A tool from the broader Cognee package is missing | This connection exposes only the three reviewed actions above. |
-
-Turning off the experimental setting leaves saved connections running and allows credential rotation. Paperclip does not automatically upload conversations or expose Cognee's broader administration tools.
 
 ## Related guides
 

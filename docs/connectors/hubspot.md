@@ -6,7 +6,7 @@ seo_description: Connect HubSpot with a Service Key or private app token so agen
 
 # HubSpot
 
-Agents can work with HubSpot: list, search, create, and update CRM contacts, list and create companies and deals, add notes, build target lists of contacts, companies, or deals, log and send emails, and check how your marketing emails perform.
+Agents can work with HubSpot: list, search, create, and update CRM contacts, list and create companies and deals, add notes, list and create tasks, build target lists of contacts, companies, or deals, log and send emails, and check how your marketing emails perform.
 
 ## Before you connect
 
@@ -23,11 +23,15 @@ A token is the only method. Paperclip sends agents' requests to `https://api.hub
 
 ## What agents can do
 
-Paperclip offers 23 HubSpot actions:
+Paperclip offers 25 HubSpot actions:
 
-- **Read** — `hubspot_get_account_info`, `hubspot_list_contacts`, `hubspot_search_contacts`, `hubspot_list_companies`, `hubspot_list_deals`, `hubspot_search_lists`, `hubspot_get_list`, `hubspot_get_list_memberships`, `hubspot_list_emails`, `hubspot_list_marketing_emails`, `hubspot_get_email_statistics`, `hubspot_list_email_events`, and `hubspot_list_events`.
-- **Write** — `hubspot_create_contact`, `hubspot_update_contact`, `hubspot_create_company`, `hubspot_create_deal`, `hubspot_create_note`, `hubspot_create_list`, `hubspot_add_list_members`, `hubspot_create_email`, and `hubspot_send_single_email`.
+- **Read** — `hubspot_get_account_info`, `hubspot_list_contacts`, `hubspot_search_contacts`, `hubspot_list_companies`, `hubspot_list_deals`, `hubspot_list_tasks`, `hubspot_search_lists`, `hubspot_get_list`, `hubspot_get_list_memberships`, `hubspot_list_emails`, `hubspot_list_marketing_emails`, `hubspot_get_email_statistics`, `hubspot_list_email_events`, and `hubspot_list_events`.
+- **Write** — `hubspot_create_contact`, `hubspot_update_contact`, `hubspot_create_company`, `hubspot_create_deal`, `hubspot_create_note`, `hubspot_create_task`, `hubspot_create_list`, `hubspot_add_list_members`, `hubspot_create_email`, and `hubspot_send_single_email`.
 - **Destructive** — `hubspot_remove_list_members`.
+
+### Tasks
+
+`hubspot_list_tasks` lists your CRM tasks with their subject, status, priority, type, due time, and owner, 20 at a time unless the agent asks for up to 100. `hubspot_create_task` adds a task with a subject and, optionally, a description, a HubSpot owner to assign it to, and a contact, company, or deal to attach it to. A new task starts as `NOT_STARTED` and of type `TODO`, due now, unless the agent sets a status (`NOT_STARTED`, `IN_PROGRESS`, `WAITING`, `COMPLETED`, or `DEFERRED`), a type (`TODO`, `CALL`, or `EMAIL`), or a due date. It can also set a priority: `LOW`, `MEDIUM`, or `HIGH`.
 
 ### Target lists
 

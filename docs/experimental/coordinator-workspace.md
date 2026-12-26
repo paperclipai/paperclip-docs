@@ -35,9 +35,9 @@ A few things to know about it:
 
 Chat is still there in Classic; see [Opening a chat](agent-chat.md#opening-a-chat) for where it sits.
 
-![Larkspoon in the Classic workspace: the sidebar has New Task, Search, Dashboard, Inbox, Decisions, and Status at the top and the other pages grouped under Work and Org, beside the Dashboard](../user-guides/screenshots/light/coordinator/classic-comparison.png)
+![Larkspoon in the Classic workspace: the sidebar has New Task, Search, Dashboard, and Inbox at the top and the other pages grouped under Work and Org, beside the Dashboard](../user-guides/screenshots/light/coordinator/classic-comparison.png)
 
-Coordinator always uses the streamlined shell and the chat-style task page. That means **Combined Inbox + Task List**, **Decisions**, and **Goals Sidebar Link** on the [Experimental page](overview.md) only make a difference for people in the Classic workspace. **Streamlined UI** mostly does too, though a few page layouts still follow it in Coordinator. **Classic Task Interface** doesn't change the task page in Coordinator, though the properties panel loses its streamlined layout.
+Coordinator always uses the chat-style task page. That means **Combined Inbox + Task List** and **Goals Sidebar Link** on the [Experimental page](overview.md) only make a difference for people in the Classic workspace. **Classic Task Interface** doesn't change the task page in Coordinator, though the properties panel loses its streamlined layout.
 
 ## The sidebar
 
