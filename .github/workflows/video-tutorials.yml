@@ -1,0 +1,54 @@
+name: Video tutorials
+
+# Records the latest published Paperclip release and re-renders the tutorials it changed, in light and dark.
+# Results are kept as a build artifact. Nothing is published: see scripts/videos/PROPOSAL.md.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # The demo company's story starts at 09:40 UTC, so a run must begin after that.
+    - cron: "17 13 * * 1-5"
+
+permissions:
+  contents: read
+
+concurrency: video-tutorials
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y ffmpeg jq
+
+      # The last videos and manifest.json, which the run compares against. If the cache expired, all are rendered.
+      - uses: actions/cache/restore@v4
+        with:
+          path: scripts/videos/out
+          key: video-tutorials-${{ github.run_id }}
+          restore-keys: video-tutorials-
+
+      # Exits 1 and names the step when a tutorial can no longer be recorded. Its last good video is kept.
+      - name: Record and render
+        run: npm run videos:render
+
+      - if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: scripts/videos/out
+          key: video-tutorials-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-tutorials
+          path: scripts/videos/out

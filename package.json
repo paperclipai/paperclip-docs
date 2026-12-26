@@ -47,6 +47,8 @@
     "screenshots:refresh:all": "node scripts/screenshots/run.mjs --all",
     "screenshots:peer": "node scripts/screenshots/peer.mjs",
     "screenshots:check": "node scripts/screenshots/check.mjs",
+    "videos:render": "node scripts/videos/run.mjs",
+    "videos:check": "node scripts/videos/run.mjs --check",
     "docs:test:prompt-blocks": "node scripts/verify-prompt-blocks.mjs"
   },
   "devDependencies": {
