@@ -1,5 +1,7 @@
 // Walkthrough 38 of TUTORIALS.md. Notion's side of the sign-in is answered by lib/stand-in.mjs; Notion's own
 // approval page is skipped, never imitated.
+import { skipNotionApproval } from "../lib/connected-notion.mjs";
+
 export default {
   id: "connect-app", format: "walkthrough", size: [1920, 1080],
   eyebrow: "Connecting your tools", title: "Connect your first app",
@@ -8,13 +10,7 @@ export default {
   viewport: { width: 1200, height: 750 },
   async record(rec) {
     const { page, ids } = rec;
-    await page.context().route(/^https:\/\/mcp\.notion\.com\/authorize/, async (route) => {
-      const asked = new URL(route.request().url()).searchParams;
-      const back = new URL(asked.get("redirect_uri"));
-      back.host = new URL(rec.baseUrl).host;
-      back.search = new URLSearchParams({ code: "demo", state: asked.get("state") });
-      await route.fulfill({ status: 302, headers: { location: String(back) } });
-    });
+    await skipNotionApproval(rec);
     await rec.open(`/${ids.companyPrefix}/apps`, "Most used");
     const top = { x: 240, y: 60, w: 960, h: 600 };
     await page.getByPlaceholder("Search plugins").click();

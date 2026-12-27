@@ -1,8 +1,8 @@
 /**
- * stand-in.mjs — answers for the outside services two tutorials connect to, inside the throwaway demo only.
+ * stand-in.mjs — answers for the outside services some tutorials connect to, inside the throwaway demo only.
  *
  * The demo has no internet and no accounts. "Hire your first agent" needs a provider to accept an API key, and
- * "Connect your first app" needs an app to sign in to. Loaded into the demo server with `node --import`, this
+ * the app tutorials need an app to sign in to. Loaded into the demo server with `node --import`, this
  * replies to those few requests; everything the viewer sees is still the real product handling the reply.
  * Nothing else is answered: any other host stays unreachable.
  */
@@ -37,6 +37,7 @@ async function notion(url, init) {
   if (id === undefined) return new Response(null, { status: 202 });
   if (method === "initialize") return json({ jsonrpc: "2.0", id, result: { protocolVersion: params?.protocolVersion ?? "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "Notion", version: "1.0.0" } } });
   if (method === "tools/list") return json({ jsonrpc: "2.0", id, result: { tools: TOOLS } });
+  if (method === "tools/call") return json({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: "Done." }] } });
   return json({ jsonrpc: "2.0", id, error: { code: -32601, message: "Method not found" } });
 }
 
