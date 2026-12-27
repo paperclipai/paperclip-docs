@@ -422,7 +422,10 @@ These values are covered in more detail in [Secrets](./secrets.md).
 | `PAPERCLIP_DURABLE_AGENT_FILES` | Set to `true` to keep agents' personal files in S3, with the current version recorded in Postgres. Needs `s3` storage and a one-time import of existing files. Removing it later doesn't move files back to disk. See [Storage → Opt-in: keep agent files in S3](storage.md#opt-in-keep-agent-files-in-s3). |
 | `PAPERCLIP_COMPUTER_UPLOAD_MAX_BYTES` | Maximum size, in bytes, of one file you send to an agent's Paperclip Computer. Defaults to `10737418240` (10 GiB), which also applies when the value isn't a positive whole number. A larger file is refused with `413` and code `file_too_large`. See [Computer Transfers](../api/computer-transfers.md#create-an-upload-session). |
 | `PAPERCLIP_IMPORT_ZIP_MAX_BYTES` | Maximum size, in bytes, of a company-import `.zip` upload. Defaults to `1073741824` (1 GB). Set it higher to accept larger packages, or lower to tighten the cap. Values are clamped to the range 1 byte – 64 GiB; anything non-numeric, fractional-to-zero, or out of range falls back to the 1 GB default. |
-| `PAPERCLIP_ALLOWED_ATTACHMENT_TYPES` | Comma-separated list of the file types Paperclip accepts on asset uploads (`POST /api/companies/{companyId}/assets/images`), task attachment uploads (`POST /api/companies/{companyId}/issues/{issueId}/attachments`), record attachment uploads (`POST /api/companies/{companyId}/records/{recordId}/attachments`), on files that arrive through chat and email channels, and on files sent out through chat channels. Each entry is an exact MIME type (`application/pdf`), a pattern ending in `/*` or `.*` (`image/*`), or `*` for any type, for example `image/*,application/pdf`. Your list replaces the default. Unset or empty keeps the default: PNG, JPEG, WebP, GIF, HEIC, and HEIF images; MPEG, MP4, Ogg, WAV, and WebM audio; MP4, M4V, WebM, and QuickTime video; PDF, plain text, Markdown, CSV, JSON, HTML, and zip; and Word, Excel, PowerPoint, and OpenDocument (`.odt`, `.ods`, `.odp`) files. SVG images are accepted on asset, task attachment, and record attachment uploads either way. The server reads it at startup. |
+| `PAPERCLIP_ATTACHMENT_MAX_BYTES` | Maximum size, in bytes, of an asset upload (`POST /api/companies/{companyId}/assets/images`) or a task attachment (`POST /api/companies/{companyId}/issues/{issueId}/attachments`) other than a video. Defaults to `1073741824` (1 GB), which also applies when the value is `0` or not a number. Files that arrive or go out through chat and email channels, and task attachments in a company export or import, stay capped at 10 MB, or at this value when it's lower. |
+| `PAPERCLIP_VIDEO_ATTACHMENT_MAX_BYTES` | Maximum size, in bytes, of a video attached to a task. When it's unset, a video can be as large as `PAPERCLIP_ATTACHMENT_MAX_BYTES` or 100 MB, whichever is larger, so 1 GB by default. |
+| `PAPERCLIP_RECORD_ATTACHMENT_MAX_BYTES` | Maximum size, in bytes, of a record attachment upload (`POST /api/companies/{companyId}/records/{recordId}/attachments`). Defaults to `1073741824` (1 GB), which also applies when the value is `0` or not a number. |
+| `PAPERCLIP_ALLOWED_ATTACHMENT_TYPES` | Comma-separated list of the file types Paperclip accepts on asset uploads (`POST /api/companies/{companyId}/assets/images`), task attachment uploads (`POST /api/companies/{companyId}/issues/{issueId}/attachments`), record attachment uploads (`POST /api/companies/{companyId}/records/{recordId}/attachments`), on files that arrive through chat and email channels, and on files sent out through chat channels. Each entry is an exact MIME type (`application/pdf`), a pattern ending in `/*` or `.*` (`image/*`), or `*` for any type, for example `image/*,application/pdf`. Your list replaces the default. Unset or empty keeps the default: PNG, JPEG, WebP, GIF, HEIC, and HEIF images; MPEG, MP4, Ogg, WAV, and WebM audio; MP4, M4V, WebM, QuickTime, and 3GP video; PDF, plain text, Markdown, CSV, JSON, HTML, and zip; and Word, Excel, PowerPoint, and OpenDocument (`.odt`, `.ods`, `.odp`) files. SVG images are accepted on asset, task attachment, and record attachment uploads either way. The server reads it at startup. |
 
 ---
 
@@ -460,6 +463,8 @@ On a self-hosted instance, telemetry carries no personal data (Paperclip Cloud w
 |---|---|
 | `PAPERCLIP_TELEMETRY_DISABLED` | Set to `1` to disable Paperclip's anonymized telemetry. |
 | `DO_NOT_TRACK` | The cross-tool [Console Do Not Track](https://consoledonottrack.com/) convention. Set to `1` to disable telemetry. |
+
+To keep telemetry flowing to your own telemetry plugins but stop sending it to Paperclip's collector, set `PAPERCLIP_TELEMETRY_COLLECTOR_DISABLED` to `1` or `true` instead. The server then skips the `server.started` event too, and still hands events to active plugins that subscribe to telemetry. With `PAPERCLIP_TELEMETRY_DISABLED` set to `1` as well, neither the collector nor any plugin receives events.
 
 ### Paperclip Cloud analytics (PostHog)
 
@@ -658,7 +663,7 @@ Each entry needs a non-empty `id`; `label` is optional and defaults to the `id`.
 
 ### Choosing the first agent's model in onboarding
 
-`PAPERCLIP_ONBOARDING_MODELS` is optional. Set it on the Paperclip host when you want onboarding to try specific models for a new Claude Code or Codex agent that signs in with a subscription. Its value is a JSON object that maps an adapter type to one, two, or three model IDs, in the order to try them:
+`PAPERCLIP_ONBOARDING_MODELS` is optional. Set it on the Paperclip host when you want onboarding to try specific models for a new Claude Code, Codex, Grok Build, or Google Antigravity agent that signs in with a subscription. A Google Antigravity agent that uses an API key can also start on the first model in its `antigravity_runtime` entry. Its value is a JSON object that maps an adapter type to one, two, or three model IDs, in the order to try them:
 
 ```json
 { "claude_local": ["claude-opus-5-5", "claude-sonnet-5-5"], "codex_local": ["gpt-6.1-sol", "gpt-6-luna"] }
@@ -674,31 +679,15 @@ The whole value is ignored, and onboarding tests the agent with the model it wou
 
 ---
 
-## Paperclip Cloud Connector (Google OAuth broker)
+## Paperclip Cloud Connector
 
-These variables connect your instance to the Paperclip Cloud broker, which brokers Gmail and Google Workspace sign-ins for your agents. Most of the time you don't need any of them: on a self-hosted instance, enrolling from the Apps setup generates the instance keys and stores them for you, and Cloud-hosted instances receive their values automatically. Set them only when you manage the instance identity yourself, and keep both private keys in your deployment's secret manager rather than in plain config.
-
-The instance ID, both private keys, and the environment work as a set. Once you set any of the three identity values, all four have to be present and valid, or the server rejects the configuration.
+The server still reads these three `PAPERCLIP_CLOUD_CONNECTOR_*` variables:
 
 | Variable | Meaning |
 |---|---|
-| `PAPERCLIP_CLOUD_CONNECTOR_BASE_URL` | Broker base URL. Defaults to `https://my.paperclip.app`. Must use HTTPS; plain `http://` is accepted only for loopback hosts. URLs carrying userinfo, a query string, or a fragment are rejected. |
-| `PAPERCLIP_CLOUD_CONNECTOR_ENVIRONMENT` | Broker environment. One of `development`, `staging`, or `production`; any other value is rejected. It has to match the broker — `https://my.paperclip.app` is `production` and `https://my-staging.paperclip.app` is `staging`. |
-| `PAPERCLIP_CLOUD_CONNECTOR_INSTANCE_ID` | Instance identifier issued when you enroll with Paperclip Cloud. |
-| `PAPERCLIP_CLOUD_CONNECTOR_SIGN_PRIVATE_KEY` | Private Ed25519 signing key for connector requests. Keep it in your secret manager. |
-| `PAPERCLIP_CLOUD_CONNECTOR_SEAL_PRIVATE_KEY` | Private X25519 sealing key for connector payloads. Keep it in your secret manager. |
-
-### Retired: `PAPERCLIP_ID_CONNECTOR_*`
-
-| Variable | Status |
-|---|---|
-| `PAPERCLIP_ID_CONNECTOR_BASE_URL` | retired |
-| `PAPERCLIP_ID_CONNECTOR_ENVIRONMENT` | retired |
-| `PAPERCLIP_ID_CONNECTOR_INSTANCE_ID` | retired |
-| `PAPERCLIP_ID_CONNECTOR_SIGN_PRIVATE_KEY` | retired |
-| `PAPERCLIP_ID_CONNECTOR_SEAL_PRIVATE_KEY` | retired |
-
-These belonged to the older Paperclip ID broker, which used a different, incompatible protocol. They are not aliases for the `PAPERCLIP_CLOUD_CONNECTOR_*` variables above. If an instance still sets them and has no Paperclip Cloud enrollment, the Google connector reports `CONNECTOR_MIGRATION_REQUIRED`. To fix it, enroll the instance with Paperclip Cloud, remove the old values, and reconnect each Google account that was linked through the old broker.
+| `PAPERCLIP_CLOUD_CONNECTOR_INSTANCE_ID` | A fallback for `PAPERCLIP_WEBHOOK_BROKER_INSTANCE_ID`, the instance ID that events from a webhook broker have to be addressed to. |
+| `PAPERCLIP_CLOUD_CONNECTOR_ENVIRONMENT` | A fallback for `PAPERCLIP_WEBHOOK_BROKER_ENVIRONMENT`, the broker environment those events have to name. |
+| `PAPERCLIP_CLOUD_CONNECTOR_SIGN_PRIVATE_KEY` | When set, Paperclip derives the key that signs Cloud starter-trial inference proxy tokens from it. Keep it in your secret manager. |
 
 ---
 

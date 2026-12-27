@@ -1269,6 +1269,23 @@ Declaring the capability isn't enough on its own. Paperclip only calls an MCP br
 
 **Errors.** When one of these hooks throws, your error text doesn't reach Paperclip. Your worker reports it as `MCP broker error (<code>)` or, without a usable code, `MCP broker operation failed`, and for the sync and verify hooks Paperclip records it as `MCP broker RPC "<method>" failed`, with the code in brackets when there is one. To pass a code, set `brokerErrorCode` (or a string `code`) on the error you throw, or on its `data` object, made of 2–64 uppercase letters, digits, and underscores. You can add `status` (an HTTP status from 100 to 599), `retryAt` (a non-negative number, or a date string, which is turned into a timestamp), and `brokerReason`, which follows the same pattern as the code. The SDK exports `mcpBrokerErrorData`, which picks exactly these fields off an error and adds `mcpBrokerError: true`, and the type `McpBrokerErrorData`.
 
+### Inspection authorities
+
+A plugin can decide who may run read-only operator inspection queries against the instance, through the `/api/customer-success/v1` routes. Declare the `inspection.authority.provide` capability and implement the hooks below on your plugin definition. Each one is optional, and each backs one host-to-worker method. Paperclip still parses the query and runs the read itself; your plugin says yes or no, and can reshape the response.
+
+| Hook | Worker method | Receives | Returns |
+|---|---|---|---|
+| `onAuthorizeInspectionRead` | `authorizeInspectionRead` | `InspectionAuthorizeReadParams`: `requestPath`, `query`, `canonicalQuery`, and `headers` | `InspectionAuthorizeReadResult` |
+| `onAuthorizeInspectionLiveness` | `authorizeInspectionLiveness` | `InspectionAuthorizeLivenessParams`: `requestPath`, `target` (`companyId`, `agentId`, `runId`), `canonicalTarget`, and `headers` | `InspectionAuthorizeLivenessResult` |
+| `onFormatInspectionResponse` | `formatInspectionResponse` | `InspectionFormatResponseParams`: `requestPath`, `query`, `result`, `maxResponseBytes`, and optional `audit` | `InspectionFormatResponseResult` or `null` |
+
+- **Read requests.** `onAuthorizeInspectionRead` runs for `POST /read`, `/read-v2`, and `/read-v3`. `canonicalQuery` is the query as canonical JSON, so you can check it against a signed permit. `headers` holds the request headers in lowercase, without `authorization`, `cookie`, `proxy-authorization`, and `set-cookie`. Don't log them.
+- **Liveness requests.** `onAuthorizeInspectionLiveness` runs for `POST /run-liveness`, with `canonicalTarget` holding the target as canonical JSON.
+- **Your answer.** Return `allowed: true` to let the request through. To refuse, return `allowed: false`, optionally with a `statusCode` of `401` (anything else is sent as `403`), a `code`, and a `reason`, which becomes the error message. A read result can also carry `scopedCompanyId`: when you set it to a company ID, Paperclip refuses a query whose `companyId` doesn't match it. It can also set `maxResponseBytes`, which Paperclip keeps between 1,024 bytes and 2 MiB. Either result can carry an `audit` object with any of `grantId`, `requestId`, `subjectId`, `runId`, and `keyId`, which Paperclip logs with the decision.
+- **Formatting.** When your worker implements `onFormatInspectionResponse`, Paperclip calls it after an allowed read with the result it already produced. Return `null` to keep Paperclip's JSON response, or a `body` with an optional `contentType` of `"application/json"` (the default) or `"text/plain; charset=utf-8"`, which needs a string `body`. A body larger than `maxResponseBytes` gets a `422`, and a formatter that fails gets a `502` with "Inspection response formatter failed".
+
+Declaring the capability isn't enough on its own. Paperclip only uses an inspection authority plugin that's auto-installed through the `plugins.autoInstall` list of the instance's managed configuration. If that plugin is in `error`, `installed`, or `upgrade_pending` status, or its worker isn't running, requests fail with a `503`. If it's `disabled`, they get a `403`. A plugin that's disabled for the query's company, or whose managed `plugins.enabledCompanies` entry leaves that company out, is skipped, and the request gets a `403`. When one of the authorize hooks throws or times out, the request is refused with a `403`, and your error text isn't passed on.
+
 ### Plugin availability notices
 
 When someone asks to be told once a plugin or integration becomes available, your plugin can send that message. Declare the `plugin.availability.notify` capability and implement `onPluginAvailabilityNotice(notice)`, which backs the `notifyPluginAvailability` worker method.

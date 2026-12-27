@@ -126,7 +126,7 @@ These have pages in this section but no toggle in this release:
 | [Coordinator workspace](coordinator-workspace.md) | **No toggle any more.** The standard workspace for everyone. An earlier "off" setting no longer counts; choose **Classic workspace** above if you want the previous interface. |
 | [Assistant connections (MCP)](assistant-connections.md) | **No toggle any more.** Always on for every authenticated instance with a public URL, Cloud included. `enablePublicMcp` remains as a compatibility key, and stored or managed values are ignored. |
 | [AWS connector](../connectors/aws.md) | **No toggle any more.** Available on every instance. `enableAwsConnector` remains as a compatibility key, and stored or managed values are ignored. |
-| [GitHub review bots](../connectors/understanding-github-review-bots.md) | **No toggle any more.** Available on every instance, independent of Chat connectors. `enableGitHubReviewBots` remains as a compatibility key, and stored or managed values are ignored. |
+| [GitHub review bots](../connectors/understanding-github-review-bots.md) | **No toggle any more.** Available on every instance, independent of Chat connectors. The `enableGitHubReviewBots` key is gone: the settings API no longer returns it, and Paperclip ignores it in older stored settings and in settings updates. |
 | [Agent Chat](agent-chat.md) | **No toggle any more.** Available to everyone, even on instances that had it off. `enableAgentChat` remains as a compatibility key, and stored or managed values are ignored. |
 | [Task Watchdogs](../guides/projects-workflow/task-watchdogs.md) | **No flag any more.** Watchdog controls are always available on tasks. |
 | [Artifacts V1](../guides/day-to-day/artifacts.md) | **No toggle any more.** Stacks, tiles, and compact rows are how artifacts look on every instance. A hosting operator can still [hold the older cards in place](../guides/day-to-day/artifacts.md#if-your-instance-shows-the-older-cards). |
@@ -139,10 +139,10 @@ These have pages in this section but no toggle in this release:
 | [External Objects](external-objects.md) | **No toggle any more.** `enableExternalObjects` remains as a compatibility key, and stored or managed values are ignored. |
 | Fast responses | **No toggle any more.** Except on Paperclip Cloud, you configure them in **Settings → Connections**, and their cost history is under **Audit → Costs → Fast responses** ([details](../guides/day-to-day/costs.md#fast-responses)). `enableFastResponses` remains as a compatibility key, and stored or managed values are ignored. |
 | [Interactive Decision Views](../guides/day-to-day/decisions.md#answer-an-interactive-review) | **No toggle any more.** `enableInteractiveDecisionViews` remains as a compatibility key, and stored or managed values are ignored. |
-| [Dreamdata connector](../connectors.md) | **No toggle any more.** `enableDreamdataConnector` remains as a compatibility key, and stored or managed values are ignored. |
-| [Memory connectors](../connectors/memory-connectors.md) | **No toggle any more.** `enableMemoryConnectors` remains as a compatibility key, and stored or managed values are ignored. |
+| [Dreamdata connector](../connectors.md) | **No toggle any more.** The `enableDreamdataConnector` key is gone: the settings API no longer returns it, and Paperclip ignores it in older stored settings and in settings updates. |
+| [Memory connectors](../connectors/memory-connectors.md) | **No toggle any more.** The `enableMemoryConnectors` key is gone: the settings API no longer returns it, and Paperclip ignores it in older stored settings and in settings updates. |
 | Decisions | **Retired**, toggle included. The Classic workspace's main sidebar no longer has a **Decisions** item. |
-| Status Cards and Summaries | **Removed**, along with their toggles. `enableStatusCards` and `enableSummaries` remain as compatibility keys, and stored or managed values are ignored. |
+| Status Cards and Summaries | **Removed**, along with their toggles. `enableStatusCards` remains as a compatibility key that always reads `false`, and stored or managed values are ignored. The `enableSummaries` key is gone: the settings API no longer returns it, and Paperclip ignores it in older stored settings and in settings updates. |
 | First task: propose with a plan document | **Removed**, toggle included. |
 | Cloud starter inference | **No toggle any more.** Its card was removed from this page. |
 

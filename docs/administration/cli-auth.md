@@ -46,11 +46,11 @@ Open the URL in your browser. If you aren't signed in yet, the page will ask you
 
 Once you're signed in, the page shows a panel titled **Claim Instance ownership** with a short explanation ("This will promote your user to instance admin and migrate organization ownership access from local trusted mode.") and a single **Claim ownership** button.
 
-Click it and the server does three things in a single transaction:
+Click it and the server does three things in a single transaction, then grants permissions:
 
 1. Inserts an `instance_admin` role for your user (if you weren't one already).
 2. Deletes the `local-board` placeholder admin.
-3. Walks every company in the database. Where you have no membership, it creates an `active`, `owner`-role membership for you. Where your membership isn't active, it reactivates it and sets the role to `owner`. A company where you're already an active member keeps your existing role, and in every company you also get the owner role's default permissions.
+3. Walks every company in the database. Where you have no membership, it creates an `active`, `owner`-role membership for you. Where your membership isn't active, it reactivates it and sets the role to `owner`. A company where you're already an active member keeps your existing role. After the transaction commits, Paperclip also gives you the owner role's default permissions in every company.
 
 The button swaps to **Claiming…** during the request. When it returns successfully the page switches to **Instance ownership claimed** with an **Open Paperclip** link. The in-memory challenge is marked claimed and cannot be reused.
 

@@ -57,7 +57,9 @@ Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas &
 
 **Plugins** starts out pinned. You can unpin it like any other page.
 
-You can pin agents too, from the chat [contact list](agent-chat.md#opening-a-chat) or the **Agents** list. A pinned agent opens straight into your chat with it. Pages and agents share one list, in the order you pinned them, and you can drag a row by its grip to reorder it (or use the keyboard on the grip). Pins are saved in this browser, for your account, and a pinned agent only shows while its company is selected.
+You can pin agents too, from the chat [contact list](agent-chat.md#opening-a-chat) or the **Agents** list. A pinned agent opens straight into your chat with it. Pages and agents share one list, in the order you pinned them, and you can drag a row by its grip to reorder it (or use the keyboard on the grip). Your pins are saved on the server for each company, so you see the same pins, in the same order, wherever you sign in. Each company keeps its own list.
+
+If this browser kept your pins itself before they moved to the server, Paperclip copies this browser's pins for a company to the server when it loads your pins there and finds none saved yet. If that copy fails, the sidebar keeps showing this browser's pins with *Couldn’t save this browser’s pinned items, so your other devices don’t show them yet.* Click **Try again** to retry.
 
 Below **More**, **Recents** mixes your recent tasks, your agent conversations, and projects you've visited in this session, newest first. Opening something doesn't reorder the list. A task or project you open for the first time is placed by when it was last updated, and one that's already listed keeps its place. What you do on a task's page yourself, such as commenting on it or changing it, moves it to the top. Chats show the agent's avatar and name. The list scrolls on its own, so a long history doesn't crowd the rest of the sidebar. It only appears once it has something to list. To tuck the whole list away, click the arrow beside the **Recents** heading.
 
@@ -135,7 +137,7 @@ Documents an agent writes don't take over the thread. A saved plan shows as a co
 - **Backlog** — not started yet.
 - **Done** — completed and cancelled.
 
-The first time you open **Tasks**, you start on **All tasks**. After that, Paperclip reopens the last view you used in that company. Your choice is saved in this browser, for your account. If you'd picked the older **Inbox** view, it carries over as **Mine**.
+The first time you open **Tasks**, you start on **Mine**, the tasks assigned to you or waiting on you. After that, Paperclip reopens the last view you used in that company. Your choice is saved in this browser, for your account. If you'd picked the older **Inbox** view, it carries over as **Mine**.
 
 A link can choose the view for you. A link that names a view opens that view, and a link that filters the company's tasks opens **All tasks** unless it names an organization view. Either way, that view becomes the one Paperclip remembers. An older link to the Inbox, such as `/inbox/mine` or `/inbox/blocked`, opens the matching view on Tasks and keeps the rest of its address.
 
