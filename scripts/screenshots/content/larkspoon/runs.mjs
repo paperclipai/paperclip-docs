@@ -3,21 +3,21 @@
  * The engine (lib/plan.mjs) turns this into concrete runs; edit numbers/text here only.
  */
 
-/** Runs per UTC day. NOTE: the content plan's table sums to 204, not its stated 210; +6 weekday runs (D-16,-15,-13,-8,-6,-5) make it match runsPerAgent. other = cancelled (D-1) — running D0 runs are in d0Runs. */
+/** Runs per UTC day. NOTE: the content plan's table sums to 204, not its stated 210; +6 weekday runs (D-16,-15,-13,-8,-6,-5) make it match runsPerAgent, and the Summarizer's six runs (D-10, -7, -5, -3, -1, D0) came out when the built-in was removed upstream (paperclip #27013), so it sums to 204 again. other = cancelled (D-1) — running D0 runs are in d0Runs. */
 export const dayProfile = {
-  "-20": 6, "-19": 8, "-18": 3, "-17": 2, "-16": 12, "-15": 12, "-14": 13, "-13": 12, "-12": 13, "-11": 4, "-10": 3,
-  "-9": 13, "-8": 14, "-7": 15, "-6": 14, "-5": 14, "-4": 4, "-3": 3, "-2": 16, "-1": 17, "0": 12,
+  "-20": 6, "-19": 8, "-18": 3, "-17": 2, "-16": 12, "-15": 12, "-14": 13, "-13": 12, "-12": 13, "-11": 4, "-10": 2,
+  "-9": 13, "-8": 14, "-7": 14, "-6": 14, "-5": 13, "-4": 4, "-3": 2, "-2": 16, "-1": 16, "0": 11,
 };
 /** Bible §24 spend column. Only used for days before the 1st of the month (that spend is billed outside the month). */
 export const daySpend = { "-20": 5.40, "-19": 7.60, "-18": 2.70, "-17": 1.80, "-16": 12.40, "-15": 11.90, "-14": 12.70, "-13": 12.30, "-12": 14.80,
   "-11": 3.60, "-10": 2.70, "-9": 14.20, "-8": 14.80, "-7": 16.40, "-6": 15.00, "-5": 14.00, "-4": 3.50, "-3": 2.90, "-2": 19.60, "-1": 24.10, "0": 7.60 };
-export const runsPerAgent = { wren: 25, otto: 23, mira: 14, felix: 18, hal: 18, iris: 7, ada: 24, kai: 18, rosa: 17, pip: 15, sol: 14, lena: 11, summarizer: 6 };
+export const runsPerAgent = { wren: 25, otto: 23, mira: 14, felix: 18, hal: 18, iris: 7, ada: 24, kai: 18, rosa: 17, pip: 15, sol: 14, lena: 11 };
 
 /** Month-to-date spend, USD, agent × project (content plan §5). Everything here lands inside the current UTC month. */
 export const spend = {
-  wren: { ops: 9.80, none: 21.60 }, otto: { family: 18.20, partners: 2.40, none: 4.20 }, mira: { family: 6.10, launch: 4.30, none: 8.20 },
+  wren: { ops: 9.80, none: 23.98 }, otto: { family: 18.20, partners: 2.40, none: 4.20 }, mira: { family: 6.10, launch: 4.30, none: 8.20 },
   felix: { launch: 40.12 }, hal: { support: 14.70 }, iris: { ops: 9.30 }, ada: { family: 13.10 }, kai: { family: 16.90 }, rosa: { family: 7.20 },
-  pip: { family: 9.40, launch: 11.20 }, sol: { support: 2.60, partners: 3.10, ops: 2.70 }, lena: { launch: 9.80, ops: 2.70 }, summarizer: { none: 2.38 },
+  pip: { family: 9.40, launch: 11.20 }, sol: { support: 2.60, partners: 3.10, ops: 2.70 }, lena: { launch: 9.80, ops: 2.70 },
 };
 /** Otto's per-model split (Sonnet for quick reviews). */
 export const otherModels = { otto: { model: "claude-sonnet-5-5", usd: 3.20 } };
@@ -43,7 +43,6 @@ export const cancelled = [{ at: "D-1 15:30", end: "D-1 15:42", agent: "felix", t
 export const d0Runs = [
   { at: "D0 06:30", end: "D0 06:40:17", agent: "hal", routine: "digest" },
   { at: "D0 07:00", end: "D0 07:11:44", agent: "wren", kind: "timer", task: "LAR-36", beat: "lar36-d0" }, // her morning heartbeat works the launch checklist and files D1
-  { at: "D0 07:20", end: "D0 07:21:38", agent: "summarizer", kind: "status-cards" }, // after LAR-32's worktree and preview are up, so the summaries it writes can describe them
   // 07:15 Rosa failure is in failures
   { at: "D0 07:25", end: "D0 07:30:09", agent: "mira", kind: "chat" },
   { at: "D0 07:40", end: "D0 07:48:51", agent: "kai", task: "LAR-29", kind: "monitor" },
@@ -68,8 +67,6 @@ export const pinnedRuns = [
 ];
 /** Routine check runs with no task: Hal's weekday "Support digest", Iris's weekly "Payout check". */
 export const routineChecks = { digest: { agent: "hal", hhmm: "06:30", weekdaysFrom: -16 }, payout: { agent: "iris", hhmm: "08:05", days: [-14, -7] } };
-/** Summarizer's 5 earlier status-card runs (its D0 run is in d0Runs). */
-export const summarizerDays = [-10, -7, -5, -3, -1];
 
 // ── Transcript beats ─────────────────────────────────────────────────────────
 // beat = { think, say, cmd, out, final, edit? {file, diff, add, del} }. Keyed by task; no text reused across tasks.
@@ -161,7 +158,6 @@ export const agentBeats = {
   kai: [b("Crash reports after 3.3.3.", "Checking crash-free sessions.", "sentry stats --release 3.3.3 --metric crash_free_sessions", "99.7%", "Crash-free sessions at 99.7%.")],
   ada: [b("Index health before the fix.", "Checking list_items indexes.", "psql -c \"\\di list_items*\"", "list_items_pkey · list_items_list_id_idx", "Two indexes; no unique key on names yet.")],
   rosa: [b("Sentry triage.", "Triaging new Sentry alerts.", "sentry issues list --unresolved --since 24h", "2 new · both known", "No new bugs; both alerts map to open tasks.")],
-  summarizer: [b("Refresh the status cards.", "Summarising watched tasks.", "paperclip status-cards refresh --changed-only", "3 cards · 2 changed", "Status cards refreshed.")],
 };
 
 /**

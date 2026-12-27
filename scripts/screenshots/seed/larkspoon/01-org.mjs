@@ -21,10 +21,6 @@ export default async function run() {
   // Instance flags the shot list needs (enableResponsibilities stays off; 03 and the Responsibilities shot toggle it).
   await patch(`/instance/settings/experimental`, { enableBuiltInAgents: true, enableSummaries: true, enableStatusCards: true, enableDecisions: true,
     enableEnvironments: true, enableIsolatedWorkspaces: true, enableResponsibilities: false });
-  if (!ids.summarizerProvisioned) {
-    await post(`/companies/${C}/built-in-agents/summarizer/provision`, { adapterType: "claude_local", adapterConfig: { model: "claude-haiku-5-5" } }).catch((e) => console.log("summarizer", e.message.slice(0, 200)));
-    ids.summarizerProvisioned = true; saveIds(ids);
-  }
 
   // Logo
   if (!ids.logoAssetId) {

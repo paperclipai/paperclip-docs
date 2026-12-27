@@ -85,6 +85,24 @@ const captureOpts = {
   ...(dryDir ? { outDir: dryDir, stamp: false } : {}),
 };
 
+// The instance writes some files read-only (runtime-context skill bundles), so a plain recursive remove can
+// fail with EACCES. Make the tree writable and try again; a home that still can't go is reported, not fatal,
+// so a run that was stopped still exits through its normal path.
+function removeHome(dir) {
+  try {
+    rmSync(dir, { recursive: true, force: true });
+  } catch {
+    try {
+      spawnSync("chmod", ["-R", "u+w", dir]);
+      rmSync(dir, { recursive: true, force: true });
+    } catch (err) {
+      console.warn(`run: could not remove instance home ${dir}: ${err.message.split("\n")[0]}`);
+      return;
+    }
+  }
+  console.log("run: removed instance home", dir);
+}
+
 let instance = null;
 let stopping = false;
 async function teardown(code) {
@@ -95,8 +113,7 @@ async function teardown(code) {
     await instance.stop();
   }
   if (!keep && existsSync(home)) {
-    rmSync(home, { recursive: true, force: true });
-    console.log("run: removed instance home", home);
+    removeHome(home);
   } else {
     console.log("run: kept instance home", home);
   }
