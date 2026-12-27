@@ -614,9 +614,9 @@
       "file": "dark/connectors/boundless-agent-model-picker.png",
       "theme": "dark",
       "viewport": "1440x900",
-      "route": "/LAR/agents/{agentId}",
-      "captured_against": null,
-      "captured_sha": null,
+      "route": "/LAR/agents/{boundlessAgentId}/runtime",
+      "captured_against": "canary/v2026.1225.0-canary.1096900",
+      "captured_sha": "6e6cfcfcb7b7b4749bfc0e450ace16ba6801ca08",
       "depends_on": [
         "server/src/services/boundless-models.ts",
         "ui/src/components/AgentConfigForm.tsx"
@@ -638,9 +638,9 @@
       "file": "dark/connectors/boundless-redteam-run-trace.png",
       "theme": "dark",
       "viewport": "1440x900",
-      "route": "/LAR/issues/{issueId}",
-      "captured_against": null,
-      "captured_sha": null,
+      "route": "/LAR/issues/{boundlessIssueId}",
+      "captured_against": "canary/v2026.1225.0-canary.1096900",
+      "captured_sha": "6e6cfcfcb7b7b4749bfc0e450ace16ba6801ca08",
       "depends_on": [
         "ui/src/components/task-chat/TaskChatThreadView.tsx"
       ]
@@ -960,7 +960,7 @@
       "file": "dark/decisions/decision-card.png",
       "theme": "dark",
       "viewport": "1440x900",
-      "route": "/LAR/decisions",
+      "route": "/LAR/decisions?view=all",
       "captured_against": "v2026.1221.0",
       "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
@@ -1008,7 +1008,7 @@
       "file": "dark/decisions/queue-overview.png",
       "theme": "dark",
       "viewport": "1440x900",
-      "route": "/LAR/decisions",
+      "route": "/LAR/decisions?view=all",
       "captured_against": "v2026.1221.0",
       "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
@@ -2053,7 +2053,7 @@
       "file": "dark/tasks/inbox-newly-created-tasks.png",
       "theme": "dark",
       "viewport": "1440x900",
-      "route": "/{salPrefix}/issues",
+      "route": "/{salPrefix}/issues?view=all",
       "captured_against": "v2026.1214.0",
       "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
       "depends_on": [
@@ -2773,9 +2773,9 @@
       "file": "light/connectors/boundless-agent-model-picker.png",
       "theme": "light",
       "viewport": "1440x900",
-      "route": "/LAR/agents/{agentId}",
-      "captured_against": null,
-      "captured_sha": null,
+      "route": "/LAR/agents/{boundlessAgentId}/runtime",
+      "captured_against": "canary/v2026.1225.0-canary.1096900",
+      "captured_sha": "6e6cfcfcb7b7b4749bfc0e450ace16ba6801ca08",
       "depends_on": [
         "server/src/services/boundless-models.ts",
         "ui/src/components/AgentConfigForm.tsx"
@@ -2797,9 +2797,9 @@
       "file": "light/connectors/boundless-redteam-run-trace.png",
       "theme": "light",
       "viewport": "1440x900",
-      "route": "/LAR/issues/{issueId}",
-      "captured_against": null,
-      "captured_sha": null,
+      "route": "/LAR/issues/{boundlessIssueId}",
+      "captured_against": "canary/v2026.1225.0-canary.1096900",
+      "captured_sha": "6e6cfcfcb7b7b4749bfc0e450ace16ba6801ca08",
       "depends_on": [
         "ui/src/components/task-chat/TaskChatThreadView.tsx"
       ]
@@ -3119,7 +3119,7 @@
       "file": "light/decisions/decision-card.png",
       "theme": "light",
       "viewport": "1440x900",
-      "route": "/LAR/decisions",
+      "route": "/LAR/decisions?view=all",
       "captured_against": "v2026.1221.0",
       "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
@@ -3167,7 +3167,7 @@
       "file": "light/decisions/queue-overview.png",
       "theme": "light",
       "viewport": "1440x900",
-      "route": "/LAR/decisions",
+      "route": "/LAR/decisions?view=all",
       "captured_against": "v2026.1221.0",
       "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
@@ -4212,7 +4212,7 @@
       "file": "light/tasks/inbox-newly-created-tasks.png",
       "theme": "light",
       "viewport": "1440x900",
-      "route": "/{salPrefix}/issues",
+      "route": "/{salPrefix}/issues?view=all",
       "captured_against": "v2026.1214.0",
       "captured_sha": "39ab339c76103f7731d7c6a9e81910985f3516a5",
       "depends_on": [
