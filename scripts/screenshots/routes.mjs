@@ -66,6 +66,8 @@ const ID_TOKENS = [
   "decisionQueueKey", // a named decision queue's key (route segment, not a uuid)
   "statusCardId", // a status card with a compiled query and a written summary
   "reliabilityStatusCardId", // a second card, so the board is not a single tile
+  "boundlessAgentId", // Ward, on a Boundless connection (Larkspoon's late "boundless" phase)
+  "boundlessIssueId", // Ward's finished red-team task (same phase)
 ];
 
 /**
@@ -1723,17 +1725,31 @@ export const CAPTURE_TARGETS = [
     viewport: { width: 1440, height: 810 },
   },
   {
+    // Ward's Harness / Runtime page with the model picker open on the Boundless catalog. Ward, the connection and
+    // the catalog come from Larkspoon's late "boundless" phase (seed/larkspoon/10-boundless.mjs, lib/boundless-stub.mjs).
     name: "connectors/boundless-agent-model-picker",
-    route: "/{prefix}/agents/{agentId}",
+    phase: "larkspoon-boundless",
+    route: "/{prefix}/agents/{boundlessAgentId}/runtime",
     dependsOn: ["server/src/services/boundless-models.ts", "ui/src/components/AgentConfigForm.tsx"],
-    readyText: "boundless/deepseek-v4.1-flash-1214-abliterated",
+    wait: 2000,
+    readyText: "Company Boundless",
+    steps: [
+      { click: { css: 'main button[aria-label="Model"]' } },
+      { waitFor: { text: "boundless/glm-5.3-flash-abliterated" } },
+      { waitMs: 800 },
+    ],
     viewport: { width: 1440, height: 810 },
   },
   {
+    // Ward's finished red-team task: his findings with the patches (same late phase).
     name: "connectors/boundless-redteam-run-trace",
-    route: "/{prefix}/issues/{issueId}",
+    phase: "larkspoon-boundless",
+    block: "/api/issues/[^/]+/read",
+    route: "/{prefix}/issues/{boundlessIssueId}",
     dependsOn: ["ui/src/components/task-chat/TaskChatThreadView.tsx"],
-    readyText: "Red-team auth boundaries",
+    wait: 2000,
+    // The title is in the header, outside <main>; the closing comment is in it.
+    readyText: "3 patchable auth findings",
     viewport: { width: 1440, height: 810 },
   },
 
