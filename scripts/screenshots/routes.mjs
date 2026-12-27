@@ -1513,7 +1513,8 @@ export const CAPTURE_TARGETS = [
     route: "/{prefix}/issues/LAR-28",
     dependsOn: ["ui/src/components/ProviderFailureNotice.tsx", "ui/src/components/ExecutionBlockerNotice.tsx"],
     readyText: "Sign-in required", // the authentication label since v2026.1221.0 (was "Authentication failed")
-    clip: { css: 'main [data-task-chat-shell] > [role="note"]', pad: 16 },
+    // The notice sits in a padded wrapper inside the shell (no longer its direct child).
+    clip: { css: 'main [data-task-chat-shell] [role="note"]', pad: 16 },
   },
   {
     // The banner spans the content column; a narrower window keeps the crop under 1000 px.
