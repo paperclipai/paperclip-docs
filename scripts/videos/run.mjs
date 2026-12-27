@@ -50,6 +50,7 @@ const { cut, vtt, readTime, PACE } = await import("./lib/timing.mjs");
 const { diffLines } = await import("../screenshots/lib/fingerprint.mjs");
 const { render, serveStage } = await import("./lib/render.mjs");
 const { readChapters, pageCut } = await import("./lib/page-cut.mjs");
+const { withDb } = await import("../screenshots/lib/engine.mjs");
 const { launchBrowser } = await import("../screenshots/lib/browser.mjs");
 
 const browser = await launchBrowser();
@@ -142,7 +143,7 @@ async function take(t) {
   rec.baseUrl = BASE_URL;
   if (dirty && !attach) await restoreDemo();
   dirty = Boolean(t.changes);
-  await t.record(rec, { cli, api });
+  await t.record(rec, { cli, api, db: withDb });
   const footage = await rec.finish();
   return { data: { ...base, version: `Recorded on v${product.version}`, viewport: footage.viewport, footage: `/takes/${t.id}`, cut: cut(footage.beats, { start: INTRO, pace }) }, text: footage.text };
 }

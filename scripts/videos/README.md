@@ -37,7 +37,7 @@ Add a file to `tutorials/`. The export has `id`, `format`, `size`, `eyebrow`, `t
 
 | Format | Needs |
 | --- | --- |
-| `walkthrough`, `split`, `tip` | `viewport` and `record(rec, { cli, api })` |
+| `walkthrough`, `split`, `tip` | `viewport` and `record(rec, { cli, api, db })` |
 | `page` | `page`, a docs file with at least three illustrated sections |
 | `explainer` | `scenes`, each naming the docs sentence it rests on, and a drawing in `stage/explainer.js` |
 
@@ -45,7 +45,8 @@ Add a file to `tutorials/`. The export has `id`, `format`, `size`, `eyebrow`, `t
 the camera. `show` also takes a `mark`, which gets an outline. Captions time themselves from their length, and
 `pace: "brisk"` (see `PACE` in `lib/timing.mjs`) moves everything faster. Walkthroughs use it, with lines of ten words
 or fewer. `api(method, path, body)`
-calls the demo's API, to set up the screen a tutorial starts from.
+calls the demo's API, to set up the screen a tutorial starts from. `db(fn)` runs SQL on the demo, for what only an agent
+can do, such as handing in a plan.
 
 Tutorials can run in any order, so each must leave the demo as it found it. Delete what you create, or set
 `changes: true` for something that cannot be undone, such as an approval. The run then puts the seeded demo back before

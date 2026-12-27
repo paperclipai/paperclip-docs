@@ -1,6 +1,6 @@
 # Guided walkthrough tutorials
 
-45 approved tutorials in the guided walkthrough style: 13 are made, 32 are still to come. Each
+45 approved tutorials in the guided walkthrough style: 25 are made, 20 are still to come. Each
 covers one job from start to finish, in light and dark, in about 12 to 20 seconds.
 
 The list comes from the sidebar in `site/content.json` and the pages behind it, as of Paperclip v2026.1221.0.
@@ -31,12 +31,12 @@ What someone does in Paperclip on a normal day.
 | --- | --- | --- | --- | --- |
 | 7 | **Turn a chat into tasks** | Chat with an agent, get suggested tasks back, pick the ones you want, create them. | [Agent Chat](../../docs/experimental/agent-chat.md) | made |
 | 8 | **Clear your inbox** | Open Inbox, see why each card needs you, answer one, move to the next. | [Decisions](../../docs/guides/day-to-day/decisions.md) | made |
-| 9 | Get a plan before the work starts | Switch a task to Plan mode, send it, read the plan, approve it. | [Work modes](../../docs/guides/day-to-day/work-modes.md) | now |
-| 10 | Tell an agent what to change | Open the task, write what should be different, send. The agent picks it up. | [Issues](../../docs/guides/day-to-day/issues.md) | now |
-| 11 | Comment on what an agent wrote | Open the document, select a sentence, leave a comment, resolve it when done. | [Artifacts](../../docs/guides/day-to-day/artifacts.md) | now |
+| 9 | **Get a plan before the work starts** | Switch a task to Plan mode, send it, read the plan, approve it. | [Work modes](../../docs/guides/day-to-day/work-modes.md) | made |
+| 10 | **Tell an agent what to change** | Open the task, write what should be different, send. The agent picks it up. | [Issues](../../docs/guides/day-to-day/issues.md) | made |
+| 11 | **Comment on what an agent wrote** | Open the document, select a sentence, leave a comment, resolve it when done. | [Artifacts](../../docs/guides/day-to-day/artifacts.md) | made |
 | 12 | Find everything your agents made | Open Artifacts, switch views, open a stack, preview a file. | [Artifacts](../../docs/guides/day-to-day/artifacts.md) | now |
-| 13 | Get blocked work moving | Open Blocked, see who has to act, follow the chain to the task that holds it up. | [Blocked Inbox](../../docs/guides/day-to-day/blocked-inbox.md) | now |
-| 14 | Check on your company in 30 seconds | Read the dashboard: who is working, what it costs, what waits for you. | [The Dashboard](../../docs/guides/day-to-day/dashboard.md) | now |
+| 13 | **Get blocked work moving** | Open Blocked, see who has to act, follow the chain to the task that holds it up. | [Blocked Inbox](../../docs/guides/day-to-day/blocked-inbox.md) | made |
+| 14 | **Check on your company in 30 seconds** | Read the dashboard: who is working, what it costs, what waits for you. | [The Dashboard](../../docs/guides/day-to-day/dashboard.md) | made |
 | 15 | Find the right task in a long list | Filter by status and agent, group the list, change the view. | [Issues](../../docs/guides/day-to-day/issues.md) | now |
 | 16 | Keep a task private | Start a task, choose Private task, see the lock, create it. | [Issues](../../docs/guides/day-to-day/issues.md) | to check |
 
@@ -47,12 +47,12 @@ Money, approvals and the record of what happened.
 | # | Tutorial | What it shows | Belongs on | Status |
 | --- | --- | --- | --- | --- |
 | 17 | **Set a monthly budget** | Audit, Budgets, enter an amount, update. See the warning and stop points. | [Costs and Budgets](../../docs/guides/day-to-day/costs.md) | made |
-| 18 | Restart an agent that hit its budget | Find the budget incident, raise the budget, resume the agent. | [Costs and Budgets](../../docs/guides/day-to-day/costs.md) | now |
-| 19 | See where the money goes | Open Costs, pick a date range, read spend by agent and by project. | [Costs and Budgets](../../docs/guides/day-to-day/costs.md) | now |
+| 18 | **Restart an agent that hit its budget** | Find the budget incident, raise the budget, resume the agent. | [Costs and Budgets](../../docs/guides/day-to-day/costs.md) | made |
+| 19 | **See where the money goes** | Open Costs, pick a date range, read spend by agent and by project. | [Costs and Budgets](../../docs/guides/day-to-day/costs.md) | made |
 | 20 | **Decide on a new hire** | Open the request, read the full proposal, approve or ask for a revision. | [Handle board approvals for hires](../../docs/how-to/handle-board-approvals-for-hires.md) | made |
 | 21 | Have work checked before it counts as done | Add a reviewer and an approver to a task, then sign off when it is your turn. | [Execution Policy](../../docs/guides/power/execution-policy.md) | now |
 | 22 | Stop everything at once | Settings, Emergency STOP, confirm, see that it stopped, resume. | [Costs and Budgets](../../docs/guides/day-to-day/costs.md) | needs a separate demo company |
-| 23 | Find out who did what | Open Activity, filter by agent, open the task behind a line. | [Audit: Activity](../../docs/guides/day-to-day/activity-log.md) | now |
+| 23 | **Find out who did what** | Open Activity, filter by agent, open the task behind a line. | [Audit: Activity](../../docs/guides/day-to-day/activity-log.md) | made |
 | 24 | See a week of work on one page | Open the Work Timeline, change the window, follow one hand-off. | [The Work Timeline](../../docs/guides/day-to-day/work-timeline.md) | now |
 
 ## Your team of agents
@@ -61,9 +61,9 @@ Shaping agents after the first hire.
 
 | # | Tutorial | What it shows | Belongs on | Status |
 | --- | --- | --- | --- | --- |
-| 25 | Build your org chart | Open the chart, open an agent, change who it reports to, see the chart follow. | [Building Your Org Structure](../../docs/guides/org/org-structure.md) | now |
-| 26 | Change how an agent works | Open Identity, edit its instructions, save. They apply from its next run. | [Agents](../../docs/guides/org/agents.md) | now |
-| 27 | Give an agent a skill | Open the agent's Skills page, switch a skill on, see it save. | [Skills](../../docs/guides/org/skills.md) | now |
+| 25 | **Build your org chart** | Open the chart, open an agent, change who it reports to, see the chart follow. | [Building Your Org Structure](../../docs/guides/org/org-structure.md) | made |
+| 26 | **Change how an agent works** | Open Identity, edit its instructions, save. They apply from its next run. | [Agents](../../docs/guides/org/agents.md) | made |
+| 27 | **Give an agent a skill** | Open the agent's Skills page, switch a skill on, see it save. | [Skills](../../docs/guides/org/skills.md) | made |
 | 28 | Install a ready-made skill | Browse the skill catalog, read what a skill does, add it to your library. | [Skills](../../docs/guides/org/skills.md) | to check |
 | 29 | Install a ready-made team | Open the Team Catalog, preview a team, pick its manager, install. | [Team Catalog](../../docs/guides/org/team-catalog.md) | to check |
 | 30 | Pause an agent and bring it back | Pause from the agent's menu, see its status change, resume. | [Agents](../../docs/guides/org/agents.md) | now |
@@ -77,7 +77,7 @@ Work that is grouped, repeated or started by something else.
 
 | # | Tutorial | What it shows | Belongs on | Status |
 | --- | --- | --- | --- | --- |
-| 34 | Set up a project | Create project, name it, link it to a goal, add its first task. | [Projects](../../docs/guides/projects-workflow/projects.md) | now |
+| 34 | **Set up a project** | Create project, name it, open it, add its first task. | [Projects](../../docs/guides/projects-workflow/projects.md) | made |
 | 35 | **Run a job every day** | New routine, write the instructions, pick an agent, add a schedule, create. | [Heartbeats & Routines](../../docs/guides/projects-workflow/routines.md) | made |
 | 36 | Start work from another app | Add a webhook to a routine, copy its address, send a test, switch it on. | [Heartbeats & Routines](../../docs/guides/projects-workflow/routines.md) | needs a test event, which the script can send itself |
 | 37 | Have a second agent watch a task | Set a watchdog on a task, choose the agent, say what to look for. | [Task Watchdogs](../../docs/guides/projects-workflow/task-watchdogs.md) | to check |
@@ -116,6 +116,11 @@ For whoever runs the company.
 | Individual connector pages | More than 300, each with an outside sign-in | Link to tutorials 38 to 40 |
 
 Agent Chat sits in the Experimental section but is standard for everyone, so tutorial 7 covers it.
+
+## Agents' work
+
+No agent runs in the demo. What agents have written comes from the demo's seeded story, or, in tutorial 9, is handed in by
+the script. The screens around it are the real product.
 
 ## Outside accounts
 
