@@ -1,7 +1,7 @@
 # Pending — nightly sync
 
 - **Window:** `5fd5d085..6e6cfcfc`, 59 commits, pinned at `6e6cfcfc` (2026-12-25T02:40:59-08:00), 48h quarantine. Base release `v2026.1221.0`.
-- **Merge of `main`:** merged (#267, #268: the GitHub App (Bot identity) guide), 1 hunk resolved: the sitemap count in `scripts/verify-static-routes.mjs` set to 578 (575 at the merge base, plus one nightly page and two from `main`; `docs:test:static-routes` passes).
+- **Merge of `main`:** merged (#267, #268: the GitHub App (Bot identity) guide), 1 hunk resolved: the sitemap count in `scripts/verify-static-routes.mjs` set to 578 (575 at the merge base, plus one nightly page and two from `main`; `docs:test:static-routes` passes). The merge also kept nightly's removal of the two GitHub App hero images from `STATIC_DIAGRAMS` in `scripts/screenshots/routes.mjs` without a conflict, which failed `Docs checks` on the `nightly` push (run 52098743233); restored from `main` in `d6c7bbc4`, pushed to `nightly` directly.
 - **Review:** round 1 (4 reviewers, 197 verdicts): 4 WRONG, 7 OVERSTATED, 1 COPIED. Round 2 (7 reviewers, 219 verdicts): 6 OVERSTATED, 1 UNPROVEN. Round 3 (2 reviewers, 2 verdicts): 2 OVERSTATED. 196 of 196 statements confirmed by two reviewers; 21 findings changed the page; 0 settled from the code; 3 claims cut.
 - **Drift:** 13 (`source: snapshot`). 7 Cloud Connector / ID Connector env vars: rows removed from `environment-variables.md`, which now lists the three `PAPERCLIP_CLOUD_CONNECTOR_*` variables the server still reads; 2 record promote routes removed from `api/records.md` (#27096); 4 `teams:create` permission records deferred with Core Teams.
 - **Audit:** no audit findings pending, and no sync commit without an audit.
