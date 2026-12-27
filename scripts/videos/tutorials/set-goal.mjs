@@ -14,7 +14,7 @@ export default {
     const dialog = { x: 320, y: 200, w: 640, h: 400 }; // the dialog and the menu that opens below it
     await page.getByPlaceholder("Goal title").click();
     await rec.type("Reach 1,000 newsletter readers by June", { caption: "Say what you want, how much and by when.", focus: dialog });
-    await rec.click(dialog.getByRole("button", { name: "Task", exact: true }), { caption: "Make it a goal for the whole company.", focus: dialog, settle: 500 });
+    await rec.click(page.getByRole("button", { name: "Task", exact: true }), { caption: "Make it a goal for the whole company.", focus: dialog, settle: 500 });
     await rec.click(page.getByRole("button", { name: "Organization", exact: true }), { focus: dialog, settle: 500 });
     await rec.click(page.getByRole("button", { name: "Create goal" }), { caption: "Create it.", focus: dialog, settle: 2000 });
     const title = page.getByRole("main").getByText("Reach 1,000 newsletter readers").first();

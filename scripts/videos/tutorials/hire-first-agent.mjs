@@ -2,7 +2,7 @@
 export default {
   id: "hire-first-agent", format: "walkthrough", size: [1920, 1080],
   eyebrow: "Getting started", title: "Hire your first agent",
-  end: "Next: give it a first task", url: "docs.paperclip.ing/guides/getting-started/your-first-agent",
+  end: "Next: give it a first task", url: "docs.paperclip.ing/guides/getting-started/five-minute-path",
   pace: "brisk", changes: true,
   viewport: { width: 1200, height: 750 },
   async record(rec, { api }) {

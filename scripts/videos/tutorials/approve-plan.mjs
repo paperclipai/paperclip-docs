@@ -11,7 +11,7 @@ export default {
     await api("POST", `/companies/${ids.salCompanyId}/approvals`, { type, payload, requestedByAgentId });
     await rec.open(`/${ids.salPrefix}/approvals`, "First month");
     await rec.click(page.getByRole("main").getByText("View details").first(), { caption: "Your CEO has a plan, and wants your OK.", focus: { x: 240, y: 60, w: 900, h: 560 }, settle: 2000 });
-    const plan = { x: 240, y: 60, w: 860, h: 690 };
+    const plan = { x: 240, y: 60, w: 864, h: 540 };
     await rec.show({ caption: "Read what it wants to do first.", focus: plan, hold: 1.2 });
     const approve = page.getByRole("button", { name: "Approve", exact: true });
     await approve.scrollIntoViewIfNeeded();

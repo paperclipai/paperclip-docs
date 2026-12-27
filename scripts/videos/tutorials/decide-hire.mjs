@@ -8,7 +8,7 @@ export default {
   async record(rec) {
     const { page, ids } = rec;
     await rec.open(`/${ids.companyPrefix}/approvals/${ids.hireApprovalId}`, "Partnerships Lead");
-    const card = { x: 240, y: 60, w: 860, h: 690 };
+    const card = { x: 240, y: 60, w: 864, h: 540 };
     await rec.show({ caption: "Your CEO wants to grow the team.", focus: card });
     await rec.point(page.getByRole("main").getByText("Finds and talks to grocery delivery partners").first(), { caption: "Check the role and what it will do.", focus: card });
     await rec.click(page.getByRole("button", { name: "See full request" }), { caption: "Open the full request for the budget.", focus: card, settle: 800 });
