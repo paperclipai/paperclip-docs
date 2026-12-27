@@ -8,6 +8,7 @@ export default {
   async record(rec) {
     const { page, ids } = rec;
     await rec.open(`/${ids.companyPrefix}/agents/${ids.claudeAgentId}`, "Budget used");
+    await page.getByText("Code Review", { exact: true }).first().waitFor(); // skill ids show until the names load
     await rec.click(page.getByRole("link", { name: /Explore skills/ }), { caption: "Skills teach an agent something new.", focus: { x: 480, y: 60, w: 720, h: 450 }, settle: 2500 });
     const view = { x: 480, y: 160, w: 720, h: 590 };
     await rec.show({ caption: "Here's what Ada can already do.", focus: view, hold: 0.4 });

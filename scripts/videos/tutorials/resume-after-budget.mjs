@@ -21,6 +21,7 @@ export default {
     await rec.type("60", { focus: view, chunk: 1 });
     await rec.click(card.getByRole("button", { name: "Raise budget & resume" }), { caption: "Raise and resume, in one click.", focus: view, settle: 2500 });
     await rec.open(`/${ids.companyPrefix}/agents/felix`, "Budget used");
+    await page.getByText("Larkspoon Voice", { exact: true }).first().waitFor(); // skill ids show until the names load
     await rec.show({ caption: "Felix is back, with room to work.", focus: { x: 240, y: 60, w: 960, h: 600 }, hold: 0.5 });
   },
 };

@@ -17,6 +17,7 @@ export default {
     await rec.click(chart, { caption: "Switch your team list to a chart.", focus: { x: 240, y: 60, w: 640, h: 400 }, settle: 2500 });
     await rec.show({ caption: "Who reports to who. Lena works for Felix.", focus: main, mark: await around("Lena"), hold: 0.8 });
     await rec.open(`/${ids.companyPrefix}/agents/lena`, "Reports to");
+    await page.getByText("Release Notes", { exact: true }).first().waitFor(); // skill ids show until the names load
     const page1 = { x: 240, y: 60, w: 880, h: 550 };
     await rec.click(page.getByRole("button", { name: "Change manager" }), { caption: "Want a change? Open the agent, hit the pencil.", focus: page1, settle: 800 });
     await rec.click(page.getByRole("button", { name: /^Mira/ }).or(page.getByRole("option", { name: /^Mira/ })).last(), { caption: "Pick the new manager.", focus: page1, settle: 2000 });
