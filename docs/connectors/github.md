@@ -13,6 +13,7 @@ GitHub supports repository tools, GitHub Copilot model access, and a chat/review
 | If you want | Set up | What it gives you |
 | --- | --- | --- |
 | Agents to read and act on repositories as part of their own work | **GitHub** → **Connect** or **Add key** | GitHub actions an agent can call, and for a managed identity the credential the run's shell uses |
+| Agents to open draft pull requests under their own bot account (`my-bot[bot]`) instead of your personal GitHub credentials | **GitHub** → **GitHub App (Bot identity)** | A GitHub App you own, with 1-hour tokens limited to one repository. See [GitHub App (Bot Identity)](github-app-bot-identity.md) and the [5-minute setup tutorial](github-app-bot-identity-tutorial.md) |
 | Agents to run on your GitHub Copilot plan | **GitHub Copilot** → **Connect** | An AI connection holding a Copilot token. It gives model access only, no repository access. See [GitHub Copilot](github-copilot.md) |
 | People to start work from GitHub, or an agent to review PRs | **GitHub Code Review Bot** | A bot App assigned to one agent, with task-bound review tools and PR checks when enabled |
 
