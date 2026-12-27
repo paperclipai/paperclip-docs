@@ -10,12 +10,12 @@ People message your Telegram bot, and Paperclip starts work. Replies come back i
 
 One connection serves one bot and one agent.
 
-> **Note:** Paperclip receives Telegram messages in one of two ways. If an administrator has set `PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL` to an HTTPS address on port **443, 80, 88, or 8443**, Telegram delivers messages to Paperclip's webhook. If neither that variable nor the instance's public URL is set, or the public URL is a local address such as `http://localhost:3100`, Paperclip uses Telegram long-polling instead, so a local instance works without a tunnel.
+> **Note:** Paperclip receives Telegram messages in one of two ways. If `PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL` (or, when that is unset, the instance's public URL) is an HTTPS address on port **443, 80, 88, or 8443**, Telegram delivers messages to Paperclip's webhook. Paperclip uses Telegram long-polling with no public URL, with a local address such as `http://localhost:3100`, or when `PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL` is unset and the instance's public URL isn't HTTPS on one of those ports.
 
 ## Before you connect
 
 - **Chat connectors** must be switched on for the instance. It is an experimental setting that an instance administrator turns on under experimental settings. It's on by default on Paperclip Cloud and off by default on self-hosted instances.
-- Either no public URL at all or a local `http://localhost` address (Paperclip uses long-polling), or `PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL` (or, when that is unset, the instance's public URL) on HTTPS on one of Telegram's permitted ports.
+- If an administrator sets `PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL`, it must be HTTPS on one of Telegram's permitted ports. Without it, Paperclip uses the instance's public URL for webhooks when that qualifies, and long-polling when it doesn't.
 - A Telegram account, to talk to BotFather.
 - An active agent that will answer.
 
@@ -42,7 +42,7 @@ Create a dedicated bot for this connection rather than reusing one that another 
 
 In webhook mode, Paperclip registers the webhook with Telegram for you, using a generated secret so it can reject forged deliveries. There is no URL for you to paste into BotFather. Paperclip also sets the bot's command menu.
 
-This step tells you when Paperclip will use long-polling, or when it cannot use the configured URL. With no public URL, a note says Paperclip will connect over **Telegram long-polling**. With an HTTPS URL on a port Telegram does not permit, you see **Unsupported public webhook URL** and **Connect bot** stays disabled until an administrator fixes it.
+This step tells you when Paperclip will use long-polling, or when it cannot use the configured URL. When Paperclip will poll, a note says it will connect over **Telegram long-polling**. When `PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL` is set to an HTTPS URL on a port Telegram does not permit, you see **Unsupported public webhook URL** and **Connect bot** stays disabled until an administrator changes or unsets it.
 
 ### 3. Set the bot's avatar (optional)
 
@@ -61,6 +61,8 @@ This links your Telegram account to your Paperclip account, so your messages run
 1. Select **Open @your_bot in Telegram** and tap **Start**, or send `/connect` to the bot.
 2. Back in Paperclip, your Telegram account appears in the list. Select **This is my Telegram account**. Only confirm an account that belongs to you.
 3. When it shows **Linked to you**, select **Continue to message test**.
+
+Reconnecting a bot that was already set up, and your own Telegram account isn't linked to it? Select **Skip for reconnect** to move on without linking. The next step then can't watch for your test message, and says so; you can still finish setup.
 
 ### 5. Try it
 
@@ -114,6 +116,12 @@ Telegram's default privacy mode does not deliver ordinary @mentions to the bot i
 
 In a forum, each topic stays bound to one task. `/new` in a topic tells you to open a new forum topic for a new task, and after `/close` a later message in the topic continues the same task.
 
+## When a file doesn't get through
+
+If someone sends the bot only a file, with no text, and Paperclip can't import it, no agent work starts. The bot replies that Paperclip could not safely import the file and asks them to resend it as a supported file under the size limit it names, or to include text describing the request.
+
+Files going the other way can fail too. When Telegram rejects a file the agent sends while the conversation is still open, the bot posts `Paperclip could not send an attachment. The file remains on its Paperclip task for an operator to retry.` instead. A long reply whose Markdown Paperclip can't split safely across Telegram messages goes out as an attachment; if Telegram rejects that too while the conversation is still open, the notice reads `Paperclip could not send the response attachment. The complete response remains on its Paperclip task for an operator to retry.` Either notice ends with an `Open task:` link when Paperclip has a task address to give.
+
 ## Answer the agent's questions
 
 When the agent asks you something, the question arrives in Telegram as a message with buttons:
@@ -135,8 +143,8 @@ Two different controls apply here, on two different sides, and conflating them i
 
 | Setting | What happens when an unrecognized person messages the bot |
 | --- | --- |
-| **On** (the default) | They are a restricted guest. Their tasks run only with an isolated workspace and sandbox environment, and Paperclip refuses the request if that is unavailable. Guests cannot approve, hire, spend, manage access, or reassign agents |
-| **Off** | They cannot start work at all. Only senders linked to a Paperclip person get through |
+| **On** | They can start isolated tasks, and Paperclip refuses the request when isolation is unavailable. When Paperclip recorded who set up the connection, that person must still be an active company member who isn't a viewer. They cannot approve actions, spend, or manage access |
+| **Off** (the default for a new Telegram connection) | They cannot start work at all. Only senders linked to a Paperclip person get through |
 
 So "anyone can message the bot" is true, and "anyone can make an agent do arbitrary work" is not. Decide which of those two settings you want **before** you publish the username; the restrictions on a guest are real but they are not the same as refusing them.
 
@@ -159,7 +167,7 @@ Message the bot from your own account first. That exercises webhook delivery, ro
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
 | Telegram does not appear in **Plugins** | **Chat connectors** is off for the instance | Ask an administrator to enable it |
-| Setup shows **Unsupported public webhook URL** | The public URL Paperclip would give Telegram (`PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL`, or the instance's public URL when that is unset) is not HTTPS on a permitted port | An administrator must set `PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL` to HTTPS on 443, 80, 88, or 8443 |
+| Setup shows **Unsupported public webhook URL** | `PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL` is not HTTPS on a permitted port | An administrator must set it to HTTPS on 443, 80, 88, or 8443, or unset it so Paperclip falls back to long-polling when the instance's public URL doesn't qualify |
 | The bot exists and accepts messages but never replies | Telegram cannot reach the instance, or another system replaced the webhook | Reconnect the connection, which re-registers the webhook |
 | The bot worked and went silent | The token was revoked, or another tool called `setWebhook` on the same bot | Rotate the token if needed and reconnect; use a dedicated bot |
 | The bot ignores messages in a group | The chat is not enabled, or the message did not use `/task@your_bot` | Enable the chat under **Allowed Chats & Groups**, then start with `/task@your_bot <request>` or reply to one of the bot's messages |

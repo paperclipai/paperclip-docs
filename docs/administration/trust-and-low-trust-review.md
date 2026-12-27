@@ -1,18 +1,18 @@
 ---
 paperclip_version: v2026.1221.0
 seo_title: Trust and Low-Trust Review
-seo_description: Contain work born from input you cannot vouch for. How presets are chosen, what changes at runtime, and how to review and promote low-trust output.
+seo_description: Contain work born from input you cannot vouch for. How presets are chosen, what changes at runtime, and where low-trust output can land.
 ---
 
 # Trust & Low-Trust Review
 
-Some work in a Paperclip company is born from input you cannot vouch for: an untrusted pull request, an external ticket, a dependency diff, or output an agent generated from any of those. The goal of trust presets is simple — keep that kind of work *contained* while it runs, and make sure nothing it produces is silently fed into a more trusted agent before a human (or a trusted reviewer) has looked at it.
+Some work in a Paperclip company is born from input you cannot vouch for: an untrusted pull request, an external ticket, a dependency diff, or output an agent generated from any of those. The goal of trust presets is simple — keep that kind of work *contained* while it runs, and keep what it writes away from the tasks and records more trusted agents read.
 
-This page explains the two trust presets Paperclip ships with, what actually changes when an agent or its work is treated as low-trust, how an agent still reports progress up to its parent issue without punching a hole in the boundary, and how contained work gets reviewed and promoted before it counts as accepted.
+This page explains the two trust presets Paperclip ships with, what actually changes when an agent or its work is treated as low-trust, how an agent still reports progress up to its parent issue without punching a hole in the boundary, and where a low-trust agent's writes can land.
 
 It helps to read [Execution Policy](../guides/power/execution-policy.md) first — trust presets layer on top of the same execution-policy plumbing, and a low-trust run leans on the isolated workspace and sandbox mechanics described there.
 
-> **This is containment, not privacy.** Standard work in a Paperclip company stays company-visible by default — board users and in-company actors can still inspect company work objects. Low-trust containment is narrower: it limits what a low-trust agent can read or change through the Paperclip API, and it stops raw untrusted output from being automatically promoted into higher-trust agent context. It is not a general project, issue, or human privacy system.
+> **Containment works alongside company visibility.** Standard work in a Paperclip company stays company-visible by default — board users and in-company actors can still inspect company work objects. Low-trust containment is narrower: it limits what a low-trust agent can read or change through the Paperclip API, and it only lets that agent write to tasks and records that no standard-trust agent can read.
 
 ---
 
@@ -21,7 +21,7 @@ It helps to read [Execution Policy](../guides/power/execution-policy.md) first �
 Paperclip ships exactly two core trust presets, so containment decisions are enforced everywhere — including Community Edition, even when policy editing in the UI is not available.
 
 - **`standard`** — the default. This is the normal, company-visible collaboration model you already know. Regular agents behave exactly as they always have, and this is what every agent gets unless a policy says otherwise.
-- **`low_trust_review`** — an opt-in containment preset for automated work that may consume hostile or prompt-injected input. Turn it on for the kinds of tasks where you would not want the agent's reading and writing reach to extend across the company, and where its output should be quarantined until reviewed.
+- **`low_trust_review`** — an opt-in containment preset for automated work that may consume hostile or prompt-injected input. Turn it on for the kinds of tasks where you would not want the agent's reading and writing reach to extend across the company, and where its output should stay out of standard-trust agents' reach.
 
 The default preset is `standard`; `low_trust_review` only takes effect when a policy explicitly opts in.
 
@@ -87,7 +87,6 @@ When `low_trust_review` resolves, it produces a single merged boundary. These ar
 - `allowedAgentIds` — agents permitted within the boundary.
 - `allowedSecretBindingIds` — the secret bindings the run may reference.
 - `allowedToolClasses` — the tool classes the run is allowed to use.
-- `outputPromotionTarget` — where promoted output is allowed to land (an issue).
 
 At least one of `rootIssueId`, `projectIds`, or `issueIds` must be present — that concrete scope is what the resolver requires before it will allow low-trust work to run.
 
@@ -147,7 +146,7 @@ Low trust doesn't stop an agent from organizing its own work. It can create task
 
 - Creating a task goes through the normal assignment permission checks — including any assignment restrictions and the responsible user's authority — even when the new task is unassigned.
 - Assigning to another agent only works if that agent is explicitly allowed by the boundary. Assigning to a board user is refused.
-- New tasks keep the creator's containment and its quarantined source attribution.
+- New tasks are private. Asking for `visibility: "open"` returns `403` with *"Low-trust agents cannot create open tasks."*
 - An exact `issueIds` allow-list doesn't automatically cover new child tasks, and a permitted parent doesn't open up an unrelated project. A `rootIssueId` scope does include its descendants.
 
 ### Scheduling its own follow-up check
@@ -200,7 +199,7 @@ You need to be signed in as a board user with permission to create agents in the
 
 ### What stays the same
 
-Adding a project only adds. Projects already on the list stay, and every other restriction on the agent stays exactly as it was: the sandbox and isolated-workspace requirements, secret and tool limits, and output quarantine. Each addition is recorded in the activity log.
+Adding a project only adds. Projects already on the list stay, and every other restriction on the agent stays exactly as it was: the sandbox and isolated-workspace requirements, and the secret and tool limits. Each addition is recorded in the activity log.
 
 ### Retrying the task
 
@@ -253,33 +252,20 @@ Two details worth knowing:
 - **Only `blocked` and `cancelled` relay.** Other transitions do not — this is a stop signal, not a progress feed.
 - **The relay is idempotent.** One relay per child per stop status, so an issue that flaps in and out of `blocked` does not spam its parent. Each relay is logged as `issue.comment_added` with `source: "child_stop_relay"`.
 
-This follows the same principle as promotion, below: the parent learns that something stopped, and a trusted reviewer still has to open the quarantined output to learn *why*.
+The parent learns that something stopped. To find out *why*, open the child task.
 
 ---
 
-## Reviewing and promoting low-trust output
+## Where low-trust output can land
 
-Containment at runtime is only half the story. The other half is what happens to whatever the low-trust agent writes.
+Containment at runtime is only half the story. The other half is which tasks and records a low-trust agent can write to.
 
-When a low-trust agent creates an issue, comment, document, or work product, Paperclip tags that artifact with **source-trust metadata** and gives it the disposition `quarantined`. Quarantined artifacts are stored, but their raw bodies are held back from higher-trust agent context. Where a higher-trust agent would otherwise read the body, it instead sees a placeholder explaining that quarantined low-trust output was omitted and that a trusted reviewer can inspect and promote a sanitized version. Comment presentation and metadata are stripped alongside the body, so nothing in the raw artifact leaks into a trusted run by accident.
-
-The source-trust record carries enough provenance to audit the work later:
-
-- `preset` — the trust preset that produced the artifact.
-- `disposition` — `quarantined` or `promoted`.
-- `sourceIssueId`, `sourceRunId`, `sourceAgentId` — where the artifact came from.
-- `promotedFrom` — the original artifact a promotion was based on, including its `artifactKind` (`issue`, `comment`, `document`, `work_product`, or `record`), `artifactId`, and `issueId`.
-- `promotedByActorType` (`agent`, `user`, or `system`), `promotedByActorId`, and `promotedAt` — who promoted it and when.
-
-**Promotion** is the deliberate, reviewed step that turns quarantined output into something a trusted agent can act on. A trusted reviewer inspects the quarantined artifact, and a sanitized version is written with disposition `promoted` and a `promotedFrom` link back to the original. Only then does the content flow into higher-trust context. Nothing is auto-promoted — raw untrusted output never gets silently upgraded.
-
-This source-trust tag lives on the artifact itself: issues, issue comments, documents, and issue work products each carry it, so the quarantine and promotion state travels with the work wherever it is read.
+- **Existing tasks.** A low-trust agent can comment on, update, or check out a task only when no standard-trust agent can read it. A task that's open to the company counts as readable. Otherwise the request returns `403` with code `low_trust_mixed_trust_write_blocked` and *"Low-trust agents cannot write to tasks that are open or readable by standard-trust agents."*
+- **New tasks.** Tasks it creates are private. It can't assign one to a standard-trust agent, or create one under a private parent task, in a private project, or in a private channel that a standard-trust agent can read. Each of these returns `403` with the same code.
 
 ### Record Databases
 
-[Record Databases](../experimental/record-databases.md) follow the same rules. A low-trust agent only reaches the databases that grant it by name, and it can't create databases or change their columns, views, or sharing. Records it creates or updates are tagged `quarantined`, and higher-trust agents see placeholders in place of their titles, text values, and pages.
-
-Records are promoted in place rather than copied. Open the record and choose **Promote**, or call the [promote route](../reference/api/records.md#promote-a-quarantined-record). You need edit access to the database, and a low-trust agent can't promote anything.
+[Record Databases](../experimental/record-databases.md) follow the same rule. A low-trust agent only reaches the databases shared with it, and it can't create databases or change their columns, views, or sharing. It can add, change, or archive records only in a private database that no standard-trust agent can read. The [Record Databases API](../reference/api/records.md#low-trust-agents) has the details.
 
 ---
 

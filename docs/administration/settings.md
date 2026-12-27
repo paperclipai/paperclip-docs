@@ -289,7 +289,8 @@ If you're coming from an older release, a few toggles you may remember are gone:
 - **[Enable Environments](../experimental/environments.md)** — no toggle any more. Manage environments under **Settings → Environments**. `enableEnvironments` remains as a compatibility key, and stored or managed values are ignored.
 - **[Grok Bot](../experimental/external-agents.md)** — moved to the [General](#grok-bot) page.
 - **Streamlined UI** — no toggle any more. `enableStreamlinedUi` remains as a compatibility key, and stored or managed values are ignored.
-- **[Enable External Objects](../experimental/external-objects.md)**, **Experimental fast responses**, **[Memory connectors](../connectors/memory-connectors.md)**, and the **Dreamdata connector** — no toggles any more. Their keys (`enableExternalObjects`, `enableFastResponses`, `enableMemoryConnectors`, `enableDreamdataConnector`) remain as compatibility keys, and stored or managed values are ignored.
+- **[Enable External Objects](../experimental/external-objects.md)** and **Experimental fast responses** — no toggles any more. Their keys (`enableExternalObjects`, `enableFastResponses`) remain as compatibility keys, and stored or managed values are ignored.
+- **[Memory connectors](../connectors/memory-connectors.md)** and the **Dreamdata connector** — no toggles any more. Their keys (`enableMemoryConnectors`, `enableDreamdataConnector`) are gone: the settings API no longer returns them, and Paperclip ignores them in older stored settings and in settings updates.
 - **Interactive Decision Views** — no toggle any more. `enableInteractiveDecisionViews` remains as a compatibility key, and stored or managed values are ignored.
 - **Decisions** — retired, toggle included. The Classic workspace's main sidebar no longer has a **Decisions** item.
 - **Status Cards** and **Summaries** — removed, along with their toggles.

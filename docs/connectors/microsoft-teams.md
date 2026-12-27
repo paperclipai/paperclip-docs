@@ -14,7 +14,7 @@ This is the most involved channel to set up. It needs an Entra application, a si
 
 ## Before you connect
 
-- **Chat connectors** must be switched on for the instance. It is an experimental setting that an instance administrator turns on under experimental settings. It's on by default on Paperclip Cloud and off by default on self-hosted instances.
+- **Microsoft Teams Bot** must be switched on for the instance. It is an experimental setting of its own, separate from **Chat connectors**, that an instance administrator turns on under experimental settings. It's off by default, on Paperclip Cloud and on self-hosted instances.
 - A Microsoft 365 work or school tenant, and permission to register an Entra application in it.
 - A tenant administrator who can grant the application's permissions and allow the Teams app to be installed. If that is not you, involve them before starting — the setup cannot be finished without them.
 - **Your Paperclip instance must be reachable from the internet over HTTPS.** Azure delivers every message by calling a Paperclip URL, so an instance with no public base URL configured cannot receive anything. If Paperclip shows no messaging endpoint in step 2, this is why — ask an administrator to configure the instance's public address.
@@ -26,9 +26,9 @@ This is the most involved channel to set up. It needs an Entra application, a si
 
 This matters more here than on the other channels, so decide it before you install.
 
-The Teams app uses two resource-specific consent permissions, **ChannelMessage.Read.Group** and **ChatMessage.Read.Chat**. Where the app is installed, those let it receive **every message in that team or group chat, whether or not anyone mentions the agent.**
+The Teams app uses three resource-specific consent permissions: **ChannelMessage.Read.Group**, **ChatMessage.Read.Chat**, and **ChannelSettings.Read.Group**, which reads the installed team's channel details.
 
-That is how Teams delivers messages to an installed bot, not a Paperclip choice, but the consequence is yours to manage: tell the people in a team what the app can see before you install it there, and install it only where that is acceptable. A personal chat with the bot exposes only that chat.
+Tell the people in a team what the app can see before you install it there, and install it only where that is acceptable. A personal chat with the bot exposes only that chat.
 
 ## Connect Microsoft Teams
 
@@ -89,6 +89,39 @@ Microsoft's own walkthrough is [Create a bot for Teams](https://learn.microsoft.
 | A supported message reaches the bot in an installed team channel or group chat | Paperclip applies its trigger and sender-authorization checks before starting agent work |
 | The conversation continues | Replies continue the same task |
 
+## What the agent can do in Teams
+
+The connected agent also gets a set of Microsoft Teams tools it can use while it works. Ask in plain language, such as "summarize this channel thread and send me the decisions". The agent can:
+
+- **Look around:** list the channels and group chats it can reach, inspect a conversation, list its members, and look up a member.
+- **Read:** page through a conversation's history, read a channel thread and its replies, read one message, get a message's link, inspect an attachment's details, and search message history across up to five channels or group chats at once. Search covers a bounded stretch of history, so its results are never exhaustive.
+- **Act:** open a 1:1 chat with the person who asked, post a message or a thread reply, edit its own messages, and send a task attachment to that person's 1:1 chat. It can also delete its own messages, but only after the deletion is approved in Paperclip.
+
+You don't switch these on separately. Paperclip sets them up for the agent assigned to the connection, and they show up in its runs once that agent works on a task that qualifies:
+
+- The task is assigned to that agent, on an active Teams connection.
+- The person responsible for the task has linked their Microsoft Teams account to this connection.
+- That person is an active member of the company and not a viewer.
+
+The agent works on behalf of that person. It can only reach conversations where both the bot and that person are members, and it can't read anyone else's 1:1 chat with the bot. It can't edit or delete messages it didn't post. To change which actions need approval, see [Set action permissions](action-permissions.md).
+
+### What stays where it came from
+
+Group chats, 1:1 chats, and private or shared channels count as private sources. Once the agent has read one on a task, Paperclip only lets it deliver to that same conversation or to a 1:1 chat with the person who asked. A post anywhere else fails with `teams_private_research_boundary`. If the work started in a channel or group chat and the agent tries to read a different private conversation, that fails too; ask for that kind of research in a 1:1 chat with the bot.
+
+A few more limits:
+
+- A 1:1 chat's history comes from the messages Paperclip has received in that chat, not from Teams.
+- For SharePoint and OneDrive files in channels and group chats, the agent sees the file's details only, not its contents.
+- File uploads only go to the 1:1 chat with the person who asked, as a Teams file-consent card. The file must be an attachment on the task, no larger than 10 MB, or the instance's attachment limit if that's lower.
+- Posting needs the destination to be open to the bot on this connection: direct messages allowed, group chats enabled, or the channel enabled under **Allowed Channels**.
+
+### Check the bot's permissions
+
+Open **Teams tools** on the connection's **Settings** tab to see which Teams permissions the bot has. A permission shows **Granted**, **On install** when Paperclip couldn't confirm it, or, for **ChannelMessage.Read.Group** and **ChatMessage.Read.Chat**, **Update app** when the installation Paperclip tested is missing it. You need permission to manage connections to see this list.
+
+If the team or group chat installation Paperclip tests is missing a permission the history and search tools need, you see **Update the Teams app package to unlock history and search tools** with the missing permissions. Messaging still works. Download the latest Teams app package and update or re-upload it in Microsoft Teams.
+
 ## Choose access
 
 Reach is decided by where the app is installed, in Teams, not in Paperclip. There is no team or channel picker on the connection.
@@ -113,7 +146,7 @@ Only after that works, install into a team — and tell its members what the app
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| Microsoft Teams does not appear in **Plugins** | **Chat connectors** is off for the instance | Ask an administrator to enable it |
+| **Microsoft Teams Bot** does not appear in **Plugins** | The **Microsoft Teams Bot** experimental setting is off for the instance | Ask an administrator to enable it |
 | The app cannot be registered or installed | The account is a personal or free Teams account | Use a Microsoft 365 work or school tenant |
 | Consent cannot be completed | The permissions need tenant administrator approval | Ask a tenant administrator to grant consent |
 | Authentication fails after setup | The client secret was copied from the ID field, or has expired | Create a new secret, copy its value, and reconnect |
