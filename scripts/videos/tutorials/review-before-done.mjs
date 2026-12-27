@@ -22,7 +22,7 @@ export default {
     await rec.click(page.getByText("Assign to me", { exact: true }).last(), { focus: side, settle: 1200 });
     await page.keyboard.press("Escape");
     await rec.open(`/${ids.companyPrefix}/issues/LAR-25`, "Approval required");
-    const card = { x: 240, y: 270, w: 768, h: 480 };
+    const card = { x: 300, y: 187, w: 900, h: 563 };
     const note = page.getByPlaceholder(/decision note/);
     await rec.click(note, { caption: "Your turn? The task shows you this card.", focus: card, settle: 300 });
     await rec.type("Looks great. Ship it.", { focus: card });
