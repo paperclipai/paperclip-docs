@@ -1,7 +1,7 @@
 # Video tutorials
 
 Records the published Paperclip release and renders each tutorial in light and dark. [PROPOSAL.md](PROPOSAL.md)
-explains the five formats, and [TUTORIALS.md](TUTORIALS.md) lists the walkthroughs proposed for the series.
+explains the five formats, and [TUTORIALS.md](TUTORIALS.md) lists the walkthroughs in the series, made and to come.
 
 ```sh
 npm run videos:render                     # render what changed since the last run
@@ -37,15 +37,22 @@ Add a file to `tutorials/`. The export has `id`, `format`, `size`, `eyebrow`, `t
 
 | Format | Needs |
 | --- | --- |
-| `walkthrough`, `split`, `tip` | `viewport` and `record(rec, { cli })` |
+| `walkthrough`, `split`, `tip` | `viewport` and `record(rec, { cli, api })` |
 | `page` | `page`, a docs file with at least three illustrated sections |
 | `explainer` | `scenes`, each naming the docs sentence it rests on, and a drawing in `stage/explainer.js` |
 
 `rec` has `open`, `show`, `click`, `point`, `type`, `press` and `terminal`. Each takes a `caption` and a `focus` for
 the camera. `show` also takes a `mark`, which gets an outline. Captions time themselves from their length, and
 `pace: "brisk"` (see `PACE` in `lib/timing.mjs`) moves everything faster. Walkthroughs use it, with lines of ten words
-or fewer. A tutorial that creates something deletes it at the end, so
-tutorials can run in any order.
+or fewer. `api(method, path, body)`
+calls the demo's API, to set up the screen a tutorial starts from.
+
+Tutorials can run in any order, so each must leave the demo as it found it. Delete what you create, or set
+`changes: true` for something that cannot be undone, such as an approval. The run then puts the seeded demo back before
+the next tutorial, which takes about 10 seconds. With `--attach` it does not, because that demo is yours.
+
+The demo has no internet and no accounts. `lib/stand-in.mjs` answers for the outside services that tutorials connect to
+(a Claude API key and Notion). It stops the run if the product code it hooks into has changed.
 
 ## When a run fails
 

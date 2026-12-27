@@ -15,7 +15,7 @@
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
 import { cpus, tmpdir } from "node:os";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { promisify } from "node:util";
 
@@ -54,17 +54,32 @@ const { launchBrowser } = await import("../screenshots/lib/browser.mjs");
 
 const browser = await launchBrowser();
 const failures = [];
-let instance = null;
+let instance = null, dirty = false;
 
 /** Bundled plugins live in the source tree, not in the npm package. No tutorial shows one. */
 const EXPECTED_SEED_GAPS = /install bundled plugins|LLM Wiki plugin/;
 
+/** The demo has no accounts and no internet; lib/stand-in.mjs answers for the two services tutorials connect to. */
+const boot = async (reuse) => {
+  const { startInstance } = await import("../screenshots/lib/instance.mjs");
+  instance = await startInstance({ reuse, env: { NODE_OPTIONS: `--import ${resolve(HERE, "lib/stand-in.mjs")}` } });
+};
+
+/** Put the demo back as it was seeded, after a tutorial that changed it (`changes: true`). */
+async function restoreDemo() {
+  const home = process.env.PAPERCLIP_SCREENSHOT_HOME;
+  await instance.stop();
+  rmSync(home, { recursive: true, force: true });
+  cpSync(resolve(work, "home-seeded"), home, { recursive: true, preserveTimestamps: true });
+  await boot(true);
+  dirty = false;
+}
+
 async function startDemo() {
   if (attach) return;
-  const { startInstance } = await import("../screenshots/lib/instance.mjs");
   const { COMPANIES, writeRouteIds } = await import("../screenshots/seed/index.mjs");
   const { runSeed } = await import("../screenshots/lib/engine.mjs");
-  instance = await startInstance();
+  await boot(false);
   for (const key of Object.keys(COMPANIES)) {
     try { await runSeed((await COMPANIES[key]()).default); } catch (err) {
       const bad = (err.failures ?? [{ step: key, error: err.message }]).filter((f) => !EXPECTED_SEED_GAPS.test(f.step));
@@ -72,6 +87,10 @@ async function startDemo() {
     }
   }
   writeRouteIds();
+  if (!tutorials.some((t) => t.changes)) return;
+  await instance.stop(); // copy it at rest, so the database files are whole
+  cpSync(process.env.PAPERCLIP_SCREENSHOT_HOME, resolve(work, "home-seeded"), { recursive: true, preserveTimestamps: true });
+  await boot(true);
 }
 
 /** Run a `paperclipai …` line (pipes included) in a shell against the demo instance and return what it printed. */
@@ -84,6 +103,13 @@ async function cli(line) {
   const { stdout } = await promisify(execFile)("bash", ["-o", "pipefail", "-c", line],
     { env: { PATH: `${bin}:${process.env.PATH}`, HOME: home, PAPERCLIP_TELEMETRY_DISABLED: "1", NO_COLOR: "1" }, cwd: home });
   return stdout.trim();
+}
+
+/** Call the demo's own API, to put a screen in the state a tutorial starts from. */
+async function api(method, path, body) {
+  const res = await fetch(`${BASE_URL}/api${path}`, { method, headers: { "content-type": "application/json" }, body: body && JSON.stringify(body) });
+  if (!res.ok) throw new Error(`${method} ${path}: ${res.status} ${await res.text()}`);
+  return res.json();
 }
 
 const pngSize = (file) => { const b = readFileSync(file); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
@@ -114,7 +140,9 @@ async function take(t) {
   const ids = JSON.parse(readFileSync(SEED_IDS_PATH, "utf8"));
   const rec = await createRecorder({ browser, baseUrl: BASE_URL, ids, outDir: resolve(work, "takes", t.id), viewport: t.viewport });
   rec.baseUrl = BASE_URL;
-  await t.record(rec, { cli });
+  if (dirty && !attach) await restoreDemo();
+  dirty = Boolean(t.changes);
+  await t.record(rec, { cli, api });
   const footage = await rec.finish();
   return { data: { ...base, version: `Recorded on v${product.version}`, viewport: footage.viewport, footage: `/takes/${t.id}`, cut: cut(footage.beats, { start: INTRO, pace }) }, text: footage.text };
 }

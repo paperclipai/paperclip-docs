@@ -18,7 +18,8 @@ import { normalizeLines } from "../../screenshots/lib/fingerprint.mjs";
 export async function createRecorder({ browser, baseUrl, ids, outDir, viewport = { width: 1440, height: 900 }, scale = 2 }) {
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
-  const context = await browser.newContext({ viewport, deviceScaleFactor: scale, colorScheme: "light", locale: "en-US", timezoneId: "UTC", reducedMotion: "reduce" });
+  // No service worker: its requests would not pass through a tutorial's page.route().
+  const context = await browser.newContext({ viewport, deviceScaleFactor: scale, colorScheme: "light", serviceWorkers: "block", locale: "en-US", timezoneId: "UTC", reducedMotion: "reduce" });
   await context.addInitScript(themeInitScript("light"));
   await installEnvPathMasking(context);
   const page = await context.newPage();
@@ -48,7 +49,8 @@ export async function createRecorder({ browser, baseUrl, ids, outDir, viewport =
     for (const theme of ["light", "dark"]) {
       await setTheme(theme);
       if (read) await assertAppReady(page, {}, theme);
-      await page.screenshot({ path: resolve(outDir, `${name}-${theme}.png`) });
+      // "disabled" finishes the colour transitions the theme switch starts; half-faded text was filmed without it.
+      await page.screenshot({ path: resolve(outDir, `${name}-${theme}.png`), animations: "disabled" });
     }
     await setTheme("light");
     if (read) for (const l of normalizeLines(await visibleText(page, { x: 0, y: 0, width: viewport.width, height: viewport.height }))) text.add(l);
