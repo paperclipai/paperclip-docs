@@ -30,7 +30,7 @@
  * PEER_RECEIVER_HOME, PEER_SENDER_HOME: instance homes (default: new temp dirs).
  */
 import { spawn } from "node:child_process";
-import { mkdtempSync, mkdirSync, rmSync, existsSync, createWriteStream, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, rmSync, existsSync, createWriteStream, readFileSync, writeFileSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -178,7 +178,9 @@ async function teardown(code) {
   process.exit(code);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url) && !flag("--instance")) {
+// Compare real paths: check.mjs runs a copy under /tmp, which macOS resolves to /private/tmp in import.meta.url.
+const isMain = !!process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain && !flag("--instance")) {
   process.on("SIGINT", () => teardown(130));
   process.on("SIGTERM", () => teardown(143));
   const t0 = Date.now();

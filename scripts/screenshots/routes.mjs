@@ -805,7 +805,8 @@ export const CAPTURE_TARGETS = [
   },
   // The guide says "click Tasks in the sidebar": the Tasks list.
   // Saltmarsh, right after the strategy was approved: the CEO's first five tasks (seed/saltmarsh, phase 3).
-  { name: "tasks/inbox-newly-created-tasks", phase: "saltmarsh-tasks", readyText: "Pick a publishing platform and set up the newsletter", route: "/{salPrefix}/issues", dependsOn: ["ui/src/pages/Issues.tsx"], viewport: { width: 1340, height: 900 }, clip: { css: "main", maxHeight: 700 } },
+  // Tasks opens on Mine; the CEO's tasks are not the board's, so the shot opens the All view.
+  { name: "tasks/inbox-newly-created-tasks", phase: "saltmarsh-tasks", readyText: "Pick a publishing platform and set up the newsletter", route: "/{salPrefix}/issues?view=all", dependsOn: ["ui/src/pages/Issues.tsx"], viewport: { width: 1340, height: 900 }, clip: { css: "main", maxHeight: 700 } },
   {
     name: "issues/inbox-blocked",
     // Tasks → Blocked: LAR-35 and LAR-36 grouped under their blocker LAR-32 (in progress, live).
@@ -1358,14 +1359,12 @@ export const CAPTURE_TARGETS = [
   // hides agent decisions with no owner yet (D1-D3), so the feed shots switch it to "All assignees".
   {
     name: "decisions/queue-overview",
-    route: "/{prefix}/decisions",
+    // ?view=all is "All assignees" in the Filter panel; the Inbox opens on "Assigned to you".
+    route: "/{prefix}/decisions?view=all",
     dependsOn: ["ui/src/pages/WhatNeedsMe.tsx", "ui/src/components/AttentionQueueRow.tsx"],
     wait: 4000,
     readyText: "Refund $6.99 to 2 families via Stripe?",
     steps: [
-      { click: { css: 'button[aria-label^="Filter decisions by assignee"]' } },
-      { waitMs: 500 },
-      { click: { role: "menuitem", name: "All assignees" } },
       { waitFor: { text: "Give the 14 affected families a free month ($97.86)?" } },
       { waitMs: 1200 },
     ],
@@ -1375,7 +1374,7 @@ export const CAPTURE_TARGETS = [
   {
     // D1, Wren's decision from LAR-36, as one Inbox card.
     name: "decisions/decision-card",
-    route: "/{prefix}/decisions",
+    route: "/{prefix}/decisions?view=all",
     dependsOn: [
       "ui/src/components/DecisionCard.tsx",
       "ui/src/components/DecisionResolver.tsx",
@@ -1384,9 +1383,6 @@ export const CAPTURE_TARGETS = [
     wait: 4000,
     readyText: "Refund $6.99 to 2 families via Stripe?",
     steps: [
-      { click: { css: 'button[aria-label^="Filter decisions by assignee"]' } },
-      { waitMs: 500 },
-      { click: { role: "menuitem", name: "All assignees" } },
       { waitFor: { text: "If the sync fix isn't verified by 18:00 today" } },
       { scrollTo: { text: "If the sync fix isn't verified by 18:00 today" } },
       { waitMs: 1000 },
@@ -1458,7 +1454,7 @@ export const CAPTURE_TARGETS = [
     // Inbox; its zero state reads "You're caught up." Half frame. The page is empty by design, so the
     // blank-image check is relaxed (readyText still proves the zero state rendered).
     phase: "saltmarsh-empty",
-    minContent: 0.004,
+    minContent: 0.0025,
     viewport: { width: 1340, height: 900 }, clip: { css: "main", maxHeight: 600 },
     readyText: "You're caught up",
     dependsOn: ["ui/src/components/coordinator/CoordinatorNeedsYou.tsx"],

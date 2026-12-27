@@ -12,7 +12,7 @@
  *   node scripts/screenshots/peer-flow.mjs --out <dir> [--theme light|dark|both] [--receiver-home <dir>]
  */
 import { copyFile, mkdir, rename } from "node:fs/promises";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, realpathSync } from "node:fs";
 import { resolve } from "node:path";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
@@ -385,7 +385,7 @@ export async function shootPeer({ receiverUrl, senderUrl, homes, theme = "both",
   }
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const flag = (f) => { const i = args.indexOf(f); return i === -1 ? undefined : args[i + 1]; };
   shootPeer({
