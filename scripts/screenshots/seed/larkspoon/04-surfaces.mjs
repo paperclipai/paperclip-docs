@@ -1,5 +1,5 @@
 // 04-surfaces: skills, secrets + definitions + proposals, SSH environment, project and execution workspaces
-// (with a running service), plugins + wiki folder, status cards and summaries written by the Summarizer,
+// (with a running service), plugins + wiki folder,
 // invites, project budget. Waits for the budget worker so Felix's hard stop and Pip's warning exist.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
@@ -240,61 +240,7 @@ export default async function run() {
     await put(`/plugins/${wiki.id}/companies/${C}/local-folders/wiki-root`, { path: dir, access: "readWrite" });
   });
 
-  // ── Summarizer: status cards and summaries ──
-  // Each generation task is worked by one of the Summarizer's seeded runs (02-history: six runs with usage).
-  // The run is linked to the generation task as its execution run; writes go through the real API with the
-  // Summarizer's key, exactly as its run would make them.
-  // The board configures the Summarizer (Settings → Built-in agents) with a model; that makes it "ready".
-  await st("configure Summarizer", async () => {
-    await post(`/companies/${C}/built-in-agents/summarizer/provision`, { adapterType: "claude_local", adapterConfig: { model: "claude-haiku-5-5" } });
-    // Built-ins have no manager by default, which floats them apart from the tree; the board can file it under Wren.
-    await patch(`/agents/${A("summarizer")}`, { reportsTo: A("wren") });
-  });
-  await withDb((sql) => sql`update agents set runtime_config = jsonb_set(coalesce(runtime_config,'{}'::jsonb), '{heartbeat}', '{"enabled":false,"wakeOnDemand":false}'::jsonb) where id = ${A("summarizer")}`);
   await (await import("../../lib/agents.mjs")).markReady(C);
-  const sumRuns = ids.runs.filter((r) => r.agent === "summarizer").sort((a, b) => new Date(b.start) - new Date(a.start));
-  const summarizerId = A("summarizer");
-  await withDb((sql) => sql`update agents set status = 'idle', paused_at = null, pause_reason = null where id = ${summarizerId}`);
-  const sumKey = await st("summarizer key", () => agentKey(summarizerId, "summarizer"));
-  const generate = async (label, issueId, runId, write) => {
-    await withDb((sql) => sql`update issues set execution_run_id = ${runId}, status = 'in_progress' where id = ${issueId}`);
-    await write({ token: sumKey, runId });
-    await withDb((sql) => sql`update issues set status = 'done', completed_at = (select finished_at from heartbeat_runs where id = ${runId}), execution_run_id = null where id = ${issueId}`);
-    (x.genIssues ??= {})[issueId] = runId; save();
-  };
-  x.statusCards ??= {};
-  if (sumKey) for (const card of S.statusCards) {
-    if (x.statusCards[card.key]) continue;
-    await st(`status card ${card.key}`, async () => {
-      const c = await post(`/companies/${C}/status-cards`, { interestPrompt: card.interestPrompt });
-      must(c?.generatingIssueId, `generation task for card ${card.key}`);
-      await patch(`/status-cards/${c.id}`, { refreshPolicy: card.refreshPolicy });
-      // Compiled by the card's own run; the summary text describes D0, so the latest run (D0) writes it.
-      await generate(card.key, c.generatingIssueId, sumRuns[card.run].id, (auth) =>
-        asAgent("PUT", `/status-cards/${c.id}/query`, { title: card.title, changeSummary: "Compiled the prompt into task queries.", generationIssueId: c.generatingIssueId, queries: card.queries }, auth));
-      await generate(card.key, c.generatingIssueId, sumRuns[0].id, (auth) =>
-        asAgent("PUT", `/status-cards/${c.id}/summary`, { markdown: card.markdown, changeSummary: "Refreshed from the latest task activity.", generationIssueId: c.generatingIssueId, model: "claude-haiku-5-5" }, auth));
-      x.statusCards[card.key] = c.id; save();
-    });
-  }
-  x.summaries ??= {};
-  const slots = [
-    ...Object.entries(projects).map(([k, p]) => ({ key: `project:${k}`, scopeKind: "project", scopeId: ids.projects[k], markdown: p.summary })),
-    { key: "overview", scopeKind: "workspaces_overview", scopeId: null, markdown: S.workspaceSummaries.overview },
-    ...Object.entries(x.projectWorkspaces).map(([k, id]) => ({ key: `pw:${k}`, scopeKind: "project_workspace", scopeId: id, markdown: S.workspaceSummaries[k] })),
-    ...Object.entries(x.executionWorkspaces).map(([k, id]) => ({ key: `ew:${k}`, scopeKind: "execution_workspace", scopeId: id, markdown: S.workspaceSummaries[k] })),
-  ];
-  if (sumKey) for (const [i, s] of slots.entries()) {
-    if (x.summaries[s.key] || !s.markdown) continue;
-    await st(`summary ${s.key}`, async () => {
-      const q = s.scopeId ? `?scopeId=${s.scopeId}` : "";
-      const g = await post(`/companies/${C}/summary-slots/${s.scopeKind}/header/generate${q}`, s.scopeId ? { scopeId: s.scopeId } : {});
-      const genId = must(g?.slot?.generatingIssueId ?? g?.generationIssueId ?? g?.issue?.id, `generation task for ${s.key}`);
-      await generate(s.key, genId, sumRuns[0].id, (auth) => // the summaries describe D0, so the D0 run writes them
-        asAgent("PUT", `/companies/${C}/summary-slots/${s.scopeKind}/header${q}`, { scopeId: s.scopeId, markdown: s.markdown, generationIssueId: genId, model: "claude-haiku-5-5" }, auth));
-      x.summaries[s.key] = true; save();
-    });
-  }
 
   // ── members: pending invite ──
   for (const inv of S.invites) {
@@ -304,9 +250,9 @@ export default async function run() {
   }
 
   // ── external objects: PR #418 cached as the GitHub resolver stores it ──
-  // The seed never turns external objects on while it writes text (detection would queue a live GitHub
-  // fetch). It writes the mention and the resolved cache row the product keeps after a refresh, with no
-  // next refresh due, so nothing on the instance ever calls GitHub.
+  // External objects are always on since paperclip #27017, so detection may already have stored this object
+  // when the comment was written. The seed writes the resolved cache row the product keeps after a refresh,
+  // over any row detection made, with no next refresh due, and the mention that points at it.
   for (const o of S.externalObjects) {
     if (x.externalObjectIssueId) break;
     await st(`external object ${o.url}`, () => withDb(async (sql) => {
@@ -328,7 +274,18 @@ export default async function run() {
         values (${C}, 'github', ${kind === "pull" ? "pull_request" : "issue"}, ${`${owner.toLowerCase()}/${repo.toLowerCase()}#${kind}/${num}`}, ${canonical},
           ${hash}, 'GitHub Pull Request', 'github', ${`${owner}/${repo}#${num}: ${o.title}`}, 'draft', 'Draft', 'clock', 'waiting',
           'warning', 'fresh', false, ${sql.json(data)}, ${T(o.updatedAt).toISOString()}, ${resolved}, ${created}, null, ${created}, ${resolved})
+        on conflict (company_id, provider_key, object_type, external_id) do update set
+          sanitized_canonical_url = excluded.sanitized_canonical_url, canonical_identity_hash = excluded.canonical_identity_hash,
+          display_key = excluded.display_key, icon_key = excluded.icon_key, display_title = excluded.display_title,
+          status_key = excluded.status_key, status_label = excluded.status_label, status_icon_key = excluded.status_icon_key,
+          status_category = excluded.status_category, status_tone = excluded.status_tone, liveness = excluded.liveness,
+          is_terminal = excluded.is_terminal, data = excluded.data, remote_version = excluded.remote_version,
+          last_resolved_at = excluded.last_resolved_at, last_changed_at = excluded.last_changed_at, next_refresh_at = null,
+          created_at = excluded.created_at, updated_at = excluded.updated_at
         returning id`;
+      // External objects are always on (paperclip #27017), so the product may already have recorded this mention
+      // when the comment was written; replace it with the seeded one.
+      await sql`delete from external_object_mentions where company_id = ${C} and source_issue_id = ${issueId} and canonical_identity_hash = ${hash}`;
       await sql`insert into external_object_mentions (company_id, source_issue_id, source_kind, source_record_id, matched_text_redacted,
           sanitized_display_url, canonical_identity_hash, canonical_identity, object_id, provider_key, detector_key, object_type, confidence, created_at, updated_at)
         values (${C}, ${issueId}, 'comment', ${cm.id}, ${canonical}, ${canonical}, ${hash}, ${sql.json(identity)}, ${obj.id}, 'github', 'github',

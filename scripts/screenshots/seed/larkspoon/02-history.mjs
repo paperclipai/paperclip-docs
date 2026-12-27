@@ -19,10 +19,8 @@ export default async function run() {
   const C = ids.companyId;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  // ── 0. Summarizer id + agents ready (lifecycle worker probes run ~twice, 60 s apart) ──
+  // ── 0. agents ready (lifecycle worker probes run ~twice, 60 s apart) ──
   await withDb(async (sql) => {
-    const [s] = await sql`select id from agents where company_id = ${C} and name = 'Summarizer'`;
-    if (s) ids.agents.summarizer = { id: s.id, adapterType: "claude_local", model: "claude-haiku-5-5", name: "Summarizer" };
     await sql`update agents set runtime_config = jsonb_set(coalesce(runtime_config,'{}'::jsonb), '{heartbeat}', '{"enabled":false,"wakeOnDemand":false}'::jsonb) where company_id = ${C}`;
   });
   for (let i = 0; i < 7; i++) {

@@ -1465,76 +1465,8 @@ export const CAPTURE_TARGETS = [
     wait: 4000,
   },
 
-  // ── Status cards (docs/experimental/status-cards.md) ────────────────────────
-  // Gated on `enableStatusCards` + a `ready` built-in Summarizer; both are set
-  // up by the seed. Cards carry a real compiled query and a written summary, so
-  // the tiles render Fresh rather than an endless "Setting up".
-  {
-    name: "status-cards/board",
-    route: "/{prefix}/status",
-    dependsOn: ["ui/src/pages/StatusCards/index.tsx", "ui/src/pages/StatusCards/StatusCardTile.tsx"],
-    wait: 4000,
-    readyText: "Family Plans launch",
-    viewport: { width: 1340, height: 760 },
-    clip: { css: "main" },
-  },
-  {
-    name: "status-cards/new-card-dialog",
-    route: "/{prefix}/status",
-    dependsOn: ["ui/src/pages/StatusCards/CreateStatusCardDialog.tsx"],
-    wait: 4000,
-    steps: [{ click: { role: "button", name: "New card" } }, { waitMs: 1200 }, { press: "Tab" }, { waitMs: 200 }], // Tab: no focus ring on the prompt
-    clip: { css: '[data-slot="dialog-content"]', pad: 0 },
-  },
-  {
-    name: "status-cards/detail-summary",
-    route: "/{prefix}/status/{statusCardId}",
-    dependsOn: ["ui/src/pages/StatusCards/StatusCardDetailDrawer.tsx"],
-    wait: 4000,
-    // The drawer is full height; a short viewport frames its header, tabs and summary text.
-    // (clipContent measures leaf elements, so it would end at the LAR-32 link inside the text.)
-    viewport: { width: 1440, height: 300 },
-    clip: { css: '[data-slot="sheet-content"]' },
-  },
-  {
-    name: "status-cards/detail-settings",
-    route: "/{prefix}/status/{statusCardId}",
-    dependsOn: ["ui/src/pages/StatusCards/StatusCardSettingsForm.tsx"],
-    wait: 4000,
-    // Pick an automatic mode so the Advanced change-trigger section exists,
-    // then open it (manual mode hides it entirely).
-    steps: [
-      { click: { role: "tab", name: "Settings" } },
-      { waitMs: 1000 },
-      { click: { text: "On a schedule, only if something changed" } },
-      { waitMs: 500 },
-      { click: { role: "button", name: "Advanced" } },
-      { waitMs: 800 },
-    ],
-    viewport: { width: 1440, height: 1500 },
-    // The card's detail drawer, cropped to what it draws.
-    clipContent: { css: '[data-slot="sheet-content"]', padding: 16 },
-  },
-  {
-    name: "status-cards/detail-watched-issues",
-    route: "/{prefix}/status/{statusCardId}",
-    dependsOn: ["ui/src/pages/StatusCards/StatusCardDetailDrawer.tsx"],
-    wait: 4000,
-    steps: [{ click: { role: "tab", name: "Watched issues" } }, { waitMs: 1500 }],
-    // The card's detail drawer, cropped to what it draws.
-    // padding counts from the text: 24 keeps the last row's border off the bottom edge.
-    clipContent: { css: '[data-slot="sheet-content"]', padding: 24 },
-  },
-  {
-    name: "status-cards/detail-history",
-    route: "/{prefix}/status/{statusCardId}",
-    dependsOn: ["ui/src/pages/StatusCards/StatusCardDetailDrawer.tsx"],
-    wait: 4000,
-    steps: [{ click: { role: "tab", name: "History" } }, { waitMs: 1500 }],
-    viewport: { width: 1440, height: 1200 },
-    // The card's detail drawer, cropped to what it draws.
-    clipContent: { css: '[data-slot="sheet-content"]', padding: 16 },
-  },
+  // status-cards/* are retired: the Status Cards page was removed upstream (paperclip #27013) and no docs page
+  // embeds them. Their images and registry entries go with the stub pages at the next release.
 
   // ── Agent secret proposals (docs/administration/secret-scopes.md) ───────────
   // The Proposals tab is local component state, not a URL param, so it can only
@@ -1767,14 +1699,7 @@ export const CAPTURE_TARGETS = [
     alignTop: { text: "Subtask created", exact: true },
     clip: { testid: "task-chat-scroller", maxHeight: 628 },
   },
-  {
-    // One status card, the Summarizer's "Money" summary, picked out by its title.
-    name: "status-cards/money-card",
-    route: "/{prefix}/status",
-    dependsOn: ["ui/src/pages/StatusCards"],
-    readyText: "MRR $6,480",
-    clip: { css: 'xpath=//*[@data-testid="status-card-tile"][.//*[normalize-space()="Money"]]', pad: 16 },
-  },
+  // status-cards/money-card is retired with the other status-cards/* targets (see above).
   {
     // Inés's comment on the refunds line of the pricing memo (seeded in seed/larkspoon/05-new-shots.mjs), in the
     // Classic task page's Documents card: the memo's key, revision and comment count, its title, the highlighted line

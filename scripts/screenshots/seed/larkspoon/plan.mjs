@@ -40,7 +40,6 @@ export function planRuns() {
   const dg = R.routineChecks.digest;
   for (let k = dg.weekdaysFrom; k < 0; k++) if (!isQuietDay(k) && k !== -16) add({ agent: dg.agent, task: null, start: T(`D${k} ${dg.hhmm}`), end: T(`D${k} 06:39`), status: "succeeded", kind: "routine", routine: "digest", fixed: true });
   for (const k of R.routineChecks.payout.days) add({ agent: "iris", task: null, start: T(`D${k} 08:05`), end: T(`D${k} 08:12`), status: "succeeded", kind: "routine", routine: "payout", fixed: true });
-  for (const k of R.summarizerDays) add({ agent: "summarizer", task: null, start: T(`D${k} 06:00`), end: T(`D${k} 06:02`), status: "succeeded", kind: "status-cards", fixed: true });
   // routine-created tasks: one run each by the assignee, right after creation
   for (const t of tasks.filter((x) => x.routine && x.status !== "cancelled")) {
     const st = new Date(T(t.created).getTime() + 4 * M);
@@ -78,7 +77,7 @@ export function planRuns() {
   }
 
   // 4. fill remaining slots day by day; agent with the highest remaining/eligible-days ratio wins
-  const eligible = (a, k) => a !== "summarizer" && !(a === "lena" && k < -12) && !(a === "felix" && (k > -1 || (k === -1 && false)));
+  const eligible = (a, k) => !(a === "lena" && k < -12) && !(a === "felix" && (k > -1 || (k === -1 && false)));
   const days = Object.keys(perDay).map(Number).sort((x, y) => x - y);
   for (const k of days) {
     while (perDay[k] > 0) {
