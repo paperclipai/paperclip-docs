@@ -7,7 +7,7 @@ export default {
   viewport: { width: 1200, height: 750 },
   async record(rec) {
     const { page, ids } = rec;
-    await rec.open(`/${ids.companyPrefix}/issues/LAR-39`, "Partner shortlist");
+    await rec.open(`/${ids.companyPrefix}/issues/LAR-39`, "Waits for the Partnerships Lead hire");
     await rec.click(page.getByRole("button", { name: "Show properties" }), { caption: "Open a task and show its properties.", focus: { x: 560, y: 0, w: 640, h: 400 }, settle: 1200 });
     await page.getByText("Properties", { exact: true }).last().click();
     await page.getByText("Reviewers", { exact: true }).waitFor();
