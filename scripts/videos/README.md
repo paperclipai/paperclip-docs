@@ -1,7 +1,7 @@
 # Video tutorials
 
 Records the published Paperclip release and renders each tutorial in light and dark. [PROPOSAL.md](PROPOSAL.md)
-explains the five formats.
+explains the five formats, and [TUTORIALS.md](TUTORIALS.md) lists the walkthroughs proposed for the series.
 
 ```sh
 npm run videos:render                     # render what changed since the last run
