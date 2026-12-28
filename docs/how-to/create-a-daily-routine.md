@@ -124,6 +124,8 @@ curl -X PATCH "$PAPERCLIP_API_URL/api/routines/$ROUTINE_ID" \
   }'
 ```
 
+Send this with a board token. An agent that sends the `env` field gets `403` with `Agents cannot configure routine environment variables`. An agent also gets `403` when it updates, runs, or restores a routine with environment variables in a way that hands it to a different agent. See [Who can set `env`](../reference/api/routines.md#who-can-set-env).
+
 In the UI, any `env` value with `type: "secret_ref"` is rendered through a secret binding picker — same widget you see on agent configs — so you pick from existing company secrets instead of pasting plaintext. See [`secret-ref` form fields](../reference/api/secrets.md#secret-ref-form-fields) for the JSON schema flag that powers the picker.
 
 **Each run is pinned to its routine revision.** When the routine fires, the run records `routine_runs.routine_revision_id` pointing at the `routine_revisions` row that was current at dispatch time. Editing the routine later mints a new revision; in-flight and historical runs keep the env (and the rest of the snapshot) they originally executed under. That means rotating a secret value flows to future runs automatically via `version: "latest"`, but renaming an env key or removing a binding only affects runs created after the edit — the run history stays honest about what each tick actually saw.
@@ -307,8 +309,6 @@ curl -X POST "$WEBHOOK_URL" \
 `app_webhook` accepts either that `Authorization: Bearer` header or an HMAC-SHA256 signature of the body in `X-Hub-Signature` / `X-Hub-Signature-256` (when both arrive, `X-Hub-Signature-256` is the one checked) — the "signing secret" most SaaS tools offer. It's what the UI's **Another app or script** setup creates.
 
 Signing modes: `app_webhook`, `bearer` (the API default when you omit `signingMode`), `hmac_sha256`, `github_hmac`, `fireflies_hmac`, or `none`. Pick `github_hmac` for GitHub, `app_webhook` for other apps, `hmac_sha256` for timestamped signatures you compute yourself, `bearer` for one-line scripts. Avoid `none` — the URL becomes anonymously fireable. An agent can't choose `none`: it gets a `403` and has to use an authenticated mode or ask a person.
-
-Want a routine that repairs failed runs Paperclip reports to Sentry? It's a normal webhook trigger on the usual `/fire` URL, with Sentry's alert filters keeping repairs from repairing themselves. See [Example: repair failed runs reported by Sentry](../guides/projects-workflow/routines.md#example-repair-failed-runs-reported-by-sentry).
 
 ### Manual (`api`)
 

@@ -160,6 +160,8 @@ The **Visibility** row decides who can find the project. Projects start **Open t
 
 Turn the switch on to make the project **Private**. Then only its access members can find it, and members can read every task in it. A task in the project can still be shared directly with someone outside it. Click **Manage access** to open **Private project access**, where you add a person or agent or remove one. People who can't change access see **View access** instead.
 
+With [Teams](../../experimental/teams.md) turned on, you can add a team too: the picker reads **Add a person, agent, or team**. Adding a standard-trust agent, or a team that has standard-trust agents, unassigns low-trust agents from the project's tasks. The dialog warns you first: it *"will automatically unassign any low-trust agents on tasks in this project and block them from writing to those tasks."*
+
 To open a private project to the whole company again, turn the switch off. Paperclip asks you to confirm in **Open this project to the company?**. The project's private tasks stay private. Members who only had access through the project lose it, so share those tasks directly first if they should keep it. Choose **Keep private** to back out.
 
 New tasks in a private project are private automatically. See [Private tasks and sharing](../day-to-day/issues.md#private-tasks-and-sharing).

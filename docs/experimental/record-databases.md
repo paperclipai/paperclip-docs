@@ -88,6 +88,8 @@ A database starts open to the company unless whoever creates it makes it private
 | **Can edit** | Read, create, update, and archive records. |
 | **Can manage** | Everything above, plus change the database's columns, views, and sharing. |
 
+With [Teams](teams.md) turned on, the picker reads **Add a person, agent, or team**, so you can share with a whole team at once: company owners, company admins and instance admins can pick any team, and anyone else only the teams they lead.
+
 **Open to company…** asks you to confirm: *"Everyone in the company and its agents will be able to browse and edit records in this database."*
 
 Company members with the viewer role can read the databases they have access to, but can't change records or create databases (an instance admin with that role is not limited this way).

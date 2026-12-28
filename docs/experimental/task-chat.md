@@ -150,6 +150,8 @@ The thread follows new content while you're at the bottom, and stops following t
 
 The composer sits pinned at the bottom of the thread: a text box over a row of controls.
 
+On a task page, an empty composer can shrink to a single line: the **+** button, a text box that reads *Send a message*, and an avatar for the assignee. Click or tab into the text box and it opens up to its full size. It shrinks back when you press **Escape** or move focus out of it with nothing typed. It stays full-size while you have a draft, Plan or Ask mode is picked, you're editing a queued message, the task is paused, or an error is showing. **New Task** always uses the full-size composer.
+
 **Pick a mode per message.** Messages run in **Auto mode** — the agent makes changes and runs the work — unless you choose otherwise. Click the **+** button on the left to open the **Add** menu, where you'll find two other modes:
 
 | Mode | What it does |
@@ -227,6 +229,8 @@ The five seconds run from the last change to the message, and never start before
 **Mention a task.** Type `@` and at least two characters of a task's number or title, and the picker searches the company's tasks for a match. The task you're on isn't offered. Until the first matches arrive, the picker reads *Searching tasks…*, and if the search fails, *Couldn’t search tasks. Try typing again.* A mentioned task shows its status icon in the text box. Hover it or tab to it for a preview with the task's number, status, title, and assignee.
 
 **Press Enter to send**, and **Shift+Enter** for a new line. ⌘+Enter (Ctrl+Enter on Windows and Linux) also sends. When an autocomplete menu is open, Enter can pick an item from it rather than sending. If your instance would rather keep plain Enter for new lines, an admin can turn on **Command/Ctrl+Enter to Submit** in **Settings → Experimental**. Enter then adds a new line, and only ⌘+Enter or Ctrl+Enter sends, in task replies and new tasks alike.
+
+**On a phone, Return adds a new line.** When the screen is 767 pixels wide or narrower, or the device's main pointer is a touchscreen, the composer behaves as if **Command/Ctrl+Enter to Submit** were on, whatever the setting says. Tap the send button, or press ⌘+Enter or Ctrl+Enter on an attached keyboard, to send.
 
 **Lists keep going.** In a bulleted or numbered list, **Shift+Enter** starts the next item (plain **Enter** when **Command/Ctrl+Enter to Submit** is on), **Tab** indents the item, and **Shift+Tab** moves it back out. Press the same new-line key on an empty item to move it out a level, or to end the list when it's already at the top level. Outside a list, Shift+Tab still switches modes.
 

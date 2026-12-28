@@ -25,9 +25,9 @@ There is also one layer that sits *above* the company: the **instance admin**, c
 
 | Role | Who it's for | Implicit grants |
 |---|---|---|
-| **Owner** | The people who run the company | `agents:create`, `agents:configure`, `skills:create`, `environments:manage`, `users:invite`, `users:manage_permissions`, `tasks:assign`, `joins:approve`, `tools:manage_connections`, `tools:manage_runtime`, `tools:use`, `tools:admin`, `commentary:view` |
-| **Admin** | Trusted operators who onboard people and agents | `agents:create`, `agents:configure`, `skills:create`, `environments:manage`, `users:invite`, `tasks:assign`, `joins:approve`, `tools:manage_connections`, `tools:manage_runtime`, `tools:use`, `tools:admin`, `commentary:view` |
-| **Operator** | Hands-on members who edit the company's work day to day — the default for new invites | `agents:create`, `agents:configure`, `skills:create`, `environments:manage`, `users:invite`, `tasks:assign`, `tools:manage_connections`, `tools:manage_profiles`, `tools:manage_runtime`, `tools:use`, `tools:admin`, `tools:view_audit`, `audit:view_agent_actions`, `commentary:view` |
+| **Owner** | The people who run the company | `agents:create`, `agents:configure`, `skills:create`, `environments:manage`, `users:invite`, `users:manage_permissions`, `tasks:assign`, `joins:approve`, `tools:manage_connections`, `tools:manage_runtime`, `tools:use`, `tools:admin`, `teams:create`, `commentary:view` |
+| **Admin** | Trusted operators who onboard people and agents | `agents:create`, `agents:configure`, `skills:create`, `environments:manage`, `users:invite`, `tasks:assign`, `joins:approve`, `tools:manage_connections`, `tools:manage_runtime`, `tools:use`, `tools:admin`, `teams:create`, `commentary:view` |
+| **Operator** | Hands-on members who edit the company's work day to day — the default for new invites | `agents:create`, `agents:configure`, `skills:create`, `environments:manage`, `users:invite`, `tasks:assign`, `tools:manage_connections`, `tools:manage_profiles`, `tools:manage_runtime`, `tools:use`, `tools:admin`, `tools:view_audit`, `audit:view_agent_actions`, `teams:create`, `commentary:view` |
 | **Viewer** | Read-only observers | `commentary:view` |
 
 The only difference between **Owner** and **Admin** is `users:manage_permissions` — an Admin can invite people and approve them, but cannot change other members' roles or grants. That is deliberately reserved for Owners.
@@ -48,7 +48,7 @@ A fifth option, **Unset**, appears in the role drop-down. It leaves the member w
 
 ## The permission keys
 
-There are twenty-three permission keys. Sixteen of them show up as defaults on one or more roles; seven are **explicit-grant-only** — no role includes them, so a member only ever gets them from an explicit grant.
+There are twenty-four permission keys. Seventeen of them show up as defaults on one or more roles; seven are **explicit-grant-only** — no role includes them, so a member only ever gets them from an explicit grant.
 
 | Permission key | What it allows | In which role by default |
 |---|---|---|
@@ -75,6 +75,7 @@ There are twenty-three permission keys. Sixteen of them show up as defaults on o
 | `tasks:manage_active_checkouts` | Reassign or clear an issue that another assignee currently holds checked out — an override for unsticking work | — (explicit only) |
 | `tasks:retry` | Let an agent press **Retry** on a stopped task as the board user who granted it. Only a grant on an agent counts | — (explicit only) |
 | `joins:approve` | Approve or reject human and agent join requests | Owner, Admin |
+| `teams:create` | Create a [team](../experimental/teams.md). Managing a team once it exists is up to its leads and company owners and admins | Owner, Admin, Operator |
 
 ### About the direct-vs-suggest pairs
 

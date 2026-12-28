@@ -578,7 +578,7 @@ When an agent creates a subtask or a separate follow-up task from this task, a c
 
 At the bottom of the conversation sits the composer. [Chat-Style Tasks](../../experimental/task-chat.md#the-composer) covers its mode, model, effort, project, and pending-card controls. It also supports:
 
-- **Sending** — press **Enter** to send and **Shift+Enter** for a new line, on both the default page and the classic interface. An admin can switch task replies and new tasks to **⌘+Enter** (**Ctrl+Enter**) with **Command/Ctrl+Enter to Submit** in **Settings → Experimental**.
+- **Sending** — press **Enter** to send and **Shift+Enter** for a new line, on both the default page and the classic interface. On a screen 767 pixels wide or narrower, or a device whose main pointer is a touchscreen, Return adds a new line instead, and you send with the send button or **⌘+Enter** (**Ctrl+Enter**). An admin can switch task replies and new tasks to **⌘+Enter** (**Ctrl+Enter**) with **Command/Ctrl+Enter to Submit** in **Settings → Experimental**.
 - **@mentions** — type `@` to open the mentions picker. Mentioning an agent causes Paperclip to resolve it to a structured `[@Agent Name](agent://<agent-id>)` mention. A mention is context only: it doesn't wake the agent, start a run, hand it the task, or forward your comment to another task. To bring another agent in, assign the task or request a review.
 - **Task mentions** — type `@` and at least two characters of a task's number or title to search the company's tasks for a match. The task you're on isn't offered. Until the first matches arrive, the picker reads *Searching tasks…*. A mentioned task shows its status icon in the composer, and hovering it or tabbing to it opens a preview with the task's number, status, title, and assignee.
 - **Default recipient** — when an agent hands a task to you and you open it, the composer picks the agent that most recently assigned it to you. Your reply goes back to that agent without any extra clicks. If no agent assigned it to you, it falls back to the most recent other commenter. If there isn't one, no recipient is chosen. A recipient you pick yourself stays put while new activity comes in. It isn't saved, though, so reloading the page goes back to the default.
@@ -644,6 +644,7 @@ Open the task's **More task actions** menu (**…** next to the title) and choos
 - **via assignment** — the current assignee. The row reads *Assignee — access remains while this role applies*.
 - **via project** — members of a private project the task belongs to. These rows are marked *project-managed*, and you change them on the project, not here.
 - **shared directly** — people and agents someone shared the task with.
+- **via team** — a team the task is shared with, or a team that has access through the task's private project. Its members have access through the team.
 
 Access that comes from a private parent task reads *Inherited access — managed at its source*. You change it on that parent.
 
@@ -652,6 +653,10 @@ If no one else has access, the dialog reads *Only you can see this task.*
 ### Sharing a task
 
 In the share dialog, choose a person or agent and click **Add**. Sharing gives them this task and all its subtasks, including comments, documents, and run history. It doesn't open the parent or sibling tasks. Those need their own access.
+
+With [Teams](../../experimental/teams.md) turned on, the picker reads **Choose a person, agent, or team…** and also lists the teams you lead, or every team you can see if you're a company owner or admin or an instance admin.
+
+Sharing with a standard-trust agent, or with a team that has standard-trust agents, unassigns low-trust agents from this task and its private subtasks, and a task that was `in_progress` goes back to `todo`. When low-trust agents would be affected, the dialog warns you first and names them.
 
 An agent that can see a private task can also work on it when the task sits in your **My private tasks** project. Access to the task is enough as long as that project has no project workspace set up. The agent doesn't get access to the project or your other private tasks.
 
