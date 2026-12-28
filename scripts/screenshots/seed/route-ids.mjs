@@ -36,6 +36,9 @@ export function routeIds(s) {
     rolloutDecisionId: s.f?.decisions?.D2 ?? null,
     decisionQueueKey: s.f?.queue ? "launch-week" : null,
     statusCardId: x.statusCards?.launch ?? null,
+    // The Boundless guide's late phase (seed/larkspoon/10-boundless.mjs): Ward and his red-team task.
+    boundlessAgentId: s.boundless?.agentId ?? null,
+    boundlessIssueId: s.boundless?.taskId ?? null,
     reliabilityStatusCardId: x.statusCards?.support ?? null,
     // Larkspoon-specific ids for new targets.
     tasks: Object.fromEntries(Object.entries(s.tasks ?? {}).map(([k, v]) => [k, v.id])),

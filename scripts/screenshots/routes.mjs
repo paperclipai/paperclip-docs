@@ -66,6 +66,8 @@ const ID_TOKENS = [
   "decisionQueueKey", // a named decision queue's key (route segment, not a uuid)
   "statusCardId", // a status card with a compiled query and a written summary
   "reliabilityStatusCardId", // a second card, so the board is not a single tile
+  "boundlessAgentId", // Ward, on a Boundless connection (Larkspoon's late "boundless" phase)
+  "boundlessIssueId", // Ward's finished red-team task (same phase)
 ];
 
 /**
@@ -805,7 +807,8 @@ export const CAPTURE_TARGETS = [
   },
   // The guide says "click Tasks in the sidebar": the Tasks list.
   // Saltmarsh, right after the strategy was approved: the CEO's first five tasks (seed/saltmarsh, phase 3).
-  { name: "tasks/inbox-newly-created-tasks", phase: "saltmarsh-tasks", readyText: "Pick a publishing platform and set up the newsletter", route: "/{salPrefix}/issues", dependsOn: ["ui/src/pages/Issues.tsx"], viewport: { width: 1340, height: 900 }, clip: { css: "main", maxHeight: 700 } },
+  // Tasks opens on Mine; the CEO's tasks are not the board's, so the shot opens the All view.
+  { name: "tasks/inbox-newly-created-tasks", phase: "saltmarsh-tasks", readyText: "Pick a publishing platform and set up the newsletter", route: "/{salPrefix}/issues?view=all", dependsOn: ["ui/src/pages/Issues.tsx"], viewport: { width: 1340, height: 900 }, clip: { css: "main", maxHeight: 700 } },
   {
     name: "issues/inbox-blocked",
     // Tasks → Blocked: LAR-35 and LAR-36 grouped under their blocker LAR-32 (in progress, live).
@@ -1358,14 +1361,12 @@ export const CAPTURE_TARGETS = [
   // hides agent decisions with no owner yet (D1-D3), so the feed shots switch it to "All assignees".
   {
     name: "decisions/queue-overview",
-    route: "/{prefix}/decisions",
+    // ?view=all is "All assignees" in the Filter panel; the Inbox opens on "Assigned to you".
+    route: "/{prefix}/decisions?view=all",
     dependsOn: ["ui/src/pages/WhatNeedsMe.tsx", "ui/src/components/AttentionQueueRow.tsx"],
     wait: 4000,
     readyText: "Refund $6.99 to 2 families via Stripe?",
     steps: [
-      { click: { css: 'button[aria-label^="Filter decisions by assignee"]' } },
-      { waitMs: 500 },
-      { click: { role: "menuitem", name: "All assignees" } },
       { waitFor: { text: "Give the 14 affected families a free month ($97.86)?" } },
       { waitMs: 1200 },
     ],
@@ -1375,7 +1376,7 @@ export const CAPTURE_TARGETS = [
   {
     // D1, Wren's decision from LAR-36, as one Inbox card.
     name: "decisions/decision-card",
-    route: "/{prefix}/decisions",
+    route: "/{prefix}/decisions?view=all",
     dependsOn: [
       "ui/src/components/DecisionCard.tsx",
       "ui/src/components/DecisionResolver.tsx",
@@ -1384,9 +1385,6 @@ export const CAPTURE_TARGETS = [
     wait: 4000,
     readyText: "Refund $6.99 to 2 families via Stripe?",
     steps: [
-      { click: { css: 'button[aria-label^="Filter decisions by assignee"]' } },
-      { waitMs: 500 },
-      { click: { role: "menuitem", name: "All assignees" } },
       { waitFor: { text: "If the sync fix isn't verified by 18:00 today" } },
       { scrollTo: { text: "If the sync fix isn't verified by 18:00 today" } },
       { waitMs: 1000 },
@@ -1458,7 +1456,7 @@ export const CAPTURE_TARGETS = [
     // Inbox; its zero state reads "You're caught up." Half frame. The page is empty by design, so the
     // blank-image check is relaxed (readyText still proves the zero state rendered).
     phase: "saltmarsh-empty",
-    minContent: 0.004,
+    minContent: 0.0025,
     viewport: { width: 1340, height: 900 }, clip: { css: "main", maxHeight: 600 },
     readyText: "You're caught up",
     dependsOn: ["ui/src/components/coordinator/CoordinatorNeedsYou.tsx"],
@@ -1517,7 +1515,8 @@ export const CAPTURE_TARGETS = [
     route: "/{prefix}/issues/LAR-28",
     dependsOn: ["ui/src/components/ProviderFailureNotice.tsx", "ui/src/components/ExecutionBlockerNotice.tsx"],
     readyText: "Sign-in required", // the authentication label since v2026.1221.0 (was "Authentication failed")
-    clip: { css: 'main [data-task-chat-shell] > [role="note"]', pad: 16 },
+    // The notice sits in a padded wrapper inside the shell (no longer its direct child).
+    clip: { css: 'main [data-task-chat-shell] [role="note"]', pad: 16 },
   },
   {
     // The banner spans the content column; a narrower window keeps the crop under 1000 px.
@@ -1726,17 +1725,31 @@ export const CAPTURE_TARGETS = [
     viewport: { width: 1440, height: 810 },
   },
   {
+    // Ward's Harness / Runtime page with the model picker open on the Boundless catalog. Ward, the connection and
+    // the catalog come from Larkspoon's late "boundless" phase (seed/larkspoon/10-boundless.mjs, lib/boundless-stub.mjs).
     name: "connectors/boundless-agent-model-picker",
-    route: "/{prefix}/agents/{agentId}",
+    phase: "larkspoon-boundless",
+    route: "/{prefix}/agents/{boundlessAgentId}/runtime",
     dependsOn: ["server/src/services/boundless-models.ts", "ui/src/components/AgentConfigForm.tsx"],
-    readyText: "boundless/deepseek-v4.1-flash-1214-abliterated",
+    wait: 2000,
+    readyText: "Company Boundless",
+    steps: [
+      { click: { css: 'main button[aria-label="Model"]' } },
+      { waitFor: { text: "boundless/glm-5.3-flash-abliterated" } },
+      { waitMs: 800 },
+    ],
     viewport: { width: 1440, height: 810 },
   },
   {
+    // Ward's finished red-team task: his findings with the patches (same late phase).
     name: "connectors/boundless-redteam-run-trace",
-    route: "/{prefix}/issues/{issueId}",
+    phase: "larkspoon-boundless",
+    block: "/api/issues/[^/]+/read",
+    route: "/{prefix}/issues/{boundlessIssueId}",
     dependsOn: ["ui/src/components/task-chat/TaskChatThreadView.tsx"],
-    readyText: "Red-team auth boundaries",
+    wait: 2000,
+    // The title is in the header, outside <main>; the closing comment is in it.
+    readyText: "3 patchable auth findings",
     viewport: { width: 1440, height: 810 },
   },
 

@@ -9,6 +9,8 @@
  *   - Agent CLIs stubbed: every adapter's default command on PATH is a script
  *     that logs the call and exits 127, so no real agent can ever start. The
  *     stub log is checked at the end of a run (see stubCalls()).
+ *   - Boundless answered locally: boundless-stub.mjs is preloaded into the
+ *     server and answers Boundless's key check and model catalog with demo data.
  *   - Embedded Postgres pinned to a free port, never the default a real local
  *     instance uses.
  *   - Node >= 24.11 (the server refuses older runtimes). Resolved from
@@ -17,6 +19,7 @@
 import { spawn, execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync, mkdirSync, chmodSync, symlinkSync, createWriteStream, appendFileSync } from "node:fs";
 import { resolve, delimiter } from "node:path";
+import { pathToFileURL } from "node:url";
 import {
   BASE_URL,
   PORT,
@@ -68,6 +71,7 @@ export function runtimePaths(home = scratchHome()) {
     home,
     shimDir: resolve(home, "bin"),
     stubLog: resolve(home, "cli-stub-calls.log"),
+    boundlessLog: resolve(home, "boundless-stub-calls.log"),
     serverLog: resolve(home, "server.log"),
   };
 }
@@ -101,6 +105,8 @@ export function offlineEnv(home = scratchHome(), extra = {}) {
     PAPERCLIP_TELEMETRY_DISABLED: "1",
     DO_NOT_TRACK: "1",
     TZ: "UTC",
+    NODE_OPTIONS: `--import=${pathToFileURL(resolve(import.meta.dirname, "boundless-stub.mjs")).href}`,
+    PAPERCLIP_SCREENSHOT_BOUNDLESS_LOG: paths.boundlessLog,
     ...extra,
   };
 }

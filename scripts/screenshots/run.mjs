@@ -203,6 +203,27 @@ try {
   console.log("run: capturing classic-shell targets…");
   await shoot("classic");
 
+  // Late phases (a company's `late` list): demo data only their own targets may show, seeded after every other
+  // shot and captured right after it.
+  if (!has("--skip-seed")) {
+    for (const key of Object.keys(COMPANIES)) {
+      const company = (await COMPANIES[key]()).default;
+      for (const phase of company.late ?? []) {
+        try {
+          await runSeed({ key, phases: [phase] });
+        } catch (err) {
+          problems.push(err.message);
+          report.seed_failures.push({ company: key, phase: phase.name, error: err.message });
+          if (!dryDir) throw new Error(`seed failed in ${key} › ${phase.name}`);
+          console.error(`run: seed failed in ${key} › ${phase.name}; dry run goes on`);
+        }
+        writeRouteIds();
+        console.log(`run: capturing phase "${phase.capture}"…`);
+        await shoot(phase.capture);
+      }
+    }
+  }
+
   if (!dryDir) {
     const sync = spawnSync(process.execPath, [resolve(here, "sync-registry.mjs")], { stdio: "inherit" });
     if (sync.status !== 0) problems.push(`sync-registry exited ${sync.status}`);

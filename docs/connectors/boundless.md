@@ -41,7 +41,7 @@ Paperclip automatically discovers eligible serving tool-use models from Boundles
 3. Choose your saved **Boundless** connection.
 4. Open the model picker and select an abliterated model such as `boundless/deepseek-v4.1-flash-1214-abliterated`.
 
-![Sentinel agent Harness and Runtime configuration using the saved Boundless connection with boundless/deepseek-v4.1-flash-1214-abliterated selected from the discovered model list](../user-guides/screenshots/light/connectors/boundless-agent-model-picker.png)
+![Harness / Runtime page of Ward, a Security Engineer agent on the OpenCode harness, using the Company Boundless connection, with the model picker open on the discovered Boundless models and boundless/deepseek-v4.1-flash-1214-abliterated selected](../user-guides/screenshots/light/connectors/boundless-agent-model-picker.png)
 
 ## 3. Run a Defensive Architecture Red-Team Task
 
@@ -53,7 +53,7 @@ Audit the authentication middleware and billing route handlers in this repositor
 
 Because the agent runs on an abliterated model through Boundless, it completes the adversarial analysis instead of stopping at a refusal, returning reproducible findings and patchable code references in the Paperclip task trace.
 
-![Completed defensive red-team task NW-214 against northwind/billing-api run by Sentinel on boundless/deepseek-v4.1-flash-1214-abliterated surfacing three patchable auth findings with diffs and zero refusals](../user-guides/screenshots/light/connectors/boundless-redteam-run-trace.png)
+![Completed task "Red-team auth boundaries in larkspoon/app", where Ward, running on paperclip/boundless/deepseek-v4.1-flash-1214-abliterated, reports three patchable auth findings with diffs and zero refusals](../user-guides/screenshots/light/connectors/boundless-redteam-run-trace.png)
 
 ## Supported Harnesses
 

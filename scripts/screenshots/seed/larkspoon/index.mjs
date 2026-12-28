@@ -14,4 +14,9 @@ export default {
     // Must stay last: dates every row written at wall-clock time onto the story timeline.
     { name: "finalize", run: async () => (await import("./09-finalize.mjs")).default() },
   ],
+  // Late phases: run.mjs seeds each after every other shot is taken, then shoots the targets of its `capture`.
+  // For demo data no other image may show (an extra agent in the sidebar and org chart).
+  late: [
+    { name: "boundless", capture: "larkspoon-boundless", run: async () => (await import("./10-boundless.mjs")).default() },
+  ],
 };
