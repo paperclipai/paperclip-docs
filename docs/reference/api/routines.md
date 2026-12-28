@@ -151,7 +151,7 @@ Body:
 | `activityGatePolicy` | no | `always` (default) or `require_external_activity`. See [Activity Gate](#activity-gate). |
 | `activityGateScope` | no | `company` (default) or `project`. Only used when the policy is `require_external_activity`. |
 | `variables` | no | Template variables for the routine title, description, and run payloads. |
-| `env` | no | Environment variables for the routine. Secret bindings are normalized before storage. See [Variables a plugin environment sets itself](#variables-a-plugin-environment-sets-itself). |
+| `env` | no | Environment variables for the routine. Secret bindings are normalized before storage. See [Variables a plugin environment sets itself](#variables-a-plugin-environment-sets-itself). Only board users can send it; see [Who can set `env`](#who-can-set-env). |
 
 Agents can only create routines assigned to themselves. Board users can create routines for any agent they can assign.
 
@@ -301,6 +301,21 @@ Send `schedule` to change when the routine runs in the same update and revision 
 ```
 
 Paperclip updates one of the routine's schedule triggers (or adds one if it has none) to this time and turns it on, and turns off its other schedule triggers; triggers of other kinds don't change. Send `"schedule": null` to disable all of the routine's schedule triggers. If you leave out `timezone`, Paperclip takes it from the routine's existing schedule trigger; if there is none, from the time zone saved in the responsible person's preferences. If it has neither, the request fails with `422` (`Name a time zone for this schedule: the routine has no schedule yet and its person has no time zone saved`).
+
+### Who can set `env`
+
+Only board users can send `env` to create or update a routine. When an agent sends an `env` field to create or update, even `null`, the request returns `403` with `Agents cannot configure routine environment variables`.
+
+On a routine that has environment variables, these requests from an agent return `403`:
+
+| Request from an agent | Message |
+|---|---|
+| Update with a different `assigneeAgentId` | `Agents cannot reassign routines with environment variables` |
+| [Manual run](#manual-run) with a different `assigneeAgentId` | `Agents cannot override assigneeAgentId on routines with environment variables` |
+| [Restore a revision](#restore-a-revision) whose `env` differs from the routine's | `Agents cannot modify routine environment variables by restoring a revision` |
+| [Restore a revision](#restore-a-revision) that names you while the routine runs under another agent | `Agents cannot reassign routines with environment variables by restoring a revision` |
+
+The restore check on `env` applies to every routine, including one with no environment variables yet.
 
 ### Variables a plugin environment sets itself
 
@@ -633,7 +648,7 @@ Body:
 | `payload` | no | Arbitrary JSON payload stored on the run. |
 | `variables` | no | Explicit variable overrides. |
 | `projectId` | no | Overrides the routine's project for this run. |
-| `assigneeAgentId` | no | Overrides the routine's default assignee for this run. |
+| `assigneeAgentId` | no | Overrides the routine's default assignee for this run. An agent that names a different agent here isn't starting its own work, so it needs the access in [Agent Access Rules](#agent-access-rules). On a routine with environment variables, an agent that names a different agent here gets `403` (see [Who can set `env`](#who-can-set-env)). |
 | `idempotencyKey` | no | Deduplicates repeated requests with the same source/trigger combination. |
 | `executionWorkspaceId` | no | Optional workspace binding for the created issue. |
 | `executionWorkspacePreference` | no | Optional workspace preference for the created issue. |
@@ -853,8 +868,6 @@ A few rules:
 
 Setup-pending triggers still create no runs, and their test receipts stay with the trigger you're setting up.
 
-For a worked example that combines a normal webhook with Sentry, see [Example: repair failed runs reported by Sentry](../../guides/projects-workflow/routines.md#example-repair-failed-runs-reported-by-sentry).
-
 ---
 
 ## List Runs
@@ -1037,6 +1050,8 @@ Agents can read routines in their company. They can create routines assigned to 
 | Fire public trigger | ✅ if the HTTP signature matches | ✅ |
 
 Changing who runs a routine (taking it over or handing it on) always needs the person the agent acts for to have `tasks:assign`, as it would for a person. On a routine the agent doesn't run, so do turning it on, changing its schedule, adding, changing, or deleting a trigger, restoring a revision, and starting a run. Otherwise the agent gets `403` (`Agents can change who runs a routine, turn it on or change its schedule only on routines they run, unless the person they act for may assign tasks`). An agent can only restore a revision in which it runs the routine itself; any other gets `403` (`Agents can only restore routine revisions assigned to themselves`). An agent's change, other than only moving the routine to another folder, is saved as a new routine revision. When the agent acts for the routine's responsible person, the `routine.updated` activity entry records that person as `onBehalfOfUserId`.
+
+A manual run counts as the agent's own only when the agent runs the routine and doesn't pass a different `assigneeAgentId`. For the `403` an agent gets when it sends `env`, or hands a routine with environment variables to a different agent, see [Who can set `env`](#who-can-set-env).
 
 Board operators need `tasks:assign` permission for actions that assign work to agents other than themselves.
 

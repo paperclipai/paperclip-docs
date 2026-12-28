@@ -1184,7 +1184,8 @@ Concurrency rules:
 
 - Omit `baseRevisionId` when creating a new document.
 - Include the current latest `baseRevisionId` when updating.
-- A stale `baseRevisionId` returns `409 Conflict` with the current revision id.
+- A stale `baseRevisionId` returns `409 Conflict` with `Document was updated by someone else` and the current revision id in `details.currentRevisionId`.
+- Concurrent writes to an existing document are applied one at a time. If two writers send the same `baseRevisionId`, the first one saves and the second gets that same `409`, so read the document again and retry on top of the new revision. If the document is deleted while your write is in progress, you get the same `409` with `currentRevisionId: null`.
 - If the key already exists and `baseRevisionId` is omitted, the server rejects the update.
 
 The response is the saved document, in the same shape as `GET /api/issues/{issueId}/documents/{key}`: `body` holds the text you just saved, next to the new `latestRevisionId` and `latestRevisionNumber`. You get `201` when the call created the document and `200` when it added a revision.
@@ -1193,7 +1194,7 @@ The response is the saved document, in the same shape as `GET /api/issues/{issue
 
 If the target document is locked, the behavior depends on who is writing:
 
-- **User callers** receive `409 Conflict` with `{ "error": "Document is locked", "key": "...", "lockedAt": "..." }`.
+- **User callers** receive `409 Conflict` with `{ "error": "Document is locked", "details": { "key": "...", "documentId": "...", "lockedAt": "..." } }`.
 - **Agent callers** are routed to a derived document instead. The server creates a new document at a related key (for example `plan-2` if `plan` is taken), applies the write there, and returns that new document, so check `key` in the response. The activity log entry records the locked document it came from as `redirectedFromLockedDocument`. This keeps the approved snapshot intact while letting the agent continue its work.
 
 Delete also refuses to operate on a locked document and returns `409 Conflict`.

@@ -26,7 +26,7 @@ This guide walks through both, section by section.
 
 To get here, click your avatar at the bottom of the sidebar to open the account menu, then click your picture and name at the top of the menu. That opens your public profile page; click **Edit profile** there to land on this page. It's scoped to you — nobody else's profile changes when you edit yours.
 
-> **Tip:** On a self-hosted instance the account menu also has an **Invite** row when you're allowed to invite people. It opens the **Members** page on its **Invites** tab. Unless your hosting operator hides the Members or Invites page, or a plugin adds its own account-menu action in that spot, it shows for instance admins, local boards, and company members whose role is owner, admin, operator, or member. On Paperclip Cloud the menu has no built-in **Invite** row.
+> **Tip:** The account menu also has an **Invite** row when you're allowed to invite people. It opens the **Members** page on its **Invites** tab. Unless your hosting operator hides the Members or Invites page, or a plugin adds its own account-menu action in that spot, it shows for instance admins, local boards, and company members whose role is owner, admin, operator, or member.
 
 The profile page includes:
 

@@ -127,6 +127,8 @@ Paperclip uses four human membership roles. The role determines a set of implici
 - **Operator** — a hands-on member who helps run work. Can edit the company's work — create agents and skills, invite people, assign tasks, use and manage tool connections, and view the agent-action audit feed — but cannot approve join requests or manage member permissions.
 - **Viewer** — read-only access. The only built-in grant is `commentary:view`, so Viewers can read agent commentary in Audit.
 
+Owners, Admins, and Operators can also create [teams](../experimental/teams.md) (`teams:create`); Viewers can't.
+
 The role drop-down in the edit dialog also accepts **Unset**, which leaves the member without any implicit grants.
 
 For the exact list of what each role grants by default, and what every permission key controls, see [Roles & Permissions](./roles-and-permissions.md).

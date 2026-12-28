@@ -81,6 +81,8 @@ To load models for an existing agent, you need permission to change that agent's
 
 When Paperclip verifies a Copilot connection or agent, it starts the pinned Copilot runtime in the selected environment with a private, temporary home. It opens a session, lists your models, and confirms that the model you picked is available. It never sends a prompt to the model.
 
+If the selected environment is an agent's own computer, the check for a new key runs on the computer of one of the agents you're saving the connection for. Paperclip uses one whose default environment is the selected one when there is such an agent, and you need permission to change that agent's configuration. When there's no agent it can use this way, saving stops before the token is sent, with *"This environment runs on an agent's own computer. Save the Copilot connection for an agent to verify it there."*
+
 Problems are reported separately, so you know what to fix:
 
 | Message | What it means |

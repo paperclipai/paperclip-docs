@@ -103,7 +103,7 @@ These variables matter most once you move beyond a default local install.
 | Variable | Meaning |
 |---|---|
 | `PAPERCLIP_PUBLIC_URL` | Canonical public URL for invites, redirects, and auth origin wiring. |
-| `PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL` | Optional HTTPS origin that chat providers such as Slack call back on, for when those callbacks reach your server on a different address from the board. It must be an origin only, with no credentials, path, query, or fragment; anything else stops the server at startup. Unset, callbacks use the board's public address. It's used only to build provider callback URLs, never for board links or sign-in. Telegram receives messages by long polling, with no callback, when neither this variable nor a board public address is set, or when it's unset and the board's address is a loopback `http://` address such as `http://localhost:3100`. Otherwise Paperclip registers a Telegram webhook on this address (or, unset, the board's), and connecting Telegram fails unless that address is HTTPS on port 443, 80, 88, or 8443. With `private` exposure, its hostname must also pass the hostname check: list it in `PAPERCLIP_ALLOWED_HOSTNAMES` unless it's the same hostname as the board's public address (which is always allowed), or the check answers the provider's callbacks with `403` before they reach the webhook. That check reads `X-Forwarded-Host` before `Host`, so behind a reverse proxy it's the forwarded hostname that has to be allowed. See [HTTPS → Let connections receive public webhooks](https.md#let-connections-receive-public-webhooks). |
+| `PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL` | Optional HTTPS origin that chat providers such as Slack call back on, for when those callbacks reach your server on a different address from the board. It must be an origin only, with no credentials, path, query, or fragment; anything else stops the server at startup. Unset, callbacks use the board's public address. It's used only to build provider callback URLs, never for board links or sign-in. Telegram receives messages by long polling, with no callback, when neither this variable nor a board public address is set, or when it's unset and the board's address is a loopback `http://` address such as `http://localhost:3100` or isn't HTTPS on port 443, 80, 88, or 8443. Otherwise Paperclip registers a Telegram webhook on this address (or, unset, the board's). When this variable is set to HTTPS on any other port, connecting Telegram fails. With `private` exposure, its hostname must also pass the hostname check: list it in `PAPERCLIP_ALLOWED_HOSTNAMES` unless it's the same hostname as the board's public address (which is always allowed), or the check answers the provider's callbacks with `403` before they reach the webhook. That check reads the `Host` header, or `X-Forwarded-Host` when the connection comes from a proxy that `TRUST_PROXY` trusts; then it's the forwarded hostname that has to be allowed. See [HTTPS → Let connections receive public webhooks](https.md#let-connections-receive-public-webhooks). |
 | `PAPERCLIP_MCP_AUTHORIZATION_ORIGIN` | Optional second HTTPS origin for the public MCP server's browser pages: the advertised authorization endpoint, consent pages, and device verification pages. Use it when an MCP client's browser can't reach the `PAPERCLIP_PUBLIC_URL` host but can reach another trusted ingress for the same instance. The MCP resource, issuer, and token endpoint stay on `PAPERCLIP_PUBLIC_URL`. Plain HTTP is accepted only for loopback hosts. |
 | `PAPERCLIP_AUTH_PUBLIC_BASE_URL` | Explicit auth base URL when you want Better Auth to use a fixed public origin. Include the scheme (`https://`). When the server picks the API URL it hands to agents (`PAPERCLIP_API_URL`), a value written as plain `host:port` is treated as unset and the server falls back to its derived URLs instead of failing to start. |
 | `BETTER_AUTH_URL` | Alternate Better Auth base URL input. |
@@ -146,6 +146,8 @@ Accepted values:
 | `true` | Trust the header unconditionally. **Unsafe** unless the server is unreachable except through your proxy. |
 | a positive integer (e.g. `1`) | Trust that many proxy hops. Use `1` for a single LB in front of the server. |
 | a comma-separated list | Trust specific sources by named subnet (`loopback`, `linklocal`, `uniquelocal`) or CIDR (e.g. `10.0.0.0/8`, `fd00::/8`). |
+
+The same setting decides which hostname the `private`-exposure hostname check sees. It uses `X-Forwarded-Host` only when the connecting address is one `TRUST_PROXY` trusts, and the `Host` header otherwise. With `TRUST_PROXY` unset, the check ignores `X-Forwarded-Host`, so it's the `Host` header your proxy passes on that has to be allowed.
 
 A malformed value (a stray sign, leading zeros, or an unrecognised token) makes the server **refuse to start** with an explanatory error, so a typo fails loudly rather than silently disabling proxy trust. After setting it, confirm `req.ip` in the request log matches the real client IP through your proxy.
 
@@ -503,30 +505,32 @@ Two more switches help when you're measuring how a busy server copes. Both are o
 
 ---
 
-## Error Monitoring (Sentry)
+## Error reporting
 
-Paperclip can report server-side errors to [Sentry](https://sentry.io). It is **opt-in and off by default**, and everything about it fails open — no DSN, no package, no Sentry, no problem.
+Want unexpected server errors to land in your own error tracker? Paperclip doesn't bundle one. Instead, it hands errors to an external reporter that you register in the server process. With no reporter registered, nothing is reported and nothing breaks.
 
-To turn it on, set `SENTRY_DSN_BACKEND` and install the optional `@sentry/node` peer dependency. To report web UI errors as well, set `SENTRY_DSN_FRONTEND`. That DSN rides the authenticated session response to the browser, so the web UI reports its own errors (behind a React error boundary) once the server has one configured.
+> **Upgrading?** `SENTRY_DSN_BACKEND`, `SENTRY_DSN_FRONTEND`, and `SENTRY_DSN` are no longer read, so setting them does nothing. To keep reporting to Sentry or another service, register a reporter that calls that service's SDK.
+
+**Register a reporter.** Put an object on `globalThis[Symbol.for("paperclip.serverErrorReporter")]` from code that runs in the server process, such as a module you preload before Paperclip's entry point. Paperclip uses the object only when it has a `captureException(error, reference)` function. It receives errors from requests that the server answers with a `5xx` status, except some known outages, such as an unreachable secret vault. Errors that stop the server from starting can be reported too. These members are optional:
+
+| Member | What Paperclip does with it |
+|---|---|
+| `ready` | A promise the server waits for during startup. If it rejects, the server logs a warning and starts anyway. |
+| `captureRunFailure(event)` | Receives failed agent runs, when `PAPERCLIP_RUN_FAILURE_REPORTING` allows it. |
+| `captureTaskInterruptionFailure(event)` | Receives task-interruption failures under the same setting. |
+| `setRunLinkResolver(resolver)` | Gets a function that looks up a run's company, agent, and task, so your reporter can add links back to Paperclip. |
+| `flush(timeoutMs)` | Called on shutdown so buffered events get sent. |
+
+If one of these calls throws or returns a rejected promise, Paperclip logs it and carries on.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `SENTRY_DSN_BACKEND` | unset | Sentry DSN for the server. Setting it, with `@sentry/node` installed, enables server-side error capture. An empty value counts as unset. |
-| `SENTRY_DSN_FRONTEND` | unset | Sentry DSN handed to the browser for client-side reporting. An empty value counts as unset. |
-| `SENTRY_DSN` | unset | Legacy fallback for whichever of the two variables above is unset. It still works, but the server logs a startup warning whenever it fills in for either one. With no DSN for the server, no Sentry is loaded there. |
-| `PAPERCLIP_SENTRY_RUN_FAILURES` | `off` | Whether failed agent runs are also reported to Sentry. `off` sends none. `unexpected` sends failed, timed-out, and unexpectedly cancelled runs, leaving out known configuration, quota, and external-connection failures. `all` sends every one of those runs, known failures included. Missing or unrecognized values count as `off`. |
-
-> **Note:** Before this variable existed, a DSN on its own also reported failed runs. If you relied on that, set `PAPERCLIP_SENTRY_RUN_FAILURES=unexpected` to keep the same behaviour.
+| `PAPERCLIP_RUN_FAILURE_REPORTING` | `off` | Whether failed agent runs are also reported. `off` sends none. `unexpected` sends failed, timed-out, and unexpectedly cancelled runs, leaving out known configuration, quota, and external-connection failures. `all` sends every one of those runs, known failures included. Missing or unrecognized values count as `off`. |
+| `PAPERCLIP_SENTRY_RUN_FAILURES` | unset | Legacy name for `PAPERCLIP_RUN_FAILURE_REPORTING`, read only when that variable is unset or blank. |
 
 A native run that's waiting to retry inside the same run isn't reported. It's reported once, only if the retry ends in a real failure.
 
-Server events tied to a saved run carry links back to Paperclip, so you can jump from Sentry straight to the work. They get a `run_url` tag pointing at the run page, plus `task_url` and `task_identifier` tags when the run has a task. The links are built from `PAPERCLIP_PUBLIC_URL`, so they're left out when that variable is missing or unsafe. Opening one still needs normal Paperclip access, and only newly captured events get them.
-
-Run-failure events also say where the failed work came from, whether or not `PAPERCLIP_PUBLIC_URL` is set. The alert behind the [Sentry repair routine](../../guides/projects-workflow/routines.md#example-repair-failed-runs-reported-by-sentry) filters on these tags to decide which failures start a repair:
-
-- `automation_origin_status`: `complete` when Paperclip could trace how the task was created and found at most five routines in that history, `unknown` otherwise.
-- `automation_routine_ids`: up to five routine IDs found in that history, comma-separated. `none` means no routine ID was found, which only rules out a routine when `automation_origin_status` is `complete`. It's `unknown` when the lookup didn't return an answer.
-- `task_shareable`: `false` when the failed task or a task it came from is private. `true` when none that Paperclip could read is private, which covers the full history only when `automation_origin_status` is `complete`. `unknown` otherwise.
+The web app doesn't report errors to a service either. When one of its error boundaries catches an error, it dispatches a `paperclip:browser-error` event on `window` with the error in `detail.error`. Some failed data requests are dispatched the same way.
 
 ---
 

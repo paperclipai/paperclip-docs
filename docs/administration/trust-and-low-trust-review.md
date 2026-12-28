@@ -90,6 +90,12 @@ When `low_trust_review` resolves, it produces a single merged boundary. These ar
 
 At least one of `rootIssueId`, `projectIds`, or `issueIds` must be present — that concrete scope is what the resolver requires before it will allow low-trust work to run.
 
+### Low-trust agents on teams
+
+With the experimental [Teams](../experimental/teams.md) feature, a team can supply the boundary. A low-trust agent on exactly one active team works within what that team has: projects the team owns or that are shared with it, tasks shared with the team, the team's other low-trust agents, and the team's secrets. If the agent also has a boundary of its own, the two are intersected like any other source.
+
+Teams also keep the two trust levels apart. A low-trust agent can belong to one active team at most, can't be a team lead, and can't create or manage teams. An agent can't join a team whose agents have the other trust level, and Paperclip refuses to change an agent's trust preset while its team has agents of the other level. See [Trust rules](../experimental/teams.md#trust-rules).
+
 ---
 
 ## What changes at runtime

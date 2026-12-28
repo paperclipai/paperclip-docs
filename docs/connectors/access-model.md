@@ -60,13 +60,15 @@ Secrets are never part of the connection record you can read back. Credential va
 
 ## The grant: who the credential belongs to
 
-A grant answers "whose account is this?". Paperclip supports three kinds. Available choices and UI labels depend on the connector and method; this table describes the data model, not three options offered by every setup screen:
+A grant answers "whose account is this?". There are three kinds you choose between in setup, and a fourth, the team grant, described below the table. Available choices and UI labels depend on the connector and method; the table describes the data model, not options offered by every setup screen:
 
 | Setup choice | Grant kind | Credential policy | What it means |
 | --- | --- | --- | --- |
 | **Just me** | `user` | `per_user` | Your account. Agents use it only for runs where you are the responsible person. |
 | **Any human in the organization** | `organization` | shared | One account for the company. Eligible agents use it for runs whose responsible person is in the credential's human audience. |
 | **A dedicated account for an agent** | `agent` | `per_agent` | An account that belongs to one agent and is always used by that agent, regardless of who started the run. |
+
+A grant you read through the API can also have the kind `team`: the credential belongs to a [team](../experimental/teams.md). For an agent's run with a responsible person, Paperclip uses a team grant only when both the agent and that person are on the team.
 
 You do not have to answer this before you connect. Setup states the identity it will use in one line above the main button, and **Change** opens these choices. A new connection starts on the organization identity when the method allows it; a method that only supports personal or dedicated-agent access starts on one of those. When an agent asked for the connection from a task, setup starts on **Just me** and on that agent alone.
 

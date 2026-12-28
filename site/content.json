@@ -1710,6 +1710,10 @@
           "file": "../docs/experimental/record-databases.md"
         },
         {
+          "title": "Teams",
+          "file": "../docs/experimental/teams.md"
+        },
+        {
           "title": "Cases",
           "file": "../docs/experimental/cases.md"
         },
