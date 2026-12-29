@@ -19,7 +19,7 @@ A shared checkout is a bottleneck and a hazard: two concurrent runs editing the 
 1. Go to **Settings → Experimental**.
 2. Turn on **Enable Isolated Workspaces** — *"Show execution workspace controls in project configuration and allow isolated workspace behavior for new and existing task runs."*
 
-This is the single switch for all the workspace UI: the **Workspaces** sidebar item, the per-project **Execution Workspaces** configuration, the workspace-mode picker on new and existing tasks, and the project **Workspaces** tab.
+This is the single switch for all the workspace UI: the **Workspaces** sidebar item, the per-project **Isolated checkouts** settings, the workspace-mode picker on new and existing tasks, and the **Workspaces** page in a project's settings.
 
 > **Note:** unlike most experimental flags, this one is enforced at run time too. With the flag off, per-task workspace settings are ignored and runs stay on the primary checkout — turning it off is a real kill switch, not just hidden UI.
 
@@ -27,17 +27,17 @@ This is the single switch for all the workspace UI: the **Workspaces** sidebar i
 
 The instance flag alone doesn't isolate anything — each project opts in:
 
-1. Open a project's **configuration** and find **Execution Workspaces**.
+1. Open a project's settings (the **Project settings** gear), choose **Context**, and find **Isolated checkouts**.
 2. Turn on **Enable isolated task checkouts** — *"Let tasks choose between the project's primary checkout and an isolated execution workspace."*
-3. Optionally turn on **New tasks default to isolated checkout**, and open **Show advanced checkout settings** for the git details: base ref (`origin/main`), branch template (`{{issue.identifier}}-{{slug}}`), worktree parent dir (`.paperclip/worktrees`), and provision/teardown commands.
+3. Optionally turn on **Default new tasks to isolated checkout**, and open **Advanced checkout settings** for the git details: base ref (`origin/main`), branch template (`{{issue.identifier}}-{{slug}}`), worktree parent dir (`.paperclip/worktrees`), and provision/teardown commands.
 4. From then on, the new-task dialog (and each task's workspace card) offers a mode choice: the shared checkout, a **new isolated workspace**, or reuse of an existing one.
-5. Browse live workspaces from the **Workspaces** sidebar page or the project's **Workspaces** tab — each workspace has a detail screen with its issues, runtime services, and logs.
+5. Browse live workspaces from the **Workspaces** sidebar page or the **Workspaces** page in a project's settings — each execution workspace has a detail screen with its tasks, runtime services, and logs.
 
 The full tour of the workspace detail screen — tabs, runtime controls, logs — is in the [Workspaces guide](../guides/projects-workflow/workspaces.md).
 
 ### When two runs want the shared checkout
 
-Isolated workspaces solve concurrency by giving each run its own tree. But runs that stay on the project's **shared** checkout can still collide — two agents editing the same working copy at once corrupt each other's work. The **Shared workspace concurrency** control in **Execution Workspaces** decides what happens then:
+Runs that stay on the project's **shared** checkout can collide — two agents editing the same working copy at once corrupt each other's work. The **Shared workspace concurrency** control in **Isolated checkouts** decides what happens then:
 
 - **Auto** *(the default)* — Concurrent runs on local/SSH runners; runs take turns in cloud sandboxes. Paperclip picks the safe behaviour for where the run actually executes.
 - **Serialize** — Runs always take turns in the shared project workspace. A second run waits until the first releases the checkout, everywhere.

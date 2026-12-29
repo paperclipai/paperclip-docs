@@ -685,13 +685,12 @@ The whole value is ignored, and onboarding tests the agent with the model it wou
 
 ## Paperclip Cloud Connector
 
-The server still reads these three `PAPERCLIP_CLOUD_CONNECTOR_*` variables:
+The server still reads these two `PAPERCLIP_CLOUD_CONNECTOR_*` variables:
 
 | Variable | Meaning |
 |---|---|
 | `PAPERCLIP_CLOUD_CONNECTOR_INSTANCE_ID` | A fallback for `PAPERCLIP_WEBHOOK_BROKER_INSTANCE_ID`, the instance ID that events from a webhook broker have to be addressed to. |
 | `PAPERCLIP_CLOUD_CONNECTOR_ENVIRONMENT` | A fallback for `PAPERCLIP_WEBHOOK_BROKER_ENVIRONMENT`, the broker environment those events have to name. |
-| `PAPERCLIP_CLOUD_CONNECTOR_SIGN_PRIVATE_KEY` | When set, Paperclip derives the key that signs Cloud starter-trial inference proxy tokens from it. Keep it in your secret manager. |
 
 ---
 

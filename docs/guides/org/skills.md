@@ -340,9 +340,9 @@ After a version conflict, the agent rereads the skill and uses a new retry key f
 
 ## Skills from connected apps
 
-Some apps ship their own skills. When an MCP server you've connected publishes skills, Paperclip picks them up each time it refreshes the connection's actions, and lists them on the **Skills** page under **Skills from connected apps**. The section sits above the skill cards on the **Installed** and **Discover** tabs. It only appears once a connected app has published a skill. See [Cards and skills from MCP servers](../../connectors/custom-mcp-servers.md#cards-and-skills-from-mcp-servers) for which servers can do this.
+Some apps ship their own skills. When an MCP server you've connected publishes skills, Paperclip picks them up when it refreshes the connection's actions, and lists them on the **Skills** page's **Review** tab, under **Connected app skills**. While skills are waiting for you, the **Review** tab carries a badge with how many. See [Cards and skills from MCP servers](../../connectors/custom-mcp-servers.md#cards-and-skills-from-mcp-servers) for which servers can do this.
 
-Nothing reaches your agents automatically. The section's header says it plainly: *"Agents that use an app get its skills only after you approve them."*
+Nothing reaches your agents automatically. The list's header says it plainly: *"Agents assigned to an app get its skills only after you approve them."* Skills that need review come first. When you're viewing all statuses and the rows shown include both skills that need review and skills that don't, it splits into **Needs review** and **Reviewed**. When the list has skills in more than one status, you can filter it by status, and once it has more than three skills, you can search it by name, app, or description.
 
 ### Review a skill
 
@@ -358,7 +358,7 @@ Each skill shows its name, which app it's **from**, a short description, how man
 To review one:
 
 1. Select **Read instructions** to see the skill's instructions as plain text. Select **Hide instructions** to fold them away again.
-2. If the skill asks to use specific tools, you'll see a checkbox that starts with **Also let it use:** followed by the tools. Leave it clear unless you want the skill to have those tools too. Without your tick, it never gets them.
+2. If the skill asks to use specific tools, you'll see a checkbox that starts with **Also allow tools:** followed by the tools. Leave it clear unless you want the skill to have those tools too. If you leave it clear, the skill is approved without them.
 3. Select **Approve**, or **Decline** if you don't want it. On an approved skill, the same button reads **Turn off**.
 
 Approving lets agents that use the app follow the skill's instructions, including any commands it describes, so read it as you would any outside instructions. A skill reaches the agents that can use the connection it came from. Give the connection only to the agents that should have its skills.

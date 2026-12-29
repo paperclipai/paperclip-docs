@@ -1,7 +1,7 @@
 ---
 paperclip_version: v2026.1221.0
 seo_title: Projects: Grouping Related Work
-seo_description: Projects bind work to a repository, a working directory, and a budget envelope. Tour the tasks, workspaces, configuration, and budget tabs.
+seo_description: Projects bind work to a repository, a working directory, and a budget. Tour the project task list and its General, Context, Workspaces, and Budgets settings.
 ---
 
 # Projects
@@ -10,7 +10,7 @@ A project is the container Paperclip uses to group related work. If goals answer
 
 Every issue in Paperclip lives under a project. Every execution workspace is scoped to a project. Budgets can be pinned to a project. When you tell an agent "work on the marketing site", you are really telling it "work on issues in the Marketing Site project, using the code and configuration the project points at". Projects are how the abstract strategy the CEO writes becomes something concrete an agent can check out and run.
 
-This guide walks through the project list, then the tabs you see when you open a project: **Tasks**, **Workspaces**, **Configuration**, and **Budget** (plus any tabs your plugins add, such as **Files**).
+This guide walks through the project list, the task list you see when you open a project, and the project's settings: **General**, **Context**, **Workspaces**, and **Budgets** (plus any pages your plugins add, such as **Files**).
 
 ---
 
@@ -20,41 +20,37 @@ The Projects page lists every active (non-archived) project in the currently sel
 
 ![The Projects page with the search box, the Sort: Name control and the Create project button, above a My Projects section listing Larkspoon's five projects with their task counts, target dates and status](../../user-guides/screenshots/light/projects/list.png)
 
-Projects are grouped into **My Projects** and, if you've left any, **Other Projects** (shown dimmed). Each section header shows how many projects it holds.
+Projects show as cards, two to a row on wider screens, grouped into sections. In the [Coordinator workspace](../../experimental/coordinator-workspace.md), the projects you've pinned get their own **Pinned** section at the top. Below it come **My Projects** and, if you've left any, **Other Projects** (shown dimmed).
 
-### Row anatomy
+### What each card shows
 
-Each row is a single project entry. Reading left to right you see:
+Each card is a single project. Reading left to right you see:
 
 - **Project tile** — a small square with the project's icon (a folder unless you've picked another). If the project has a color, the tile is tinted with it; otherwise it stays neutral gray.
-- **Project name** — the main title. Clicking the row opens the project detail page and defaults to the Tasks tab (unless you previously visited the project, in which case Paperclip restores the tab you last used).
-- **Description** (subtitle) — the project description if one has been set. If the project has no description, this area is empty.
-- **Task count** — how many tasks the project holds, for example "9 tasks".
-- **Budget** and **Target date** — shown in muted text only when the project has a budget or a target date set.
-- **Lock** — a private project shows a lock on the right of its row, and also in the sidebar and the composer's project picker.
-- **Pin**, or **Join / Leave** and a **star** — personal controls for your sidebar. In the [Coordinator workspace](../../experimental/coordinator-workspace.md) each row has a pin button; in the Classic workspace you get **Join / Leave** and a star instead (see [Keeping projects (and agents) in your sidebar](#keeping-projects-and-agents-in-your-sidebar)).
+- **Project name** — click anywhere on the card to open the project's task list.
+- **Lock** — a private project shows a lock next to its name.
+- **Pin**, or **Join / Leave** and a **star** — personal controls for your sidebar. In the Coordinator workspace each card has a pin button that shows when you hover it; in the Classic workspace you get **Join / Leave** and a star instead (see [Keeping projects (and agents) in your sidebar](#keeping-projects-and-agents-in-your-sidebar)).
+- **Project actions** — the menu button at the end of the card. Choose **Settings** to jump straight to the project's **General** settings.
 
-Archived projects are filtered out of this list. You can still reach them by following a direct link, and you can unarchive them from the project's Configuration tab.
+Archived projects are filtered out of this list. You can still reach them by following a direct link, and you can unarchive them from the project's **General** settings.
 
 ### Searching, sorting, and actions
 
 To find a project quickly, type in the **Search projects…** box. It matches words in each project's name and description; if nothing matches, you'll see *"No projects match your search."* There are no other filters, but you can change the order. Click **Sort: Name** and choose **Name**, **Updated**, **Created**, or **Target date**. Click the active option again to flip between ascending and descending.
 
-The **Create project** button opens the **Create project** dialog. Give the project a name and, if you want, pick source repositories or connect GitHub. Paperclip assigns a random color and starts the project in `planned` status.
+The **Create project** button opens the **New project** dialog. Give the project a name and click **Create project**. Paperclip starts the new project in `planned` status.
 
 Every project also gets a home for its working files. Paperclip picks it from your own default environment: an agent creating a project uses its default environment, and a person uses their primary agent's default. Without one, it falls back to the instance default, then to running locally. Instance-wide rules still win: forced Kubernetes execution picks the Kubernetes environment, and managed-sandbox-only mode swaps running locally for the managed sandbox. The project keeps the storage that environment uses. It doesn't keep the environment itself, so the project doesn't decide where a task runs.
 
-Sometimes you have two or more places a project's files could live, for example when one environment keeps code in a storage plugin and another uses Paperclip's own storage. Then the dialog shows an **Available in** dropdown. Each choice lists every environment that can share the project's files, and the note under it reads *"These environments can share this project's working files. The storage choice stays with the project."* It starts on the choice that holds your default environment. When there's only one option, there's no dropdown: Paperclip uses that option for you. If you have several options and your default environment can't hold project files, the dialog says *"The default environment cannot use project workspace storage. Select an available environment or repair the default environment configuration."* Choose one of the options to carry on, or fix the default first.
-
 Some storage plugins clone your repositories with Paperclip's GitHub access (they declare the `projects.git-credentials` capability). If the project's storage comes from one of them and you pick a private repository, the dialog asks which of your GitHub connections it may use. Choose one in the **GitHub account** list. It only offers connections that can reach every private repository you picked. If none can, you'll see *"Connect your GitHub account and give it access to this project's private repositories."* Click **Connect GitHub** to add one. **Create project** stays disabled until you've chosen a connection, and your choice becomes the project's [background GitHub authorization](#background-github-authorization).
 
-The Configuration tab is where you come back later to change repository bindings, environment variables, and execution workspace behaviour — the create dialog only covers the minimum a project needs to exist.
+Later, you come back to the project's **Context** settings to change its repositories, environment variables, and checkout behaviour.
 
 If the company has no projects yet, the list is replaced with a large illustration, the message *No projects yet.*, and its own **Create project** button.
 
 ### Keeping projects (and agents) in your sidebar
 
-**In the Coordinator workspace**, pin the projects you want close at hand. On the **Projects** page, click the pin button on a project's row (its tooltip reads *Pin <project> to sidebar*). The project joins your pinned links in the sidebar, where you can drag it into the order you like. Click its name there to expand it and see up to 12 of its most recently updated tasks; click again to collapse it. To remove it, click the pin button on the **Projects** page again, or hover the pinned row and click its **Unpin** button. Pins are stored in your browser, so they don't follow you to another device.
+**In the Coordinator workspace**, pin the projects you want close at hand. On the **Projects** page, hover a project's card and click its pin button (its tooltip reads *Pin <project> to sidebar*). The project joins your pinned links in the sidebar and the **Pinned** section of the Projects page. In the sidebar you can drag it into the order you like, and clicking it opens the project's task list. To remove it, click the pin button on the **Projects** page again, or hover the pinned row and click its **Unpin** button. Pins are saved with your account on the server, not in your browser. If you've pinned the **Projects** page itself, its sidebar row has a **New project** plus button that opens the **New project** dialog.
 
 **In the Classic workspace**, the **Projects** and **Agents** groups in the left sidebar can get crowded as a company grows. To keep yours focused, you can **join** or **leave** individual projects and agents — a personal setting that only affects your own navigation.
 
@@ -68,31 +64,26 @@ Each join or leave is recorded in the company activity log, so the change is aud
 
 ## The project header
 
-Open a project and the top of the page gives you its identity at a glance:
+Open a project and you land on its task list. The top of the page gives you its identity at a glance:
 
 - **Icon and color** — click the tile next to the name to pick a different icon or color.
 - **Name** — click it to rename the project inline.
 - **Star** — in the Classic workspace, the star button in the top right pins the project for quick access. In the Coordinator workspace, pin the project from the **Projects** page instead.
+- **Project settings** — the gear button in the top right opens the project's settings (see [Project settings](#project-settings)).
 
-Below the header sit the tabs. There's no separate Overview tab any more: the project's description lives on the Configuration tab, and its day-to-day progress lives on the Tasks tab.
-
-Paperclip doesn't keep a single "percent complete" field for a project. Progress is the shape of the Tasks tab — how many tasks are `todo`, `in_progress`, `in_review`, `done`, or `cancelled`.
-
-### Tabs added by plugins
-
-Plugins can add their own tabs after **Budget**. For example, the example File Browser plugin adds a **Files** tab with a file browser and editor for the project's workspace. If you see a tab not covered in this guide, it comes from a plugin installed on your instance.
+Under the name, a red **Paused by budget hard stop** pill shows when a budget hard stop has paused the project, and a **Managed by <plugin>** pill shows when a plugin manages it.
 
 ---
 
-## Tasks Tab
+## Project tasks
 
-The Tasks tab is the project's task board. It's the same task list you see on the global Tasks page, pre-filtered to this project. For most day-to-day work this is the tab you'll spend the most time on, and it's where a project opens by default.
+The task list is the project's home page. It's the task list for this project alone, and for most day-to-day work it's where you'll spend the most time.
 
-![The Family Plans project's Tasks tab, listing the project's tasks](../../user-guides/screenshots/light/projects/issues.png)
+![The Family Plans project's task list](../../user-guides/screenshots/light/projects/issues.png)
 
 ### What is shown
 
-The tab uses the shared task list, so the view, grouping, filter, and sort controls are identical to the global view:
+The toolbar holds a **Search tasks…** box, **List view** and **Board view** buttons, an **Expand all tasks** / **Collapse all tasks** button, the **Filter** button, and **New Task**.
 
 - Each row shows the task identifier, title, status icon, and when it was last updated, plus a live-run indicator when an agent is currently working on it.
 - Sub-tasks nest under their parent, and you can collapse a parent to hide them.
@@ -100,84 +91,89 @@ The tab uses the shared task list, so the view, grouping, filter, and sort contr
 
 ### Filtering and view state
 
-Your view settings on this tab — grouping, sort order, which groups are collapsed — are saved separately from the global task view, per project. Switching to another project and back restores the same layout. Switching to the global task list doesn't disturb the project-scoped view.
+Paperclip remembers whether you picked list or board view for project task lists in this browser, separately from other task lists. It's one choice for every project in the company, not one per project.
 
-There's no "filter by project" control here because the list is already scoped to the project. You can still filter by status, responsible agent or person, creator, label, and more from the **Filter** button, or use the **Search tasks...** box.
+There's no project filter here, because the list is already scoped to the project. Use the **Filter** button to narrow it down, or type in the **Search tasks…** box.
 
 ### Creating tasks in the project
 
-Tasks created with the **New Task** button on this tab default to the current project, so you don't have to set the project field by hand. To create a task in a different project, switch to that project first or use the global **New Task** dialog and pick the project explicitly.
+Tasks created with the **New Task** button on this page default to the current project, so you don't have to set the project field by hand.
 
 ### Relationship to execution workspaces
 
-Each task may be tied to an execution workspace — a specific working copy of the project's code — when an agent picks it up. The Workspaces tab (next section) groups tasks by the workspace they're running in, which is often a more useful lens once work is in flight. See [Execution Workspaces](./workspaces.md) for the underlying model.
+Each task may be tied to an execution workspace — a specific working copy of the project's code — when an agent picks it up. The project's [Workspaces](#workspaces) settings page lists those workspaces. See [Execution Workspaces](./workspaces.md) for the underlying model.
 
 ---
 
-## Workspaces Tab
+## Project settings
 
-The Workspaces tab shows the workspaces attached to the project: the project's own checkout plus any execution workspaces agents have created. It only appears when the **isolated workspaces** experimental setting is enabled for your instance. Without it, Paperclip sends you to the Tasks tab instead.
+A project's configuration lives in its settings. To open them, click the gear button (**Project settings**) in the project header, or choose **Settings** from a card's menu on the **Projects** page. Both open **General**.
 
-![The Family Plans project's Workspaces tab, with the LAR-32 list dedupe execution workspace and its running service, the project's main workspace, and the LAR-22 family billing workspace](../../user-guides/screenshots/light/projects/workspaces.png)
+In the settings, a sidebar shows the project's own pages, in groups:
 
-### What a workspace card shows
+- **Settings** — **General** and **Context**.
+- **Apps** — pages that plugins add, and **Plugin operations** for a plugin-managed project (see [Apps](#apps)). This group only shows when there's something in it.
+- **Resources** — **Workspaces** (only when isolated workspaces are enabled and the project has a workspace set up or workspace activity, see [Workspaces](#workspaces)) and **Budgets**.
 
-Each workspace is a card. A tag at the top tells you which kind it is — **Execution workspace** or **Project workspace** — next to when it was last updated and, if it has runtime services, how many are running. Inside the card you'll find:
-
-- The workspace name, plus its branch, path, and any running service URL. Copy buttons sit next to the branch and path.
-- **Linked tasks** — the tasks currently tied to that workspace, so you can see what work is running there.
-- **Start services** / **Stop services** — controls for any runtime services the workspace defines (dev servers, watchers, databases). Runtime services aren't auto-started; you control them from this card.
-- **Close workspace** — on execution workspaces only. It opens the close dialog; closing stops the workspace's runtime services and archives it.
-
-Execution workspaces whose status is `cleanup_failed` are grouped into a separate section labelled **Cleanup attention needed**, rendered in amber. These couldn't be fully torn down and need a human decision: use **Retry close** on the card, or investigate the underlying path yourself.
-
-### Project workspace vs. execution workspaces
-
-The project's primary checkout always shows up here as a **Project workspace** card (in the screenshot above, the one called `main`). It's the default every task runs in when no isolated workspace is provisioned, so it has no close control. Execution workspaces are the isolated checkouts Paperclip creates for individual tasks. For the full mental model of primary, isolated, and reused workspaces, see [Execution Workspaces](./workspaces.md).
-
-### When agents create workspaces
-
-Agents create isolated workspaces when they pick up a task that's configured to run in isolation, or when you explicitly request one. The Workspaces tab is where you monitor, manage, and close them over time. If the list grows long, closing the oldest completed ones is safe — once the underlying branch has been merged or discarded, the workspace no longer serves a purpose.
+To get back to the task list, click **Back to <project>** at the top of the settings sidebar. On a small screen, use the **Back to tasks** button next to the page title.
 
 ---
 
-## Configuration Tab
+## General
 
-The Configuration tab is where the project's editable properties live. Most fields save as you edit: you'll see a small **Saving** / **Saved** indicator next to the field label. The one exception is the source repositories section, which has its own **Save changes** button (described below).
+**General** holds the project's identity, who can access it, and the archive control. Fields save on their own as you edit: a small **Saving** / **Saved** indicator appears next to the label, or **Failed** if the save didn't go through.
 
-![The Family Plans project's Configuration tab, with its name, description, visibility, decision owner and source repository](../../user-guides/screenshots/light/projects/configuration.png)
+![The Family Plans project's settings, with its name, description, visibility, decision owner and source repository](../../user-guides/screenshots/light/projects/configuration.png)
 
-### Basic properties
+### Identity
 
-- **Name** — the project name shown in the list and in every breadcrumb. Changing it is safe; links that use the project's slug continue to resolve.
-- **Description** — the full description, rendered as markdown. Click it to edit; it saves when you leave the editor.
-- **Env** — environment variables for the project (see below).
-- **Updated**, **Target Date**, and **Created** — read-only dates. Target Date only appears when the project has one.
+- **Name** — the project name, with the icon and color picker beside it.
+- **Description** — click the box to edit it. While it's empty, it reads *Add a description...*.
+
+If the project has a target date, it's shown at the bottom of the page.
 
 ### Project visibility
 
-The **Visibility** row decides who can find the project. Projects start **Open to company**, so everyone in the company can see them. Tasks you've made private on their own still keep their own access rules.
+The **Access** section shows who can reach the project. An open project's list starts with **Everyone in the company**, marked **Open**. Below come the project's access members, each labelled **Owner**, **Person**, **Agent**, or **Team**.
 
-Turn the switch on to make the project **Private**. Then only its access members can find it, and members can read every task in it. A task in the project can still be shared directly with someone outside it. Click **Manage access** to open **Private project access**, where you add a person or agent or remove one. People who can't change access see **View access** instead.
+To add someone, pick them in **Add a person or agent** and click **Add**. To remove someone, click the trash button on their row; the owner's row has none.
 
-With [Teams](../../experimental/teams.md) turned on, you can add a team too: the picker reads **Add a person, agent, or team**. Adding a standard-trust agent, or a team that has standard-trust agents, unassigns low-trust agents from the project's tasks. The dialog warns you first: it *"will automatically unassign any low-trust agents on tasks in this project and block them from writing to those tasks."*
+With [Teams](../../experimental/teams.md) turned on, the picker reads **Add a person, agent, or team**. On a private project, picking a standard-trust agent, or a team that includes standard-trust agents, shows a warning before you click **Add**: granting access *"will automatically unassign any low-trust agents on tasks in this project and block them from writing to those tasks."*
 
-To open a private project to the whole company again, turn the switch off. Paperclip asks you to confirm in **Open this project to the company?**. The project's private tasks stay private. Members who only had access through the project lose it, so share those tasks directly first if they should keep it. Choose **Keep private** to back out.
+To make the project private, click the lock button next to the **Access** heading (its tooltip reads *Open to company — click to make private*). Paperclip asks you to confirm in **Make this project private?**: *"Only project members will be able to access this project. All existing tasks in this project (and their subtasks) will become individually private and will stay private even if you reopen the project later."* Click **Make private**, or **Keep open** to back out.
+
+To open a private project to the whole company again, click the same button. Paperclip asks you to confirm in **Open this project to the company?**. The project's private tasks stay private, and members who only have access through the project lose access to those tasks, so share those tasks directly first if they should keep it. Click **Open to company**, or **Keep private** to back out.
+
+If you're not allowed to change the project's access, the lock button and the member controls are disabled.
 
 New tasks in a private project are private automatically. See [Private tasks and sharing](../day-to-day/issues.md#private-tasks-and-sharing).
 
+### Archive and unarchive
+
+In the **Danger zone** section of **General**, click **Archive project**, then **Confirm archive** (or **Cancel**). Archiving takes the project off the Projects page and the sidebar, but it doesn't delete anything: tasks, workspaces, and history stay intact. On an archived project the same control reads **Unarchive project**.
+
+When you archive, the page navigates back to the dashboard and shows a confirmation toast. If the archive fails (for example because of a server error), a failure toast appears and the project stays active.
+
+---
+
+## Context
+
+**Context** is where you connect the project to its code and decide how agents work in it: repositories, GitHub authorization, storage, environment variables, the local folder, and isolated checkouts.
+
 ### Source repos
 
-The **Source repos** section (marked optional) is where you connect the project to GitHub:
+The project's repositories are listed in the **Context** box at the top of the page.
 
-- **Add GitHub repo** picks a repository from your connected GitHub accounts. If you haven't connected GitHub yet, you can connect it from here. Once a repo is added, the button becomes **Add another repo**.
-- **Existing repo URL** shows a repository URL bound the older way, as a plain link. Click **Edit** to change it.
+- To add one, click the **+** button (**Add context**), choose **Add repository**, and pick from the repositories your connected GitHub accounts can reach. If you haven't connected GitHub yet, the box offers **Connect GitHub**. While the project has no repositories, a **Suggested** list may offer a few to add with one click.
+- To set a repository's base branch, click its gear button (**Configure repository**) and fill in **Base branch (optional)**.
+- To remove a repository, click the **×** on its row.
+- A repository bound the older way shows as **Existing repo URL**. Click **Edit** to change it, then **Save URL**.
 
-Working across several repos? Pick the one the project uses by default. Once the list has two or more repos, select **Make default** on a repo to make it the default. The default repo's workspace becomes the project's primary workspace (see [Project workspace vs. execution workspaces](#project-workspace-vs-execution-workspaces)). If you remove the default repo from the list, the first remaining repo becomes the default when you save.
+Working across several repos? Pick the one the project uses by default. Once the list has two or more repos, open a repo's **Configure repository** panel and click **Make default** under **Default task worktree** (*"Used first when tasks start in this project."*). If you remove the default repo from the list, the first remaining repo becomes the default when you save.
 
-Repository changes, including a new default, don't auto-save. When you've made your picks, click **Save changes** (or **Discard changes** to undo). You'll see **Changes saved** once they're stored.
+Repository changes, including a new default or base branch, don't auto-save. When you've made your picks, click **Save changes** (or **Discard changes** to undo). You'll see **Changes saved** once they're stored.
 
-If the project's storage plugin uses Paperclip's GitHub access, saving private repositories can need your permission too. When the project's [background GitHub authorization](#background-github-authorization) doesn't reach every private repository in your picks, or there isn't one yet, a **GitHub account** list appears under the repositories. It offers only your connections that can reach all of those private repositories. Choose one before you click **Save changes**; it replaces the project's authorization.
+If the project's storage plugin uses Paperclip's GitHub access, saving private repositories can need your permission too. When the project's [background GitHub authorization](#background-github-authorization) doesn't reach every private repository in your picks, or there isn't one yet, a **GitHub account** list appears under the repositories. It offers only your connections that can reach all of those private repositories. Choose one before you click **Save changes**.
 
 When a workspace points at a GitHub repository, Paperclip imports that repository's skills into your library in the background and keeps them up to date. See [Skills from your project repositories](../org/skills.md#skills-from-your-project-repositories). The skill source follows the branch set on the workspace, so change the branch here, not in Skills.
 
@@ -185,7 +181,7 @@ When a workspace points at a GitHub repository, Paperclip imports that repositor
 
 When a task runs, it reaches GitHub as that task's own identity. But some repository work happens with no task at all — a [storage plugin](../../administration/plugins.md#plugins-that-store-your-projects-code) setting up or cleaning out the project's workspaces, for example. For private repositories, that background work needs your permission to use your GitHub connection. Public repositories never need it.
 
-The **Background GitHub authorization** section, just below **Source repos**, is where you give that permission. It only appears once one of the project's workspaces points at a GitHub repository Paperclip knows is private. Anyone who can edit the project's workspaces can authorize it or revoke the authorization; agents can't.
+The **Background GitHub authorization** section, just below the **Context** box, is where you give that permission. It only appears once one of the project's workspaces points at a GitHub repository Paperclip knows is private. Anyone who can edit the project's workspaces can authorize it or revoke the authorization; agents can't.
 
 1. Open **Select your GitHub account** and pick one of your own GitHub connections. Each is shown as your GitHub login and the connection's name.
 2. Click **Authorize project**.
@@ -212,34 +208,34 @@ Only a person can answer the card, and authorizing needs permission to edit the 
 
 If the task is `blocked` because its last run stopped to wait for this access, authorizing also moves it back to `in_progress`, as long as nothing else is still blocking it. If an agent is assigned and the task isn't closed, authorizing wakes that agent too.
 
-### Codebase and local folder
+### Project storage
 
-Below the first divider, the **Codebase** section shows where the project's code lives on the machine running Paperclip. Use **Set local folder** (or **Change local folder**) to point the project at a directory. Agents work directly in this folder, or in isolated worktrees derived from it. If the project's primary workspace defines runtime services, they're listed here too.
+When this project is on a storage plugin, or a storage plugin is available to your company, the **Context** box has an **Environment** row. It lists the environments that can use this project's storage, so you can see which agents' environments can work on it. Its info button names the storage, for example *"Core / local workspace storage was chosen when this project was created and does not change."* There's nothing to pick here: the storage is settled when you create the project. If no environment can use it right now, the row reads **No available environments**. If the project's storage plugin isn't available, it shows **Storage plugin unavailable**.
+
+Where a task runs isn't a project setting (see [Environments](../../experimental/environments.md)).
 
 ### Environment variables
 
-Each project can define environment variables that are injected into agent runs and execution workspace commands. You manage them in the **Env** row:
+Each project can define environment variables that Paperclip resolves into agent runs in this project. You manage them in the **Environment variables** section:
 
 - Use **Add variable** to add one, and rename or delete variables inline.
 - Secret-valued variables are stored via the secrets store and rendered masked.
 - A token pasted into a variable's name is caught before you can save, and storing a value under the name of an active secret that already exists lets you **Use existing secret** or, unless that secret is an external reference, **Save as new version**. See [Names, not tokens](../org/agents.md#names-not-tokens).
 - Project variables extend the environment an agent sees when it runs inside this project; they don't change anything at the company level.
 
-### Project storage
+### Local folder
 
-When this project is on a storage plugin, or a storage plugin is available to your company, the Configuration tab shows an **Available in** row. It lists the environments that can use this project's storage, so you can see which agents' environments can work on it. The note under it names the storage, for example *"Core / local workspace storage was chosen when this project was created and does not change."* There's nothing to pick here: storage is the one placement choice a project owns, and it's settled when you create the project. If no environment can use it right now, the row reads **No available environments**. If the project's storage plugin has been removed or turned off, it shows **Storage plugin unavailable**.
+The **Local folder** section shows where the project's code lives on the machine running Paperclip. Its help icon sums it up: *"Repo identifies the source of truth. Local folder is the default place agents write code."* Use **Set local folder** (or **Change folder**) to point the project at a directory, and the trash button to clear it. If the project's primary workspace defines runtime services, they're listed here too. When the instance runs in managed-sandbox-only mode, the folder path isn't shown.
 
-Where a task runs isn't a project setting (see [Environments](../../experimental/environments.md)).
+### Isolated checkouts
 
-### Execution workspace configuration
+When isolated workspaces are turned on for your instance, and the isolation controls aren't hidden in its settings, **Context** has an **Isolated checkouts** section with the per-project knobs:
 
-When isolated workspaces are enabled, the Configuration tab shows an **Execution Workspaces** section with the per-project knobs:
-
-- **Enable isolated task checkouts** — whether this project uses isolated workspaces at all. If off, every task runs in the project's primary checkout.
-- **New tasks default to isolated checkout** — when on, new tasks get their own isolated workspace by default. When off, new tasks stay on the primary checkout unless someone opts in. Individual tasks can override.
+- **Enable isolated task checkouts** — whether this project uses isolated workspaces at all. Its note reads *"Let tasks choose between the project's primary checkout and an isolated execution workspace."*
+- **Default new tasks to isolated checkout** — when on, new tasks get their own isolated workspace by default. When off, new tasks stay on the project's primary checkout unless someone opts in.
 - **Shared workspace concurrency** — how runs share the primary checkout: **Auto**, **Serialize**, or **Allow**.
 
-Click **Show advanced checkout settings** for the rest:
+The last two only show once isolated task checkouts are enabled, and so does **Advanced checkout settings**. Click it for the rest:
 
 - **Base ref** — the git ref (branch, tag, or commit) new isolated workspaces branch from.
 - **Branch template** — the naming convention Paperclip uses for new branches (for example, a template that includes the task identifier).
@@ -249,34 +245,38 @@ Click **Show advanced checkout settings** for the rest:
 
 These settings map to the behaviours described in [Execution Workspaces](./workspaces.md). You'll usually set them once per project and rarely touch them again.
 
-### Archive and unarchive
+---
 
-At the bottom of the Configuration tab, in the **Danger Zone**, is the **Archive project** button. Paperclip asks you to **Confirm** before it archives. Archiving hides the project from the sidebar and project selectors, but it doesn't delete anything: tasks, workspaces, and history stay intact. On an archived project the same control reads **Unarchive project**.
+## Workspaces
 
-When you archive, the page navigates back to the dashboard and shows a confirmation toast. If the archive fails (for example because of a server error), a failure toast appears and the project stays active.
+**Workspaces** lists the workspaces attached to the project: the project's own primary checkout plus the isolated execution workspaces agents have created. It shows under **Resources** only when the **isolated workspaces** experimental setting is enabled for your instance and the project has a workspace set up or workspace activity. Open it without that, and Paperclip sends you to the project's task list instead.
 
-### Pause by budget hard stop
+![The Family Plans project's Workspaces page, with the LAR-32 list dedupe execution workspace and its running service, the project's main workspace, and the LAR-22 family billing workspace](../../user-guides/screenshots/light/projects/workspaces.png)
 
-If the project is currently paused because its budget policy hit a hard stop, a red **Paused by budget hard stop** pill appears at the top of the project page (not inside this tab specifically, but worth noting here because the resolution path is the Budget tab). Resume the project either by raising the budget or by resolving the budget override approval.
+Each row shows a workspace's name and a **View** button. Both open the workspace's detail screen, where you manage it (see [Execution Workspaces](./workspaces.md)). Archived execution workspaces aren't listed.
 
 ---
 
-## Budget Tab
+## Budgets
 
-The Budget tab is where the project-scoped budget policy lives. This is a project-level cap, distinct from:
+**Budgets** is where the project-scoped budget policy lives. This is a project-level cap, distinct from:
 
 - **Agent budgets** — per-agent caps, set on each agent's configuration.
 - **Company budgets** — the overall cap for the company.
 
 Project budgets are useful when a single project needs a hard spending ceiling independent of the agent doing the work. For a first principles tour of budgeting, see [Costs & Budgets](../day-to-day/costs.md).
 
-![The Launch Campaign project's Budget tab, showing a lifetime budget of $100.00 with $65.42 observed, the remaining amount, a Healthy badge and the Budget (USD) field](../../user-guides/screenshots/light/projects/budget.png)
+![The Launch Campaign project's Budgets page, showing a lifetime budget of $100.00 with $65.42 observed, the remaining amount, a Healthy badge and the Budget (USD) field](../../user-guides/screenshots/light/projects/budget.png)
+
+### Pause by budget hard stop
+
+If a budget hard stop has paused the project, a red **Paused by budget hard stop** pill appears under the project's name and at the top of its settings pages. Resume the project either by raising the budget or by resolving the budget override approval.
 
 ### Reading the budget card
 
-The Budget tab renders a single policy card for this project's budget:
+**Budgets** shows a single policy card for this project's budget:
 
-- **Scope** — always `project` on this tab, targeting the current project's id and name.
+- **Scope** — always `project` here, targeting the current project's id and name.
 - **Metric** — `billed_cents`. Paperclip tracks billable cost in cents and converts to a currency figure for display.
 - **Window** — `lifetime`. Project budgets default to a lifetime cap rather than a rolling window; the total spend against the project counts against the amount.
 - **Amount** — the configured cap. Editable in the card.
@@ -307,10 +307,18 @@ See [Costs & Budgets](../day-to-day/costs.md) for how these three interact, how 
 
 When the project is paused by a hard stop, you have two options:
 
-1. **Raise the amount** from the Budget tab. Once the new amount exceeds observed spend, the project can resume on the next run.
+1. Raise the amount on the **Budgets** page.
 2. **Resolve the budget override approval** from the approvals queue. Budget approvals are the formal path an agent uses to ask for more headroom without a human manually raising the cap.
 
 Both flows are described in more detail in the approvals and costs guides.
+
+---
+
+## Apps
+
+Plugins can add their own pages to a project. They show in the settings sidebar under **Apps**, by the name the plugin gives them. For example, the example File Browser plugin adds a **Files** page. If you see a page not covered in this guide, it comes from a plugin installed on your instance.
+
+When a plugin manages the project, **Apps** also holds **Plugin operations**: the project's tasks that came from that plugin.
 
 ---
 
