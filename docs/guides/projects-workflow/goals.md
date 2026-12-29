@@ -92,10 +92,9 @@ Goal  →  Project  →  Issue  →  Execution workspace  →  Agent run
 
 ### Linking a project to a goal
 
-There are two symmetric ways to establish the link:
+You set the link on the project, through the API: pass `goalIds` when you [create](../../reference/api/goals-and-projects.md#create-project) or [update](../../reference/api/goals-and-projects.md#update-project) a project. A project's settings pages, **General** and **Context** (see [Projects](./projects.md)), don't have a goals field.
 
-- **From the project side** — open the project's Configuration tab (see [Projects](./projects.md)) and add the goal under the Goals field. The change saves automatically.
-- **From the goal side** — open the goal detail page, switch to the Projects tab, and use the project picker in the linking UI. This is useful when you have a new goal and want to attach several existing projects to it in one sitting.
+To see which projects are linked to a goal, open the goal and switch to its **Projects** tab.
 
 A project can be linked to multiple goals. This is intentional: a single body of work often advances more than one outcome, and forcing a single-parent relationship would hide that.
 

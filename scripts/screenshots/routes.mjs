@@ -569,23 +569,23 @@ export const CAPTURE_TARGETS = [
     name: "projects/workspaces",
     route: "/{prefix}/projects/{projectId}/workspaces",
     wait: 2000,
-    // The URL alone sometimes lands on the Tasks tab, so select the tab as well.
-    steps: [{ click: { role: "tab", name: "Workspaces" } }, { waitFor: { text: "LAR-32 list dedupe" } }, { waitMs: 600 }],
+    steps: [{ waitFor: { text: "LAR-32 list dedupe" } }, { waitMs: 600 }],
     requiredText: "LAR-32 list dedupe",
-    // The tab content under the tab bar: LAR-32's execution workspace (service running), main, LAR-22's.
+    // The Workspaces settings page: its heading and the Name / View table (LAR-32's execution workspace, main, LAR-22's).
     viewport: { width: 1440, height: 1800 },
-    clip: { css: 'xpath=//main//*[@role="tablist"]/ancestor::*[@data-slot="tabs"][1]/following-sibling::div[1]', pad: 16 },
-    dependsOn: ["ui/src/pages/ProjectDetail.tsx"],
+    clip: { css: 'xpath=//main//h1[normalize-space()="Workspaces"]/ancestor::div[contains(concat(" ", normalize-space(@class), " "), " max-w-4xl ")][1]/..', pad: 16 },
+    dependsOn: ["ui/src/pages/ProjectDetail.tsx", "ui/src/components/ProjectWorkspacesContent.tsx"],
     themes: ["light", "dark"],
   },
   {
     name: "projects/configuration",
+    // /configuration opens the General settings page (Identity, Access, Danger zone).
     route: "/{prefix}/projects/{projectId}/configuration",
-    dependsOn: ["ui/src/pages/ProjectDetail.tsx"],
+    dependsOn: ["ui/src/pages/ProjectDetail.tsx", "ui/src/components/ProjectProperties.tsx"],
     themes: ["light", "dark"],
-    readyText: "Source repos",
+    readyText: "Identity",
     viewport: { width: 1440, height: 1400 },
-    clip: { css: 'xpath=//main//*[@role="tablist"]/ancestor::*[@data-slot="tabs"][1]/following-sibling::div[1]', maxHeight: 482, pad: 16 } /* ends below the repo URL box */,
+    clip: { css: 'xpath=//main//h1[normalize-space()="General"]/ancestor::div[contains(concat(" ", normalize-space(@class), " "), " max-w-2xl ")][1]/..', maxHeight: 900, pad: 16 },
   },
   {
     name: "projects/budget",
@@ -594,7 +594,7 @@ export const CAPTURE_TARGETS = [
     dependsOn: ["ui/src/pages/ProjectDetail.tsx"],
     themes: ["light", "dark"],
     readyText: "Lifetime budget",
-    clip: { css: 'xpath=//main//*[@role="tablist"]/ancestor::*[@data-slot="tabs"][1]/following-sibling::div[1]', pad: 16 },
+    clip: { css: 'xpath=//main//h1[normalize-space()="Budgets"]/ancestor::div[contains(concat(" ", normalize-space(@class), " "), " max-w-2xl ")][1]/..', pad: 16 },
   },
 
   // ── Goals ──────────────────────────────────────────────────────────────────

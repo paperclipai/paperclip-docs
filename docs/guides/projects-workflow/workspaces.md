@@ -21,7 +21,7 @@ Workspaces are an **experimental** feature, so the **Workspaces** screen is hidd
 1. Go to **Settings → Experimental**.
 2. Turn on **Enable Isolated Workspaces**.
 
-Once it's on, a **Workspaces** item appears in the sidebar, and a **Workspaces** tab appears on any project that has workspace activity. With the setting off, the sidebar item isn't shown and visiting `/workspaces` directly just sends you back to your issues.
+Once it's on, a **Workspaces** item appears in the sidebar, and a **Workspaces** page appears in the settings of any project that has a workspace set up or workspace activity. With the setting off, the sidebar item isn't shown and visiting `/workspaces` directly sends you to your company's home page.
 
 > **Note:** This is the single switch that exposes all the workspace UI described in this guide — execution-workspace controls in project configuration, the Workspaces screen, and the per-issue workspace mode picker. If you're not using isolated workspaces, leaving it off keeps that UI out of your way.
 
@@ -31,7 +31,7 @@ The most common surprise is opening **Workspaces** for the first time and findin
 
 - **You don't create workspaces here.** There's no "New workspace" button. Execution workspaces are **provisioned automatically** the first time an agent picks up a task that needs one (see the next section). The Workspaces screen is for *inspecting and managing* what already exists — not for creating anything by hand.
 - **It stays empty until work happens.** If no agent has run an isolated task yet, you'll see **"No workspace activity yet."** That's not a bug — there's genuinely nothing to show. Assign a task to an agent, let it run in an isolated workspace, and the workspace will appear here on its own.
-- **A project only shows up once it has something to show.** A project's primary workspace surfaces as soon as the project has one set; other (non-primary) project workspaces surface once they have runtime services or config; and isolated execution workspaces surface once a task has run against them. A freshly created project with none of that won't list anything yet — and its **Workspaces** tab stays hidden until it does.
+- **A project only shows up once it has something to show.** A project's primary workspace surfaces as soon as the project has one set; other (non-primary) project workspaces surface once they have runtime services or config; and isolated execution workspaces surface once a task has run against them. A freshly created project with none of that won't list anything yet — and its **Workspaces** settings page stays hidden until it does.
 
 So if the screen looks bare, the fix is usually "run a task," not "find the hidden create button" — there isn't one.
 
@@ -227,7 +227,7 @@ You'll want to pay closer attention when:
 There are two places to see your workspaces, and they show the same data from different angles:
 
 - **The Workspaces sidebar item** opens the company-wide view. It's grouped by project, so you see every project that has workspace activity, each with its workspaces underneath. Projects with running services float to the top.
-- **A project's Workspaces tab** (open a project, click **Workspaces**) is the same list scoped to that one project. It only appears once that project has workspace activity.
+- A project's **Workspaces** page (open the project, click its **Project settings** gear, then **Workspaces** under **Resources**) lists that one project's workspaces as a plain table: each workspace's name and a **View** button that opens its detail screen. It only appears once that project has a workspace set up or workspace activity.
 
 Either way, you'll see the project's primary workspace and any isolated execution workspaces Paperclip has provisioned. If nothing has been provisioned yet, the company-wide view shows **"No workspace activity yet."**
 
@@ -611,7 +611,6 @@ A few concrete patterns show up often enough to be worth calling out:
 1. Create the issue and assign it to the agent who'll do the work.
 2. Let Paperclip provision an isolated workspace when the agent checks out the task.
 3. When the agent finishes and the branch is ready, review the branch in your usual git workflow.
-4. Once merged, come back to the Workspaces tab and archive the workspace.
 
 **Recovering from a failed close**
 1. Open the workspace and look at the Runtime logs tab to see which command failed.

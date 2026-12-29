@@ -351,7 +351,7 @@ Paperclip operates two levels of budget protection that work together:
 
 **Per-agent budget** — an individual monthly ceiling for each agent. This is enforced independently of the company total. An agent at 100% pauses even if the company still has budget remaining. This protects you from any single agent spending disproportionately.
 
-A third scope, **project budget**, acts as a lifetime cap on an execution-bound project — useful for one-off work where you want to say "this project can never cost more than $200" regardless of the month. You set it from the project's own **Budget** tab.
+A third scope, **project budget**, acts as a lifetime cap on an execution-bound project — useful for one-off work where you want to say "this project can never cost more than $200" regardless of the month. You set it on the project's own **Budgets** settings page.
 
 All budgets are displayed in dollars in the Paperclip UI.
 
@@ -491,7 +491,7 @@ Each policy card shows:
 If no policies exist yet, a single empty-state card says so: "No budget policies yet. Set agent and project budgets from their detail pages, or use the existing organization monthly budget control." In practice, here's where each kind of policy starts:
 
 - **Agents** — hire the agent through the API with a monthly budget, or give an existing agent a cap with the CLI or API (see [Set a monthly budget](../../how-to/set-monthly-budget.md)).
-- **Projects** — open the project and click its **Budget** tab. You can set a lifetime cap there even before any policy exists.
+- **Projects** — open the project, click its **Project settings** gear, and choose **Budgets**. You can set a lifetime cap there even before any policy exists.
 - **Organization** — use the organization monthly budget control.
 
 Once a policy exists, its card here is where you change it.
@@ -544,7 +544,7 @@ Each agent should have its own budget. This limits exposure from any single agen
 
    If the agent has no card yet, it doesn't have a budget policy. Agents hired through the API with a monthly budget get one automatically, but the setup flow in the app doesn't set one. To give any other agent a cap, use the CLI's `budget agent:update` command (see [Cost & budget commands](../../reference/cli/cost.md)) or the [Set agent budget](../../reference/api/costs.md#set-agent-budget) API. [Set a monthly budget](../../how-to/set-monthly-budget.md) walks through the API call.
 
-   Projects work differently: open the project and click its **Budget** tab to set a lifetime cap, even if the project has no policy yet.
+   Projects work differently: open the project, click its **Project settings** gear, and choose **Budgets** to set a lifetime cap, even if the project has no policy yet.
 
 2. **Set the monthly budget**
 

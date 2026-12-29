@@ -43,6 +43,10 @@ Your own messages sit on the right in a solid accent bubble. Everyone else sits 
 
 Want to reuse something you wrote? On your own messages, a **Copy message** icon sits just left of the time. It appears when you hover or tab to the message, and stays visible on touch and small screens. It copies the message's original Markdown.
 
+Sent something too soon? You can take back your last message. While it's the latest message a person has sent in the thread, an **Undo to this point** icon sits next to **Copy message** on it. Click it, then click **Undo** in the **Undo to this point?** dialog. Your message goes back into the composer with its attached files, ahead of anything you'd already typed there, and replies to it are removed from the conversation. If the agent is still working, the dialog warns you that it will be stopped first, and Paperclip stops it before undoing. As the dialog says, *"Only the conversation is undone. Files, tasks and anything else the agent changed stay as they are."*
+
+The icon doesn't appear while your message is still sending or queued, for a `/new` command, for a message that came in from a chat channel, or once someone has answered a question or card in the thread since you sent it. It's also on your messages in [Agent Chat](agent-chat.md), and it isn't on the classic task page.
+
 Links stay easy to scan. A pasted GitHub pull request, issue, or repository link shows a short label such as `owner/repo#123` with its own icon, and the full address is in the tooltip. A link you've given your own text keeps that text. A link to one of the task's documents inside a sentence sits in the line as a small chip.
 
 A Mermaid diagram in a message shows as a drawing. Click it to open it in a larger viewer, where you can zoom in and drag it around.

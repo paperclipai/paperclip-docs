@@ -112,6 +112,8 @@ Long conversations build up a lot of context. Send **/new** on its own — the c
 
 `/new` is also the way back after a pause: if the conversation was stopped, the composer tells you *"Send /new to start a fresh session and resume this conversation."*
 
+You can't undo a `/new`. To take back your last message here, see [Bubbles](task-chat.md#bubbles) in the task chat guide: it works the same way in Agent Chat.
+
 Pending questions from the previous session expire, so an old question does not keep occupying the composer. Updates about tasks handed off before a `/new` aren't posted into the new session. The tasks and their results are untouched — you can still open them from the conversation.
 
 ## Caveats
