@@ -2,7 +2,7 @@
 
 - **Window:** `02addd85..9f49a087`, 71 commits, pinned at `9f49a087` (2026-12-27T04:44:28-06:00), 48h quarantine. Base release `v2026.1221.0`.
 - **Merge of `main`:** nothing to merge.
-- **Review:** round 1 (2 reviewers, 193 verdicts): 1 WRONG, 4 OVERSTATED. Round 2 (3 reviewers, 196 verdicts): 1 WRONG, 6 OVERSTATED. Round 3 (2 reviewers, 18 verdicts): 2 OVERSTATED (the same sentence). 189 of 189 statements confirmed by two reviewers; 12 findings changed the page; 0 settled from the code; 1 claim cut.
+- **Review:** round 1 (2 reviewers, 193 verdicts): 1 WRONG, 4 OVERSTATED. Round 2 (3 reviewers, 196 verdicts): 1 WRONG, 6 OVERSTATED. Round 3 (2 reviewers, 18 verdicts): 2 OVERSTATED (the same sentence). 189 of 189 statements confirmed by two reviewers; 14 findings changed the page; 0 settled from the code; 1 claim cut.
 - **Drift:** 1 (`source: snapshot`). `PAPERCLIP_CLOUD_CONNECTOR_SIGN_PRIVATE_KEY` removed from `environment-variables.md` → "Paperclip Cloud Connector" (#27371; the proxy token key no longer reads it, `server/src/services/cloud-trial-proxy.ts:62-66`); the section now says two variables.
 - **Audit:** no audit findings pending. No audit was published for #271 (`85f1d130`).
 - **Screenshots:** dry capture at `9f49a087`: 5 targets fail (3 fixed this run: `projects/workspaces`, `projects/configuration` and `projects/budget` lost their tab bar and now clip the settings page; `tasks/task-detail-with-comments` and `workspaces/list` fail in dark only and were not taken up), 102 images differ, 45 match. No screenshot added for a new screen.
