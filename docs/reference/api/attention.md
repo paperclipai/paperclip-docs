@@ -65,6 +65,8 @@ The response is an `AttentionFeed` with these top-level fields:
 
 Each item tells you what needs attention (`whyNow`), the subject to open (`subject`), suggested actions (`decisionVerbs`), its `severity`, and its `activityAt` time. It also carries an `entryRule` and `exitRule` so an operator can understand why it appeared and what clears it. When available, `relatedIssue`, `project`, `workspace`, and `detail` add context without another lookup.
 
+When a card's task is a chat with an agent, `relatedIssue.href` opens that chat (`/{prefix}/chats/{agentId}`) instead of a task page, and `relatedIssue.metadata` adds `conversationAgentId` and `conversationAgentName`.
+
 Items also carry their sidecar state and a little provenance:
 
 | Field | What you get |
@@ -173,9 +175,9 @@ Paperclip works out once, per card, who it's meant for. That's `audience`, and i
 - `pool` — nobody owns it yet. It belongs in `unassigned`. If it's an `issue_thread_interaction` card, you can [claim](#claim-a-card) it there.
 - `company` — a company-wide alert (failed runs, agent errors, budget alerts, join requests) for the `company` view.
 
-For a card that isn't a company alert, Paperclip takes the first of these that names a person: an explicit addressee, the person who requested it, a recovery or blocker's named owner, the chat's person, the current reviewer or the human assignee, then whoever created the original task (following the parent chain). Failing those, it uses the project's decision owner, then the company's default decision owner (see [Decision owners](#decision-owners)). If nobody is left, the card goes to the pool.
+For a card that isn't a company alert, Paperclip takes the first of these that names a person: an explicit addressee, the person who requested it, a recovery or blocker's named owner, the chat's person, the current reviewer or the human assignee, then whoever created the original task (following the parent chain). When no person created any task in that chain, it's the person in the chat the task, or the nearest task above it, was created from, as long as they're an active member of the company. Failing those, it uses the project's decision owner, then the company's default decision owner (see [Decision owners](#decision-owners)). If nobody is left, the card goes to the pool.
 
-`audience.reason` says which rule placed it: `addressee`, `conversation`, `reviewer`, `assignee`, `instigator`, `requester`, `project_owner`, `escalation_owner`, `budget_owner`, or `none`. A budget hard stop with a budget owner has `kind: "user"`, `reason: "budget_owner"`, and `alsoInCompany: true`, so it shows in both that person's `mine` view and `company`. When a card reached someone through a transfer, `transferredByUserId` names who sent it.
+`audience.reason` says which rule placed it: `addressee`, `conversation`, `reviewer`, `assignee`, `instigator`, `chat_handoff`, `requester`, `project_owner`, `escalation_owner`, `budget_owner`, or `none`. A budget hard stop with a budget owner has `kind: "user"`, `reason: "budget_owner"`, and `alsoInCompany: true`, so it shows in both that person's `mine` view and `company`. When a card reached someone through a transfer, `transferredByUserId` names who sent it.
 
 ### Stale cards
 

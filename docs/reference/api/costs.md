@@ -463,8 +463,7 @@ Request fields:
 Important defaults from the implementation:
 
 - `metric` defaults to `billed_cents`
-- `windowKind` defaults to `calendar_month_utc` for company and agent scopes
-- `windowKind` defaults to `lifetime` for project scopes
+- `windowKind` defaults to `calendar_month_utc`
 - `warnPercent` defaults to `80`
 - `hardStopEnabled` defaults to `true`
 - `notifyEnabled` defaults to `true`
@@ -472,7 +471,7 @@ Important defaults from the implementation:
 - `reservationCents` defaults to `0`
 - `isActive` defaults to `true`
 
-These defaults apply when a policy is first created. When you update an existing policy, any field you leave out keeps its current value — so you can change just `unpricedUsagePolicy` or `reservationCents` without resending the rest.
+These defaults apply when a policy is first created. When you update an existing policy, send its `metric` and `windowKind` again; any other field you leave out keeps its current value — so you can change just `unpricedUsagePolicy` or `reservationCents` without resending the rest.
 
 ### Attempted-run caps
 

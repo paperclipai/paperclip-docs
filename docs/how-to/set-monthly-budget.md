@@ -62,13 +62,13 @@ Defaults if you omit fields:
 | Field | Default |
 |---|---|
 | `metric` | `billed_cents` |
-| `windowKind` | `calendar_month_utc` for company/agent, `lifetime` for project |
+| `windowKind` | `calendar_month_utc` |
 | `warnPercent` | `80` |
 | `hardStopEnabled` | `true` |
 | `notifyEnabled` | `true` |
 | `isActive` | `true` |
 
-Project policies default to lifetime caps — useful for one-shot work ("this project may never cost more than $200, regardless of when it finishes"). Pass `"windowKind": "calendar_month_utc"` if you want a project's budget to reset monthly instead.
+Want a project cap that never resets, for one-shot work ("this project may never cost more than $200, regardless of when it finishes")? Pass `"windowKind": "lifetime"`.
 
 > Setting `hardStopEnabled: false` turns the policy into warn-only. The scope keeps spending past 100%; you only get the incident in the overview. Use sparingly.
 

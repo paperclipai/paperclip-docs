@@ -159,6 +159,8 @@ GET /api/connection-intents/{interactionId}/setup-options
 
 Returns what the person needs to answer the card: the interaction itself, the requested `service` (name, description, logo, and connection `methods`), any `existingConnections` for that service they're eligible to use, and the `requestedAgentId`. For an AgentMail card that was partly completed, it also returns `emailSetup` with the saved `credentialConnectionId` and `readyConnectionId`, so the card can resume. When an agent already saved a chat setup and only needs the person's sign-in, it returns `chatSetup` with the `endpointId`, `connectionId`, and the `path` of the saved setup page, and the card offers **Continue authentication** there. If the service is no longer offered, this responds `404` with `Connection service is no longer available`.
 
+For an AI card where the agent uses a named account that isn't shared with you and doesn't go through a router, and Paperclip can't use your own default instead, it also returns `aiAccessMismatch`. It holds `configuredConnectionName` (when known), `availableConnections` (the connected accounts for that provider you can use, personal or shared, that suit the agent and don't go through a router, your personal default first), and `canSwitchToResponsibleUserDefault`, which is `true` when you may change the agent's configuration (`agent_config:update`).
+
 ### Update the phase
 
 ```
@@ -188,6 +190,8 @@ Connects the chosen connection to the requesting agent and resolves the intent a
 | `connectionId` | yes | A UUID for the connection to use. Must belong to the intent's service. |
 
 The chosen connection has to match the requested service (else `404`, `Connection does not match this intent`) and be `active` and `enabled` (else `409`, `Finish and test this connection before using it for the task`). An intent that's already resolved returns `409` with `Connection intent is already resolved`. Completing delegates the person's identity grant to the agent and installs the connection onto it; sharing a company-wide connection requires connection-management authority (`tools:manage_connections`). On success it logs an `issue.connection_intent_connected` activity and wakes the assigned agent's heartbeat. The wider set of agents saved with `setupAccess` is applied only when the OAuth sign-in completes the intent, not through this route.
+
+When the agent uses a named AI account that isn't shared with you and doesn't go through a router, and `connectionId` is your personal default for that provider that suits the agent, Paperclip gives the requesting agent access to that account and leaves the agent's configuration as it is.
 
 ### Decline the intent
 

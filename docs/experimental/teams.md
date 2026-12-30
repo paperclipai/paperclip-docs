@@ -64,7 +64,7 @@ Changing an agent's trust preset follows the same rules. Paperclip refuses to sw
 
 ### What a low-trust agent's team gives it
 
-A low-trust agent that belongs to exactly one active team can also work with what is shared with that team: projects the team owns or that are shared with it, tasks shared with it (and their private subtasks), and the team's other low-trust agents. Archiving the team pauses this. When the team has low-trust agents, the archive confirmation says so: *"Archiving pauses team-scoped access for low-trust agents on this team until they are moved to another active team or given an explicit boundary."*
+A low-trust agent that belongs to exactly one active team can also work with what is shared with that team, within any explicit boundary it has: projects the team owns or that are shared with it, tasks shared with it (and their private subtasks), and the team's other low-trust agents. Archiving the team pauses this. When the team has low-trust agents, the archive confirmation says so: *"Archiving pauses team-scoped access for low-trust agents on this team until they are moved to another active team or given an explicit boundary."*
 
 ## Share with a team
 
@@ -72,7 +72,7 @@ When Teams is on, the share pickers list **Teams** alongside people and agents:
 
 - On a private task, open **Share…** and use **Choose a person, agent, or team…** in **Who can access this task**. See [Private tasks and sharing](../guides/day-to-day/issues.md#private-tasks-and-sharing).
 - On a private project, open **Manage access** and use **Add a person, agent, or team** in **Private project access**. See [Projects](../guides/projects-workflow/projects.md).
-- On a record database, open **Share…** and use **Add a person, agent, or team**. See [Record Databases](record-databases.md).
+- On a private record database, open **Share…** and use **Add a person, agent, or team**. See [Record Databases](record-databases.md).
 
 The pickers offer the teams you lead, or, if you're a company owner or admin, every team you can see. Paperclip checks the same rule when the share is saved.
 

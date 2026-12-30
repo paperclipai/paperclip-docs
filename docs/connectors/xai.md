@@ -99,6 +99,8 @@ A specific binding is not unconditional. Each run through it must satisfy all th
 
 A binding therefore **cannot substitute for a responsible user**.
 
+If the named account isn't shared with the run's responsible user, Paperclip runs with that person's own default for the same provider instead, as long as it works with the agent's harness and model and is installed for the agent. Otherwise the run is refused as above. Accounts that go through a router don't fall back. When you select a named **Personal** account, or a **Company shared** account limited to certain people or teams, the selector can warn that other teammates running this agent will need their own default or access.
+
 **Personal** keeps the credential yours; **Company shared** makes one account available to eligible agents on runs whose responsible person is in its human audience. The model is chosen in the agent's configuration.
 
 ### Connect from an agent's settings

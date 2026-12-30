@@ -53,6 +53,8 @@ When a task cannot start because its AI credential is missing, expired, or rejec
 
 Only the account owner can reconnect it. If the task uses someone else's account, the card explains who must restore it. If that account is no longer available to you, ask its owner to restore access or choose another available connection in the agent's settings.
 
+When the agent is set to a named account that isn't shared with the run's responsible user and doesn't go through a router, Paperclip first tries that person's own default for the provider. If it can't use that either, your card reads *You don’t have access to [agent]’s [provider] account*. Click **Use my [provider] connection** to pick one of your own accounts for that provider: **Use** and its name for your default, or **Set** and its name **as my default and use** for another one. If you have none, click **Connect [provider]** to connect one, and it becomes your default for that provider. If you're allowed to change the agent and your default for that provider suits it, **Switch [agent] to Responsible user’s default** points the agent at each responsible person's own default from now on.
+
 A reconnect retains the existing account's audience, agent access, and default selection. It does not broaden sharing. In agent settings, **Reconnect account** repairs your unavailable personal default; **Connect an account…** lets you establish another account.
 
 ## Troubleshooting
