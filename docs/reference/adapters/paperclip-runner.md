@@ -460,7 +460,7 @@ Existing `cursor`, `cursor_cloud`, `grok_local`, `claude_local`, `codex_local`, 
 - Cursor requires an explicit model. Its partial native counters are diagnostic observations; authoritative per-run token totals and dollar cost are unavailable.
 - Cursor Cloud reports no usage or cost totals through the Runner, and Paperclip records its runs as unpriced. See [Cursor Cloud on Paperclip Runner](#cursor-cloud-on-paperclip-runner-experimental).
 - Grok's native Runner usage accounting is not qualified. Do not infer zero spend from a missing cost.
-- ACP live steering is unsupported. Follow-up work uses the controller's queue instead of claiming provider-native queueing.
+- On ACP, live steering works for Claude, Pi, Grok Build, and Google Antigravity, when the running session reports it can take it. Other ACP agents, such as Cursor, Kimi Code, and GitHub Copilot, don't take live steering.
 - Native session capabilities differ by provider. Session load does not imply native fork or resume methods are available.
 - Environment readiness and model access are separate. A successful installation check does not prove that the provider accepts a paid run.
 

@@ -104,6 +104,7 @@ The task's properties panel has an **Artifacts** tab for exactly that. It's one 
 A few details worth knowing:
 
 - **Images and videos share a gallery.** Click an image or video row to review it in the task's media viewer. Use **Previous** and **Next**, or the left and right arrow keys, when more than one item is available. Videos have playback controls; the header offers download, and **Esc** closes the viewer.
+- **Zoom with two fingers.** On a touch screen, pinch an image in the gallery to zoom in or out.
 - **CSV previews are on request.** Click **Preview data** to load a table right under the row, for files up to 1 MiB. The preview shows at most 200 data rows and accepts up to 50 columns. Larger or unsupported previews explain why they cannot load and leave download available; a failed fetch offers a retry.
 - **Text files open in a tab.** The tab sits in the same side pane, so the conversation stays in view. Clicking a text attachment in the conversation opens the same tab, and the tab is reused as you open the next file. A download button always gives you the original file. A `.patch` or `.diff` file shows added lines in green and removed lines in red.
 - **Markdown, CSV, and HTML open rendered.** Next to the download button, the eye icon (**Rendered**) and the code icon (**Raw**) switch between the formatted view and the source. A CSV opens as a table, as described in [CSV files as tables](#csv-files-as-tables), and an HTML report opens as a working page, as described in [HTML reports](#html-reports).

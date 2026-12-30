@@ -511,7 +511,7 @@ Want unexpected server errors to land in your own error tracker? Paperclip doesn
 
 > **Upgrading?** `SENTRY_DSN_BACKEND`, `SENTRY_DSN_FRONTEND`, and `SENTRY_DSN` are no longer read, so setting them does nothing. To keep reporting to Sentry or another service, register a reporter that calls that service's SDK.
 
-**Register a reporter.** Put an object on `globalThis[Symbol.for("paperclip.serverErrorReporter")]` from code that runs in the server process, such as a module you preload before Paperclip's entry point. Paperclip uses the object only when it has a `captureException(error, reference)` function. It receives errors from requests that the server answers with a `5xx` status, except some known outages, such as an unreachable secret vault. Errors that stop the server from starting can be reported too. These members are optional:
+**Register a reporter.** Put an object on `globalThis[Symbol.for("paperclip.serverErrorReporter")]` from code that runs in the server process, such as a module you preload before Paperclip's entry point. Paperclip uses the object only when it has a `captureException(error, reference)` function. It receives errors that reach Paperclip's shared error handler and are answered with a `5xx` status, except some known outages, such as an unreachable secret vault. Errors that stop the server from starting can be reported too. These members are optional:
 
 | Member | What Paperclip does with it |
 |---|---|
@@ -525,12 +525,12 @@ If one of these calls throws or returns a rejected promise, Paperclip logs it an
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `PAPERCLIP_RUN_FAILURE_REPORTING` | `off` | Whether failed agent runs are also reported. `off` sends none. `unexpected` sends failed, timed-out, and unexpectedly cancelled runs, leaving out known configuration, quota, and external-connection failures. `all` sends every one of those runs, known failures included. Missing or unrecognized values count as `off`. |
+| `PAPERCLIP_RUN_FAILURE_REPORTING` | `off` | Whether failed agent runs are also reported. `off` sends none. `unexpected` sends failed, timed-out, and unexpectedly cancelled runs, leaving out known configuration, quota, and external-connection failures. `all` sends the known failures too. Missing or unrecognized values count as `off`. |
 | `PAPERCLIP_SENTRY_RUN_FAILURES` | unset | Legacy name for `PAPERCLIP_RUN_FAILURE_REPORTING`, read only when that variable is unset or blank. |
 
 A native run that's waiting to retry inside the same run isn't reported. It's reported once, only if the retry ends in a real failure.
 
-The web app doesn't report errors to a service either. When one of its error boundaries catches an error, it dispatches a `paperclip:browser-error` event on `window` with the error in `detail.error`. Some failed data requests are dispatched the same way.
+The web app doesn't report errors to a service either. Its app-wide, page-level and dialog error boundaries can dispatch a `paperclip:browser-error` event on `window`, with the error in `detail.error`, when they catch an error. Some failed data requests are dispatched the same way.
 
 ---
 

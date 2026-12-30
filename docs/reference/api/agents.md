@@ -597,6 +597,7 @@ Important behavior:
 - If you change `adapterConfig` partially, the server normally merges it with the existing config.
 - If you set `replaceAdapterConfig: true`, the update behaves more like a replacement.
 - If you change an adapter configuration that includes instructions bundle keys, the server preserves bundle-related settings when it can.
+- To change the agent's instruction files, use the [Instructions Bundle](#instructions-bundle) routes, such as `PUT /api/agents/{agentId}/instructions-bundle/file`. The [OpenAPI document](overview.md#openapi-specification) leaves `instructionsBundle` out of this route's request body.
 - Changing `reportsTo` must stay inside the same company and cannot create a reporting cycle.
 - You can change the agent's character by sending a new `appearance` object. It must match the shape shown in [Common Fields](#common-fields).
 - Renaming an agent can fail with `409 Conflict` if the new shortname would collide with another non-terminated agent in the company.

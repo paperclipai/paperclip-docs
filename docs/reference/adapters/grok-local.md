@@ -194,7 +194,7 @@ The stricter **Automatic Paperclip actions** (`approve-paperclip`) and **Allow P
 
 ### Native route limits
 
-Grok's native Runner usage accounting is not qualified. Missing token or dollar totals do not prove a run was free; the billing details above describe `grok_local` and the chosen authentication method. Native session load supports recovery, but live steering is unsupported and follow-ups use the controller queue.
+Grok's native Runner usage accounting is not qualified. Missing token or dollar totals do not prove a run was free; the billing details above describe `grok_local` and the chosen authentication method. Native session load supports recovery, and a message you send while a Runner turn is going can join that turn as live steering.
 
 See [Paperclip Runner](paperclip-runner.md) for supported task modes and admission requirements.
 

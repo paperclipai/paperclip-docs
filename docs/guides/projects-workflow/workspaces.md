@@ -31,7 +31,7 @@ The most common surprise is opening **Workspaces** for the first time and findin
 
 - **You don't create workspaces here.** There's no "New workspace" button. Execution workspaces are **provisioned automatically** the first time an agent picks up a task that needs one (see the next section). The Workspaces screen is for *inspecting and managing* what already exists — not for creating anything by hand.
 - **It stays empty until work happens.** If no agent has run an isolated task yet, you'll see **"No workspace activity yet."** That's not a bug — there's genuinely nothing to show. Assign a task to an agent, let it run in an isolated workspace, and the workspace will appear here on its own.
-- **A project only shows up once it has something to show.** A project's primary workspace surfaces as soon as the project has one set; other (non-primary) project workspaces surface once they have runtime services or config; and isolated execution workspaces surface once a task has run against them. A freshly created project with none of that won't list anything yet — and its **Workspaces** settings page stays hidden until it does.
+- **Only execution workspaces are listed.** A project's primary workspace and its other project workspaces don't appear here, so a project shows up only once it has an execution workspace.
 
 So if the screen looks bare, the fix is usually "run a task," not "find the hidden create button" — there isn't one.
 

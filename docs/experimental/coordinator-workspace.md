@@ -157,6 +157,8 @@ Coordinator no longer has a separate **Inbox** page under **More**. Those person
 
 Most items can be resolved right on the card. A task stuck in review with no one to pick it up asks you to **Choose how this task continues**: send it back to work, request changes, or **Mark task done**. Anything that can't be handled in place has an **Open to review** button. Cards tied to a task link back to it.
 
+A card that came from a chat with an agent, such as a question, approval, or decision asked there, links to that chat instead. The link reads **Chat with** and the agent's name, or **Open chat**.
+
 If an agent asks for confirmation more than once on a task, even about different things, you only see the newest ask. Once you answer it, or it expires, the older ones stay hidden, so a card you already approved in chat doesn't come back here. If the newest ask is cancelled or fails instead, the earlier one returns, because nothing was settled. Quality-review confirmations are listed separately.
 
 Three buttons under the toolbar switch what Inbox shows:
@@ -171,6 +173,7 @@ Use the toolbar above the queue to narrow it down:
 - Filter by agent (**All agents**) or project (**All projects**).
 - Choose whose cards you see (not in **Waiting**). **Assigned to you** shows your own cards, **No owner yet** shows cards nobody has claimed; after a week without an owner they move to **Company alerts**, which also shows company-wide problems. If you can act in the company, you also get **All assignees** and each person by name. Inbox opens on **Assigned to you** until you pick something else.
 - Group the cards **By type** (the default, which splits them into **Decisions** and **Problems**), **By task**, **By agent**, or **By project**, or pick **No grouping**.
+- Sort the cards **Newest first** or **Oldest first** with the sort button. With [Personalized Decisions Prioritization](../guides/day-to-day/decisions.md#sort-by-what-matters-to-you-experimental) on and a decision model that's enabled, allows background decisions and has a connection, **Needs attention** on **Assigned to you** also offers **Priority** and **Reset learned priorities**. If you haven't picked a sort in this browser, you get **Priority** there. With **Priority** and **No grouping**, cards due for a decision today or overdue come in a **Decide now** shelf, then the rest in a **Prioritized** shelf.
 - The **View** menu opens **Archived**, the cards you hid for yourself, and **Decision history**.
 
 Inbox remembers your assignee, agent, project, and grouping choices in this browser, for each company, and opens with them next time. A link that names a view you can open still opens that view. Filters you set in **Waiting** reset when you leave it.

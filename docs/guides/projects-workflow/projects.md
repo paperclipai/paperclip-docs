@@ -123,7 +123,7 @@ To get back to the task list, click **Back to <project>** at the top of the sett
 
 **General** holds the project's identity, who can access it, and the archive control. Fields save on their own as you edit: a small **Saving** / **Saved** indicator appears next to the label, or **Failed** if the save didn't go through.
 
-![The Family Plans project's settings, with its name, description, visibility, decision owner and source repository](../../user-guides/screenshots/light/projects/configuration.png)
+![The Family Plans project's settings](../../user-guides/screenshots/light/projects/configuration.png)
 
 ### Identity
 
@@ -165,7 +165,7 @@ When you archive, the page navigates back to the dashboard and shows a confirmat
 The project's repositories are listed in the **Context** box at the top of the page.
 
 - To add one, click the **+** button (**Add context**), choose **Add repository**, and pick from the repositories your connected GitHub accounts can reach. If you haven't connected GitHub yet, the box offers **Connect GitHub**. While the project has no repositories, a **Suggested** list may offer a few to add with one click.
-- To set a repository's base branch, click its gear button (**Configure repository**) and fill in **Base branch (optional)**.
+- To set a repository's base branch, click its **Configure repository** button and fill in **Base branch (optional)**.
 - To remove a repository, click the **×** on its row.
 - A repository bound the older way shows as **Existing repo URL**. Click **Edit** to change it, then **Save URL**.
 
@@ -251,7 +251,7 @@ These settings map to the behaviours described in [Execution Workspaces](./works
 
 **Workspaces** lists the workspaces attached to the project: the project's own primary checkout plus the isolated execution workspaces agents have created. It shows under **Resources** only when the **isolated workspaces** experimental setting is enabled for your instance and the project has a workspace set up or workspace activity. Open it without that, and Paperclip sends you to the project's task list instead.
 
-![The Family Plans project's Workspaces page, with the LAR-32 list dedupe execution workspace and its running service, the project's main workspace, and the LAR-22 family billing workspace](../../user-guides/screenshots/light/projects/workspaces.png)
+![The Family Plans project's Workspaces page](../../user-guides/screenshots/light/projects/workspaces.png)
 
 Each row shows a workspace's name and a **View** button. Both open the workspace's detail screen, where you manage it (see [Execution Workspaces](./workspaces.md)). Archived execution workspaces aren't listed.
 

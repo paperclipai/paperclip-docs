@@ -149,6 +149,8 @@ Once both are on, the **Sort** menu on **For you** adds **Priority** above **New
 
 To start over, open the **Sort** menu and click **Reset learned priorities**. Paperclip forgets what it learned about you and clears your scores for this company.
 
+The Coordinator **Inbox** ranks your cards the same way on **Assigned to you**: its sort button offers **Priority**, **Newest first**, **Oldest first**, and **Reset learned priorities**. Your sort choice in this browser applies to both. See [Inbox](../../experimental/coordinator-workspace.md#inbox).
+
 ---
 
 ## Work through cards from the keyboard

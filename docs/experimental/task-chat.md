@@ -213,16 +213,18 @@ If the run stops before your queued messages go out, they stay in the queue and 
 
 If the agent, its project, or the company is paused, or a budget pause that isn't a reached hard stop is in place, your message isn't dropped. On a task that has run before, it's normally delivered after the hold lifts. On a task that has never run, it stays in the task, which starts once the hold lifts. See [Messages sent during a pause](../how-to/debug-stuck-heartbeat.md#22-messages-sent-during-a-pause).
 
-**Follow-ups can send themselves.** You often don't need to click **Steer**. When the current run can take steering, a queued follow-up goes into it automatically after five seconds. Until then its row shows a countdown such as **Sending in 4s**, with **Edit** and **Cancel** in place of **Steer** and the **…** menu.
+**Messages join the running turn.** You often don't need to click **Steer**. When the current run can take steering, a message you send goes into that turn on its own, one message at a time. It shows in the conversation rather than in the queue.
 
-A message counts down only when all of these are true:
+A message joins the running turn only when all of these are true:
 
-- The run is on Paperclip Runner and can take steering right now, which today means Codex and Pi. Agent Chat conversations don't offer steering, so messages there don't count down.
+- The run is on Paperclip Runner and can take steering right now. That covers native Codex and OpenCode, and Claude, Pi, Grok Build, and Google Antigravity.
 - You wrote the message yourself, so you could edit it.
-- It's an ordinary message, not a saved card response or a message that needs a fresh session.
-- This version of the message hasn't already been tried automatically.
+- It's an ordinary message: no attachments, not `/new` or `/swarm`, and not a saved card response.
+- You aren't editing it.
 
-The five seconds run from the last change to the message, and never start before the row first offers the countdown. So a message that waited while steering was unavailable still gets the full window. Clicking **Edit** pauses the countdown until you save, and saving starts a fresh five seconds. **Cancel** keeps the message in the queue and brings back the normal **Steer** button, for as long as this page stays open. If you reload, the countdown returns. Paperclip tries each version of a message once per page load. If that attempt fails, you see *Couldn’t steer. Message is still queued.* and the message waits in the queue as usual.
+If delivery fails, the message waits in the queue instead.
+
+**See when the agent got your message.** While that run is still going, a message that joined it shows a note before its time: **Delivered** once the run has taken it, then **Seen by** and the agent's name once the agent has picked it up.
 
 **Monitor notices step aside during a run.** While a run is active on the task, the [monitor](../guides/day-to-day/issues.md#the-issue-detail-sidebar) banner under the task title and the monitor strip above the composer are hidden. They come back after the run, if the monitor is still waiting for its next check.
 
