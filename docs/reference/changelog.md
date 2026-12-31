@@ -20,7 +20,7 @@ This release brings Record Databases, an experimental place for agents to keep t
 
 **New pages**
 
-- [Record Databases](../experimental/record-databases.md): turn the feature on, browse the databases your agents keep under `/records`, and link records to tasks.
+- [Databases](../guides/day-to-day/databases.md): browse the typed databases your agents keep under `/databases`, and link records to tasks.
 - [Records](api/records.md): the REST routes for record databases, their columns, views and permissions, and the records in them.
 - [Record Database Commands](cli/records.md): `paperclipai records` and `paperclipai records db` from your terminal.
 - [Computer Transfers](api/computer-transfers.md) and [Computer Commands](cli/computer.md): send a large file to an agent's Paperclip Computer.
