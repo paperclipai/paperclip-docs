@@ -8,9 +8,7 @@ seo_description: Create record databases, evolve their columns, and create, upse
 
 A **record database** is a typed table that belongs to a company. It has a slash-path (`competitors`, `aeo/search-queries`), a set of columns, saved views, and its own sharing rules. A **record** is one row in it: a title, property values keyed by column, and optionally a Markdown page, file attachments, relations to other records, and links to tasks.
 
-The `paperclipai records` CLI and the [Record Databases](../../experimental/record-databases.md) web UI both work through these routes. If you are new to the API, read the [API Overview](./overview.md) first for base URL, authentication, and error conventions.
-
-> **Experimental.** Record Databases is an experimental feature. The `enableRecords` setting only shows or hides the web UI; the routes on this page answer whether it is on or off. Treat the shapes below as subject to change between releases.
+The `paperclipai records` CLI and the [Databases](../../guides/day-to-day/databases.md) web UI (`/databases`) both work through these routes. If you are new to the API, read the [API Overview](./overview.md) first for base URL, authentication, and error conventions.
 
 ---
 
@@ -23,6 +21,7 @@ The `paperclipai records` CLI and the [Record Databases](../../experimental/reco
 | `POST /api/companies/:companyId/record-databases/folders/rename` | Move every active database under a folder prefix | `manage_schema` on each one moved |
 | `GET /api/companies/:companyId/record-databases/:dbRef` | Read a database with its columns and views | `read` |
 | `PATCH /api/companies/:companyId/record-databases/:dbRef` | Update or archive a database | `manage_schema` |
+| `POST /api/companies/:companyId/record-databases/:dbRef/export` | Export a database as Markdown & CSV ZIP, CSV, or JSON | `read` |
 | `POST /api/companies/:companyId/record-databases/:dbRef/columns` | Add a column | `manage_schema` |
 | `PATCH /api/companies/:companyId/record-databases/:dbRef/columns/:colRef` | Change or archive a column | `manage_schema` |
 | `GET`, `POST /api/companies/:companyId/record-databases/:dbRef/views` | List or create saved views | `read` / `manage_schema` |
@@ -38,7 +37,8 @@ The `paperclipai records` CLI and the [Record Databases](../../experimental/reco
 | `POST`, `DELETE /api/companies/:companyId/records/:recordId/relations` | Link or unlink related records | `update` |
 | `POST /api/companies/:companyId/records/:recordId/issues` | Link a task | `update` |
 | `DELETE /api/companies/:companyId/records/:recordId/issues/:issueId` | Unlink a task | `update` |
-| `POST /api/companies/:companyId/records/:recordId/attachments` | Upload a file | `update` |
+| `POST /api/companies/:companyId/records/:recordId/attachments` | Upload a file (with optional per-file `metadata`) | `update` |
+| `PATCH /api/companies/:companyId/records/:recordId/attachments/:attachmentId` | Update per-file attachment metadata in place | `update` |
 | `DELETE /api/companies/:companyId/records/:recordId/attachments/:assetId` | Remove a file | `update` |
 | `GET /api/issues/:issueId/records` | List records linked to a task | issue read access |
 
@@ -102,6 +102,22 @@ A path can't equal another active database's path, and one can't sit inside anot
 `GET …/record-databases/:dbRef` returns the database with `columns`, `views`, `recordCount`, and `derivedJsonSchema` (a JSON Schema for its record properties). Pass `includeArchivedColumns=true` to see archived columns too.
 
 `PATCH …/record-databases/:dbRef` takes any of the create fields except `columns`, plus `archived: true` or `false`. Send at least one field.
+
+### Export a database
+
+`POST …/record-databases/:dbRef/export` downloads the database as a file. This is what the **Export** dialog in the web UI calls. You need `read` on the database. Every body field is optional, and unknown fields are rejected:
+
+| Field | Notes |
+|---|---|
+| `format` | `markdown_csv` (default), `csv`, or `json`. |
+| `includeContent` | `everything` (default) or `no_files`. With `markdown_csv` and `everything`, the records' files are bundled into the ZIP. |
+| `viewScope` | `all` (default) exports every active column and ignores `search`, `filters`, `sorts`, and `visibleColumnIds`. `current_view` applies them. |
+| `includeArchived` | `true` to include archived records. Default `false`. |
+| `search` | Up to 500 characters. Used with `current_view`. |
+| `filters`, `sorts` | As in [List and query](#list-and-query): up to 50 filters and 20 sorts. Used with `current_view`; without sorts, records come in their manual order. |
+| `visibleColumnIds` | Up to 200 column UUIDs, or `null`. With `current_view`, only these columns are exported, in this order. |
+
+The response is `200` with the file as the body and a `Content-Disposition: attachment` header naming it after the database, plus `X-Export-Record-Count` and `X-Export-Skipped-Attachments` headers. Exports cap at 10,000 records and 50 MiB of record text (`413` if exceeded), up to 2 concurrent exports per company (`429`), and in `markdown_csv` ZIPs any file over 25 MiB or pushing bundled files past 100 MiB is skipped and logged in `_export_notes.txt`.
 
 ### Rename a folder
 
@@ -210,12 +226,14 @@ If it finds one, it updates it and answers `200`; otherwise it creates one and a
 
 ### Files
 
-`POST …/records/:recordId/attachments` takes a `multipart/form-data` upload with the file in the `file` field. Add `column` to put it in a `files` column (omit it to attach it to the record's page), and `expectedGeneration` if you want a concurrency check. It returns `201` with `{ attachment, record }`.
+`POST …/records/:recordId/attachments` takes a `multipart/form-data` upload with the file in the `file` field. Add `column` to put it in a `files` column (omit it to attach it to the record's page), optional `metadata` (JSON string storing validated per-file `role`, `label`, `notes`, and custom scalar attributes), and `expectedGeneration` if you want a concurrency check. It returns `201` with `{ attachment, record }`.
 
 | Status | When |
 |---|---|
 | `400` | *"Missing file field 'file'"*. |
 | `422` | The file is too large, empty, of an unsupported type, or an SVG that can't be sanitized, the `column` isn't a `files` column, or the server has no file storage configured. |
+
+`PATCH …/records/:recordId/attachments/:attachmentId` updates an existing attachment's per-file `metadata` in place without re-uploading the file. Pass `{ metadata, merge?, expectedGeneration? }`: set `merge: true` to merge keys into existing metadata instead of replacing the object. Updates enforce write permissions, support optimistic `expectedGeneration` checks, and are logged in revision history (`attachments_changed`).
 
 `DELETE …/records/:recordId/attachments/:assetId` removes a file. `column` and `expectedGeneration` can go in the query string or the body.
 
@@ -252,5 +270,5 @@ The `paperclipai records` command wraps these routes. Its subcommands are `list`
 
 ## Where to go next
 
-- [Record Databases](../../experimental/record-databases.md) — the web UI, sharing, and the agent tools.
+- [Databases](../../guides/day-to-day/databases.md) — the `/databases` web UI, export, sharing, and the agent tools.
 - [API Overview](./overview.md)

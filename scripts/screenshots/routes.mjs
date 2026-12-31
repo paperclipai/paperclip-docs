@@ -1815,6 +1815,90 @@ export const CAPTURE_TARGETS = [
     viewport: { width: 1440, height: 810 },
   },
 
+  {
+    name: "databases/01-sidebar-folders",
+    route: "/{prefix}/databases",
+    dependsOn: ["ui/src/pages/RecordDatabases.tsx", "ui/src/components/records/RecordDatabasesTable.tsx"],
+    viewport: { width: 1280, height: 720 },
+  },
+  {
+    name: "databases/02-table-view-and-instructions",
+    route: "/{prefix}/databases/marketing/deliverables",
+    dependsOn: ["ui/src/components/records/RecordTableView.tsx", "ui/src/components/records/RecordDatabaseDialogs.tsx"],
+    viewport: { width: 1280, height: 720 },
+  },
+  {
+    name: "databases/03-agent-upsert-task-trace",
+    route: "/{prefix}/issues/{issueId}",
+    dependsOn: ["ui/src/pages/IssueDetail.tsx", "ui/src/components/records/RecordDetailContent.tsx"],
+    viewport: { width: 1280, height: 720 },
+  },
+  {
+    name: "databases/04-kanban-board-side-peek",
+    route: "/{prefix}/databases/marketing/deliverables",
+    dependsOn: ["ui/src/components/records/RecordBoardView.tsx", "ui/src/components/records/RecordDetailContent.tsx"],
+    viewport: { width: 1280, height: 720 },
+  },
+  {
+    name: "databases/05-export-and-revision-history",
+    route: "/{prefix}/databases/marketing/deliverables",
+    dependsOn: ["ui/src/components/records/ExportDatabaseDialog.tsx", "ui/src/components/records/RecordHistorySection.tsx"],
+    viewport: { width: 1280, height: 720 },
+  },
+  {
+    name: "databases/w2-content-01-schema-relations",
+    route: "/{prefix}/databases/marketing/deliverables",
+    dependsOn: ["ui/src/components/records/RecordTableView.tsx", "ui/src/components/records/RecordRelationTableSection.tsx"],
+    viewport: { width: 1280, height: 720 },
+  },
+  {
+    name: "databases/w2-content-02-agent-upsert-attach",
+    route: "/{prefix}/issues/{issueId}",
+    dependsOn: ["ui/src/pages/IssueDetail.tsx", "ui/src/components/records/RecordAttachmentMetadataPopover.tsx"],
+    viewport: { width: 1280, height: 720 },
+  },
+  {
+    name: "databases/w2-content-03-kanban-side-peek-approval",
+    route: "/{prefix}/databases/marketing/deliverables",
+    dependsOn: ["ui/src/components/records/RecordBoardView.tsx", "ui/src/components/records/RecordDetailContent.tsx"],
+    viewport: { width: 1280, height: 720 },
+  },
+  {
+    name: "databases/w2-triage-01-support-requests-table",
+    route: "/{prefix}/databases/support/requests",
+    dependsOn: ["ui/src/components/records/RecordTableView.tsx"],
+    viewport: { width: 1280, height: 720 },
+  },
+  {
+    name: "databases/w2-triage-02-externalref-dedup-trace",
+    route: "/{prefix}/issues/{issueId}",
+    dependsOn: ["ui/src/pages/IssueDetail.tsx", "server/src/services/records.ts"],
+    viewport: { width: 1280, height: 720 },
+  },
+  {
+    name: "databases/w2-triage-03-linked-fix-task",
+    route: "/{prefix}/databases/support/requests",
+    dependsOn: ["ui/src/components/records/RecordDetailContent.tsx"],
+    viewport: { width: 1280, height: 720 },
+  },
+  {
+    name: "databases/w2-research-01-standing-instructions",
+    route: "/{prefix}/databases/research/targets",
+    dependsOn: ["ui/src/components/records/RecordDatabaseDialogs.tsx", "ui/src/components/records/DatabaseShareDialog.tsx"],
+    viewport: { width: 1280, height: 720 },
+  },
+  {
+    name: "databases/w2-research-02-markdown-dossier",
+    route: "/{prefix}/databases/research/targets",
+    dependsOn: ["ui/src/components/records/RecordDocumentSection.tsx", "ui/src/components/records/RecordDetailContent.tsx"],
+    viewport: { width: 1280, height: 720 },
+  },
+  {
+    name: "databases/w2-research-03-filtered-table-view",
+    route: "/{prefix}/databases/research/targets",
+    dependsOn: ["ui/src/components/records/RecordTableView.tsx", "ui/src/components/records/RecordFilterSortToolbar.tsx"],
+    viewport: { width: 1280, height: 720 },
+  },
 ];
 
 // Hand-authored diagrams that live under the screenshots tree so they deploy with
@@ -1836,6 +1920,10 @@ export const STATIC_DIAGRAMS = new Set([
   "heroes/github-app-bot-identity-tutorial-hero",
   "heroes/slack-hero",
   "heroes/boundless-connector-hero",
+  "heroes/databases-hero",
+  "heroes/databases-content-tracker-hero",
+  "heroes/databases-request-triage-hero",
+  "heroes/databases-research-base-hero",
 ]);
 
 /**
