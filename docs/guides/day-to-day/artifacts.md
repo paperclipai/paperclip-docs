@@ -6,7 +6,7 @@ seo_description: Documents, images, video, and exports from every task in one pl
 
 # Artifacts
 
-As your agents work, they don't just leave comments — they produce things. A drafted document, a generated image, a rendered video, a CSV export, a file they attached to an issue. Those tangible outputs are **artifacts**, and the **Artifacts** page is the one place where you can see every one of them across your whole company, without opening each issue to go hunting.
+As your agents work, they don't just leave comments — they produce things. A drafted document, a generated image, a rendered video, a CSV export, a file they attached to an issue. Those tangible outputs are **artifacts**, and the **Library** page is the one place where you can see every one of them across your whole company, without opening each issue to go hunting.
 
 Think of it as your company's shelf of finished and in-progress work product. If an agent made it while doing a task, it shows up here.
 
@@ -14,11 +14,13 @@ Think of it as your company's shelf of finished and in-progress work product. If
 
 ## What counts as an artifact
 
-An artifact is something an agent produced in the course of doing work. Paperclip pulls three kinds of output into the Artifacts page and presents them as one unified list:
+An artifact is something an agent produced in the course of doing work. Paperclip pulls three kinds of output into the Library and presents them as one unified list:
 
 - **Documents** — keyed documents an agent wrote or revised on an issue (for example a plan, a brief, or a report). System-managed documents are filtered out, so you only see the real deliverables.
 - **Attachments** — files attached directly to an issue, whether by an agent or by a person: images, PDFs, videos, CSVs, JSON, and so on.
 - **Work products** — results an agent handed back as the formal output of a task, including ones that point at an attached file.
+
+The Library also lists the pull requests and previews saved on your tasks, next to the files.
 
 Each artifact carries the context you need to make sense of it: the issue it came from, the project (when there is one), the agent that created it, and when it was last updated. Each one links straight back to the exact spot on the originating issue, so one click takes you from the shelf to the source.
 
@@ -26,11 +28,11 @@ Artifacts are scoped to the company you're viewing. Switch companies and you see
 
 ---
 
-## Opening the Artifacts page
+## Opening the Library
 
-Open **Artifacts** from the left sidebar. By default it shows your company's artifacts grouped by task (more on that below), most recently updated first, and it loads more as you scroll.
+Open **Library** from the left sidebar. In the [Coordinator workspace](../../experimental/coordinator-workspace.md#the-sidebar), it's under **More**. By default it shows your company's artifacts grouped by task (more on that below), most recently updated first, and it loads more as you scroll.
 
-When there's nothing to show yet, the page says so plainly — for a brand-new company, **Tasks** says "No artifact stacks yet." and **All files** says "No artifacts yet. Outputs attached to tasks will appear here." Once your agents start completing work, the shelf fills in on its own.
+When there's nothing to show yet, the page says so plainly: for a brand-new company, it reads "Nothing here yet. Files, pull requests and previews from your tasks will appear here." A view such as **Images** with nothing in it yet reads "Nothing of this type yet." Once your agents start completing work, the shelf fills in on its own.
 
 ---
 
@@ -39,8 +41,10 @@ When there's nothing to show yet, the page says so plainly — for a brand-new c
 A single row of views decides what the shelf shows:
 
 - **Tasks** — one tile per task (the default).
-- **All files** — every artifact as its own tile, with no grouping.
+- **Everything** — every item as its own tile, with no grouping, pull requests and previews included.
+- **Pull requests** and **Previews** — just the pull requests, or just the previews, saved on your tasks.
 - **Images**, **Videos**, **Documents**, **Text**, **Files** — the same flat list, narrowed to one type. **Files** is anything that isn't an image, video, or text-like file.
+- **Uploads** — files that people, not agents, attached to tasks.
 
 Pick a view to focus. For example, switch to **Videos** when you want to review every recorded result an agent produced, or **Documents** when you're catching up on written deliverables.
 
@@ -52,7 +56,7 @@ There's also a search box at the top. Type a few words and the list narrows to a
 
 A single task can produce several artifacts, and a big piece of work can fan out across many sub-tasks. To keep that from becoming an undifferentiated wall of files, the **Tasks** view groups outputs into **stacks**.
 
-A task with several artifacts shows as a paper stack with its newest artifact on top. Under it you see the task's title, its identifier, how many artifacts it holds (for example "3 Artifacts"), and when it was last updated. Click the stack to see just that task's artifacts; an **All stacks** link takes you back to the overview. A task with just one artifact is a single tile that opens that artifact directly.
+A task with several artifacts shows as a paper stack with its newest artifact on top. Under it you see the task's title, its identifier, how many artifacts it holds (for example "3 items"), and when it was last updated. Click the stack to see just that task's artifacts; an **All tasks** link takes you back to the overview. A task with just one artifact is a single tile that opens that artifact directly.
 
 ![The Artifacts page on the Tasks view: document tiles for the Launch email draft (LAR-37) and Launch plan (LAR-36), a stack of ad creatives (LAR-26, 6 Artifacts), then an HTML file, the Pricing memo and a CSV file](../../user-guides/screenshots/light/artifacts/stacks.png)
 
@@ -88,7 +92,7 @@ Click an image, a video, a document, or a text file attached to a task to previe
 
 ## Reaching artifacts from a task
 
-The Artifacts page is the company-wide shelf. Sometimes you're already inside one task and just want to see what *this* task produced — without going back out to the shelf and filtering your way in.
+The Library is the company-wide shelf. Sometimes you're already inside one task and just want to see what *this* task produced — without going back out to the shelf and filtering your way in.
 
 The task's properties panel has an **Artifacts** tab for exactly that. It's one flat list of compact rows, newest first, below a **Documents** section for the task's general documents. Each row shows the artifact's name and a few details, such as its size and date, so you can scan what came out of the task and open what you need:
 
@@ -116,7 +120,7 @@ Implementation reference: [artifact cards](https://github.com/paperclipai/paperc
 
 > **Note:** if your instance has switched back to the old layout with **Classic Task Interface** (under **Legacy** in **Settings → Experimental**), there's no Artifacts tab — a task's attachments stay in the **Attachments** section on the task page. See [Experimental features](../../experimental/overview.md).
 
-Either way, the Artifacts page remains the place to see everything at once, across every task and project. See [Issues](./issues.md#tabs-in-the-properties-panel) for the rest of what those tabs hold.
+Either way, the Library remains the place to see everything at once, across every task and project. See [Issues](./issues.md#tabs-in-the-properties-panel) for the rest of what those tabs hold.
 
 ### Files in the task thread
 
@@ -267,7 +271,7 @@ Every instance gets the tiles and rows described above, and there's no setting f
 
 It changes how artifacts look, not what they are. Your artifacts, search, and links stay the same. Here's what differs.
 
-**On the Artifacts page**, a row of type filters (**All**, **Images**, **Videos**, **Documents**, **Text**, **Files**) stands in for the views, and a **Group artifacts** button next to the search box (**None**, **Task**, or **Parent task**) alone decides between stacks and a flat grid. Each stack is a card showing its task, how many artifacts it holds, and a preview of its first artifact. Your type filter stays applied as you move in and out of a stack. Cards preview their contents: documents as readable plain text, text files as a short excerpt, images and videos visually, and other files as a generic File placeholder. A card from a real file also lets you open it in a new tab or download it.
+**On the Library page**, a row of type filters (**All**, **Pull requests**, **Previews**, **Images**, **Videos**, **Documents**, **Text**, **Files**, **Uploads**) stands in for the views, and a **Group artifacts** button next to the search box (**None**, **Task**, or **Parent task**) alone decides between stacks and a flat grid. Each stack is a card showing its task, how many artifacts it holds, and a preview of its first artifact. Your type filter stays applied as you move in and out of a stack. Cards preview their contents: documents as readable plain text, text files as a short excerpt, images and videos visually, and other files as a generic File placeholder. A card from a real file also lets you open it in a new tab or download it.
 
 **In a task's Artifacts tab**, outputs are grouped by the run that produced them, newest run first, under the name of the agent that ran it. Each output gets its own full-width card:
 
@@ -290,8 +294,8 @@ Markdown and plain-text attachments get an **Open in tab** button. When an agent
 
 ## A quick mental model
 
-- **Artifacts page** — every output your agents produced, company-wide, in one place.
-- **Views** — one tile per task, every file, or just images, videos, documents, text, or files.
+- **Library** — every output your agents produced, company-wide, in one place.
+- **Views** — one tile per task, everything, or just pull requests, previews, images, videos, documents, text, files, or uploads.
 - **Stacks** — artifacts grouped by their task (or rolled up by parent task), so related outputs stay together.
 - **Tiles** — a sheet or print for each artifact, linking back to the issue it came from.
 - **File viewer** — a slide-over that opens a workspace file inline (with a side file browser), reachable from an inline file chip or file link an agent left in its writing.

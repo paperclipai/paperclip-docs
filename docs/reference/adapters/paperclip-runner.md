@@ -55,6 +55,8 @@ OpenCode works differently on a Mac reached over SSH: a new OpenCode agent gets 
 
 Some environment plugins run Paperclip Runner themselves. On one of those [plugin environments](../../experimental/environments.md), a Codex, Claude Code, OpenCode, Pi, or Grok Build agent gets Paperclip Runner with no platform check, and the Legacy runner isn't available.
 
+Those environments need an isolated Runner home, and an AI connection chosen for the agent unless it uses Paperclip Cloud's starter-trial inference. ACP Cursor, Kimi Code, and Pi agents in an isolated Runner home are another exception: they can use a credential from the agent's or the environment's environment variables instead, such as `CURSOR_API_KEY`, `KIMI_API_KEY`, or a single provider key like `OPENROUTER_API_KEY` for Pi, as long as no other AI credential variable is set. See [Environments](../../experimental/environments.md#caveats).
+
 ### Pick a runner yourself
 
 The agent form, onboarding, and built-in agent setup no longer have a **Runner** control. A new agent gets the automatic choice. Saving an existing agent keeps its runner unless you change its **Harness**: switching to Codex, Claude Code, OpenCode, or Pi picks the runner automatically again. **Advanced** only appears there when other settings are left to show.
@@ -235,6 +237,8 @@ A script stays within these limits:
 - It can make up to 50 tool calls.
 - It can't call `paperclip_finish`, `paperclip_block`, or `run_paperclip_script` itself.
 - When the task isn't in Auto (`standard`) mode, or the agent passes `readOnly: true`, it can call read-only tools only. These include the read actions of Paperclip's built-in Slack tools assigned to the run, and Railway's hosted log read (`get-logs`) unless Railway marks that tool as a write.
+
+When the run has the `call_api` tool, a script can also read one complete JSON response with `paperclip.getApiJson({ operationId, pathParams, query })`, which returns `data` and `pagination`. For the company task list, the tool's description tells the agent that `sortField` takes `updated`, `created`, or `id`. If a GET is refused with `400` and a JSON `error` message, the script's error includes that message, for example *API GET failed (400): sortField must be 'updated', 'created', or 'id' when provided*, so the agent can fix its query.
 
 If a script calls a tool that isn't available to the run, the script gets an error that points it at `paperclip.tools()`, such as *paperclip_runner_tool_not_advertised: Tool "<name>" is unavailable. Run `return paperclip.tools()` to find a current tool name.*
 

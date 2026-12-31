@@ -77,9 +77,13 @@ Photon's [connection and routing guide](https://photon.codes/docs/spectrum-ts/pr
 | An enrolled sender messages the line | A task is created for the connected agent |
 | They keep replying | The conversation continues on the same task |
 | A message arrives in an enabled group, on a dedicated line | Routed to the connected agent as group context |
-| The agent asks a question and you answer it on the task in Paperclip | The agent continues with your answer |
+| The agent asks a question, and you answer in Messages or on the task in Paperclip | The agent continues with your answer |
 
 When Paperclip accepts your message, it reacts to it with 👀 and shows a typing indicator in Messages.
+
+### Answer the agent's questions in Messages
+
+When the agent asks you something on the task, Paperclip can post the question in the conversation too, with any choices numbered. To answer, reply to that message, or send `/answer` with the reference the message shows, for example `/answer <reference> 2`. For a question that takes several choices, list the numbers separated by commas. When the agent asks several questions at once, Paperclip saves each answer as you go; finish with `/submit <reference>`. Only a linked sender can answer this way.
 
 When the agent's reply contains public `https` links, Paperclip sends each link as its own message after the text, so Messages can show a link preview bubble for it. This happens for up to three different links; a reply with more than three gets no preview bubbles.
 

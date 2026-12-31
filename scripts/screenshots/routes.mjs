@@ -1586,11 +1586,10 @@ export const CAPTURE_TARGETS = [
     dependsOn: ["ui/src/pages/ResponsibilityDetail.tsx"],
     readyText: "Trial-to-paid conversion reaches 14%",
     experimental: { enableResponsibilities: true },
-    steps: [{ click: { text: "Trial-to-paid conversion reaches 14%" } }, { waitFor: { text: "The bar", exact: true } }, { waitMs: 1500 }],
+    steps: [{ click: { text: "Trial-to-paid conversion reaches 14%" } }, { waitFor: { text: "Standards", exact: true } }, { waitMs: 1500 }],
     viewport: { width: 1440, height: 1100 },
-    // from the header to the bottom of the Projects card (Launch Campaign), below Routines and Skills
-    clip: { css: 'xpath=(//main//*[normalize-space(text())="Projects"])[last()]/ancestor::*[contains(@class,"rounded")][1]',
-      to: [{ css: 'xpath=//main//*[normalize-space(text())="Growth"]' }, { css: 'xpath=//main//*[normalize-space(text())="Trial-to-paid conversion reaches 14%"]' }], pad: 24 },
+    // the coordination view (always shown since #27677): header, Standards, Routines and the sections below
+    clip: { css: "main" },
   },
   {
     // Sidebar with the More flyout open; the crop ends just right of the flyout.

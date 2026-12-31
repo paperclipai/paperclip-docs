@@ -175,7 +175,7 @@ Opening a routine takes you to its page at `/routines/<routine-id>`. The page is
 Three controls sit at the top of the page. In a desktop-sized window they're in the bar next to the breadcrumbs; on a small screen they sit above the page on the right.
 
 - **Edit routine** — the pencil button. It opens the Edit dialog (see [Editing a routine](#editing-a-routine)).
-- **More routine actions** — the `⋯` menu with **Version history**, **Audit log**, and **Archive routine**. On an archived routine it offers **Restore routine** instead, which brings the routine back paused.
+- **More routine actions** — the `⋯` menu with **Version history**, **Audit log**, **Make private** (or **Make public** on a private routine; see [Keep a routine private](#keep-a-routine-private)), and **Archive routine**. On an archived routine it offers **Restore routine** instead of **Archive routine**, which brings the routine back paused, and no privacy item.
 - **Run now** — opens the same run dialog as the list row. This is the manual override. Once the run starts you'll see *Routine run started*.
 
 An archived routine has no Edit or Run now button.
@@ -187,14 +187,47 @@ The left column answers "what is this, and when does it run?":
 - **Title** — the routine's name. When a plugin manages the routine, a line under the title reads *Managed by* and the plugin's name. The plugin owns the routine's title, instructions, schedule, and assignee, and you change them in that plugin's settings. Agents are told not to rewrite or copy a plugin-managed routine, and to reply with a link to the plugin's settings page and the routine instead. When your hosting operator manages plugins for you, there's no settings page to link, so agents say that the hosting operator controls the plugin's settings and link the routine instead.
 - **Status** — a switch that turns the routine on (`Active`) or off (`Paused`). The label beside it reads `Active`, `Paused`, `Draft`, or `Archived`, and, except on a draft, a short note follows: when it runs next (for example "Next run tomorrow at 9:00 AM"), "Runs when a webhook arrives", "Checked each time the agent wakes up", "Only runs when you start it", "Run now still works" for a paused routine, or "No longer runs" for an archived one. A paused routine also tells you what it's skipping, such as *Scheduled runs are skipped until this routine is on.* A draft has no default agent, so its switch is off and greyed out, and the page offers **Choose a default agent** to turn it on.
 - **Repeats** — a row for each schedule and webhook, and one each for a standing check and an API trigger. See [Repeats: schedules, webhooks, and other triggers](#repeats-schedules-webhooks-and-other-triggers). A routine with no triggers reads *Doesn't repeat. Runs only when you start it.*
-- **Default agent** — the agent that does the work, linking to its page. A routine without one shows **Choose an agent**.
+- **Default agent** — the agent that does the work. Click it to switch agents, or to pick the model and effort the routine's tasks run with (see [Choose the model and effort](#choose-the-model-and-effort)). Without a default agent it reads **No default agent** (**Choose an agent** on an archived routine). On an archived routine it links to the agent's page instead, followed by the model and effort you picked, if any.
 - **Default responsible user** — see [The responsible user](#the-responsible-user).
 - **Project** — the routine's project, linking to its page, or "No project".
 - **Asks for** — shown when the routine has variables. Each one is listed with its default ("Usually …"), or as **Required** or **Optional**.
 - **Secrets** — shown when the routine has secrets. Only their names are listed.
 - **Run rules** — shown only when the routine's delivery settings differ from the defaults, in plain words. For example, "Queues every run, even while one is still working", "Skips a run while one is still working", "Catches up on runs missed while paused", or "Skips scheduled runs when nothing changed".
 
+On a private routine, a **Visibility** field shows a lock, **Private**, and who has access. See [Keep a routine private](#keep-a-routine-private).
+
 With the **Areas & Responsibilities dashboard** experimental setting on, a **Responsibility** field also lists the responsibilities of yours the routine falls under, whether directly or through its project. Responsibilities belong to one person, so teammates who open the same routine see their own.
+
+### Choose the model and effort
+
+By default, the tasks a routine creates run with the agent's own model and effort. To pick different ones for this routine, click the model part of **Default agent**:
+
+- Pick a model from the list, or type an exact model ID and choose **Use exact ID**. **Use agent default** goes back to the agent's own model.
+- Where the agent offers effort levels, drag the slider under **Model**. Its label, such as **High**, shows what you picked.
+- The **Reset to agent default** button puts both back.
+
+Your choice is saved right away, and tasks the routine creates from then on carry it. Picking a different agent clears the model and effort. Not every agent type offers a model choice; for those, **Default agent** shows only the agent.
+
+The **Default agent** picker in **Edit routine** works the same way, but saves with the rest of the form when you click **Save changes**. **Run now** has it too, under **Agent**: what you pick there applies to that one run, and the routine keeps its saved choice.
+
+### Keep a routine private
+
+A routine is open to everyone in the company until you make it private, though one in a private project stays hidden from people who can't see that project. To make it private, open the `⋯` menu and choose **Make private**. You'll see *Routine is now private*.
+
+A private routine shows up only for:
+
+- its responsible user and the person who created it
+- the agent that runs it and the agent that created it
+- members of the team that owns it
+- the people, agents, and teams you share it with
+
+When an agent works for a person, both of them need access. Everyone else doesn't see the routine in the list and can't open it. Tasks a private routine creates are private too, and they're shared with the routine's owner team and everyone you've shared the routine with.
+
+To share it, click the **Visibility** row. The **Share** dialog lists who has access because of their role, such as **Owner**, **Creator**, **Owner team**, or **Assigned agent**, then everyone you've added. Pick someone under **Add a person, agent, or team** and choose **Add**. With [Teams](../../experimental/teams.md) turned on, you can add a whole team. To take someone off, use the bin icon next to their name.
+
+To open the routine to the company again, choose **Make public** from the `⋯` menu, or **Open to company…** in the **Share** dialog. Paperclip asks *Make this routine public?*: *"Everyone in the company will be able to see this routine, its instructions, and future runs. Existing private tasks created by this routine keep their privacy. Content already seen by others cannot be taken back."* Choose **Make public** to go ahead, or **Keep private**.
+
+Only the routine's responsible user or creator, a company owner or admin, an instance admin, or a lead of the routine's owner team can change its privacy or who it's shared with. For anyone else, **Make private** and **Make public** are greyed out. If you make a routine private and you're neither its responsible user nor its creator, Paperclip adds you to its access list so you keep seeing it.
 
 ### Instructions
 

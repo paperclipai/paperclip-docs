@@ -53,7 +53,7 @@ Want to hand off work right away? A **New task** button sits at the top, above *
 
 Looking for something? Click the search icon beside the organization menu, at the very top of the sidebar. It opens the same quick search as ⌘K (Ctrl+K), covering tasks, agents, and projects.
 
-Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas & Responsibilities dashboard** experiment is on), **Projects**, **Routines**, **Artifacts**, **Databases** (when the **Record Databases** experiment is on), **Agents**, **Skills**, **Plugins**, **Audit**, and **Settings**. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. A pinned page leaves the **More** menu, and once every page is pinned, **More** disappears. To take one back off, hover its pinned link and click its unpin icon, and it returns to **More**.
+Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas & Responsibilities dashboard** experiment is on), **Projects**, **Routines**, **Library**, **Databases**, **Agents**, **Skills**, **Plugins**, **Audit**, and **Settings**. Hover any of them and click the pin to add it to your pinned links, which sit just after **Inbox** and above **More**. A pinned page leaves the **More** menu, and once every page is pinned, **More** disappears. To take one back off, hover its pinned link and click its unpin icon, and it returns to **More**.
 
 **Plugins** starts out pinned. You can unpin it like any other page.
 
@@ -85,7 +85,9 @@ You still get [one conversation per agent](agent-chat.md#one-conversation-per-ag
 
 - To talk to someone else, pick them in the contact list beside the conversation. See [Opening a chat](agent-chat.md#opening-a-chat) for what the list shows. Opening a contact doesn't create anything; Paperclip only creates a new chat when you actually send something.
 - The side panel starts closed. Open it when you want it, and it remembers the tabs you chose.
-- The panel's **Tasks** tab lists only the tasks *created from this conversation*, with a search box, a status filter, and sort options (**Newest first**, **Oldest first**, **Title**). They stay listed even if someone reassigns them.
+- The panel's **Tasks** tab lists only the tasks *created from this conversation*, newest first, in groups: **Waiting on you**, **Working**, **Idle**, **Not started**, and **Resolved**. **Not started** and **Resolved** start folded. Each task shows its status, its ID, and why it's in its group, such as *Ready for your review* or *Waits for PC-12*. They stay listed even if someone reassigns them.
+- Search sits at the top of the tab (*Search tasks or IDs…*), next to the update menu that sets what the agent tells you in the chat, **Results** or **Only when needed**. See [Getting results back](agent-chat.md#getting-results-back).
+- Click a task in the tab and it opens right in the panel, with a **Tasks** breadcrumb to take you back to the list.
 - A link to another chat in a message shows up as **Chat with** followed by the agent's name, and opens that conversation.
 
 ## Turning a conversation into tasks
@@ -96,7 +98,7 @@ Want to read a draft in full before you decide? Click its title to open it in a 
 
 ![A chat with Mira: after a short exchange, a Suggested Task card lists two draft tasks, both selected, with Reject, Revise…, and Create buttons](../user-guides/screenshots/light/chat/conversation-proposal.png)
 
-A proposal isn't a task. Nothing exists until you accept it. When you do, the card changes in place into compact links to the new tasks, each showing its status, its ID, and **Created**. If you've already told the agent to go ahead and create the task, it can skip the proposal and create it directly. That task shows up in the conversation as the same kind of compact card.
+A proposal isn't a task. Nothing exists until you accept it. When you do, the card changes in place into compact links to the new tasks, each showing its status, its ID, and **Created**. If you've already told the agent to go ahead and create the task, it can skip the proposal and create it directly. That task shows up as a row with its status icon and title. A row for a task that's running ends in moving dots, and one that's waiting on you says why.
 
 Unless you name someone else, a task created from a conversation is assigned to the agent you're chatting with. See [who gets the task](agent-chat.md#who-gets-the-task).
 
@@ -105,7 +107,7 @@ Unless you name someone else, a task created from a conversation is assigned to 
 Decisions follow the task wherever it shows up:
 
 - **Questions in the chat.** When a task created from a conversation needs your input, the question appears in that conversation: *"[agent] needs your input on [task]."* You can answer it right there. It's the same question that's in the task and in Inbox, so you only answer it once.
-- **Receipts.** Once a decision is recorded, the chat keeps a one-line receipt, such as **Approved**, **Changes requested**, or **Answers recorded**, with the task ID, the title, and how long ago it happened. Click it to jump back to the decision in the task.
+- **Receipts.** Once a decision is recorded, the chat keeps a quiet one-line receipt, such as **Approved**, **Changes requested**, or **Answers recorded**, with the title, the task ID (on wider screens), and how long ago it happened. A request that closed without anyone deciding it, such as one that expired, has its label in italics. Click the line to jump back to the decision in the task, or for an approval, to the approval's own page.
 - **Exact review targets.** If you approved a specific revision of a document, the receipt opens that revision rather than the latest one. If that revision can't be found anymore, the task says *"The reviewed revision is unavailable."*
 
 Cards that settle or get accepted animate briefly. If your system asks for reduced motion, they change without the animation.

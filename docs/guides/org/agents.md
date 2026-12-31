@@ -92,6 +92,15 @@ A few things to know:
 - **Each change is recorded.** Every updated agent gets a new entry in its [Agent history](#agent-history).
 - **It's list view only.** The org chart doesn't have checkboxes.
 
+### Upgrade an agent to a newer model
+
+When a clearly better version of an agent's model is among the models the agent can use, Paperclip suggests it. That's a newer version in the same model class, or the replacement for a model that has been retired. If the agent is on a stable model, Paperclip won't suggest a preview release.
+
+- In the list view, a small upgrade button appears before the model in the **Default model** column, for agents you could also bulk edit. Hover it to see *"<model> is available"*. Click it to see the current and the new model ID, then click **Upgrade agent** (or **Cancel**). The popover notes that the upgrade applies to future runs without interrupting active work, and the page confirms *"Upgraded <agent> to <model>."*
+- On the agent's [Harness / Runtime](#harness-runtime) page, a notice under **Model** reads *"<model> is available"* and explains why. Click **Upgrade to <model>** to put the new model in the **Model** field, then save the page as usual.
+
+On Codex, Claude Code, and Grok agents, a thinking effort the new model doesn't support is cleared when you switch.
+
 ### Creating a new agent from the list
 
 The **New Agent** button at the end of the toolbar opens the hiring flow described in the next section.

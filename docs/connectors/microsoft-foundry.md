@@ -10,6 +10,8 @@ Connect an Azure Microsoft Foundry project for model inference, hosted agent san
 
 > **Note:** Microsoft Foundry is behind an experimental instance setting (`enableAzureFoundry`), which is off by default. An instance administrator must enable it before the connector appears for setup.
 
+> **Sandboxes need a plugin.** Paperclip no longer ships the Azure Foundry sandbox provider (`paperclip.azure-foundry-sandbox-provider`). A hosted-agent or BYO AKS sandbox environment needs an installed plugin that provides the `azure-foundry` sandbox driver. When the image's `byoc` distribution plugin takes over that driver, Paperclip moves saved sandbox leases to it at startup and marks the old built-in plugin uninstalled.
+
 ## Before you connect
 
 - A Microsoft Foundry account with access to the resources you want agents to use.

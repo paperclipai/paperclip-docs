@@ -19,24 +19,30 @@ Think of it as the fast lane. Everything the palette does is reachable elsewhere
 
 Keyboard shortcuts are always available; you do not enable an experimental toggle first. Press **?** outside a text field to see the shortcut list. **/** focuses the current page's search when it has one, and otherwise opens quick search. Single-key shortcuts pause while you are typing or a modal dialog is open. The [shortcut handler](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/ui/src/hooks/useKeyboardShortcuts.ts) defines those boundaries.
 
-The search box is focused the moment it opens, so you can start typing straight away. Its placeholder — *"Search tasks, agents, projects…"* — is a hint at what it can find.
+The search box is focused the moment it opens, so you can start typing straight away. Its placeholder — *"Search tasks, agents, projects..."* — is a hint at what it can find.
 
 ---
 
 ## Jumping to a page
 
-Open the palette without typing anything and you'll see two ready-made groups: **Actions** and **Pages**.
+Open the palette without typing anything and you'll see ready-made groups: **Quick filters**, **Actions**, **Pages**, and **Settings**, followed by up to ten **Tasks**, **Agents**, and **Projects** each.
 
 The **Pages** group is a jump list for the main areas of your company:
 
-- **Dashboard**
-- **Inbox**, which reads **My work** and opens your personal task view in the standard Coordinator workspace, and in Classic when **Combined Inbox + Task List** is in effect
-- **Tasks**
-- **Projects**
-- **Goals**
-- **Agents**
-- **Costs**
-- **Activity**
+- **Dashboard** (the Areas & Responsibilities dashboard when that experiment is on)
+- **Chat**
+- **Inbox**, which opens the decision queue, and **My work**, which opens your own tasks. In the Classic workspace with **Combined Inbox + Task List** off, these are **Inbox** and **Decisions**.
+- **Tasks**, **Projects**, **Routines**, and **Routines Directory**
+- **Artifacts**, which opens the **Library** page, and **Databases**
+- **Goals**, and **Workspaces** when **Enable Isolated Workspaces** is on
+- **Agents**, **Skills**, **Skill Sources**, and **My Skills**
+- **Plugins** and **Approvals**
+- **Activity**, **Runs**, **Commentary**, **Costs**, **Budgets**, and **Timeline**
+- **Search** and **Companies**
+
+The **Settings** group takes you straight to a settings page: **Settings**, **Profile**, **Members**, **Teams** (when the Teams experiment is on), **Secrets**, **Environments**, **Connections**, **Access**, **Export**, **Import**, **Experimental**, **System plugins**, and **Adapters**. When the hosting operator hides one of these settings pages, the palette leaves it out too, except for **Settings** and **Connections**, which are always listed.
+
+You don't have to scroll to find one. Each entry also answers to related words, so typing *billing* finds **Costs**, and *api keys* finds **Secrets**.
 
 Use the arrow keys to move down the list and **Enter** to go, or just click. No typing required.
 
@@ -52,7 +58,9 @@ The **Actions** group runs common create-flows without leaving the page you're o
 | **Create new agent** | Opens the new-agent flow. |
 | **Create new project** | Takes you to Projects to start a new one. |
 
-One more action appears only when it's relevant: while you're on an issue's detail page (and your instance has the experimental file viewer turned on), the palette also offers **Open file in this issue…**, bound to `g f`.
+One more action appears only when it's relevant: while you're on an issue's detail page (and your instance has the experimental file viewer turned on), the palette also offers **Open file in this issue...**, bound to `g f`.
+
+The **Quick filters** group adds a search filter to what you've typed: `assignee:me`, `is:open`, or `updated:>7d`.
 
 ---
 
@@ -60,13 +68,17 @@ One more action appears only when it's relevant: while you're on an issue's deta
 
 Start typing and the palette switches into search mode, pulling results from across your company. Matches are grouped so you can tell at a glance what you've found:
 
-- **Projects** — projects whose name or description match what you typed. These are promoted to the top so a project is always easy to reach (more on the ranking below).
+- **Agents** — agents whose name, URL key, title, or role match, at the very top. Up to eight are shown.
+- **Projects** — projects whose name or description match what you typed. These are promoted ahead of tasks and actions (more on the ranking below).
 - **Tasks** — issues that match your query.
-- **Agents** — agents whose names match.
 
 ![The command palette with "fam" typed in, showing the Family Plans project at the top under Projects and the matching tasks LAR-4, LAR-25, LAR-12 and LAR-22 under Tasks](../../user-guides/screenshots/light/command-palette/results.png)
 
-At the top of the results you'll also see a **Search all** option. If the quick matches aren't quite what you're after, choose it — or just press **Enter** when the quick list is empty — to run a full search across everything and land on the dedicated search results.
+**Pick an agent to open its chat.** Every agent row, whether you typed or not, reads **Chat** on the right and takes you straight to a conversation with that agent rather than to its profile.
+
+Agent matches rank much like projects: an exact name or URL key first, then a name or URL key that starts with what you typed, then one that contains it, then a match on title or role, and finally a loose match where your letters appear in order in the name.
+
+Right below any agent matches you'll also see **Search all for "…"**. If the quick matches aren't quite what you're after, choose it — or press **Enter** when the quick list is empty, or **⌘Enter** (**Ctrl+Enter**) at any time — to run a full search across everything and land on the dedicated search results.
 
 If nothing matches yet, the palette tells you so and nudges you to press **Enter** to search all, or keep typing to refine.
 
@@ -84,7 +96,7 @@ The palette ranks project matches so the most likely one floats up first:
 4. A match on the project's **description**.
 5. A loose match where your letters appear in order in the name (handy for quick abbreviations — typing `mkw` can find *Marketing Website*).
 
-It keeps the best few project matches and, when projects are showing, trims the task list slightly so the projects it found don't get pushed off the screen. Archived projects are left out.
+It keeps up to five project matches and, when projects or agents are showing, trims the task list from ten to six so the matches it found don't get pushed off the screen. Archived projects are left out.
 
 ---
 

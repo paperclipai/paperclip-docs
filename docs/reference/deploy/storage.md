@@ -186,4 +186,51 @@ In the [file viewer](../../experimental/file-viewer.md), a remote workspace says
 
 ---
 
+## A company's own bucket (experimental)
+
+Want one company's files to live in a bucket that company controls, instead of in the instance's storage? You can give a company its own AWS S3 or S3-compatible bucket, or an Azure Blob container. Other companies keep using the instance's storage.
+
+**Turn it on first.** An instance admin turns on **Company BYO Object Storage** under **Settings → Experimental**. It's off by default. While it's off, the routes below answer `422` with `byoc_storage_disabled`, and turning it off later sends object reads and writes back to the instance's storage.
+
+There's no screen for the bucket itself yet: you set it up through the API. A board user who belongs to the company but isn't an instance admin gets `403` with `Instance admin access required` (a viewer trying a change gets `Viewer access is read-only` first).
+
+| Route | What it does |
+|---|---|
+| `GET /api/companies/{companyId}/storage-backend` | Shows the company's setup: `enabled`, `effectiveProvider` (the storage the company uses right now), and `backend` (the saved bucket, or `null`). Secrets come back only as `configuredCredentials` flags such as `hasSecretAccessKey`. |
+| `PUT /api/companies/{companyId}/storage-backend` | Saves or replaces the company's bucket and returns the same shape as `GET`. |
+| `POST /api/companies/{companyId}/storage-backend/probe` | Tests a bucket. Send `{}` to test the saved one, or a full `PUT` body to test one before you save it. |
+| `DELETE /api/companies/{companyId}/storage-backend` | Removes the company's bucket and answers `{ "deleted": true }`, or `false` when there was none. |
+
+The `PUT` body takes:
+
+- `provider` — required; `s3` or `azure_blob`.
+- `config` — required. For `s3`: `bucket` (required), `region` (defaults to `us-east-1`), `endpoint`, `forcePathStyle`, and `keyPrefix`. For `azure_blob`: `authMode` (`shared_key` or `entra_service_principal`) and `containerUrl` (both required), plus optional `accountName`, `containerName`, and `keyPrefix`. `entra_service_principal` also needs `tenantId` and `clientId`.
+- `credentials` or `secretRefs` — one or the other, not both. `credentials` holds the raw values (`accessKeyId`, `secretAccessKey`, and optionally `sessionToken` for S3; `accountKey` or `clientSecret` for Azure), and Paperclip saves them as company secrets. `secretRefs` points at company secrets you already have. When you leave both out, the credentials saved for the same provider (and, for Azure, the same `authMode`) are kept.
+- `status` — `active` (the default) or `disabled`. A `disabled` bucket stays saved, but the company uses the instance's storage.
+- `fallbackReadDefault` — defaults to `true`. When a file isn't found in the company's bucket, Paperclip looks for it in the instance's storage, so files saved before the switch stay readable.
+- `skipPreflightProbe` — set to `true` to save an active bucket without testing it first.
+
+```sh
+curl -X PUT "$PAPERCLIP_URL/api/companies/$COMPANY_ID/storage-backend" \
+  -H "Authorization: Bearer $PAPERCLIP_BOARD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "provider": "s3",
+    "config": { "bucket": "acme-paperclip", "region": "eu-west-1", "keyPrefix": "paperclip" },
+    "credentials": { "accessKeyId": "AKIA…", "secretAccessKey": "…" }
+  }'
+```
+
+**Paperclip tests the bucket before it saves an active one.** It writes a small object, reads it back, checks it, and deletes it, within 20 seconds. If that fails, nothing is saved and you get `422` with `storage_backend_probe_failed`: *"Company storage backend probe failed (s3): verify bucket/container existence and read/write/delete permissions."* So the credentials need to put, read, and delete objects. A successful probe returns `ok`, `provider`, `objectKey`, `verifiedSha256`, `latencyMs`, and `probedAt`. Probing with `{}` when the company has no saved bucket answers `404` with `No storage backend is configured for this company`.
+
+**Endpoints have to use HTTPS.** An S3 `endpoint` that isn't HTTPS, that carries credentials, a query, or a fragment, or that points at `localhost` or a `.local` or `.internal` host is refused with `422`, and so is one that resolves to a private network address. An Azure `containerUrl` must use HTTPS too, without credentials, a query, or a fragment.
+
+**Deleting a file deletes both copies.** When a company has its own bucket, deleting a file also removes any older copy of it from the instance's storage, whatever `fallbackReadDefault` says.
+
+Each successful save, probe, and removal is recorded in the company's activity log as `company.storage_backend.updated`, `company.storage_backend.probed`, or `company.storage_backend.deleted`.
+
+Plugins can read this setup too, and prepare upload and download links for computer snapshots in the company's bucket: see [`ctx.storageBackends`](../plugins/sdk.md#plugin-context) in the plugin SDK.
+
+---
+
 > **Tip:** If a local upload disappears after a restart, check whether you were running inside a container or another ephemeral environment without the bind mount you expected.

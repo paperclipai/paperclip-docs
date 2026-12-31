@@ -16,7 +16,8 @@ A routine does not do the work itself. It creates a run, and that run usually cr
 
 A routine ties together:
 
-- the agent that owns the work
+- the agent that owns the work, and optionally the model and effort it runs with
+- who can see it: `open` or `private` (see [Private routines](#private-routines))
 - the project, goal, and optional parent issue context
 - the title and description template for the execution issue
 - the trigger or triggers that start runs
@@ -123,7 +124,9 @@ Returns one routine with:
 - current active execution issue
 - `canChangeResponsibleUser` — whether you can change the routine's responsible person
 
-This endpoint is company-scoped. If the routine is not in your company, the request is rejected.
+This endpoint is company-scoped. If the routine is not in your company, the request is rejected. A [private routine](#private-routines) you can't see returns `404` (`Routine not found`).
+
+The routine also carries `visibility` (`open` or `private`) and `assigneeAdapterOverrides` (`null` when none are saved).
 
 ---
 
@@ -141,6 +144,8 @@ Body:
 | `title` | yes | Routine name. Can use routine variables in the text. |
 | `description` | no | Human-readable routine description. Can also use variables. |
 | `assigneeAgentId` | yes | Agent who receives each run. |
+| `assigneeAdapterOverrides` | no | Run settings for that agent on the tasks the routine creates, such as the model and effort. See [Model and effort](#model-and-effort). |
+| `visibility` | no | `open` (default) or `private`. See [Private Routines](#private-routines). |
 | `projectId` | no | Project to associate with the routine. |
 | `goalId` | no | Goal to link routine-created work to. |
 | `parentIssueId` | no | Parent issue for routine-created execution issues. |
@@ -153,7 +158,7 @@ Body:
 | `variables` | no | Template variables for the routine title, description, and run payloads. |
 | `env` | no | Environment variables for the routine. Secret bindings are normalized before storage. See [Variables a plugin environment sets itself](#variables-a-plugin-environment-sets-itself). Only board users can send it; see [Who can set `env`](#who-can-set-env). |
 
-Agents can only create routines assigned to themselves. Board users can create routines for any agent they can assign.
+Agents can create routines assigned to themselves, or to an agent that reports directly to them when the person directing their run may assign the work (see [Agent Access Rules](#agent-access-rules)). Board users can create routines for any agent they can assign.
 
 Important behavior:
 
@@ -161,6 +166,7 @@ Important behavior:
 - assigned agents must belong to the same company and must not be terminated or pending approval.
 - if you mark a routine `active` without an assignee, the API will not leave it active.
 - if the title or description references variables, those variables must be valid and resolvable.
+- `assigneeAdapterOverrides` is only saved when the routine has an `assigneeAgentId`.
 - `responsibleUserId` is ignored on create. The server sets it: the signed-in user for a board request, or the user an agent's run or API key acts for. An agent stays the routine's creator. Without a bound user, the server falls back to the parent issue's user or the company's default.
 
 ### Example
@@ -280,7 +286,7 @@ All create fields are updatable. You can also send `responsibleUserId` to change
 
 Agent access is narrower than board access:
 
-- an agent can update routines assigned to itself, and routines the person its run acts for is responsible for (see [Agent Access Rules](#agent-access-rules))
+- an agent can update routines assigned to itself, routines the person its run acts for is responsible for, and routines run by an agent that reports directly to it when the person directing its run may assign the work (see [Agent Access Rules](#agent-access-rules))
 - changing who runs it needs that person to have `tasks:assign`, and so, on a routine it doesn't run, do turning it on and changing its schedule; otherwise the API returns `403`
 
 You can use this endpoint to:
@@ -291,6 +297,21 @@ You can use this endpoint to:
 - adjust variables or priority
 - turn the activity gate on or off
 - transfer the routine to another person with `responsibleUserId`
+- choose the model and effort with `assigneeAdapterOverrides`
+- make the routine private or open it again with `visibility` (see [Private Routines](#private-routines))
+
+### Model and effort
+
+`assigneeAdapterOverrides` holds the run settings the routine's agent uses on the tasks the routine creates. It's the same object a task's assignee overrides use, and it takes only two keys:
+
+| Key | Notes |
+|---|---|
+| `adapterConfig` | Adapter settings to override for this routine's tasks. The routine page writes the chosen model as `model`, and the effort under the key that agent's adapter reads. |
+| `useProjectWorkspace` | Boolean. |
+
+Any other key fails validation. Send `null` to clear the overrides. When you change `assigneeAgentId` without sending `assigneeAdapterOverrides`, the saved overrides are cleared, so one agent's model doesn't carry over to another. A change to the overrides is saved as a new routine revision.
+
+An agent that sends overrides setting a workspace command under `adapterConfig.workspaceStrategy` (`provisionCommand`, `runtimeProvisionCommand` or `teardownCommand`) gets `403` (`Agent keys cannot modify host-executed workspace commands (…)`), naming the fields it sent.
 
 ### Replace the schedule in the same change
 
@@ -332,6 +353,76 @@ Send `responsibleUserId` with the person's user ID, and `baseRevisionId` with th
 | `422` | The person isn't an active member of the company (`Responsible user must be an active company member`). |
 
 You can't clear a routine's responsible user: `null` or a blank value fails validation. The `routine.updated` activity entry records `previousResponsibleUserId` and `responsibleUserId`.
+
+---
+
+## Private Routines
+
+A routine is `open` by default: everyone in the company who can see its project can see it. Set `visibility` to `private` and only these can see it:
+
+- its responsible user and the user who created it
+- the agent assigned to it and the agent that created it
+- members of the team that owns it (`ownerTeamId`)
+- the people, agents, and teams on its access list (see below), including the members of a team on the list
+
+When an agent's run acts for a person, the person needs access too. Anyone else gets `404` (`Routine not found`) when they get, update, or run it, and the routine is left out of [List Routines](#list-routines).
+
+Tasks a private routine creates are private as well. Paperclip shares each one with the routine's owner team and with everyone on its access list.
+
+### Who can change privacy
+
+These changes need a user, not an agent:
+
+- changing `visibility`
+- on a routine that is private, or that the same request makes private, changing `assigneeAgentId`, `responsibleUserId`, or `ownerTeamId`
+- adding or removing access members
+
+An agent gets `403` (`User access required`). The user must be the routine's responsible user or creator, a company owner or admin, an instance admin, or a lead of the routine's owner team. Anyone else gets `403` (`Only the routine owner or a company admin can manage routine privacy`).
+
+When a user who is neither the responsible user nor the creator makes a routine private, Paperclip adds them to its access list. Changing only `visibility` doesn't create a routine revision. The `routine.updated` activity entry records `previousVisibility` and `visibility`.
+
+### List access members
+
+```http
+GET /api/routines/{routineId}/access-members
+```
+
+Anyone who can see the routine can call this. It returns the people, agents, and teams added to the routine's access list. The routine's responsible user, creator, assigned agent, and owner team have access without being on it. Each entry has:
+
+| Field | Notes |
+|---|---|
+| `id` | The entry's ID. Use it to remove the entry. |
+| `companyId`, `routineId` | Where the entry belongs. |
+| `subjectType` | `user`, `agent`, or `team`. |
+| `subjectId` | The user, agent, or team ID. |
+| `displayName` | The agent's or team's name, or the person's name or email. `Unknown` if none is found. |
+| `avatarUrl` | The person's picture, or `null`. |
+| `memberCount` | Teams only: how many members the team has. |
+| `createdAt` | When the entry was added. |
+
+### Add an access member
+
+```http
+POST /api/routines/{routineId}/access-members
+Content-Type: application/json
+```
+
+| Field | Required | Notes |
+|---|---|---|
+| `subjectType` | yes | `user`, `agent`, or `team`. |
+| `subjectId` | yes | The user, agent, or team ID. |
+
+The agent or team must belong to the routine's company, and a team must not be archived. A user must be an active member of the company. Otherwise the request returns `422` (`Routine access member must belong to this company`). On success it returns `201 Created` with the entry and records a `routine.access_member_added` activity entry.
+
+### Remove an access member
+
+```http
+DELETE /api/routines/{routineId}/access-members/{memberId}
+```
+
+`memberId` is the entry's `id`. It returns the removed entry and records `routine.access_member_removed`. An unknown entry returns `404` (`Routine access member not found`).
+
+Adding and removing need the same user and permissions as changing privacy (see [Who can change privacy](#who-can-change-privacy)). Entries on the list only affect who can see the routine while it's private.
 
 ---
 
@@ -648,6 +739,7 @@ Body:
 | `payload` | no | Arbitrary JSON payload stored on the run. |
 | `variables` | no | Explicit variable overrides. |
 | `projectId` | no | Overrides the routine's project for this run. |
+| `assigneeAdapterOverrides` | no | Model and effort for this run only; see [Model and effort](#model-and-effort). If you leave it out, the run uses the routine's saved overrides, unless you also name a different `assigneeAgentId`, in which case it uses none. |
 | `assigneeAgentId` | no | Overrides the routine's default assignee for this run. An agent that names a different agent here isn't starting its own work, so it needs the access in [Agent Access Rules](#agent-access-rules). On a routine with environment variables, an agent that names a different agent here gets `403` (see [Who can set `env`](#who-can-set-env)). |
 | `idempotencyKey` | no | Deduplicates repeated requests with the same source/trigger combination. |
 | `executionWorkspaceId` | no | Optional workspace binding for the created issue. |
@@ -1033,21 +1125,24 @@ No request body is needed. `{reaction}` is one of `done`, `check`, `thumbs_up`, 
 
 ## Agent Access Rules
 
-Agents can read routines in their company. They can create routines assigned to themselves, and manage routines assigned to themselves or routines the person their run acts for is responsible for. An agent acts for a person when that person directed its run: it's their own chat or a task they made, or their message woke it. Managing any other routine gets `403` (`Agents can only manage routines assigned to themselves, or routines the person they work for is responsible for`).
+Standard-trust agents can read routines in their company, apart from [private routines](#private-routines) and routines in private projects that they can't see; a low-trust agent sees only routines assigned to it in its allowed projects. They can create routines assigned to themselves, and manage routines assigned to themselves or routines the person their run acts for is responsible for. An agent acts for a person when that person directed its run: it's their own chat or a task they made, or their message woke it. Managing any other routine gets `403` (`Agents can only manage routines assigned to themselves, or routines the person they work for is responsible for`), unless it's a direct report's (see below) or the routine's owner team includes both the agent and the people its run acts for.
 
 | Operation | Agent | Board |
 |---|---:|---:|
 | List routines | ✅ | ✅ |
 | Get routine details | ✅ | ✅ |
-| Create routine | ✅ own only | ✅ |
-| Update routine | ✅ own, or its person's | ✅ |
-| Add trigger | ✅ own, or its person's | ✅ |
-| Update trigger | ✅ own, or its person's | ✅ |
-| Delete trigger | ✅ own, or its person's | ✅ |
-| Rotate trigger secret | ✅ own, or its person's | ✅ |
+| Create routine | ✅ own, or a direct report's | ✅ |
+| Update routine | ✅ own, its person's, or a direct report's | ✅ |
+| Add trigger | ✅ own, its person's, or a direct report's | ✅ |
+| Update trigger | ✅ own, its person's, or a direct report's | ✅ |
+| Delete trigger | ✅ own, its person's, or a direct report's | ✅ |
+| Rotate trigger secret | ✅ own, its person's, or a direct report's | ✅ |
 | Restore revision | ✅ own, or its person's | ✅ |
-| Manual run | ✅ own, or its person's | ✅ |
+| Manual run | ✅ own, its person's, or a direct report's | ✅ |
 | Fire public trigger | ✅ if the HTTP signature matches | ✅ |
+| Change privacy or access members | ❌ | ✅ see [Who can change privacy](#who-can-change-privacy) |
+
+**A direct report's routines.** An agent can also create a routine for, and manage the routines of, an agent that reports directly to it (an agent that isn't terminated, whose `reportsTo` is the calling agent). This needs a standard-trust agent whose run a person directed, and that person must be an active company owner or admin, or have `tasks:assign`. With that, the agent can also turn the routine on, change its schedule, change its triggers, start a run, and hand the routine to itself or to another of its direct reports. Without a directing person who may assign, a standard-trust agent gets `403` (`Agents can only manage routines assigned to themselves`) when it creates one.
 
 Changing who runs a routine (taking it over or handing it on) always needs the person the agent acts for to have `tasks:assign`, as it would for a person. On a routine the agent doesn't run, so do turning it on, changing its schedule, adding, changing, or deleting a trigger, restoring a revision, and starting a run. Otherwise the agent gets `403` (`Agents can change who runs a routine, turn it on or change its schedule only on routines they run, unless the person they act for may assign tasks`). An agent can only restore a revision in which it runs the routine itself; any other gets `403` (`Agents can only restore routine revisions assigned to themselves`). An agent's change, other than only moving the routine to another folder, is saved as a new routine revision. When the agent acts for the routine's responsible person, the `routine.updated` activity entry records that person as `onBehalfOfUserId`.
 

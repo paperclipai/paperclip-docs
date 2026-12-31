@@ -41,15 +41,21 @@ Everything is still there. It just moved.
 
 Your own messages sit on the right in a solid accent bubble. Everyone else sits on the left with an author header. For an agent that's its icon and its name. For another person it's their name and profile picture, or their initials. So when a teammate comments on the same task, their message looks like theirs, not yours. Want to talk to an agent? On a task, click its name or icon to open your [chat](agent-chat.md) with that agent. In an Agent Chat conversation, the same click opens the agent's overview page instead. The name at the top of a turn works the same way. System notices are quiet. Once a message is sent, its bubble shows its timestamp underneath.
 
-Want to reuse something you wrote? On your own messages, a **Copy message** icon sits just left of the time. It appears when you hover or tab to the message, and stays visible on touch and small screens. It copies the message's original Markdown.
+Want to reuse something you wrote? On your own messages, a row under the bubble holds the time, followed by the message's tools: **Reply**, **Add reaction**, and **Copy message**. The row appears when you hover over or tab to the message, and stays visible on touch screens. **Copy message** copies the message's original Markdown.
 
-Sent something too soon? You can take back your last message. While it's the latest message a person has sent in the thread, an **Undo to this point** icon sits next to **Copy message** on it. Click it, then click **Undo** in the **Undo to this point?** dialog. Your message goes back into the composer with its attached files, ahead of anything you'd already typed there, and replies to it are removed from the conversation. If the agent is still working, the dialog warns you that it will be stopped first, and Paperclip stops it before undoing. As the dialog says, *"Only the conversation is undone. Files, tasks and anything else the agent changed stay as they are."*
+**Reply to one message in particular.** Click **Reply** on a message, yours or an agent's. The composer shows **Replying to** and the author's name (or *yourself*) with the start of that message, and **Cancel reply** drops it. Your sent message then shows a line with the author's name and the start of the message you replied to. Click the line to jump back to that message.
+
+**React with an emoji.** **Add reaction** offers eight quick reactions: 👍 ❤️ 🎉 😄 👀 ✅ 🙏 👎. Reactions sit under the message as small pills, with a count when more than one person or agent chose the same one. On your own text messages, the pills overlap the bubble's lower edge. Hover a pill to see who reacted, and click it to add or take back your own. If a reaction can't be saved, you see **Reaction not saved**.
+
+Sent something too soon? You can take back your last message. While it's the latest message a person has sent in the thread, an **Undo to this point** icon sits in that row, just before **Reply**. Click it, then click **Undo** in the **Undo to this point?** dialog. Your message goes back into the composer with its attached files, ahead of anything you'd already typed there, and replies to it are removed from the conversation. If the agent is still working, the dialog warns you that it will be stopped first, and Paperclip stops it before undoing. As the dialog says, *"Only the conversation is undone. Files, tasks and anything else the agent changed stay as they are."*
 
 The icon doesn't appear while your message is still sending or queued, for a `/new` command, for a message that came in from a chat channel, or once someone has answered a question or card in the thread since you sent it. It's also on your messages in [Agent Chat](agent-chat.md), and it isn't on the classic task page.
 
 Links stay easy to scan. A pasted GitHub pull request, issue, or repository link shows a short label such as `owner/repo#123` with its own icon, and the full address is in the tooltip. A link you've given your own text keeps that text. A link to one of the task's documents inside a sentence sits in the line as a small chip.
 
 A Mermaid diagram in a message shows as a drawing. Click it to open it in a larger viewer, where you can zoom in and drag it around.
+
+Images stay where they were written. When a message has an image between two paragraphs, the bubble shows it in place, and clicking it opens the gallery. Images that only come at the end of a message, such as screenshots you attached, show in a row under the text instead. An agent on [Paperclip Runner](../reference/adapters/paperclip-runner.md) whose harness returns a PNG, JPEG, WebP, or GIF image in its reply, such as Claude, gets that image saved to the task's attachments and shown in its message.
 
 An agent's message can contain a Paperclip link on a host the agent invented, such as `https://paperclip/…`, `https://paperclip.local/…`, or `http://localhost/…`. That address wouldn't open for you. So when an agent posts a message on a task, Paperclip turns links like these into relative links when they point at a known Paperclip page or an `/api` path, so they open on the same address as the page you're viewing. The made-up hosts it recognizes are `paperclip` on its own and `paperclip.local`, `paperclip.localhost`, `paperclip.internal`, `paperclip.test`, `paperclip.example`, `paperclip.invalid`, or `paperclip.lan`, along with any subdomain of those dotted names (such as `app.paperclip.local`). Any other loopback link (`localhost` or a name ending in `.localhost`, `127.…`, `0.0.0.0`, or `[::1]`) might be a real app the agent is running, so it only changes when it points at a page under your own company's prefix, never at an `/api` path. Paperclip doesn't change links to other sites, links to your instance's own public address, or links inside code.
 
@@ -90,6 +96,8 @@ Each tool call is one compact row: an icon for the kind of tool, what it did, an
 The row also tells you how it went. A command carries an exit chip, grey for `exit 0` and red for anything else, and a row shows how long the call took when the harness reports it. A call that a policy or rule refused reads **Blocked** and gives the reason in red.
 
 Click a row to expand its result. If the call edited a file, the row carries a `+34 −3` count and expands to the diff for that edit, with added lines in green and removed lines in red. A long diff shows **Show 12 more lines**. When a turn's edits ran with diffs like these, the turn ends with a **Changed in this turn** card listing each file and its counts. Open a file there to read its diff, or use **Expand all** when there are several.
+
+Long lines in a diff stay on one line, and you scroll sideways to read them. Click **Wrap** above the diff to wrap them instead, and click it again to turn wrapping off. The same **Wrap** button sits on a routine's **Instructions diff**. Your choice applies to every diff with a **Wrap** button and is remembered in this browser.
 
 Where an agent had to ask permission for a call, the expanded row shows the outcome, such as **Permission allowed**.
 
@@ -146,6 +154,14 @@ When an agent saves a new company skill during the task, a **Skill created** car
 
 If you answer a card while the agent is still mid-run, your response waits in the queue above the composer until the run ends — or until you **Steer** or **Interrupt** to deliver it sooner. See [Answering a card while the agent is still working](../guides/day-to-day/issues.md#answering-a-card-while-the-agent-is-still-working).
 
+### Timers
+
+An agent can set a timer to come back to the task or chat later, for example to check on a deploy in an hour. A task can have several timers at once. When a timer's time comes and the task is assigned to an agent, Paperclip wakes that agent with the note the timer carries.
+
+Each timer leaves a quiet line in the thread at the point it was set: **Scheduled**, the time it fires, and its name. Use **Reschedule** to pick a new time (it has to be in the future, or you see *Pick a future time.*) or **Cancel** to call it off. Once it has gone off, the line reads **Done** with its time, or **Cancelled**.
+
+While any timer is waiting, a small clock with a count sits at the top of the page. Click it for **Scheduled timers**, where each one has **Run now**, **Reschedule**, and **Cancel timer**. The same list appears as **Scheduled** in the task's properties. In a chat, only you and the chat's agent (or the agent it's assigned to) can see and change its timers. Agents and scripts can manage timers through the [timers API](../reference/api/issues.md#task-timers).
+
 ### Scrolling
 
 The thread follows new content while you're at the bottom, and stops following the moment you scroll up. Instead of yanking you back down it shows a small round **Scroll to latest** button; click it and the thread glides back to the bottom and resumes following. Scrolling during that glide cancels it and leaves you where you are.
@@ -177,6 +193,8 @@ The placeholder text follows your choice, so you can tell at a glance what will 
 
 Up to five assignees you've picked recently in this company come first in the assignee list. Paperclip remembers them in this browser.
 
+Clicking the model label opens the picker straight on **Choose model**, the model list. Once you pick a model, the picker moves on to the effort slider. **Back to selection** takes you there without changing the model.
+
 While the picker is open, its button reads **Select model** so it doesn't jump around as you drag the slider. It shows your choice again once you close it. The effort slider includes **Default** as well as the supported levels. **Reset to agent default** puts the model, effort, and Fast mode back to how the agent is configured. Agents that don't let Paperclip pick a model — ones that run a command, call an HTTP endpoint, or route through a gateway — say so in the picker instead of showing a model list. On a phone, the picker opens full-screen.
 
 **Questions wait above the composer.** When an agent asks a question, wants a confirmation, or has something for you to review, its card appears above the text box. If several need a response, the **pending** control lets you move between them. To get a card out of the way without dismissing it, use the arrow button beside its **×** to collapse it to its title bar, and the same button to expand it again. The composer stays usable underneath. When a confirmation asks you to review one of this task's documents, the document's name on the card is a link to that document. A plan review doesn't get that link.
@@ -203,7 +221,7 @@ Dismissing a confirmation or review works the same way: the agent treats it as d
 
 A message someone else queued, whether a teammate or an agent, shows their avatar next to the text. Hover over it or tab to it to see their name.
 
-**Change your mind before it goes out.** Your own queued messages stay yours to remove until they're sent, except ones held back by the agent's daily limit and queued answers to an agent's card, which are read-only. To rewrite one, open its **…** menu and choose **Edit message**. The text moves back into the composer, which reads **Editing queued message**, and the send button becomes **Save queued message**. To drop one, click its trash icon (**Discard queued message**). That works even while a newer message you just sent is still waiting for the server to confirm it. If you're a board user, you can also discard a message an agent queued on the task, for example to stop its follow-up from starting more work. A message another person queued stays theirs, so that icon is greyed out for you. Once a message has started going to the agent, it's too late: the row stays, with *Too late to discard: this message is already being sent.*
+**Change your mind before it goes out.** Your own queued messages stay yours to remove until they're sent, except ones held back by the agent's daily limit, which are read-only. To rewrite one, open its **…** menu and choose **Edit message**. The text moves back into the composer, which reads **Editing queued message**, and the send button becomes **Save queued message**. To drop one, click its trash icon (**Discard queued message**). A queued answer you gave to an agent's card can't be edited, but you can discard it the same way, and it then isn't delivered to the agent. If you're a board user, you can also discard a message an agent queued on the task, for example to stop its follow-up from starting more work. A message another person queued stays theirs, so that icon is greyed out for you. Once a message has started going to the agent, it's too late: the row stays, with *Too late to discard: this message is already being sent.*
 
 If the queue changed in another session, say in a second tab, before this page caught up, your edit isn't saved. The composer keeps your text and tells you why underneath it: *The queue changed in another session. Your edit is still here; save again to apply it to the latest queue.* If the message you were editing has meanwhile been sent or removed, the note reads *This queued message was already sent or removed. Your text is still here; you can queue it as a new message.* Once that message has left the queue, the composer reads **Queued message changed** and the send button becomes **Queue as new message**. The note clears when you save again or stop editing.
 
@@ -219,10 +237,12 @@ A message joins the running turn only when all of these are true:
 
 - The run is on Paperclip Runner and can take steering right now. That covers native Codex and OpenCode, and Claude, Pi, Grok Build, and Google Antigravity.
 - You wrote the message yourself, so you could edit it.
-- It's an ordinary message: no attachments, not `/new` or `/swarm`, and not a saved card response.
+- It's an ordinary message: not `/new` or `/swarm`, and not a saved card response.
 - You aren't editing it.
 
 If delivery fails, the message waits in the queue instead.
+
+A message with files attached can join the running turn too. Paperclip hands its files to the run along with your text. One run takes up to 100 files, 2 GB in all, this way. If the files can't be handed over in time, delivery fails and the message waits in the queue.
 
 **See when the agent got your message.** While that run is still going, a message that joined it shows a note before its time: **Delivered** once the run has taken it, then **Seen by** and the agent's name once the agent has picked it up.
 
@@ -295,7 +315,9 @@ The panel has a **+** menu for opening task surfaces and documents in tabs. The 
 - **Plan** — appears once the task has a plan document. It shows the revision number and last-updated time above the accepted-plan history. Click the revision number to browse **Revision history**, compare revisions with **View diff**, read an earlier one, or, unless the document is locked, **Restore this revision**. Document tabs have the same control.
 - **Artifacts** — the task's work products, attachments, and plan document, as a flat list of compact rows, newest first, below a **Documents** section for its other documents. Use the upload icon or drop files on the panel to add your own. Click a row to open it: images and videos open in the gallery viewer, and text files open in a tab of their own in this pane. Empty, it reads *"No artifacts yet. Work products, documents, and agent-produced files will appear here."* See [Artifacts](../guides/day-to-day/artifacts.md#reaching-artifacts-from-a-task).
 
-You can also open **Tasks** to follow the ancestors, subtasks, and tasks created from this work, or to browse all tasks and read one beside the task you're on (see [Browse and read other tasks](../guides/day-to-day/issues.md#browse-and-read-other-tasks)). A skill card can open its own named tab. Panels remember the tabs you opened. [Agent Chat](agent-chat.md) uses the same panel with agent-wide Tasks and Artifacts instead.
+You can also open **Tasks** to follow the ancestors, subtasks, and tasks created from this work, or to browse all tasks and read one beside the task you're on (see [Browse and read other tasks](../guides/day-to-day/issues.md#browse-and-read-other-tasks)). A skill card can open its own named tab. Panels remember the tabs you opened. [Agent Chat](agent-chat.md) uses the same panel with its own **Tasks** and **Artifacts** views instead.
+
+Click a task link on the page or in the pane, and the task opens right here in the pane instead of taking you away. Hold **Ctrl**, **⌘**, or **Shift** while you click to follow the link as usual. A task in the pane uses the same task view as its own page, and **Open task** at the top goes to that page.
 
 One nice touch on the Plan tab: while a plan is waiting on your confirmation, its **accept** and **send back** buttons pin to the bottom of the pane and stay there while you scroll the plan itself — so you can read the whole thing and decide without hunting for the card back in the thread.
 

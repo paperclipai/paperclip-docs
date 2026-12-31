@@ -110,6 +110,8 @@ The **Prompt Injection Prevention** section lets you add a model-backed check on
 
 The **Fast response** section at the bottom of this page is where you pick the shared API connection that posts short acknowledgements while an agent starts work. It isn't shown on an instance managed by Paperclip Cloud, or when the hosting operator has hidden it. See [Costs and Budgets → Fast responses](../guides/day-to-day/costs.md#fast-responses).
 
+An acknowledgement has 5 seconds from when the message is accepted. If it isn't ready by then, no acknowledgement is posted for that message.
+
 ---
 
 ## Members

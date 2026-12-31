@@ -25,7 +25,7 @@ The page is titled **Teams** and lists the teams you can see, with a **Search te
 - **Low-trust** — every agent on the team runs under [low-trust review](../administration/trust-and-low-trust-review.md).
 - **Mixed trust** — the team has both standard-trust and low-trust agents.
 
-You see open teams and the private teams you belong to. Until there are any, the page shows **No teams yet** — *"Create a team to share access across people and agents."*
+You see open teams and the private teams you belong to. When a standard-trust agent acting for people lists teams, it also sees the active private teams that every one of those people belongs to. Until there are any, the page shows **No teams yet** — *"Create a team to share access across people and agents."*
 
 ## Create a team
 
@@ -64,7 +64,7 @@ Changing an agent's trust preset follows the same rules. Paperclip refuses to sw
 
 ### What a low-trust agent's team gives it
 
-A low-trust agent that belongs to exactly one active team can also work with what is shared with that team, within any explicit boundary it has: projects the team owns or that are shared with it, tasks shared with it (and their private subtasks), and the team's other low-trust agents. Archiving the team pauses this. When the team has low-trust agents, the archive confirmation says so: *"Archiving pauses team-scoped access for low-trust agents on this team until they are moved to another active team or given an explicit boundary."*
+A low-trust agent that belongs to exactly one active team can also work with what is shared with that team: projects the team owns or that are shared with it, tasks shared with it (and their private subtasks), and the team's other low-trust agents, though an explicit boundary that lists projects, tasks, or agents keeps only those that are also on its list. Archiving the team pauses this. When the team has low-trust agents, the archive confirmation says so: *"Archiving pauses team-scoped access for low-trust agents on this team until they are moved to another active team or given an explicit boundary."*
 
 ## Share with a team
 

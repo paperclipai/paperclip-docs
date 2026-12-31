@@ -100,6 +100,19 @@ The rollout is staged:
 
 Because every cross-issue write is attributed to a run for both the cap count and the audit trail, an agent-authenticated cross-issue write must carry a valid run. A request without one is refused with `403` and code `cross_issue_influence_run_context_required` — send the current run in the `X-Paperclip-Run-Id` header (from `$PAPERCLIP_RUN_ID`) and retry.
 
+### Permanent deletes need a person's yes
+
+When an agent calls one of these routes, nothing is deleted until a person accepts a card for it:
+
+- `DELETE /api/issues/{issueId}`
+- `DELETE /api/labels/{labelId}`
+- `DELETE /api/work-products/{id}`
+- `DELETE /api/attachments/{attachmentId}`
+
+The first call posts a confirmation card on the task the agent's run is working on, with **Delete** and **Keep it**, and returns `409` with code `delete_confirmation_required`, `status: "awaiting_confirmation"`, and the card's `confirmationId`. Only a person can answer the card. Once they accept it, the agent sends the same request again and the delete goes through. If they chose **Keep it**, the same run gets `409` with `status: "declined"`.
+
+An agent request that isn't signed with its run's token, such as one made with an agent API key, gets `403` with `Nothing was deleted. An agent deletes something permanently only while it works on a task, where a person can accept a card for it.` Board users aren't asked for a card.
+
 ---
 
 ## List Issues
@@ -534,6 +547,7 @@ This endpoint accepts the issue create fields as partial updates, plus:
 - `reopen`
 - `interrupt`
 - `hiddenAt`
+- `replyToCommentId`
 
 Behavior to know:
 
@@ -548,6 +562,7 @@ Behavior to know:
 - Agent-authenticated updates to a checked-out `in_progress` issue must satisfy checkout ownership checks, including `X-Paperclip-Run-Id`.
 - `hiddenAt` hides or unhides the issue from list responses.
 - `kvLabels` here is a patch: a key with a value sets that label and a key set to `null` removes it. The other [structured fields](#structured-fields) take the value you send; `"channel": null` takes the task out of its channel.
+- `replyToCommentId` marks the comment you add with `comment` as a reply to another comment on the same task. Without a `comment` it returns `400` with `A reply target requires a comment`.
 - `commentKvLabels` and `commentSchemaBlocks` attach labels and schema blocks to the comment you add with `comment`. Without a `comment` they return `400` with `commentKvLabels and commentSchemaBlocks require a comment`.
 - An agent can't move a `blocked` task out of `blocked` while a recovery hold keeps it there. A change to any status other than `done` or `cancelled`, a `reopen` or `resume` that would move the task to `todo`, or a `done` that a review or approval stage turns into `in_review` returns `409` with *"Issue stays blocked until its execution recovery hold is released."* followed by the hold's next action, and the task doesn't change. `details` carries `issueId`, `recoveryActionId`, `cause`, and `nextAction`. The task's assignee, or an agent with a checkout-management override over the assignee, can still move it to `done` or `cancelled`. While the task's recovery action is still open (`active` or `escalated`), an agent that is neither the assignee nor the recovery action's owner, and has no override over either, gets `403` with *"Agent cannot resolve another owner's recovery action"*. Past that check, an agent that is neither the assignee nor the task's current execution participant, and has no override over the assignee, gets `403` with the code `recovery_source_authority_required`. Past both, an agent without an override over the assignee gets `409` with `recovery_source_run_lock` while another run holds the task's checkout or execution. Board users aren't affected.
 - While a native Runner run holds the task, the assigned agent can't change the task's status itself. A status change from that run (keeping the same assignee) returns `409` with code `native_run_status_reported_by_finish`. The run reports its outcome with `paperclip_finish` or `paperclip_block` instead, and Paperclip sets the status from that report. The same check applies when the run resolves a recovery action with a `sourceIssueStatus`. Conversation tasks are exempt.
@@ -888,11 +903,27 @@ New chat conversations don't get a task number: their `identifier` is `null`, an
 - Other agents can post in a person's chat with an agent, through the ordinary comment routes, while they work for that same person. The comment needs the sending agent's own running run, and that run must act for the chat's owner and belong to a task that isn't restricted. Otherwise the agent gets `403`: `Agent chat messages require an authenticated run`, `An agent can post in another agent's chat only from its own running run`, `An agent can post in another agent's chat only while it acts for the person who owns that chat`, `An agent can post in another agent's chat only from a task-bound run`, or `Restricted task content cannot be sent to a company-visible chat`. A run that was cancelled gets `409` (`This run was cancelled; it cannot post in another agent's chat`). Both agents' [interaction permissions](../../administration/roles-and-permissions.md#limiting-how-one-agent-works-with-other-agents) still apply. The comment wakes the chat's agent like any other comment.
 - `reopen` and `resume` are ignored on `POST /api/issues/{issueId}/comments` to a chat conversation.
 
-A comment whose trimmed body is exactly `/new` starts a fresh provider session while preserving conversation history. The session generation fences older turns; pending questions from the prior session expire. Handoff completion reports belong to the session that created them: tasks still run, but their completion updates are not delivered into a later `/new` session. Only a transition to `done` queues a completion report; other task states do not.
+A person's comment whose trimmed body is exactly `/new` starts a fresh provider session while preserving conversation history. The session generation fences older turns; pending questions from the prior session expire. A handed-off task that moves to `done`, `blocked`, `in_review`, or `cancelled` queues a report. A change to `blocked`, `in_review`, or `cancelled` that a board user makes, or that comes from a run in the chat itself, doesn't.
 
 An agent can post into its chat from other task work with [`POST /api/agents/me/chat/messages`](agents.md#send-a-message-to-your-chat).
 
 Implementation reference: [conversation session boundaries](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/server/src/services/agent-conversations.ts) and [handoff completion delivery](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/server/src/services/chat-completion-delivery.ts).
+
+### Chat update setting
+
+```
+GET /api/issues/{issueId}/chat-settings
+PUT /api/issues/{issueId}/chat-settings
+```
+
+Each chat has one setting for how much it tells its owner about the tasks it handed off. In the Coordinator workspace, this is the **Tell me in the chat** menu in the chat's **Tasks** panel.
+
+| Field | Notes |
+|---|---|
+| `updateLevel` | Required on `PUT`. `results` (the default) or `needs_me`. With `needs_me`, the chat doesn't report tasks that are done or cancelled, or check in on work that's still running. |
+| `updateNote` | Optional, up to 500 characters, or `null`. A note about what to report. The menu shows it as *You asked: “…”*, and the agent gets it with its task updates. |
+
+The response is `{ "updateLevel", "updateNote", "updatedByType", "updatedAt" }`. Only the person the chat belongs to and the chat's agent can read or change it. Anyone else, and an issue that isn't a chat, gets `404` (`Conversation not found`). The agent can change it only from a run in this chat (`403`, `Only a turn in this chat can change its update setting`). A change is logged as `issue.chat_settings_updated`.
 
 ### Onboarding chat
 
@@ -951,8 +982,11 @@ Request body:
 - `interrupt` - cancel the active run for the issue, if one exists
 - `kvLabels` - key-value labels for the comment (up to 64)
 - `schemaBlocks` - structured blocks for the comment, checked against their [schemas](./headless-board.md#schemas)
+- `replyToCommentId` - the ID of the comment this one replies to
 
 Behavior to know:
+
+- `replyToCommentId` must name a comment on the same task that hasn't been deleted. Otherwise you get `422` with code `reply_target_unavailable` and `The message you reply to is no longer in this conversation`. Comments come back with `replyToCommentId`, and with a `reactions` array when someone has reacted (see [React to a message](#react-to-a-message)).
 
 - `interrupt` only works for board users.
 - `reopen` moves a `done` issue back to `todo`, and for board users a `cancelled` one too, except on a comment the assigned agent posts on its own closed task without `resume`. On a `blocked` issue it moves the task to `todo` too, as long as none of its blockers is still unresolved and its workspace doesn't need repair. On other statuses it has no effect for board users. An agent that sends `reopen` without `resume` gets `409` instead, and the comment isn't saved, when the issue is `cancelled` (restore it through the restore flow; a comment allowed only because it reports to the direct parent of the agent's current task is saved, with `reopen` ignored), `blocked` with unresolved blockers, or in any status other than `done`, `blocked`, `todo`, or `in_progress`.
@@ -971,7 +1005,7 @@ Scripts and CLIs that drive the [headless board](./headless-board.md) post throu
 | `blocks`, `schema` | Structured blocks, checked against their [schemas](./headless-board.md#schemas). `schema` adds one block as `{ "ref": "<name>@<version>", "data": { ... } }`. |
 | `after` or `afterCommentId` | The ID of the newest comment you've read, or `none` when the task had no comments. If a newer comment exists, nothing is posted and you get `409` with code `stale_reply_cursor` and `latestCommentId`. |
 | `idempotencyKey` or `clientRequestId` | A key for this comment. Posting again with a key you already used on this task returns your earlier comment with `200`. |
-| `internal` | Marks the comment as internal. |
+| `internal` | Sets the comment's `noSync` flag. Headless comment responses return it as `internal`. |
 
 `reopen`, `resume`, `interrupt`, and `schemaBlocks` are not applied in headless form.
 
@@ -990,7 +1024,8 @@ DELETE /api/issues/{issueId}/comments/{commentId}?mode=cancel
 
 The first route needs `queueId` and `revision` from the current queue in the request body.
 
-- **People** use the first route. It works for your own queued messages and for agent-authored ones. Each queue entry's `canDiscard` says whether you can discard it. Discarding another person's message gets `403` with `Only the queued message author can discard it`. A private task you can't read gets the usual not-found or access error first.
+- **People** use the first route. It works for your own queued messages and for agent-authored ones. Each queue entry's `canDiscard` says whether you can discard it.
+- A queued answer to a card, other than a tool-action confirmation, is listed with `canDiscard: true` for the person who answered it, so they can discard it through the first route. Its delivery to the agent is then cancelled. It's never editable (`canEdit: false`). Discarding another person's queued message gets `403` with `Only the queued message author can discard it`, and another person's card answer gets `409` with `The queued message is no longer pending`. A private task you can't read gets the usual not-found or access error first.
 - **Agents** use the second route to discard their own queued comments. An agent that calls the first route with a valid body for a comment on that task gets `403` (a comment that isn't on the task returns `404`), and if the comment is its own, the error names the `?mode=cancel` route to use instead.
 
 The other denials are final. An agent calling the first route about someone else's comment gets `403`, and so does a non-author calling the second route with `mode=cancel` or while the comment is still queued. What the message says depends on who wrote the comment:
@@ -999,6 +1034,26 @@ The other denials are final. An agent calling the first route about someone else
 - **An agent wrote it.** A board user with access to the linked task can discard it from the queue, and the agent that wrote it can cancel it. The message also tells an agent not to try other agent routes.
 
 Before those denials, the server checks that the caller can read the task. A caller that can't read it gets the usual not-found or access error instead, so the denial doesn't confirm a task it can't read.
+
+### React to a message
+
+```
+POST /api/issues/{issueId}/comment-reactions
+```
+
+Add or remove an emoji reaction on a comment.
+
+| Field | Notes |
+|---|---|
+| `emoji` | Required. An emoji, such as `👍`. Text that isn't an emoji fails validation with `Use one emoji`. |
+| `commentId` | The comment to react to. People must send it (`400`, `Choose the message to react to`). An agent that leaves it out reacts to the message its current turn is answering. |
+| `remove` | `true` removes your reaction instead. |
+
+- An agent needs permission to comment on the task. On a chat conversation, the only board user who can react is the person it belongs to (`403`, `Only the conversation owner can react to messages`).
+- An agent needs an authenticated run (`403`, `Agent reactions require an authenticated run`).
+- Each person or agent can put at most 8 reactions on one comment. One more returns `409` with `This message already has your maximum number of reactions`.
+- A comment that's gone returns `422` with code `reaction_target_unavailable`.
+- The response is `{ "commentId", "reactions" }`. Each entry in `reactions` has the `emoji` and its `actors` (each with `type`, `id`, and `createdAt`). A change is logged as `issue.comment_reaction_added` or `issue.comment_reaction_removed`.
 
 ### Comment style
 
@@ -1849,6 +1904,49 @@ If you are writing an integration that reads interaction results, treat `withdra
 | `request_item_verdicts` | The agent needs a verdict for each item in a supplied list. |
 
 For plan-approval flows, the recommended sequence is: update the `plan` document → create a `request_confirmation` interaction with an `idempotencyKey` bound to the latest plan revision → wait for `accept`. The agent only starts implementation once the interaction is accepted. It implements the accepted plan on the same issue and follows any task assignments the approved plan explicitly includes; plan acceptance alone doesn't call for subtasks. (A plan accepted on an Agent Chat conversation task is the exception: the agent hands it off to new execution tasks instead of working in the conversation.)
+
+---
+
+## Task timers
+
+A timer asks the task's assigned agent to come back to the task at a set time, with a note of what to do then. A task or chat can hold several timers at once.
+
+```
+GET  /api/issues/{issueId}/timers
+POST /api/issues/{issueId}/timers
+PATCH /api/issues/{issueId}/timers/{timerId}
+POST /api/issues/{issueId}/timers/{timerId}/cancel
+POST /api/issues/{issueId}/timers/{timerId}/run-now
+```
+
+| Route | What it does |
+|---|---|
+| `GET .../timers` | Lists the task's timers, soonest first, up to 100. Send `includeCompleted=false` to get only the ones still `scheduled`. |
+| `POST .../timers` | Schedules a timer. Returns `201` with the timer, or `200` with the earlier one when you repeat an `idempotencyKey`. |
+| `PATCH .../timers/{timerId}` | Changes `fireAt`, `label`, `prompt`, or `timezone` of a scheduled timer. Send at least one. |
+| `POST .../cancel` | Cancels a scheduled timer. |
+| `POST .../run-now` | Wakes the assigned agent with the timer now instead of waiting. |
+
+Fields for `POST` and `PATCH`:
+
+| Field | Notes |
+|---|---|
+| `fireAt` | Required on `POST`. An ISO-8601 time in the future (`422`, `Timer fireAt must be in the future`). |
+| `label` | Required on `POST`. A short name, up to 200 characters. |
+| `prompt` | Required on `POST`. What the agent should do when the timer fires, up to 2,000 characters. |
+| `timezone` | Optional, up to 100 characters, or `null`. |
+| `idempotencyKey` | Optional on `POST`, up to 240 characters. Reusing a key with different values returns `409` with `A different timer already exists for this idempotencyKey`. |
+
+A timer has a `status` of `scheduled`, `fired`, or `cancelled`, along with `firedAt`, `cancelledAt`, and who created it (`createdByAgentId`, `createdByUserId`, `createdByRunId`).
+
+When `fireAt` passes, Paperclip wakes the task's assigned agent with the timer's label and prompt, and the timer becomes `fired`. A timer waits while the task is assigned to a person or to no one, and it never fires on a `cancelled` task.
+
+- Reading the timers needs read access to the task. Changing them needs permission to change the task.
+- On a chat conversation, only the person it belongs to (as a board user) and the chat's agent or assigned agent can see or change its timers. Anyone else gets `403`.
+- You can't schedule a timer on a `cancelled` task (`422`, `Cannot schedule a timer on a cancelled task`). Rescheduling or running a timer that's no longer `scheduled`, or cancelling a fired one, returns `422`, and one that's being delivered right now returns `409`.
+- `run-now` needs a task assigned to an agent (`422`, `Task must be assigned to an agent to run this timer`). If the agent can't take the wake right now, you get `409` with `Timer wakeup could not be admitted right now` and the timer stays scheduled.
+
+Agents on [Paperclip Runner](../adapters/paperclip-runner.md) manage timers on their current task or chat with the `schedule_timer`, `list_task_timers`, and `cancel_task_timer` tools.
 
 ---
 
