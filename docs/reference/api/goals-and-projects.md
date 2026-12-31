@@ -167,7 +167,7 @@ Projects have a few important implementation details:
 
 - `name` is required.
 - `description` is optional.
-- `visibility` is `open` (the default) or `private`. A private project is visible only to its access members — see [Project Access Members](#project-access-members). Only the project's privacy owner or a company owner or admin can change it; the person who makes a project private is added as a member.
+- `visibility` is `open` or `private`. Left out, it's `open`, unless the project has an owning team whose default visibility is team-private, in which case it's `private`. A private project is visible to its access members and, for a team-owned project, the owning team's members — see [Project Access Members](#project-access-members). Being an instance admin doesn't by itself make a private project visible. Changing `visibility` on an existing project takes a board user who is the project's privacy owner, the lead of its owning team, a company owner or admin, or an instance admin; anyone else gets `403` with `Only the project privacy owner, team lead, or an administrator can change project access`. Whoever makes a project private is added as a member, except a person creating a team-owned private project. When an agent creates a private project, Paperclip adds the agent as a member, along with the person it's acting for, if any.
 - `status` defaults to `backlog`.
 - `leadAgentId` is optional.
 - `decisionOwnerUserId` is optional: the person who gets this project's inbox cards that nobody else owns, ahead of the company's default decision owner. Only a board user can change it, the person you pick has to be an active company member, and sending `null` removes it. See [Decision owners](attention.md#decision-owners).
@@ -178,7 +178,7 @@ Projects have a few important implementation details:
   Some plugin environments set certain variables on their own tasks (their driver's `protectedEnvironmentKeys`). If `env` contains one of those, create and update still save it, but the response adds a `configurationWarnings` array with one entry per such variable: `code` is `protected_environment_variable`, `field` is the variable's path (such as `env.KEY`), and `message` names the environments that set it. Agents that run in those environments may see the platform's value instead of yours, so rename the variable or remove it if you need your own value to win.
 - `executionWorkspacePolicy` is an advanced runtime policy object. Set its `storageProviderPluginId` to an installed plugin's ID to let that plugin own the project's storage and task workspaces (see [Plugins that store your project's code](../../administration/plugins.md#plugins-that-store-your-projects-code)); set it to `null` to keep Paperclip's local behavior. If you leave it unset when you create a project, storage comes from an environment (see `environmentId` below). A plugin's project default doesn't attach a project to that plugin by itself. If you set both a storage plugin and an environment, they must agree, or the request fails with `409` and the code `project_environment_incompatible`. Storage is fixed once the project exists: an update that asks for different storage, in either direction, fails with `409` and the code `project_storage_locked` (*"A project stays on the workspace storage chosen when it was created"*). An update that leaves `storageProviderPluginId` out keeps the current storage.
 - Project responses return the saved `executionWorkspacePolicy` as is, plus a separate `workspaceProvider` object showing what applies: `source` (`project` when the policy holds a saved choice, including `null`, or `core` when it holds none), the selected `pluginId` and `displayName`, the available `providers` (each with `id`, `displayName`, and `isDefault`), the resulting `effectivePolicy`, and any `error`.
-- `environmentId` is create-only and picks the project's storage. Send one of the environments from [List Project Environments](#list-project-environments) and the project takes the storage that environment uses. Paperclip doesn't save the environment on the project: the project's runs still go to each agent's default environment, then the instance default. Leave it out (and leave `storageProviderPluginId` unset) and Paperclip uses the caller's default environment: the calling agent's default, or for a person their primary agent's default, then the instance default, then local.
+- `environmentId` is create-only and picks the project's storage. Send one of the environments from [List Project Environments](#list-project-environments) and the project takes the storage that environment uses. Paperclip doesn't save the environment on the project: the project's runs still go to each agent's default environment, then the instance default. Leave it out (and leave `storageProviderPluginId` unset) and Paperclip uses `defaultEnvironmentId` from [List Project Environments](#list-project-environments).
 - `expectedStorageProviderPluginId` is an optional safety check you can send on create. Pass the `storageProviderPluginId` you saw for that environment in [List Project Environments](#list-project-environments) (`null` for Paperclip's own storage). If the environment's storage has changed since then, the request fails with `409` and the code `project_environment_incompatible` instead of quietly picking different storage.
 - `archivedAt` can be set when archiving a project.
 
@@ -225,12 +225,22 @@ GET /api/companies/{companyId}/project-environments
 Use this before creating a project to see where its working files can live. It returns:
 
 - `groups` — one entry per storage owner. Each has a `storageProviderPluginId` (`null` for Paperclip's own storage) and its `environments`, each with just an `id` and `name`. Environments in the same group can share a project's working files.
-- `defaultEnvironmentId` — the caller's default environment, when it can hold project storage. If it can't and there's only one group, this is the first environment in that group, so a single storage option is used automatically.
+- `defaultEnvironmentId` — the instance default environment (local when none is set), when it can hold project storage. Forced Kubernetes execution picks the Kubernetes environment instead, and managed-sandbox-only mode replaces local with the managed sandbox. If the default can't hold project storage and there's only one group, this is the first environment in that group, so a single storage option is used automatically. The default environment comes first in its group, and its group comes first in `groups`; everything else is sorted by name.
 - `error` — a message when the default environment can't be used and no fallback was picked (`defaultEnvironmentId` is `null`), otherwise `null`.
 
 It leaves out environments a project can't use, and it never returns provider configuration.
 
 When `error` is set, creating a project without an `environmentId` (and without a `storageProviderPluginId`) fails with `409` and the code `project_environment_unavailable`. Send one of the listed environments instead. Asking for an environment that isn't listed fails the same way, with *"The selected environment is unavailable for this project. Select an available environment."*
+
+### List Project Repositories
+
+```
+GET /api/companies/{companyId}/project-repositories
+```
+
+Lists the GitHub repositories you can add to a project, from the GitHub connections available to you. It returns `repositories`, `connections` (each with `id` and `name`), `connectionCount`, and `failedConnectionCount` (connections whose repositories couldn't be loaded). An agent caller has to be in a task-bound run with a responsible user (`403 Repository access requires a responsible user` when the run has none).
+
+Paperclip keeps a recent copy of this list. Add `refresh=true` (or `refresh=1`) to load it again from your connections instead. A refresh repeated within 10 seconds can return the list the previous refresh loaded. Refreshing is board-only. This is what **Refresh repositories** in the app does.
 
 ### Get Project
 
@@ -362,10 +372,18 @@ DELETE /api/projects/{projectId}/access-members/{memberId}
   { "subjectType": "user", "subjectId": "<user-id>" }
   ```
 
-  `subjectType` is `user` or `agent`. The subject must belong to the same company (an active member, for users) — otherwise you get `422` with `Project access member must belong to this company`.
+  `subjectType` is `user`, `agent`, or `team`. The subject must belong to the same company (an active member, for users; a team that isn't archived) — otherwise you get `422` with `Project access member must belong to this company`.
 - `DELETE` removes one member by its `memberId` and returns the removed entry. You can't remove the project's privacy owner (`422 The project privacy owner cannot be removed`).
 
-Adding and removing members are board-only, and only the project's privacy owner, a company owner or admin, or an instance administrator can do it — anyone else gets `403` with `Only the project privacy owner or an administrator can change project access`. Changes are logged as `project.access_member_added` and `project.access_member_removed`.
+A board user can add or remove members when they're the project's privacy owner, the lead of its owning team, a company owner or admin, or an instance administrator — anyone else gets `403` with `Only the project privacy owner, team lead, or an administrator can change project access`. Removing members is board-only.
+
+An agent can add members too, within narrow limits, so a manager agent can bring its own reports onto a private project:
+
+- It can only add an agent (`403 Agents can only add subordinate agents to a private project` otherwise), and only one that reports directly to it and isn't terminated (`403 Agents can only add subordinate agents they manage to a private project`).
+- It has to be acting for a person, and every person it acts for must be allowed to change the project's access themselves. Otherwise it gets the same `403` as a board user without permission.
+- Low-trust agents can't do it (`403 Low-trust agents cannot create, modify, or delete projects`).
+
+Changes are logged as `project.access_member_added` and `project.access_member_removed`.
 
 ### Project Git Authorization
 
@@ -402,7 +420,7 @@ The project routes return:
 
 - `grantId` and `authorizedByUserId` describe the current authorization, or are `null` when there isn't one.
 - `authorizedRepositoryIds` lists the GitHub repository IDs the current authorization's connection can reach, limited to repositories on the project or reachable by your own connections. It's empty when there's no authorization or it's no longer usable.
-- `options` lists only *your own* GitHub connection grants that you could choose: active, personal, and on a GitHub connection that's enabled and installed for the company. On a project, it also leaves out grants that can't reach every private GitHub repository on the project. Members with the `viewer` role get an empty list. Each option's `repositoryIds` lists the repositories that grant can reach.
+- `options` lists only *your own* GitHub connection grants that you could choose: active, personal, on an active GitHub connection that's enabled, and with at least one GitHub installation and repository. The connection doesn't have to be installed for the whole company. Healthy connections come first, then the most recently granted. On a project, it also leaves out grants that can't reach every private GitHub repository on the project. Members with the `viewer` role get an empty list. Each option's `repositoryIds` lists the repositories that grant can reach.
 
 To authorize the project, send one of your `options`:
 
@@ -410,7 +428,7 @@ To authorize the project, send one of your `options`:
 { "grantId": "<grant-id>" }
 ```
 
-Send `{ "grantId": null }` to revoke it. Choosing a grant that isn't one of your own eligible options returns `403 Select your own active company-installed GitHub authorization`, a grant that can't reach one of the project's private GitHub repositories returns `403 Project GitHub authorization does not include this repository; refresh Connector access`, and you can't authorize an archived project (`404 Active project not found`). Paperclip stores only the grant ID and who consented, never a credential. Changes are logged as `project.git_authorized` and `project.git_authorization_revoked`. Agents can't call these routes.
+Send `{ "grantId": null }` to revoke it. Choosing a grant that isn't one of your own eligible options returns `403 Select your own active GitHub authorization`, a grant that can't reach one of the project's private GitHub repositories returns `403 Project GitHub authorization does not include this repository; refresh Connector access`, and you can't authorize an archived project (`404 Active project not found`). Paperclip stores only the grant ID and who consented, never a credential. Changes are logged as `project.git_authorized` and `project.git_authorization_revoked`. Agents can't call these routes.
 
 You can also authorize while changing a project's repositories. `PUT /api/projects/{projectId}/repositories` takes `repositoryIds` and an optional `gitAuthorizationGrantId`. With a grant ID, Paperclip saves the repositories and the authorization together and checks the grant against the new repositories; if the grant is refused, the repository change isn't saved either.
 

@@ -40,9 +40,11 @@ To find a project quickly, type in the **Search projects…** box. It matches wo
 
 The **Create project** button opens the **New project** dialog. Give the project a name and click **Create project**. Paperclip starts the new project in `planned` status.
 
-Every project also gets a home for its working files. Paperclip picks it from your own default environment: an agent creating a project uses its default environment, and a person uses their primary agent's default. Without one, it falls back to the instance default, then to running locally. Instance-wide rules still win: forced Kubernetes execution picks the Kubernetes environment, and managed-sandbox-only mode swaps running locally for the managed sandbox. The project keeps the storage that environment uses. It doesn't keep the environment itself, so the project doesn't decide where a task runs.
+Every project also gets a home for its working files. When Paperclip has environments that can hold the project's storage, the dialog's **Context** box shows an **Environment** row. Its info button explains: *"These environments can share this project's working files. The storage choice stays with the project."* Paperclip starts the row on the instance's default environment and lists it first. With no instance default set, it starts on running locally. Instance-wide rules still win: forced Kubernetes execution picks the Kubernetes environment, and managed-sandbox-only mode swaps running locally for the managed sandbox. When there's more than one storage option, you can pick another in the list; each entry names the environments that share that storage. If Paperclip can't pick an environment for you, the row reads *"The default environment cannot use project workspace storage. Select an available environment or repair the default environment configuration."*, and **Create project** stays disabled until you pick one. The project keeps the storage that environment uses. It doesn't keep the environment itself, so the project doesn't decide where a task runs.
 
-Some storage plugins clone your repositories with Paperclip's GitHub access (they declare the `projects.git-credentials` capability). If the project's storage comes from one of them and you pick a private repository, the dialog asks which of your GitHub connections it may use. Choose one in the **GitHub account** list. It only offers connections that can reach every private repository you picked. If none can, you'll see *"Connect your GitHub account and give it access to this project's private repositories."* Click **Connect GitHub** to add one. **Create project** stays disabled until you've chosen a connection, and your choice becomes the project's [background GitHub authorization](#background-github-authorization).
+To add a repository, click the **+** button (**Add context**) in the **Context** box, choose **Add repository**, and search the repositories your GitHub connections can reach. Picking one adds it and closes the list; click **+** again to add another. At the bottom of the box, a **Suggested** list may offer a few repositories to add with one click until you've added one. If a repository you expect is missing, click **Refresh repositories** next to the search box to load the list again.
+
+Some storage plugins clone your repositories with Paperclip's GitHub access (they declare the `projects.git-credentials` capability). If the project's storage comes from one of them and you pick a private repository, the dialog needs one of your GitHub connections for it. It only offers connections that can reach every private repository you picked, and it selects one for you. A connection doesn't have to be installed for the whole company to be offered. With a single connection, the dialog names it: *"Using GitHub account <login> · <connection> to prepare this project's private repositories until you revoke access. Task runs keep their own identity."* With several, you can change the choice in the **GitHub account** list. If none of your connections reaches all of those repositories, you'll see *"None of your GitHub connections have access to all selected private repositories. Update repository access in GitHub or connect another account."*, or *"Connect your GitHub account and give it access to this project's private repositories."* when you have no connection it can use at all. Click **Connect GitHub** to add one (when the dialog already has a connection to offer, the link reads **Connect another account**). **Create project** stays disabled until a connection is selected, and that choice becomes the project's [background GitHub authorization](#background-github-authorization).
 
 Later, you come back to the project's **Context** settings to change its repositories, environment variables, and checkout behaviour.
 
@@ -121,13 +123,13 @@ To get back to the task list, click **Back to <project>** at the top of the sett
 
 ## General
 
-**General** holds the project's identity, who can access it, and the archive control. Fields save on their own as you edit: a small **Saving** / **Saved** indicator appears next to the label, or **Failed** if the save didn't go through.
+**General** holds the project's identity, who can access it, and the archive control. Most fields save on their own as you edit: a small **Saving** / **Saved** indicator appears next to the label, or **Failed** if the save didn't go through.
 
 ![The Family Plans project's settings](../../user-guides/screenshots/light/projects/configuration.png)
 
 ### Identity
 
-- **Name** — the project name, with the icon and color picker beside it.
+- **Name** — the project name, with the icon and color picker beside it. The name doesn't save as you type: press Enter or click **Save** when you're done, or press Escape to go back to the current name. **Save** stays disabled while the name is empty or unchanged.
 - **Description** — click the box to edit it. While it's empty, it reads *Add a description...*.
 
 If the project has a target date, it's shown at the bottom of the page.
@@ -148,6 +150,18 @@ If you're not allowed to change the project's access, the lock button and the me
 
 New tasks in a private project are private automatically. See [Private tasks and sharing](../day-to-day/issues.md#private-tasks-and-sharing).
 
+Being an instance admin doesn't by itself let you see a private project or its private tasks. (On a local trusted instance, the local user still sees everything.)
+
+#### When an agent isn't a member yet
+
+If a task in a private project goes to an agent that doesn't have access to the project, the agent's run stops during workspace setup, before the agent starts. The task shows a notice titled ***<agent>* can’t access this project**.
+
+- If you can change the project's access, the notice reads *"This task is in private project <project>, and <agent> is not a member yet. Approve access to add it to the project and continue."* Click **Approve project access**. Paperclip adds the agent to the project's access members and retries the task.
+- If you can't, the notice asks you to have the project owner, team lead, or an administrator add the agent, and it has no button.
+- If the task's workspace comes from a different private project, the notice says the agent isn't a member of that project. Ask that project's owner or an administrator for access, or choose a different workspace for the task.
+
+Open **Run details** on the notice to see that the run stopped during workspace setup because the agent isn't a member of this private project.
+
 ### Archive and unarchive
 
 In the **Danger zone** section of **General**, click **Archive project**, then **Confirm archive** (or **Cancel**). Archiving takes the project off the Projects page and the sidebar, but it doesn't delete anything: tasks, workspaces, and history stay intact. On an archived project the same control reads **Unarchive project**.
@@ -164,7 +178,7 @@ When you archive, the page navigates back to the dashboard and shows a confirmat
 
 The project's repositories are listed in the **Context** box at the top of the page.
 
-- To add one, click the **+** button (**Add context**), choose **Add repository**, and pick from the repositories your connected GitHub accounts can reach. If you haven't connected GitHub yet, the box offers **Connect GitHub**. While the project has no repositories, a **Suggested** list may offer a few to add with one click.
+- To add one, click the **+** button (**Add context**), choose **Add repository**, and pick from the repositories your connected GitHub accounts can reach. If one you expect is missing, click **Refresh repositories** next to the search box to load the list again. If you haven't connected GitHub yet, the box offers **Connect GitHub**. While the project has no repositories, a **Suggested** list may offer a few to add with one click.
 - To set a repository's base branch, click its **Configure repository** button and fill in **Base branch (optional)**.
 - To remove a repository, click the **×** on its row.
 - A repository bound the older way shows as **Existing repo URL**. Click **Edit** to change it, then **Save URL**.
@@ -173,7 +187,7 @@ Working across several repos? Pick the one the project uses by default. Once the
 
 Repository changes, including a new default or base branch, don't auto-save. When you've made your picks, click **Save changes** (or **Discard changes** to undo). You'll see **Changes saved** once they're stored.
 
-If the project's storage plugin uses Paperclip's GitHub access, saving private repositories can need your permission too. When the project's [background GitHub authorization](#background-github-authorization) doesn't reach every private repository in your picks, or there isn't one yet, a **GitHub account** list appears under the repositories. It offers only your connections that can reach all of those private repositories. Choose one before you click **Save changes**.
+If the project's storage plugin uses Paperclip's GitHub access, saving private repositories can need your permission too. When the project's [background GitHub authorization](#background-github-authorization) doesn't reach every private repository in your picks, or there isn't one yet, Paperclip asks for a connection under the repositories. It only considers your connections that can reach all of those private repositories and selects one for you; with more than one, you can change it in the **GitHub account** list. A connection needs to be selected before you click **Save changes**.
 
 When a workspace points at a GitHub repository, Paperclip imports that repository's skills into your library in the background and keeps them up to date. See [Skills from your project repositories](../org/skills.md#skills-from-your-project-repositories). The skill source follows the branch set on the workspace, so change the branch here, not in Skills.
 
@@ -190,23 +204,25 @@ The section then shows **Authorized:** with the GitHub login in use. If the auth
 
 A few things to know:
 
-- **It's your connection.** Only your own active GitHub connections appear, and the GitHub Connector has to be installed for the company. If the list is empty, you'll see *"Connect your GitHub account and install the Connector for this company to authorize it."*
+- **It's your connection.** Only your own active GitHub connections appear, and they don't have to be installed for the whole company. If the list is empty, you'll see *"Connect your GitHub account to authorize it."*
 - **It has to reach every private repository.** The list only offers connections that can reach all of the project's private GitHub repositories, and Paperclip won't save one that can't. When you add a private repository the authorization doesn't reach and the project's storage plugin uses Paperclip's GitHub access, Paperclip asks you to choose a connection again (see [Source repos](#source-repos)). To change which repositories a connection can reach, manage them in the GitHub connection itself.
 - **It shares your connection's permissions.** The workspace provider gets a short-lived token with the connection's existing GitHub permissions. Paperclip checks your membership, your access to the project, and the connection every time before handing one out.
 - **Standard-trust projects only.** A project under [low-trust review](../../administration/trust-and-low-trust-review.md), or one whose trust policy Paperclip can't read, gets no token.
 - **Nothing starts without it.** Private repositories wait for an authorization before provisioning begins, so you won't end up with a half-made workspace. If the chosen connection stops working, Paperclip doesn't quietly switch to someone else's.
-- **Task runs keep their own identity.** A running task still reaches GitHub as itself. But a task that needs a workspace from a storage plugin like this can wait for the authorization, as described next.
+- **Task runs keep their own identity.** A running task still reaches GitHub as itself. But a task that needs a workspace from a storage plugin like this can wait for the authorization, as described next. And when a storage plugin prepares a task's workspace and the task's own GitHub access isn't available, Paperclip can use the project's authorization instead, but only if the person the run works for is the one who authorized the project and the agent isn't on low-trust review.
 
 #### When a task asks for GitHub access
 
 A task's workspace may need preparing by a storage plugin that uses Paperclip's GitHub access (one that declares the `projects.git-credentials` capability). If the project has private repositories and its authorization doesn't reach all of them, or there isn't one, Paperclip doesn't prepare the workspace. It posts a card in the task's thread instead, titled *Choose GitHub access for <project name>*: *"Choose your GitHub connection so Paperclip can prepare this project's private repositories and continue this task."*
 
-1. Pick one of your connections in the **GitHub account** list, or click **Connect GitHub** to add one.
+1. Check the connection the card selected for you. With several to choose from, pick another in the **GitHub account** list if you like. If none fits, click **Connect GitHub** (or **Connect another account**) to add one.
 2. Click **Authorize and continue**.
 
 Only a person can answer the card, and authorizing needs permission to edit the project's workspaces. Your choice becomes the project's background authorization, and the card reads *"GitHub access authorized. Paperclip will prepare the repositories and resume this task."* To turn the request down, click **Decline**; the card then reads *"GitHub access was not authorized."*
 
 If the task is `blocked` because its last run stopped to wait for this access, authorizing also moves it back to `in_progress`, as long as nothing else is still blocking it. If an agent is assigned and the task isn't closed, authorizing wakes that agent too.
+
+If a storage plugin still can't prepare the workspace, for example because it can't use the project's Git credential, the failed task can name the reason instead of showing a generic failure: *"Workspace storage provider cannot use the project's Git credential; reconnect it before retrying."* Paperclip's automatic recovery doesn't retry a failure like this. Fix the cause, then click **Retry**.
 
 ### Project storage
 

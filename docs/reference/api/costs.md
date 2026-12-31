@@ -446,6 +446,20 @@ Each policy summary also reports `unpricedEventCount` and `pendingRunCount` for 
 
 An `attempted_runs` policy summary also carries `attemptBreakdown` (counts for `manual`, `scheduled`, `delegated`, `webhook`, `retried`, and `preLeaseFailed`) and `oldestAttemptExpiresAt`: when the oldest counted attempt leaves a rolling window, or `null`.
 
+### Why an agent is paused for unpriced usage
+
+`GET /api/companies/{companyId}/budgets/agents/{agentId}/unpriced-usage`
+
+Under a company or team budget that blocks unpriced usage, an agent whose usage has no known price is paused with `pauseReason: "budget_unpriced"`, while other agents keep working. This endpoint tells you why. It needs the same access as the other spend reads, and answers `404` with `Agent not found` for an agent outside the company.
+
+The response has:
+
+- `cause` — `unpriced_usage` when the agent's own usage has no price, `new_agent` when another agent created it and it's waiting while the budget has unpriced usage, or `null` when no budget holds it
+- `models` — the models behind the agent's unpriced usage, when they're known
+- `policies` — the company and team budgets that hold it, each with `scopeType`, `scopeId`, `scopeName`, `metric`, and `windowKind`
+
+To let the agent continue, set `unpricedUsagePolicy` to `allow` on those policies with a [policy upsert](#policy-upsert).
+
 ### Policy upsert
 
 `POST /api/companies/{companyId}/budgets/policies`
@@ -471,7 +485,7 @@ Important defaults from the implementation:
 - `reservationCents` defaults to `0`
 - `isActive` defaults to `true`
 
-These defaults apply when a policy is first created. When you update an existing policy, send its `metric` and `windowKind` again; any other field you leave out keeps its current value — so you can change just `unpricedUsagePolicy` or `reservationCents` without resending the rest.
+These defaults apply when a policy is first created. When you update an existing policy, send its `metric` and `windowKind` again; any other field you leave out except `isActive` keeps its current value — so you can change just `unpricedUsagePolicy` or `reservationCents` without resending the rest.
 
 ### Attempted-run caps
 
@@ -493,6 +507,7 @@ Set `metric` to `attempted_runs` to cap how many runs may start, instead of how 
 - Paperclip counts a run just before it starts. Runs the cap refused aren't counted.
 - When the count has reached the cap and `hardStopEnabled` is on, the next run is cancelled before it starts. Running work isn't sent a stop.
 - To lift it, resolve the incident with `raise_budget_and_resume` and an `amount` above the current count, or the request fails with `422` and `New budget must exceed current observed spend`.
+- You don't have to raise it. In a rolling window, Paperclip checks the cap again when `oldestAttemptExpiresAt` passes, and in a `calendar_month_utc` window when the next UTC month starts. Once the count is below the cap, it resolves the hard incident and resumes the scope, unless the scope is also paused for another reason or another of its policies is still at its hard stop.
 - An attempted-run cap doesn't change `budgetMonthlyCents` on the company or agent, and `reservationCents` doesn't apply to it.
 
 ### Budget reservations
@@ -517,10 +532,7 @@ Allowed actions:
 
 For a soft (warning) incident, `keep_paused` dismisses the warning; the scope was never paused. `raise_budget_and_resume` raises the cap either way.
 
-If you raise the budget, you must supply a new `amount` that exceeds the current observed spend. Raising the budget is also refused, with `422`, while:
-
-- finished runs in the scope are still waiting for their cost to be recorded (`Completed runs must finish accounting before resuming`), or
-- the scope has unpriced usage and its policy is set to `block` (`Resolve unpriced usage or explicitly allow it in the budget policy before resuming`).
+If you raise the budget, you must supply a new `amount` that exceeds the current observed spend, or you get `422` with `New budget must exceed current observed spend`. Raising the budget is also refused, with `422`, while the scope has unpriced usage and its policy is set to `block` (`Resolve unpriced usage or explicitly allow it in the budget policy before resuming`). For a company, team, or project policy, that applies only while spend is still under its `amount`.
 
 #### Cancelled work continues after you resume
 
@@ -537,13 +549,13 @@ Resolving the same incident again doesn't add a second Retry. `keep_paused` and 
 
 When there's work to continue, the activity log records `budget.cancelled_work_resume_requested` on the incident, then `budget.cancelled_work_continued` or `budget.cancelled_work_not_continued` (with a `reason`) on each task.
 
-> **Warning:** Hard-stop budget enforcement pauses the affected scope and cancels work for that scope. A budget increase only resumes the scope if the new budget is above current observed spend and the scope's accounting is complete.
+> **Warning:** Hard-stop budget enforcement pauses the affected scope. A budget increase only resumes the scope if the new budget is above current observed spend and the request isn't refused for unpriced usage, as described above.
 
 ### What happens at the thresholds
 
 - At the warn threshold, the service creates a soft incident when notifications are enabled. A soft incident is a warning only — it doesn't pause anything.
 - At 100 percent, the service creates a hard incident when hard-stop is enabled.
-- A hard-stop policy also blocks new work before 100 percent when its spend figure can't be trusted yet: when a finished run in its window is still waiting for its cost to be recorded, or when its window has unpriced usage and `unpricedUsagePolicy` is `block`. Set the policy to `allow` if you'd rather keep working and treat unpriced usage as unknown.
+- A hard-stop policy also blocks new work before 100 percent when its window has unpriced usage and `unpricedUsagePolicy` is `block`. On an agent policy, unpriced usage pauses that agent. On a company, team, or project policy, it opens a hard incident but blocks only the agents whose usage has no price, plus new agents that another agent created without an approval and that have no priced usage yet; under a project policy they're blocked in that project only. Set the policy to `allow` if you'd rather keep working and treat unpriced usage as unknown.
 - Hard-stop policies pause the affected company, agent, or project and cancel work for that scope only. An agent hold pauses just that agent; a project hold leaves the same agents' other projects running.
 - Spend counts toward a hard stop while a run is still going, when its provider reports usage as it goes (or the usage can be priced), so a long run can hit the limit partway through. Reservations don't count toward the hard stop itself — only recorded and reported spend do.
 - New work is refused as soon as the hard stop is recorded. Running work is cancelled shortly afterwards, in the background; while that stop is still being delivered, it counts toward `pendingCancellationCount` on [accounting health](#accounting-health).

@@ -86,6 +86,7 @@ To connect a disconnected or expired tailnet again, select **Reconnect** followe
 | No Tailscale card in **Plugins** | You're not an instance administrator | Ask an instance administrator |
 | *Tailscale sign-in could not start. Check that Tailscale is installed, then try again.* | `tailscale` or `tailscaled` isn't installed on the server | Install them, or set `PAPERCLIP_TAILSCALE_CLI` and `PAPERCLIP_TAILSCALED` |
 | *Reconnect Tailscale to view your machines.* | Paperclip's device is no longer signed in to the tailnet | Disconnect the tailnet on the connector page, then reconnect it |
+| *Tailscale could not connect. Reconnect Tailscale and check its access policy.* | Tailscale refused Paperclip's device when it tried to join the tailnet. The API answers `422` with `tailscale_reauthorization_required` | Reconnect the tailnet on the connector page, and check that your tailnet's access policy lets the `paperclip-` device join |
 | The connector stays on **Waiting for sign-in** | The tailnet needs device approval | Approve the `paperclip-` device in Tailscale |
 | A machine can't be selected | It's offline | Wake it, then reopen the form |
 | SSH works but the agent can't sign in to its provider | A working SSH connection doesn't sign the agent in to its provider | Select an AI account for the agent, then test the agent |

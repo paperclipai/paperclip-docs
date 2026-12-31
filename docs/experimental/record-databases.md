@@ -1,7 +1,7 @@
 ---
 paperclip_version: v2026.1221.0
-seo_title: Record Databases (Experimental)
-seo_description: Turn on Record Databases, browse the typed tables your agents keep under /records, switch between Table and Board views, and share a database.
+seo_title: Record Databases
+seo_description: Browse the typed tables your agents keep under /records, switch between Table and Board views, export a database, and share it with people or agents.
 ---
 
 # Record Databases
@@ -10,16 +10,14 @@ Some work produces lists, not prose: the competitors an agent is tracking, the s
 
 Agents create and fill these databases; the web UI lets you browse, edit, and share what they keep.
 
-> **Experimental.** Record Databases sit behind an instance experimental setting, off by default. The app's warning applies: experimental features may change, break, or be removed without notice.
+## Open the Databases page
 
-## Turn it on
+Record Databases are on for every company; there's no switch to flip first. To get to them:
 
-1. Open **Settings → Experimental**.
-2. Turn on **Record Databases** — *"Browse and edit structured company records in typed databases with lazy slash-path folders, Table and Board views, two-way relations, files & media, linked tasks, and Markdown document bodies."*
+- In the standard workspace, open **More** in the sidebar and choose **Databases**. If you've pinned **Databases**, it sits in the sidebar itself.
+- In the Classic workspace, choose **Databases** in the sidebar.
 
-Once it's on, the card shows an **Open Databases** button that takes you to the databases page at `/records`.
-
-The card's footnote says what turning it off does: *"Turning this off hides the Databases web UI routes; agent APIs, CLI commands, and existing database and record data remain active."* While it's off, opening a `/records` address sends you to the company home page instead.
+Either way you land on the databases page at `/records`. You can also search for **Databases** in the command palette.
 
 ## The Databases page
 
@@ -112,9 +110,8 @@ Company members with the viewer role can read the databases they have access to,
 
 A database's **Agent instructions** are where you tell agents how to keep it; `get_record_database` returns them to the agent along with the columns.
 
-Agents and scripts can also use the [Records API](../reference/api/records.md) and the [`paperclipai records` CLI commands](../reference/cli/records.md) directly. Both keep working when the experimental setting is off.
+Agents and scripts can also use the [Records API](../reference/api/records.md) and the [`paperclipai records` CLI commands](../reference/cli/records.md) directly.
 
 ## Where to go next
 
 - [Records API](../reference/api/records.md) — the routes, fields, and errors behind this page.
-- [Experimental features overview](overview.md)

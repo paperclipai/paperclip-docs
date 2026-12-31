@@ -120,7 +120,7 @@ You'll need:
 **"Test your agent" fails**
 
 The two most common causes:
-- The provider connection is wrong — double-check the API key you entered (no extra spaces) or sign in to your subscription again. On an existing agent, the key is set as `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` under **Environment variables** on **Harness / Runtime**.
+- The provider connection is wrong — double-check the API key you entered (no extra spaces) or sign in to your subscription again. On an existing agent, check the **Connection** field on **Harness / Runtime** (if the tab shows *Existing authentication — not managed by Connections*, choose **Choose a managed connection** first): pick another connection there, or choose **Connect an account…** to add your key or sign in again.
 - Claude Code isn't installed, or isn't at the path Paperclip expects — confirm you can open Claude Code from your Mac independently of Paperclip.
 
 **Agent shows "error" status after its first heartbeat**

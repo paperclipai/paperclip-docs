@@ -242,6 +242,8 @@ An instance admin can:
 - promote and demote other instance admins;
 - manage which companies each user can access (`admin user company-access`).
 
+What instance admin doesn't do is open private work. Being an instance admin doesn't by itself show you a private project or a private task: you need the same access to it as any other member. (On a local trusted instance, the local user still sees everything.) See [Project visibility](../guides/projects-workflow/projects.md#project-visibility).
+
 Instance admin is granted from the Instance Access page or the CLI (`paperclipai admin user promote <user-id>`), not from the company role drop-down. It is independent of company roles — a person can be an instance admin without being a member of a given company, in which case the Access page shows a banner noting the admin-level access without membership. See [Settings](./settings.md#instance-access) for the Instance Access surface, and the first instance admin is established through the one-time [board claim](./cli-auth.md) flow.
 
 ### Owner instance admin on a cloud-managed instance

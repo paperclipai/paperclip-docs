@@ -189,6 +189,8 @@ If the agent is assigned a task in a project it isn't allowed to use, workspace 
 
 From the notice, choose **Manage project access** to go straight to the agent's settings. If you can't change the agent's access, the button reads **View agent access** instead, and the notice explains that a person with agent-management permission can add the project.
 
+A task in a private project the agent isn't a member of shows the same notice, which offers **Approve project access** instead if you can manage that project's access. See [When an agent isn't a member yet](../guides/projects-workflow/projects.md#when-an-agent-isnt-a-member-yet).
+
 ### Adding a project
 
 The **Allowed projects** editor sits in the agent's **Permissions / Trust** settings while the agent is on **Low-trust review**. It lists the projects whose tasks and repositories the agent may access.

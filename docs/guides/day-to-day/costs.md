@@ -401,7 +401,15 @@ Only a few things refuse new work, and it helps to tell them apart.
 **A hard stop** opens an incident, pauses the scope, and stops work that's already running. Only two things cause one:
 
 - Spend reaches the limit. Spend here means recorded charges plus what unfinished runs have reported so far. A reservation on its own doesn't count.
-- Usage in the budget window has no reliable price, or hosted browser work has an unconfirmed or uncapped cost, and the budget blocks on that (the default). Browser work counts whenever it's still unsettled, not just inside the budget window.
+- On an agent budget: usage in the budget window has no reliable price, or hosted browser work has an unconfirmed or uncapped cost, and the budget blocks on that (the default). Browser work counts whenever it's still unsettled, not just inside the budget window.
+
+**Unpriced usage under a company, team, or project budget** opens a hard-stop incident too, but it pauses only the agents whose usage has no known price, not the whole scope. Other agents keep working, and their known spend still counts toward the limit:
+
+- **Company or team budget** — the agent with unpriced usage is paused for all its work.
+- **Project budget** — that agent can't start new work in that project. Its work elsewhere carries on.
+- **A new agent that another agent created** waits as well while the budget has unpriced usage, unless a person created or approved it, or one of its own runs already has usage with a known price. Under a project budget it waits in that project only.
+
+The incident card reads *… of … spent · agents with unpriced usage are paused, other agents continue.* On a task assigned to a paused agent, the conversation names the model with no price, for example ***Agent* is paused: *model* has no known price.**, or says that another agent created it. When the notice offers **Allow unpriced usage**, clicking it switches the budgets behind the pause to allow unpriced usage. **Review budget** opens the budget page. A task that waits for this reads *It is waiting because this budget has usage with no known price. Allow unpriced usage in the budget to continue.* In the Classic workspace's sidebar, the agent shows a budget marker whose tooltip reads *Agent paused: a budget has usage with no known price*.
 
 **A pause** refuses new work too: a paused or inactive company, a paused project, or a paused agent. A scope that a budget paused but that no longer has a budget policy reads *Budget pause requires a policy or an explicit operator resume.*
 
@@ -438,7 +446,7 @@ These still count:
 - Usage from a complete report that has no price.
 - Unknown billing with no tokens, for example Cursor Cloud.
 
-Those raise the normal reason, *Company cannot start work because recorded usage has no reliable price.* (or *Agent* or *Project* for those budgets).
+On an agent budget, those raise the reason *Agent cannot start work because recorded usage has no reliable price.* Under a company, team, or project budget, the agent behind them gets *Agent cannot start work because its recorded usage has no reliable price.*, and a new agent waiting on it gets *Agent cannot start work because another agent created it and this budget's recorded usage has no reliable price.*
 
 **What you see on tasks.** A `todo` task that has never started reads *Waiting for the budget to allow new work. The task starts automatically when it does.* when the budget refused its agent's wake and no pause or approval explains why. There's no **Retry** to press. A Retry the budget refused reads *Retry is waiting for the budget to allow new work. Check Costs for unrecorded or unpriced usage.* When the refusal comes from unpriced usage, the task says so instead: *Waiting because recorded usage has no price. Check Costs, or allow unpriced usage in the budget policy.* for a task that hasn't started, and *Retry is waiting because recorded usage has no price. Check Costs, or allow unpriced usage in the budget policy. Your message is saved.* for a Retry. A real hard stop is different: tasks wait for a board decision, and the inbox row reads **Budget limit reached**.
 
@@ -468,7 +476,7 @@ A **hard stop** (red, *hard stop*) means the scope is paused — the card reads 
 
 A hard stop whose card reads *… of … spent · paused on unpriced or pending usage.* has no **New budget (USD)** input. Click **Allow unpriced usage** to switch its budget policy to allow unpriced usage, or **Keep paused**. If the card can't match the incident to a policy, it says *Allow unpriced usage in the budget policy to resume.* instead of offering the button.
 
-Raising the budget won't work while the scope has unpriced usage it's set to block on, or if the new amount isn't above what's already been spent. In that case you'll see *Could not update the budget. Check any pending runs or unpriced usage shown on this page, then try again.* — sort that out first (see [When spend is uncertain](#when-spend-is-uncertain)). Runs that are still awaiting accounting don't stop you raising it, but new work can keep waiting until they settle.
+Raising the budget won't work while the scope has unpriced usage it's set to block on (on a company, team, or project budget, only while spend is still under the limit), or if the new amount isn't above what's already been spent. In that case you'll see *Could not update the budget. Check any pending runs or unpriced usage shown on this page, then try again.* — sort that out first (see [When spend is uncertain](#when-spend-is-uncertain)). Runs that are still awaiting accounting don't stop you raising it.
 
 Both actions are logged and become part of the audit trail.
 
@@ -509,6 +517,8 @@ The cap lives on its own card under **Organization Budgets**, next to the compan
 Paperclip counts a run just before it starts. The card shows the count under **Attempted starts**, followed by the window, for example **Attempted starts (24h)**. Below the bar, it splits the count into **Manual**, **Scheduled**, **Delegated**, **Webhook**, **Retried**, and **Pre-lease failed**. A run the cap refused doesn't count.
 
 When the count reaches the cap, the next run that tries to start is cancelled instead, with a reason such as *Company reached its attempted-run cap (50/50 in rolling_24h).*, and the company is paused for budget. A hard-stop card appears under **Active incidents**, reading *… of … attempted · paused pre-lease.* To lift it, enter a higher number in **New run cap (attempted runs)** and click **Raise cap & resume**. The new cap must be higher than the current count. Or click **Keep paused**.
+
+You can also wait it out. With a **24h**, **72h**, or **7d** window, Paperclip checks the cap again when the oldest counted run leaves the window, and with **Month** when the next UTC month starts. Once the count is below the cap, it closes the hard stop and resumes the company by itself, as long as the company isn't also paused for another reason and none of its other budgets is still at its hard stop.
 
 When the count reaches the warning threshold (80% of the cap unless you set another `warnPercent`), a warning card reads *… of … attempted · work continues.* and offers **Raise run cap** and **Dismiss warning**.
 

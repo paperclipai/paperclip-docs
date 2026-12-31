@@ -251,7 +251,6 @@ The first group of instance-wide toggles has no heading of its own:
 - **[Experimental File Viewer](../experimental/file-viewer.md)** — task-detail controls for browsing and previewing workspace files.
 - **[Muse — Personal agent](../experimental/external-agents.md)** — connect your personal Meta Muse: pair it, detect its receiver, and verify a background reply before assigning tasks. Needs an authenticated instance with a public HTTPS URL. Provider usage and cost aren't available. Turning it off blocks new work.
 - **[OpenAI Dot](../experimental/external-agents.md)** — adds OpenAI Dot as a standalone agent choice. Pair your Dot and verify event delivery before assigning work. Needs an authenticated instance with a public HTTPS URL. Turning it off blocks Dot calls and new work, but saved connections are kept.
-- **[Record Databases](../experimental/record-databases.md)** — shows the Databases web UI at `/records` for browsing and editing typed company databases. Once it's on, the card has an **Open Databases** button. Turning it off hides the web UI only; agent APIs, CLI commands, and existing data stay active.
 - **[Simplified English Interactions](../reference/skills/optional/content/simplified-english.md)** — tells agents to write confirmations, questions, suggested tasks, and checkbox prompts in ASD-STE100 Simplified Technical English, with brief context on what each decision needs.
 
 **Chat connectors** is on by default on Paperclip Cloud and off by default on self-hosted instances. A value saved on the instance, or one set by managed configuration, still takes precedence.
@@ -284,6 +283,7 @@ If you're coming from an older release, a few toggles you may remember are gone:
 - **[Auto-Create Recovery Tasks](../experimental/auto-create-recovery-tasks.md)** — retired, along with its preview and run actions.
 - **[Cloud Sync](../experimental/cloud-sync.md)** — retired, toggle included. To move a company between instances, use [company Import/Export](../how-to/back-up-and-restore-a-company.md).
 - **Smoke Lab** — retired, toggle included.
+- **[Record Databases](../experimental/record-databases.md)** — no toggle any more. The **Databases** page at `/records` is available on every instance. `enableRecords` remains as a compatibility key, and stored or managed values are ignored.
 - **Streamlined Left Navigation Bar** — replaced by **Streamlined UI**, which is now standard too.
 - **[Paperclip Runner](../reference/adapters/paperclip-runner.md)** — no toggle any more. It's available on every instance, Cloud included. `enableNativeRunner` remains as a compatibility key, and stored or managed values are ignored.
 - **[Enable Environments](../experimental/environments.md)** — no toggle any more. Manage environments under **Settings → Environments**. `enableEnvironments` remains as a compatibility key, and stored or managed values are ignored.
@@ -316,12 +316,12 @@ The keys you can list:
 - **Company sub-tabs and sections** — `company.secrets.vaults`, `company.secrets.proposals` (hide one tab while the Secrets page stays up), and `company.connections.fastResponses`, which hides the fast-response section of **Connections** and the **Fast responses** view under **Costs**. That key also floors the fast-response configuration API.
 - **Instance General sections** — `instance.general.deploymentStatus`, `instance.general.censorUsernameInLogs`, `instance.general.backupRetention`, `instance.general.feedbackDataSharingPreference`, `instance.general.signOut`. Field-backed sections also floor writes to that field; `deploymentStatus` and `signOut` are read-only UI. The old `instance.general.keyboardShortcuts` key no longer exists — keyboard shortcuts are always on — so if it's still in your list, Paperclip ignores it and logs a warning.
 - **Experimental flags** — `instance.experimental.<flagKey>` for any individual flag, or hide the whole page with `instance.experimental`.
-- **Every experimental flag, now and later** — `instance.experimental.*`. The wildcard hides every toggle in the server's own feature catalog, so toggles added by a future upgrade arrive hidden too, with no change to your environment. The Experimental page itself stays reachable. To keep a few toggles available, add exceptions prefixed with `!`, such as `!instance.experimental.enableRecords`.
+- **Every experimental flag, now and later** — `instance.experimental.*`. The wildcard hides every toggle in the server's own feature catalog, so toggles added by a future upgrade arrive hidden too, with no change to your environment. The Experimental page itself stays reachable. To keep a few toggles available, add exceptions prefixed with `!`, such as `!instance.experimental.enableTeams`.
 
-For example, this leaves only the Record Databases toggle and the two personal cards on the Experimental page and hides the Plugins page:
+For example, this keeps the **Teams** toggle while hiding the rest of the feature catalog's toggles, and hides the Plugins page:
 
 ```sh
-PAPERCLIP_HIDDEN_SETTINGS='instance.plugins,instance.experimental.*,!instance.experimental.enableRecords'
+PAPERCLIP_HIDDEN_SETTINGS='instance.plugins,instance.experimental.*,!instance.experimental.enableTeams'
 ```
 
 Exceptions only loosen the wildcard. If you also list a toggle explicitly, or hide the whole `instance.experimental` page, that wins no matter what order the entries are in — and an exception without the wildcard does nothing. Hiding a toggle never changes its value: the setting keeps whatever it was set to, and the settings API still lets you read it, but trying to change it returns `403` with `settings_operator_managed`. Images that predate wildcard support ignore the wildcard and its exceptions, so during a rolling upgrade keep any explicit per-toggle entries until every image is on the newer release.

@@ -127,7 +127,7 @@ You may also meet a decision from the other direction. When a proposal raised el
 
 Use the toolbar to make a busy queue manageable:
 
-- **Search decisions…** finds items by words in their title, task identifier, reason, project, workspace, or the agent that raised them. A count under the toolbar shows how many decisions are in view.
+- **Search** sits behind the magnifying-glass button, **Search decisions**. Click it to open the search field, then type to find items by words in their title, task identifier, reason, project, workspace, or the agent that raised them. The field stays open while it holds a search, and folds back into the button when you leave it empty. A count under the toolbar shows how many decisions are in view.
 - **Type**, **Severity**, **Project**, and **Workspace** filters narrow the queue to the work you own right now.
 - **Group by** offers `none`, `date`, `type`, `project`, and `severity`.
 - **Sort** offers `newest` and `oldest`.

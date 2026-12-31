@@ -32,7 +32,11 @@ A contact list sits beside the conversation, so you can switch chats without lea
 - To reorder your pinned agents, hover a pinned row and drag it by its grip. From the keyboard, tab to the grip, press Space to pick the row up, move it with the arrow keys, and press Space again to drop it. The new order carries over to **Pinned** in the main sidebar.
 - **Create a new agent**, at the end of the list, opens the new-agent form.
 
+When you pick an agent from the **Chat with an agent** dialog, agents with unread messages come first.
+
 The **Chat** entry in the main navigation also carries a count of how many of your chats have unread agent messages. A message counts as read once you've scrolled to it at the bottom of the conversation while the window is in focus.
+
+Chats with terminated agents don't add to that count.
 
 While a chat is open, the browser tab's title starts with the agent's name followed by **Chat** (for example *Ada • Chat*), so you can tell your chat tabs apart.
 
@@ -52,7 +56,9 @@ A conversation is a task behind the scenes, so it uses the same composer, transc
 
 Long conversations open quickly: the chat loads your most recent messages first, and earlier ones load in pages as you scroll up, keeping your place and your draft.
 
-The right side panel starts on **Tasks**, showing tasks this agent has worked on across the company, rather than just tasks created in this chat. Search, filter, or sort the cards, then open one to read the work in a new browser tab. **Artifacts** shows files the agent produced, with a link back to the task for each one. The panel shows up to 200 recent tasks and 500 recent artifacts and tells you when it reaches that limit; use the company Tasks or Artifacts page for the wider view.
+The right side panel starts on **Tasks**, showing tasks this agent has worked on across the company, rather than just tasks created in this chat. Search, filter, or sort the cards, then open one to read the work in a new browser tab. **Artifacts** shows files the agent produced, with a link back to the task for each one. The panel shows up to 200 recent tasks and 500 recent artifacts and tells you when it reaches that limit; use the company **Tasks** or **Library** page for the wider view.
+
+In the [Coordinator workspace](coordinator-workspace.md#conversations), **Tasks** lists only the tasks created from this conversation instead, grouped by where they stand. Click one and it opens right in the panel, with a **Tasks** breadcrumb to take you back to the list.
 
 You can open **Artifacts** or **Properties** from the panel's **+** menu. The conversation stays alongside them while you review the result.
 
@@ -86,15 +92,23 @@ A task the agent creates from your chat is assigned to that same agent, unless y
 
 ## Getting results back
 
-You don't have to keep checking on the tasks a chat created. When one of them is marked done, the agent you were chatting with wakes up and posts an update in the conversation: what finished, and where to find the result. If several finish before it gets round to replying, it covers them together. If it's in the middle of a reply when a task finishes, the update follows in its next turn. When a reply for another reason, such as your answer to a question, already read the done task and named it (for example PC-42), the agent doesn't report it a second time.
+You don't have to keep checking on the tasks a chat created. The agent you were chatting with wakes up and posts an update in the conversation when one of them is done or cancelled, is blocked, is ready for your review, or has stopped and needs your help. A task that's blocked only because it waits for another open task isn't reported. Nor is a change other than done that a person made, or that the agent made from this conversation itself. If several tasks have news, it covers them together. If it's in the middle of a reply when a task finishes, the update follows in its next turn. When a reply for another reason, such as your answer to a question, already read the done task and named it (for example PC-42), the agent doesn't report it a second time.
 
-Only finished tasks are reported this way — progress, blocked, failed, and cancelled tasks aren't announced in the chat. Reopening a task before its update has been posted cancels that update; finishing it again sends a new one.
+When every task in an update came from the same message of yours, the update is a reply to that message. In the Coordinator workspace, the tasks it reports on sit just above it, joined to it by a line. Several of them fold into one row, such as **3 tasks**, that you can open.
+
+Updates don't talk over you. An update that answers your latest message comes right away, unless other tasks from that message are still running, or you've been away for half an hour while other tasks from the chat still run. Otherwise it waits until a minute has passed since your last message or the agent's reply to it. While other tasks from the chat are still running, it can also wait up to 10 minutes so it covers them together, but while you're active, news about a task that needs you doesn't wait for the others.
+
+Reopening a task before its update has been posted cancels that update; finishing it again sends a new one.
+
+Long work gets a check-in. When work you handed off has been running for half an hour and the chat has been quiet for at least that long, you haven't been away, and no other news is waiting, the agent posts a short note on what's done so far and what it's doing now, if the task has moved on since its last note.
+
+To hear less, use the update menu in the [Coordinator workspace](coordinator-workspace.md#conversations) **Tasks** tab, under **Tell me in the chat**. **Results** (the default) covers *Finished work, anything that needs you, and a check-in on long work*. **Only when needed** covers *Questions, approvals and failures*, so done and cancelled tasks and check-ins stay out of the chat. You can also just tell the agent how much you want to hear. An agent on [Paperclip Runner](../reference/adapters/paperclip-runner.md) can save that setting, along with your wish in your own words, which the menu shows as *You asked: “…”*. If your choice in the menu can't be saved, you see **Setting not saved**.
 
 ## Messages from tasks and routines
 
 An agent can also write to your chat from its ordinary task work — for example, a routine that reviews open pull requests every morning and drops the digest straight into your conversation with that agent. Just ask for it in the task or routine instructions ("send the summary to my chat").
 
-The message goes to the agent's chat with the task's responsible person — you don't pick a recipient, and if you've never opened a chat with that agent, Paperclip creates it for you. Each message shows a **From** link to the task it came from (for example *From PC-42*), and the chat is marked unread until you've seen it. Sending a message doesn't wake the agent in the chat, doesn't change the task's status, and doesn't replace the usual completion update you get for tasks the chat handed off.
+The message goes to the agent's chat with the task's responsible person — you don't pick a recipient, and if you've never opened a chat with that agent, Paperclip creates it for you. Each message shows a **From** line with the status icon and title of the task it came from, and the chat is marked unread until you've seen it. Sending a message doesn't wake the agent in the chat, doesn't change the task's status, and doesn't replace the usual completion update you get for tasks the chat handed off.
 
 A few things have to be true for the message to go through. If one isn't, the agent's attempt fails with an explanation rather than going somewhere else:
 

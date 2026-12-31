@@ -10,8 +10,6 @@ Use `paperclipai records` when you want to work with a company's [Record Databas
 
 These are Paperclip's structured company tables, not an application SQL database. The routes behind every command are documented in the [Records API](../api/records.md).
 
-> **Experimental.** Record Databases is an experimental feature, and these commands may change between releases. The **Record Databases** switch under **Settings → Experimental** only hides the web UI; as its footnote says, CLI commands and existing data stay active while it's off.
-
 ---
 
 ## Before you start
@@ -391,7 +389,7 @@ Lists each linked record as `<database-path>:<record-key>` (or the start of its 
 
 ## See also
 
-- [Record Databases](../../experimental/record-databases.md) — turning the feature on, the web UI, and sharing
+- [Record Databases](../../experimental/record-databases.md) — the web UI and sharing
 - [Records API](../api/records.md) — the routes these commands call, permissions, and error codes
 - [Headless Board Commands](./board.md) — shared flags, company resolution, and the `pc` binary
 - [Output and Scripting](./output-and-scripting.md) — working with `--json` output

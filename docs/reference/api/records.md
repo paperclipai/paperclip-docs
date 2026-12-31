@@ -10,7 +10,7 @@ A **record database** is a typed table that belongs to a company. It has a slash
 
 The `paperclipai records` CLI and the [Record Databases](../../experimental/record-databases.md) web UI both work through these routes. If you are new to the API, read the [API Overview](./overview.md) first for base URL, authentication, and error conventions.
 
-> **Experimental.** Record Databases is an experimental feature. The `enableRecords` setting only shows or hides the web UI; the routes on this page answer whether it is on or off. Treat the shapes below as subject to change between releases.
+> **No longer experimental.** Record Databases and their web UI are available on every instance. The `enableRecords` key in the instance's experimental settings remains only for compatibility: it always reads `true`, and stored or managed values are ignored.
 
 ---
 

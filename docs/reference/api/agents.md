@@ -17,6 +17,7 @@ Use this API when you need to create agents, inspect their configuration, manage
 - Agent-authenticated requests can only act inside their own company.
 - `GET /api/agents/:id` accepts either a UUID or a company-unique shortname, but shortname lookup only works when the server knows the company context. In practice that means `?companyId=...` or agent auth.
 - Terminated agents are hidden from list and org-chart responses, but you can still fetch them directly if you know the ID.
+- A [private agent](#private-agents-access-members) you can't read is left out of lists, and the agent routes answer `404` with `Agent not found` for it.
 - `GET /api/agents/:id` may return a redacted view for another same-company agent when the caller cannot read agent configuration.
 - Every response that serializes an agent redacts plaintext `adapterConfig.env` values as `***REDACTED***` — including `GET /api/agents/me` and the responses returned from create and update. Only `secret_ref` and `user_secret_ref` bindings pass through unchanged, because they are references rather than the secret value itself.
 
@@ -42,6 +43,8 @@ The agent payload is a normal JSON object. These are the fields you will see mos
 | `lifecycleState` | Read-only. Where the agent is in its hire-to-termination lifecycle: `pending_approval`, `preparing`, `verifying`, `ready`, `pausing`, `paused`, `resuming`, `terminating`, `cleaning_up`, `terminated`, or `rejected`. Only `ready` admits work; work assigned earlier stays queued. See [Lifecycle Steps and Retry](#lifecycle-steps-and-retry). |
 | `lifecycleError` | Read-only. A fixed, credential-free message naming the step that failed and what to fix, or `null`. |
 | `lifecycleVersion` | Read-only. A counter that increases with each lifecycle operation. |
+| `visibility` | `open` (the default) or `private`. A private agent is hidden from anyone without access to it. See [Private Agents (Access Members)](#private-agents-access-members). |
+| `privacyOwnerUserId` | Read-only. The person who owns a private agent's access list, or `null`. |
 | `createdByUserId` | Read-only. The human user who created the agent, or `null` when an agent or the system created it. The server sets this from the authenticated user; a value in the request body is ignored. |
 | `permissions` | Agent-level permissions: `canCreateAgents` and `canCreateSkills` (defaults to `true`). On a CEO agent whose hiring was turned off, it also carries `ceoHiringDeniedBy`: `{ "actorType": "user" \| "agent", "actorId", "at" }`. See [CEO hiring](#ceo-hiring). |
 
@@ -421,6 +424,7 @@ Important behavior:
 - Sending `budgetMonthlyCents` above `0` is board-only. An agent caller gets `403` with `User access required`. When a board user sends it, the server creates a matching monthly budget policy, except for a `setupId` draft.
 - An agent denied hiring because it lacks the grant gets `403`. The message adds that no other route overrides the denial, and that a board user can hire the agent directly or turn on hiring for this agent on its permissions page.
 - If you omit `appearance`, the server picks a random character palette for the new agent and saves it, so the agent keeps the same look from then on.
+- To create a private agent, send `visibility: "private"`. You can add `accessMembers` (up to 200 `{ "subjectType": "user" | "agent" | "team", "subjectId" }` entries) to choose who else can see it. A board user who creates a private agent becomes its privacy owner; an agent that creates one makes the person it's acting for, if any, the owner. The [hire route](#hire-agent) accepts the same two fields.
 - For adapters that support an instructions bundle, send the agent's instructions as `instructionsBundle.files` — for example `{"files": {"AGENTS.md": "You are the CTO. You own technical direction."}}`, with an optional `entryFile`. If you leave it out, the server seeds a short default `AGENTS.md`: a one-line role description for `role: "ceo"`, or a one-line generic placeholder for every other role. Keep it short — Paperclip's runtime and installed skills already supply the operating procedures. Don't use `adapterConfig.promptTemplate` or `bootstrapPromptTemplate` for new agents.
 - Certain adapters apply defaults on create. For example, `codex_local`, `gemini_local`, and `cursor` can fill in a default model, and `openclaw_gateway` can generate a device private key unless device auth is disabled.
 - The optional `runner` field picks how a Codex, Claude Code, OpenCode, or Pi agent runs: `auto` (the default), `paperclip`, or `legacy`. With `adapterType: "codex_local"`, `auto` stores the agent as `paperclip_runner` with `provider: "codex"` when the target environment qualifies for Paperclip Runner (macOS on Apple Silicon or Intel, or Linux x64/ARM64 with GNU libc 2.39 or newer), and keeps `codex_local` otherwise. With `adapterType: "claude_local"`, `auto` stores `paperclip_runner` with `provider: "acpx"` and `acpxAgent: "claude"` on the same targets, except that a macOS host reached over SSH, or a target whose platform can't be detected, keeps `claude_local`. A blank Claude `model` resolves to `ANTHROPIC_MODEL` from the agent's `env` if it's set, otherwise to `claude-opus-5-5`. With Bedrock or Vertex settings in `env` and no model, the request fails with `422` and code `agent_runner_config_incompatible`, because those providers use their own model IDs. With `adapterType: "opencode_local"`, `auto` stores `paperclip_runner` with `provider: "opencode"`, and with `adapterType: "pi_local"` it stores `provider: "acpx"` and `acpxAgent: "pi"`; both keep the classic adapter on Linux ARM64. With `adapterType: "grok_local"`, `auto` stores `provider: "acpx"` and `acpxAgent: "grok"` on Apple Silicon macOS and on Linux x64 with GNU libc 2.39 or newer. `legacy` always keeps the classic adapter. See [New Codex and Claude agents use the Runner](../adapters/paperclip-runner.md#new-codex-and-claude-agents-use-the-runner).
@@ -607,6 +611,8 @@ Important behavior:
 - Changing `budgetMonthlyCents` is board-only. An agent caller gets `403` with `User access required`, and the `remediation` links the agent's budget page. Use [Set agent budget](costs.md#set-agent-budget) for budget changes.
 - Pending approval agents cannot be activated directly through a status patch.
 - Saving a Claude agent on Paperclip Runner with obsolete options drops them and returns a `configurationWarnings` array. See [Configuration warnings](#configuration-warnings).
+- When an update gives a Codex, Claude Code, or Grok agent a different model from its built-in model list, the server drops any `modelReasoningEffort`, `reasoningEffort`, or `effort` value the new model doesn't support. This also applies to `runtimeSettings` updates.
+- Sending `visibility` or `accessMembers`, or sending `ownerTeamId` or `reportsTo` for a private agent, needs permission to manage the agent's privacy (see [Private Agents (Access Members)](#private-agents-access-members)). Otherwise the call fails with `403` and `Only the agent privacy owner, manager agent, team lead, or an administrator can change agent access`. `accessMembers` replaces the whole list.
 - The response includes the agent's configuration fields and a fresh `configurationRevision`, so you can chain another guarded update without re-reading. See [Guard against stale writes](#guard-against-stale-writes-expectedconfigurationrevision).
 
 ### Guard against stale writes (`expectedConfigurationRevision`)
@@ -831,6 +837,35 @@ Both routes return:
 This route is the only way to change them. Including `interactions` in `PATCH /api/agents/{agentId}/permissions` returns a `400` validation error. Including `permissions.interactions` in `PATCH /api/agents/{agentId}` returns `422` (`Use /api/agents/:id/interaction-permissions to change interaction permissions`). Including it when you create or hire an agent, or sending a different value through another configuration save, returns `403` with code `agent_interaction_permissions_separate_endpoint`. Saves that leave `interactions` out keep the stored settings.
 
 When an agent's action is blocked, it gets a `403` with code `agent_interaction_denied`, a message such as `Agent interaction is disabled by canReceiveCommentsFromAgents. A human permission manager can change this setting.`, and details naming the `operation`, `permission`, `direction` (`incoming` or `outgoing`), `policyAgentId`, `actorAgentId`, `targetAgentId`, and `issueId`.
+
+## Private Agents (Access Members)
+
+A private agent (`visibility: "private"`) is visible only to its privacy owner, the people, agents, and teams on its access list, and the members of its owning team. Anyone else gets `404` with `Agent not found` from the agent routes, and the agent is left out of lists and the org chart. An agent can always read itself. When an agent makes a request on behalf of a person, both the agent and that person need access. Instance admins see private agents too, unless they reach the instance through Paperclip Cloud.
+
+```
+GET    /api/agents/{agentId}/access-members
+POST   /api/agents/{agentId}/access-members
+PUT    /api/agents/{agentId}/access-members
+DELETE /api/agents/{agentId}/access-members/{memberId}
+```
+
+- `GET` lists the members to anyone who can read the agent. Each entry has `id`, `agentId`, `subjectType` (`user`, `agent`, or `team`), `subjectId`, `createdAt`, and a display `label`.
+- `POST` adds one member, `{ "subjectType": "agent", "subjectId": "<agent-id>" }`, and returns it with `201 Created`.
+- `PUT` replaces the whole list and can change the visibility in the same call: `{ "visibility": "private", "accessMembers": [ … ] }` (`visibility` is optional, `accessMembers` takes up to 200 entries). It returns `agentId`, `visibility`, `privacyOwnerUserId`, and the new `accessMembers`.
+- `DELETE` removes one member and returns it.
+
+Every member must belong to the company — an active member for people, an agent of the same company, or a team that isn't archived — otherwise you get `422` with `Agent access member must belong to this company`. While the agent is private, Paperclip keeps the agent itself, its privacy owner, and you on the list, so you can't lock yourself out. `DELETE` refuses those with `422`: `The agent privacy owner cannot be removed`, `Cannot remove the agent itself from a private agent's access members`, `Cannot remove yourself from a private agent's access members`, or, for an agent caller, `Cannot remove a responsible user from a private agent's access members`.
+
+#### Who can change access
+
+Changing the list or the visibility needs permission to manage the agent's privacy. Anyone else gets `403` with `Only the agent privacy owner, manager agent, team lead, or an administrator can change agent access`.
+
+- **People:** the agent's privacy owner, the person who created it, a company owner or admin, the lead of its owning team, or an instance admin who doesn't reach the instance through Paperclip Cloud.
+- **Agents:** only the agent's direct manager (the agent it `reportsTo`), on standard trust, and only if it can read the agent. Each person the manager is acting for must be an active company member who isn't a `viewer`. If the agent already has a privacy owner, each of those people other than the owner and the person who created the agent must also be a company owner or admin, the lead of its owning team, or an instance admin.
+
+Changes are logged as `agent.access_member_added`, `agent.access_members_updated`, and `agent.access_member_removed`.
+
+---
 
 ## Allowed Projects (Project Access)
 
@@ -1402,6 +1437,7 @@ Use the SVG or PNG routes when you want the server to render the chart directly.
 Notes:
 
 - These routes omit terminated agents.
+- They also omit private agents you can't read. Any of their reports you can read move up to the hidden agent's place in the tree.
 - `style` is optional for the SVG and PNG variants.
 
 ---

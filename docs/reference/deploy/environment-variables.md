@@ -115,7 +115,7 @@ These variables matter most once you move beyond a default local install.
 | `PAPERCLIP_AGENT_JWT_ISSUER` | Agent JWT issuer. |
 | `PAPERCLIP_AGENT_JWT_AUDIENCE` | Agent JWT audience. |
 | `PAPERCLIP_TOOL_ACTION_SIGNING_SECRET` | Signing secret for tool action approvals. Unlike `BETTER_AUTH_SECRET` it has no fallback — if it is unset, the server cannot issue signed tool action approvals and raises `ToolActionSigningSecretMissingError`. Set it in the instance's own environment; worktrees inherit it from `.paperclip/.env`. For local development the `.env.example` ships `paperclip-dev-tool-action-signing-secret-change-me`. `docker/docker-compose.quickstart.yml` and `docker/docker-compose.yml` pass it through to the container. |
-| `PAPERCLIP_AUTH_DISABLE_PASSWORD` | Set to `true` to turn off email-and-password accounts. Password sign-up, sign-in, password reset, and password change requests under `/api/auth` then answer `404` with `Not found`. Any other value leaves passwords on. |
+| `PAPERCLIP_AUTH_DISABLE_PASSWORD` | Set to `true` to turn off email-and-password accounts. Password sign-up, sign-in, password reset, and password change requests under `/api/auth` then answer `404` with `Not found`. Any other value leaves passwords on. Unless the instance sends people to an external sign-in page, the sign-in page still shows its email and password form, and submitting it shows *Not found* under the form. |
 | `PAPERCLIP_LOCAL_OPERATOR_CREDENTIAL` | On a `local_trusted` instance, makes implicit board access also require the local operator credential, which a browser gets from [`paperclipai open`](../cli/setup-commands.md#paperclipai-open). `required`, `require`, `on`, `true`, `1`, or `yes` turns it on; `off`, `false`, `0`, or `no` turns it off. Unset means off. Any other value, including an empty one, turns it on and logs a warning. See [Deployment modes → Require the operator credential](deployment-modes.md#require-the-operator-credential). |
 | `PAPERCLIP_OPEN_ON_LISTEN` | Set to `true` to have the server open the board in your browser once it's listening. When a `local_trusted` instance requires the operator credential, it opens a one-time sign-in link instead of the plain address. |
 | `PAPERCLIP_UI_CSP_MODE` | How the board's HTML pages send their Content-Security-Policy: `enforce` (the default) sends `Content-Security-Policy`, `report-only` sends `Content-Security-Policy-Report-Only`, and `off` sends no policy. Any other value counts as `enforce`. |
@@ -170,7 +170,7 @@ Paperclip skips an entry whose directive isn't in that list, and skips any singl
 | Variable | Default | Meaning |
 |---|---|---|
 | `PAPERCLIP_MANAGED_CONFIG` | unset (self-hosted) | Set only by the Paperclip Cloud harness. Holds one JSON document describing which experimental feature flags the harness manages for this instance, the plugin keys it declares for auto-install, and optionally the environments it provisions for you at boot (one sandbox, plus any number of plugin environments), the process variables a plugin may read, and the companies a plugin serves without saved configuration. **Absent** means self-hosted: no overlay, no behavior change. **Present but blank, or malformed, makes the server refuse to start.** |
-| `PAPERCLIP_AVAILABLE_HARNESSES` | unset | Read only on a Cloud-managed instance. A JSON array of harness IDs, such as `["claude_local","codex_local"]`, that limits which harnesses the web app offers when you add, import, or configure an agent. An ID covers its harness on both runners, so `codex_local` also allows Codex on Paperclip Runner. **Unset** leaves the choices as they are. An **empty array** allows none, and so does a value that isn't a JSON array of at most 128 IDs made of lowercase letters, digits, `_`, `:`, and `-`, starting with a letter; the server logs a warning when it ignores a value. The app reads the list from `availableHarnesses` in the `cloud` section of `GET /api/health`. |
+| `PAPERCLIP_AVAILABLE_HARNESSES` | unset | A JSON array of harness IDs, such as `["claude_local","codex_local"]`, that limits which harnesses the web app offers when you add, import, or configure an agent. An ID covers its harness on both runners, so `codex_local` also allows Codex on Paperclip Runner. **Unset** leaves the choices as they are. An **empty array** allows none, and so does a value that isn't a JSON array of at most 128 IDs made of lowercase letters, digits, `_`, `:`, and `-`, starting with a letter; the server logs a warning when it ignores a value. The app reads the list from `availableHarnesses` in `GET /api/health`. |
 | `PAPERCLIP_NATIVE_CONNECTOR_YIELD_OVERRIDES` | unset | Read only on a Cloud-managed instance. A JSON object that maps connector slugs to `"native"` or `"yield"`, such as `{"slack":"yield"}`. `native` keeps new setup of that connector on Paperclip's own connector. `yield` lets Paperclip offer new setup through an [MCP aggregator](../../connectors/mcp-aggregators.md) instead, even for a connector that prefers its own setup, as long as every way to set the connector up needs an OAuth app you create with the provider. If the value is invalid, the server logs a warning and uses each connector's default. |
 
 You don't set this variable yourself. It exists so that a hosted instance gets its feature configuration from the fleet that runs it rather than from its own database, and it's documented here so you can recognise it in a running container's environment.
@@ -204,7 +204,7 @@ Five of them are required: `v`, `mode`, `catalogVersion`, `features`, and `plugi
 
 `environments` is **optional**: leave it out and the managed configuration provisions no environment. That's different from a missing `features` or `plugins.autoInstall`, which stops the server at startup. If you include it, a malformed entry in it stops the server at startup too. [The sandbox environment it provisions](#the-sandbox-environment-it-provisions) and [Plugin environments](#plugin-environments) below have the details.
 
-`visibleExperimentalSettings` is optional too. It's an array of experimental feature keys, such as `["enableRecords"]`, that works like [`PAPERCLIP_VISIBLE_EXPERIMENTAL_SETTINGS`](#operator-settings-controls) and takes its place when present. A flag on the list that `features` sets to `false` isn't locked, so it can be turned on from **Settings → Experimental**.
+`visibleExperimentalSettings` is optional too. It's an array of experimental feature keys, such as `["enableTeams"]`, that works like [`PAPERCLIP_VISIBLE_EXPERIMENTAL_SETTINGS`](#operator-settings-controls) and takes its place when present. A flag on the list that `features` sets to `false` isn't locked, so it can be turned on from **Settings → Experimental**.
 
 ### It fails closed
 
@@ -233,6 +233,17 @@ Paperclip publishes that tier map per release as a `feature-catalog.json` artifa
 The overlay is never persisted. The values are applied when settings are read, which means they re-assert on every read — a database restore or a hand-edited settings row cannot resurrect a capability the harness disabled.
 
 In the UI, every key the overlay controls renders with a lock badge reading **Managed by Paperclip Cloud** and a disabled toggle. Self-hosted responses carry no managed keys at all, so every toggle stays editable. See [Experimental features](../../experimental/overview.md#if-a-toggle-is-locked) for the user-facing view.
+
+### Updating it without a restart
+
+The fleet can send a new document to a running server with `PUT /api/instance/managed-config` and a body of `{ "serialized": "<the JSON document as a string>" }`. Only the Paperclip Cloud control plane can call it: a request without its signed control assertion gets `403`, and one whose assertion doesn't verify gets `401`.
+
+- **`plugins` and `environments` unchanged?** The server applies the new document in memory straight away and answers `200` with `{ "applied": true, "liveReloaded": true, "contentHash": "…" }`. Each company's activity log records `instance.managed_config.live_reloaded`.
+- **`plugins` or `environments` changed?** Those are set up at boot, so nothing is applied. The answer is `409` with `restartRequired: true`, `reason: "boot_sections_changed"`, and the `changedSections` that differ (`plugins`, `environments`, or `pluginEnvironments`, the plugin entries in `environments`). Restart the server with the new value instead.
+- **The server has no managed configuration?** `409` with `reason: "not_managed_instance"`.
+- **Missing or malformed document?** `400`. The same checks as at startup apply, but the running server keeps its current document.
+
+Like the variable itself, a live update is never written to the database.
 
 ### The sandbox environment it provisions
 
@@ -414,7 +425,7 @@ These values are covered in more detail in [Secrets](./secrets.md).
 
 | Variable | Meaning |
 |---|---|
-| `PAPERCLIP_STORAGE_PROVIDER` | Storage backend, usually `local_disk` or `s3`. |
+| `PAPERCLIP_STORAGE_PROVIDER` | Storage backend: `local_disk` or `s3`. On a self-hosted instance any other value is ignored, and the provider in the config file (or `local_disk`) is used; a Cloud-managed instance refuses to start when this is set to anything but `s3`, or when it's unset and the config file doesn't choose `s3`. To give one company its own bucket instead, see [A company's own bucket](storage.md#a-companys-own-bucket-experimental). |
 | `PAPERCLIP_STORAGE_LOCAL_DIR` | Base directory for local-disk storage. |
 | `PAPERCLIP_STORAGE_S3_BUCKET` | S3 bucket name. |
 | `PAPERCLIP_STORAGE_S3_REGION` | S3 region. |
@@ -541,7 +552,7 @@ If you host Paperclip for other people, these variables let you shape which sett
 | Variable | Default | Meaning |
 |---|---|---|
 | `PAPERCLIP_HIDDEN_SETTINGS` | unset | Comma-separated list of settings-surface keys to hide from the UI — instance pages, company pages (Members, Invites, Secrets, Export, Import), individual sections and tabs, and individual experimental flags. Some keys also floor their mutation API with a `403`; the rest hide UI only. Use `instance.experimental.*` to hide every experimental toggle, and add `!instance.experimental.<key>` entries to keep specific ones visible. Unknown keys are warned about and ignored, so one list can roll across a fleet of mixed app versions. |
-| `PAPERCLIP_VISIBLE_EXPERIMENTAL_SETTINGS` | unset | Comma-separated list of experimental feature keys, such as `enableRecords,enableCodeMode`, that stay visible on **Settings → Experimental** even when `PAPERCLIP_HIDDEN_SETTINGS` hides them. The list wins over hidden entries, including a hidden `instance.experimental` page: the page stays visible and shows only the listed toggles. Unknown keys are warned about and ignored, and a list with no known key leaves `PAPERCLIP_HIDDEN_SETTINGS` as written. On a Cloud-managed instance, a `visibleExperimentalSettings` list in [`PAPERCLIP_MANAGED_CONFIG`](#cloud-managed-instances) takes its place when present. |
+| `PAPERCLIP_VISIBLE_EXPERIMENTAL_SETTINGS` | unset | Comma-separated list of experimental feature keys, such as `enableTeams,enableCodeMode`, that stay visible on **Settings → Experimental** even when `PAPERCLIP_HIDDEN_SETTINGS` hides them. The list wins over hidden entries, including a hidden `instance.experimental` page: the page stays visible and shows only the listed toggles. Unknown keys are warned about and ignored, and a list with no known key leaves `PAPERCLIP_HIDDEN_SETTINGS` as written. On a Cloud-managed instance, a `visibleExperimentalSettings` list in [`PAPERCLIP_MANAGED_CONFIG`](#cloud-managed-instances) takes its place when present. |
 | `PAPERCLIP_SETTING_DEFAULTS` | unset | JSON object that replaces the schema default of selected instance settings, e.g. `{"feedbackDataSharingPreference":"allowed"}`. An explicit user choice always wins; only values still sitting at the schema default resolve to yours. Malformed JSON or an invalid value for a known field stops the server from booting; unknown field names are warned about and ignored. |
 
 ---
