@@ -102,6 +102,20 @@ Replacing a secret or key without downtime is done through the API today, with n
 
 If you already have a working MCP client configuration — from another tool, a provider's quickstart, a teammate — **Paste a config** reads the server URL and credential shape out of it instead of making you retype them. Paperclip validates the result before saving.
 
+To try the import without a key, paste this example for [Bitpont's hosted MCP server](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/). The name under `mcpServers` becomes the default connection name. The `url` points to the server's HTTP endpoint.
+
+```json
+{
+  "mcpServers": {
+    "bitpont": {
+      "url": "https://www.bitpont.com/api/v1/mcp"
+    }
+  }
+}
+```
+
+Select **Check config**. Paperclip should find one app named `bitpont`. This step reads the JSON without contacting the server. Select **Check actions** to create a draft connection and fetch the tools you can review before activation.
+
 ## Paste a provider-generated URL
 
 Some providers hand you a single URL with the token already embedded. Zapier is the catalog entry for this shape: *"Paste the complete MCP URL Zapier gives you, including its token."*
