@@ -79,6 +79,8 @@ On import, Paperclip previews what will be created, renamed, or skipped before a
 
 If the company has data the bundle can't carry — approvals, cost events, or activity log entries — the export page shows a **Not included in this export** panel listing exactly how many of each are being left behind. It's not an error; it's there so nothing surprises you six months later when you restore.
 
+The export also warns you about each secret it leaves out of an agent's or a project's environment. The warning names the key, never the value — for example *"Agent ceo secret OPENAI_API_KEY was omitted from export. Provide it again after import."* Keep that list handy: those are the values you'll enter again after the import. In the terminal, `paperclipai company export` prints each warning as a `warning=` line unless you pass `--json`.
+
 ### In the terminal
 
 To export your company to a folder:

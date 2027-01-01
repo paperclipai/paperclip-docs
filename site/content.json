@@ -319,6 +319,10 @@
               "file": "../docs/connectors/aws.md"
             },
             {
+              "title": "AWS Bedrock & AgentCore",
+              "file": "../docs/connectors/aws-bedrock.md"
+            },
+            {
               "title": "Axiom",
               "file": "../docs/connectors/axiom.md"
             },

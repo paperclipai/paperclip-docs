@@ -109,7 +109,7 @@ When an agent calls one of these routes, nothing is deleted until a person accep
 - `DELETE /api/work-products/{id}`
 - `DELETE /api/attachments/{attachmentId}`
 
-The first call posts a confirmation card on the task the agent's run is working on, with **Delete** and **Keep it**, and returns `409` with code `delete_confirmation_required`, `status: "awaiting_confirmation"`, and the card's `confirmationId`. Only a person can answer the card. Once they accept it, the agent sends the same request again and the delete goes through. If they chose **Keep it**, the same run gets `409` with `status: "declined"`.
+The first call posts a confirmation card on the task the agent's run is working on, with **Delete** and **Keep it**, and returns `409` with code `delete_confirmation_required`, `status: "awaiting_confirmation"`, and the card's `confirmationId`. Once the card is accepted, the agent sends the same request again and the delete goes through. If **Keep it** was chosen, the same run gets `409` with `status: "declined"`.
 
 An agent request that isn't signed with its run's token, such as one made with an agent API key, gets `403` with `Nothing was deleted. An agent deletes something permanently only while it works on a task, where a person can accept a card for it.` Board users aren't asked for a card.
 
@@ -852,7 +852,7 @@ Tasks with `originKind` `responsibility_dashboard`, `responsibility_bar`, `respo
 - **The dashboard's owner.** That's the user in `originId` for `responsibility_dashboard`, and the task's `responsibleUserId` for the other kinds. A task with no owner can't be read by anyone.
 - **The agent assigned to the task.** If the agent's call acts on behalf of a user, or is authorized by one, that user has to be the owner too.
 
-Everyone else is refused, including company owners and admins, instance admins and the local board. Single-task reads return `404` as if the task didn't exist, lists and searches leave these tasks out, and `breakGlass=true` doesn't open them.
+Everyone else is refused, including company owners and admins, instance admins and the local board. Single-task reads return `404` as if the task didn't exist and lists and searches leave these tasks out.
 
 ---
 

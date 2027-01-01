@@ -90,9 +90,9 @@ On the **Settings** tab you can rename the team and change its **Privacy**, then
 
 A team also has a profile page at `/teams/<team-id>`. You reach it from the list of teams on an agent's or a person's profile. It shows the team's privacy, its **People** and **Agents**, and buttons for **New task** and, if you manage the team, **Team settings**.
 
-## Private teams and break-glass access
+## Private teams
 
-Only members see a private team on the Teams page and can open it. A company owner or admin who opens a private team they aren't on sees **Private team** with an **Inspect with break-glass** button. Opening it asks for a **Reason**, then **Open with audit log** shows the team and records `team.break_glass_read` in the activity log.
+Only members see a private team on the Teams page and can open it. Being a company owner or admin doesn't change that: anyone who isn't on the team and opens its link sees **Private team** — *"You are not a member of this team. Ask a team lead to add you if you need access."*
 
 ## Who can do what
 
@@ -108,9 +108,9 @@ The routes live under `/api/companies/{companyId}/teams`:
 
 | Method and path | What it does |
 | --- | --- |
-| `GET /teams` | List teams. Query: `includeArchived`, `subjectType` with `subjectId` (the teams one person or agent is on), `breakGlass`. |
+| `GET /teams` | List teams. Query: `includeArchived`, `subjectType` with `subjectId` (the teams one person or agent is on). |
 | `POST /teams` | Create a team. Body: `name` (required), `slug`, `description`, `icon`, `color`, `defaultResourceVisibility` (`team_private` or `company_open`, default `team_private`). Returns `201`. |
-| `GET /teams/{teamId}` | Read one team. Add `breakGlass=true` for an audited read of a private team. |
+| `GET /teams/{teamId}` | Read one team. A private team returns `403` (*"Team is private; membership is required"*) unless you're a member. |
 | `PATCH /teams/{teamId}` | Change `name`, `slug`, `description`, `icon`, `color`, or `defaultResourceVisibility`. |
 | `DELETE /teams/{teamId}` | Archive the team. |
 | `GET /teams/{teamId}/members` | List members. |

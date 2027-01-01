@@ -99,7 +99,9 @@ Two policies control what happens when schedules overlap or the scheduler has be
 
 ![Larkspoon's Routines list with six routines and the built-in Refresh stale summary slots routine, which is paused](../../user-guides/screenshots/light/routines/list.png)
 
-The Routines page is reached from **Routines** in the sidebar. There are no tabs: a single toolbar runs across the top. **New routine** sits on the left. On the right, in this order, you'll find a **Search routines…** box, then icon buttons for **Sort**, **Filter**, **Group**, and **Columns**, and finally a **View all tasks** button. The routine list sits right below.
+A single toolbar runs across the top of the Routines page. On the right you'll find a search icon that opens a **Search routines…** box, filter and view buttons, and, at the end, **New routine**. The routine list sits right below.
+
+With the experimental **Installable routines** setting on, **My routines** and **Directory** sit on the left of the toolbar. **Directory** opens the Routines Directory of ready-made routines you can install.
 
 ### List rows and columns
 
@@ -122,16 +124,18 @@ Clicking the row opens the routine page. The **Run now** button and the switch d
 
 ### Folders, sorting, filtering, and grouping
 
-Routines can live in folders. By default the list is grouped by folder, and routines you haven't filed yet sit in an **Unfiled** group (routines that came bundled with an agent get their own **Built-in routines** group). Until you've made a folder, a banner suggests grouping your routines, with a **Create your first folder** button (you can dismiss it), and the **Group** menu offers **New folder**.
+Routines can live in folders, and the folders are the headings of the list. Each heading shows the folder's name and how many of its routines the list is showing. Routines you haven't filed yet sit under **Unfiled**, and routines that came bundled with an agent get their own **Built-in routines** heading unless you've filed them. A folder with no routines still shows its heading, reading **No routines**, until you search or filter. Until you've made a folder, the list has no **Unfiled** heading.
 
-Once you have folders, a folder rail lets you jump between **All routines**, each folder, and **Unfiled**, each with its routine count. Use a folder's menu to **Rename** it, **Edit color**, or **Delete** it — deleting a folder moves its routines to Unfiled rather than deleting them. To file a routine, open its `⋯` menu and choose **Move to...**. The toast that confirms the move has an **Undo** button. If the folders can't be loaded, the page says so with a **Retry** button, and your routines stay readable in the meantime.
+To make a folder, group the list by folder and click **New folder** below it. Each folder heading has a menu (**Folder actions for** the folder's name) with **New routine here**, **Edit folder** to change its name or color, and **Delete folder**. Deleting a folder moves its routines to Unfiled rather than deleting them. To file a routine, open its `⋯` menu and choose **Move to...**, then a folder, **Unfiled**, or **New folder...**. The toast that confirms the move has an **Undo** button. An older link to one folder opens the full list at that folder's heading.
 
-Four toolbar buttons shape the list:
+Two toolbar buttons shape the list:
 
-- **Sort** — order routines by **Updated**, **Created**, **Last run**, or **Title**. Click the active option again to flip between ascending and descending. A fresh view starts on **Title**, A to Z.
 - **Filter** — narrow the list by **Project**, **Agent**, **Enabled**, **Responsible user**, and **Source**. Tick as many options as you like. **Project**, **Agent**, and **Responsible user** also offer **No project**, **No default agent**, and **No responsible user**. Under **Enabled**, pick **Enabled**, **Paused**, or **Archived**. Archived routines stay hidden unless you tick **Archived**. Under **Source**, **Custom** means routines created directly, by you, a teammate, or an agent, and **Built-in** means routines that came bundled with an agent. The panel's header shows how many filters are on, and **Clear** turns them all off.
-- **Group** — group by **Folder** (the default), **Project**, **Agent**, or **None**. Project grouping puts routines without one under "No project"; Agent grouping puts drafts under "Unassigned".
-- **Columns** — choose which columns each row shows (see above).
+- **View options** — holds three menus and a link:
+  - **Sort by** — order routines by **Title**, **Last run**, **Updated**, or **Created**, then pick **Ascending** or **Descending**. Choosing **Title** starts A to Z, and the others start newest first. A fresh view starts on **Title**, A to Z.
+  - **Group by** — group by **Folder** (the default), **Project**, **Agent**, or **None**.
+  - **Columns** — choose which columns each row shows (see above).
+  - **View all tasks** — opens the task list filtered to tasks your routines created.
 
 Group headers are collapsible. To find a routine by name, type in the **Search routines…** box. It matches words in each routine's title and description, and works alongside your folders, filters, sort, and grouping. If nothing matches, the list reads *"No routines match your search."* Clear the box to see everything again.
 
@@ -148,7 +152,7 @@ Clicking **New routine** opens the same form you use to edit a routine, titled *
 - **Default agent**, **Project**, and **Default responsible user** pickers, plus **Responsibility** (one of your own) when the **Areas & Responsibilities dashboard** experimental setting is on.
 - **Secrets** — **Add secret** to give the routine's tasks environment values.
 
-Only the title is required. Draft routines without a default agent are valid — they save and stay off. Paperclip puts a new routine in the folder you're looking at, and leaves its priority and run rules at their defaults. When you click **Create routine**, Paperclip opens the new routine's page, where you can add a webhook.
+Only the title is required. Draft routines without a default agent are valid — they save and stay off. To create a routine straight into a folder, use **New routine here** in that folder's menu. Paperclip leaves a new routine's priority and run rules at their defaults. When you click **Create routine**, Paperclip opens the new routine's page, where you can add a webhook.
 
 If the routine is created but a later step doesn't save, such as the schedule, you'll see *Routine created* with a note saying what's missing and to open Edit to try again.
 
@@ -223,11 +227,11 @@ A private routine shows up only for:
 
 When an agent works for a person, both of them need access. Everyone else doesn't see the routine in the list and can't open it. Tasks a private routine creates are private too, and they're shared with the routine's owner team and everyone you've shared the routine with.
 
-To share it, click the **Visibility** row. The **Share** dialog lists who has access because of their role, such as **Owner**, **Creator**, **Owner team**, or **Assigned agent**, then everyone you've added. Pick someone under **Add a person, agent, or team** and choose **Add**. With [Teams](../../experimental/teams.md) turned on, you can add a whole team. To take someone off, use the bin icon next to their name.
+To share it, click the **Visibility** row. The **Share** dialog lists who has access because of their role, such as **Owner**, **Creator**, **Owner team**, or **Assigned agent**, then everyone you've added. Pick someone under **Add a person, agent, or team** and choose **Add**. With [Teams](../../experimental/teams.md) turned on, you can also add a team you lead, or any team you can see if you're a company owner or admin or an instance admin. To take someone off, use the bin icon next to their name.
 
 To open the routine to the company again, choose **Make public** from the `⋯` menu, or **Open to company…** in the **Share** dialog. Paperclip asks *Make this routine public?*: *"Everyone in the company will be able to see this routine, its instructions, and future runs. Existing private tasks created by this routine keep their privacy. Content already seen by others cannot be taken back."* Choose **Make public** to go ahead, or **Keep private**.
 
-Only the routine's responsible user or creator, a company owner or admin, an instance admin, or a lead of the routine's owner team can change its privacy or who it's shared with. For anyone else, **Make private** and **Make public** are greyed out. If you make a routine private and you're neither its responsible user nor its creator, Paperclip adds you to its access list so you keep seeing it.
+Of the people who can see a routine, only its responsible user or creator, a company owner or admin, an instance admin, or a lead of the routine's owner team can change its privacy or who it's shared with. For anyone else, **Make private** and **Make public** are greyed out. If you make a routine private and you're neither its responsible user nor its creator, Paperclip adds you to its access list so you keep seeing it.
 
 ### Instructions
 

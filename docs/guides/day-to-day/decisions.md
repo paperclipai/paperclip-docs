@@ -84,11 +84,11 @@ An ownerless request shows a **Claim** button next to its *No owner yet* line. *
 Every card also has a **Close…** menu (the **⋯** button) with the actions that make sense for it.
 
 - **Transfer to…** — hands a request to someone else. It moves to their **For you** list, and the history records the transfer. Only the person it's addressed to, a company owner or admin, or an instance admin can move someone else's request. The new person must be able to open the task, and a question asked in a chat stays with the person in that chat.
-- **Withdraw request** — closes a request for everyone because it's out of date. It never counts as an approval. You can add a reason, which is kept in the history. Hire requests can't be withdrawn: reject them instead. Cards that aren't requests, such as failed runs, budget stops, and reviews, have their own actions instead.
+- **Withdraw request** — closes a request for everyone, for when it's out of date. It happens as soon as you choose it, without a confirmation step. Hire requests can't be withdrawn: reject them instead. Cards that aren't requests, such as failed runs, budget stops, and reviews, have their own actions instead.
 - **Archive for me** and **Snooze for me** — hide the card just for you. See [Set something aside](#set-something-aside-without-losing-it).
 - **Open source** — opens the task or record behind the card.
 
-Before you answer, transfer, or withdraw a card meant for someone else, Paperclip checks first: *This is for @name. Continue?*, or *Withdraw anyway?* for a withdrawal. If someone else answered it first, your withdrawal or transfer doesn't go through and you see *Already answered by @name*.
+Before you answer or transfer a card meant for someone else, Paperclip checks first: *This is for @name. Continue?* Withdrawing doesn't ask, even on a card meant for someone else. If someone else answered it first, your withdrawal or transfer doesn't go through and you see *Already answered by @name*.
 
 ### Stale cards
 

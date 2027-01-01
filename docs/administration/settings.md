@@ -243,10 +243,10 @@ Below the warning, before those sections, sit two personal cards. They change th
 
 The first group of instance-wide toggles has no heading of its own:
 
+- **[AWS Bedrock & AgentCore](../connectors/aws-bedrock.md)** — connect an AWS account through Workload Identity OIDC or IAM credentials for Amazon Bedrock models, hire AgentCore Runtimes you've deployed as agents, and link the account to AWS sandbox environments. It's off by default; turning it off hides it from onboarding, new-agent setup, connectors, and environments.
 - **Beta skills** — lets agents pin beta releases of the Paperclip core skill. Turning it off returns every agent to the default live skill, without removing the pins you saved.
 - **[Built-in Agents](../reference/api/built-in-agents.md)** — shows Paperclip-managed built-in agent surfaces (built-in roster badges and the built-in agent setup controls) and makes the built-in-agent API available. Turn it on before you provision `briefs`, `learning`, or `reflection-coach`; with it off, the built-in-agent routes return `404 Not Found`.
 - **[Chat connectors](../connectors.md#chat-channels-experimental)** — connect agents to Slack, Discord, Microsoft Teams, and Telegram conversations. Turning it off hides chat setup. Existing chat connections are not removed, but Slack tools on a task bound to a Slack thread and Slack search are refused with *"Chat connectors are disabled"*, and a person's board comment is copied to the bound Slack thread only when it wakes the agent. AgentMail, GitHub review bots, and [Speko](../connectors/speko.md) voice are unaffected.
-- **[Combined Inbox + Task List](../experimental/task-chat.md#an-optional-combined-task-list)** — in the Classic workspace, folds Inbox into **Tasks**: one Tasks row carries the unread badge, and a **Views** menu reaches every personal and organization task view. Coordinator always includes personal views in Tasks.
 - **[Enable Isolated Workspaces](../experimental/isolated-workspaces.md)** — execution-workspace controls in project configuration and isolated (git-worktree) checkouts for task runs. If you're not using isolated workspaces, leave this off. Once it's on, a **Use Isolated Workspaces By Default** card appears at the bottom of this section.
 - **[Experimental File Viewer](../experimental/file-viewer.md)** — task-detail controls for browsing and previewing workspace files.
 - **[Muse — Personal agent](../experimental/external-agents.md)** — connect your personal Meta Muse: pair it, detect its receiver, and verify a background reply before assigning tasks. Needs an authenticated instance with a public HTTPS URL. Provider usage and cost aren't available. Turning it off blocks new work.
@@ -270,6 +270,7 @@ The first group of instance-wide toggles has no heading of its own:
 
 - **[Classic Task Interface](../experimental/task-chat.md)** — restores the previous task detail page for people in the Classic workspace: the page-level header, the plain comment thread, and the fixed Properties sidebar.
 - **[Goals Sidebar Link](../guides/projects-workflow/goals.md)** — restores the **Goals** item in the Classic workspace's main sidebar while the goals surface is being evaluated.
+- **[Separate Inbox + Task List](../experimental/task-chat.md#an-optional-combined-task-list)** — brings back the separate **Inbox** navigation item and pages in the Classic workspace. It's off by default, so Classic folds Inbox into **Tasks**: one Tasks row carries the unread badge, and its view menu reaches the **My work** and **Organization** task views. Coordinator always includes personal views in Tasks.
 
 #### No longer on this page
 
@@ -318,7 +319,7 @@ The keys you can list:
 - **Experimental flags** — `instance.experimental.<flagKey>` for any individual flag, or hide the whole page with `instance.experimental`.
 - **Every experimental flag, now and later** — `instance.experimental.*`. The wildcard hides every toggle in the server's own feature catalog, so toggles added by a future upgrade arrive hidden too, with no change to your environment. The Experimental page itself stays reachable. To keep a few toggles available, add exceptions prefixed with `!`, such as `!instance.experimental.enableTeams`.
 
-For example, this keeps the **Teams** toggle while hiding the rest of the feature catalog's toggles, and hides the Plugins page:
+For example, this keeps the **Teams** toggle while hiding the rest of the feature catalog's toggles, and hides the **System plugins** page:
 
 ```sh
 PAPERCLIP_HIDDEN_SETTINGS='instance.plugins,instance.experimental.*,!instance.experimental.enableTeams'

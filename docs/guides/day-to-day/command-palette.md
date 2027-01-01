@@ -14,7 +14,7 @@ Think of it as the fast lane. Everything the palette does is reachable elsewhere
 
 ## Opening and closing
 
-- **Open:** press **⌘K** / **Ctrl+K** from any page. On a small screen the sidebar tucks away automatically so the palette has room.
+- **Open:** press **⌘K** / **Ctrl+K** from any page, even while you're typing in a comment or task description: the text editor leaves the shortcut to the palette. On a small screen the sidebar tucks away automatically so the palette has room.
 - **Close:** press **Esc**, or click outside the palette.
 
 Keyboard shortcuts are always available; you do not enable an experimental toggle first. Press **?** outside a text field to see the shortcut list. **/** focuses the current page's search when it has one, and otherwise opens quick search. Single-key shortcuts pause while you are typing or a modal dialog is open. The [shortcut handler](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/ui/src/hooks/useKeyboardShortcuts.ts) defines those boundaries.
@@ -31,7 +31,7 @@ The **Pages** group is a jump list for the main areas of your company:
 
 - **Dashboard** (the Areas & Responsibilities dashboard when that experiment is on)
 - **Chat**
-- **Inbox**, which opens the decision queue, and **My work**, which opens your own tasks. In the Classic workspace with **Combined Inbox + Task List** off, these are **Inbox** and **Decisions**.
+- **Inbox**, which opens the decision queue, and **My work**, which opens your own tasks. In the Classic workspace with **Separate Inbox + Task List** on, these are **Inbox** and **Decisions**.
 - **Tasks**, **Projects**, **Routines**, and **Routines Directory**
 - **Artifacts**, which opens the **Library** page, and **Databases**
 - **Goals**, and **Workspaces** when **Enable Isolated Workspaces** is on

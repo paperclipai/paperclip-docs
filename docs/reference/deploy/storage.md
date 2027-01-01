@@ -192,7 +192,9 @@ Want one company's files to live in a bucket that company controls, instead of i
 
 **Turn it on first.** An instance admin turns on **Company BYO Object Storage** under **Settings → Experimental**. It's off by default. While it's off, the routes below answer `422` with `byoc_storage_disabled`, and turning it off later sends object reads and writes back to the instance's storage.
 
-There's no screen for the bucket itself yet: you set it up through the API. A board user who belongs to the company but isn't an instance admin gets `403` with `Instance admin access required` (a viewer trying a change gets `Viewer access is read-only` first).
+**Set it up on screen.** Once the setting is on, **Settings → General** has a **Company BYO Object Storage** card. Pick a **Storage provider** (**AWS S3 / S3-compatible** or **Azure Blob Storage**) and fill in the bucket or container details and credentials. Select **Test storage** to check a read/write round-trip, then **Save storage**. Saved keys are kept when you leave the credential fields blank. **Read historical objects from default storage** keeps files saved before the switch readable, and **Reset to default storage** switches the company back to default storage. Changing the location or resetting doesn't copy files already in the company's bucket, and the card asks you to confirm first.
+
+The card stays hidden for anyone the routes below turn away. You can also set it up through the API. A board user who belongs to the company but isn't an instance admin gets `403` with `Instance admin access required` (a viewer trying a change gets `Viewer access is read-only` first).
 
 | Route | What it does |
 |---|---|

@@ -37,7 +37,7 @@ Chat is still there in Classic; see [Opening a chat](agent-chat.md#opening-a-cha
 
 ![Larkspoon in the Classic workspace: the sidebar has New Task, Search, Dashboard, and Inbox at the top and the other pages grouped under Work and Org, beside the Dashboard](../user-guides/screenshots/light/coordinator/classic-comparison.png)
 
-Coordinator always uses the chat-style task page. That means **Combined Inbox + Task List** and **Goals Sidebar Link** on the [Experimental page](overview.md) only make a difference for people in the Classic workspace. **Classic Task Interface** doesn't change the task page in Coordinator, though the properties panel loses its streamlined layout.
+Coordinator always uses the chat-style task page and always includes your inbox views in **Tasks**. That means **Separate Inbox + Task List** and **Goals Sidebar Link** on the [Experimental page](overview.md) only make a difference for people in the Classic workspace. **Classic Task Interface** doesn't change the task page in Coordinator, though the properties panel loses its streamlined layout.
 
 ## The sidebar
 
@@ -57,7 +57,9 @@ Other pages live under **More**: **Search**, **Dashboard** (unless the **Areas &
 
 **Plugins** starts out pinned. You can unpin it like any other page.
 
-You can pin agents too, from the chat [contact list](agent-chat.md#opening-a-chat) or the **Agents** list. A pinned agent opens straight into your chat with it. Pages and agents share one list, in the order you pinned them, and you can drag a row by its grip to reorder it (or use the keyboard on the grip). Your pins are saved on the server for each company, so you see the same pins, in the same order, wherever you sign in. Each company keeps its own list.
+You can pin agents too, from the chat [contact list](agent-chat.md#opening-a-chat) or the **Agents** list. Pinned agents sit as tiles in a grid at the top of the sidebar, above **New task**. Each tile shows the agent's avatar and name, and a click opens your chat with it. An agent you haven't pinned joins the grid while you have unread messages from it or while its chat is open. Drag a pinned tile to reorder them. Hover a tile for its **⋮** menu, with **Agent profile**, **Agent settings**, and **Pin** or **Unpin**. While the grid is empty, a **Pin agents to top** button lets you pick agents to pin.
+
+Pinned pages keep their own list, in the order you pinned them, and you can drag a row by its grip to reorder it (or use the keyboard on the grip). Your pins are saved on the server for each company, so you see the same pins, in the same order, wherever you sign in. Each company keeps its own list.
 
 If this browser kept your pins itself before they moved to the server, Paperclip copies this browser's pins for a company to the server when it loads your pins there and finds none saved yet. If that copy fails, the sidebar keeps showing this browser's pins with *Couldn’t save this browser’s pinned items, so your other devices don’t show them yet.* Click **Try again** to retry.
 
@@ -69,7 +71,7 @@ If this browser kept your Recents itself before they moved to the server, Paperc
 
 Each task, subtask included, has its own row. A task with something new for you shows its title in bold with a small unread dot.
 
-To keep something from Recents close at hand, pin it. Hover a task, chat, or project row (or move to it with the keyboard) and click its pin button; the button also shows on the row for the page you're on. Pinned items join your pinned links above **More**, in the same draggable order as pinned pages and agents.
+To keep something from Recents close at hand, pin it. Hover a task, chat, or project row (or move to it with the keyboard) and click its pin button. Pinned tasks and projects join your pinned links above **More**, in the same draggable order as pinned pages.
 
 A pinned item leaves Recents, so it isn't listed twice. Pinning a chat row pins its agent, so while an agent is pinned none of your chats with it show in Recents. Unpin an item and it can show up in Recents again.
 
@@ -83,8 +85,8 @@ On a phone, the bottom bar carries **Chat**, **Tasks**, **Inbox**, and **New tas
 
 You still get [one conversation per agent](agent-chat.md#one-conversation-per-agent). What changes is how it's laid out.
 
-- To talk to someone else, pick them in the contact list beside the conversation. See [Opening a chat](agent-chat.md#opening-a-chat) for what the list shows. Opening a contact doesn't create anything; Paperclip only creates a new chat when you actually send something.
-- The side panel starts closed. Open it when you want it, and it remembers the tabs you chose.
+- To talk to someone else, click the agent's name at the top of the chat and pick them. See [Opening a chat](agent-chat.md#opening-a-chat). Opening a contact doesn't create anything; Paperclip only creates a new chat when you actually send something.
+- The side panel starts closed. Open it when you want it, and it remembers the tabs you chose. Whether you leave it open or closed is remembered too, in this browser, for you and each chat separately.
 - The panel's **Tasks** tab lists only the tasks *created from this conversation*, newest first, in groups: **Waiting on you**, **Working**, **Idle**, **Not started**, and **Resolved**. **Not started** and **Resolved** start folded. Each task shows its status, its ID, and why it's in its group, such as *Ready for your review* or *Waits for PC-12*. They stay listed even if someone reassigns them.
 - Search sits at the top of the tab (*Search tasks or IDs…*), next to the update menu that sets what the agent tells you in the chat, **Results** or **Only when needed**. See [Getting results back](agent-chat.md#getting-results-back).
 - Click a task in the tab and it opens right in the panel, with a **Tasks** breadcrumb to take you back to the list.
@@ -106,7 +108,7 @@ Unless you name someone else, a task created from a conversation is assigned to 
 
 Decisions follow the task wherever it shows up:
 
-- **Questions in the chat.** When a task created from a conversation needs your input, the question appears in that conversation: *"[agent] needs your input on [task]."* You can answer it right there. It's the same question that's in the task and in Inbox, so you only answer it once.
+- **Questions in the chat.** When a task created from a conversation, or a subtask directly under one, needs your input, the question appears in that conversation: *"[agent] needs your input on [task]."* You can answer it right there. It's the same question that's in the task and in Inbox, so you only answer it once.
 - **Receipts.** Once a decision is recorded, the chat keeps a quiet one-line receipt, such as **Approved**, **Changes requested**, or **Answers recorded**, with the title, the task ID (on wider screens), and how long ago it happened. A request that closed without anyone deciding it, such as one that expired, has its label in italics. Click the line to jump back to the decision in the task, or for an approval, to the approval's own page.
 - **Exact review targets.** If you approved a specific revision of a document, the receipt opens that revision rather than the latest one. If that revision can't be found anymore, the task says *"The reviewed revision is unavailable."*
 

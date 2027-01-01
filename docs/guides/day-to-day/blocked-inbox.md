@@ -21,7 +21,7 @@ Switching to Blocked navigates rather than hides content, so you can bookmark or
 1. **Open Blocked for your workspace**
 
    - **Coordinator (standard):** click **Tasks** in the left sidebar, open the view menu at the start of the toolbar, and choose **Blocked** under **My work**. The address is `/issues?view=blocked`, and an older `/inbox/blocked` link brings you to the same place.
-   - **Classic workspace:** click **Inbox** in the left sidebar, then choose the **Blocked** tab in the toolbar. The address is `/inbox/blocked`, and the tab list shows **Mine**, **Recent**, **Unread**, **Blocked**, and **All**. If [Combined Inbox + Task List](../../experimental/task-chat.md#an-optional-combined-task-list) is on, Blocked is under **Tasks → Views** instead.
+   - **Classic workspace:** click **Tasks** in the left sidebar, open the view menu (it shows the current view's name, such as **Mine**), and choose **Blocked** under **My work**. If your instance has [Separate Inbox + Task List](../../experimental/task-chat.md#an-optional-combined-task-list) turned on, click **Inbox** instead, then choose the **Blocked** tab in the toolbar. The address is `/inbox/blocked`, and the tab list shows **Mine**, **Recent**, **Unread**, **Blocked**, and **All**.
 
 2. **Read the empty state if it's quiet**
 

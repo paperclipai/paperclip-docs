@@ -77,11 +77,11 @@ These cards sit above the instance-wide sections.
 | Feature | What it adds |
 | --- | --- |
 | [Areas & Responsibilities dashboard](responsibilities.md) | **Off by default.** Replaces the classic dashboard with one built around the areas you care about and the responsibilities you own in each; an agent can interview you to draft it. Turning it off brings back the classic dashboard and keeps your areas and responsibilities. |
+| [AWS Bedrock & AgentCore](../connectors/aws-bedrock.md) | **Off by default.** Connect an AWS account through Workload Identity OIDC or IAM credentials for Amazon Bedrock models, hire AgentCore Runtimes you've deployed as agents, and link the account to AWS sandbox environments. Turning it off hides it from onboarding, new-agent setup, connectors, and environments. |
 | Beta skills | Lets agents pin beta releases of the Paperclip core skill. Turning it off returns every agent to the default live skill without removing saved pins. |
 | [Built-in Agents](../reference/api/built-in-agents.md) | Paperclip-managed built-in agent surfaces: roster badges and setup controls. |
 | [Chat connectors](../connectors.md#chat-channels-experimental) | Connect agents to Slack, Discord, Microsoft Teams, and Telegram conversations. When it's off, existing chat connections are not removed, but Slack tools on a task bound to a Slack thread and Slack search are refused with *"Chat connectors are disabled"*, and a person's board comment is copied to the bound Slack thread only when it wakes the agent. AgentMail, GitHub review bots, and [Speko](../connectors/speko.md) voice are unaffected. |
 | [Code Mode](../reference/adapters/paperclip-runner.md#code-mode-experimental) | **Off by default.** Gives Paperclip Runner agents, except Muse, a sandboxed `run_paperclip_script` tool, so they can combine several Paperclip and app tool calls, filter the results, and hand back a short summary in one JavaScript step. Turning it off removes the tool from agent runs and refuses new scripts. |
-| [Combined Inbox + Task List](task-chat.md#an-optional-combined-task-list) | **Classic workspace only.** Reach inbox and task views from one **Tasks** navigation entry. Coordinator always includes personal views in Tasks. |
 | Command/Ctrl+Enter to Submit | Restores the previous keyboard shortcut for task replies and new tasks: Command/Ctrl+Enter submits and Enter adds a new line. Off by default, so Enter submits and Shift+Enter adds a new line. |
 | [Durable app actions (MCP Tasks)](../connectors/custom-mcp-servers.md#long-running-actions-experimental) | **Off by default.** Lets connected apps that support MCP Tasks run long actions, such as CI runs or deploys, as tasks Paperclip keeps track of, so the agent collects the result later instead of starting the work over. Turning it off stops new tasks, and apps answer as before. |
 | [Enable Isolated Workspaces](isolated-workspaces.md) | Execution-workspace controls: per-run isolated copies of a project so agents don't step on each other. Turning it on reveals a **Use Isolated Workspaces By Default** card. |
@@ -116,6 +116,7 @@ Internal tools for developing, testing, and debugging Paperclip itself.
 | --- | --- |
 | [Classic Task Interface](task-chat.md) | Restores the previous task detail page in the Classic workspace; in Coordinator it only changes the properties panel. The chat-style task page is now the default. |
 | [Goals Sidebar Link](../guides/projects-workflow/goals.md) | **Classic workspace only.** Restores the **Goals** item in the main sidebar. |
+| [Separate Inbox + Task List](task-chat.md#an-optional-combined-task-list) | **Classic workspace only, off by default.** The Classic workspace now folds Inbox into **Tasks**; turning this on brings back the separate **Inbox** navigation item and pages. Coordinator always includes personal views in Tasks. No data changes. |
 
 ### Not on the page
 

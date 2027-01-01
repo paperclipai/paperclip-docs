@@ -111,6 +111,18 @@ Kimi Code authenticates in one of three ways:
 - **Providers configured in Kimi's `config.toml`.**
 - **The `KIMI_MODEL_NAME` + `KIMI_MODEL_API_KEY` environment pair** — set these in the adapter's `env` to run against a specific model and key directly.
 
+### Kimi API fields
+
+If you use an API key, you can fill in the model settings from the agent's **Harness / Runtime** page instead of typing environment variables. Each field writes a plain value into the adapter's `env`:
+
+| Field | What it sets |
+|---|---|
+| **Kimi API model name** | `KIMI_MODEL_NAME`. Optional; the placeholder is `kimi-for-coding`. Saving a model name here also clears the agent's `model` field. |
+| **Kimi API protocol** | `KIMI_MODEL_PROVIDER_TYPE`: `kimi` (the default), `anthropic`, or `openai`. It is saved only while **Kimi API model name** has a value. |
+| **Kimi API base URL** | `KIMI_MODEL_BASE_URL`. Optional; leave it empty to use your provider's default endpoint. |
+
+Clearing **Kimi API model name** removes both `KIMI_MODEL_NAME` and `KIMI_MODEL_PROVIDER_TYPE` from `env`; clearing **Kimi API base URL** removes `KIMI_MODEL_BASE_URL`.
+
 ---
 
 ## Environment Test
