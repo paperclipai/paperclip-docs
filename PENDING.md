@@ -5,7 +5,7 @@
 - **Review:** round 1 (7 reviewers, 358 verdicts): 5 WRONG, 6 OVERSTATED, 3 UNPROVEN. Round 2 (7 reviewers, 345 verdicts): 2 WRONG, 4 OVERSTATED. Round 3 (2 reviewers, 10 verdicts): none. 342 of 342 statements confirmed by two reviewers; 20 findings changed the page; 0 settled from the code; 7 claims cut.
 - **Drift:** 0 (`source: snapshot`).
 - **Audit:** 13 findings from the audit of #276: 12 corrected, 1 cut (see below).
-- **Screenshots:** @@SCREENSHOTS@@
+- **Screenshots:** dry capture at `7e881431` did not finish: stopped at the harness's 2-hour background limit in its last phase (`larkspoon-boundless`, whose seed had failed), so nothing was measured. The newest measurement is 1 day old (`afa6c59b`). No screenshot added.
 
 ## Applied this run (`afa6c59b..7e881431`)
 - **AWS Bedrock & AgentCore (experimental)** (#28022, #28023): the **AWS Bedrock & AgentCore** card, connecting an AWS account (Workload Identity OIDC or IAM credentials), hiring deployed AgentCore Runtimes, AWS sandbox environments. New page `connectors/aws-bedrock.md`; `experimental/overview.md`, `administration/settings.md`, `reference/adapters/paperclip-runner.md`, `reference/deploy/storage.md`.
@@ -221,3 +221,5 @@
 - gap: `review.mjs statements` splits a hard-wrapped paragraph into one statement per physical line, so a fragment like "While an" (`connectors/understanding-github-review-bots.md:360`) is reviewed on its own.
 - gap: `review.mjs record` refuses every `*.md` in the parent as evidence, so an entry in `reference/skills.md`'s bundled-skills list can't be proved: what a bundled skill does is only in its `SKILL.md`. Three reviewers in a row cited it for `paperclip-proactive-automation`. (2026-12-18) The same holds for a bundled routine's `ROUTINE.md` in `packages/routines-catalog/`: two reviewers couldn't prove the **Hourly PR follow-up** setup fields (2027-01-01).
 - gap: `review.mjs record` drops a verdict whose `code` has no line number, WRONG included, so the finding is missing from `status` and the review table. Round 1 of the 2026-12-21 run lost a WRONG on `connectors.md:250` this way; the run fixed the row anyway. (2026-12-21)
+- `screenshots:check --at 7e881431` ran past the harness's 2-hour background limit (the log estimates about 45 minutes) and was stopped while capturing the `larkspoon-boundless` phase; `seed: boundless` had failed just before (`run: seed failed in larkspoon › boundless; dry run goes on`). No result was written. (2027-01-01)
+- `verify-edit` reports `anthropic` and `openai` on `reference/adapters/kimi-local.md:121` as unmatched adapter config fields; they are values of `KIMI_API_PROTOCOLS` (`ui/src/adapters/kimi-local/config-fields.tsx:15`), not field names. Medium confidence, not blocking. (2027-01-01)
