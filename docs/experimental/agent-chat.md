@@ -20,9 +20,11 @@ Agent Chat is a standard part of Paperclip. There's no toggle and nothing to ena
 
 In the [Coordinator workspace](coordinator-workspace.md), **Chat** is the first destination in the main sidebar, unless the **Areas & Responsibilities dashboard** experiment is on, which puts **Dashboard** above it. If you've opted in to the [Classic workspace](coordinator-workspace.md#use-the-classic-workspace-instead), **Chat** leads the **Work** group in the sidebar. With that experiment on, it sits under **Dashboard** at the top of the sidebar instead.
 
-Click it and Paperclip takes you back to the last agent chat you had open in this company. If you don't have one, it opens a chat with your [primary agent](../guides/org/agents.md#your-primary-agent). With no primary agent either, you land on a page asking *"Who would you like to talk to?"*, with a few of your agents to pick from and a **Browse all agents** link for the rest.
+Click it and Paperclip takes you back to the last agent chat you had open in this company. If you don't have one, it opens a chat with your [primary agent](../guides/org/agents.md#your-primary-agent), or, without one, with one of your other agents that isn't terminated or waiting for approval. Only when there's no such agent do you land on a page asking *"Who would you like to talk to?"*, with a **Browse all agents** link.
 
-A contact list sits beside the conversation, so you can switch chats without leaving the page:
+On a wider screen, the agent's name at the top of the chat is your switcher. Click it to open the **Chat with an agent** dialog and pick someone else. A badge beside the name counts the unread messages in your other chats. The **⋮** button at the right end of the header offers **Configure** and **View … Tasks** with the agent's name. **Configure** opens the agent's **Harness / Runtime** settings.
+
+On a phone, a bar at the top of the chat names the agent and opens the same dialog. The side menu also has a **Chats** list, so you can switch chats without leaving the page:
 
 - Agents you've pinned come first, in your pin order. Your other conversations follow, most recent on top, then the other agents you can chat with in alphabetical order. Each row shows the agent's avatar, name, and title (or role, if it has no title). Terminated agents aren't listed.
 - **Search chats** filters the list by name, title, or role.
@@ -39,8 +41,6 @@ The **Chat** entry in the main navigation also carries a count of how many of yo
 Chats with terminated agents don't add to that count.
 
 While a chat is open, the browser tab's title starts with the agent's name followed by **Chat** (for example *Ada • Chat*), so you can tell your chat tabs apart.
-
-The contact list and header stay in the same place whether or not you've picked an agent, so switching between conversations doesn't make the page jump around.
 
 ### Your first chat after onboarding
 
@@ -62,13 +62,15 @@ In the [Coordinator workspace](coordinator-workspace.md#conversations), **Tasks*
 
 You can open **Artifacts** or **Properties** from the panel's **+** menu. The conversation stays alongside them while you review the result.
 
-When a message links a document to open in the side panel, it opens right there in the chat, at the revision the link points to, even when the document belongs to another task. Click **Open source task** at the top of the document to go to the task it came from. On a desktop screen, if the open document would leave the conversation too narrow, the chat list folds away to make room. Click **Browse chats** in the header to pick another conversation or reach your saved chats; the list comes back once there's room again.
+When a message links a document to open in the side panel, it opens right there in the chat, at the revision the link points to, even when the document belongs to another task. Click **Open source task** at the top of the document to go to the task it came from.
 
 Conversations follow your company's normal task visibility. Teammates can read your conversation with an agent, but only you can send messages in it. Each person has their own conversation with each agent.
 
 Agents can talk to each other in your chats. While another agent works for you, it can post in your chat with this agent, and this agent can post in yours with that one. Its message shows under its own name, so you can tell it apart from the chat's agent, and the chat's agent is woken for it as for any other comment on its task. This only works from a task that isn't restricted, and the [interaction permissions](../administration/roles-and-permissions.md#limiting-how-one-agent-works-with-other-agents) you set for either agent still apply.
 
 If the agent has already used up its daily run limit or daily cost limit, your message isn't dropped. It waits above the composer with the reason, for example *Ada reached its daily run limit. Your message is saved and sends automatically when the limit resets at 00:00 UTC.*, and goes to the agent by itself once the limit resets. The limit still applies, so the message doesn't start a run early. While it waits, you can't edit or discard it from the queue.
+
+**Know the agent saw your message.** If the agent's run is going and two seconds pass without any sign from it, a 👀 shows under your latest message (hover it for *Seen, the answer is on its way*). It goes away as soon as the agent replies, reacts to your message, or starts visible work such as a task. Agents that show their own progress in the chat don't get the 👀.
 
 ## Talking it through, then handing off
 
@@ -77,6 +79,8 @@ In a chat, the agent's job is to understand what you want — not to quietly sta
 ![A chat with Mira, the Design Lead: she asks one question, gets a one-word answer, and then suggests two tasks in a Suggested Task card with Reject, Revise…, and Create buttons](../user-guides/screenshots/light/chat/conversation-proposal.png)
 
 Want to read a suggested task in full before you decide? Click its title in the card. A dialog opens with the task's title, its whole description, and its initial plan and child tasks when it has them; click a child task to read that one. While the suggestion is waiting for your answer, **Include this task** at the bottom adds it to or removes it from your selection, and **Close** takes you back to the card.
+
+A suggested task that already has an assignee shows that agent's or person's avatar and name, both on the card and in the dialog. A task suggested for you reads **You**.
 
 You can still pick **Plan mode** or **Ask mode** in the composer, just like on a task. Ask mode keeps the agent read-only; Plan mode is for clarifying and shaping a plan.
 
@@ -96,7 +100,7 @@ You don't have to keep checking on the tasks a chat created. The agent you were 
 
 When every task in an update came from the same message of yours, the update is a reply to that message. In the Coordinator workspace, the tasks it reports on sit just above it, joined to it by a line. Several of them fold into one row, such as **3 tasks**, that you can open.
 
-Updates don't talk over you. An update that answers your latest message comes right away, unless other tasks from that message are still running, or you've been away for half an hour while other tasks from the chat still run. Otherwise it waits until a minute has passed since your last message or the agent's reply to it. While other tasks from the chat are still running, it can also wait up to 10 minutes so it covers them together, but while you're active, news about a task that needs you doesn't wait for the others.
+Updates don't talk over you. An update that answers your latest message comes right away, unless other tasks from that message are still running, or you've been away for half an hour while other tasks from the chat still run. Otherwise it waits until a minute has passed since your last message or the agent's reply to it. While other tasks from the chat are still running, it can also wait so it covers them together, but while you're active, news about a task that needs you doesn't wait for the others.
 
 Reopening a task before its update has been posted cancels that update; finishing it again sends a new one.
 

@@ -131,7 +131,11 @@ The policy is consulted when an agent attempts the `inbox:manage` action, and ho
 - `allowlist` and the agent isn't on the list → denied, reason `inbox_agent_not_allowed`.
 - Otherwise allowed, carrying the effective `inboxPolicyMode` (`open` when nothing is stored).
 
-**Any other user.** Reaching into a different member's inbox is a board-admin override, not something the target's policy opens up. The agent must hold an explicit `inbox:manage` grant in the company, and that grant's scope must cover the target user. Without the grant the denial reason is `deny_missing_grant`; with a grant whose scope doesn't reach that user it is `deny_scope`. A successful cross-user action is allowed by explicit grant and reports `inboxPolicyMode: "grant_override"` — the target's own policy is not applied in this path.
+**Any other user.** To act on a different member's inbox, the agent needs either an explicit grant or that member's saved policy:
+
+- An agent holding an `inbox:manage` grant in the company whose scope covers the target user is allowed, reporting `inboxPolicyMode: "grant_override"`, whatever the target's policy says. A grant scoped to the agent's responsible user only doesn't count here.
+- Otherwise the target's saved policy decides. `disabled` → denied, reason `inbox_management_disabled`. `allowlist` and the agent isn't on the list → denied, reason `inbox_agent_not_allowed`. A saved `open` policy, or an `allowlist` that names the agent, is allowed and reports that mode as `inboxPolicyMode`.
+- When the target has no saved policy, the default `open` doesn't reach other users. The denial reason is `deny_scope` if the agent has an `inbox:manage` grant that doesn't cover that user, and `deny_missing_grant` if it has none.
 
 In both cases the acting agent must be active in the company, and the target user must be an active member.
 

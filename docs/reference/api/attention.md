@@ -20,7 +20,7 @@ If you have not read it yet, start with the [API Overview](./overview.md) for th
 GET /api/companies/{companyId}/attention
 ```
 
-The route requires company access and board access. A board actor also needs a user context; otherwise it returns `403` with `"User context required"`.
+A board user reads their own queue. Without a user context the route returns `403` with `"User context required"`, and a `userId` other than your own returns `403` with `"Cannot read another user's personal inbox or decisions"`. An agent can read a person's queue too; see [Read a person's queue as an agent](#read-a-persons-queue-as-an-agent).
 
 By default, the feed leaves out items that the current user has dismissed or snoozed. Add `includeDismissed=true` when you are rendering those hidden rows as well.
 
@@ -37,6 +37,7 @@ curl -s \
 | Param | Description |
 |---|---|
 | `includeDismissed` | `true` to include rows the current user has dismissed or snoozed. |
+| `userId` | Whose queue to read. A board user can only pass their own ID. An agent passes it to read someone other than the person it works for. |
 | `view` | `mine` (cards for you), `unassigned` (ownerless cards in the pool; only `issue_thread_interaction` cards can be claimed), `company` (company-wide alerts), `archived` (open cards you archived or snoozed for yourself), `waiting` (cards Paperclip is retrying on its own that aren't addressed to someone else, plus cards you snoozed), or `all` (default). See [Audience and views](#audience-and-views) and [Provider usage-limit cards](#provider-usage-limit-cards). |
 | `activitySince` / `activityUntil` | ISO timestamps bounding each item's `activityAt`. |
 | `queue` | Only items belonging to the [decision queue](./decisions.md) with this key. |
@@ -153,6 +154,14 @@ The cards clear themselves once the task recovers: when a later run for the same
 
 `priority` on an item is `{ score, quickUnblock, quickUnblockProb, scoredAt, profileVersion }`: a higher `score` means the card matters more to you, `quickUnblockProb` is the decision model's estimate that you can settle the card in under 30 seconds to unblock waiting work, and `quickUnblock` is `true` when that estimate is 0.5 or more.
 
+To see what Paperclip has learned about you, read your profile:
+
+```
+GET /api/companies/{companyId}/attention/prioritization
+```
+
+It returns `{ userId, status, profile }`. `status` is `{ active, experimentalEnabled, decisionModelReady }`, as on the feed. `profile` is `null` until a profile has been built, and otherwise has `profileText`, `profileSource`, `profileVersion`, `sourceActionCount`, `distilledAt`, and `updatedAt`. It takes the same `userId` parameter as the feed.
+
 To clear what Paperclip has learned about you, reset it:
 
 ```
@@ -215,7 +224,7 @@ GET /api/companies/{companyId}/attention/summary
 GET /api/companies/{companyId}/attention/tasks
 ```
 
-Both need company access, board access, and a board user context. Without a user context they return `403` with `"User context required"`. They take no query parameters and always cover the whole queue as the feed's defaults would show it to you: items you've dismissed or snoozed and archived items are left out.
+Both follow the same access rules as the feed, and an agent can call them too (see [Read a person's queue as an agent](#read-a-persons-queue-as-an-agent)). Their only query parameter is `userId`. They cover the whole queue as the feed's defaults would show it: items you've dismissed or snoozed and archived items are left out.
 
 `/attention/summary` returns an `AttentionSummary`: the same `companyId`, `generatedAt`, `totalCount`, `deskBadgeCount`, `viewCounts`, `countsBySourceKind`, and (when set) `waitingCount` and `nextSnoozeAt` you get at the top of the feed, with no `items` and no `nextCursor`.
 
@@ -235,7 +244,7 @@ curl -s \
 GET /api/companies/{companyId}/attention/run-history
 ```
 
-This lists recent failed runs, newest first, whether or not they ever got a card, so you can see what happened even after a card was grouped or cleared. It needs company access, board access, and a board user context (`403` with `"User context required"` without one). Each call returns up to 100 runs that failed, timed out, or were held for a provider usage limit, and only on tasks you can read.
+This lists recent failed runs, newest first, whether or not they ever got a card, so you can see what happened even after a card was grouped or cleared. It follows the same access rules as the feed and takes the same `userId` parameter. Each call returns up to 100 runs that failed, timed out, or were held for a provider usage limit, and only on tasks you can read.
 
 Each entry has `runId`, `agentId`, `agentName`, `taskId`, `taskTitle`, `identifier`, `recordedAt`, and two readable labels:
 
@@ -244,7 +253,7 @@ Each entry has `runId`, `agentId`, `agentName`, `taskId`, `taskTitle`, `identifi
 | `reason` | `Provider usage limit` or `Failed run`. |
 | `outcome` | `Task completed`, `Task cancelled`, `Work resumed`, `Recovery resolved`, or `Run recorded`. |
 
-The response is a plain array with no cursor. To read the next page, pass the last entry's `recordedAt` as `at` and its `runId` as `id`. Send both or neither; anything else returns `400` with `"Invalid run history cursor"`. The route allows 60 requests a minute for each person in a company and reports `X-RateLimit-Limit` and `X-RateLimit-Remaining`. Past that it returns `429` with a `Retry-After` header and `{ "error": "Run history rate limit exceeded", "retryAfterSeconds": … }`.
+The response is a plain array with no cursor. To read the next page, pass the last entry's `recordedAt` as `at` and its `runId` as `id`. Send both or neither; anything else returns `400` with `"Invalid run history cursor"`. The route allows 60 requests a minute for each person, or each agent, in a company and reports `X-RateLimit-Limit` and `X-RateLimit-Remaining`. Past that it returns `429` with a `Retry-After` header and `{ "error": "Run history rate limit exceeded", "retryAfterSeconds": … }`.
 
 ---
 
@@ -256,7 +265,7 @@ The feed above only shows what is still open. Once something has been answered, 
 GET /api/companies/{companyId}/attention/history
 ```
 
-The route needs company access, board access, and a board user context. Without a user context it returns `403` with `"User context required"`. It's read-only. Each entry points back at the record that holds the actual decision.
+It follows the same access rules as the feed and takes the same `userId` parameter. It's read-only. Each entry points back at the record that holds the actual decision.
 
 The history merges three kinds of closed records: issue-thread interactions that are no longer `pending` (answered questions, accepted or rejected confirmations, item reviews, and so on), [decisions](./decisions.md) that are no longer `open`, and [approvals](./approvals.md) that are no longer `pending`. It only includes records you're allowed to read. A decision also needs every issue it targets to be readable by you.
 
@@ -475,6 +484,26 @@ Archiving, snoozing, and claiming never create a receipt.
 
 ---
 
+## Read a person's queue as an agent
+
+An agent can read the queue of the person it works for, so it can help them triage. These routes accept an agent caller:
+
+- `GET /attention`, `/attention/summary`, `/attention/tasks`, `/attention/prioritization`, `/attention/run-history`, and `/attention/history`
+- `GET /inbox-dismissals`
+- `GET /sidebar-preferences/me` and `GET /sidebar-preferences/me/pins`
+
+Without `userId`, the agent reads the queue of the person it's working on behalf of. Pass `userId` to read another member's.
+
+What the agent gets back is limited to what it can read itself:
+
+- Tasks and approvals it can't read are left out of the feed, and join requests appear only when the agent holds `joins:approve`.
+- The feed shows the priority scores that already exist, but an agent's read doesn't queue new cards for scoring.
+- `/attention/prioritization` never returns the person's own learned profile to an agent. It returns a `profileSource` of `scoped`, built from the person's decisions over the last 14 days (or since they last reset their profile) on cards the agent can read, or `profile: null` when there are none.
+
+Claiming, closing, and transferring a card, resetting a profile, and dismissing or snoozing an item still need a board user.
+
+---
+
 ## Dismiss or snooze an item
 
 Reading the feed doesn't dismiss or snooze any card. Dismissal state belongs to the current board user. The [close route](#close-a-card) is the simplest way to archive or snooze a card. You can also call the inbox-dismissal routes directly.
@@ -495,7 +524,7 @@ For an attention item, pass its `dismissalKey`, which begins with `attention:`. 
 }
 ```
 
-These routes require board authentication and a board user context. Invalid keys return `"Unsupported inbox item key"`; an invalid snooze time returns `"snoozedUntil must be an ISO timestamp"` or `"snoozedUntil must be in the future"`.
+`GET` follows the same access rules as the feed and takes the same `userId` parameter, so an agent can read a person's dismissals. `POST` and `DELETE` need a board user context. Invalid keys return `"Unsupported inbox item key"`; an invalid snooze time returns `"snoozedUntil must be an ISO timestamp"` or `"snoozedUntil must be in the future"`.
 
 There is a second, different snooze. An inbox dismissal is yours alone and shows up on the item as `dismissal`. A **triage** snooze is set on the source itself, applies to everyone reading the feed, and shows up as `snoozedUntil`. Reach for triage when the whole company should stop seeing something until a date; reach for a dismissal when you personally want your own queue tidier. Triage lives on the [Decisions API](./decisions.md).
 

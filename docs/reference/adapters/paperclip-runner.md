@@ -147,6 +147,7 @@ Pi also needs its pinned runtime installed on the execution host before it can r
 | **Cursor Cloud (experimental)** (`cursor_cloud`) | Cursor hosts the model and commands in its own cloud environment, so there's no Paperclip computer to choose. Needs an exact model, a `CURSOR_API_KEY`, and a GitHub repository or named Cursor cloud environment. See [Cursor Cloud on Paperclip Runner](#cursor-cloud-on-paperclip-runner-experimental). |
 | **Claude Managed** (`claude_managed`) | A company-qualified managed-agent profile, retention acknowledgement, and session spend ceiling. |
 | **AWS AgentCore** (`aws_agentcore`) | A company-qualified remote-agent profile, retention acknowledgement, and estimated session spend ceiling. |
+| **AWS AgentCore**, *Deployed runtime* (`aws_agentcore`, `agentCoreMode: "runtime"`) | Experimental. A runtime you've already deployed on AWS Bedrock AgentCore, hired through the **AWS AgentCore** tile in new-agent setup. It runs on AWS, not on a Paperclip computer. Needs the **AWS Bedrock & AgentCore** experimental setting and a saved AWS connection; saving one while the setting is off fails with `paperclip_runner_aws_agentcore_disabled`. See [AWS Bedrock & AgentCore](../../connectors/aws-bedrock.md#hire-a-deployed-agentcore-runtime). |
 
 **GitHub Copilot** and **Google Antigravity** are their own choices in the agent form's **Harness** list. **Paperclip Runner** is listed there too, under **Advanced**. Picking one saves `adapterType: "paperclip_runner"` with `provider: "acpx"`, `acpxAgent` set to `copilot` or `antigravity`, and `lifecycleMode: "per_turn"`, and clears the model so you choose a new one. The Runner's own **Harness** and **ACP agent** lists are hidden while either is selected. Both appear only when the Copilot or Antigravity profile is qualified (both are at this release) and the **Paperclip Runner** adapter isn't disabled on your instance. On Paperclip Cloud, they also have to be among the harnesses your deployment offers.
 
@@ -362,14 +363,14 @@ This is a different thing from two similarly named options. **ACP agents → Cur
 
 From the API or CLI, send `adapterType: "cursor_cloud"` with `runner: "paperclip"`. The agent is saved as `paperclip_runner` with `provider: "cursor_cloud"`.
 
-**Fill in the details.** New-agent setup asks for the first four fields below. The rest are on the agent's settings page after setup.
+**Fill in the details.**
 
 | Field | Required | Notes |
 | --- | --- | --- |
-| **Model** | Yes | Pick or type the exact Cursor model ID. There's no account default here. Leaving it blank stops setup with *"Enter the exact Cursor Cloud model ID."* |
-| **`CURSOR_API_KEY`** | Yes | Paste a key (the **get api key** link opens Cursor's dashboard), or pick one under **Or use an organization secret**. Without one, setup stops with *"Enter a Cursor API key."* |
-| **GitHub repository** | In setup, yes | An address like `https://github.com/your-org/repo`. Otherwise setup stops with *"Enter a GitHub repository URL."* |
-| **Branch** | No | The ref to start from. It's called **Starting ref** in settings, and it uses the repository's default when empty. |
+| **Model** | Yes | Pick or type the exact Cursor model ID. There's no account default here. |
+| **`CURSOR_API_KEY`** | Yes | Bind a Cursor API key to `CURSOR_API_KEY` in the agent's environment settings. Without one, **Run test** reports *"Bind a Cursor Cloud API key to CURSOR_API_KEY before testing."* |
+| **GitHub repository** | This or a Cursor cloud environment | An address like `https://github.com/your-org/repo`. |
+| **Starting ref** | No | The ref to start from. It uses the repository's default when empty. |
 | **Pull request URL** | No | A pull request to attach the agent to. |
 | **Cursor cloud environment** | Instead of a repository | The name of an environment you've set up in Cursor. Clear **GitHub repository** when you use it. |
 | **Work on current branch**, **Auto-create pull request**, **Skip reviewer request** | No | Toggles, off by default. |

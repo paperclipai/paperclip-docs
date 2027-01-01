@@ -2,12 +2,11 @@
   "branch_mode": "nightly",
   "base_release_tag": "v2026.1221.0",
   "base_release_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
-  "last_seen_parent_sha": "afa6c59bc513c4149d8cafe4b7861480ef8a0680",
-  "last_applied_manifest_hash": "ccb3bd56b4c7de807d85fc523547f7e01ffecdf9e10d2bcfedab075cf7d01f84",
-  "last_run_at": "2026-12-31T11:00:12.342Z",
+  "last_seen_parent_sha": "7e881431cf41ba9d34e0cc923941c92a5bafaac0",
+  "last_applied_manifest_hash": "e223de9e3e7e4275dc7216dd74744f436b2b698ed1924d6c00f123e3c8f0a423",
+  "last_run_at": "2027-01-01T11:00:17.666Z",
   "last_run_outcome": "applied",
   "audits_applied": [
-    "1f30573db561f177b947351eba061bd09d4eb4e9",
     "53e22b1f62b6b35c9944a9f0d4813e53852516e3",
     "9494e10bc8523048af4b6431c88921d8357bc223",
     "67a3eb16535684824274be320ab25a4d453c75a1",
@@ -26,6 +25,7 @@
     "1d3867713a5be5189b4e586a2d532c590b732989",
     "85f1d130be00c2bcd90c7d1387d4a60572002b5a",
     "95108359dd0ae6ab59c33376fcc743c5a812df4f",
-    "1812ba152f0d4912c373dece9e76424495c24641"
+    "1812ba152f0d4912c373dece9e76424495c24641",
+    "0cd2622a8976e9a5dcde6269f732d5091e6aa775"
   ]
 }

@@ -167,7 +167,7 @@ Projects have a few important implementation details:
 
 - `name` is required.
 - `description` is optional.
-- `visibility` is `open` or `private`. Left out, it's `open`, unless the project has an owning team whose default visibility is team-private, in which case it's `private`. A private project is visible to its access members and, for a team-owned project, the owning team's members — see [Project Access Members](#project-access-members). Being an instance admin doesn't by itself make a private project visible. Changing `visibility` on an existing project takes a board user who is the project's privacy owner, the lead of its owning team, a company owner or admin, or an instance admin; anyone else gets `403` with `Only the project privacy owner, team lead, or an administrator can change project access`. Whoever makes a project private is added as a member, except a person creating a team-owned private project. When an agent creates a private project, Paperclip adds the agent as a member, along with the person it's acting for, if any.
+- `visibility` is `open` or `private`. Left out, it's `open`, unless the project has an owning team whose default visibility is team-private, in which case it's `private`. A private project is visible to its access members and, for a team-owned project, the owning team's members — see [Project Access Members](#project-access-members). Being an instance admin doesn't by itself make a private project visible. Changing `visibility` on an existing project takes a board user who can read the project and is its privacy owner, the lead of its owning team, a company owner or admin, or an instance admin; anyone else who can read it gets `403` with `Only the project privacy owner, team lead, or an administrator can change project access`. Whoever makes a project private is added as a member, except a person creating a team-owned private project. When an agent creates a private project, Paperclip adds the agent as a member, along with the person it's acting for, if any.
 - `status` defaults to `backlog`.
 - `leadAgentId` is optional.
 - `decisionOwnerUserId` is optional: the person who gets this project's inbox cards that nobody else owns, ahead of the company's default decision owner. Only a board user can change it, the person you pick has to be an active company member, and sending `null` removes it. See [Decision owners](attention.md#decision-owners).
@@ -375,11 +375,11 @@ DELETE /api/projects/{projectId}/access-members/{memberId}
   `subjectType` is `user`, `agent`, or `team`. The subject must belong to the same company (an active member, for users; a team that isn't archived) — otherwise you get `422` with `Project access member must belong to this company`.
 - `DELETE` removes one member by its `memberId` and returns the removed entry. You can't remove the project's privacy owner (`422 The project privacy owner cannot be removed`).
 
-A board user can add or remove members when they're the project's privacy owner, the lead of its owning team, a company owner or admin, or an instance administrator — anyone else gets `403` with `Only the project privacy owner, team lead, or an administrator can change project access`. Removing members is board-only.
+A board user who can read the project can add or remove people and agents when they're its privacy owner, the lead of its owning team, a company owner or admin, or an instance administrator — anyone else who can read it gets `403` with `Only the project privacy owner, team lead, or an administrator can change project access`. Removing members is board-only.
 
 An agent can add members too, within narrow limits, so a manager agent can bring its own reports onto a private project:
 
-- It can only add an agent (`403 Agents can only add subordinate agents to a private project` otherwise), and only one that reports directly to it and isn't terminated (`403 Agents can only add subordinate agents they manage to a private project`).
+- It can only add an agent (otherwise it gets `403` with `User access required` and code `board_access_required`), and only one that reports directly to it and isn't terminated (`403 Agents can only add subordinate agents they manage to a private project`).
 - It has to be acting for a person, and every person it acts for must be allowed to change the project's access themselves. Otherwise it gets the same `403` as a board user without permission.
 - Low-trust agents can't do it (`403 Low-trust agents cannot create, modify, or delete projects`).
 

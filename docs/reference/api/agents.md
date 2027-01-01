@@ -860,7 +860,7 @@ Every member must belong to the company — an active member for people, an agen
 
 Changing the list or the visibility needs permission to manage the agent's privacy. Anyone else gets `403` with `Only the agent privacy owner, manager agent, team lead, or an administrator can change agent access`.
 
-- **People:** the agent's privacy owner, the person who created it, a company owner or admin, the lead of its owning team, or an instance admin who doesn't reach the instance through Paperclip Cloud.
+- **People:** among those who can read the agent, its privacy owner, the person who created it, a company owner or admin, the lead of its owning team, or an instance admin who doesn't reach the instance through Paperclip Cloud.
 - **Agents:** only the agent's direct manager (the agent it `reportsTo`), on standard trust, and only if it can read the agent. Each person the manager is acting for must be an active company member who isn't a `viewer`. If the agent already has a privacy owner, each of those people other than the owner and the person who created the agent must also be a company owner or admin, the lead of its owning team, or an instance admin.
 
 Changes are logged as `agent.access_member_added`, `agent.access_members_updated`, and `agent.access_member_removed`.

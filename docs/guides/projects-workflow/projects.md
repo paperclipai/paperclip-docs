@@ -107,6 +107,28 @@ Each task may be tied to an execution workspace — a specific working copy of t
 
 ---
 
+## Project chat (experimental)
+
+Want one place where everyone on a project can talk to each other and to its agents? Try the project chat.
+
+Go to **Settings → Experimental** and turn on **Project-based chats**. The card reads *"Open projects directly into one chat for everyone in the project, with the project’s tasks sidebar open by default. Choose the agent for each message in the message box. This browser remembers your last choice and the sidebar for each project."* It *"Applies immediately in this browser"*, so it's your choice alone, and only in this browser.
+
+With it on, opening a project takes you to its chat instead of its task list. Project settings are still there: open the **⋮** menu in the header and choose **Project settings**. When an agent is selected, the same menu offers **Configure** and **View … Tasks** with the agent's name.
+
+### One feed for people and agents
+
+The chat is a single feed. Your messages, your teammates' messages, and the agents' replies all show in one timeline. A new chat reads *"Everyone in this project can read this chat. Pick who each message goes to."*
+
+Pick who gets your message with the picker in the message box. Choose an agent, or **Only people** (*No agent answers*) to write to your teammates. Agents that are paused or in an error state are marked **Paused** or **Error** in the list. You can't attach files to a message for people only: send the file to an agent instead.
+
+To answer a message, hover it and click its **Reply** button. The picker switches to the agent who wrote it, or to the agent it was sent to, or to **Only people** for a message between people, and the message is quoted in your draft. This browser remembers the recipient you last picked for each project. The first time, the chat starts with your [primary agent](../org/agents.md#your-primary-agent), or with another of your agents if you don't have one.
+
+When an agent asks you a question, the feed shows it as *"<agent> asked you: …"* with an **Answer** button that switches the message box to that agent. A question meant for someone else reads *Waiting for* and their name until it's closed. Short notes above the message box keep you up to date with your other agents, such as *"<agent> is waiting for your answer"* or *"<agent> couldn't finish your last message"*. Click one to switch to that agent. You also see which agents are working, and for whom.
+
+When there's no agent to send to, the chat says *No active agents available for this project.* You can still write to the people in the project, and **Browse agents** takes you to your agents.
+
+---
+
 ## Project settings
 
 A project's configuration lives in its settings. To open them, click the gear button (**Project settings**) in the project header, or choose **Settings** from a card's menu on the **Projects** page. Both open **General**.

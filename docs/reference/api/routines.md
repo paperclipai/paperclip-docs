@@ -358,7 +358,7 @@ You can't clear a routine's responsible user: `null` or a blank value fails vali
 
 ## Private Routines
 
-A routine is `open` by default: everyone in the company who can see its project can see it. Set `visibility` to `private` and only these can see it:
+A routine is `open` by default: people and standard-trust agents in the company who can see its project can see it. Set `visibility` to `private` and only these can see it:
 
 - its responsible user and the user who created it
 - the agent assigned to it and the agent that created it

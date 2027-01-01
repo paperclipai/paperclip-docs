@@ -21,10 +21,10 @@ Choosing the wrong region is the most common setup failure, and it does not look
 
 ## Before you connect
 
-- A PagerDuty account, and a **user API token** from it.
+- A PagerDuty account, and a PagerDuty API key from it.
 - Confirmation of which region hosts the account.
 
-The token carries that user's permissions. If an agent should only read, issue the token from an account whose role is read-only — that is a stronger boundary than action settings alone.
+Paperclip can't increase an existing key's permissions, so decide what agents should be able to do before you create the key.
 
 ## Connect PagerDuty
 
@@ -33,20 +33,15 @@ The token carries that user's permissions. If an agent should only read, issue t
 3. Check the service region. To switch between **US service region** and **EU service region**, select **Change**.
 4. Paste the key into **Your PagerDuty key**, then select **Connect**.
 
-### Which PagerDuty token to create
+### Which PagerDuty key to create
 
-Paperclip's field asks for a **user API token**, not a general REST API key. The two are different credentials in PagerDuty:
-
-- A **user API token** acts as one person, and inherits that user's own PagerDuty role and team access. Create one under your PagerDuty user settings.
-- A **general REST API key** is account-wide and is not what this field expects.
-
-Because a user token inherits its user's permissions, **the account you create it under is the access decision.** A token made by a user with read-only PagerDuty permissions gives an agent read-only PagerDuty access, which is the cleanest way to bound this connector. Creating it under an account with broad permissions hands those to the agent.
+The setup screen asks for a PagerDuty API key. As the note under the field says, incident and on-call changes need a full-access API key and role access, so create a key with read and write permissions if agents should make those changes. Paperclip can't increase an existing key's permissions afterwards.
 
 PagerDuty's own reference is the [PagerDuty MCP server documentation](https://support.pagerduty.com/main/docs/pagerduty-mcp-server).
 
 ## Choose access
 
-Reach is the token's: the services, teams, and incidents the issuing user can see, subject to PagerDuty's own roles and team membership. There is no service or team picker in Paperclip.
+Reach is the key's: agents get what the key can access in PagerDuty. There is no service or team picker in Paperclip.
 
 Incident operations are consequential in a way that is easy to underestimate. Acknowledging or resolving an incident changes who gets paged and stops escalation — during a real outage that has immediate human consequences.
 
@@ -76,10 +71,7 @@ Do not verify by creating a test incident — that pages whoever is on call.
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| Authentication fails with a token you believe is valid | Often the wrong service region; also possible that a general REST API key was used instead of a user API token | Confirm the token is a user API token, then try the other region |
-| It connects but no incidents or services appear | Wrong region, or the token's user has no team access | Sign in to PagerDuty as that user and check they can see the incidents themselves. If they can, try the other region |
-| Some services are invisible | PagerDuty team membership and role restrict the token's user | Adjust the user's teams or role in PagerDuty |
-| A write action is refused | The token's user role is read-only | Expected if you configured it that way |
+| A write action is refused | The key lacks write permission or role access | Create a full-access key with read and write permissions; Paperclip can't increase an existing key's permissions |
 | An incident was resolved unexpectedly | A mutation was set to **Allowed** | Re-open it in PagerDuty and tighten the action settings |
 | **Needs attention** | The token was revoked | Issue a new token and reconnect |
 

@@ -82,7 +82,7 @@ The old **Company Packages** shortcuts are gone too. **Export** and **Import** a
 
 ### Danger Zone
 
-At the bottom of the page is a **Danger Zone** with an **Archive organization** button. Archiving hides the organization from the sidebar and persists the change in the database. A confirmation dialog appears before the archive takes effect, and the UI automatically switches you to the next non-archived organization if one is available.
+At the bottom of the page is a **Danger Zone** with an **Archive organization** button. As the note above the button says, archiving stops the organization's agents, cancels their running work and hides it from the sidebar, while its data is kept. A confirmation dialog repeats that before the archive takes effect. Afterwards the app switches you to another organization that isn't archived, if you have one.
 
 Only an organization owner or admin can archive the organization, and so can an instance admin or anyone using a local trusted mode instance. Everyone else sees the **Archive organization** button greyed out, with the note *Only an organization owner or admin can archive this organization.*
 

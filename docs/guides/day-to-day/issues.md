@@ -230,7 +230,7 @@ The issue is no longer needed and won't be completed. This is also a terminal st
 
 Where you find these views depends on your workspace. In the standard [Coordinator workspace](../../experimental/coordinator-workspace.md#the-tasks-page), they're the **My work** views under **Tasks**: **Mine**, **Unread**, **Blocked**, **Recent**, and **Everything** (the **All** tab below), plus **Archived** for tasks you've [archived](#archive). The **Inbox** entry in the Coordinator sidebar is something else: the decision feed.
 
-If you've opted in to the [Classic workspace](../../experimental/coordinator-workspace.md#use-the-classic-workspace-instead), they're tabs on a separate **Inbox** page. The experimental **Combined Inbox + Task List** option moves them into **Tasks → Views** there, and the unread badge moves to Tasks. See [An optional combined task list](../../experimental/task-chat.md#an-optional-combined-task-list).
+If you've opted in to the [Classic workspace](../../experimental/coordinator-workspace.md#use-the-classic-workspace-instead), they're in the view menu on **Tasks** there too, under **My work**, and the unread badge sits on Tasks. Turning on **Separate Inbox + Task List** under **Legacy** in Experimental settings puts them back as tabs on a separate **Inbox** page. See [An optional combined task list](../../experimental/task-chat.md#an-optional-combined-task-list).
 
 The **Inbox** is the human-facing triage view. Where the Issues page is an exhaustive index of every issue in the company, the Inbox surfaces only the things that need **your** attention right now — issues you're involved in, approvals waiting on you, failed heartbeat runs, and pending join requests — grouped into five tabs: **Mine**, **Recent**, **Unread**, **Blocked**, and **All**.
 
@@ -277,10 +277,10 @@ Archiving clears a task out of your personal lists. It's personal: it removes th
 
 Where you can archive depends on your workspace:
 
-- **Coordinator workspace**, or Classic with **Combined Inbox + Task List**: use the archive button on a row in **Mine** or **Unread**, or on a task row in an organization view such as **All tasks**. Archived tasks still appear in **All tasks** and its status views.
-- **Classic Inbox**: archive is only available on **Mine**; on other tabs the button is hidden.
+- **Coordinator workspace**, or Classic without **Separate Inbox + Task List**: use the archive button on a row in **Mine** or **Unread**, or on a task row in an organization view such as **All tasks**. Archived tasks still appear in **All tasks** and its status views.
+- **Classic Inbox** (with **Separate Inbox + Task List** on): archive is only available on **Mine**; on other tabs the button is hidden.
 
-To find a task you archived in the Coordinator workspace, or in Classic with **Combined Inbox + Task List**, open **Archived** from the **My work** views under **Tasks**. It lists only the tasks you've archived; in the Coordinator workspace, if there are none, it reads *No archived tasks*. Click a row's **Restore from archive** button to put the task back in your views. You don't always have to restore by hand: new activity on the task, such as a reply from someone else, can bring it back on its own.
+To find a task you archived in the Coordinator workspace, or in Classic without **Separate Inbox + Task List**, open **Archived** from the **My work** views under **Tasks**. It lists only the tasks you've archived; in the Coordinator workspace, if there are none, it reads *No archived tasks*. Click a row's **Restore from archive** button to put the task back in your views. You don't always have to restore by hand: new activity on the task, such as a reply from someone else, can bring it back on its own.
 
 ### Mark all as read
 
