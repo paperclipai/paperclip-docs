@@ -1,0 +1,59 @@
+/* Paperclip Design System v1.1 (paperclip.ing/brand), the parts a video needs. */
+@font-face { font-family: "Inter Tight"; src: url(../brand/fonts/inter-tight.woff2); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url(../brand/fonts/inter.woff2); font-weight: 100 900; }
+@font-face { font-family: "JetBrains Mono"; src: url(../brand/fonts/jetbrains-mono.woff2); font-weight: 100 800; }
+
+:root {
+  --bg: #ffffff; --surface: #ffffff; --band: #fafafa; --rule: #e5e5e5; --text: #0a0a0a; --text-2: #52585d; --muted: #737373;
+  --blue: #2563eb; --amber: #f59e0b; --signal: #22c55e; --violet: #7c3aed; --gray: #a8aeb2;
+  --chip-gray: #f5f3f0; --chip-gray-t: #52585d; --chip-gray-b: #a8aeb2;
+  --chip-blue: #dbeafe; --chip-blue-t: #1d4ed8; --chip-blue-b: #2563eb;
+  --chip-amber: #fef3c7; --chip-amber-t: #b45309; --chip-amber-b: #f59e0b;
+  --chip-green: #dcfce7; --chip-green-t: #188a3c; --chip-green-b: #22c55e;
+  --chip-violet: #ede9fe; --chip-violet-t: #5b21b6; --chip-violet-b: #7c3aed;
+}
+[data-theme="dark"] {
+  --bg: #141413; --surface: #171717; --band: #1c1c1b; --rule: rgba(255,255,255,.10); --text: #fafafa; --text-2: #a3a3a3; --muted: #a1a1a1;
+  --chip-gray: #6e696024; --chip-gray-t: #9a958a; --chip-gray-b: #9e958a73;
+  --chip-blue: #2563eb2e; --chip-blue-t: #5b8def; --chip-blue-b: #2563eb73;
+  --chip-amber: #f59e0b24; --chip-amber-t: #f59e0b; --chip-amber-b: #f59e0b73;
+  --chip-green: #22c55e1f; --chip-green-t: #34d06f; --chip-green-b: #22c55e73;
+  --chip-violet: #7c3aed2e; --chip-violet-t: #a78bfa; --chip-violet-b: #7c3aed73;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); overflow: hidden; }
+#stage { position: relative; background: var(--bg); color: var(--text); overflow: hidden; font-family: "Inter", sans-serif; font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; }
+#stage > *, .layer > *, .abs { position: absolute; }
+
+.display { font-family: "Inter Tight", sans-serif; font-weight: 600; letter-spacing: -.035em; line-height: 1.06; text-wrap: balance; }
+.lede { font-size: 34px; line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
+.eyebrow { font: 500 20px/1.4 "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; font-feature-settings: normal; }
+.caption { font-family: "Inter Tight", sans-serif; font-weight: 600; letter-spacing: -.02em; line-height: 1.22; color: var(--text); text-wrap: balance; }
+
+.card { background: var(--surface); border: 1.5px solid var(--rule); border-radius: 14px; }
+.screen { overflow: hidden; background: var(--surface); border: 1.5px solid var(--rule); border-radius: 14px; }
+.screen .cam { position: absolute; transform-origin: 0 0; }
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pointer { width: 40px; height: 40px; z-index: 5; }
+.click { border: 3px solid var(--blue); border-radius: 999px; z-index: 4; }
+.mark { border: 4px solid var(--blue); border-radius: 12px; z-index: 3; }
+.word { display: inline-block; }
+.chip { display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid; border-radius: 999px; padding: 7px 18px; font: 500 22px/1.35 "Inter", sans-serif; white-space: nowrap; }
+.capsule { border-radius: 9999px; }
+.track { background: var(--rule); }
+.fill { background: var(--text); }
+
+.term { background: var(--band); border: 1.5px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.term .bar { height: 60px; border-bottom: 1.5px solid var(--rule); display: flex; align-items: center; padding: 0 26px; color: var(--muted); font-size: 20px; }
+.term .body { position: absolute; left: 26px; right: 26px; }
+.term pre { font: 400 21px/1.6 "JetBrains Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.term .cmd { color: var(--text); font-weight: 500; }
+.term .out { color: var(--text-2); margin-bottom: 26px; }
+.keycap { display: inline-flex; align-items: center; justify-content: center; background: var(--surface); border: 2px solid var(--rule); border-bottom-width: 6px; border-radius: 16px; color: var(--text); font-family: "Inter", sans-serif; font-weight: 500; }
+:root { --chip-red: #fee2e2; --chip-red-t: #991b1b; --chip-red-b: #dc2626; }
+[data-theme="dark"] { --chip-red: #dc26262e; --chip-red-t: #ef4444; --chip-red-b: #dc262673; }
+.shot { position: absolute; border: 1.5px solid var(--rule); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.shot img { display: block; width: 100%; height: 100%; }
+.item { border-top: 1.5px solid var(--rule); padding: 15px 0; font-size: 25px; line-height: 1.4; color: var(--text-2); }
+.item b { color: var(--text); font-weight: 600; }
