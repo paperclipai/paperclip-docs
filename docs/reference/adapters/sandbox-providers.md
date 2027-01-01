@@ -85,6 +85,52 @@ There's nothing to configure on the Paperclip side — upgrade the bridge worker
 
 ---
 
+## Codewire (`provider: "codewire"`)
+
+Package: `@paperclipai/plugin-codewire`
+
+Reach for Codewire when you want each agent run in its own isolated [Codewire](https://codewire.sh) cloud sandbox with configurable isolation tiers (`standard`, `gvisor`, or `confidential`), hosted snapshots, organization network policies, and reusable leases that suspend or stop between runs instead of tearing down the workspace. Install it from the [Plugins](../../administration/plugins.md) page like the other first-party providers.
+
+Configure it from **Settings → Instance settings → Environments** with core `driver: "sandbox"` and `provider: "codewire"`; the driver shows up as **Codewire Sandbox**. Put the Codewire API key and `organizationId` on the sandbox environment itself — you can paste the API key or pick a saved Paperclip secret. `CODEWIRE_API_KEY` and `CODEWIRE_ORGANIZATION_ID` (or `CODEWIRE_ORG_ID`) remain optional host-level fallbacks when an environment omits them. Both an API key and an organization ID are required; validation fails without them.
+
+The driver's `configSchema` exposes:
+
+| Field | Default | Purpose |
+|---|---|---|
+| `apiKey` | (none) | Codewire API key: a pasted key or an existing Paperclip secret reference. Falls back to `CODEWIRE_API_KEY` when omitted. |
+| `organizationId` | (none) | Codewire organization ID that owns the sandboxes. Falls back to `CODEWIRE_ORGANIZATION_ID` or `CODEWIRE_ORG_ID` when omitted. |
+| `reuseLease` | `false` | Suspend (`standard` tier) or stop the sandbox after a run and resume it for the next run on the same issue, instead of deleting it. |
+| `image` | (provider default) | Optional container image reference. Must provide `node`, `tar`, a POSIX `sh`, and any required agent CLIs on `PATH`. |
+| `preset` | (none) | Optional organization or official Codewire preset slug. |
+| `snapshot` | (none) | Optional hosted Codewire snapshot ID to restore for each run. |
+| `cpu` | (provider default) | Optional vCPU count (positive number, e.g. `2`). |
+| `memoryMb` | (provider default) | Optional memory in MiB (positive integer, e.g. `4096`). |
+| `diskGb` | (provider default) | Optional disk size in GiB (positive integer, e.g. `20`). |
+| `isolationTier` | (provider default) | Optional isolation tier: `standard` (VM), `gvisor`, or `confidential`. |
+| `networkPolicy` | (open) | Optional organization network policy name. Leave blank for the default `open` policy. |
+| `namePrefix` | `paperclip` | Prefix for Codewire sandbox names. |
+| `apiUrl` | `https://codewire.sh` | Optional Codewire API URL override (also falls back to `CODEWIRE_API_URL` or `CODEWIRE_SERVER_URL`). Must use `https://` unless pointing to loopback. |
+| `workingDirectory` | `/workspace` | Default workspace directory inside the sandbox. Must be an absolute POSIX path. |
+| `timeoutMs` | `3600000` | Default command timeout in milliseconds, also used as the default run timeout for this environment. Validated between `1` and `86400000`. |
+
+Everything below `reuseLease` sits behind **Advanced options**: `image`, `preset`, `snapshot`, `cpu`, `memoryMb`, `diskGb`, `isolationTier`, `networkPolicy`, and `namePrefix` in the **Sandbox** group, and `apiUrl`, `workingDirectory`, and `timeoutMs` in the **Runtime** group.
+
+Set at most one of `image`, `preset`, or `snapshot`; configuring more than one fails validation.
+
+Each run's workspace defaults to `workingDirectory` (`/workspace`), unless the run requests a specific directory. **Test** (or **Test provider** on a saved environment) creates a short-lived probe sandbox with a 15-minute Codewire TTL, checks that it can prepare the workspace, then deletes it.
+
+### Reusable leases (opt-in)
+
+Leave `reuseLease` off and every run gets a fresh sandbox that's deleted when the run releases it, unless the agent's **Runner lifecycle** is **Automatic** and its harness is Codex, OpenCode, or Claude (see [Runner lifecycle](paperclip-runner.md#runner-lifecycle)). Turn `reuseLease` on and releasing a `standard`-tier sandbox suspends its VM in place (falling back to stop if suspend is unavailable), while `gvisor` and `confidential` sandboxes are stopped with their disk preserved. The next run resumes or starts the same sandbox and keeps the workspace intact.
+
+A few edge cases:
+
+- **Suspend and stop both fail.** Paperclip logs a warning and deletes the sandbox instead, so nothing is left running.
+- **The run is cancelled mid-work.** The sandbox is stopped rather than suspended, keeping its disk while terminating active processes.
+- **The sandbox is gone or failed.** If it was destroyed or entered an error state in the meantime, the old lease counts as expired and the next run gets a fresh sandbox.
+
+---
+
 ## Daytona (`provider: "daytona"`)
 
 Package: `@paperclipai/plugin-daytona`
