@@ -89,6 +89,8 @@ Microsoft's own walkthrough is [Create a bot for Teams](https://learn.microsoft.
 | A supported message reaches the bot in an installed team channel or group chat | Paperclip applies its trigger and sender-authorization checks before starting agent work |
 | The conversation continues | Replies continue the same task |
 
+When a message starts a task, Paperclip takes the bot's @mention out of the text it uses for the task title, also when the bot's name is several words long.
+
 ## What the agent can do in Teams
 
 The connected agent also gets a set of Microsoft Teams tools it can use while it works. Ask in plain language, such as "summarize this channel thread and send me the decisions". The agent can:

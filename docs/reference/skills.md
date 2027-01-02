@@ -97,6 +97,7 @@ Bundled with the Paperclip server (`skills/` next to the server):
 - `paperclip-create-agent` — governance-aware hire workflow.
 - `paperclip-converting-plans-to-tasks` — the Paperclip way of translating a plan into assigned issues with the right specialty, dependencies, and parallelization.
 - `para-memory-files` — file-based memory using Tiago Forte's PARA method, covering the knowledge-graph, daily-notes, and tacit-knowledge layers plus weekly synthesis and recall.
+- `discord` and `telegram` — how to use the Discord and Telegram tools. You don't assign these yourself: Paperclip adds the skill to an agent's run when that run gets the connector's tools.
 - `paperclip-proactive-automation` — one of the core skills Paperclip enables for a CEO. An agent gets it when it is created or hired with the `ceo` role, or by the board with `onboardingFirstAgent: true`, on an adapter that supports skill sync; the CEO that onboarding seeds gets it too when its adapter supports skill sync. Paperclip Runner agents on the `openai_dot`, `grok_bot`, or `claude_duet` provider don't get it this way.
 
 Community examples in [`paperclipai/companies`](https://github.com/paperclipai/companies):

@@ -113,7 +113,7 @@ Each row starts with the routine's **title**. A small grey label appears beside 
 - **Last run** — a localised timestamp for the most recent execution, followed by its status. Rows that have never fired show "Never".
 - **Enabled** — a switch that flips the routine between `active` and `paused`. The label beside it reads `On`, `Off`, `Draft`, or `Archived`. The switch is disabled for archived routines.
 
-All five are on until you change them, and **Reset columns** brings them all back. On a narrow screen the row scrolls sideways to fit them.
+All five are on until you change them, and **Reset columns** brings them all back. On a narrow screen the row scrolls sideways to fit them, and the buttons at the end of the row stay in view on the right.
 
 At the end of each row are two buttons:
 
@@ -124,7 +124,7 @@ Clicking the row opens the routine page. The **Run now** button and the switch d
 
 ### Folders, sorting, filtering, and grouping
 
-Routines can live in folders, and the folders are the headings of the list. Each heading shows the folder's name and how many of its routines the list is showing. Routines you haven't filed yet sit under **Unfiled**, and routines that came bundled with an agent get their own **Built-in routines** heading unless you've filed them. A folder with no routines still shows its heading, reading **No routines**, until you search or filter. Until you've made a folder, the list has no **Unfiled** heading.
+Routines can live in folders, and the folders are the headings of the list. Each heading shows the folder's name, and the routines under it are indented to line up with that name. Routines you haven't filed yet sit under **Unfiled**, and routines that came bundled with an agent get their own **Built-in routines** heading unless you've filed them. A folder with no routines still shows its heading, reading **No routines**, until you search or filter. Until you've made a folder, the list has no **Unfiled** heading.
 
 To make a folder, group the list by folder and click **New folder** below it. Each folder heading has a menu (**Folder actions for** the folder's name) with **New routine here**, **Edit folder** to change its name or color, and **Delete folder**. Deleting a folder moves its routines to Unfiled rather than deleting them. To file a routine, open its `⋯` menu and choose **Move to...**, then a folder, **Unfiled**, or **New folder...**. The toast that confirms the move has an **Undo** button. An older link to one folder opens the full list at that folder's heading.
 
@@ -278,7 +278,7 @@ You can also ask an agent to change the routines you're responsible for, in your
 
 #### Seeing the change in the conversation
 
-You don't have to open the routine to check what the agent did. When an agent creates, changes, or restores a routine during a run on a task, including your chat with it, a card for the change appears in that task's thread. A task page that uses the **Classic Task Interface** doesn't show these cards.
+You don't have to open the routine to check what the agent did. When an agent creates, changes, or restores a routine during a run on a task, including your chat with it, a card for the change appears in that task's thread.
 
 - The top of the card says what happened, for example *Routine updated · rev 3 → 4*, with the routine's schedule and status beside it. Back-to-back edits the agent made to the same routine in one run share one card, with a count such as *3 edits*.
 - Each changed setting gets a row with its new value, and the old value struck through beside it when there was one. Changed instructions show as a line-by-line diff; switch between **Changes** and **Full diff** to see the lines around them.

@@ -109,6 +109,7 @@ A few details worth knowing:
 
 - **Images and videos share a gallery.** Click an image or video row to review it in the task's media viewer. Use **Previous** and **Next**, or the left and right arrow keys, when more than one item is available. Videos have playback controls; the header offers download, and **Esc** closes the viewer.
 - **Zoom with two fingers.** On a touch screen, pinch an image in the gallery to zoom in or out.
+- **Videos play on their own.** A video starts playing when the gallery shows it. If the browser won't start it, Paperclip tries again with the sound muted. To turn this off, open **Gallery options** (**⋮**) in the gallery's header and clear **Autoplay videos**. This browser remembers your choice.
 - **CSV previews are on request.** Click **Preview data** to load a table right under the row, for files up to 1 MiB. The preview shows at most 200 data rows and accepts up to 50 columns. Larger or unsupported previews explain why they cannot load and leave download available; a failed fetch offers a retry.
 - **Text files open in a tab.** The tab sits in the same side pane, so the conversation stays in view. Clicking a text attachment in the conversation opens the same tab, and the tab is reused as you open the next file. A download button always gives you the original file. A `.patch` or `.diff` file shows added lines in green and removed lines in red.
 - **Markdown, CSV, and HTML open rendered.** Next to the download button, the eye icon (**Rendered**) and the code icon (**Raw**) switch between the formatted view and the source. A CSV opens as a table, as described in [CSV files as tables](#csv-files-as-tables), and an HTML report opens as a working page, as described in [HTML reports](#html-reports).
@@ -118,13 +119,17 @@ The tab is a quick answer to "what came out of this task?" It's also where you a
 
 Implementation reference: [artifact cards](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/ui/src/components/artifacts/IssueArtifactCard.tsx), [CSV preview limits](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/ui/src/lib/artifact-card-data.ts), and [media gallery](https://github.com/paperclipai/paperclip/blob/a6306ba606eb87c89b9ef0344e9fe8e0025580f9/ui/src/components/ImageGalleryModal.tsx).
 
-> **Note:** if your instance has switched back to the old layout with **Classic Task Interface** (under **Legacy** in **Settings → Experimental**), there's no Artifacts tab — a task's attachments stay in the **Attachments** section on the task page. See [Experimental features](../../experimental/overview.md).
-
-Either way, the Library remains the place to see everything at once, across every task and project. See [Issues](./issues.md#tabs-in-the-properties-panel) for the rest of what those tabs hold.
+The Library remains the place to see everything at once, across every task and project. See [Issues](./issues.md#tabs-in-the-properties-panel) for the rest of what those tabs hold.
 
 ### Files in the task thread
 
 Files a message produced appear as compact rows under the message. Pictures and videos open the gallery, text files open a text tab, and anything else opens in a new tab.
+
+A video row shows a frame from the clip behind a small play button once the frame has loaded. Until then, or if the clip can't load, you see just the play button.
+
+A link in a message to a picture or video stored in Paperclip, such as a file on a [database](databases.md) record, shows a thumbnail when you're allowed to open that file, and opens in the gallery like any other picture or video.
+
+Pictures written into the text of a message are kept to at most a third of the window's height. Two or more one after another sit side by side, wrapping onto the next line when they don't fit. Click one to see it full size in the gallery.
 
 A deliverable, document, or attachment shown on its own in the thread is a single full-width row. Registered files get the same buttons as in the Artifacts tab, and other deliverables open in a new tab with their status beside them.
 
@@ -132,13 +137,13 @@ A deliverable, document, or attachment shown on its own in the thread is a singl
 
 The task's **Artifacts** tab is also where you write documents of your own. A **New document** button sits above the output rows, under a **Documents** heading once the task has documents. Give the document a **Document key** (lowercase letters, numbers, `-`, or `_`, starting with a letter or number), an optional title, and a Markdown body, then click **Create document**. Existing documents open in the same editor, so you can revise them in place, and every save becomes a new revision.
 
-Unfinished work is kept for you. If you switch to another tab in the panel, or reload the page, before saving, your draft is still there when you come back. Drafts are stored in this browser for your account and that task. This editor is for general documents; the plan is still created and revised through the task conversation, and you read it in the **Plan** tab. In **Classic Task Interface**, documents stay in their section on the task page.
+Unfinished work is kept for you. If you switch to another tab in the panel, or reload the page, before saving, your draft is still there when you come back. Drafts are stored in this browser for your account and that task. This editor is for general documents; the plan is still created and revised through the task conversation, and you read it in the **Plan** tab.
 
 ### Image galleries in documents
 
 When a document contains images, click any of them, or focus one and press **Enter** or **Space**, to open it in the gallery viewer. The gallery holds every image in the document in reading order. Move through them with **Previous** and **Next** or the left and right arrow keys, and it wraps around at either end. **Esc**, **Close**, or a click on the empty backdrop closes it.
 
-The open image is part of the page address, so you can share a link to it. The link adds `&image=` and the image's position, counting from 1, to the document link. For example, `#document-report&image=2` opens the second image of the `report` document. If you share a link to a specific revision, the image numbers follow that saved version. On the latest version, editing the document can shift the positions. This works in the Artifacts tab, in documents opened in the side panel, and in **Classic Task Interface**.
+The open image is part of the page address, so you can share a link to it. The link adds `&image=` and the image's position, counting from 1, to the document link. For example, `#document-report&image=2` opens the second image of the `report` document. If you share a link to a specific revision, the image numbers follow that saved version. On the latest version, editing the document can shift the positions. This works in the Artifacts tab and in a task's own documents opened in its side panel.
 
 ---
 

@@ -58,7 +58,7 @@ Long conversations open quickly: the chat loads your most recent messages first,
 
 The right side panel starts on **Tasks**, showing tasks this agent has worked on across the company, rather than just tasks created in this chat. Search, filter, or sort the cards, then open one to read the work in a new browser tab. **Artifacts** shows files the agent produced, with a link back to the task for each one. The panel shows up to 200 recent tasks and 500 recent artifacts and tells you when it reaches that limit; use the company **Tasks** or **Library** page for the wider view.
 
-In the [Coordinator workspace](coordinator-workspace.md#conversations), **Tasks** lists only the tasks created from this conversation instead, grouped by where they stand. Click one and it opens right in the panel, with a **Tasks** breadcrumb to take you back to the list.
+In the [Coordinator workspace](coordinator-workspace.md#conversations), **Tasks** lists the tasks created in this conversation, existing tasks this agent handed work to from it, and tasks that put a question to you here, grouped by where they stand. Click one and it opens right in the panel, with a **Tasks** breadcrumb to take you back to the list.
 
 You can open **Artifacts** or **Properties** from the panel's **+** menu. The conversation stays alongside them while you review the result.
 

@@ -53,6 +53,8 @@ On Paperclip Cloud, **Chat connectors** is on by default; on self-hosted instanc
 
 **Chat connectors** also covers [iMessage Photon](../connectors/imessage-photon.md), not only the four chat apps its description names.
 
+Until **Telegram Bot** has a value saved on the instance, it takes the value saved for **Chat connectors**, and it's off when neither has been saved.
+
 **Who can change toggles on Cloud.** On a Paperclip Cloud instance, a person with the Admin role on the Cloud stack can change the editable experimental toggles, even without full instance-admin rights. Members, Support users, and agents can't. Toggles the operator has hidden and values with the lock badge stay protected either way.
 
 On a Cloud staging instance (an address ending in `.staging.paperclip.app`), you can change the experiments that Cloud leaves off, and any change you save sticks across reloads. A feature that Cloud turns on stays on everywhere Cloud manages, staging included: its toggle is locked, an older saved "off" value no longer wins, and trying to switch it off through the settings API is refused with `403`. Cloud's access and execution policies stay managed on staging too, and production Cloud keeps its locked values as described above.
@@ -81,8 +83,8 @@ These cards sit above the instance-wide sections.
 | Beta skills | Lets agents pin beta releases of the Paperclip core skill. Turning it off returns every agent to the default live skill without removing saved pins. |
 | [Built-in Agents](../reference/api/built-in-agents.md) | Paperclip-managed built-in agent surfaces: roster badges and setup controls. |
 | [Chat connectors](../connectors.md#chat-channels-experimental) | Connect agents to Slack, Discord, Microsoft Teams, and Telegram conversations. When it's off, existing chat connections are not removed, but Slack tools on a task bound to a Slack thread and Slack search are refused with *"Chat connectors are disabled"*, and a person's board comment is copied to the bound Slack thread only when it wakes the agent. AgentMail, GitHub review bots, and [Speko](../connectors/speko.md) voice are unaffected. |
+| [Telegram Bot](../connectors/telegram.md#before-you-connect) | **Off by default.** Lets people start and continue Paperclip work with an agent from Telegram. It has its own switch, separate from **Chat connectors**. Turning it off hides Telegram Bot setup and connected-task controls, and new Telegram connections can't be created. |
 | [Code Mode](../reference/adapters/paperclip-runner.md#code-mode-experimental) | **Off by default.** Gives Paperclip Runner agents, except Muse, a sandboxed `run_paperclip_script` tool, so they can combine several Paperclip and app tool calls, filter the results, and hand back a short summary in one JavaScript step. Turning it off removes the tool from agent runs and refuses new scripts. |
-| Command/Ctrl+Enter to Submit | Restores the previous keyboard shortcut for task replies and new tasks: Command/Ctrl+Enter submits and Enter adds a new line. Off by default, so Enter submits and Shift+Enter adds a new line. |
 | [Durable app actions (MCP Tasks)](../connectors/custom-mcp-servers.md#long-running-actions-experimental) | **Off by default.** Lets connected apps that support MCP Tasks run long actions, such as CI runs or deploys, as tasks Paperclip keeps track of, so the agent collects the result later instead of starting the work over. Turning it off stops new tasks, and apps answer as before. |
 | [Enable Isolated Workspaces](isolated-workspaces.md) | Execution-workspace controls: per-run isolated copies of a project so agents don't step on each other. Turning it on reveals a **Use Isolated Workspaces By Default** card. |
 | [Experimental File Viewer](file-viewer.md) | Task-detail controls for browsing and previewing workspace files relative to a task. |
@@ -106,7 +108,7 @@ Internal tools for developing, testing, and debugging Paperclip itself.
 | Paperclip Developer Mode | A switch for Paperclip maintainers. |
 | Run tasks in this worktree | Only shown when the server runs inside a git worktree. |
 | [Server Info Debug View](server-info-debug-view.md) | A "Server" section in the account drawer with the server restart time and running commit. |
-| [Task Plan Decomposition](plan-decomposition-panel.md) | Shows accepted-plan decomposition history on task detail pages. |
+| [Task Plan Decomposition](plan-decomposition-panel.md) | The switch no longer changes anything: accepted-plan decomposition history shows on a task's **Plan** tab whether it's on or off. |
 
 ### Legacy
 
@@ -114,7 +116,6 @@ Internal tools for developing, testing, and debugging Paperclip itself.
 
 | Feature | What it adds |
 | --- | --- |
-| [Classic Task Interface](task-chat.md) | Restores the previous task detail page in the Classic workspace; in Coordinator it only changes the properties panel. The chat-style task page is now the default. |
 | [Goals Sidebar Link](../guides/projects-workflow/goals.md) | **Classic workspace only.** Restores the **Goals** item in the main sidebar. |
 | [Separate Inbox + Task List](task-chat.md#an-optional-combined-task-list) | **Classic workspace only, off by default.** The Classic workspace now folds Inbox into **Tasks**; turning this on brings back the separate **Inbox** navigation item and pages. Coordinator always includes personal views in Tasks. No data changes. |
 
@@ -148,6 +149,9 @@ These have pages in this section but no toggle in this release:
 | Status Cards and Summaries | **Removed**, along with their toggles. `enableStatusCards` remains as a compatibility key that always reads `false`, and stored or managed values are ignored. The `enableSummaries` key is gone: the settings API no longer returns it, and Paperclip ignores it in older stored settings and in settings updates. |
 | First task: propose with a plan document | **Removed**, toggle included. |
 | Cloud starter inference | **No toggle any more.** Its card was removed from this page. |
+| [Classic Task Interface](task-chat.md) | **Removed**, toggle included. Every task uses the chat-style task page, in Coordinator and the Classic workspace alike. `enableClassicTaskInterface` remains as a compatibility key that always reads `false`, and stored or managed values are ignored. |
+| [Project-based chats](../guides/projects-workflow/projects.md#project-chat) | **No toggle any more.** Opening a project takes you to its chat, in every browser. |
+| Command/Ctrl+Enter to Submit | **Moved** to **Settings → Profile**, where each person chooses their own send key. The card there reads **Use ⌘+Return to send** on a Mac, iPhone, or iPad and **Use Ctrl+Enter to send** elsewhere. For people who haven't chosen, `enableLegacyComposerSubmit` still sets the default. |
 
 ## Where to go next
 

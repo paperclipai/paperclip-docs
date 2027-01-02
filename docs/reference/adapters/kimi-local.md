@@ -117,7 +117,7 @@ If you use an API key, you can fill in the model settings from the agent's **Har
 
 | Field | What it sets |
 |---|---|
-| **Kimi API model name** | `KIMI_MODEL_NAME`. Optional; the placeholder is `kimi-for-coding`. Saving a model name here also clears the agent's `model` field. |
+| **Kimi API model name** | `KIMI_MODEL_NAME`. Optional; the placeholder is `kimi-for-coding`. |
 | **Kimi API protocol** | `KIMI_MODEL_PROVIDER_TYPE`: `kimi` (the default), `anthropic`, or `openai`. It is saved only while **Kimi API model name** has a value. |
 | **Kimi API base URL** | `KIMI_MODEL_BASE_URL`. Optional; leave it empty to use your provider's default endpoint. |
 

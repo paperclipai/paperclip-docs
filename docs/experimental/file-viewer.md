@@ -31,7 +31,7 @@ Once enabled, a task detail page grows several entry points to the same viewer:
 
 ## Using the viewer
 
-The viewer opens in the task's side panel (if you use the [Classic Task Interface](overview.md#legacy) in the Classic workspace, it opens as a large sheet over the task instead), with two modes:
+The viewer opens in the task's side panel, with two modes:
 
 - **Browse mode** — a search box (*"Search files by name or path…"*) plus a file tree. By default it lists recently changed files, so the agent's latest work floats to the top. Type to filter, use the arrow keys and Enter to open a result, or type a full path and press Enter to jump straight to it. Breadcrumbs track the folder you're in.
 - **File mode** — a resizable file-tree sidebar on the left and a preview on the right:

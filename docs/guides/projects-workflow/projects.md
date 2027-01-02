@@ -10,7 +10,7 @@ A project is the container Paperclip uses to group related work. If goals answer
 
 Every issue in Paperclip lives under a project. Every execution workspace is scoped to a project. Budgets can be pinned to a project. When you tell an agent "work on the marketing site", you are really telling it "work on issues in the Marketing Site project, using the code and configuration the project points at". Projects are how the abstract strategy the CEO writes becomes something concrete an agent can check out and run.
 
-This guide walks through the project list, the task list you see when you open a project, and the project's settings: **General**, **Context**, **Workspaces**, and **Budgets** (plus any pages your plugins add, such as **Files**).
+This guide walks through the project list, the chat you land in when you open a project, the project's task list, and its settings: **General**, **Context**, **Workspaces**, and **Budgets** (plus any pages your plugins add, such as **Files**).
 
 ---
 
@@ -66,20 +66,21 @@ Each join or leave is recorded in the company activity log, so the change is aud
 
 ## The project header
 
-Open a project and you land on its task list. The top of the page gives you its identity at a glance:
+A project's chat, its task list, and its settings all share one header: the project's icon and name. On the task list and in the settings, click the name to go back to the project's chat. Beside it:
 
-- **Icon and color** — click the tile next to the name to pick a different icon or color.
-- **Name** — click it to rename the project inline.
-- **Star** — in the Classic workspace, the star button in the top right pins the project for quick access. In the Coordinator workspace, pin the project from the **Projects** page instead.
-- **Project settings** — the gear button in the top right opens the project's settings (see [Project settings](#project-settings)).
+- **Back to chat** — returns to the project's chat from the task list or the settings. On a phone it reads **Chat**.
+- **Star** — in the Classic workspace, the star button on the task list pins the project for quick access. In the Coordinator workspace, pin the project from the **Projects** page instead.
+- The ⋮ menu moves between the project's views: **Project chat**, **Project settings**, and **View project tasks**. The menu leaves out the view you're on.
 
-Under the name, a red **Paused by budget hard stop** pill shows when a budget hard stop has paused the project, and a **Managed by <plugin>** pill shows when a plugin manages it.
+To change the project's icon, color, or name, open **Project settings**: they're under [Identity](#identity) on the **General** page.
+
+On the task list and in the settings, a red **Paused by budget hard stop** pill shows under the header when a budget hard stop has paused the project, and a **Managed by <plugin>** pill shows when a plugin manages it.
 
 ---
 
 ## Project tasks
 
-The task list is the project's home page. It's the task list for this project alone, and for most day-to-day work it's where you'll spend the most time.
+The task list shows this project's tasks alone. To open it, choose **View project tasks** from the ⋮ menu in the project header.
 
 ![The Family Plans project's task list](../../user-guides/screenshots/light/projects/issues.png)
 
@@ -107,13 +108,13 @@ Each task may be tied to an execution workspace — a specific working copy of t
 
 ---
 
-## Project chat (experimental)
+## Project chat
 
-Want one place where everyone on a project can talk to each other and to its agents? Try the project chat.
+Want one place where everyone on a project can talk to each other and to its agents? That's the project chat, and opening a project takes you straight to it. There's nothing to turn on.
 
-Go to **Settings → Experimental** and turn on **Project-based chats**. The card reads *"Open projects directly into one chat for everyone in the project, with the project’s tasks sidebar open by default. Choose the agent for each message in the message box. This browser remembers your last choice and the sidebar for each project."* It *"Applies immediately in this browser"*, so it's your choice alone, and only in this browser.
+The project's tasks sit in a sidebar beside the chat. It starts open, and this browser remembers whether you left it open or closed, for you and each project. In the Coordinator workspace, besides the project's own tasks, it lists tasks in other projects that agents created or picked up from this chat, with the other project's name when you can see that project.
 
-With it on, opening a project takes you to its chat instead of its task list. Project settings are still there: open the **⋮** menu in the header and choose **Project settings**. When an agent is selected, the same menu offers **Configure** and **View … Tasks** with the agent's name.
+For the project's full task list, open the ⋮ menu in the header and choose **View project tasks**. **Project settings** is in the same menu.
 
 ### One feed for people and agents
 
@@ -123,7 +124,7 @@ Pick who gets your message with the picker in the message box. Choose an agent, 
 
 To answer a message, hover it and click its **Reply** button. The picker switches to the agent who wrote it, or to the agent it was sent to, or to **Only people** for a message between people, and the message is quoted in your draft. This browser remembers the recipient you last picked for each project. The first time, the chat starts with your [primary agent](../org/agents.md#your-primary-agent), or with another of your agents if you don't have one.
 
-When an agent asks you a question, the feed shows it as *"<agent> asked you: …"* with an **Answer** button that switches the message box to that agent. A question meant for someone else reads *Waiting for* and their name until it's closed. Short notes above the message box keep you up to date with your other agents, such as *"<agent> is waiting for your answer"* or *"<agent> couldn't finish your last message"*. Click one to switch to that agent. You also see which agents are working, and for whom.
+A question meant for someone else reads *Waiting for* and their name until it's closed. Short notes above the message box keep you up to date with your other agents, such as *"<agent> is waiting for your answer"* or *"<agent> couldn't finish your last message"*. Click one to switch to that agent. You also see which agents are working, and for whom.
 
 When there's no agent to send to, the chat says *No active agents available for this project.* You can still write to the people in the project, and **Browse agents** takes you to your agents.
 
@@ -131,7 +132,7 @@ When there's no agent to send to, the chat says *No active agents available for 
 
 ## Project settings
 
-A project's configuration lives in its settings. To open them, click the gear button (**Project settings**) in the project header, or choose **Settings** from a card's menu on the **Projects** page. Both open **General**.
+A project's configuration lives in its settings. To open them, choose **Project settings** from the ⋮ menu in the project header, or choose **Settings** from a card's menu on the **Projects** page. Both open **General**.
 
 In the settings, a sidebar shows the project's own pages, in groups:
 
@@ -139,7 +140,7 @@ In the settings, a sidebar shows the project's own pages, in groups:
 - **Apps** — pages that plugins add, and **Plugin operations** for a plugin-managed project (see [Apps](#apps)). This group only shows when there's something in it.
 - **Resources** — **Workspaces** (only when isolated workspaces are enabled and the project has a workspace set up or workspace activity, see [Workspaces](#workspaces)) and **Budgets**.
 
-To get back to the task list, click **Back to <project>** at the top of the settings sidebar. On a small screen, use the **Back to tasks** button next to the page title.
+To get back to the project's chat, click **Back to <project>** at the top of the settings sidebar. On a small screen, use the **Back to chat** button next to the page title.
 
 ---
 
