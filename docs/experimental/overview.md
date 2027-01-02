@@ -125,7 +125,7 @@ These have pages in this section but no toggle in this release:
 | Feature | Status |
 | --- | --- |
 | [Task-pinned AI routing](task-pinned-ai-routing.md) | Experimental and off by default, but the `enableAiConnectionRouters` flag has no card on the Experimental page. Needs a router plugin. |
-| [Record Databases](record-databases.md) | **No toggle any more.** The **Databases** page at `/records` is available on every instance. `enableRecords` remains as a compatibility key, and stored or managed values are ignored. |
+| [Record Databases](../guides/day-to-day/databases.md) | **No toggle any more.** The **Databases** page at `/records` is available on every instance. `enableRecords` remains as a compatibility key, and stored or managed values are ignored. |
 | [Coordinator workspace](coordinator-workspace.md) | **No toggle any more.** The standard workspace for everyone. An earlier "off" setting no longer counts; choose **Classic workspace** above if you want the previous interface. |
 | [Assistant connections (MCP)](assistant-connections.md) | **No toggle any more.** Always on for every authenticated instance with a public URL, Cloud included. `enablePublicMcp` remains as a compatibility key, and stored or managed values are ignored. |
 | [AWS connector](../connectors/aws.md) | **No toggle any more.** Available on every instance. `enableAwsConnector` remains as a compatibility key, and stored or managed values are ignored. |

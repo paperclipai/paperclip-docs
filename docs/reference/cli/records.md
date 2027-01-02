@@ -6,7 +6,7 @@ seo_description: Create Record Databases from your terminal, evolve their column
 
 # Record Database Commands
 
-Use `paperclipai records` when you want to work with a company's [Record Databases](../../experimental/record-databases.md) from a terminal or a script: define a database and its columns, fill it with records, filter and sort them, link them to tasks, and attach files. `paperclipai records db` manages the databases themselves; every other `records` subcommand works on the records inside them.
+Use `paperclipai records` when you want to work with a company's [Databases](../../guides/day-to-day/databases.md) from a terminal or a script: define a database and its columns, fill it with records, filter and sort them, link them to tasks, and attach files. `paperclipai records db` manages the databases themselves; every other `records` subcommand works on the records inside them.
 
 These are Paperclip's structured company tables, not an application SQL database. The routes behind every command are documented in the [Records API](../api/records.md).
 
@@ -389,7 +389,7 @@ Lists each linked record as `<database-path>:<record-key>` (or the start of its 
 
 ## See also
 
-- [Record Databases](../../experimental/record-databases.md) — the web UI and sharing
+- [Databases](../../guides/day-to-day/databases.md) — the web UI, export, and sharing
 - [Records API](../api/records.md) — the routes these commands call, permissions, and error codes
 - [Headless Board Commands](./board.md) — shared flags, company resolution, and the `pc` binary
 - [Output and Scripting](./output-and-scripting.md) — working with `--json` output

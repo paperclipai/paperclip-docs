@@ -273,7 +273,7 @@ Containment at runtime is only half the story. The other half is which tasks and
 
 ### Record Databases
 
-[Record Databases](../experimental/record-databases.md) follow the same rule. A low-trust agent only reaches the databases shared with it, and it can't create databases or change their columns, views, or sharing. It can add, change, or archive records only in a private database that no standard-trust agent can read. The [Record Databases API](../reference/api/records.md#low-trust-agents) has the details.
+[Record Databases](../guides/day-to-day/databases.md) follow the same rule. A low-trust agent only reaches the databases shared with it, and it can't create databases or change their columns, views, or sharing. It can add, change, or archive records only in a private database that no standard-trust agent can read. The [Record Databases API](../reference/api/records.md#low-trust-agents) has the details.
 
 ---
 

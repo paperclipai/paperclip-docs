@@ -8,7 +8,7 @@ seo_description: Create record databases, evolve their columns, and create, upse
 
 A **record database** is a typed table that belongs to a company. It has a slash-path (`competitors`, `aeo/search-queries`), a set of columns, saved views, and its own sharing rules. A **record** is one row in it: a title, property values keyed by column, and optionally a Markdown page, file attachments, relations to other records, and links to tasks.
 
-The `paperclipai records` CLI and the [Record Databases](../../experimental/record-databases.md) web UI both work through these routes. If you are new to the API, read the [API Overview](./overview.md) first for base URL, authentication, and error conventions.
+The `paperclipai records` CLI and the [Databases](../../guides/day-to-day/databases.md) web UI both work through these routes. If you are new to the API, read the [API Overview](./overview.md) first for base URL, authentication, and error conventions.
 
 > **No longer experimental.** Record Databases and their web UI are available on every instance. The `enableRecords` key in the instance's experimental settings remains only for compatibility: it always reads `true`, and stored or managed values are ignored.
 
@@ -39,7 +39,8 @@ The `paperclipai records` CLI and the [Record Databases](../../experimental/reco
 | `POST`, `DELETE /api/companies/:companyId/records/:recordId/relations` | Link or unlink related records | `update` |
 | `POST /api/companies/:companyId/records/:recordId/issues` | Link a task | `update` |
 | `DELETE /api/companies/:companyId/records/:recordId/issues/:issueId` | Unlink a task | `update` |
-| `POST /api/companies/:companyId/records/:recordId/attachments` | Upload a file | `update` |
+| `POST /api/companies/:companyId/records/:recordId/attachments` | Upload a file (with optional per-file `metadata`) | `update` |
+| `PATCH /api/companies/:companyId/records/:recordId/attachments/:attachmentId` | Update per-file attachment metadata in place | `update` |
 | `DELETE /api/companies/:companyId/records/:recordId/attachments/:assetId` | Remove a file | `update` |
 | `GET /api/issues/:issueId/records` | List records linked to a task | issue read access |
 
@@ -247,12 +248,14 @@ If it finds one, it updates it and answers `200`; otherwise it creates one and a
 
 ### Files
 
-`POST …/records/:recordId/attachments` takes a `multipart/form-data` upload with the file in the `file` field. Add `column` to put it in a `files` column (omit it to attach it to the record's page), and `expectedGeneration` if you want a concurrency check. It returns `201` with `{ attachment, record }`.
+`POST …/records/:recordId/attachments` takes a `multipart/form-data` upload with the file in the `file` field. Add `column` to put it in a `files` column (omit it to attach it to the record's page), optional `metadata` (JSON string storing validated per-file `role`, `label`, `notes`, and custom scalar attributes), and `expectedGeneration` if you want a concurrency check. It returns `201` with `{ attachment, record }`.
 
 | Status | When |
 |---|---|
 | `400` | *"Missing file field 'file'"*. |
 | `422` | The file is too large, empty, of an unsupported type, or an SVG that can't be sanitized, the `column` isn't a `files` column, or the server has no file storage configured. |
+
+`PATCH …/records/:recordId/attachments/:attachmentId` updates an existing attachment's per-file `metadata` in place without re-uploading the file. Pass `{ metadata, merge?, expectedGeneration? }`: set `merge: true` to merge keys into existing metadata instead of replacing the object. Updates enforce write permissions, support optimistic `expectedGeneration` checks, and are logged in revision history (`attachments_changed`).
 
 `DELETE …/records/:recordId/attachments/:assetId` removes a file. `column` and `expectedGeneration` can go in the query string or the body.
 
@@ -289,5 +292,5 @@ The `paperclipai records` command wraps these routes. Its subcommands are `list`
 
 ## Where to go next
 
-- [Record Databases](../../experimental/record-databases.md) — the web UI, sharing, and the agent tools.
+- [Databases](../../guides/day-to-day/databases.md) — the `/databases` web UI, export, sharing, and the agent tools.
 - [API Overview](./overview.md)

@@ -1,6 +1,6 @@
 {
   "$schema_version": 1,
-  "description": "Registry of UI screenshots — what each captures, what code it depends on, and when it was last verified. Maintained by the /sync-docs skill (staleness detection) and humans (capture).",
+  "description": "Registry of UI screenshots \u2014 what each captures, what code it depends on, and when it was last verified. Maintained by the /sync-docs skill (staleness detection) and humans (capture).",
   "viewports": {
     "default": "1440x900"
   },
@@ -932,7 +932,7 @@
       "captured_against": null,
       "captured_sha": null,
       "depends_on": [],
-      "_note": "Hand-annotated asset — never auto-captured (see routes.mjs \"Left manual on purpose\"). Docs reference the plain dashboard/dashboard-overview instead."
+      "_note": "Hand-annotated asset \u2014 never auto-captured (see routes.mjs \"Left manual on purpose\"). Docs reference the plain dashboard/dashboard-overview instead."
     },
     {
       "file": "dark/dashboard/dashboard-overview.png",
@@ -3091,7 +3091,7 @@
       "captured_against": null,
       "captured_sha": null,
       "depends_on": [],
-      "_note": "Hand-annotated asset — never auto-captured (see routes.mjs \"Left manual on purpose\"). Docs reference the plain dashboard/dashboard-overview instead."
+      "_note": "Hand-annotated asset \u2014 never auto-captured (see routes.mjs \"Left manual on purpose\"). Docs reference the plain dashboard/dashboard-overview instead."
     },
     {
       "file": "light/dashboard/dashboard-overview.png",
@@ -4321,6 +4321,338 @@
       "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
       "depends_on": [
         "ui/src/pages/ExecutionWorkspaceDetail.tsx"
+      ]
+    },
+    {
+      "file": "dark/databases/01-sidebar-folders.png",
+      "theme": "dark",
+      "viewport": "1280x720",
+      "route": "/NW/databases",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/pages/RecordDatabases.tsx",
+        "ui/src/components/records/RecordDatabasesTable.tsx"
+      ]
+    },
+    {
+      "file": "dark/databases/02-table-view-and-instructions.png",
+      "theme": "dark",
+      "viewport": "1280x720",
+      "route": "/NW/databases/marketing/deliverables",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordTableView.tsx",
+        "ui/src/components/records/RecordDatabaseDialogs.tsx"
+      ]
+    },
+    {
+      "file": "dark/databases/03-agent-upsert-task-trace.png",
+      "theme": "dark",
+      "viewport": "1280x720",
+      "route": "/NW/issues/{issueId}",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/pages/IssueDetail.tsx",
+        "ui/src/components/records/RecordDetailContent.tsx"
+      ]
+    },
+    {
+      "file": "dark/databases/04-kanban-board-side-peek.png",
+      "theme": "dark",
+      "viewport": "1280x720",
+      "route": "/NW/databases/marketing/deliverables",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordBoardView.tsx",
+        "ui/src/components/records/RecordDetailContent.tsx"
+      ]
+    },
+    {
+      "file": "dark/databases/05-export-and-revision-history.png",
+      "theme": "dark",
+      "viewport": "1280x720",
+      "route": "/NW/databases/marketing/deliverables",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/ExportDatabaseDialog.tsx",
+        "ui/src/components/records/RecordHistorySection.tsx"
+      ]
+    },
+    {
+      "file": "dark/databases/w2-content-01-schema-relations.png",
+      "theme": "dark",
+      "viewport": "1280x720",
+      "route": "/NW/databases/marketing/deliverables",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordTableView.tsx",
+        "ui/src/components/records/RecordRelationTableSection.tsx"
+      ]
+    },
+    {
+      "file": "dark/databases/w2-content-02-agent-upsert-attach.png",
+      "theme": "dark",
+      "viewport": "1280x720",
+      "route": "/NW/issues/{issueId}",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/pages/IssueDetail.tsx",
+        "ui/src/components/records/RecordAttachmentMetadataPopover.tsx"
+      ]
+    },
+    {
+      "file": "dark/databases/w2-content-03-kanban-side-peek-approval.png",
+      "theme": "dark",
+      "viewport": "1280x720",
+      "route": "/NW/databases/marketing/deliverables",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordBoardView.tsx",
+        "ui/src/components/records/RecordDetailContent.tsx"
+      ]
+    },
+    {
+      "file": "dark/databases/w2-triage-01-support-requests-table.png",
+      "theme": "dark",
+      "viewport": "1280x720",
+      "route": "/NW/databases/support/requests",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordTableView.tsx"
+      ]
+    },
+    {
+      "file": "dark/databases/w2-triage-02-externalref-dedup-trace.png",
+      "theme": "dark",
+      "viewport": "1280x720",
+      "route": "/NW/issues/{issueId}",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/pages/IssueDetail.tsx",
+        "server/src/services/records.ts"
+      ]
+    },
+    {
+      "file": "dark/databases/w2-triage-03-linked-fix-task.png",
+      "theme": "dark",
+      "viewport": "1280x720",
+      "route": "/NW/databases/support/requests",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordDetailContent.tsx"
+      ]
+    },
+    {
+      "file": "dark/databases/w2-research-01-standing-instructions.png",
+      "theme": "dark",
+      "viewport": "1280x720",
+      "route": "/NW/databases/research/targets",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordDatabaseDialogs.tsx",
+        "ui/src/components/records/DatabaseShareDialog.tsx"
+      ]
+    },
+    {
+      "file": "dark/databases/w2-research-02-markdown-dossier.png",
+      "theme": "dark",
+      "viewport": "1280x720",
+      "route": "/NW/databases/research/targets",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordDocumentSection.tsx",
+        "ui/src/components/records/RecordDetailContent.tsx"
+      ]
+    },
+    {
+      "file": "dark/databases/w2-research-03-filtered-table-view.png",
+      "theme": "dark",
+      "viewport": "1280x720",
+      "route": "/NW/databases/research/targets",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordTableView.tsx",
+        "ui/src/components/records/RecordFilterSortToolbar.tsx"
+      ]
+    },
+    {
+      "file": "light/databases/01-sidebar-folders.png",
+      "theme": "light",
+      "viewport": "1280x720",
+      "route": "/NW/databases",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/pages/RecordDatabases.tsx",
+        "ui/src/components/records/RecordDatabasesTable.tsx"
+      ]
+    },
+    {
+      "file": "light/databases/02-table-view-and-instructions.png",
+      "theme": "light",
+      "viewport": "1280x720",
+      "route": "/NW/databases/marketing/deliverables",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordTableView.tsx",
+        "ui/src/components/records/RecordDatabaseDialogs.tsx"
+      ]
+    },
+    {
+      "file": "light/databases/03-agent-upsert-task-trace.png",
+      "theme": "light",
+      "viewport": "1280x720",
+      "route": "/NW/issues/{issueId}",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/pages/IssueDetail.tsx",
+        "ui/src/components/records/RecordDetailContent.tsx"
+      ]
+    },
+    {
+      "file": "light/databases/04-kanban-board-side-peek.png",
+      "theme": "light",
+      "viewport": "1280x720",
+      "route": "/NW/databases/marketing/deliverables",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordBoardView.tsx",
+        "ui/src/components/records/RecordDetailContent.tsx"
+      ]
+    },
+    {
+      "file": "light/databases/05-export-and-revision-history.png",
+      "theme": "light",
+      "viewport": "1280x720",
+      "route": "/NW/databases/marketing/deliverables",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/ExportDatabaseDialog.tsx",
+        "ui/src/components/records/RecordHistorySection.tsx"
+      ]
+    },
+    {
+      "file": "light/databases/w2-content-01-schema-relations.png",
+      "theme": "light",
+      "viewport": "1280x720",
+      "route": "/NW/databases/marketing/deliverables",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordTableView.tsx",
+        "ui/src/components/records/RecordRelationTableSection.tsx"
+      ]
+    },
+    {
+      "file": "light/databases/w2-content-02-agent-upsert-attach.png",
+      "theme": "light",
+      "viewport": "1280x720",
+      "route": "/NW/issues/{issueId}",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/pages/IssueDetail.tsx",
+        "ui/src/components/records/RecordAttachmentMetadataPopover.tsx"
+      ]
+    },
+    {
+      "file": "light/databases/w2-content-03-kanban-side-peek-approval.png",
+      "theme": "light",
+      "viewport": "1280x720",
+      "route": "/NW/databases/marketing/deliverables",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordBoardView.tsx",
+        "ui/src/components/records/RecordDetailContent.tsx"
+      ]
+    },
+    {
+      "file": "light/databases/w2-triage-01-support-requests-table.png",
+      "theme": "light",
+      "viewport": "1280x720",
+      "route": "/NW/databases/support/requests",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordTableView.tsx"
+      ]
+    },
+    {
+      "file": "light/databases/w2-triage-02-externalref-dedup-trace.png",
+      "theme": "light",
+      "viewport": "1280x720",
+      "route": "/NW/issues/{issueId}",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/pages/IssueDetail.tsx",
+        "server/src/services/records.ts"
+      ]
+    },
+    {
+      "file": "light/databases/w2-triage-03-linked-fix-task.png",
+      "theme": "light",
+      "viewport": "1280x720",
+      "route": "/NW/databases/support/requests",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordDetailContent.tsx"
+      ]
+    },
+    {
+      "file": "light/databases/w2-research-01-standing-instructions.png",
+      "theme": "light",
+      "viewport": "1280x720",
+      "route": "/NW/databases/research/targets",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordDatabaseDialogs.tsx",
+        "ui/src/components/records/DatabaseShareDialog.tsx"
+      ]
+    },
+    {
+      "file": "light/databases/w2-research-02-markdown-dossier.png",
+      "theme": "light",
+      "viewport": "1280x720",
+      "route": "/NW/databases/research/targets",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordDocumentSection.tsx",
+        "ui/src/components/records/RecordDetailContent.tsx"
+      ]
+    },
+    {
+      "file": "light/databases/w2-research-03-filtered-table-view.png",
+      "theme": "light",
+      "viewport": "1280x720",
+      "route": "/NW/databases/research/targets",
+      "captured_against": "v2026.1221.0",
+      "captured_sha": "f5ed6c430eaae358e0312eaaebfc5c9ea036c9d7",
+      "depends_on": [
+        "ui/src/components/records/RecordTableView.tsx",
+        "ui/src/components/records/RecordFilterSortToolbar.tsx"
       ]
     }
   ]

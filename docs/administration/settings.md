@@ -284,7 +284,7 @@ If you're coming from an older release, a few toggles you may remember are gone:
 - **[Auto-Create Recovery Tasks](../experimental/auto-create-recovery-tasks.md)** — retired, along with its preview and run actions.
 - **[Cloud Sync](../experimental/cloud-sync.md)** — retired, toggle included. To move a company between instances, use [company Import/Export](../how-to/back-up-and-restore-a-company.md).
 - **Smoke Lab** — retired, toggle included.
-- **[Record Databases](../experimental/record-databases.md)** — no toggle any more. The **Databases** page at `/records` is available on every instance. `enableRecords` remains as a compatibility key, and stored or managed values are ignored.
+- **[Record Databases](../guides/day-to-day/databases.md)** — no toggle any more. The **Databases** page at `/records` is available on every instance. `enableRecords` remains as a compatibility key, and stored or managed values are ignored.
 - **Streamlined Left Navigation Bar** — replaced by **Streamlined UI**, which is now standard too.
 - **[Paperclip Runner](../reference/adapters/paperclip-runner.md)** — no toggle any more. It's available on every instance, Cloud included. `enableNativeRunner` remains as a compatibility key, and stored or managed values are ignored.
 - **[Enable Environments](../experimental/environments.md)** — no toggle any more. Manage environments under **Settings → Environments**. `enableEnvironments` remains as a compatibility key, and stored or managed values are ignored.
