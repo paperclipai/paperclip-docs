@@ -14,7 +14,7 @@ Watching an agent work on a task usually means reading two things at once: the c
 
 Chat-Style Tasks started life as an experimental toggle. It's now simply how the task page works — there's nothing to switch on.
 
-If you'd rather have the old page back, go to **Settings → Experimental** and, under **Legacy** (*"These features are going to be removed."*), turn on **Classic Task Interface**. It restores the previous task detail page — the page-level header, the plain comment thread, and the fixed Properties sidebar — and the chat-only features described below aren't available there. The card notes that *"Switching takes effect immediately. No task data is affected."* Like every flag on that page, it's instance-wide. It only restores the old page for people in the [Classic workspace](coordinator-workspace.md#use-the-classic-workspace-instead): the standard Coordinator workspace always uses the chat-style page, though the toggle does change its properties panel.
+The previous task page is gone. Its **Classic Task Interface** switch has been removed from **Settings → Experimental**, so every task opens in the chat-style page, in the Coordinator and Classic workspaces alike.
 
 <a id="an-optional-combined-task-list"></a>
 
@@ -43,9 +43,11 @@ Everything is still there. It just moved.
 
 Your own messages sit on the right in a solid accent bubble. Everyone else sits on the left with an author header. For an agent that's its icon and its name. For another person it's their name and profile picture, or their initials. So when a teammate comments on the same task, their message looks like theirs, not yours. Want to talk to an agent? On a task, click its name or icon to open your [chat](agent-chat.md) with that agent. In an Agent Chat conversation, the same click opens the agent's overview page instead. The name at the top of a turn works the same way. System notices are quiet. Once a message is sent, its bubble shows its timestamp underneath.
 
-Want to reuse something you wrote? On your own messages, a row under the bubble holds the time, followed by the message's tools: **Reply**, **Add reaction**, and **Copy message**. The row appears when you hover over or tab to the message, and stays visible on touch screens. **Copy message** copies the message's original Markdown.
+Want to reuse something you wrote? On your own messages, a row under the bubble holds the time, followed by the message's tools: **Reply**, **Add reaction**, **Copy message**, and **Copy link**. The row appears when you hover over or tab to the message, and stays visible on touch screens. **Copy message** copies the message's original Markdown.
 
 **Reply to one message in particular.** Click **Reply** on a message, yours or an agent's. The composer shows **Replying to** and the author's name (or *yourself*) with the start of that message, and **Cancel reply** drops it. Your sent message then shows a line with the author's name and the start of the message you replied to. Click the line to jump back to that message.
+
+**Link to a message.** **Copy link** copies a link to that one message, and reads **Copied link** for a moment once it's done. When you open the link, the chat scrolls to the message and highlights it briefly. In a project chat, the link also picks the agent you were writing to.
 
 **React with an emoji.** **Add reaction** offers eight quick reactions: 👍 ❤️ 🎉 😄 👀 ✅ 🙏 👎. Reactions sit under the message as small pills, with a count when more than one person or agent chose the same one. On your own text messages, the pills overlap the bubble's lower edge. Hover a pill to see who reacted, and click it to add or take back your own. If a reaction can't be saved, you see **Reaction not saved**.
 
@@ -260,11 +262,11 @@ A message with files attached can join the running turn too. Paperclip hands its
 
 **Mention a task.** Type `@` and at least two characters of a task's number or title, and the picker searches the company's tasks for a match. The task you're on isn't offered. Until the first matches arrive, the picker reads *Searching tasks…*, and if the search fails, *Couldn’t search tasks. Try typing again.* A mentioned task shows its status icon in the text box. Hover it or tab to it for a preview with the task's number, status, title, and assignee.
 
-**Press Enter to send**, and **Shift+Enter** for a new line. ⌘+Enter (Ctrl+Enter on Windows and Linux) also sends. When an autocomplete menu is open, Enter can pick an item from it rather than sending. If your instance would rather keep plain Enter for new lines, an admin can turn on **Command/Ctrl+Enter to Submit** in **Settings → Experimental**. Enter then adds a new line, and only ⌘+Enter or Ctrl+Enter sends, in task replies and new tasks alike.
+**Press Enter to send**, and **Shift+Enter** for a new line. ⌘+Enter (Ctrl+Enter on Windows and Linux) also sends. When an autocomplete menu is open, Enter can pick an item from it rather than sending. Would you rather keep plain Enter for new lines? Turn on **Use ⌘+Return to send** (**Use Ctrl+Enter to send** on Windows and Linux) in your [profile settings](../administration/settings.md#send-shortcut). Enter then adds a new line, and only ⌘+Enter or Ctrl+Enter sends, in task replies and new tasks alike. Until you choose, the instance's default applies. On a Mac, the key is labelled Return.
 
-**On a phone, Return adds a new line.** When the screen is 767 pixels wide or narrower, or the device's main pointer is a touchscreen, the composer behaves as if **Command/Ctrl+Enter to Submit** were on, whatever the setting says. Tap the send button, or press ⌘+Enter or Ctrl+Enter on an attached keyboard, to send.
+**On a phone, Return adds a new line.** When the screen is 767 pixels wide or narrower, or the device's main pointer is a touchscreen, the composer behaves as if **Use ⌘+Return to send** were on, whatever your setting says. Tap the send button, or press ⌘+Enter or Ctrl+Enter on an attached keyboard, to send.
 
-**Lists keep going.** In a bulleted or numbered list, **Shift+Enter** starts the next item (plain **Enter** when **Command/Ctrl+Enter to Submit** is on), **Tab** indents the item, and **Shift+Tab** moves it back out. Press the same new-line key on an empty item to move it out a level, or to end the list when it's already at the top level. Outside a list, Shift+Tab still switches modes.
+**Lists keep going.** In a bulleted or numbered list, **Shift+Enter** starts the next item (plain **Enter** when you send with ⌘+Enter or Ctrl+Enter), **Tab** indents the item, and **Shift+Tab** moves it back out. Press the same new-line key on an empty item to move it out a level, or to end the list when it's already at the top level. Outside a list, Shift+Tab still switches modes.
 
 ### Stop, pause, and resume
 
@@ -327,14 +329,9 @@ Click a task link on the page or in the pane, and the task opens right here in t
 
 One nice touch on the Plan tab: while a plan is waiting on your confirmation, its **accept** and **send back** buttons pin to the bottom of the pane and stay there while you scroll the plan itself — so you can read the whole thing and decide without hunting for the card back in the thread.
 
-## Going back to the classic page
-
-Purely presentational. Turning on **Classic Task Interface** restores the old task page immediately, and turning it off brings the chat-style page back — no migration either way. Comments, runs, transcripts, plans, and attachments are the same records either way; only the rendering changes.
-
 ## Caveats
 
 - This is a redesign of a page you probably use all day, and it's under active iteration. Expect details — labels, spacing, which things fold — to move between releases.
-- **Classic Task Interface** is instance-wide, so switching back changes the task page for everyone using the Classic workspace on the instance. There's no per-user opt-out. In Coordinator it doesn't bring back the old task page, though the properties panel loses its streamlined layout.
 - You can upload files from the Artifacts tab, but not delete them there. Deleting attachments still happens on the existing attachment surfaces.
 - The step-by-step plan above the composer only appears when the agent's harness reports one, and only for the current run. The Plan tab shows the plan document and accepted-plan history.
 

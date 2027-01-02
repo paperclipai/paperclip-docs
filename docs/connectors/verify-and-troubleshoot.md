@@ -78,6 +78,14 @@ For an API-key connection, the connection page shows **This app needs reconnecti
 
 A personal connection must run on a credential owned by that person. Some personal connections made with earlier versions stored their key or secret URL as a company credential instead, and those now stop with this message rather than quietly using the wrong one. The person who owns the connection should select **Reconnect** and enter a fresh key or secret URL. The connection keeps its name, its agent access, and its action settings; only the credential moves to the owner. Nobody else can do this on their behalf.
 
+### The app's address changed
+
+*"This app's address has changed since you signed in, so your sign-in wasn't sent. Add the app again to keep using it."*
+
+Paperclip remembers the address a connection's saved sign-in or key was saved for, and sends it only there. If the connection's address has changed since then, Paperclip doesn't send the credential and stops with this message. When the server starts, it also checks active connections that hold a saved credential. One whose address changed shows **Needs attention** on its row under **Plugins**, with the same message.
+
+To use the app at its new address, add the app again and sign in or enter the key there.
+
 ### The provider says a permission is missing
 
 *"The provider has not granted the permissions needed for this action. Reconnect this connection and allow the required read and write access."*

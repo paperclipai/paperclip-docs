@@ -6,24 +6,21 @@ seo_description: See the machinery that turns an accepted plan into child tasks,
 
 # Task Plan Decomposition
 
-When an agent's plan is accepted, Paperclip decomposes it into child tasks — and it guarantees that decomposition happens **exactly once**, even if the agent retries or a run is interrupted mid-creation. Normally that machinery is invisible: you just see sub-tasks appear. The **Task Plan Decomposition** flag makes it visible.
+When an agent's plan is accepted, Paperclip decomposes it into child tasks — and it guarantees that decomposition happens **exactly once**, even if the agent retries or a run is interrupted mid-creation. Most of the time you just see sub-tasks appear. The task's **Plan** tab lets you look underneath.
 
-It adds a read-only **Plan decomposition** section to task detail pages showing, per accepted plan revision, how many child tasks were requested, how many were actually created, and which ones — so you can validate that sub-task creation behaved correctly.
+Below the plan document, a read-only **Plan decomposition** section shows, per accepted plan revision, how many child tasks were requested, how many were actually created, and which ones — so you can validate that sub-task creation behaved correctly.
 
 ## Why it exists
 
-This panel is a debugging and validation surface. The app's own description is candid about it: *"Intended for debugging and validating subtask creation behavior while the presentation is still being refined."* Turn it on when you're diagnosing questions like "did this plan create all its sub-tasks?", "did a retry double-create children?", or "is a decomposition still in flight?" — and feel free to leave it off otherwise.
+This section is a debugging and validation surface. The **Task Plan Decomposition** card on the Experimental page is candid about it: *"Intended for debugging and validating subtask creation behavior while the presentation is still being refined."* Check it when you're diagnosing questions like "did this plan create all its sub-tasks?", "did a retry double-create children?", or "is a decomposition still in flight?"
 
-## Turn it on
+## Do you need the flag?
 
-1. Go to **Settings → Experimental**.
-2. Under **Paperclip Developer Mode**, turn on **Task Plan Decomposition** — *"Show accepted-plan decomposition history on task detail pages."*
-
-The setting is instance-wide and takes effect immediately.
+No. **Task Plan Decomposition** is still a card under **Paperclip Developer Mode** in **Settings → Experimental**, but its switch no longer changes anything: the **Plan** tab shows the history whether it's on or off.
 
 ## Reading the panel
 
-Open a task whose accepted plan created sub-tasks. The **Plan decomposition** section appears in the main column, just above **Documents**, with a count of accepted plan revisions. Each revision gets a card:
+Open a task whose accepted plan created sub-tasks, and open the **Plan** tab in its side panel. The **Plan decomposition** section sits below the plan document, with a count of accepted plan revisions. Each revision gets a card:
 
 - A **status badge** — **Completed** (green check) or **In flight** (amber spinner) while children are still being created.
 - **"Plan revision N"** and the creation progress — *"3 of 3 child tasks created"*.
@@ -33,22 +30,9 @@ Open a task whose accepted plan created sub-tasks. The **Plan decomposition** se
 
 There's nothing to configure and nothing to click besides the links — the panel is purely informational.
 
-> **Note:** the panel only renders on tasks that actually have decomposition history. A task whose plan never spawned children shows nothing, even with the flag on.
-
-## Where it lives on the chat-style task page
-
-This page describes the classic task page (the **Classic Task Interface** toggle under **Legacy**). On the default [chat-style task page](task-chat.md), the same decomposition history moves into the task's properties panel, on a **Plan** tab that shows the plan document itself with the accepted-plan history underneath it — so you read the plan and what it created in one place.
-
-Two things worth knowing about that arrangement:
-
-- The centre-column **Plan decomposition** section described above is hidden on the chat-style page. It hasn't gone anywhere; it's in the Plan tab.
-- The Plan tab shows the history on its own, without this **Task Plan Decomposition** flag. Turning this flag off hides the section from the classic task page, but the Plan tab keeps showing accepted plans as long as you're on the chat-style page.
+> **Note:** the section only shows on tasks that actually have decomposition history. A task whose plan never spawned children doesn't show it.
 
 See [Issues](../guides/day-to-day/issues.md#tabs-in-the-properties-panel-experimental) for the rest of what the Plan tab holds, including approving a plan from the panel.
-
-## When it's off
-
-Purely hidden. Decomposition records still exist and the exactly-once guards still run — the flag only controls whether the history is displayed. Flip it back on and the history reappears.
 
 ## Where to go next
 

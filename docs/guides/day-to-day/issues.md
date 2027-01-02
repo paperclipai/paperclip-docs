@@ -110,7 +110,7 @@ Implementation reference: [Tasks page and live updates](https://github.com/paper
 
    Files you add here are saved in your browser until the task is created, so a reload doesn't lose them. Once you create the task, the saved copies are cleared.
 
-6. **Click Create task**, or press **Enter**. If your instance has **Command/Ctrl+Enter to Submit** turned on, press **⌘+Enter** (**Ctrl+Enter** on Windows and Linux) instead.
+6. **Click Create task**, or press **Enter**. If you've chosen to [send with ⌘+Return](../../administration/settings.md#send-shortcut), press **⌘+Return** (**Ctrl+Enter** on Windows and Linux) instead.
 
    The dialog closes straight away and the task saves in the background, so you can start the next one without waiting. If a save fails, Paperclip reopens the dialog with that task filled back in. If you've already started on another task, you see **A task could not be saved** instead. Open **New task** to find the failed request kept for you, with a button for it that reads **Retry saved task:** and then the task's title.
 
@@ -156,7 +156,7 @@ You can post comments on any issue, and agents will read them on their next hear
 
 1. **Open the task conversation**
 
-   The default task page puts messages and live agent activity in one thread. If you're in the Classic workspace and your instance uses **Classic Task Interface**, open its **Chat** tab instead.
+   The task page puts messages and live agent activity in one thread.
 
 2. **Write your feedback or question**
 
@@ -382,13 +382,6 @@ The fields are grouped into sections, in this order. Some rows only appear when 
 
 When an agent creates a task while it's working on another one, the new task shows **Created from *&lt;task&gt;* by *&lt;agent&gt;*** under the breadcrumb (on the default page, in the **Tasks** tab). It tells you where the task came from without digging through run logs. It's only a record of where the task came from. It isn't a parent link or a blocker, and it only appears when you're allowed to see the source task. That's why a task an agent [placed beside its own task](../org/delegation.md#agents-build-task-trees-two-levels-deep) still names the task that asked for it, even though its parent is a different one.
 
-The older **Classic Task Interface** shows the same fields in a stacked sidebar, with a **Sub-tasks** row and an inline **Add sub-task** button.
-
-In **Classic Task Interface**, the detail view also renders these sections outside Properties:
-
-- An **Issue Workspace card** that summarises the issue's project and its execution workspace binding — the same underlying concept the Workspace / Branch / Folder rows describe, but surfaced as a single card so it is visible even when the sidebar is collapsed.
-- An **Attachments** section, once the task has attachments. Images appear as thumbnails; click one to open it in a gallery. Videos play in a built-in player, Markdown files show a preview, and other files appear as rows with their content type and size. Everything except images has buttons to open and to download the file, and a video can also be browsed in the gallery. You can attach the file types your instance allows (see [`PAPERCLIP_ALLOWED_ATTACHMENT_TYPES`](../../reference/deploy/environment-variables.md#storage)). A file can be up to 1 GB unless the operator sets `PAPERCLIP_ATTACHMENT_MAX_BYTES`. Videos have their own limit, `PAPERCLIP_VIDEO_ATTACHMENT_MAX_BYTES`. When that isn't set, a video can be as large as the general limit or 100 MB, whichever is larger. Word, Excel, PowerPoint, and OpenDocument files (.odt, .ods, .odp) keep their file type even when your browser doesn't report one. A Markdown file you upload with **Upload attachment** becomes one of the task's documents instead. That button sits beside the documents until the task has an attachment, and in the **Attachments** header after that.
-
 <a id="tabs-in-the-properties-panel-experimental"></a>
 
 ### Tabs in the properties panel
@@ -402,7 +395,7 @@ On the default chat-style task page, you can read the task's plan and outputs be
 
 A skill or a text attachment can open a named tab of its own. Tabs remember what you opened, so you can return to a document without losing the thread. Clicking a **Skill created** card opens the live company skill — see [Skills your agents create during a task](../org/skills.md#skills-your-agents-create-during-a-task).
 
-Drag the panel's left edge to resize it, or use **Maximize side panel** and **Restore side panel** for a longer read. If **Classic Task Interface** is enabled under **Legacy** in Experimental settings, the older stacked properties view replaces these tabs.
+Drag the panel's left edge to resize it, or use **Maximize side panel** and **Restore side panel** for a longer read.
 
 [Agent Chat](../../experimental/agent-chat.md) uses this panel too, with **Tasks** and **Artifacts** scoped to the agent's work across the company.
 
@@ -447,18 +440,7 @@ If either action fails, the bar tells you plainly — *"Couldn't confirm — try
 
 It's there to answer "what did this task produce?" without scrolling the thread. You can also add files here: use the upload icon, or drop files anywhere on the panel. They're saved straight to the task without sending a message, so a paused task stays paused. See [Uploading files to a task](./artifacts.md#uploading-files-to-a-task). The tab's **Documents** section, with its **New document** button, is where you write and edit the task's general documents; see [Writing and editing task documents](./artifacts.md#writing-and-editing-task-documents). The company-wide view of every output still lives in the [Library](./artifacts.md).
 
-On the chat-style page, the centre column's **Attachments**, **Output**, keyed-documents, and **Plan decomposition** sections all step aside — the plan and the task's files live in this panel instead, leaving the middle of the page to the conversation.
-
-### Output
-
-On the default page, open **Artifacts** to review these outputs. The **Output** section described below belongs to **Classic Task Interface**.
-
-When an agent finishes a piece of work, it can hand back the result directly on the issue. The **Output** section surfaces those deliverables — the work products the agent produced — so you can inspect them right on the board without ever opening the agent's workspace.
-
-- **Video deliverables play inline.** A recorded result plays back in a built-in player; you can play and seek without downloading anything first.
-- **File deliverables show as preview cards.** Each one renders as a rich preview, with the primary deliverable highlighted when the agent flags one as the main result.
-
-This is what makes review possible from anywhere — including for cloud reviewers who have no access to the agent's workspace. You watch or inspect the deliverable in the Output section, then comment or approve from the same issue, without leaving the board.
+The plan and the task's files live in this panel, leaving the middle of the page to the conversation.
 
 ### Keyed documents
 
@@ -560,9 +542,9 @@ References also roll up into **badges** on issue rows and in the sidebar and inb
 
 ---
 
-## The Chat tab
+## The task conversation
 
-On the default page, the conversation fills the center column: comments and live agent activity appear together, and completed turns fold down to a summary. **Classic Task Interface** has a separate **Chat** tab for the same task history.
+The conversation fills the center column: comments and live agent activity appear together, and completed turns fold down to a summary.
 
 ![LAR-32 on the default task page: the branch, preview and draft pull request at the top, Ada's updates and your question in the conversation, her live run, and the "Work with Ada" composer at the bottom](../../user-guides/screenshots/light/issues/detail-chat.png)
 
@@ -581,17 +563,17 @@ When an agent creates a subtask or a separate follow-up task from this task, a c
 
 At the bottom of the conversation sits the composer. [Chat-Style Tasks](../../experimental/task-chat.md#the-composer) covers its mode, model, effort, project, and pending-card controls. It also supports:
 
-- **Sending** — press **Enter** to send and **Shift+Enter** for a new line, on both the default page and the classic interface. On a screen 767 pixels wide or narrower, or a device whose main pointer is a touchscreen, Return adds a new line instead, and you send with the send button or **⌘+Enter** (**Ctrl+Enter**). An admin can switch task replies and new tasks to **⌘+Enter** (**Ctrl+Enter**) with **Command/Ctrl+Enter to Submit** in **Settings → Experimental**.
+- **Sending** — press **Enter** to send and **Shift+Enter** for a new line. On a screen 767 pixels wide or narrower, or a device whose main pointer is a touchscreen, Return adds a new line instead, and you send with the send button or **⌘+Enter** (**Ctrl+Enter**). To send with **⌘+Return** (**Ctrl+Enter**) everywhere, turn it on in your [profile settings](../../administration/settings.md#send-shortcut).
 - **@mentions** — type `@` to open the mentions picker. Mentioning an agent causes Paperclip to resolve it to a structured `[@Agent Name](agent://<agent-id>)` mention. A mention is context only: it doesn't wake the agent, start a run, hand it the task, or forward your comment to another task. To bring another agent in, assign the task or request a review.
 - **Task mentions** — type `@` and at least two characters of a task's number or title to search the company's tasks for a match. The task you're on isn't offered. Until the first matches arrive, the picker reads *Searching tasks…*. A mentioned task shows its status icon in the composer, and hovering it or tabbing to it opens a preview with the task's number, status, title, and assignee.
 - **Default recipient** — when an agent hands a task to you and you open it, the composer picks the agent that most recently assigned it to you. Your reply goes back to that agent without any extra clicks. If no agent assigned it to you, it falls back to the most recent other commenter. If there isn't one, no recipient is chosen. A recipient you pick yourself stays put while new activity comes in. It isn't saved, though, so reloading the page goes back to the default.
 - **Reassignment on comment** — if your comment is directed at a different participant, the composer offers to reassign the issue along with the comment in one action (using the current vs suggested assignee values).
-- **Image attachments** — paste, drop, or attach image files. On the default chat-style task page you can drop files anywhere on the screen; see [the composer guide](../../experimental/task-chat.md#the-composer) for the exceptions. In the classic interface, drop them on the composer. While you write, each image appears as a small rounded thumbnail above the text rather than inside it; click its **X** to remove it, or the retry button if an upload fails. Once sent, images render as thumbnails inside the comment bubble. Clicking a thumbnail opens the shared gallery modal.
+- **Image attachments** — paste, drop, or attach image files. You can drop files anywhere on the screen; see [the composer guide](../../experimental/task-chat.md#the-composer) for the exceptions. While you write, each image appears as a small rounded thumbnail above the text rather than inside it; click its **X** to remove it, or the retry button if an upload fails. Clicking a thumbnail opens the shared gallery modal.
 - **File attachments** — non-image attachments upload to the issue and render beneath the comment as file rows.
 - **Voting** — each comment has up/down vote controls. Votes feed the feedback system; when an AI-training data-sharing preference is set, the composer shows the terms link.
 - **Interrupt / cancel queued runs** — if a new run has been queued off the back of your last message but has not yet started, the composer shows an interrupt control so you can cancel before the agent wakes.
 - **Draft persistence** — unsent text is saved to local storage under `paperclip:issue-comment-draft:<issueId>`, so you never lose a half-written comment to a refresh.
-- **Sending while the connection drops** — if Paperclip loses its connection, one banner says *Connection interrupted. Reconnecting automatically…* (or *You’re offline…*), and pages keep showing what they'd already loaded. A message you send meanwhile waits above the composer as **Sending when reconnected…** and goes out once the connection is back, with its original request ID, so it can't post twice. **Resend now** tries straight away. If Paperclip still can't confirm the send after its automatic retries, the notice reads *We couldn’t confirm whether this message was sent.* (*comment* in the classic interface) and warns that Paperclip may already have received it. **Cancel** only stops the retries; check the conversation before sending again. If a send can't be replayed safely, for example one saved by an older version, there's no **Resend now**, and **Cancel** keeps your text.
+- **Sending while the connection drops** — if Paperclip loses its connection, one banner says *Connection interrupted. Reconnecting automatically…* (or *You’re offline…*), and pages keep showing what they'd already loaded. A message you send meanwhile waits above the composer as **Sending when reconnected…** and goes out once the connection is back, with its original request ID, so it can't post twice. **Resend now** tries straight away. If Paperclip still can't confirm the send after its automatic retries, the notice reads *We couldn’t confirm whether this message was sent.* and warns that Paperclip may already have received it. **Cancel** only stops the retries; check the conversation before sending again. If a send can't be replayed safely, for example one saved by an older version, there's no **Resend now**, and **Cancel** keeps your text.
 - **Disabled reasons** — when you cannot send, the composer explains why. A paused task replaces the inputs with a resume panel and preserves your draft. A completed task can be reopened when you send new work to an agent.
 
 ### Interrupts, handoffs, and scoped wakes
@@ -616,24 +598,6 @@ Every comment an agent posts is bound to the heartbeat run that produced it (the
 - Historical runs in the timeline show the comments they wrote as children of the run card.
 
 This binding is what makes the Chat tab auditable: you can always trace a statement back to the exact heartbeat that produced it.
-
----
-
-## The Activity tab
-
-In **Classic Task Interface**, the **Activity** tab is the chronological system log for the issue. The default task page keeps the conversation in the center; you can inspect individual runs from its folded turns and open the company audit trail for system activity.
-
-*This screenshot shows the Activity tab in Classic Task Interface, which applies only in the Classic workspace, where you can turn it on under **Legacy** in Experimental settings. The default task page has no Activity tab.*
-
-![The Activity tab for LAR-32 in Classic Task Interface, with the task's cost summary, the run ledger showing Ada's live run, and activity rows below it such as her comments and the work products she created](../../user-guides/screenshots/light/issues/detail-activity.png)
-
-The tab assembles three streams:
-
-- **Activity events** — from the activity API for this issue. Includes status transitions (`todo → in_progress`, `in_progress → done`, and so on), reassignments, priority changes, label changes, and lifecycle events like `created`, `released`, and `archived`.
-- **Linked runs** — every heartbeat run that has touched this issue, including token usage and cost where available. The tab aggregates input/output/cached tokens and cost into an **issue cost summary** so you can see at a glance how expensive this issue has been.
-- **Linked approvals** — any approval that was requested against this issue is rendered as an approval card at the top of the tab. The card shows the requesting agent and exposes **Approve** and **Reject** buttons inline when the current viewer has permission. Approving or rejecting from here has the same effect as going to `/approvals/<id>` and deciding there.
-
-The Activity tab does not accept input — it is read-only. Use Chat for anything you want the agent to see.
 
 ---
 
@@ -911,7 +875,6 @@ The footer also fixes a long-standing race in **issue link quicklooks**: hoverin
 - **My work views** — human triage. Mine / Recent / Unread / Blocked / Everything, under **Tasks** in Coordinator and as Inbox tabs in the Classic workspace, with archive and mark-all-read. **Mine** is your personal queue.
 - **Task detail → Properties** — the live editor for properties, including labels, parent, blockers, subtasks, execution participants, and workspace binding.
 - **Task detail → conversation** — comments, runs, and the composer.
-- **Classic Task Interface → Activity** — read-only system log and cost summary.
 
 You now know how to create, assign, track, triage, and close issues. The next guide covers approvals — the governance gates that keep you in control of hiring decisions and major strategy changes.
 

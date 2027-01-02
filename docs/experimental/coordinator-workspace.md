@@ -37,7 +37,7 @@ Chat is still there in Classic; see [Opening a chat](agent-chat.md#opening-a-cha
 
 ![Larkspoon in the Classic workspace: the sidebar has New Task, Search, Dashboard, and Inbox at the top and the other pages grouped under Work and Org, beside the Dashboard](../user-guides/screenshots/light/coordinator/classic-comparison.png)
 
-Coordinator always uses the chat-style task page and always includes your inbox views in **Tasks**. That means **Separate Inbox + Task List** and **Goals Sidebar Link** on the [Experimental page](overview.md) only make a difference for people in the Classic workspace. **Classic Task Interface** doesn't change the task page in Coordinator, though the properties panel loses its streamlined layout.
+Coordinator always uses the chat-style task page and always includes your inbox views in **Tasks**. That means **Separate Inbox + Task List** and **Goals Sidebar Link** on the [Experimental page](overview.md) only make a difference for people in the Classic workspace.
 
 ## The sidebar
 
@@ -63,7 +63,7 @@ Pinned pages keep their own list, in the order you pinned them, and you can drag
 
 If this browser kept your pins itself before they moved to the server, Paperclip copies this browser's pins for a company to the server when it loads your pins there and finds none saved yet. If that copy fails, the sidebar keeps showing this browser's pins with *Couldn’t save this browser’s pinned items, so your other devices don’t show them yet.* Click **Try again** to retry.
 
-Below **More**, **Recents** mixes your recent tasks, your agent conversations, and projects you've visited in this session, newest first. Opening something doesn't reorder the list. A task or project you open for the first time is placed by when it was last updated, and one that's already listed keeps its place. What you do on a task's page yourself, such as commenting on it or changing it, moves it to the top. Chats show the agent's avatar and name. The list scrolls on its own, so a long history doesn't crowd the rest of the sidebar. It only appears once it has something to list. To tuck the whole list away, click the arrow beside the **Recents** heading.
+Below **More**, **Recents** mixes your recent tasks, your agent conversations, and projects you've opened, newest first. Opening something doesn't reorder the list. A task you open for the first time is placed by when it was last updated, and one that's already listed keeps its place. A project you open for the first time is placed by when you opened it, or by when it was last updated if that's later. This browser remembers the projects you've opened, for you and each company, up to the 50 most recent. What you do on a task's page yourself, such as commenting on it or changing it, moves it to the top. Chats show the agent's avatar and name. The list scrolls on its own, so a long history doesn't crowd the rest of the sidebar. It only appears once it has something to list. To tuck the whole list away, click the arrow beside the **Recents** heading.
 
 Recents lists tasks you've opened or created yourself, and ones you commented on or changed from their page. A task created by a routine you ran by hand shows up too, before you open it. Your Recents tasks are stored on the server for each company, so you see the same list, in the same order, wherever you sign in. A task you archive from your inbox leaves Recents. Done and cancelled tasks stay. When someone else changes a task's title or status, Recents shows the change without moving the task up the list.
 
@@ -75,11 +75,17 @@ To keep something from Recents close at hand, pin it. Hover a task, chat, or pro
 
 A pinned item leaves Recents, so it isn't listed twice. Pinning a chat row pins its agent, so while an agent is pinned none of your chats with it show in Recents. Unpin an item and it can show up in Recents again.
 
-A project, in Recents or pinned, shows as a folder. Click it to open the folder and see up to 12 of the project's most recently updated tasks without leaving the page, each with its status and unread marker. Click it again to close it. To open the project itself, go through **More → Projects**.
+Click a project, in Recents or pinned, to open it. That takes you to the [project's chat](../guides/projects-workflow/projects.md#project-chat).
 
 You can pin a project from the **Projects** page too: click the pin button on its row. Click it again to unpin.
 
 On a phone, the bottom bar carries **Chat**, **Tasks**, **Inbox**, and **New task**.
+
+### Open sidebar items with a number key
+
+On a Mac or iPad, the first nine of your own sidebar items each get a number from 1 to 9: the agent tiles at the top first, then your pinned tasks and projects, in sidebar order. Pinned pages such as **Plugins** don't get one. Press **⌘** and the number to open that item, even while you're typing a message. Hold **⌘** for a moment and each item shows its number.
+
+On an iPad, **Ctrl** works as well as **⌘**. In the browser the hints show **⌃** (Ctrl), and in Paperclip added to the home screen they show **⌘**. Press **?** to see the shortcut in the list, as **Open pinned agent, project or task**.
 
 ## Conversations
 
@@ -87,7 +93,7 @@ You still get [one conversation per agent](agent-chat.md#one-conversation-per-ag
 
 - To talk to someone else, click the agent's name at the top of the chat and pick them. See [Opening a chat](agent-chat.md#opening-a-chat). Opening a contact doesn't create anything; Paperclip only creates a new chat when you actually send something.
 - The side panel starts closed. Open it when you want it, and it remembers the tabs you chose. Whether you leave it open or closed is remembered too, in this browser, for you and each chat separately.
-- The panel's **Tasks** tab lists only the tasks *created from this conversation*, newest first, in groups: **Waiting on you**, **Working**, **Idle**, **Not started**, and **Resolved**. **Not started** and **Resolved** start folded. Each task shows its status, its ID, and why it's in its group, such as *Ready for your review* or *Waits for PC-12*. They stay listed even if someone reassigns them.
+- The panel's **Tasks** tab lists the tasks *created from this conversation* or that the agent sent work to from it, plus the tasks that asked you something in it, newest first, in groups: **Waiting on you**, **Working**, **Idle**, **Not started**, and **Resolved**. **Not started** and **Resolved** start folded. Tasks created from this conversation stay listed even if someone reassigns them. A task that asked you something is a subtask of one of the conversation's tasks, or a task you created outside a chat and assigned to this agent. It's listed while its question waits for you, or if it has asked you something since the conversation started, and it stays listed after you answer. While a question waits for you, the task sits under **Waiting on you**, even if it's done or cancelled.
 - Search sits at the top of the tab (*Search tasks or IDs…*), next to the update menu that sets what the agent tells you in the chat, **Results** or **Only when needed**. See [Getting results back](agent-chat.md#getting-results-back).
 - Click a task in the tab and it opens right in the panel, with a **Tasks** breadcrumb to take you back to the list.
 - A link to another chat in a message shows up as **Chat with** followed by the agent's name, and opens that conversation.

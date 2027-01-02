@@ -133,7 +133,7 @@ The policy is consulted when an agent attempts the `inbox:manage` action, and ho
 
 **Any other user.** To act on a different member's inbox, the agent needs either an explicit grant or that member's saved policy:
 
-- An agent holding an `inbox:manage` grant in the company whose scope covers the target user is allowed, reporting `inboxPolicyMode: "grant_override"`, whatever the target's policy says. A grant scoped to the agent's responsible user only doesn't count here.
+- A standard-trust agent holding an `inbox:manage` grant in the company whose scope covers the target user is allowed, reporting `inboxPolicyMode: "grant_override"`, whatever the target's policy says. A grant scoped to the agent's responsible user only doesn't count here.
 - Otherwise the target's saved policy decides. `disabled` → denied, reason `inbox_management_disabled`. `allowlist` and the agent isn't on the list → denied, reason `inbox_agent_not_allowed`. A saved `open` policy, or an `allowlist` that names the agent, is allowed and reports that mode as `inboxPolicyMode`.
 - When the target has no saved policy, the default `open` doesn't reach other users. The denial reason is `deny_scope` if the agent has an `inbox:manage` grant that doesn't cover that user, and `deny_missing_grant` if it has none.
 

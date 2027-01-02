@@ -492,7 +492,7 @@ An agent can read the queue of the person it works for, so it can help them tria
 - `GET /inbox-dismissals`
 - `GET /sidebar-preferences/me` and `GET /sidebar-preferences/me/pins`
 
-Without `userId`, the agent reads the queue of the person it's working on behalf of. Pass `userId` to read another member's.
+Without `userId`, the agent reads the queue of the person it's working on behalf of, unless that person has turned off agent access to their inbox or left this agent off their allowlist. Pass `userId` to read another member's, if the agent is allowed to act on their inbox (see [Who the policy actually governs](inbox-agent-policy.md#who-the-policy-actually-governs)).
 
 What the agent gets back is limited to what it can read itself:
 
@@ -536,6 +536,8 @@ The [Coordinator workspace](../../experimental/coordinator-workspace.md) is the 
 
 The same preference also holds your time zone, `timeZone`. The app saves your browser's time zone here on its own, so you don't need to set it. When you chat with an agent, it's told your zone, so it reads times like "nine in the morning" or "today" the way you mean them, and saves schedules such as routine triggers in that zone.
 
+It also holds your send key, `submitWithModEnter`, which you pick under **Settings → Profile**. When it's `true`, ⌘+Enter or Ctrl+Enter sends a message and Enter adds a new line. It's `null` until you choose, and while it's `null` the app uses the instance's `enableLegacyComposerSubmit` setting instead.
+
 ```
 GET /api/workspace-preferences/me
 PUT /api/companies/{companyId}/workspace-preferences/me
@@ -550,18 +552,20 @@ Both routes need board access with a user context. A non-board caller, or a boar
   "userId": "<your user id>",
   "coordinatorWorkspaceEnabled": true,
   "timeZone": null,
+  "submitWithModEnter": null,
   "updatedAt": null
 }
 ```
 
 `timeZone` is an IANA time zone name such as `America/Chicago`, or `null` until one has been saved.
 
-`PUT` updates it. The body accepts two optional fields, and you must send at least one of them (`"Provide coordinatorWorkspaceEnabled or timeZone"` otherwise). Fields you leave out keep their saved value.
+`PUT` updates it. The body accepts three optional fields, and you must send at least one of them (`"Provide coordinatorWorkspaceEnabled, timeZone or submitWithModEnter"` otherwise). Fields you leave out keep their saved value.
 
 | Field | Notes |
 |---|---|
 | `coordinatorWorkspaceEnabled` | `false` to opt in to Classic, `true` to return to Coordinator. |
 | `timeZone` | An IANA time zone name, up to 64 characters. Anything the server doesn't recognise is rejected with `"Use an IANA time zone such as America/Chicago"`. |
+| `submitWithModEnter` | `true` to send with ⌘+Enter or Ctrl+Enter, `false` to send with Enter. |
 
 Any other field is rejected. To opt in to Classic:
 
